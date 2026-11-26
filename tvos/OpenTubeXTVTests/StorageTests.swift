@@ -183,3 +183,52 @@ final class StorageTests: XCTestCase {
         XCTAssertNil(StorageSync.avatarFile(in: ["a.png", "b.png"]), "Several pictures without avatar.* are ambiguous")
     }
 }
+
+@MainActor
+final class FavoritesTests: XCTestCase {
+    private let a = Channel(id: "UCaaaaaaaaaaaaaaaaaaaaaa", name: "A")
+    private let b = Channel(id: "UCbbbbbbbbbbbbbbbbbbbbbb", name: "B")
+
+    func testFavoritesFollowSubscriptions() {
+        let defaults = UserDefaults(suiteName: "Favorites-\(UUID())")!
+        let library = LibraryStore(profileId: "Kid", defaults: defaults)
+        library.subscribe(a)
+        library.subscribe(b)
+        library.toggleFavorite("UCcccccccccccccccccccccc")
+        XCTAssertEqual(library.favorites, [], "Only subscribed channels can be favorites")
+        library.toggleFavorite(b.id)
+        library.toggleFavorite(a.id)
+        XCTAssertEqual(library.favoriteChannels.map(\.id), [b.id, a.id], "Favorites keep the order they were added in")
+        XCTAssertEqual(LibraryStore(profileId: "Kid", defaults: defaults).favorites, [b.id, a.id])
+        library.unsubscribe(b.id)
+        XCTAssertEqual(library.favorites, [a.id])
+        library.toggleFavorite(a.id)
+        XCTAssertEqual(library.favorites, [])
+    }
+
+    func testFavoritesMergeWithTheStorage() async throws {
+        let folder = MemoryFolder()
+        let defaults = UserDefaults(suiteName: "FavoritesSync-\(UUID())")!
+        let app = AppModel(defaults: defaults)
+        let sync = StorageSync(defaults: defaults) { _ in folder }
+        sync.attach(app)
+        app.profiles.add(name: "Kid", kind: .child)
+        let library = app.library(for: "Kid")
+        library.subscribe(a)
+        library.subscribe(b)
+        library.toggleFavorite(a.id)
+        sync.setLocation("smb://nas/share/OpenTubeX")
+        await sync.waitForSync()
+
+        // Another Apple TV adds B to favorites while this one removes A.
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        await folder.set("Kid/library.json", try encoder.encode(LibraryFile(subscriptions: [a, b], history: [], favorites: [a.id, b.id])))
+        library.toggleFavorite(a.id)
+        sync.sync()
+        await sync.waitForSync()
+        XCTAssertEqual(library.favorites, [b.id])
+
+        XCTAssertEqual(StorageSync.mergeIds(local: ["x"], base: nil, remote: ["y"]), ["y", "x"])
+    }
+}

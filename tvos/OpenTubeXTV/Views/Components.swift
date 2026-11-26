@@ -201,11 +201,23 @@ struct ChannelAvatar: View {
 
 struct ChannelCard: View {
     let channel: Channel
+    @EnvironmentObject private var library: LibraryStore
 
     var body: some View {
+        let isFavorite = library.isFavorite(channel.id)
         NavigationLink(value: channel) {
             VStack(spacing: 16) {
                 ChannelAvatar(channel: channel)
+                    .overlay(alignment: .topTrailing) {
+                        if isFavorite {
+                            Image(systemName: "star.fill")
+                                .font(.system(size: 26, weight: .bold))
+                                .foregroundStyle(.yellow)
+                                .padding(8)
+                                .background(.black.opacity(0.6), in: Circle())
+                                .accessibilityLabel(Text("Favorite"))
+                        }
+                    }
                 Text(channel.name)
                     .font(.callout)
                     .lineLimit(2, reservesSpace: true)
@@ -217,6 +229,20 @@ struct ChannelCard: View {
         }
         // The card style lifts and highlights the focused channel; the borderless style only does that for system images.
         .buttonStyle(.card)
+        // Holding the select button on the remote opens this menu.
+        .contextMenu {
+            if library.isSubscribed(channel.id) {
+                Button {
+                    library.toggleFavorite(channel.id)
+                } label: {
+                    if isFavorite {
+                        Label("Remove from favorites", systemImage: "star.slash")
+                    } else {
+                        Label("Add to favorites", systemImage: "star")
+                    }
+                }
+            }
+        }
     }
 }
 

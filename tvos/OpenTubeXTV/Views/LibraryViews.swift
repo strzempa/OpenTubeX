@@ -12,12 +12,17 @@ struct ChannelsView: View {
             VStack(alignment: .leading, spacing: 30) {
                 Text("Channels").font(.title2.weight(.bold)).padding(.horizontal, 10)
                 #if DEBUG
-                // `-focusChannel <index>` focuses a channel card at launch, for screenshots without the remote.
+                // `-focusChannel <index>` focuses a card of the All channels section at launch, for screenshots without the remote.
                 Color.clear.frame(height: 0).task {
+                    // `-favoriteChannels <n>` marks the first n channels as favorites.
+                    for channel in library.subscriptions.prefix(UserDefaults.standard.integer(forKey: "favoriteChannels"))
+                    where !library.isFavorite(channel.id) {
+                        library.toggleFavorite(channel.id)
+                    }
                     let index = UserDefaults.standard.integer(forKey: "focusChannel")
                     if index > 0, library.subscriptions.indices.contains(index - 1) {
                         try? await Task.sleep(for: .seconds(1))
-                        focusedChannel = library.subscriptions[index - 1].id
+                        focusedChannel = "all:" + library.subscriptions[index - 1].id
                     }
                 }
                 #endif
@@ -27,15 +32,43 @@ struct ChannelsView: View {
                                     ? server.address.map { String(localized: "Import them at \($0).") }
                                     : String(localized: "Ask an adult to add channels to this profile."))
                 } else {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 30) {
-                        ForEach(library.subscriptions) { channel in
-                            ChannelCard(channel: channel)
-                                .focused($focusedChannel, equals: channel.id)
-                        }
+                    let favorites = library.favoriteChannels
+                    if !favorites.isEmpty {
+                        section("Favorites", systemImage: "star.fill", channels: favorites, focusPrefix: "favorite:")
+                    }
+                    section("All channels", systemImage: nil,
+                            channels: library.subscriptions, focusPrefix: "all:")
+                    if favorites.isEmpty {
+                        Label("Hold a channel to add it to Favorites.", systemImage: "star")
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 10)
                     }
                 }
             }
             .padding(.vertical, 40)
+        }
+    }
+
+    /// A channel can show in both sections, so focus values carry the section.
+    private func section(_ title: LocalizedStringKey, systemImage: String?, channels: [Channel], focusPrefix: String) -> some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Group {
+                if let systemImage {
+                    Label(title, systemImage: systemImage)
+                } else {
+                    Text(title)
+                }
+            }
+            .font(.headline)
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 10)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 30) {
+                ForEach(channels) { channel in
+                    ChannelCard(channel: channel)
+                        .focused($focusedChannel, equals: focusPrefix + channel.id)
+                }
+            }
         }
     }
 }

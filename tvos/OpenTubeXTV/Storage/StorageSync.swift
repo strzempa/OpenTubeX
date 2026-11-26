@@ -162,10 +162,12 @@ final class StorageSync: ObservableObject {
         for profile in profiles {
             let library = libraries[profile.id]
             if let library {
-                app.library(for: profile.id).applyRemote(subscriptions: library.subscriptions, history: library.history)
+                app.library(for: profile.id).applyRemote(subscriptions: library.subscriptions, history: library.history,
+                                                         favorites: library.favorites ?? [])
             }
             newBases[profile.id] = SyncBase(subscriptionIds: library?.subscriptions.map(\.id) ?? [],
-                                            settings: Self.settings(of: profile, pin: pins[profile.id]))
+                                            settings: Self.settings(of: profile, pin: pins[profile.id]),
+                                            favoriteIds: library?.favorites ?? [])
         }
         bases = newBases
         avatars = pictures
@@ -202,14 +204,17 @@ final class StorageSync: ObservableObject {
             let remote = libraryData.flatMap { try? decoder.decode(LibraryFile.self, from: $0) }
             let merged = Self.merge(local: library.subscriptions, base: base?.subscriptionIds, remote: remote?.subscriptions)
             let history = LibraryStore.mergedHistory(library.history, remote?.history ?? [])
-            if remote == nil || merged != remote?.subscriptions || history != remote?.history {
-                try await folder.write(try encoder.encode(LibraryFile(subscriptions: merged, history: history)),
+            let mergedIds = Set(merged.map(\.id))
+            let favorites = Self.mergeIds(local: library.favorites, base: base?.favoriteIds, remote: remote?.favorites)
+                .filter { mergedIds.contains($0) }
+            if remote == nil || merged != remote?.subscriptions || history != remote?.history || favorites != (remote?.favorites ?? []) {
+                try await folder.write(try encoder.encode(LibraryFile(subscriptions: merged, history: history, favorites: favorites)),
                                        to: "\(profile.id)/library.json")
             }
             applyingRemote = true
-            library.applyRemote(subscriptions: merged, history: history)
+            library.applyRemote(subscriptions: merged, history: history, favorites: favorites)
             applyingRemote = false
-            bases[profile.id] = SyncBase(subscriptionIds: merged.map(\.id), settings: settings)
+            bases[profile.id] = SyncBase(subscriptionIds: merged.map(\.id), settings: settings, favoriteIds: favorites)
         }
         self.bases = bases
         dirty = false
@@ -227,6 +232,17 @@ final class StorageSync: ObservableObject {
         return remote.filter { !removed.contains($0.id) } + added
     }
 
+    /// The same three-way merge for lists of IDs, such as favorites.
+    nonisolated static func mergeIds(local: [String], base: [String]?, remote: [String]?) -> [String] {
+        guard let remote else { return local }
+        let baseIds = Set(base ?? [])
+        let localIds = Set(local)
+        let removed = base == nil ? Set<String>() : baseIds.subtracting(localIds)
+        let remoteIds = Set(remote)
+        let added = local.filter { (base == nil || !baseIds.contains($0)) && !remoteIds.contains($0) }
+        return remote.filter { !removed.contains($0) } + added
+    }
+
     private static func settings(of profile: Profile, pin: ProfileStore.StoredPin?) -> ProfileFile {
         ProfileFile(kind: profile.kind, avatar: profile.avatar, pin: pin)
     }
@@ -240,6 +256,8 @@ final class StorageSync: ObservableObject {
     struct SyncBase: Codable, Equatable {
         var subscriptionIds: [String]
         var settings: ProfileFile
+        /// Optional so a state saved before favorites existed still reads.
+        var favoriteIds: [String]?
     }
 
     private var bases: [String: SyncBase] {
@@ -317,4 +335,6 @@ struct LibraryFile: Codable {
     var version: Int? = 1
     var subscriptions: [Channel]
     var history: [HistoryEntry]
+    /// IDs of favorite channels, shown first on the Channels tab.
+    var favorites: [String]?
 }

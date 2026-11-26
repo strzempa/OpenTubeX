@@ -10,11 +10,14 @@ final class LibraryStore: ObservableObject {
 
     @Published private(set) var subscriptions: [Channel] = []
     @Published private(set) var history: [HistoryEntry] = []
+    /// IDs of subscribed channels shown first on the Channels tab, in the order they were added.
+    @Published private(set) var favorites: [String] = []
 
     let profileId: String
     private let defaults: UserDefaults
     private let subscriptionsKey: String
     private let historyKey: String
+    private let favoritesKey: String
     private var historyIndex: [String: Int] = [:]
     private var pendingHistorySave: DispatchWorkItem?
 
@@ -23,8 +26,10 @@ final class LibraryStore: ObservableObject {
         self.defaults = defaults
         subscriptionsKey = "subscriptions.\(profileId).v1"
         historyKey = "history.\(profileId).v1"
+        favoritesKey = "favorites.\(profileId).v1"
         subscriptions = Self.load([Channel].self, defaults, subscriptionsKey) ?? []
         history = Self.load([HistoryEntry].self, defaults, historyKey) ?? []
+        favorites = Self.load([String].self, defaults, favoritesKey) ?? []
         rebuildHistoryIndex()
     }
 
@@ -41,9 +46,11 @@ final class LibraryStore: ObservableObject {
         pendingHistorySave?.cancel()
         subscriptions = []
         history = []
+        favorites = []
         rebuildHistoryIndex()
         defaults.removeObject(forKey: subscriptionsKey)
         defaults.removeObject(forKey: historyKey)
+        defaults.removeObject(forKey: favoritesKey)
     }
 
     func subscribe(_ channel: Channel) {
@@ -55,6 +62,34 @@ final class LibraryStore: ObservableObject {
     func unsubscribe(_ channelId: String) {
         subscriptions.removeAll { $0.id == channelId }
         sortAndSaveSubscriptions()
+        if favorites.contains(channelId) { setFavorites(favorites.filter { $0 != channelId }) }
+    }
+
+    // MARK: Favorites
+
+    /// Favorite channels that are still subscribed, in the order they were added.
+    var favoriteChannels: [Channel] {
+        let byId = Dictionary(subscriptions.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        return favorites.compactMap { byId[$0] }
+    }
+
+    func isFavorite(_ channelId: String) -> Bool {
+        favorites.contains(channelId)
+    }
+
+    /// Adds a subscribed channel to Favorites, or removes it.
+    func toggleFavorite(_ channelId: String) {
+        if isFavorite(channelId) {
+            setFavorites(favorites.filter { $0 != channelId })
+        } else if isSubscribed(channelId) {
+            setFavorites(favorites + [channelId])
+        }
+    }
+
+    private func setFavorites(_ ids: [String]) {
+        var seen = Set<String>()
+        favorites = ids.filter { seen.insert($0).inserted }
+        Self.save(favorites, defaults, favoritesKey)
     }
 
     /// Adds channels that aren't subscribed yet and fills in missing names and avatars of existing ones.
@@ -163,6 +198,7 @@ final class LibraryStore: ObservableObject {
         rebuildHistoryIndex()
         sortAndSaveSubscriptions()
         saveHistoryNow()
+        setFavorites(other.favorites)
         other.erase()
     }
 
@@ -170,7 +206,7 @@ final class LibraryStore: ObservableObject {
 
     /// Takes the subscriptions from network storage and merges the history, keeping each video's latest entry,
     /// so videos watched on another Apple TV and here both stay.
-    func applyRemote(subscriptions remoteSubscriptions: [Channel], history remoteHistory: [HistoryEntry]) {
+    func applyRemote(subscriptions remoteSubscriptions: [Channel], history remoteHistory: [HistoryEntry], favorites remoteFavorites: [String]? = nil) {
         var seen = Set<String>()
         let channels = remoteSubscriptions.filter { seen.insert($0.id).inserted }
         if Set(channels) != Set(subscriptions) {
@@ -182,6 +218,9 @@ final class LibraryStore: ObservableObject {
             history = merged
             rebuildHistoryIndex()
             saveHistoryNow()
+        }
+        if let remoteFavorites, remoteFavorites != favorites {
+            setFavorites(remoteFavorites)
         }
     }
 

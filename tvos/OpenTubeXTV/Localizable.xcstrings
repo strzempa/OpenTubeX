@@ -107,6 +107,16 @@
         }
       }
     },
+    "Add to favorites": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj do ulubionych"
+          }
+        }
+      }
+    },
     "Adult profile": {
       "localizations": {
         "pl": {
@@ -123,6 +133,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Profile dorosłych zarządzają subskrypcjami i wszystkimi profilami na stronie zarządzania z Ustawień."
+          }
+        }
+      }
+    },
+    "All channels": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie kanały"
           }
         }
       }
@@ -297,6 +317,26 @@
         }
       }
     },
+    "Favorite": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulubiony"
+          }
+        }
+      }
+    },
+    "Favorites": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulubione"
+          }
+        }
+      }
+    },
     "Find channels in Search, or connect the Apple TV to your network to import subscriptions from a computer.": {
       "localizations": {
         "pl": {
@@ -323,6 +363,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Historia"
+          }
+        }
+      }
+    },
+    "Hold a channel to add it to Favorites.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przytrzymaj kanał, aby dodać go do ulubionych."
           }
         }
       }
@@ -555,6 +605,16 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Remove from favorites": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń z ulubionych"
           }
         }
       }
