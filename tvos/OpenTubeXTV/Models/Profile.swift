@@ -28,6 +28,8 @@ struct Permissions: Equatable {
     var opensSettings: Bool
     /// Play videos and open channels outside the profile's subscriptions.
     var watchesAnyChannel: Bool
+    /// See YouTube Shorts in lists. Off for children: Shorts are made for endless swiping.
+    var seesShorts: Bool
 
     init(kind: Profile.Kind) {
         let adult = kind == .adult
@@ -35,6 +37,7 @@ struct Permissions: Equatable {
         managesSubscriptions = adult
         opensSettings = adult
         watchesAnyChannel = adult
+        seesShorts = adult
     }
 
     /// Whether a video of the given channel may play for this profile.

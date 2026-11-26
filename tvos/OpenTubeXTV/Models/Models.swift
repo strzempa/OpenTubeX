@@ -23,6 +23,8 @@ struct Video: Codable, Hashable, Identifiable {
     /// Length in seconds, when known.
     var duration: Double?
     var isLive: Bool = false
+    /// A YouTube Short. Optional so videos saved before this field existed still load.
+    var isShort: Bool?
 
     /// 1280×720 without letterboxing; videos uploaded below 720p don't have it.
     var thumbnail: URL { URL(string: "https://i.ytimg.com/vi/\(id)/hq720.jpg")! }

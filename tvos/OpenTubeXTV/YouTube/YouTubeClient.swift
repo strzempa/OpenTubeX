@@ -103,6 +103,12 @@ actor YouTubeClient {
         return info
     }
 
+    /// A video's length in seconds from its player data, or nil for live streams.
+    func videoLength(videoId: String) async throws -> Double? {
+        let json = try await innerTube("player", client: Self.ios, body: ["videoId": videoId, "contentCheckOk": true, "racyCheckOk": true])
+        return InnerTubeParsing.player(json).video.duration
+    }
+
     func search(_ query: String, kind: SearchKind) async throws -> [String: Any] {
         try await innerTube("search", client: Self.web, body: ["query": query, "params": kind.params])
     }

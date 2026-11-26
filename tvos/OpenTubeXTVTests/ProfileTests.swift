@@ -133,3 +133,38 @@ final class ProfileTests: XCTestCase {
         XCTAssertEqual(app.library(for: adult.id).subscriptions, [])
     }
 }
+
+final class DurationStoreTests: XCTestCase {
+    private final class Counter: @unchecked Sendable {
+        private let lock = NSLock()
+        private var calls: [String] = []
+        private var active = 0
+        private(set) var peak = 0
+        func begin(_ id: String) { lock.withLock { calls.append(id); active += 1; peak = max(peak, active) } }
+        func end() { lock.withLock { active -= 1 } }
+        var count: Int { lock.withLock { calls.count } }
+    }
+
+    func testLooksUpOnceLimitsConcurrencyAndRemembers() async {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("durations-\(UUID()).json")
+        let counter = Counter()
+        let lookup: @Sendable (String) async throws -> Double? = { id in
+            counter.begin(id)
+            try await Task.sleep(for: .milliseconds(30))
+            counter.end()
+            return id == "live" ? nil : 61
+        }
+        let store = DurationStore(fileURL: file, lookup: lookup)
+        let ids = (0..<12).map { "video\($0)" } + ["video0", "video0", "live"]
+        let results = await withTaskGroup(of: Double?.self) { group in
+            for id in ids { group.addTask { await store.duration(of: id) } }
+            return await group.reduce(into: [Double?]()) { $0.append($1) }
+        }
+        XCTAssertEqual(results.compactMap { $0 }.count, 14)
+        XCTAssertEqual(counter.count, 13, "Repeated requests for one video share a lookup")
+        XCTAssertLessThanOrEqual(counter.peak, DurationStore.concurrentLookups)
+        let again = await store.duration(of: "video3")
+        XCTAssertEqual(again, 61)
+        XCTAssertEqual(counter.count, 13, "Known lengths aren't looked up again")
+    }
+}

@@ -9,15 +9,22 @@ final class PlaybackRouter: ObservableObject {
 struct VideoGrid: View {
     let videos: [Video]
     var onReachEnd: (() -> Void)? = nil
+    @Environment(\.permissions) private var permissions
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 48, alignment: .top), count: 4)
 
+    /// Every list goes through here, so profiles that don't see Shorts never get one.
+    private var shown: [Video] {
+        permissions.seesShorts ? videos : videos.filter { $0.isShort != true }
+    }
+
     var body: some View {
+        let shown = shown
         LazyVGrid(columns: columns, alignment: .leading, spacing: 60) {
-            ForEach(videos) { video in
+            ForEach(shown) { video in
                 VideoCard(video: video)
                     .onAppear {
-                        if video.id == videos.last?.id { onReachEnd?() }
+                        if video.id == shown.last?.id { onReachEnd?() }
                     }
             }
         }
@@ -96,6 +103,10 @@ struct Thumbnail: View {
     let video: Video
     var progress: Double?
     @State private var useFallback = false
+    /// Looked up when the list didn't include it, as the RSS feed doesn't.
+    @State private var loadedDuration: Double?
+
+    private var duration: Double? { video.duration ?? loadedDuration }
 
     var body: some View {
         Color.clear
@@ -117,9 +128,13 @@ struct Thumbnail: View {
         .overlay(alignment: .bottomTrailing) {
             if video.isLive {
                 Badge(text: String(localized: "LIVE"), color: .red)
-            } else if let duration = video.duration {
+            } else if let duration {
                 Badge(text: Formatting.duration(duration), color: .black.opacity(0.8))
             }
+        }
+        .task(id: video.id) {
+            guard video.duration == nil, !video.isLive else { return }
+            loadedDuration = await DurationStore.shared.duration(of: video.id)
         }
         .overlay(alignment: .bottom) {
             if let progress, progress > 0 {

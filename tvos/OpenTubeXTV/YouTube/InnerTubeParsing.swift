@@ -175,6 +175,7 @@ enum InnerTubeParsing {
         let isLive = badges.contains { badge in
             ((badge["metadataBadgeRenderer"] as? JSON)?["style"] as? String) == "BADGE_STYLE_TYPE_LIVE_NOW"
         }
+        let isShort = (renderer["navigationEndpoint"] as? JSON)?["reelWatchEndpoint"] != nil
         return Video(
             id: id,
             title: title,
@@ -183,7 +184,8 @@ enum InnerTubeParsing {
             publishedText: text(renderer["publishedTimeText"]),
             viewCountText: text(renderer["viewCountText"]) ?? text(renderer["shortViewCountText"]),
             duration: lengthText.flatMap(Formatting.parseDuration),
-            isLive: isLive
+            isLive: isLive,
+            isShort: isShort
         )
     }
 
@@ -284,6 +286,8 @@ enum ChannelFeedParser {
             switch elementName {
             case "entry": current = [:]
             case "media:statistics": current?["views"] = attributes["views"]
+            // Shorts link to /shorts/<id> instead of /watch?v=<id>.
+            case "link" where attributes["href"]?.contains("/shorts/") == true: current?["isShort"] = "1"
             default: break
             }
         }
@@ -303,7 +307,8 @@ enum ChannelFeedParser {
                         channelId: entry["yt:channelId"] ?? feedFields["yt:channelId"],
                         channelName: entry["name"] ?? feedFields["title"],
                         published: entry["published"].flatMap(dateFormatter.date(from:)),
-                        viewCountText: entry["views"].flatMap(Int.init).map(InnerTubeParsing.formatViews)
+                        viewCountText: entry["views"].flatMap(Int.init).map(InnerTubeParsing.formatViews),
+                        isShort: entry["isShort"] != nil
                     ))
                 }
                 current = nil

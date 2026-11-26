@@ -15,6 +15,8 @@ final class ParsingTests: XCTestCase {
               "publishedTimeText":{"simpleText":"2 days ago"},
               "ownerText":{"runs":[{"text":"Channel A","navigationEndpoint":{"browseEndpoint":{"browseId":"UCaaaaaaaaaaaaaaaaaaaaaa"}}}]}}},
             {"reelShelfRenderer":{"items":[{"videoRenderer":{"videoId":"short000001","title":{"simpleText":"Short"}}}]}},
+            {"videoRenderer":{"videoId":"short000002","title":{"simpleText":"Short in results"},
+              "navigationEndpoint":{"reelWatchEndpoint":{"videoId":"short000002"}}}},
             {"videoRenderer":{"videoId":"vid00000002","title":{"simpleText":"Live now"},
               "badges":[{"metadataBadgeRenderer":{"style":"BADGE_STYLE_TYPE_LIVE_NOW"}}]}}
           ]}},
@@ -22,11 +24,12 @@ final class ParsingTests: XCTestCase {
         ]}}}
         """)
         let page = InnerTubeParsing.videos(response)
-        XCTAssertEqual(page.items.map(\.id), ["vid00000001", "vid00000002"])
+        XCTAssertEqual(page.items.map(\.id), ["vid00000001", "short000002", "vid00000002"])
+        XCTAssertEqual(page.items.map { $0.isShort == true }, [false, true, false])
         XCTAssertEqual(page.items[0].duration, 3723)
         XCTAssertEqual(page.items[0].channelId, "UCaaaaaaaaaaaaaaaaaaaaaa")
         XCTAssertEqual(page.items[0].channelName, "Channel A")
-        XCTAssertTrue(page.items[1].isLive)
+        XCTAssertTrue(page.items[2].isLive)
         XCTAssertEqual(page.continuation, "NEXT")
     }
 
@@ -83,7 +86,15 @@ final class ParsingTests: XCTestCase {
          <author><name>Channel &amp; Co</name></author>
          <published>2010-01-01T00:00:00+00:00</published>
          <entry>
+          <yt:videoId>short000001</yt:videoId>
+          <yt:channelId>UCaaaaaaaaaaaaaaaaaaaaaa</yt:channelId>
+          <title>A short</title>
+          <link rel="alternate" href="https://www.youtube.com/shorts/short000001"/>
+          <published>2026-11-21T10:00:00+00:00</published>
+         </entry>
+         <entry>
           <yt:videoId>vid00000001</yt:videoId>
+          <link rel="alternate" href="https://www.youtube.com/watch?v=vid00000001"/>
           <yt:channelId>UCaaaaaaaaaaaaaaaaaaaaaa</yt:channelId>
           <title>New upload</title>
           <author><name>Channel &amp; Co</name></author>
@@ -94,10 +105,12 @@ final class ParsingTests: XCTestCase {
         """
         let feed = ChannelFeedParser.parse(Data(xml.utf8))
         XCTAssertEqual(feed.channel, Channel(id: "UCaaaaaaaaaaaaaaaaaaaaaa", name: "Channel & Co"))
-        XCTAssertEqual(feed.videos.count, 1)
-        XCTAssertEqual(feed.videos[0].title, "New upload")
-        XCTAssertEqual(feed.videos[0].channelName, "Channel & Co")
-        XCTAssertEqual(feed.videos[0].published, ISO8601DateFormatter().date(from: "2026-11-20T10:00:00Z"))
+        XCTAssertEqual(feed.videos.map(\.id), ["short000001", "vid00000001"])
+        XCTAssertEqual(feed.videos.map(\.isShort), [true, false], "Shorts link to /shorts/")
+        let upload = feed.videos[1]
+        XCTAssertEqual(upload.title, "New upload")
+        XCTAssertEqual(upload.channelName, "Channel & Co")
+        XCTAssertEqual(upload.published, ISO8601DateFormatter().date(from: "2026-11-20T10:00:00Z"))
     }
 
     func testHttpRequestParsing() {
