@@ -16,3 +16,6 @@ capacitor-cordova-ios-plugins
 # Generated Config files
 App/App/capacitor.config.json
 App/App/config.xml
+
+# Your signing team, read by Signing.xcconfig.
+Local.xcconfig

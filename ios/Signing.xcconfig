@@ -1,0 +1,9 @@
+// Signing settings for running OpenTubeX on your own devices.
+// Put your team in a Git-ignored xcconfig instead of choosing it in Xcode, which would write it into the project:
+//
+//     DEVELOPMENT_TEAM = ABCDE12345
+//
+// The iOS app uses the team of the Apple TV app (tvos/Local.xcconfig); ios/Local.xcconfig overrides it.
+// Find your team ID in Xcode › Settings › Accounts, or at developer.apple.com › Membership.
+#include? "../tvos/Local.xcconfig"
+#include? "Local.xcconfig"
