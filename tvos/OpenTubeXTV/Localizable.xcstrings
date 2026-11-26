@@ -497,6 +497,16 @@
         }
       }
     },
+    "Only unwatched": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko nieobejrzane"
+          }
+        }
+      }
+    },
     "Open %@ in a browser on your computer or phone to connect the network folder with your profiles, or to add a profile.": {
       "localizations": {
         "pl": {
@@ -879,6 +889,16 @@
         }
       }
     },
+    "Turn off Only unwatched to see watched videos again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyłącz „Tylko nieobejrzane”, aby znów zobaczyć obejrzane filmy."
+          }
+        }
+      }
+    },
     "Unavailable: using this Apple TV's copy": {
       "localizations": {
         "pl": {
@@ -997,6 +1017,16 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "You've watched everything": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystko obejrzane"
           }
         }
       }

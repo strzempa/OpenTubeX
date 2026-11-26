@@ -4,7 +4,10 @@ struct FeedView: View {
     @EnvironmentObject private var library: LibraryStore
     @EnvironmentObject private var feed: FeedModel
     @EnvironmentObject private var server: LibraryServer
+    @EnvironmentObject private var app: AppModel
     @Environment(\.permissions) private var permissions
+    /// The choice made on this screen; nil until the toggle is used, so the saved or default value applies.
+    @State private var onlyUnwatchedChoice: Bool?
 
     var body: some View {
         ScrollView {
@@ -21,6 +24,9 @@ struct FeedView: View {
                 } else if feed.videos.isEmpty {
                     MessageView(systemImage: "wifi.exclamationmark", title: "The feed couldn't be loaded",
                                 actionTitle: "Try again") { feed.refresh(library) }
+                } else if sections.favorites.isEmpty && sections.others.isEmpty && onlyUnwatched {
+                    MessageView(systemImage: "checkmark.circle", title: "You've watched everything",
+                                message: String(localized: "Turn off Only unwatched to see watched videos again."))
                 } else {
                     let (favorites, others) = sections
                     if !favorites.isEmpty {
@@ -43,7 +49,11 @@ struct FeedView: View {
 
     /// The newest videos of favorite channels first; everything else, older favorites included, below.
     private var sections: (favorites: [Video], others: [Video]) {
-        let visible = permissions.seesShorts ? feed.videos : feed.videos.filter { $0.isShort != true }
+        var visible = permissions.seesShorts ? feed.videos : feed.videos.filter { $0.isShort != true }
+        if onlyUnwatched {
+            // Started videos stay, so they can be finished; only those watched to the end go.
+            visible = visible.filter { library.historyEntry(for: $0.id)?.isFinished != true }
+        }
         let favoriteIds = Set(library.favorites)
         guard !favoriteIds.isEmpty else { return ([], visible) }
         let favorites = Array(visible.filter { $0.channelId.map(favoriteIds.contains) ?? false }.prefix(Self.favoriteVideos))
@@ -72,6 +82,10 @@ struct FeedView: View {
             }
             Spacer()
             if !library.subscriptions.isEmpty {
+                Toggle(isOn: Binding(get: { onlyUnwatched }, set: setOnlyUnwatched)) {
+                    Label("Only unwatched", systemImage: "eye.slash")
+                }
+                .fixedSize()
                 Button {
                     feed.refresh(library)
                 } label: {
@@ -81,6 +95,23 @@ struct FeedView: View {
             }
         }
         .padding(.horizontal, 10)
+    }
+
+    // MARK: Only unwatched
+
+    private var onlyUnwatchedKey: String { "feed.onlyUnwatched.\(library.profileId)" }
+
+    /// Saved per profile on this Apple TV. Adults start with it on, to see what's new; children with it off,
+    /// so favorite episodes they rewatch stay in reach.
+    private var onlyUnwatched: Bool {
+        onlyUnwatchedChoice
+            ?? (UserDefaults.standard.object(forKey: onlyUnwatchedKey) as? Bool)
+            ?? (app.current?.kind == .adult)
+    }
+
+    private func setOnlyUnwatched(_ value: Bool) {
+        onlyUnwatchedChoice = value
+        UserDefaults.standard.set(value, forKey: onlyUnwatchedKey)
     }
 
     private var status: String {
