@@ -1,0 +1,147 @@
+import CoreImage.CIFilterBuiltins
+import SwiftUI
+
+struct ChannelsView: View {
+    @EnvironmentObject private var library: LibraryStore
+    @EnvironmentObject private var server: LibraryServer
+    @Environment(\.permissions) private var permissions
+    @FocusState private var focusedChannel: String?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 30) {
+                Text("Channels").font(.title2.weight(.bold)).padding(.horizontal, 10)
+                #if DEBUG
+                // `-focusChannel <index>` focuses a channel card at launch, for screenshots without the remote.
+                Color.clear.frame(height: 0).task {
+                    let index = UserDefaults.standard.integer(forKey: "focusChannel")
+                    if index > 0, library.subscriptions.indices.contains(index - 1) {
+                        try? await Task.sleep(for: .seconds(1))
+                        focusedChannel = library.subscriptions[index - 1].id
+                    }
+                }
+                #endif
+                if library.subscriptions.isEmpty {
+                    MessageView(systemImage: "person.2", title: "No subscriptions yet",
+                                message: permissions.managesSubscriptions
+                                    ? server.address.map { String(localized: "Import them at \($0).") }
+                                    : String(localized: "Ask an adult to add channels to this profile."))
+                } else {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 30) {
+                        ForEach(library.subscriptions) { channel in
+                            ChannelCard(channel: channel)
+                                .focused($focusedChannel, equals: channel.id)
+                        }
+                    }
+                }
+            }
+            .padding(.vertical, 40)
+        }
+    }
+}
+
+struct HistoryView: View {
+    @EnvironmentObject private var library: LibraryStore
+    @State private var confirmingClear = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 40) {
+                HStack {
+                    Text("History").font(.title2.weight(.bold))
+                    Spacer()
+                    if !library.history.isEmpty {
+                        Button(role: .destructive) {
+                            confirmingClear = true
+                        } label: {
+                            Label("Clear history", systemImage: "trash")
+                        }
+                    }
+                }
+                .padding(.horizontal, 10)
+                if library.history.isEmpty {
+                    MessageView(systemImage: "clock.arrow.circlepath", title: "Nothing watched yet",
+                                message: String(localized: "Videos you play appear here, so you can continue where you left off."))
+                } else {
+                    VideoGrid(videos: library.history.map(\.video))
+                }
+            }
+            .padding(.vertical, 40)
+        }
+        .confirmationDialog("Clear the whole watch history?", isPresented: $confirmingClear, titleVisibility: .visible) {
+            Button("Clear history", role: .destructive) { library.clearHistory() }
+        }
+    }
+}
+
+struct SettingsView: View {
+    @EnvironmentObject private var library: LibraryStore
+    @EnvironmentObject private var server: LibraryServer
+    @EnvironmentObject private var storage: StorageSync
+    @AppStorage(PlayerView.closeWhenFinishedKey) private var closeWhenFinished = true
+
+    private var storageStatus: String {
+        switch storage.status {
+        case .off: return String(localized: "Off: profiles and subscriptions stay on this Apple TV")
+        case .syncing: return String(localized: "Syncing…")
+        case .synced(let date): return String(localized: "Synced \(Formatting.relative(date))")
+        case .failed: return String(localized: "Unavailable: using this Apple TV's copy")
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            HStack(alignment: .top, spacing: 80) {
+                VStack(alignment: .leading, spacing: 30) {
+                    Text("Manage subscriptions").font(.title2.weight(.bold))
+                    Text("Open this address in a browser on a computer or phone on the same network. There you can import subscriptions from YouTube, OpenTubeX, FreeTube or NewPipe, add channels by link and remove them.")
+                        .foregroundStyle(.secondary)
+                    if let address = server.address {
+                        Text(address)
+                            .font(.system(size: 52, weight: .semibold, design: .monospaced))
+                    } else {
+                        Text(server.statusMessage)
+                            .font(.title3)
+                            .foregroundStyle(.secondary)
+                    }
+                    Divider()
+                    LabeledContent("Subscriptions", value: "\(library.subscriptions.count)")
+                    LabeledContent("Videos in history", value: "\(library.history.count)")
+                    LabeledContent("Network storage", value: storage.location.map { "\($0.description) · \(storageStatus)" } ?? storageStatus)
+                    Divider()
+                    Text("Playback").font(.headline)
+                    Toggle(isOn: $closeWhenFinished) {
+                        Label("Close the video when it ends", systemImage: "rectangle.portrait.and.arrow.right")
+                    }
+                    Text("Applies to every profile on this Apple TV. When off, the player stays on the last frame.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text("Nothing is sent to Google with an account: OpenTubeX loads videos anonymously, and your subscriptions and history stay on this Apple TV.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: 1000, alignment: .leading)
+
+                if let address = server.address, let code = qrCode(for: address) {
+                    Image(uiImage: code)
+                        .interpolation(.none)
+                        .resizable()
+                        .frame(width: 420, height: 420)
+                        .padding(24)
+                        .background(.white, in: RoundedRectangle(cornerRadius: 24))
+                        .accessibilityLabel(Text("QR code for \(address)"))
+                }
+            }
+            .padding(60)
+        }
+    }
+
+    private func qrCode(for text: String) -> UIImage? {
+        let filter = CIFilter.qrCodeGenerator()
+        filter.message = Data(text.utf8)
+        filter.correctionLevel = "M"
+        guard let output = filter.outputImage,
+              let image = CIContext().createCGImage(output, from: output.extent) else { return nil }
+        return UIImage(cgImage: image)
+    }
+}

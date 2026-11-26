@@ -1,0 +1,976 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ views": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wyśw."
+          }
+        }
+      }
+    },
+    "%lld channels": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld channel"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld channels"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kanały"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kanałów"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kanał"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kanału"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld didn't load": {
+      "localizations": {
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nie wczytały się"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nie wczytało się"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nie wczytał się"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nie wczytało się"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of 4 digits entered": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisano %lld z 4 cyfr"
+          }
+        }
+      }
+    },
+    "Adult profile": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil dorosłego"
+          }
+        }
+      }
+    },
+    "Adult profiles manage subscriptions and every profile on the management page in Settings.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile dorosłych zarządzają subskrypcjami i wszystkimi profilami na stronie zarządzania z Ustawień."
+          }
+        }
+      }
+    },
+    "Allow local network access for OpenTubeX in Settings to manage subscriptions from a computer.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zezwól OpenTubeX na dostęp do sieci lokalnej w Ustawieniach, aby zarządzać subskrypcjami z komputera."
+          }
+        }
+      }
+    },
+    "Applies to every profile on this Apple TV. When off, the player stays on the last frame.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dotyczy wszystkich profili na tym Apple TV. Po wyłączeniu odtwarzacz zostaje na ostatniej klatce."
+          }
+        }
+      }
+    },
+    "Ask an adult to add channels to this profile.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poproś dorosłego o dodanie kanałów do tego profilu."
+          }
+        }
+      }
+    },
+    "Auto": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatycznie"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wróć"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj"
+          }
+        }
+      }
+    },
+    "Change PIN": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmień PIN"
+          }
+        }
+      }
+    },
+    "Channels": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanały"
+          }
+        }
+      }
+    },
+    "Child profile": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil dziecka"
+          }
+        }
+      }
+    },
+    "Choose a 4-digit PIN for %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz 4-cyfrowy PIN dla profilu %@"
+          }
+        }
+      }
+    },
+    "Clear history": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść historię"
+          }
+        }
+      }
+    },
+    "Clear the whole watch history?": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyścić całą historię oglądania?"
+          }
+        }
+      }
+    },
+    "Close the video when it ends": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknij film po zakończeniu"
+          }
+        }
+      }
+    },
+    "Connect the Apple TV to your home network to manage subscriptions from a computer.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Połącz Apple TV z siecią domową, aby zarządzać subskrypcjami z komputera."
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń"
+          }
+        }
+      }
+    },
+    "Enter the PIN for %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz PIN profilu %@"
+          }
+        }
+      }
+    },
+    "Enter the new PIN again": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz nowy PIN jeszcze raz"
+          }
+        }
+      }
+    },
+    "Find channels in Search, or connect the Apple TV to your network to import subscriptions from a computer.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Znajdź kanały w wyszukiwarce albo połącz Apple TV z siecią, aby zaimportować subskrypcje z komputera."
+          }
+        }
+      }
+    },
+    "Go to channel": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź do kanału"
+          }
+        }
+      }
+    },
+    "History": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historia"
+          }
+        }
+      }
+    },
+    "Import them at %@.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaimportuj je pod adresem %@."
+          }
+        }
+      }
+    },
+    "LIVE": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NA ŻYWO"
+          }
+        }
+      }
+    },
+    "Loading profiles…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wczytywanie profili…"
+          }
+        }
+      }
+    },
+    "Loading video…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wczytywanie filmu…"
+          }
+        }
+      }
+    },
+    "Manage subscriptions": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zarządzaj subskrypcjami"
+          }
+        }
+      }
+    },
+    "Network storage": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dysk sieciowy"
+          }
+        }
+      }
+    },
+    "No profiles yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma jeszcze profili"
+          }
+        }
+      }
+    },
+    "No subscriptions yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie masz jeszcze subskrypcji"
+          }
+        }
+      }
+    },
+    "Nothing is sent to Google with an account: OpenTubeX loads videos anonymously, and your subscriptions and history stay on this Apple TV.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic nie jest wysyłane do Google z kontem: OpenTubeX wczytuje filmy anonimowo, a subskrypcje i historia zostają na tym Apple TV."
+          }
+        }
+      }
+    },
+    "Nothing watched yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic jeszcze nie obejrzano"
+          }
+        }
+      }
+    },
+    "Off: profiles and subscriptions stay on this Apple TV": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyłączony: profile i subskrypcje zostają na tym Apple TV"
+          }
+        }
+      }
+    },
+    "Open %@ in a browser on your computer or phone to connect the network folder with your profiles, or to add a profile.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz %@ w przeglądarce na komputerze lub telefonie, aby podłączyć folder sieciowy z profilami albo dodać profil."
+          }
+        }
+      }
+    },
+    "Open %@ in a browser on your computer or phone to import your subscriptions, or find channels in Search.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz %@ w przeglądarce na komputerze lub telefonie, aby zaimportować subskrypcje, albo znajdź kanały w wyszukiwarce."
+          }
+        }
+      }
+    },
+    "Open this address in a browser on a computer or phone on the same network. There you can import subscriptions from YouTube, OpenTubeX, FreeTube or NewPipe, add channels by link and remove them.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz ten adres w przeglądarce na komputerze lub telefonie w tej samej sieci. Możesz tam zaimportować subskrypcje z YouTube, OpenTubeX, FreeTube lub NewPipe, dodawać kanały z linków i je usuwać."
+          }
+        }
+      }
+    },
+    "Playback": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odtwarzanie"
+          }
+        }
+      }
+    },
+    "QR code for %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod QR adresu %@"
+          }
+        }
+      }
+    },
+    "Quality": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jakość"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odśwież"
+          }
+        }
+      }
+    },
+    "Refreshing %lld channels…": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Refreshing %lld channel…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Refreshing %lld channels…"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odświeżanie %lld kanałów…"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odświeżanie %lld kanałów…"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odświeżanie %lld kanału…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Odświeżanie %lld kanału…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Remove from history": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń z historii"
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szukaj"
+          }
+        }
+      }
+    },
+    "Search YouTube": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szukaj w YouTube"
+          }
+        }
+      }
+    },
+    "Search failed": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyszukiwanie nie powiodło się"
+          }
+        }
+      }
+    },
+    "Search for": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szukaj"
+          }
+        }
+      }
+    },
+    "Search my channels": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szukaj w moich kanałach"
+          }
+        }
+      }
+    },
+    "Searching only this profile's channels": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyszukiwanie tylko w kanałach tego profilu"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustawienia"
+          }
+        }
+      }
+    },
+    "Starting…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uruchamianie…"
+          }
+        }
+      }
+    },
+    "Subscribe": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subskrybuj"
+          }
+        }
+      }
+    },
+    "Subscriptions": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subskrypcje"
+          }
+        }
+      }
+    },
+    "Switch profile": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmień profil"
+          }
+        }
+      }
+    },
+    "Synced %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zsynchronizowano %@"
+          }
+        }
+      }
+    },
+    "Syncing…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronizacja…"
+          }
+        }
+      }
+    },
+    "The PINs didn't match. Try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN-y się nie zgadzają. Spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "The feed couldn't be loaded": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wczytać feedu"
+          }
+        }
+      }
+    },
+    "The subscription page couldn't start.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się uruchomić strony subskrypcji."
+          }
+        }
+      }
+    },
+    "This channel couldn't be loaded": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wczytać kanału"
+          }
+        }
+      }
+    },
+    "This channel isn't available in this profile": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten kanał nie jest dostępny w tym profilu"
+          }
+        }
+      }
+    },
+    "This link doesn't lead to a YouTube channel.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten link nie prowadzi do kanału YouTube."
+          }
+        }
+      }
+    },
+    "This profile shows only the channels an adult added to its subscriptions.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten profil pokazuje tylko kanały, które dorosły dodał do jego subskrypcji."
+          }
+        }
+      }
+    },
+    "This video can't be played": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można odtworzyć tego filmu"
+          }
+        }
+      }
+    },
+    "This video isn't from a channel in this profile's subscriptions.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten film nie pochodzi z kanału w subskrypcjach tego profilu."
+          }
+        }
+      }
+    },
+    "Too many wrong attempts. Try again %@.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Za dużo błędnych prób. Spróbuj ponownie %@."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spróbuj ponownie"
+          }
+        }
+      }
+    },
+    "Unavailable: using this Apple TV's copy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niedostępny: używana jest kopia z tego Apple TV"
+          }
+        }
+      }
+    },
+    "Unsubscribe": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj subskrypcję"
+          }
+        }
+      }
+    },
+    "Videos": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filmy"
+          }
+        }
+      }
+    },
+    "Videos in history": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filmy w historii"
+          }
+        }
+      }
+    },
+    "Videos you play appear here, so you can continue where you left off.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odtwarzane filmy pojawiają się tutaj, więc możesz wrócić tam, gdzie skończyłeś."
+          }
+        }
+      }
+    },
+    "Watched %lld percent": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obejrzano %lld procent"
+          }
+        }
+      }
+    },
+    "Who's watching?": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kto ogląda?"
+          }
+        }
+      }
+    },
+    "Wrong PIN. %lld attempts left.": {
+      "localizations": {
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zły PIN. Została %lld próba."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zły PIN. Zostały %lld próby."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zły PIN. Zostało %lld prób."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zły PIN. Zostało %lld próby."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wrong PIN. %lld attempt left."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wrong PIN. %lld attempts left."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "YouTube didn't return any streams this player can play.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube nie zwrócił strumieni, które ten odtwarzacz potrafi odtworzyć."
+          }
+        }
+      }
+    },
+    "YouTube returned an error (HTTP %lld).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube zwrócił błąd (HTTP %lld)."
+          }
+        }
+      }
+    },
+    "just now": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "przed chwilą"
+          }
+        }
+      }
+    },
+    "updated %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zaktualizowano %@"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

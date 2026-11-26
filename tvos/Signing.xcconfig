@@ -1,0 +1,7 @@
+// Signing settings for running OpenTubeX TV on your own Apple TV.
+// Put your team in Local.xcconfig (Git ignores it) instead of choosing it in Xcode, which would write it into the project:
+//
+//     DEVELOPMENT_TEAM = ABCDE12345
+//
+// Find your team ID in Xcode › Settings › Accounts, or at developer.apple.com › Membership.
+#include? "Local.xcconfig"

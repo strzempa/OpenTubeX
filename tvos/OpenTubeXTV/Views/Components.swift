@@ -1,0 +1,269 @@
+import SwiftUI
+
+/// Opens the full-screen player from any screen.
+@MainActor
+final class PlaybackRouter: ObservableObject {
+    @Published var playing: Video?
+}
+
+struct VideoGrid: View {
+    let videos: [Video]
+    var onReachEnd: (() -> Void)? = nil
+
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 48, alignment: .top), count: 4)
+
+    var body: some View {
+        LazyVGrid(columns: columns, alignment: .leading, spacing: 60) {
+            ForEach(videos) { video in
+                VideoCard(video: video)
+                    .onAppear {
+                        if video.id == videos.last?.id { onReachEnd?() }
+                    }
+            }
+        }
+        .padding(.horizontal, 10)
+    }
+}
+
+struct VideoCard: View {
+    let video: Video
+    @EnvironmentObject private var library: LibraryStore
+    @EnvironmentObject private var router: PlaybackRouter
+    @Environment(\.navigateToChannel) private var navigateToChannel
+    @Environment(\.permissions) private var permissions
+
+    var body: some View {
+        let entry = library.historyEntry(for: video.id)
+        Button {
+            router.playing = entry.map { merged(video, with: $0.video) } ?? video
+        } label: {
+            VStack(alignment: .leading, spacing: 0) {
+                Thumbnail(video: video, progress: entry?.isFinished == true ? 1 : entry?.progress)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(video.title)
+                        .font(.callout.weight(.semibold))
+                        .lineLimit(2, reservesSpace: true)
+                    Text(subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                .padding(16)
+            }
+        }
+        .buttonStyle(.card)
+        .contextMenu {
+            if let channelId = video.channelId, permissions.allows(channelId: channelId, subscribed: library.subscribedIds) {
+                Button {
+                    navigateToChannel(Channel(id: channelId, name: video.channelName ?? ""))
+                } label: {
+                    Label("Go to channel", systemImage: "person.crop.square")
+                }
+            }
+            if entry != nil {
+                Button(role: .destructive) {
+                    library.removeFromHistory(video.id)
+                } label: {
+                    Label("Remove from history", systemImage: "trash")
+                }
+            }
+        }
+    }
+
+    private var subtitle: String {
+        var parts: [String] = []
+        if let channel = video.channelName, !channel.isEmpty { parts.append(channel) }
+        if let published = video.published {
+            parts.append(Formatting.relative(published))
+        } else if let text = video.publishedText {
+            parts.append(text)
+        }
+        if parts.isEmpty, let views = video.viewCountText { parts.append(views) }
+        return parts.joined(separator: " · ")
+    }
+
+    /// Fills in details the list item lacks from the history entry, such as the duration.
+    private func merged(_ video: Video, with stored: Video) -> Video {
+        var result = video
+        result.duration = video.duration ?? stored.duration
+        result.channelId = video.channelId ?? stored.channelId
+        result.channelName = video.channelName ?? stored.channelName
+        return result
+    }
+}
+
+struct Thumbnail: View {
+    let video: Video
+    var progress: Double?
+    @State private var useFallback = false
+
+    var body: some View {
+        Color.clear
+        .aspectRatio(16 / 9, contentMode: .fit)
+        .overlay {
+            AsyncImage(url: useFallback ? video.fallbackThumbnail : video.thumbnail) { phase in
+                switch phase {
+                case .success(let image):
+                    image.resizable().scaledToFill()
+                case .failure:
+                    Rectangle().fill(.quaternary)
+                        .onAppear { if !useFallback { useFallback = true } }
+                default:
+                    Rectangle().fill(.quaternary)
+                }
+            }
+        }
+        .clipped()
+        .overlay(alignment: .bottomTrailing) {
+            if video.isLive {
+                Badge(text: String(localized: "LIVE"), color: .red)
+            } else if let duration = video.duration {
+                Badge(text: Formatting.duration(duration), color: .black.opacity(0.8))
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if let progress, progress > 0 {
+                GeometryReader { geometry in
+                    ZStack(alignment: .leading) {
+                        Rectangle().fill(.white.opacity(0.35))
+                        Rectangle().fill(.red).frame(width: geometry.size.width * progress)
+                    }
+                }
+                .frame(height: 6)
+                .accessibilityLabel(Text("Watched \(Int(progress * 100)) percent"))
+            }
+        }
+    }
+}
+
+private struct Badge: View {
+    let text: String
+    let color: Color
+
+    var body: some View {
+        Text(text)
+            .font(.caption2.weight(.bold).monospacedDigit())
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(color, in: RoundedRectangle(cornerRadius: 6))
+            .foregroundStyle(.white)
+            .padding(10)
+    }
+}
+
+struct ChannelAvatar: View {
+    let channel: Channel
+    var size: CGFloat = 160
+
+    var body: some View {
+        Group {
+            if let thumbnail = channel.thumbnail {
+                AsyncImage(url: thumbnail) { image in
+                    image.resizable().scaledToFill()
+                } placeholder: {
+                    initials
+                }
+            } else {
+                initials
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(Circle())
+        .accessibilityHidden(true)
+    }
+
+    private var initials: some View {
+        ZStack {
+            // A stable hue per channel: String.hashValue changes between launches.
+            Circle().fill(Color(hue: Double(channel.id.unicodeScalars.reduce(0) { ($0 * 31 + Int($1.value)) % 360 }) / 360,
+                                saturation: 0.45, brightness: 0.55))
+            Text(String(channel.name.first ?? "?").uppercased())
+                .font(.system(size: size * 0.42, weight: .bold))
+                .foregroundStyle(.white)
+        }
+    }
+}
+
+struct ChannelCard: View {
+    let channel: Channel
+
+    var body: some View {
+        NavigationLink(value: channel) {
+            VStack(spacing: 16) {
+                ChannelAvatar(channel: channel)
+                Text(channel.name)
+                    .font(.callout)
+                    .lineLimit(2, reservesSpace: true)
+                    .multilineTextAlignment(.center)
+            }
+            .frame(width: 220)
+            .padding(.vertical, 24)
+            .padding(.horizontal, 12)
+        }
+        // The card style lifts and highlights the focused channel; the borderless style only does that for system images.
+        .buttonStyle(.card)
+    }
+}
+
+/// An empty or error state with an optional action.
+struct MessageView: View {
+    let systemImage: String
+    let title: LocalizedStringKey
+    var message: String? = nil
+    var actionTitle: LocalizedStringKey? = nil
+    var actionImage = "arrow.clockwise"
+    var action: (() -> Void)? = nil
+
+    var body: some View {
+        VStack(spacing: 24) {
+            Image(systemName: systemImage)
+                .font(.system(size: 72))
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            Text(title).font(.title3)
+            if let message {
+                Text(message)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 1100)
+            }
+            if let actionTitle, let action {
+                Button(action: action) {
+                    Label(actionTitle, systemImage: actionImage)
+                }
+                .padding(.top, 10)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(80)
+    }
+}
+
+// MARK: - Channel navigation from context menus
+
+private struct NavigateToChannelKey: EnvironmentKey {
+    static let defaultValue: (Channel) -> Void = { _ in }
+}
+
+extension EnvironmentValues {
+    var navigateToChannel: (Channel) -> Void {
+        get { self[NavigateToChannelKey.self] }
+        set { self[NavigateToChannelKey.self] = newValue }
+    }
+}
+
+/// A navigation stack whose video context menus can open channel pages.
+struct ChannelNavigationStack<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+    @State private var path = NavigationPath()
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            content()
+                .navigationDestination(for: Channel.self) { channel in
+                    ChannelView(channel: channel)
+                }
+        }
+        .environment(\.navigateToChannel) { channel in path.append(channel) }
+    }
+}

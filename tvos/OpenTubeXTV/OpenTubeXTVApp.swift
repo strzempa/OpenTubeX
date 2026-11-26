@@ -1,0 +1,128 @@
+import SwiftUI
+
+@main
+struct OpenTubeXTVApp: App {
+    @StateObject private var app = AppModel()
+    @StateObject private var router = PlaybackRouter()
+    @StateObject private var server = LibraryServer()
+    @StateObject private var storage = StorageSync()
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(app)
+                .environmentObject(router)
+                .environmentObject(server)
+                .environmentObject(storage)
+                .task {
+                    storage.attach(app)
+                    server.start(app: app, storage: storage)
+                    storage.sync()
+                }
+                .onChange(of: scenePhase) { _, phase in
+                    switch phase {
+                    case .active:
+                        server.start(app: app, storage: storage)
+                        app.didBecomeActive()
+                        storage.sync()
+                    case .background:
+                        router.playing = nil
+                        app.didEnterBackground()
+                        Task { await storage.pushNow() }
+                        server.stop()
+                    default:
+                        break
+                    }
+                }
+        }
+    }
+}
+
+struct RootView: View {
+    @EnvironmentObject private var app: AppModel
+
+    var body: some View {
+        Group {
+            if let profile = app.current {
+                ProfileHome(profile: profile, library: app.library(for: profile.id), feed: app.feed(for: profile.id))
+                    .id(profile.id)
+            } else {
+                ProfilePickerView(profiles: app.profiles)
+            }
+        }
+        #if DEBUG
+        // `-profile <name>` opens a profile at launch instead of the default one, for testing without the remote.
+        .task {
+            if let name = UserDefaults.standard.string(forKey: "profile"),
+               let profile = app.profiles.profiles.first(where: { $0.name == name }), app.current != profile {
+                app.enter(profile)
+            }
+        }
+        #endif
+    }
+}
+
+/// The tabs of one profile.
+struct ProfileHome: View {
+    let profile: Profile
+    @ObservedObject var library: LibraryStore
+    @ObservedObject var feed: FeedModel
+    @EnvironmentObject private var router: PlaybackRouter
+    #if DEBUG
+    // `-tab settings` opens a tab at launch, for screenshots without the remote.
+    @State private var tab = UserDefaults.standard.string(forKey: "tab") ?? "feed"
+    #else
+    @State private var tab = "feed"
+    #endif
+
+    var body: some View {
+        TabView(selection: $tab) {
+            ChannelNavigationStack { FeedView() }
+                .tabItem { Label("Subscriptions", systemImage: "play.square.stack") }
+                .tag("feed")
+            ChannelNavigationStack { SearchView(permissions: profile.permissions) }
+                .tabItem { Label("Search", systemImage: "magnifyingglass") }
+                .tag("search")
+            ChannelNavigationStack { ChannelsView() }
+                .tabItem { Label("Channels", systemImage: "person.2") }
+                .tag("channels")
+            ChannelNavigationStack { HistoryView() }
+                .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
+                .tag("history")
+            if profile.permissions.opensSettings {
+                SettingsView()
+                    .tabItem { Label("Settings", systemImage: "gearshape") }
+                    .tag("settings")
+            }
+            ProfileTab(profile: profile)
+                .tabItem { Label(profile.name, systemImage: profile.kind == .child ? "figure.child.circle" : "person.crop.circle") }
+                .tag("profile")
+        }
+        .fullScreenCover(item: $router.playing) { video in
+            PlayerView(video: video, library: library, permissions: profile.permissions)
+        }
+        .environmentObject(library)
+        .environmentObject(feed)
+        .environment(\.permissions, profile.permissions)
+        #if DEBUG
+        // `-autoplay <video ID>` opens the player at launch, for testing playback without the remote.
+        .task {
+            if let id = UserDefaults.standard.string(forKey: "autoplay"), !id.isEmpty, router.playing == nil {
+                router.playing = Video(id: id, title: "")
+            }
+        }
+        #endif
+    }
+}
+
+private struct PermissionsKey: EnvironmentKey {
+    static let defaultValue = Permissions(kind: .child)
+}
+
+extension EnvironmentValues {
+    var permissions: Permissions {
+        get { self[PermissionsKey.self] }
+        set { self[PermissionsKey.self] = newValue }
+    }
+}

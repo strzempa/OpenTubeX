@@ -1,0 +1,135 @@
+import XCTest
+@testable import OpenTubeXTV
+
+@MainActor
+final class ProfileTests: XCTestCase {
+    private func makeApp() -> AppModel {
+        AppModel(defaults: UserDefaults(suiteName: "ProfileTests-\(UUID())")!)
+    }
+
+    private func request(_ method: String, _ path: String, query: [String: String] = [:], host: String = "192.168.1.20:8080",
+                         headers: [String: String] = ["X-OpenTubeX-TV": "1"], body: String = "") -> HTTPRequest {
+        var all = ["host": host]
+        for (name, value) in headers { all[name.lowercased()] = value }
+        return HTTPRequest(method: method, path: path, query: query, headers: all, body: Data(body.utf8))
+    }
+
+    func testNoBuiltInProfiles() {
+        XCTAssertEqual(makeApp().profiles.profiles, [])
+    }
+
+    func testChildProfileOpensByDefault() {
+        let defaults = UserDefaults(suiteName: "Default-\(UUID())")!
+        let setup = AppModel(defaults: defaults)
+        setup.profiles.add(name: "Home", kind: .adult)
+        setup.profiles.add(name: "Kid", kind: .child)
+
+        // A new launch opens the child profile right away.
+        let app = AppModel(defaults: defaults)
+        XCTAssertEqual(app.current?.id, "Kid")
+
+        // Switching profiles shows the picker, even after profiles reload from network storage.
+        app.switchProfile()
+        app.profilesChanged()
+        XCTAssertNil(app.current)
+        XCTAssertTrue(app.isChoosingProfile)
+
+        // With two child profiles it isn't clear whose turn it is, so the picker shows.
+        app.profiles.add(name: "Kid2", kind: .child)
+        XCTAssertNil(AppModel(defaults: defaults).current)
+    }
+
+    func testChildOnlyWatchesSubscribedChannels() {
+        let child = Permissions(kind: .child)
+        XCTAssertTrue(child.allows(channelId: "UCa", subscribed: ["UCa"]))
+        XCTAssertFalse(child.allows(channelId: "UCb", subscribed: ["UCa"]))
+        XCTAssertFalse(child.allows(channelId: nil, subscribed: ["UCa"]))
+        XCTAssertFalse(child.searchesAllOfYouTube || child.managesSubscriptions || child.opensSettings)
+        XCTAssertTrue(Permissions(kind: .adult).allows(channelId: nil, subscribed: []))
+    }
+
+    func testNamesAreFolderNames() {
+        let store = makeApp().profiles
+        XCTAssertEqual(store.add(name: "  Kid/1:  ", kind: .child)?.id, "Kid1")
+        XCTAssertNil(store.add(name: "kid1", kind: .adult), "Names differing only in case would share a folder")
+        XCTAssertNil(store.add(name: ".hidden", kind: .adult))
+        XCTAssertNil(store.add(name: "///", kind: .adult))
+    }
+
+    func testPinLocksOutAfterRepeatedFailures() {
+        var clock = Date(timeIntervalSince1970: 0)
+        let store = ProfileStore(defaults: UserDefaults(suiteName: "Pin-\(UUID())")!, now: { clock })
+        let adult = store.add(name: "Home", kind: .adult)!
+        let child = store.add(name: "Kid", kind: .child)!
+        store.setPin("1234", for: child.id)
+        XCTAssertFalse(store.hasPin(child.id), "Child profiles have no PIN")
+        store.setPin("12a4", for: adult.id)
+        XCTAssertFalse(store.isProtected)
+        store.setPin("1234", for: adult.id)
+        XCTAssertTrue(store.isProtected)
+
+        XCTAssertEqual(store.verify("1234", for: adult.id), .accepted)
+        for left in stride(from: 4, through: 1, by: -1) {
+            XCTAssertEqual(store.verify("0000", for: adult.id), .rejected(attemptsLeft: left))
+        }
+        guard case .locked = store.verify("0000", for: adult.id) else { return XCTFail("Expected a lockout") }
+        // Even the right PIN is refused until the lockout ends.
+        guard case .locked = store.verifyAnyAdult("1234") else { return XCTFail("Expected a lockout") }
+        clock += ProfileStore.lockoutDuration + 1
+        XCTAssertEqual(store.verifyAnyAdult("1234"), .accepted)
+    }
+
+    func testRenameMovesDataAndPin() {
+        let app = makeApp()
+        let adult = app.profiles.add(name: "Home", kind: .adult)!
+        app.profiles.setPin("1234", for: adult.id)
+        app.library(for: adult.id).subscribe(Channel(id: "UCaaaaaaaaaaaaaaaaaaaaaa", name: "A"))
+        app.renameProfile(adult.id, to: "House")
+        XCTAssertEqual(app.profiles.profiles.map(\.id), ["House"])
+        XCTAssertTrue(app.profiles.hasPin("House"))
+        XCTAssertEqual(app.library(for: "House").subscriptions.map(\.id), ["UCaaaaaaaaaaaaaaaaaaaaaa"])
+        XCTAssertEqual(app.library(for: "Home").subscriptions, [])
+    }
+
+    func testRemovingAProfileErasesItsData() {
+        let app = makeApp()
+        let child = app.profiles.add(name: "Kid", kind: .child)!
+        app.library(for: child.id).subscribe(Channel(id: "UCaaaaaaaaaaaaaaaaaaaaaa", name: "A"))
+        app.removeProfile(child.id)
+        XCTAssertEqual(app.profiles.profiles, [])
+        XCTAssertEqual(app.library(for: child.id).subscriptions, [])
+    }
+
+    func testServerGuards() async {
+        let app = makeApp()
+        let server = LibraryServer()
+        server.use(app)
+        let child = app.profiles.add(name: "Kid", kind: .child)!
+        let adult = app.profiles.add(name: "Home", kind: .adult)!
+
+        // DNS rebinding: a page on another name pointing at the TV's address.
+        let rebinding = await server.handle(request("GET", "/api/profiles", host: "evil.example:8080"))
+        XCTAssertEqual(rebinding.status, 403)
+        // Cross-site requests can't add the custom header.
+        let csrf = await server.handle(request("POST", "/api/remove", query: ["profile": child.id], headers: [:], body: "{\"ids\":[]}"))
+        XCTAssertEqual(csrf.status, 403)
+        let page = await server.handle(request("GET", "/", headers: [:]))
+        XCTAssertEqual(page.status, 200)
+
+        // Without a PIN set, the page works right away, so the first adult can set one up.
+        let open = await server.handle(request("GET", "/api/subscriptions", query: ["profile": child.id]))
+        XCTAssertEqual(open.status, 200)
+
+        app.profiles.setPin("4321", for: adult.id)
+        let locked = await server.handle(request("GET", "/api/subscriptions", query: ["profile": child.id]))
+        XCTAssertEqual(locked.status, 401)
+        let status = await server.handle(request("GET", "/api/status"))
+        XCTAssertEqual(status.status, 200)
+        let unlocked = await server.handle(request("POST", "/api/import", query: ["profile": child.id, "mode": "merge"],
+                                                   headers: ["X-OpenTubeX-TV": "1", "X-OpenTubeX-PIN": "4321"],
+                                                   body: "UCaaaaaaaaaaaaaaaaaaaaaa"))
+        XCTAssertEqual(unlocked.status, 200)
+        XCTAssertEqual(app.library(for: child.id).subscriptions.map(\.id), ["UCaaaaaaaaaaaaaaaaaaaaaa"])
+        XCTAssertEqual(app.library(for: adult.id).subscriptions, [])
+    }
+}
