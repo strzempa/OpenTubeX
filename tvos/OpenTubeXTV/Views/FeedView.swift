@@ -22,7 +22,13 @@ struct FeedView: View {
                     MessageView(systemImage: "wifi.exclamationmark", title: "The feed couldn't be loaded",
                                 actionTitle: "Try again") { feed.refresh(library) }
                 } else {
-                    VideoGrid(videos: feed.videos)
+                    let (favorites, others) = sections
+                    if !favorites.isEmpty {
+                        sectionTitle("Favorites", systemImage: "star.fill")
+                        VideoGrid(videos: favorites)
+                        sectionTitle("All subscriptions", systemImage: nil)
+                    }
+                    VideoGrid(videos: others)
                 }
             }
             .padding(.vertical, 40)
@@ -30,6 +36,32 @@ struct FeedView: View {
         .task {
             if feed.isStale { feed.refresh(library) }
         }
+    }
+
+    /// How many of the newest videos from favorite channels show above the rest.
+    static let favoriteVideos = 8
+
+    /// The newest videos of favorite channels first; everything else, older favorites included, below.
+    private var sections: (favorites: [Video], others: [Video]) {
+        let visible = permissions.seesShorts ? feed.videos : feed.videos.filter { $0.isShort != true }
+        let favoriteIds = Set(library.favorites)
+        guard !favoriteIds.isEmpty else { return ([], visible) }
+        let favorites = Array(visible.filter { $0.channelId.map(favoriteIds.contains) ?? false }.prefix(Self.favoriteVideos))
+        let shown = Set(favorites.map(\.id))
+        return (favorites, visible.filter { !shown.contains($0.id) })
+    }
+
+    private func sectionTitle(_ title: LocalizedStringKey, systemImage: String?) -> some View {
+        Group {
+            if let systemImage {
+                Label(title, systemImage: systemImage)
+            } else {
+                Text(title)
+            }
+        }
+        .font(.headline)
+        .foregroundStyle(.secondary)
+        .padding(.horizontal, 10)
     }
 
     private var header: some View {

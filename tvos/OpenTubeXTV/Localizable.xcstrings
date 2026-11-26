@@ -147,6 +147,16 @@
         }
       }
     },
+    "All subscriptions": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie subskrypcje"
+          }
+        }
+      }
+    },
     "Allow local network access for OpenTubeX in Settings to manage subscriptions from a computer.": {
       "localizations": {
         "pl": {
