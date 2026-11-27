@@ -9,6 +9,17 @@ struct OpenTubeXTVApp: App {
     @StateObject private var helper = VideoHelper.shared
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        // Network storage keeps its SMB connection open, and the server often closes it while the app is in the
+        // background. libsmb2 then writes to a closed socket, and the default SIGPIPE would end the app without
+        // a crash report. Ignored, the write fails with EPIPE and the storage reconnects.
+        signal(SIGPIPE, SIG_IGN)
+        DiagnosticLog.shared.launched()
+        NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main) { _ in
+            DiagnosticLog.shared.log("Memory warning")
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -24,6 +35,7 @@ struct OpenTubeXTVApp: App {
                     await helper.check()
                 }
                 .onChange(of: scenePhase) { _, phase in
+                    DiagnosticLog.shared.phase(Self.name(of: phase))
                     switch phase {
                     case .active:
                         server.start(app: app, storage: storage)
@@ -32,12 +44,24 @@ struct OpenTubeXTVApp: App {
                     case .background:
                         router.playing = nil
                         app.didEnterBackground()
-                        Task { await storage.pushNow() }
+                        Task {
+                            await storage.pushNow()
+                            await storage.uploadLog()
+                        }
                         server.stop()
                     default:
                         break
                     }
                 }
+        }
+    }
+
+    private static func name(of phase: ScenePhase) -> String {
+        switch phase {
+        case .active: "active"
+        case .inactive: "inactive"
+        case .background: "background"
+        @unknown default: "unknown"
         }
     }
 }

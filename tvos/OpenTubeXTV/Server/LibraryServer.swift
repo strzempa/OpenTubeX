@@ -77,7 +77,8 @@ final class LibraryServer: ObservableObject {
                 guard let self, self.listener == nil, self.app != nil else { return }
                 self.startListener(port: port)
             }
-        case .failed:
+        case .failed(let error):
+            DiagnosticLog.shared.log("Management page on port \(port) failed: \(error)")
             listener?.cancel()
             listener = nil
             address = nil

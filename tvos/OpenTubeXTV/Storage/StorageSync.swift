@@ -114,7 +114,20 @@ final class StorageSync: ObservableObject {
             try await pull(from: folder, app: app)
             status = .synced(Date())
         } catch {
+            DiagnosticLog.shared.log("Network storage sync failed: \(error)")
             status = .failed(error.localizedDescription)
+        }
+        await uploadLog()
+    }
+
+    /// Copies the diagnostic log to network storage when it changed.
+    func uploadLog() async {
+        guard let folder, let data = await DiagnosticLog.shared.pendingUpload() else { return }
+        do {
+            try await folder.write(data, to: DiagnosticLog.remoteName)
+            DiagnosticLog.shared.uploaded(data)
+        } catch {
+            DiagnosticLog.shared.log("Copying this log to network storage failed: \(error)")
         }
     }
 
@@ -312,6 +325,7 @@ final class StorageSync: ObservableObject {
             try await push(to: folder, app: app)
             status = .synced(Date())
         } catch {
+            DiagnosticLog.shared.log("Sending changes to network storage failed: \(error)")
             status = .failed(error.localizedDescription)
         }
     }

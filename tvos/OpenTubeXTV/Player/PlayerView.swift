@@ -67,6 +67,7 @@ final class PlaybackModel: ObservableObject {
             state = .ready(player)
             player.play()
         } catch {
+            DiagnosticLog.shared.log("Video \(video.id) couldn't play: \(error)")
             state = .failed(error.localizedDescription)
         }
     }

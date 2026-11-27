@@ -75,6 +75,7 @@ final class VideoHelper: ObservableObject {
             try await YouTubeClient.shared.checkHelper(videoId: videoId)
             status = .working(Date())
         } catch {
+            DiagnosticLog.shared.log("Video helper check failed: \(error)")
             status = .failed(error.localizedDescription)
         }
     }
