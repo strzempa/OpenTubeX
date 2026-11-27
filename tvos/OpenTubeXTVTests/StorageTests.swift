@@ -188,6 +188,39 @@ final class StorageTests: XCTestCase {
 }
 
 @MainActor
+final class StartOverTests: XCTestCase {
+    /// A child's channel starts over once all its videos are watched; the reset must survive merging with the
+    /// watched copies on network storage, and the history keeps its order.
+    func testUnwatchedVideosWinOverWatchedCopiesOnTheStorage() {
+        let library = LibraryStore(profileId: "Kid", defaults: UserDefaults(suiteName: "StartOver-\(UUID())")!)
+        let channel = "UCaaaaaaaaaaaaaaaaaaaaaa"
+        let first = Video(id: "first000001", title: "1", channelId: channel)
+        let second = Video(id: "second00001", title: "2", channelId: channel)
+        let other = Video(id: "other000001", title: "3", channelId: "UCbbbbbbbbbbbbbbbbbbbbbb")
+        var watched = [second, first, other].enumerated().map { index, video in
+            var video = video
+            video.duration = 100
+            return HistoryEntry(video: video, position: 100, watchedAt: Date(timeIntervalSince1970: TimeInterval(3_000 - index * 60)))
+        }
+        library.applyRemote(subscriptions: [], history: watched)
+        watched = library.history
+        let uploads = [second, first]
+        XCTAssertTrue(PlaybackModel.allWatched(uploads) { library.historyEntry(for: $0.id)?.isFinished == true })
+        XCTAssertFalse(PlaybackModel.allWatched([]) { _ in true }, "A channel that listed nothing isn't watched")
+        let remote = watched
+
+        library.markUnwatched(Set(uploads.map(\.id)))
+        let merged = LibraryStore.mergedHistory(library.history, remote)
+
+        XCTAssertEqual(merged.map(\.id), remote.map(\.id))
+        XCTAssertEqual(merged.first { $0.id == first.id }?.isFinished, false)
+        XCTAssertEqual(merged.first { $0.id == second.id }?.isFinished, false)
+        XCTAssertEqual(merged.first { $0.id == other.id }?.isFinished, true)
+        XCTAssertFalse(PlaybackModel.allWatched(uploads) { library.historyEntry(for: $0.id)?.isFinished == true })
+    }
+}
+
+@MainActor
 final class FavoritesTests: XCTestCase {
     private let a = Channel(id: "UCaaaaaaaaaaaaaaaaaaaaaa", name: "A")
     private let b = Channel(id: "UCbbbbbbbbbbbbbbbbbbbbbb", name: "B")

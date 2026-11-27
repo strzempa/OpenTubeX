@@ -25,6 +25,7 @@ final class PlaybackModel: ObservableObject {
     private var player: AVPlayer?
     private var timeObserver: Any?
     private var endObserver: NSObjectProtocol?
+    private var channelUploads: [Video]?
 
     init(video: Video, library: LibraryStore, permissions: Permissions) {
         self.video = video
@@ -86,18 +87,42 @@ final class PlaybackModel: ObservableObject {
     /// or its newest unwatched one when this was the oldest. Nil without one.
     func nextVideo() async -> Video? {
         guard let channelId = video.channelId else { return nil }
-        var uploads = (try? InnerTubeParsing.videos(await YouTubeClient.shared.channelVideos(channelId: channelId)).items) ?? []
-        if uploads.isEmpty {
-            uploads = (try? await YouTubeClient.shared.channelFeed(channelId: channelId).videos) ?? []
-        }
-        let next = Self.next(after: video.id, in: uploads) { candidate in
-            !candidate.isLive && (permissions.seesShorts || candidate.isShort != true)
-                && library.historyEntry(for: candidate.id)?.isFinished != true
+        let next = Self.next(after: video.id, in: await uploads()) { candidate in
+            isPlayable(candidate) && library.historyEntry(for: candidate.id)?.isFinished != true
         }
         guard var next else { return nil }
         next.channelId = next.channelId ?? channelId
         next.channelName = next.channelName ?? video.channelName
         return next
+    }
+
+    /// Once every video the channel lists is watched to the end, marks them all unwatched, so a child's channel
+    /// starts over instead of running out: they come back to the top of Subscriptions and autoplay goes on.
+    func startChannelOverIfWatched() async {
+        let listed = await uploads().filter(isPlayable)
+        guard Self.allWatched(listed, isFinished: { library.historyEntry(for: $0.id)?.isFinished == true }) else { return }
+        library.markUnwatched(Set(listed.map(\.id)))
+        DiagnosticLog.shared.log("Marked \(listed.count) videos of channel \(video.channelId ?? "?") unwatched after all were watched")
+    }
+
+    nonisolated static func allWatched(_ videos: [Video], isFinished: (Video) -> Bool) -> Bool {
+        !videos.isEmpty && videos.allSatisfy(isFinished)
+    }
+
+    /// The channel's newest uploads, the list its page shows, or its feed when that fails. Loaded once per video.
+    private func uploads() async -> [Video] {
+        if let channelUploads { return channelUploads }
+        guard let channelId = video.channelId else { return [] }
+        var uploads = (try? InnerTubeParsing.videos(await YouTubeClient.shared.channelVideos(channelId: channelId)).items) ?? []
+        if uploads.isEmpty {
+            uploads = (try? await YouTubeClient.shared.channelFeed(channelId: channelId).videos) ?? []
+        }
+        if !uploads.isEmpty { channelUploads = uploads }
+        return uploads
+    }
+
+    private func isPlayable(_ video: Video) -> Bool {
+        !video.isLive && (permissions.seesShorts || video.isShort != true)
     }
 
     /// Uploads come newest first, so the next episode is the following one; past the end, the newest wins.
@@ -240,7 +265,9 @@ struct PlayerView: View {
 extension PlayerView {
     /// Plays the channel's next video when the profile wants that, else closes if set to.
     private func finish() async {
-        if app.profiles.profile(profileId)?.playsNextVideo == true, let next = await model.nextVideo() {
+        let profile = app.profiles.profile(profileId)
+        if profile?.kind == .child { await model.startChannelOverIfWatched() }
+        if profile?.playsNextVideo == true, let next = await model.nextVideo() {
             upNext = next
             try? await Task.sleep(for: .seconds(2))
             router.playing = next

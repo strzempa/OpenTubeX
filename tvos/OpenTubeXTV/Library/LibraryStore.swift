@@ -168,6 +168,18 @@ final class LibraryStore: ObservableObject {
         saveHistoryNow()
     }
 
+    /// Marks videos as not watched while keeping them in the history. Each entry's time moves a second later, so it
+    /// wins over the watched copy when histories from network storage merge, and the history keeps its order.
+    func markUnwatched(_ ids: Set<String>) {
+        var changed = false
+        for index in history.indices where ids.contains(history[index].id) && history[index].position > 0 {
+            history[index].position = 0
+            history[index].watchedAt += 1
+            changed = true
+        }
+        if changed { saveHistoryNow() }
+    }
+
     func clearHistory() {
         history = []
         rebuildHistoryIndex()
