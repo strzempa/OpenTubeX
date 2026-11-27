@@ -127,6 +127,7 @@ struct SearchView: View {
     let permissions: Permissions
     @StateObject private var model = SearchModel()
     @EnvironmentObject private var library: LibraryStore
+    @Environment(\.kidsLayout) private var kidsLayout
 
     private var scope: [Channel]? {
         permissions.searchesAllOfYouTube ? nil : library.subscriptions
@@ -155,7 +156,7 @@ struct SearchView: View {
                 } else if model.kind == .videos, !model.videos.isEmpty {
                     VideoGrid(videos: model.videos) { if scope == nil { model.loadMore() } }
                 } else if model.kind == .channels, !model.channels.isEmpty {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 30) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: ChannelCard.columns(kidsLayout: kidsLayout)), spacing: 30) {
                         ForEach(model.channels) { channel in
                             ChannelCard(channel: channel)
                                 .onAppear {

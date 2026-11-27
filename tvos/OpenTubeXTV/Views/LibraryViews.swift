@@ -5,6 +5,7 @@ struct ChannelsView: View {
     @EnvironmentObject private var library: LibraryStore
     @EnvironmentObject private var server: LibraryServer
     @Environment(\.permissions) private var permissions
+    @Environment(\.kidsLayout) private var kidsLayout
     @FocusState private var focusedChannel: String?
 
     var body: some View {
@@ -63,7 +64,7 @@ struct ChannelsView: View {
             .font(.headline)
             .foregroundStyle(.secondary)
             .padding(.horizontal, 10)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 6), spacing: 30) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: ChannelCard.columns(kidsLayout: kidsLayout)), spacing: 30) {
                 ForEach(channels) { channel in
                     ChannelCard(channel: channel)
                         .focused($focusedChannel, equals: focusPrefix + channel.id)

@@ -6,12 +6,48 @@ final class PlaybackRouter: ObservableObject {
     @Published var playing: Video?
 }
 
+/// Child profiles get bigger tiles and text, fewer to a row, and a thick border on the focused one,
+/// so a young child can see where they are and pick a video without reading much.
+struct KidsLayoutKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var kidsLayout: Bool {
+        get { self[KidsLayoutKey.self] }
+        set { self[KidsLayoutKey.self] = newValue }
+    }
+}
+
+/// A thick border around the focused card in the kids layout. Lives inside the card's label,
+/// so it follows the card's lift when focused.
+private struct FocusBorder: ViewModifier {
+    @Environment(\.kidsLayout) private var kidsLayout
+    @Environment(\.isFocused) private var isFocused
+    var cornerRadius: CGFloat = 12
+
+    func body(content: Content) -> some View {
+        content.overlay {
+            if kidsLayout && isFocused {
+                RoundedRectangle(cornerRadius: cornerRadius)
+                    .strokeBorder(.white, lineWidth: 10)
+            }
+        }
+    }
+}
+
 struct VideoGrid: View {
     let videos: [Video]
     var onReachEnd: (() -> Void)? = nil
     @Environment(\.permissions) private var permissions
+    @Environment(\.kidsLayout) private var kidsLayout
+    #if DEBUG
+    @FocusState private var focusedVideo: String?
+    #endif
 
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 48, alignment: .top), count: 4)
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: kidsLayout ? 64 : 48, alignment: .top), count: kidsLayout ? 3 : 4)
+    }
 
     /// Every list goes through here, so profiles that don't see Shorts never get one.
     private var shown: [Video] {
@@ -20,15 +56,27 @@ struct VideoGrid: View {
 
     var body: some View {
         let shown = shown
-        LazyVGrid(columns: columns, alignment: .leading, spacing: 60) {
+        LazyVGrid(columns: columns, alignment: .leading, spacing: kidsLayout ? 72 : 60) {
             ForEach(shown) { video in
                 VideoCard(video: video)
                     .onAppear {
                         if video.id == shown.last?.id { onReachEnd?() }
                     }
+                    #if DEBUG
+                    .focused($focusedVideo, equals: video.id)
+                    #endif
             }
         }
         .padding(.horizontal, 10)
+        #if DEBUG
+        // `-focusVideo <index>` focuses a video at launch, for screenshots without the remote.
+        .task {
+            let index = UserDefaults.standard.integer(forKey: "focusVideo")
+            guard index > 0 else { return }
+            try? await Task.sleep(for: .seconds(2))
+            if shown.indices.contains(index - 1) { focusedVideo = shown[index - 1].id }
+        }
+        #endif
     }
 }
 
@@ -38,6 +86,7 @@ struct VideoCard: View {
     @EnvironmentObject private var router: PlaybackRouter
     @Environment(\.navigateToChannel) private var navigateToChannel
     @Environment(\.permissions) private var permissions
+    @Environment(\.kidsLayout) private var kidsLayout
 
     var body: some View {
         let entry = library.historyEntry(for: video.id)
@@ -46,17 +95,18 @@ struct VideoCard: View {
         } label: {
             VStack(alignment: .leading, spacing: 0) {
                 Thumbnail(video: video, progress: entry?.isFinished == true ? 1 : entry?.progress)
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: kidsLayout ? 8 : 6) {
                     Text(video.title)
-                        .font(.callout.weight(.semibold))
+                        .font(kidsLayout ? .title3.weight(.bold) : .callout.weight(.semibold))
                         .lineLimit(2, reservesSpace: true)
                     Text(subtitle)
-                        .font(.caption)
+                        .font(kidsLayout ? .callout : .caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
-                .padding(16)
+                .padding(kidsLayout ? 22 : 16)
             }
+            .modifier(FocusBorder())
         }
         .buttonStyle(.card)
         .contextMenu {
@@ -80,6 +130,8 @@ struct VideoCard: View {
     private var subtitle: String {
         var parts: [String] = []
         if let channel = video.channelName, !channel.isEmpty { parts.append(channel) }
+        // Children recognize the channel; how long ago it came out means little to them.
+        if kidsLayout { return parts.joined() }
         if let published = video.published {
             parts.append(Formatting.relative(published))
         } else if let text = video.publishedText {
@@ -154,12 +206,13 @@ struct Thumbnail: View {
 private struct Badge: View {
     let text: String
     let color: Color
+    @Environment(\.kidsLayout) private var kidsLayout
 
     var body: some View {
         Text(text)
-            .font(.caption2.weight(.bold).monospacedDigit())
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
+            .font((kidsLayout ? Font.callout : .caption2).weight(.bold).monospacedDigit())
+            .padding(.horizontal, kidsLayout ? 12 : 8)
+            .padding(.vertical, kidsLayout ? 5 : 3)
             .background(color, in: RoundedRectangle(cornerRadius: 6))
             .foregroundStyle(.white)
             .padding(10)
@@ -202,12 +255,16 @@ struct ChannelAvatar: View {
 struct ChannelCard: View {
     let channel: Channel
     @EnvironmentObject private var library: LibraryStore
+    @Environment(\.kidsLayout) private var kidsLayout
+
+    /// How many channel cards fit in a row.
+    static func columns(kidsLayout: Bool) -> Int { kidsLayout ? 4 : 6 }
 
     var body: some View {
         let isFavorite = library.isFavorite(channel.id)
         NavigationLink(value: channel) {
             VStack(spacing: 16) {
-                ChannelAvatar(channel: channel)
+                ChannelAvatar(channel: channel, size: kidsLayout ? 220 : 160)
                     .overlay(alignment: .topTrailing) {
                         if isFavorite {
                             Image(systemName: "star.fill")
@@ -219,13 +276,14 @@ struct ChannelCard: View {
                         }
                     }
                 Text(channel.name)
-                    .font(.callout)
+                    .font(kidsLayout ? .title3.weight(.semibold) : .callout)
                     .lineLimit(2, reservesSpace: true)
                     .multilineTextAlignment(.center)
             }
-            .frame(width: 220)
+            .frame(width: kidsLayout ? 300 : 220)
             .padding(.vertical, 24)
             .padding(.horizontal, 12)
+            .modifier(FocusBorder())
         }
         // The card style lifts and highlights the focused channel; the borderless style only does that for system images.
         .buttonStyle(.card)

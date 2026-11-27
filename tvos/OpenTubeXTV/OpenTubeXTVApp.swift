@@ -108,6 +108,7 @@ struct ProfileHome: View {
         .environmentObject(library)
         .environmentObject(feed)
         .environment(\.permissions, profile.permissions)
+        .environment(\.kidsLayout, profile.kind == .child)
         #if DEBUG
         // `-autoplay <video ID>` opens the player at launch, for testing playback without the remote.
         .task {
