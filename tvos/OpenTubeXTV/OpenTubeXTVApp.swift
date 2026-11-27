@@ -80,7 +80,11 @@ struct ProfileHome: View {
     #endif
 
     var body: some View {
+        // The profile comes first, where it's easy to find, but the app opens on Subscriptions.
         TabView(selection: $tab) {
+            ProfileTab(profile: profile)
+                .tabItem { Label(profile.name, systemImage: profile.kind == .child ? "figure.child.circle" : "person.crop.circle") }
+                .tag("profile")
             ChannelNavigationStack { FeedView() }
                 .tabItem { Label("Subscriptions", systemImage: "play.square.stack") }
                 .tag("feed")
@@ -98,9 +102,6 @@ struct ProfileHome: View {
                     .tabItem { Label("Settings", systemImage: "gearshape") }
                     .tag("settings")
             }
-            ProfileTab(profile: profile)
-                .tabItem { Label(profile.name, systemImage: profile.kind == .child ? "figure.child.circle" : "person.crop.circle") }
-                .tag("profile")
         }
         .fullScreenCover(item: $router.playing) { video in
             PlayerView(video: video, library: library, permissions: profile.permissions)
