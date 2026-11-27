@@ -159,7 +159,7 @@ final class StorageSync: ObservableObject {
         for name in names {
             let settings = try await folder.read("\(name)/profile.json").flatMap { try? decoder.decode(ProfileFile.self, from: $0) }
             profiles.append(Profile(id: name, name: name, kind: settings?.kind ?? .child, avatar: settings?.avatar,
-                                    autoplayNext: settings?.autoplayNext))
+                                    autoplayNext: settings?.autoplayNext, watchedLast: settings?.watchedLast))
             if let pin = settings?.pin { pins[name] = pin }
             if let data = try await folder.read("\(name)/library.json"), let library = try? decoder.decode(LibraryFile.self, from: data) {
                 libraries[name] = library
@@ -258,7 +258,8 @@ final class StorageSync: ObservableObject {
     }
 
     private static func settings(of profile: Profile, pin: ProfileStore.StoredPin?) -> ProfileFile {
-        ProfileFile(kind: profile.kind, avatar: profile.avatar, pin: pin, autoplayNext: profile.autoplayNext)
+        ProfileFile(kind: profile.kind, avatar: profile.avatar, pin: pin, autoplayNext: profile.autoplayNext,
+                    watchedLast: profile.watchedLast)
     }
 
     // MARK: State of the last sync
@@ -339,11 +340,12 @@ struct ProfileFile: Codable, Equatable {
     var avatar: String?
     var pin: ProfileStore.StoredPin?
     var autoplayNext: Bool?
+    var watchedLast: Bool?
 
     static func == (lhs: ProfileFile, rhs: ProfileFile) -> Bool {
         // The version doesn't change what the file means.
         (lhs.kind ?? .child) == (rhs.kind ?? .child) && lhs.avatar == rhs.avatar && lhs.pin == rhs.pin
-            && lhs.autoplayNext == rhs.autoplayNext
+            && lhs.autoplayNext == rhs.autoplayNext && lhs.watchedLast == rhs.watchedLast
     }
 }
 

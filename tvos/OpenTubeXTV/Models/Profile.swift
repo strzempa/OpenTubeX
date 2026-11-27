@@ -17,11 +17,16 @@ struct Profile: Codable, Hashable, Identifiable {
     var avatar: String?
     /// Whether the channel's next video starts when one ends; nil uses the default for the kind.
     var autoplayNext: Bool?
+    /// Whether videos watched to the end move to the end of Subscriptions; nil uses the default, on.
+    var watchedLast: Bool?
 
     var permissions: Permissions { Permissions(kind: kind) }
 
     /// On for children by default, so an episode leads to the next one without asking an adult for help.
     var playsNextVideo: Bool { autoplayNext ?? (kind == .child) }
+
+    /// On by default, so what's left to watch comes first.
+    var movesWatchedLast: Bool { watchedLast ?? true }
 }
 
 struct Permissions: Equatable {
@@ -99,6 +104,12 @@ final class ProfileStore: ObservableObject {
     func setAutoplayNext(_ value: Bool?, for id: String) {
         guard let index = profiles.firstIndex(where: { $0.id == id }), profiles[index].autoplayNext != value else { return }
         profiles[index].autoplayNext = value
+        saveProfiles()
+    }
+
+    func setWatchedLast(_ value: Bool?, for id: String) {
+        guard let index = profiles.firstIndex(where: { $0.id == id }), profiles[index].watchedLast != value else { return }
+        profiles[index].watchedLast = value
         saveProfiles()
     }
 

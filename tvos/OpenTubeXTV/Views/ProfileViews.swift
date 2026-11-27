@@ -229,6 +229,7 @@ struct ProfileTab: View {
     @EnvironmentObject private var app: AppModel
     @State private var changingPin: PinRequest?
     @State private var autoplayNext = false
+    @State private var watchedLast = true
 
     var body: some View {
         VStack(spacing: 40) {
@@ -262,6 +263,16 @@ struct ProfileTab: View {
                 .frame(maxWidth: 900)
                 .onAppear { autoplayNext = app.profiles.profile(profile.id)?.playsNextVideo ?? false }
                 .onChange(of: autoplayNext) { _, value in app.profiles.setAutoplayNext(value, for: profile.id) }
+                Toggle(isOn: $watchedLast) {
+                    Label("Move watched videos to the end of Subscriptions", systemImage: "arrow.down.to.line")
+                }
+                .frame(maxWidth: 900)
+                .onAppear { watchedLast = app.profiles.profile(profile.id)?.movesWatchedLast ?? true }
+                .onChange(of: watchedLast) { _, value in
+                    app.profiles.setWatchedLast(value, for: profile.id)
+                    // Updates the current profile, which Subscriptions reads.
+                    app.profilesChanged()
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

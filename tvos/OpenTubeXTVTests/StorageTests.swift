@@ -75,7 +75,7 @@ final class StorageTests: XCTestCase {
     func testFoldersAreProfiles() async throws {
         let folder = MemoryFolder()
         let pin = ProfileStore.StoredPin(salt: "s", hash: "h")
-        await folder.set("Home/profile.json", Data(#"{"kind":"adult","avatar":"🏠","pin":{"salt":"s","hash":"h"}}"#.utf8))
+        await folder.set("Home/profile.json", Data(#"{"kind":"adult","avatar":"🏠","pin":{"salt":"s","hash":"h"},"autoplayNext":true,"watchedLast":false}"#.utf8))
         await folder.set("Home/avatar.png", UIImage(systemName: "house")!.pngData()!)
         let remoteWatch = HistoryEntry(video: Video(id: "remote00001", title: "R"), position: 10, watchedAt: Date(timeIntervalSince1970: 1_000))
         await folder.set("Kid/library.json", try json(LibraryFile(subscriptions: [channelB], history: [remoteWatch])))
@@ -94,6 +94,9 @@ final class StorageTests: XCTestCase {
         XCTAssertEqual(app.profiles.profile("Home")?.kind, .adult)
         XCTAssertEqual(app.profiles.profile("Home")?.avatar, "🏠")
         XCTAssertEqual(app.profiles.storedPins["Home"], pin)
+        XCTAssertEqual(app.profiles.profile("Home")?.playsNextVideo, true)
+        XCTAssertEqual(app.profiles.profile("Home")?.movesWatchedLast, false)
+        XCTAssertEqual(app.profiles.profile("Kid")?.movesWatchedLast, true, "Without a setting, watched videos go last")
         XCTAssertEqual(app.profiles.profile("Kid")?.kind, .child, "Folders without profile.json are child profiles")
         XCTAssertEqual(app.profiles.profile("New")?.kind, .child)
         XCTAssertEqual(app.library(for: "Kid").subscriptions.map(\.id), [channelB.id])

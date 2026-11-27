@@ -55,12 +55,21 @@ struct FeedView: View {
         if onlyUnwatched {
             // Started videos stay, so they can be finished; only those watched to the end go.
             visible = visible.filter { library.historyEntry(for: $0.id)?.isFinished != true }
+        } else if app.current?.movesWatchedLast ?? true {
+            visible = Self.watchedLast(visible) { library.historyEntry(for: $0.id)?.isFinished == true }
         }
         let favoriteIds = Set(library.favorites)
         guard !favoriteIds.isEmpty else { return ([], visible) }
         let favorites = Array(visible.filter { $0.channelId.map(favoriteIds.contains) ?? false }.prefix(Self.favoriteVideos))
         let shown = Set(favorites.map(\.id))
         return (favorites, visible.filter { !shown.contains($0.id) })
+    }
+
+    /// Videos watched to the end after the rest, each group keeping its order, newest first.
+    nonisolated static func watchedLast(_ videos: [Video], isWatched: (Video) -> Bool) -> [Video] {
+        let watched = videos.filter(isWatched)
+        guard !watched.isEmpty else { return videos }
+        return videos.filter { !isWatched($0) } + watched
     }
 
     private func sectionTitle(_ title: LocalizedStringKey, systemImage: String?) -> some View {

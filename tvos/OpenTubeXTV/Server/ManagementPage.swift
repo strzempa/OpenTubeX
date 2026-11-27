@@ -71,6 +71,7 @@ details summary { cursor: pointer; color: var(--muted); }
         </div>
         <p class="muted" style="margin-top:8px" data-t="avatarHelp"></p>
         <label class="row"><input id="profileAutoplay" type="checkbox"> <span data-t="autoplayNext"></span></label>
+        <label class="row"><input id="profileWatchedLast" type="checkbox"> <span data-t="watchedLast"></span></label>
         <div class="row">
           <input id="newProfileName" class="short" type="text" maxlength="30" data-tp="newNameLabel">
           <select id="newProfileKind" data-tp="kindLabel">
@@ -148,6 +149,7 @@ const strings = {
     removeProfile: "Remove profile", newNameLabel: "New profile name", kindLabel: "Profile type", kindChild: "Child: only its subscriptions",
     kindAdult: "Adult: everything, with a PIN", addProfile: "Add profile", child: "child", adult: "adult",
     autoplayNext: "Autoplay the channel's next video when one ends",
+    watchedLast: "Move watched videos to the end of Subscriptions",
     avatarLabel: "Emoji", avatarHelp: "A picture in the avatars folder of the network storage, named after the profile (for example Name.jpg), replaces the emoji.",
     storageTitle: "Network storage", storageHelp: "Keep profiles, subscriptions and history in a shared folder (opened as a guest), so they survive reinstalling and other Apple TVs can use them. Leave empty to keep them only on this Apple TV.",
     storageLabel: "Shared folder", saveStorage: "Save",
@@ -177,6 +179,7 @@ const strings = {
     removeProfile: "Usuń profil", newNameLabel: "Nazwa nowego profilu", kindLabel: "Rodzaj profilu", kindChild: "Dziecko: tylko jego subskrypcje",
     kindAdult: "Dorosły: wszystko, z PIN-em", addProfile: "Dodaj profil", child: "dziecko", adult: "dorosły",
     autoplayNext: "Autoodtwarzanie kolejnego filmu z kanału po zakończeniu",
+    watchedLast: "Przenoś obejrzane filmy na koniec Subskrypcji",
     avatarLabel: "Emoji", avatarHelp: "Zdjęcie w folderze avatars na dysku sieciowym, nazwane jak profil (np. Imię.jpg), zastępuje emoji.",
     storageTitle: "Dysk sieciowy", storageHelp: "Trzymaj profile, subskrypcje i historię we wspólnym folderze (dostęp jako gość), żeby przetrwały reinstalację i były dostępne na innych Apple TV. Zostaw puste, żeby trzymać je tylko na tym Apple TV.",
     storageLabel: "Wspólny folder", saveStorage: "Zapisz",
@@ -258,10 +261,16 @@ function renderProfiles() {
   $("profileName").value = currentProfile()?.name || "";
   $("profileAvatar").value = currentProfile()?.avatar || "";
   $("profileAutoplay").checked = !!currentProfile()?.autoplayNext;
+  $("profileWatchedLast").checked = !!currentProfile()?.watchedLast;
 }
 
 $("profileAutoplay").addEventListener("change", guarded(async () => {
   profiles = (await call("/api/profiles/update", JSON.stringify({ id: profileId, autoplayNext: $("profileAutoplay").checked }), "application/json")).profiles;
+  renderProfiles();
+}));
+
+$("profileWatchedLast").addEventListener("change", guarded(async () => {
+  profiles = (await call("/api/profiles/update", JSON.stringify({ id: profileId, watchedLast: $("profileWatchedLast").checked }), "application/json")).profiles;
   renderProfiles();
 }));
 

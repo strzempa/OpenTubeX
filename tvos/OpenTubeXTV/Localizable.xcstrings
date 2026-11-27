@@ -477,6 +477,16 @@
         }
       }
     },
+    "Move watched videos to the end of Subscriptions": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenoś obejrzane filmy na koniec Subskrypcji"
+          }
+        }
+      }
+    },
     "Network storage": {
       "localizations": {
         "pl": {
