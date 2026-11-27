@@ -62,6 +62,8 @@ final class PlaybackModel: ObservableObject {
             // `-startAt <seconds>` starts the `-autoplay` video there, for testing the end of long videos without the remote.
             let startAt = UserDefaults.standard.double(forKey: "startAt")
             if startAt > 0, video.id == UserDefaults.standard.string(forKey: "autoplay") { await player.seek(to: CMTime(seconds: startAt, preferredTimescale: 600)) }
+            // `-mute YES` plays without sound, for testing on a computer people are near.
+            player.isMuted = UserDefaults.standard.bool(forKey: "mute")
             #endif
             observe(player)
             applyQuality()
@@ -146,7 +148,7 @@ final class PlaybackModel: ObservableObject {
             #if DEBUG
             let item = player.currentItem
             let buffered = item?.loadedTimeRanges.last.map { CMTimeRangeGetEnd($0.timeRangeValue).seconds } ?? 0
-            print("[playback] at \(Int(time.seconds))s, buffered to \(Int(buffered))s, rate \(player.rate), \(player.timeControlStatus.rawValue), waiting: \(player.reasonForWaitingToPlay?.rawValue ?? "-"), error: \(item?.error?.localizedDescription ?? "none")")
+            print("[playback] at \(Int(time.seconds))s, buffered to \(Int(buffered))s, rate \(player.rate), muted \(player.isMuted), \(player.timeControlStatus.rawValue), waiting: \(player.reasonForWaitingToPlay?.rawValue ?? "-"), error: \(item?.error?.localizedDescription ?? "none")")
             for event in item?.errorLog()?.events.suffix(3) ?? [] {
                 print("[playback] error log: \(event.errorStatusCode) \(event.errorDomain) \(event.errorComment ?? "") \(event.uri?.prefix(80) ?? "")")
             }
