@@ -39,11 +39,12 @@ private struct FocusBorder: ViewModifier {
 struct VideoGrid: View {
     let videos: [Video]
     var onReachEnd: (() -> Void)? = nil
+    /// Moves the focus to the first video once it shows, so the remote's select button plays it right away.
+    var focusesFirstVideo = false
     @Environment(\.permissions) private var permissions
     @Environment(\.kidsLayout) private var kidsLayout
-    #if DEBUG
     @FocusState private var focusedVideo: String?
-    #endif
+    @State private var focusedFirstVideo = false
 
     private var columns: [GridItem] {
         Array(repeating: GridItem(.flexible(), spacing: kidsLayout ? 64 : 48, alignment: .top), count: kidsLayout ? 3 : 4)
@@ -62,21 +63,24 @@ struct VideoGrid: View {
                     .onAppear {
                         if video.id == shown.last?.id { onReachEnd?() }
                     }
-                    #if DEBUG
                     .focused($focusedVideo, equals: video.id)
-                    #endif
             }
         }
         .padding(.horizontal, 10)
-        #if DEBUG
-        // `-focusVideo <index>` focuses a video at launch, for screenshots without the remote.
-        .task {
-            let index = UserDefaults.standard.integer(forKey: "focusVideo")
-            guard index > 0 else { return }
-            try? await Task.sleep(for: .seconds(2))
-            if shown.indices.contains(index - 1) { focusedVideo = shown[index - 1].id }
+        // Runs again when the first video changes, so a feed that loads after launch still gets the focus.
+        .task(id: shown.first?.id) {
+            var index = focusesFirstVideo ? 1 : 0
+            #if DEBUG
+            // `-focusVideo <index>` focuses another video at launch, for screenshots without the remote.
+            index = max(index, UserDefaults.standard.integer(forKey: "focusVideo"))
+            #endif
+            guard index > 0, !focusedFirstVideo, shown.indices.contains(index - 1) else { return }
+            // The tab bar takes the focus first; moving it before the grid is on screen does nothing.
+            try? await Task.sleep(for: .milliseconds(500))
+            guard !Task.isCancelled else { return }
+            focusedVideo = shown[index - 1].id
+            focusedFirstVideo = true
         }
-        #endif
     }
 }
 

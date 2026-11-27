@@ -6,6 +6,7 @@ struct FeedView: View {
     @EnvironmentObject private var server: LibraryServer
     @EnvironmentObject private var app: AppModel
     @Environment(\.permissions) private var permissions
+    @Environment(\.kidsLayout) private var kidsLayout
     /// The choice made on this screen; nil until the toggle is used, so the saved or default value applies.
     @State private var onlyUnwatchedChoice: Bool?
 
@@ -29,12 +30,13 @@ struct FeedView: View {
                                 message: String(localized: "Turn off Only unwatched to see watched videos again."))
                 } else {
                     let (favorites, others) = sections
+                    // Children start on the first video, so the select button plays it without moving down first.
                     if !favorites.isEmpty {
                         sectionTitle("Favorites", systemImage: "star.fill")
-                        VideoGrid(videos: favorites)
+                        VideoGrid(videos: favorites, focusesFirstVideo: kidsLayout)
                         sectionTitle("All subscriptions", systemImage: nil)
                     }
-                    VideoGrid(videos: others)
+                    VideoGrid(videos: others, focusesFirstVideo: kidsLayout && favorites.isEmpty)
                 }
             }
             .padding(.vertical, 40)
