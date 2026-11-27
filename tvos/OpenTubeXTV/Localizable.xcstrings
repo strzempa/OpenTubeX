@@ -207,6 +207,16 @@
         }
       }
     },
+    "Based on what you watched last": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na podstawie ostatnio oglądanych"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "pl": {
@@ -293,6 +303,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Połącz Apple TV z siecią domową, aby zarządzać subskrypcjami z komputera."
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oglądaj dalej"
+          }
+        }
+      }
+    },
+    "Continue watching": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontynuuj oglądanie"
           }
         }
       }
@@ -487,6 +517,26 @@
         }
       }
     },
+    "Nothing to continue": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma nic do dokończenia"
+          }
+        }
+      }
+    },
+    "Nothing to recommend yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na razie nie ma czego polecić"
+          }
+        }
+      }
+    },
     "Nothing watched yet": {
       "localizations": {
         "pl": {
@@ -583,6 +633,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jakość"
+          }
+        }
+      }
+    },
+    "Recommendations couldn't be loaded": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wczytać polecanych"
+          }
+        }
+      }
+    },
+    "Recommended": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polecane"
+          }
+        }
+      }
+    },
+    "Recommended for you": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polecane dla ciebie"
           }
         }
       }
@@ -1005,6 +1085,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odtwarzane filmy pojawiają się tutaj, więc możesz wrócić tam, gdzie skończyłeś."
+          }
+        }
+      }
+    },
+    "Videos you stop before the end appear here, so you can finish them.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu pojawiają się filmy przerwane przed końcem, żeby można je było dokończyć."
+          }
+        }
+      }
+    },
+    "Watch a few videos, and videos like them appear here.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obejrzyj kilka filmów, a pojawią się tu podobne."
           }
         }
       }

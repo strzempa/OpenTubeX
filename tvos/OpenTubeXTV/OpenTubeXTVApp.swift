@@ -88,6 +88,15 @@ struct ProfileHome: View {
             ChannelNavigationStack { FeedView() }
                 .tabItem { Label("Subscriptions", systemImage: "play.square.stack") }
                 .tag("feed")
+            // Recommendations reach outside the subscriptions, so only profiles that may watch anything get them.
+            if profile.permissions.watchesAnyChannel {
+                ChannelNavigationStack { RecommendedView() }
+                    .tabItem { Label("Recommended", systemImage: "sparkles") }
+                    .tag("recommended")
+                ChannelNavigationStack { ContinueWatchingView() }
+                    .tabItem { Label("Continue", systemImage: "play.circle") }
+                    .tag("continue")
+            }
             ChannelNavigationStack { SearchView(permissions: profile.permissions) }
                 .tabItem { Label("Search", systemImage: "magnifyingglass") }
                 .tag("search")

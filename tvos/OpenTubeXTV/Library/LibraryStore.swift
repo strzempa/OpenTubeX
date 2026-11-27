@@ -180,8 +180,10 @@ final class LibraryStore: ObservableObject {
         Self.save(history, defaults, historyKey)
     }
 
+    /// Saves at most 5 seconds after the first unsaved change. Restarting the delay on every change would
+    /// postpone the save for as long as a video plays, since the player reports progress every 5 seconds.
     private func scheduleHistorySave() {
-        pendingHistorySave?.cancel()
+        guard pendingHistorySave == nil else { return }
         let work = DispatchWorkItem { [weak self] in self?.saveHistoryNow() }
         pendingHistorySave = work
         DispatchQueue.main.asyncAfter(deadline: .now() + 5, execute: work)

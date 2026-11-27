@@ -205,6 +205,12 @@ actor YouTubeClient {
         try await innerTube("search", client: Self.web, body: ["continuation": token])
     }
 
+    /// Videos YouTube suggests next to a video on its watch page.
+    func related(videoId: String) async throws -> [Video] {
+        let json = try await innerTube("next", client: Self.web, body: ["videoId": videoId])
+        return InnerTubeParsing.videos(json).items.filter { $0.id != videoId }
+    }
+
     /// The channel's Videos tab.
     func channelVideos(channelId: String) async throws -> [String: Any] {
         try await innerTube("browse", client: Self.web, body: ["browseId": channelId, "params": "EgZ2aWRlb3PyBgQKAjoA"])
