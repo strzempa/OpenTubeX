@@ -467,6 +467,16 @@
         }
       }
     },
+    "Not working: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie działa: %@"
+          }
+        }
+      }
+    },
     "Nothing is sent to Google with an account: OpenTubeX loads videos anonymously, and your subscriptions and history stay on this Apple TV.": {
       "localizations": {
         "pl": {
@@ -493,6 +503,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wyłączony: profile i subskrypcje zostają na tym Apple TV"
+          }
+        }
+      }
+    },
+    "Off: videos made for kids stop after about a minute": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyłączony: filmy dla dzieci zatrzymują się po około minucie"
           }
         }
       }
@@ -779,6 +799,16 @@
         }
       }
     },
+    "Testing…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testowanie…"
+          }
+        }
+      }
+    },
     "The PINs didn't match. Try again.": {
       "localizations": {
         "pl": {
@@ -805,6 +835,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie udało się uruchomić strony subskrypcji."
+          }
+        }
+      }
+    },
+    "The video helper refused the key.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomocnik wideo odrzucił klucz."
+          }
+        }
+      }
+    },
+    "The video helper returned an error (HTTP %lld).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomocnik wideo zwrócił błąd (HTTP %lld)."
           }
         }
       }
@@ -919,6 +969,16 @@
         }
       }
     },
+    "Video helper": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomocnik wideo"
+          }
+        }
+      }
+    },
     "Videos": {
       "localizations": {
         "pl": {
@@ -965,6 +1025,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kto ogląda?"
+          }
+        }
+      }
+    },
+    "Working, tested %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Działa, przetestowano %@"
           }
         }
       }
@@ -1047,6 +1117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "YouTube zwrócił błąd (HTTP %lld)."
+          }
+        }
+      }
+    },
+    "YouTube stops the helper's streams after the first minute.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube zatrzymuje strumienie pomocnika po pierwszej minucie."
           }
         }
       }

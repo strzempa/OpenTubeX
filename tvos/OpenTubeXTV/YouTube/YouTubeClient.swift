@@ -12,9 +12,14 @@ actor YouTubeClient {
         case unplayable(String)
         case noStreams
         case notAChannel
+        case helperRefused(Int)
+        case helperStreamCutOff
 
         var errorDescription: String? {
             switch self {
+            case .helperRefused(401): return String(localized: "The video helper refused the key.")
+            case .helperRefused(let status): return String(localized: "The video helper returned an error (HTTP \(status)).")
+            case .helperStreamCutOff: return String(localized: "YouTube stops the helper's streams after the first minute.")
             case .http(let status): return String(localized: "YouTube returned an error (HTTP \(status)).")
             case .unplayable(let reason): return reason
             case .noStreams: return String(localized: "YouTube didn't return any streams this player can play.")
@@ -48,11 +53,29 @@ actor YouTubeClient {
         userAgent: "com.google.ios.youtube/20.11.6 (iPhone10,4; U; CPU iOS 16_7_7 like Mac OS X)",
         extra: ["deviceMake": "Apple", "deviceModel": "iPhone10,4", "osName": "iOS", "osVersion": "16.7.7.20H330"]
     )
+    /// Streams for playback. Without a proof-of-origin token, the IOS client's stream URLs serve only about the
+    /// first minute of each stream, so playback stalled there. The visionOS client's URLs serve whole files, but
+    /// it answers only requests with a visitor ID and refuses videos made for kids, which fall back to IOS.
+    private static let visionOS = ClientProfile(
+        name: "VISIONOS", nameId: "101", version: "1.02",
+        userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",
+        extra: ["deviceMake": "Apple", "deviceModel": "RealityDevice17,1", "osName": "visionOS", "osVersion": "26.5.23O471"]
+    )
+
+    /// Where the video helper is, see `VideoHelper`.
+    struct HelperConfiguration: Sendable, Equatable {
+        var endpoint: URL
+        var key: String
+    }
 
     private let session: URLSession
+    private var helper: HelperConfiguration?
+    /// An anonymous visitor ID, like the one a signed-out browser gets on its first visit. Kept for this launch only.
+    private var visitorData: String?
 
-    init(session: URLSession = .shared) {
+    init(session: URLSession = .shared, helper: HelperConfiguration? = VideoHelper.stored(in: .standard)) {
         self.session = session
+        self.helper = helper
     }
 
     private var language: String {
@@ -65,12 +88,14 @@ actor YouTubeClient {
 
     // MARK: InnerTube
 
-    private func innerTube(_ endpoint: String, client: ClientProfile, body: [String: Any]) async throws -> [String: Any] {
+    private func innerTube(_ endpoint: String, client: ClientProfile, body: [String: Any],
+                           visitorData: String? = nil) async throws -> [String: Any] {
         var context = client.extra
         context["clientName"] = client.name
         context["clientVersion"] = client.version
         context["hl"] = language
         context["gl"] = region
+        if let visitorData { context["visitorData"] = visitorData }
         var payload = body
         payload["context"] = ["client": context]
 
@@ -82,6 +107,7 @@ actor YouTubeClient {
         request.setValue(client.nameId, forHTTPHeaderField: "X-Youtube-Client-Name")
         request.setValue(client.version, forHTTPHeaderField: "X-Youtube-Client-Version")
         request.setValue("SOCS=CAE", forHTTPHeaderField: "Cookie")
+        if let visitorData { request.setValue(visitorData, forHTTPHeaderField: "X-Goog-Visitor-Id") }
         request.httpShouldHandleCookies = false
         request.timeoutInterval = 20
 
@@ -93,14 +119,76 @@ actor YouTubeClient {
     }
 
     func player(videoId: String) async throws -> InnerTubeParsing.PlayerInfo {
-        let json = try await innerTube("player", client: Self.ios, body: [
-            "videoId": videoId,
-            "contentCheckOk": true,
-            "racyCheckOk": true
-        ])
-        let info = InnerTubeParsing.player(json)
+        if helper != nil, let info = try? await helperPlayer(videoId: videoId),
+           info.playabilityError == nil, !info.formats.isEmpty || info.hlsManifest != nil {
+            return info
+        }
+        let body: [String: Any] = ["videoId": videoId, "contentCheckOk": true, "racyCheckOk": true]
+        if let visitorData = try? await visitor(),
+           let json = try? await innerTube("player", client: Self.visionOS, body: body, visitorData: visitorData) {
+            let info = InnerTubeParsing.player(json)
+            if info.playabilityError == nil, !info.formats.isEmpty || info.hlsManifest != nil { return info }
+        }
+        let info = InnerTubeParsing.player(try await innerTube("player", client: Self.ios, body: body))
         if let error = info.playabilityError { throw ClientError.unplayable(error) }
         return info
+    }
+
+    // MARK: Video helper
+
+    func useHelper(_ configuration: HelperConfiguration?) {
+        helper = configuration
+    }
+
+    /// Player data from the video helper, with stream URLs that carry a proof-of-origin token.
+    private func helperPlayer(videoId: String) async throws -> InnerTubeParsing.PlayerInfo {
+        guard let helper else { throw ClientError.noStreams }
+        var request = URLRequest(url: helper.endpoint.appendingPathComponent("youtubei/v1/player"))
+        request.httpMethod = "POST"
+        request.httpBody = try JSONSerialization.data(withJSONObject: ["videoId": videoId])
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(helper.key)", forHTTPHeaderField: "Authorization")
+        request.timeoutInterval = 30
+        let (data, response) = try await session.data(for: request)
+        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+            throw ClientError.helperRefused(http.statusCode)
+        }
+        let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] ?? [:]
+        return InnerTubeParsing.player(json)
+    }
+
+    /// Checks that the helper answers and that the video and audio streams the player would pick play past
+    /// the first minute.
+    func checkHelper(videoId: String) async throws {
+        let info = try await helperPlayer(videoId: videoId)
+        if let error = info.playabilityError { throw ClientError.unplayable(error) }
+        let video = info.formats.filter { $0.isVideo && $0.mimeType == "video/mp4" && $0.codecs.hasPrefix("avc1") }
+        let audio = info.formats.filter { $0.isAudio && $0.mimeType == "audio/mp4" && $0.codecs.hasPrefix("mp4a") }
+        guard let firstVideo = video.min(by: { $0.bitrate < $1.bitrate }), let firstAudio = audio.max(by: { $0.bitrate < $1.bitrate }) else {
+            throw ClientError.noStreams
+        }
+        for format in [firstVideo, firstAudio] {
+            guard let length = format.contentLength, length > 100_000 else { throw ClientError.noStreams }
+            let start = length * 3 / 5
+            do {
+                _ = try await bytes(format.url, range: start...start + 1023)
+            } catch ClientError.http(let status) where status == 403 {
+                #if DEBUG
+                print("[helper] \(format.isAudio ? "audio" : "video") \(format.itag) cut off: \(format.url.query ?? "")".prefix(400))
+                #endif
+                throw ClientError.helperStreamCutOff
+            }
+        }
+    }
+
+    private func visitor() async throws -> String {
+        if let visitorData { return visitorData }
+        let json = try await innerTube("visitor_id", client: Self.web, body: [:])
+        guard let id = (json["responseContext"] as? [String: Any])?["visitorData"] as? String, !id.isEmpty else {
+            throw ClientError.noStreams
+        }
+        visitorData = id
+        return id
     }
 
     /// A video's length in seconds from its player data, or nil for live streams.

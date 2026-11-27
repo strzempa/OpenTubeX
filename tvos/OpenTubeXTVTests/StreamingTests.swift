@@ -74,3 +74,16 @@ final class StreamingTests: XCTestCase {
         XCTAssertThrowsError(try StreamLoader(formats: [format(303, "video/webm", "vp09", bitrate: 1)]))
     }
 }
+
+final class VideoHelperTests: XCTestCase {
+    func testAddressAndKey() {
+        let key = "abcDEF0123456789"
+        XCTAssertEqual(VideoHelper.configuration(address: "192.168.1.10:8282", key: key)?.endpoint.absoluteString,
+                       "http://192.168.1.10:8282/companion", "Invidious companion serves its API under /companion")
+        XCTAssertEqual(VideoHelper.configuration(address: "https://helper.example/custom/?x=1", key: key)?.endpoint.absoluteString,
+                       "https://helper.example/custom")
+        XCTAssertNil(VideoHelper.configuration(address: "ftp://192.168.1.10", key: key))
+        XCTAssertNil(VideoHelper.configuration(address: "http://192.168.1.10:8282", key: "short"))
+        XCTAssertNil(VideoHelper.configuration(address: "http://192.168.1.10:8282", key: "abcDEF012345678!"), "The key goes into a header")
+    }
+}

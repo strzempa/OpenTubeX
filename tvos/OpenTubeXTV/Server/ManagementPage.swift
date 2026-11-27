@@ -114,6 +114,17 @@ details summary { cursor: pointer; color: var(--muted); }
     </section>
 
     <section>
+      <h2 data-t="helperTitle"></h2>
+      <p class="muted" data-t="helperHelp"></p>
+      <div class="row">
+        <input id="helperAddress" class="short" type="text" placeholder="http://192.168.1.10:8282" data-tp="helperAddressLabel">
+        <input id="helperKey" class="short" type="password" autocomplete="off" data-tp="helperKeyLabel">
+        <button id="saveHelper" data-t="saveHelper"></button>
+      </div>
+      <p id="helperStatus" class="muted" style="margin-top:8px"></p>
+    </section>
+
+    <section>
       <h2><span data-t="listTitle"></span> (<span id="count">0</span>)</h2>
       <input id="filter" type="search" data-tp="filter">
       <div class="row">
@@ -138,6 +149,9 @@ const strings = {
     avatarLabel: "Emoji", avatarHelp: "A picture in the avatars folder of the network storage, named after the profile (for example Name.jpg), replaces the emoji.",
     storageTitle: "Network storage", storageHelp: "Keep profiles, subscriptions and history in a shared folder (opened as a guest), so they survive reinstalling and other Apple TVs can use them. Leave empty to keep them only on this Apple TV.",
     storageLabel: "Shared folder", saveStorage: "Save",
+    helperTitle: "Video helper", helperHelp: "Without a helper, YouTube stops videos made for kids, and some others, after about a minute. The OpenTubeX video helper add-on for Home Assistant (in the tvos/homeassistant folder of OpenTubeX) fixes that. Enter its address and the key from its log. Leave the address empty to turn it off.",
+    helperAddressLabel: "Helper address", helperKeyLabel: "Key (leave empty to keep the saved one)", saveHelper: "Save and test",
+    helperOff: "Off: videos made for kids stop after about a minute.", helperChecking: "Testing…", helperWorking: d => `Working, tested ${d}.`, helperFailed: e => `Not working: ${e} Videos play without it until it works again.`,
     storageOff: "Off: everything stays on this Apple TV.", storageSyncing: "Syncing…", storageSynced: d => `Synced ${d}.`, storageFailed: e => `Can't reach the folder: ${e}. The Apple TV uses its own copy until it can.`,
     importTitle: "Import a file",
     importHelp: "A YouTube Takeout subscriptions.csv, an OPML file, or a subscriptions export from OpenTubeX, FreeTube or NewPipe.",
@@ -163,6 +177,9 @@ const strings = {
     avatarLabel: "Emoji", avatarHelp: "Zdjęcie w folderze avatars na dysku sieciowym, nazwane jak profil (np. Imię.jpg), zastępuje emoji.",
     storageTitle: "Dysk sieciowy", storageHelp: "Trzymaj profile, subskrypcje i historię we wspólnym folderze (dostęp jako gość), żeby przetrwały reinstalację i były dostępne na innych Apple TV. Zostaw puste, żeby trzymać je tylko na tym Apple TV.",
     storageLabel: "Wspólny folder", saveStorage: "Zapisz",
+    helperTitle: "Pomocnik wideo", helperHelp: "Bez pomocnika YouTube zatrzymuje filmy dla dzieci i niektóre inne po około minucie. Naprawia to dodatek OpenTubeX video helper do Home Assistanta (w folderze tvos/homeassistant w OpenTubeX). Wpisz jego adres i klucz z jego logu. Zostaw adres pusty, żeby go wyłączyć.",
+    helperAddressLabel: "Adres pomocnika", helperKeyLabel: "Klucz (zostaw puste, żeby zachować zapisany)", saveHelper: "Zapisz i przetestuj",
+    helperOff: "Wyłączony: filmy dla dzieci zatrzymują się po około minucie.", helperChecking: "Testowanie…", helperWorking: d => `Działa, przetestowano ${d}.`, helperFailed: e => `Nie działa: ${e} Do czasu naprawy filmy grają bez niego.`,
     storageOff: "Wyłączony: wszystko zostaje na tym Apple TV.", storageSyncing: "Synchronizacja…", storageSynced: d => `Zsynchronizowano ${d}.`, storageFailed: e => `Brak dostępu do folderu: ${e}. Apple TV używa własnej kopii, dopóki dysk nie wróci.`,
     importTitle: "Importuj plik",
     importHelp: "Plik subscriptions.csv z Google Takeout, plik OPML albo eksport subskrypcji z OpenTubeX, FreeTube lub NewPipe.",
@@ -239,6 +256,15 @@ function renderProfiles() {
   $("profileAvatar").value = currentProfile()?.avatar || "";
 }
 
+function renderHelper(helper) {
+  $("helperAddress").value = helper.address;
+  $("helperKey").value = "";
+  const text = { off: t.helperOff, checking: t.helperChecking,
+    working: t.helperWorking(new Date(helper.checked || Date.now()).toLocaleString(lang)),
+    failed: t.helperFailed(helper.error) }[helper.status];
+  $("helperStatus").textContent = text || "";
+}
+
 function renderStorage(storage) {
   $("storageLocation").value = storage.location;
   const text = { off: t.storageOff, syncing: t.storageSyncing,
@@ -304,8 +330,14 @@ async function start() {
   $("app").hidden = false;
   await loadProfiles();
   renderStorage(await call("/api/storage", undefined, undefined, "GET"));
+  renderHelper(await call("/api/helper", undefined, undefined, "GET"));
   if (profileId) await selectProfile(profileId);
 }
+
+$("saveHelper").addEventListener("click", guarded(async () => {
+  $("helperStatus").textContent = t.helperChecking;
+  renderHelper(await call("/api/helper", JSON.stringify({ address: $("helperAddress").value.trim(), key: $("helperKey").value.trim() }), "application/json"));
+}));
 
 $("saveStorage").addEventListener("click", guarded(async () => {
   $("storageStatus").textContent = t.storageSyncing;

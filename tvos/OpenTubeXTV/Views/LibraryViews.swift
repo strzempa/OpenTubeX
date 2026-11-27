@@ -111,6 +111,7 @@ struct SettingsView: View {
     @EnvironmentObject private var library: LibraryStore
     @EnvironmentObject private var server: LibraryServer
     @EnvironmentObject private var storage: StorageSync
+    @EnvironmentObject private var helper: VideoHelper
     @AppStorage(PlayerView.closeWhenFinishedKey) private var closeWhenFinished = true
 
     private var storageStatus: String {
@@ -119,6 +120,15 @@ struct SettingsView: View {
         case .syncing: return String(localized: "Syncing…")
         case .synced(let date): return String(localized: "Synced \(Formatting.relative(date))")
         case .failed: return String(localized: "Unavailable: using this Apple TV's copy")
+        }
+    }
+
+    private var helperStatus: String {
+        switch helper.status {
+        case .off: return String(localized: "Off: videos made for kids stop after about a minute")
+        case .checking: return String(localized: "Testing…")
+        case .working(let date): return String(localized: "Working, tested \(Formatting.relative(date))")
+        case .failed(let message): return String(localized: "Not working: \(message)")
         }
     }
 
@@ -141,6 +151,7 @@ struct SettingsView: View {
                     LabeledContent("Subscriptions", value: "\(library.subscriptions.count)")
                     LabeledContent("Videos in history", value: "\(library.history.count)")
                     LabeledContent("Network storage", value: storage.location.map { "\($0.description) · \(storageStatus)" } ?? storageStatus)
+                    LabeledContent("Video helper", value: helper.configuration == nil ? helperStatus : "\(helper.address) · \(helperStatus)")
                     Divider()
                     Text("Playback").font(.headline)
                     Toggle(isOn: $closeWhenFinished) {

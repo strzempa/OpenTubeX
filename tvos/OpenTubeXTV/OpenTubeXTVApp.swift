@@ -6,6 +6,7 @@ struct OpenTubeXTVApp: App {
     @StateObject private var router = PlaybackRouter()
     @StateObject private var server = LibraryServer()
     @StateObject private var storage = StorageSync()
+    @StateObject private var helper = VideoHelper.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
@@ -15,10 +16,12 @@ struct OpenTubeXTVApp: App {
                 .environmentObject(router)
                 .environmentObject(server)
                 .environmentObject(storage)
+                .environmentObject(helper)
                 .task {
                     storage.attach(app)
                     server.start(app: app, storage: storage)
                     storage.sync()
+                    await helper.check()
                 }
                 .onChange(of: scenePhase) { _, phase in
                     switch phase {

@@ -129,7 +129,7 @@ final class LibraryServer: ObservableObject {
     // MARK: Routes
 
     private static let routes: Set<String> = [
-        "/", "/api/status", "/api/storage", "/api/profiles", "/api/profiles/add", "/api/profiles/update", "/api/profiles/remove",
+        "/", "/api/status", "/api/storage", "/api/helper", "/api/profiles", "/api/profiles/add", "/api/profiles/update", "/api/profiles/remove",
         "/api/subscriptions", "/api/export", "/api/import", "/api/remove", "/api/refresh"
     ]
 
@@ -201,6 +201,15 @@ final class LibraryServer: ObservableObject {
             }
             await storage.waitForSync()
             return .json(storagePayload())
+        case ("GET", "/api/helper"):
+            return .json(helperPayload())
+        case ("POST", "/api/helper"):
+            guard let body = jsonBody(request) else { return .error(400, "Expected {\"address\": …, \"key\": …}") }
+            let saved = await VideoHelper.shared.configure(address: body["address"] as? String ?? "", key: body["key"] as? String ?? "")
+            guard saved else {
+                return .error(400, "Use an address like http://192.168.1.10:8282 and the helper's key: 16 letters and digits")
+            }
+            return .json(helperPayload())
         case ("POST", "/api/profiles/remove"):
             guard let body = jsonBody(request), let id = body["id"] as? String, app.profiles.profile(id) != nil else {
                 return .error(400, "Expected {\"id\": …}")
@@ -268,6 +277,19 @@ final class LibraryServer: ObservableObject {
                 ]
             }
         ]
+    }
+
+    /// The key is never sent back, so the page can't leak it.
+    private func helperPayload() -> [String: Any] {
+        let helper = VideoHelper.shared
+        var payload: [String: Any] = ["address": helper.address, "hasKey": helper.configuration != nil]
+        switch helper.status {
+        case .off: payload["status"] = "off"
+        case .checking: payload["status"] = "checking"
+        case .working(let date): payload["status"] = "working"; payload["checked"] = ISO8601DateFormatter().string(from: date)
+        case .failed(let message): payload["status"] = "failed"; payload["error"] = message
+        }
+        return payload
     }
 
     private func storagePayload() -> [String: Any] {

@@ -57,6 +57,11 @@ final class PlaybackModel: ObservableObject {
             if !video.isLive, let entry = library.historyEntry(for: video.id), !entry.isFinished, entry.position > 5 {
                 await player.seek(to: CMTime(seconds: entry.position, preferredTimescale: 600))
             }
+            #if DEBUG
+            // `-startAt <seconds>` starts playback there, for testing the end of long videos without the remote.
+            let startAt = UserDefaults.standard.double(forKey: "startAt")
+            if startAt > 0 { await player.seek(to: CMTime(seconds: startAt, preferredTimescale: 600)) }
+            #endif
             observe(player)
             applyQuality()
             state = .ready(player)
@@ -85,7 +90,15 @@ final class PlaybackModel: ObservableObject {
     }
 
     private func observe(_ player: AVPlayer) {
-        timeObserver = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 5, preferredTimescale: 1), queue: .main) { [weak self] _ in
+        timeObserver = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 5, preferredTimescale: 1), queue: .main) { [weak self] time in
+            #if DEBUG
+            let item = player.currentItem
+            let buffered = item?.loadedTimeRanges.last.map { CMTimeRangeGetEnd($0.timeRangeValue).seconds } ?? 0
+            print("[playback] at \(Int(time.seconds))s, buffered to \(Int(buffered))s, rate \(player.rate), \(player.timeControlStatus.rawValue), waiting: \(player.reasonForWaitingToPlay?.rawValue ?? "-"), error: \(item?.error?.localizedDescription ?? "none")")
+            for event in item?.errorLog()?.events.suffix(3) ?? [] {
+                print("[playback] error log: \(event.errorStatusCode) \(event.errorDomain) \(event.errorComment ?? "") \(event.uri?.prefix(80) ?? "")")
+            }
+            #endif
             MainActor.assumeIsolated { self?.saveProgress() }
         }
         endObserver = NotificationCenter.default.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification,
