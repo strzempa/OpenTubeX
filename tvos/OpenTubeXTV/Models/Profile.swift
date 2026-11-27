@@ -15,8 +15,13 @@ struct Profile: Codable, Hashable, Identifiable {
     var kind: Kind
     /// An emoji shown when the network storage has no picture for the profile.
     var avatar: String?
+    /// Whether the channel's next video starts when one ends; nil uses the default for the kind.
+    var autoplayNext: Bool?
 
     var permissions: Permissions { Permissions(kind: kind) }
+
+    /// On for children by default, so an episode leads to the next one without asking an adult for help.
+    var playsNextVideo: Bool { autoplayNext ?? (kind == .child) }
 }
 
 struct Permissions: Equatable {
@@ -88,6 +93,12 @@ final class ProfileStore: ObservableObject {
         guard let index = profiles.firstIndex(where: { $0.id == id }) else { return }
         let value = avatar?.trimmingCharacters(in: .whitespacesAndNewlines)
         profiles[index].avatar = (value?.isEmpty ?? true) ? nil : String(value!.prefix(8))
+        saveProfiles()
+    }
+
+    func setAutoplayNext(_ value: Bool?, for id: String) {
+        guard let index = profiles.firstIndex(where: { $0.id == id }), profiles[index].autoplayNext != value else { return }
+        profiles[index].autoplayNext = value
         saveProfiles()
     }
 

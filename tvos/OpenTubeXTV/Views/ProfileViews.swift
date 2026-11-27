@@ -228,6 +228,7 @@ struct ProfileTab: View {
     let profile: Profile
     @EnvironmentObject private var app: AppModel
     @State private var changingPin: PinRequest?
+    @State private var autoplayNext = false
 
     var body: some View {
         VStack(spacing: 40) {
@@ -252,6 +253,15 @@ struct ProfileTab: View {
                         Label("Change PIN", systemImage: "lock.rotation")
                     }
                 }
+            }
+            // Children can't change it themselves; adults set it for them on the management page.
+            if profile.kind == .adult {
+                Toggle(isOn: $autoplayNext) {
+                    Label("Autoplay the channel's next video", systemImage: "forward.end")
+                }
+                .frame(maxWidth: 900)
+                .onAppear { autoplayNext = app.profiles.profile(profile.id)?.playsNextVideo ?? false }
+                .onChange(of: autoplayNext) { _, value in app.profiles.setAutoplayNext(value, for: profile.id) }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -58,9 +58,9 @@ final class PlaybackModel: ObservableObject {
                 await player.seek(to: CMTime(seconds: entry.position, preferredTimescale: 600))
             }
             #if DEBUG
-            // `-startAt <seconds>` starts playback there, for testing the end of long videos without the remote.
+            // `-startAt <seconds>` starts the `-autoplay` video there, for testing the end of long videos without the remote.
             let startAt = UserDefaults.standard.double(forKey: "startAt")
-            if startAt > 0 { await player.seek(to: CMTime(seconds: startAt, preferredTimescale: 600)) }
+            if startAt > 0, video.id == UserDefaults.standard.string(forKey: "autoplay") { await player.seek(to: CMTime(seconds: startAt, preferredTimescale: 600)) }
             #endif
             observe(player)
             applyQuality()
@@ -79,6 +79,32 @@ final class PlaybackModel: ObservableObject {
         timeObserver = nil
         endObserver = nil
         player?.pause()
+    }
+
+    /// The video to play after this one: the channel's next older upload not yet watched to the end,
+    /// or its newest unwatched one when this was the oldest. Nil without one.
+    func nextVideo() async -> Video? {
+        guard let channelId = video.channelId else { return nil }
+        var uploads = (try? InnerTubeParsing.videos(await YouTubeClient.shared.channelVideos(channelId: channelId)).items) ?? []
+        if uploads.isEmpty {
+            uploads = (try? await YouTubeClient.shared.channelFeed(channelId: channelId).videos) ?? []
+        }
+        let next = Self.next(after: video.id, in: uploads) { candidate in
+            !candidate.isLive && (permissions.seesShorts || candidate.isShort != true)
+                && library.historyEntry(for: candidate.id)?.isFinished != true
+        }
+        guard var next else { return nil }
+        next.channelId = next.channelId ?? channelId
+        next.channelName = next.channelName ?? video.channelName
+        return next
+    }
+
+    /// Uploads come newest first, so the next episode is the following one; past the end, the newest wins.
+    nonisolated static func next(after id: String, in uploads: [Video], where playable: (Video) -> Bool) -> Video? {
+        let candidates = uploads.filter { $0.id != id }
+        guard let index = uploads.firstIndex(where: { $0.id == id }) else { return candidates.first(where: playable) }
+        let older = uploads[(index + 1)...].filter { $0.id != id }
+        return older.first(where: playable) ?? candidates.first(where: playable)
     }
 
     private func merge(_ details: Video) {
@@ -152,10 +178,15 @@ struct PlayerView: View {
 
     @StateObject private var model: PlaybackModel
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var app: AppModel
+    @EnvironmentObject private var router: PlaybackRouter
     @AppStorage(PlayerView.closeWhenFinishedKey) private var closeWhenFinished = true
+    @State private var upNext: Video?
+    private let profileId: String
 
-    init(video: Video, library: LibraryStore, permissions: Permissions) {
+    init(video: Video, library: LibraryStore, permissions: Permissions, profileId: String) {
         _model = StateObject(wrappedValue: PlaybackModel(video: video, library: library, permissions: permissions))
+        self.profileId = profileId
     }
 
     var body: some View {
@@ -185,9 +216,36 @@ struct PlayerView: View {
         }
         .task { await model.load() }
         .onDisappear { model.stop() }
-        .onChange(of: model.finished) { _, finished in
-            if finished && closeWhenFinished { dismiss() }
+        // At the top, clear of the transport bar the system player shows when a video ends.
+        .overlay(alignment: .topLeading) {
+            if let upNext {
+                Label(String(localized: "Up next: \(upNext.title)"), systemImage: "forward.end.fill")
+                    .font(.headline)
+                    .lineLimit(1)
+                    .frame(maxWidth: 1400, alignment: .leading)
+                    .padding(.horizontal, 28)
+                    .padding(.vertical, 16)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .padding(80)
+            }
         }
+        .onChange(of: model.finished) { _, finished in
+            guard finished else { return }
+            Task { await finish() }
+        }
+    }
+}
+
+extension PlayerView {
+    /// Plays the channel's next video when the profile wants that, else closes if set to.
+    private func finish() async {
+        if app.profiles.profile(profileId)?.playsNextVideo == true, let next = await model.nextVideo() {
+            upNext = next
+            try? await Task.sleep(for: .seconds(2))
+            router.playing = next
+            return
+        }
+        if closeWhenFinished { dismiss() }
     }
 }
 

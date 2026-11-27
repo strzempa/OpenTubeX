@@ -113,7 +113,9 @@ struct ProfileHome: View {
             }
         }
         .fullScreenCover(item: $router.playing) { video in
-            PlayerView(video: video, library: library, permissions: profile.permissions)
+            PlayerView(video: video, library: library, permissions: profile.permissions, profileId: profile.id)
+                // A new video, such as the channel's next one, gets a new player.
+                .id(video.id)
         }
         .environmentObject(library)
         .environmentObject(feed)

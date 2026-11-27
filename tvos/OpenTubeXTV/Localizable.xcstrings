@@ -197,6 +197,16 @@
         }
       }
     },
+    "Autoplay the channel's next video": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoodtwarzanie kolejnego filmu z kanału"
+          }
+        }
+      }
+    },
     "Back": {
       "localizations": {
         "pl": {
@@ -1045,6 +1055,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anuluj subskrypcję"
+          }
+        }
+      }
+    },
+    "Up next: %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Następny: %@"
           }
         }
       }

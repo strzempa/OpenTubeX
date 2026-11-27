@@ -87,3 +87,14 @@ final class VideoHelperTests: XCTestCase {
         XCTAssertNil(VideoHelper.configuration(address: "http://192.168.1.10:8282", key: "abcDEF012345678!"), "The key goes into a header")
     }
 }
+
+final class NextVideoTests: XCTestCase {
+    func testNextIsTheFollowingOlderPlayableUpload() {
+        let uploads = ["new", "current", "watched", "older", "oldest"].map { Video(id: $0, title: $0) }
+        let playable: (Video) -> Bool = { $0.id != "watched" }
+        XCTAssertEqual(PlaybackModel.next(after: "current", in: uploads, where: playable)?.id, "older", "Watched videos are skipped")
+        XCTAssertEqual(PlaybackModel.next(after: "oldest", in: uploads, where: playable)?.id, "new", "After the oldest, the newest")
+        XCTAssertEqual(PlaybackModel.next(after: "unlisted", in: uploads, where: playable)?.id, "new")
+        XCTAssertNil(PlaybackModel.next(after: "current", in: uploads, where: { _ in false }))
+    }
+}

@@ -190,6 +190,9 @@ final class LibraryServer: ObservableObject {
             if body.keys.contains("avatar") {
                 app.profiles.setAvatar(body["avatar"] as? String, for: id)
             }
+            if let autoplayNext = body["autoplayNext"] as? Bool {
+                app.profiles.setAutoplayNext(autoplayNext, for: id)
+            }
             app.profilesChanged()
             return .json(profilesPayload(app))
         case ("GET", "/api/storage"):
@@ -273,6 +276,7 @@ final class LibraryServer: ObservableObject {
                     "name": profile.name,
                     "kind": profile.kind.rawValue,
                     "avatar": profile.avatar ?? "",
+                    "autoplayNext": profile.playsNextVideo,
                     "subscriptions": app.library(for: profile.id).subscriptions.count
                 ]
             }
