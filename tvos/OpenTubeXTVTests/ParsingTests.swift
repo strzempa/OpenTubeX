@@ -70,6 +70,9 @@ final class ParsingTests: XCTestCase {
         XCTAssertEqual(ok.formats.map(\.itag), [299])
         XCTAssertEqual(ok.formats[0].codecs, "avc1.64002A")
         XCTAssertEqual(ok.formats[0].indexRange, 742...2249)
+        XCTAssertNil(ok.formats[0].audioContent)
+        XCTAssertEqual(InnerTubeParsing.audioContent(of: URL(string: "https://example.com/a?itag=140&xtags=acont%3Doriginal%3Alang%3Den")!), "original")
+        XCTAssertEqual(InnerTubeParsing.audioContent(of: URL(string: "https://example.com/a?xtags=acont%3Ddubbed-auto%3Alang%3Dpl")!), "dubbed-auto")
 
         let blocked = InnerTubeParsing.player(json("""
         {"playabilityStatus":{"status":"LOGIN_REQUIRED","reason":"Sign in to confirm your age"}}

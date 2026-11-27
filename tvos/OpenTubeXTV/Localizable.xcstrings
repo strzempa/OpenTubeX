@@ -177,6 +177,16 @@
         }
       }
     },
+    "Applies to every profile on this Apple TV. When on, YouTube shows titles in the Apple TV's language and plays AI-dubbed voices where it has them. When off, videos keep the titles and voices they were uploaded with.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dotyczy wszystkich profili na tym Apple TV. Gdy włączone, YouTube pokazuje tytuły w języku Apple TV i odtwarza głosy dubbingowane przez AI, jeśli je ma. Gdy wyłączone, filmy mają oryginalne tytuły i głosy."
+          }
+        }
+      }
+    },
     "Ask an adult to add channels to this profile.": {
       "localizations": {
         "pl": {
@@ -1025,6 +1035,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Za dużo błędnych prób. Spróbuj ponownie %@."
+          }
+        }
+      }
+    },
+    "Translate titles and audio": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tłumacz tytuły i dźwięk"
           }
         }
       }

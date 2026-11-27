@@ -53,6 +53,15 @@ struct HistoryEntry: Codable, Hashable, Identifiable {
     }
 }
 
+/// Settings that apply to every profile on this Apple TV.
+enum AppSettings {
+    /// Whether videos show the titles YouTube translates into the Apple TV's language and play the AI-dubbed audio
+    /// it picks for it. Off by default, so videos keep the titles and voices they were uploaded with.
+    static let translatesYouTubeKey = "youtube.translate"
+
+    static var translatesYouTube: Bool { UserDefaults.standard.bool(forKey: translatesYouTubeKey) }
+}
+
 enum Formatting {
     static func duration(_ seconds: Double) -> String {
         let total = Int(seconds.rounded())

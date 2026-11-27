@@ -21,6 +21,12 @@ enum InnerTubeParsing {
         var contentLength: Int?
         var isDefaultAudio: Bool
         var isDrc: Bool
+        /// What the audio track is, from the `acont` tag in the stream URL: "original", "dubbed", "dubbed-auto"
+        /// or "descriptive". Nil for videos with a single track.
+        var audioContent: String? = nil
+
+        /// The track the video was uploaded with, rather than a dub in another language.
+        var isOriginalAudio: Bool { audioContent == "original" }
 
         var isVideo: Bool { mimeType.hasPrefix("video/") }
         var isAudio: Bool { mimeType.hasPrefix("audio/") }
@@ -88,8 +94,20 @@ enum InnerTubeParsing {
             indexRange: indexRange,
             contentLength: (json["contentLength"] as? String).flatMap(Int.init),
             isDefaultAudio: audioTrack?["audioIsDefault"] as? Bool ?? true,
-            isDrc: json["isDrc"] as? Bool ?? false
+            isDrc: json["isDrc"] as? Bool ?? false,
+            audioContent: audioContent(of: url)
         )
+    }
+
+    /// Reads `acont` from the `xtags` parameter, such as `acont=original:lang=en`.
+    static func audioContent(of url: URL) -> String? {
+        let xtags = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "xtags" }?.value
+        return xtags?.split(separator: ":").lazy
+            .compactMap { tag -> String? in
+                let parts = tag.split(separator: "=", maxSplits: 1)
+                return parts.count == 2 && parts[0] == "acont" ? String(parts[1]) : nil
+            }
+            .first
     }
 
     private static func byteRange(_ value: Any?) -> ClosedRange<Int>? {
@@ -182,7 +200,7 @@ enum InnerTubeParsing {
             channelId: channelId,
             channelName: ownerRun?["text"] as? String,
             publishedText: text(renderer["publishedTimeText"]),
-            viewCountText: text(renderer["viewCountText"]) ?? text(renderer["shortViewCountText"]),
+            viewCountText: (text(renderer["viewCountText"]) ?? text(renderer["shortViewCountText"])),
             duration: lengthText.flatMap(Formatting.parseDuration),
             isLive: isLive,
             isShort: isShort

@@ -7,25 +7,31 @@ final class StreamLoader: NSObject, AVAssetResourceLoaderDelegate {
     static let scheme = "otx-hls"
 
     private let video: [InnerTubeParsing.StreamFormat]
-    private let audio: InnerTubeParsing.StreamFormat
+    private(set) var audio: InnerTubeParsing.StreamFormat
     private let client: YouTubeClient
     private let queue = DispatchQueue(label: "org.opentubex.tv.stream-loader")
     private var playlists: [String: String] = [:]
 
-    /// Picks the H.264 video streams and the best AAC audio track that AVPlayer can play.
-    init(formats: [InnerTubeParsing.StreamFormat], client: YouTubeClient = .shared) throws {
+    /// Picks the H.264 video streams and the best AAC audio track that AVPlayer can play. With `translated` off, the
+    /// audio is the track the video was uploaded with; otherwise it's the one YouTube picks for the app's language,
+    /// often an AI dub.
+    init(formats: [InnerTubeParsing.StreamFormat], translated: Bool = AppSettings.translatesYouTube,
+         client: YouTubeClient = .shared) throws {
         var seen = Set<Int>()
         let video = formats
             .filter { $0.isVideo && $0.mimeType == "video/mp4" && $0.codecs.hasPrefix("avc1") }
             .filter { seen.insert($0.itag).inserted }
             .sorted { $0.bitrate < $1.bitrate }
         let audioCandidates = formats.filter { $0.isAudio && $0.mimeType == "audio/mp4" && $0.codecs.hasPrefix("mp4a") }
-        let audio = audioCandidates
-            .filter { $0.isDefaultAudio && !$0.isDrc }
-            .max { $0.bitrate < $1.bitrate } ?? audioCandidates.max { $0.bitrate < $1.bitrate }
+        let original = translated ? [] : audioCandidates.filter { $0.isOriginalAudio && !$0.isDrc }
+        let preferred = original.isEmpty ? audioCandidates.filter { $0.isDefaultAudio && !$0.isDrc } : original
+        let audio = preferred.max { $0.bitrate < $1.bitrate } ?? audioCandidates.max { $0.bitrate < $1.bitrate }
         guard !video.isEmpty, let audio else { throw YouTubeClient.ClientError.noStreams }
         self.video = video
         self.audio = audio
+        if let content = audio.audioContent {
+            DiagnosticLog.shared.log("Playing the \(content) audio track, translation \(translated ? "on" : "off")")
+        }
         self.client = client
         super.init()
     }

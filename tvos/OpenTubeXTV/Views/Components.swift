@@ -91,16 +91,24 @@ struct VideoCard: View {
     @Environment(\.navigateToChannel) private var navigateToChannel
     @Environment(\.permissions) private var permissions
     @Environment(\.kidsLayout) private var kidsLayout
+    @AppStorage(AppSettings.translatesYouTubeKey) private var translates = false
+    @State private var originalTitle: String?
+
+    private var title: String {
+        translates ? video.title : originalTitle ?? video.title
+    }
 
     var body: some View {
         let entry = library.historyEntry(for: video.id)
         Button {
-            router.playing = entry.map { merged(video, with: $0.video) } ?? video
+            var video = entry.map { merged(video, with: $0.video) } ?? video
+            video.title = title
+            router.playing = video
         } label: {
             VStack(alignment: .leading, spacing: 0) {
                 Thumbnail(video: video, progress: entry?.isFinished == true ? 1 : entry?.progress)
                 VStack(alignment: .leading, spacing: kidsLayout ? 8 : 6) {
-                    Text(video.title)
+                    Text(title)
                         .font(kidsLayout ? .title3.weight(.bold) : .callout.weight(.semibold))
                         .lineLimit(2, reservesSpace: true)
                     Text(subtitle)
@@ -113,6 +121,11 @@ struct VideoCard: View {
             .modifier(FocusBorder())
         }
         .buttonStyle(.card)
+        // Channel feeds have the titles as uploaded; YouTube's other lists may have translated ones.
+        .task(id: video.id) {
+            guard !translates, video.published == nil else { return }
+            originalTitle = await OriginalTitles.shared.title(for: video.id)
+        }
         .contextMenu {
             if let channelId = video.channelId, permissions.allows(channelId: channelId, subscribed: library.subscribedIds) {
                 Button {

@@ -114,6 +114,7 @@ struct SettingsView: View {
     @EnvironmentObject private var storage: StorageSync
     @EnvironmentObject private var helper: VideoHelper
     @AppStorage(PlayerView.closeWhenFinishedKey) private var closeWhenFinished = true
+    @AppStorage(AppSettings.translatesYouTubeKey) private var translatesYouTube = false
 
     private var storageStatus: String {
         switch storage.status {
@@ -159,6 +160,12 @@ struct SettingsView: View {
                         Label("Close the video when it ends", systemImage: "rectangle.portrait.and.arrow.right")
                     }
                     Text("Applies to every profile on this Apple TV. When off, the player stays on the last frame.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Toggle(isOn: $translatesYouTube) {
+                        Label("Translate titles and audio", systemImage: "character.bubble")
+                    }
+                    Text("Applies to every profile on this Apple TV. When on, YouTube shows titles in the Apple TV's language and plays AI-dubbed voices where it has them. When off, videos keep the titles and voices they were uploaded with.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Text("Nothing is sent to Google with an account: OpenTubeX loads videos anonymously, and your subscriptions and history stay on this Apple TV.")

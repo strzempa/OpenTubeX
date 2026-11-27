@@ -93,6 +93,7 @@ final class PlaybackModel: ObservableObject {
             isPlayable(candidate) && library.historyEntry(for: candidate.id)?.isFinished != true
         }
         guard var next else { return nil }
+        if !AppSettings.translatesYouTube, let title = await OriginalTitles.shared.title(for: next.id) { next.title = title }
         next.channelId = next.channelId ?? channelId
         next.channelName = next.channelName ?? video.channelName
         return next

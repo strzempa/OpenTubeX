@@ -73,6 +73,23 @@ final class StreamingTests: XCTestCase {
         XCTAssertEqual(loader.heights, [1080, 720])
         XCTAssertThrowsError(try StreamLoader(formats: [format(303, "video/webm", "vp09", bitrate: 1)]))
     }
+
+    func testAudioIsTheUploadedTrackUnlessTranslationIsOn() throws {
+        func audio(_ id: Int, content: String, isDefault: Bool, drc: Bool = false) -> InnerTubeParsing.StreamFormat {
+            .init(itag: 140, url: URL(string: "https://example.com/\(id)")!, mimeType: "audio/mp4", codecs: "mp4a.40.2",
+                  bitrate: 130_000 + id, width: nil, height: nil, fps: nil, qualityLabel: nil, initRange: 0...10,
+                  indexRange: 11...20, contentLength: nil, isDefaultAudio: isDefault, isDrc: drc, audioContent: content)
+        }
+        let video = InnerTubeParsing.StreamFormat(itag: 136, url: URL(string: "https://example.com/v")!, mimeType: "video/mp4",
+                                                  codecs: "avc1.4D401F", bitrate: 2_000_000, width: 1280, height: 720, fps: 30,
+                                                  qualityLabel: nil, initRange: 0...10, indexRange: 11...20, contentLength: nil,
+                                                  isDefaultAudio: true, isDrc: false)
+        // YouTube makes the dub in the app's language the default track.
+        let formats = [video, audio(1, content: "dubbed-auto", isDefault: true), audio(2, content: "original", isDefault: false),
+                       audio(3, content: "original", isDefault: false, drc: true)]
+        XCTAssertEqual(try StreamLoader(formats: formats, translated: false).audio.url.lastPathComponent, "2")
+        XCTAssertEqual(try StreamLoader(formats: formats, translated: true).audio.url.lastPathComponent, "1")
+    }
 }
 
 final class VideoHelperTests: XCTestCase {
