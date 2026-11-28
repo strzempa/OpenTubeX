@@ -123,7 +123,7 @@ struct VideoCard: View {
         .buttonStyle(.card)
         // Channel feeds have the titles as uploaded; YouTube's other lists may have translated ones.
         .task(id: video.id) {
-            guard !translates, video.published == nil else { return }
+            guard !translates, video.published == nil || video.titleMayBeTranslated == true else { return }
             originalTitle = await OriginalTitles.shared.title(for: video.id)
         }
         .contextMenu {

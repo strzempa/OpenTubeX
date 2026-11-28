@@ -25,6 +25,8 @@ struct Video: Codable, Hashable, Identifiable {
     var isLive: Bool = false
     /// A YouTube Short. Optional so videos saved before this field existed still load.
     var isShort: Bool?
+    /// The title came from a list YouTube may have translated, though the video has a publish date.
+    var titleMayBeTranslated: Bool?
 
     /// 1280×720 without letterboxing; videos uploaded below 720p don't have it.
     var thumbnail: URL { URL(string: "https://i.ytimg.com/vi/\(id)/hq720.jpg")! }

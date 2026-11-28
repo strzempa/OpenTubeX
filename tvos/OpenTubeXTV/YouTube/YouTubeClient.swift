@@ -89,11 +89,11 @@ actor YouTubeClient {
     // MARK: InnerTube
 
     private func innerTube(_ endpoint: String, client: ClientProfile, body: [String: Any],
-                           visitorData: String? = nil) async throws -> [String: Any] {
+                           visitorData: String? = nil, language: String? = nil) async throws -> [String: Any] {
         var context = client.extra
         context["clientName"] = client.name
         context["clientVersion"] = client.version
-        context["hl"] = language
+        context["hl"] = language ?? self.language
         context["gl"] = region
         if let visitorData { context["visitorData"] = visitorData }
         var payload = body
@@ -216,6 +216,30 @@ actor YouTubeClient {
         try await innerTube("browse", client: Self.web, body: ["browseId": channelId, "params": "EgZ2aWRlb3PyBgQKAjoA"])
     }
 
+    /// The newest uploads from the channel's Videos tab, for when its feed can't be read. The tab only says how
+    /// long ago each video came out, so it's requested in English, where that text can be read as a date.
+    /// Titles may then be translated, and the cards fetch the uploaded ones.
+    func channelUploads(channelId: String) async throws -> (channel: Channel?, videos: [Video]) {
+        #if DEBUG
+        // `-feed.failPages YES` fails the channel pages too, for testing the feed when nothing loads.
+        if UserDefaults.standard.bool(forKey: "feed.failPages") { throw ClientError.http(500) }
+        #endif
+        let json = try await innerTube("browse", client: Self.web,
+                                       body: ["browseId": channelId, "params": "EgZ2aWRlb3PyBgQKAjoA"], language: "en")
+        let channel = InnerTubeParsing.channelMetadata(json)
+        let now = Date()
+        let videos = InnerTubeParsing.videos(json).items.map { item in
+            var video = item
+            video.channelId = video.channelId ?? channelId
+            video.channelName = video.channelName ?? channel?.name
+            video.published = video.publishedText.flatMap { InnerTubeParsing.approximateDate($0, now: now) }
+            video.publishedText = nil
+            video.titleMayBeTranslated = true
+            return video
+        }
+        return (channel, videos)
+    }
+
     /// Searches one channel's uploads.
     func searchChannel(_ channelId: String, query: String) async throws -> [String: Any] {
         try await innerTube("browse", client: Self.web, body: ["browseId": channelId, "params": "EgZzZWFyY2jyBgQKAloA", "query": query])
@@ -242,6 +266,10 @@ actor YouTubeClient {
     // MARK: RSS
 
     func channelFeed(channelId: String) async throws -> (channel: Channel?, videos: [Video]) {
+        #if DEBUG
+        // `-feed.fail YES` answers like a feed that's down, for testing the fallback to channel pages.
+        if UserDefaults.standard.bool(forKey: "feed.fail") { throw ClientError.http(404) }
+        #endif
         var request = URLRequest(url: URL(string: "https://www.youtube.com/feeds/videos.xml?channel_id=\(channelId)")!)
         request.httpShouldHandleCookies = false
         request.timeoutInterval = 20

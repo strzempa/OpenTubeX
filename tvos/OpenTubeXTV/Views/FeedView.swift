@@ -22,6 +22,9 @@ struct FeedView: View {
                     )
                 } else if feed.videos.isEmpty && feed.isRefreshing {
                     ProgressView().frame(maxWidth: .infinity).padding(120)
+                } else if feed.videos.isEmpty && !watchedFromSubscriptions.isEmpty {
+                    // Something to watch even when nothing loads: what this profile watched from its channels.
+                    VideoGrid(videos: watchedFromSubscriptions, focusesFirstVideo: kidsLayout)
                 } else if feed.videos.isEmpty {
                     MessageView(systemImage: "wifi.exclamationmark", title: "The feed couldn't be loaded",
                                 actionTitle: "Try again") { feed.refresh(library) }
@@ -43,6 +46,14 @@ struct FeedView: View {
         }
         .task {
             if feed.isStale { feed.refresh(library) }
+        }
+    }
+
+    /// Videos watched before from subscribed channels, most recent first, for when the feed couldn't be loaded.
+    private var watchedFromSubscriptions: [Video] {
+        let subscribed = library.subscribedIds
+        return library.history.map(\.video).filter { video in
+            video.channelId.map(subscribed.contains) == true && (permissions.seesShorts || video.isShort != true)
         }
     }
 
@@ -130,6 +141,11 @@ struct FeedView: View {
         var parts = [String(localized: "\(library.subscriptions.count) channels")]
         if let updated = feed.lastUpdated {
             parts.append(String(localized: "updated \(Formatting.relative(updated))"))
+        }
+        if feed.videos.isEmpty && !watchedFromSubscriptions.isEmpty {
+            parts.append(String(localized: "YouTube didn't answer, showing videos watched before"))
+        } else if feed.channelsFromPages > 0 {
+            parts.append(String(localized: "YouTube's feed didn't answer, showing videos from channel pages"))
         }
         if feed.failedChannels > 0 {
             parts.append(String(localized: "\(feed.failedChannels) didn't load"))

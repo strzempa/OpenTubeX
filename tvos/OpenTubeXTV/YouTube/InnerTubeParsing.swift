@@ -164,6 +164,25 @@ enum InnerTubeParsing {
         return Channel(id: id, name: metadata["title"] as? String ?? id, thumbnail: bestThumbnail(metadata["avatar"]))
     }
 
+    /// The date an English "3 days ago" or "Streamed 2 weeks ago" points to, as closely as the text says.
+    static func approximateDate(_ text: String, now: Date) -> Date? {
+        let words = text.lowercased().split(separator: " ")
+        guard words.count >= 3, words.last == "ago", let count = Int(words[words.count - 3]) else { return nil }
+        let unit = words[words.count - 2].hasSuffix("s") ? words[words.count - 2].dropLast() : words[words.count - 2]
+        let seconds: Double
+        switch unit {
+        case "second": seconds = 1
+        case "minute": seconds = 60
+        case "hour": seconds = 3600
+        case "day": seconds = 86400
+        case "week": seconds = 7 * 86400
+        case "month": seconds = 30 * 86400
+        case "year": seconds = 365 * 86400
+        default: return nil
+        }
+        return now.addingTimeInterval(-Double(count) * seconds)
+    }
+
     static func continuation(_ json: JSON) -> String? {
         var token: String?
         walk(json) { key, value in

@@ -1251,6 +1251,16 @@
         }
       }
     },
+    "YouTube didn't answer, showing videos watched before": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YouTube nie odpowiada, pokazuję wcześniej obejrzane filmy"
+          }
+        }
+      }
+    },
     "YouTube didn't return any streams this player can play.": {
       "localizations": {
         "pl": {
@@ -1277,6 +1287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "YouTube zatrzymuje strumienie pomocnika po pierwszej minucie."
+          }
+        }
+      }
+    },
+    "YouTube's feed didn't answer, showing videos from channel pages": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feed YouTube nie odpowiada, pokazuję filmy ze stron kanałów"
           }
         }
       }

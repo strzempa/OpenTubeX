@@ -10,6 +10,8 @@ final class FeedModel: ObservableObject {
     @Published private(set) var isRefreshing = false
     @Published private(set) var lastUpdated: Date?
     @Published private(set) var failedChannels = 0
+    /// Channels whose feed failed and whose videos came from their channel page instead.
+    @Published private(set) var channelsFromPages = 0
 
     private let cacheURL: URL
     private var refreshTask: Task<Void, Never>?
@@ -46,40 +48,105 @@ final class FeedModel: ObservableObject {
             return
         }
         isRefreshing = true
+        let previous = videos
         refreshTask = Task {
-            var collected: [Video] = []
-            var failed = 0
-            var discovered: [Channel] = []
-            await withTaskGroup(of: (Channel?, [Video]?).self) { group in
+            var results: [ChannelResult] = []
+            await withTaskGroup(of: ChannelResult.self) { group in
                 var iterator = channels.makeIterator()
                 func next() -> Bool {
                     guard let channel = iterator.next() else { return false }
-                    group.addTask {
-                        let feed = try? await YouTubeClient.shared.channelFeed(channelId: channel.id)
-                        return (feed?.channel, feed?.videos)
-                    }
+                    group.addTask { await Self.load(channel) }
                     return true
                 }
                 for _ in 0..<Self.concurrentRequests where next() {}
-                while let (channel, result) = await group.next() {
-                    if let result { collected += result } else { failed += 1 }
-                    if let channel { discovered.append(channel) }
+                while let result = await group.next() {
+                    results.append(result)
                     _ = next()
                 }
             }
             guard !Task.isCancelled else { return }
-            for channel in discovered { library.refresh(channel) }
-            var seen = Set<String>()
-            videos = collected
-                .filter { seen.insert($0.id).inserted }
-                .sorted { ($0.published ?? .distantPast) > ($1.published ?? .distantPast) }
-                .prefix(Self.maximumVideos)
-                .map { $0 }
-            failedChannels = failed
+            for channel in results.compactMap(\.channel) { library.refresh(channel) }
+            Self.logProblems(results)
+            videos = Self.merge(results, keeping: previous)
+            failedChannels = results.filter { $0.videos == nil }.count
+            channelsFromPages = results.filter { $0.feedError != nil && $0.videos != nil }.count
             lastUpdated = Date()
             isRefreshing = false
             save()
         }
+    }
+
+    struct ChannelResult {
+        var channelId: String
+        var channel: Channel?
+        /// Nil when neither the feed nor the channel page could be read.
+        var videos: [Video]?
+        /// Why the feed failed, when it did.
+        var feedError: String?
+        var channelPageError: String?
+    }
+
+    /// The channel's feed, or its Videos tab when the feed fails. YouTube's feeds sometimes answer with errors
+    /// for a while even though the channel pages work.
+    nonisolated private static func load(_ channel: Channel) async -> ChannelResult {
+        var result = ChannelResult(channelId: channel.id)
+        do {
+            let feed = try await YouTubeClient.shared.channelFeed(channelId: channel.id)
+            result.channel = feed.channel
+            // An empty feed is more likely a page that isn't the feed than a channel without uploads.
+            if !feed.videos.isEmpty {
+                result.videos = feed.videos
+                return result
+            }
+            result.feedError = "no videos"
+        } catch {
+            result.feedError = describe(error)
+        }
+        do {
+            let page = try await YouTubeClient.shared.channelUploads(channelId: channel.id)
+            result.channel = page.channel
+            result.videos = page.videos
+        } catch {
+            result.channelPageError = describe(error)
+        }
+        return result
+    }
+
+    /// The newest videos first. A channel that couldn't be read keeps the videos it had, so a failed refresh
+    /// doesn't empty the feed.
+    nonisolated static func merge(_ results: [ChannelResult], keeping previous: [Video]) -> [Video] {
+        let unread = Set(results.filter { $0.videos == nil }.map(\.channelId))
+        let kept = previous.filter { video in video.channelId.map(unread.contains) ?? false }
+        var seen = Set<String>()
+        return (results.flatMap { $0.videos ?? [] } + kept)
+            .filter { seen.insert($0.id).inserted }
+            .sorted { ($0.published ?? .distantPast) > ($1.published ?? .distantPast) }
+            .prefix(maximumVideos)
+            .map { $0 }
+    }
+
+    nonisolated private static func logProblems(_ results: [ChannelResult]) {
+        let feedErrors = results.compactMap(\.feedError)
+        guard !feedErrors.isEmpty else { return }
+        let fromPages = results.filter { $0.feedError != nil && $0.videos != nil }.count
+        var message = "\(feedErrors.count) of \(results.count) channel feeds failed (\(summary(feedErrors))); "
+            + "\(fromPages) loaded from channel pages instead"
+        let pageErrors = results.compactMap(\.channelPageError)
+        if !pageErrors.isEmpty { message += ", \(pageErrors.count) not at all (\(summary(pageErrors)))" }
+        DiagnosticLog.shared.log(message)
+    }
+
+    /// "HTTP 404 ×12, URLError -1001 ×2"
+    nonisolated private static func summary(_ errors: [String]) -> String {
+        var counts: [String: Int] = [:]
+        for error in errors { counts[error, default: 0] += 1 }
+        return counts.sorted { $0.value > $1.value }.map { "\($0.key) ×\($0.value)" }.joined(separator: ", ")
+    }
+
+    nonisolated private static func describe(_ error: Error) -> String {
+        if let error = error as? YouTubeClient.ClientError, case .http(let status) = error { return "HTTP \(status)" }
+        if let error = error as? URLError { return "URLError \(error.code.rawValue)" }
+        return String(describing: error)
     }
 
     func erase() {

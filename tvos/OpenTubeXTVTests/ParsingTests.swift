@@ -80,6 +80,30 @@ final class ParsingTests: XCTestCase {
         XCTAssertEqual(blocked.playabilityError, "Sign in to confirm your age")
     }
 
+    func testApproximateDateFromChannelPage() {
+        let now = Date(timeIntervalSince1970: 1_000_000_000)
+        XCTAssertEqual(InnerTubeParsing.approximateDate("1 day ago", now: now), now.addingTimeInterval(-86400))
+        XCTAssertEqual(InnerTubeParsing.approximateDate("Streamed 2 weeks ago", now: now), now.addingTimeInterval(-14 * 86400))
+        XCTAssertEqual(InnerTubeParsing.approximateDate("3 hours ago", now: now), now.addingTimeInterval(-3 * 3600))
+        XCTAssertNil(InnerTubeParsing.approximateDate("108K views", now: now))
+        XCTAssertNil(InnerTubeParsing.approximateDate("1 dzień temu", now: now))
+    }
+
+    @MainActor
+    func testFeedKeepsVideosOfChannelsThatFailedToLoad() {
+        let old = Date(timeIntervalSince1970: 1000), new = Date(timeIntervalSince1970: 2000)
+        let previous = [
+            Video(id: "keptVideo01", title: "Kept", channelId: "UCfailed", published: old),
+            Video(id: "replaced001", title: "Old", channelId: "UCloaded", published: old),
+        ]
+        let results = [
+            FeedModel.ChannelResult(channelId: "UCfailed", videos: nil, feedError: "HTTP 404", channelPageError: "HTTP 500"),
+            FeedModel.ChannelResult(channelId: "UCloaded", videos: [Video(id: "fresh000001", title: "New", channelId: "UCloaded", published: new)],
+                                    feedError: "HTTP 404"),
+        ]
+        XCTAssertEqual(FeedModel.merge(results, keeping: previous).map(\.id), ["fresh000001", "keptVideo01"])
+    }
+
     func testChannelFeed() {
         let xml = """
         <?xml version="1.0" encoding="UTF-8"?>
