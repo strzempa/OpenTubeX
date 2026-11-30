@@ -96,7 +96,7 @@ jobs:
         # A wedged simulator test fails and the runner restarts for the rest
         # of the suite instead of blocking until the job timeout. Failed tests
         # run once more, and the next step records those that pass then.
-        xcodebuild -project ios/App/App.xcodeproj -scheme App \
+        xcodebuild -project ios/App/App.xcodeproj -scheme 'OpenTubeX iPhone & iPad' \
           -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
           -parallel-testing-enabled NO \
           -test-timeouts-enabled YES -maximum-test-execution-time-allowance 300 \

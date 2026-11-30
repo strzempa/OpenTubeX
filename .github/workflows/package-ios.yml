@@ -76,7 +76,7 @@ jobs:
       shell: bash
       run: |
         set -euo pipefail
-        xcodebuild -project ios/App/App.xcodeproj -scheme App \
+        xcodebuild -project ios/App/App.xcodeproj -scheme 'OpenTubeX iPhone & iPad' \
           -configuration Release -destination 'generic/platform=iOS' \
           -archivePath ios/OpenTubeX.xcarchive \
           CURRENT_PROJECT_VERSION="$(git rev-list --count HEAD)" \
