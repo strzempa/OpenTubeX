@@ -19,3 +19,5 @@ App/App/config.xml
 
 # Your signing team, read by Signing.xcconfig.
 Local.xcconfig
+# Entitlements for your own team, chosen in Local.xcconfig.
+App/App/Local.entitlements

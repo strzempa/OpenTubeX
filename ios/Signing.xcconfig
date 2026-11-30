@@ -5,5 +5,13 @@
 //
 // The iOS app uses the team of the Apple TV app (tvos/Local.xcconfig); ios/Local.xcconfig overrides it.
 // Find your team ID in Xcode › Settings › Accounts, or at developer.apple.com › Membership.
+//
+// Apple ties the dev bundle identifier and its App Group to the team that registered them first, so another team
+// needs its own, for example `OPENTUBEX_DEV_BUNDLE_IDENTIFIER = org.example.opentubex.dev`. A team without Apple's
+// approval for multicast networking (DLNA discovery) can point `OPENTUBEX_APP_ENTITLEMENTS` at a Git-ignored
+// `App/Local.entitlements` without it.
+OPENTUBEX_DEV_BUNDLE_IDENTIFIER = org.opentubex.app.dev
+OPENTUBEX_APP_ENTITLEMENTS = App/App.entitlements
+
 #include? "../tvos/Local.xcconfig"
 #include? "Local.xcconfig"
