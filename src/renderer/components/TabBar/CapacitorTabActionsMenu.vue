@@ -9,10 +9,17 @@
       v-if="tab"
       class="capacitorTabActionsBackdrop"
       :class="`mode-${mode}`"
-      @pointerdown.self.stop
-      @click.self.stop="emit('dismiss')"
+      @contextmenu.prevent="keepSheetFocus"
       @keydown.esc.stop.prevent="activeMenu ? setMenu(null) : emit('dismiss')"
     >
+      <!-- Escape on the sheet dismisses it from the keyboard. -->
+      <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
+      <div
+        class="bottomSheetBackdrop"
+        data-bottom-sheet-backdrop
+        @pointerdown.stop
+        @click.stop="emit('dismiss')"
+      />
       <section
         ref="sheetRef"
         class="capacitorTabActions"
@@ -104,16 +111,16 @@
                 {{ t('Context Menu.Select Tab') }}
               </button>
               <button
-                v-if="youtubeUrl"
+                v-if="shareLink"
                 type="button"
                 role="menuitem"
-                @click="emit('copy-youtube-link')"
+                @click="emit('copy-link')"
               >
                 <FtIcon
-                  :icon="['fab', 'youtube']"
+                  :icon="shareLink.isYouTube ? ['fab', 'youtube'] : ['fas', 'link']"
                   aria-hidden="true"
                 />
-                {{ t('Context Menu.Copy YouTube Link') }}
+                {{ shareLink.isYouTube ? t('Context Menu.Copy YouTube Link') : t('Context Menu.Copy Link') }}
               </button>
               <button
                 v-if="deviceMenuItem"
@@ -164,7 +171,7 @@
                 @click="emit('reload')"
               >
                 <FtIcon
-                  :icon="['fas', 'sync']"
+                  :icon="['fas', 'arrows-rotate']"
                   aria-hidden="true"
                 />
                 {{ t('Context Menu.Reload Tab') }}
@@ -258,8 +265,8 @@ const props = defineProps({
     type: String,
     default: '',
   },
-  youtubeUrl: {
-    type: String,
+  shareLink: {
+    type: Object,
     default: null,
   },
   canToggleLoaded: {
@@ -276,7 +283,7 @@ const emit = defineEmits([
   'select',
   'close-related',
   'close',
-  'copy-youtube-link',
+  'copy-link',
   'dismiss',
   'closed',
   'duplicate',
@@ -303,6 +310,13 @@ const deviceMenuTrigger = useTemplateRef('deviceMenuTrigger')
 const submenuBack = useTemplateRef('submenuBack')
 let mainScrollTop = 0
 let previousFocus = null
+
+// Android ends the long press that opened the sheet with a context menu on
+// whatever is now under the finger, after moving focus out of the sheet.
+// Without focus, Escape and Back could no longer reach the sheet.
+function keepSheetFocus() {
+  if (!sheetRef.value?.contains(document.activeElement)) sheetRef.value?.focus({ preventScroll: true })
+}
 
 function finishClose() {
   emit('closed')

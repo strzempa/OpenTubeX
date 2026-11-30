@@ -117,6 +117,26 @@ test('creates one closed-app schedule input per profile and enabled feed', () =>
   ])
 })
 
+test('background refreshes request and read YouTube text in the content language', () => {
+  const configuration = createAndroidSubscriptionRefreshConfiguration({
+    profiles: [],
+    closedAppRefreshEnabled: true,
+    language: 'de',
+    intervals: { videos: '1800000', shorts: '0', live: '0', posts: '0' },
+    hiddenFeedTypes: [],
+    instanceUrl: '',
+    authorization: null,
+    titles: {},
+    cancelLabel: 'Cancel refresh'
+  })
+
+  const localRequest = configuration.requests.videos.find(request => request.format === 'local')
+  assert.equal(JSON.parse(localRequest.body).context.client.hl, 'de')
+  // Android's native parser reads relative times with these patterns
+  const match = configuration.relativeTimes.find(({ pattern }) => new RegExp(pattern, 'u').test('vor 3 tagen'))
+  assert.equal(match?.seconds, 86400)
+})
+
 test('closed-app refresh opt-out preserves selected intervals outside the native configuration', () => {
   const selectedIntervals = { videos: '1800000', shorts: '3600000', live: '7200000', posts: '14400000' }
   const configuration = createAndroidSubscriptionRefreshConfiguration({
@@ -187,13 +207,14 @@ test('closed-app refresh includes subscribed automatic-download channels filtere
       { _id: 'all', subscriptions: [{ id: 'UC-auto', feedTypes: ['posts'] }] },
       { _id: 'filtered', subscriptions: [] },
       // A separate profile's channels aren't in the all channels profile.
-      { _id: 'separate', separate: true, subscriptions: [{ id: 'UC-separate', feedTypes: [] }] }
+      { _id: 'separate', separate: true, subscriptions: [{ id: 'UC-separate', name: 'Separate channel', feedTypes: [] }] }
     ],
     automaticDownloadRules: {
       'UC-auto': { includeVideos: true, includeShorts: true, includeLivestreams: false },
-      'UC-separate': { includeVideos: true },
-      'UC-unsubscribed': { includeVideos: true }
+      'UC-separate': { includeVideos: true, saveThumbnail: true, enabledAt: 1000, saveThumbnailEnabledAt: 2000 },
+      'UC-unsubscribed': { includeVideos: true, saveThumbnail: true, enabledAt: 1000 }
     },
+    thumbnails: { folder: 'content://folder', pattern: '%c - %v', baseUrl: 'https://i.ytimg.com' },
     closedAppRefreshEnabled: true,
     intervals: { videos: 1800000, shorts: 1800000, live: 0, posts: 0 },
     hiddenFeedTypes: [],
@@ -208,4 +229,10 @@ test('closed-app refresh includes subscribed automatic-download channels filtere
   assert.deepEqual(configuration.profiles[2].channels, {
     videos: ['UC-separate'], shorts: [], live: [], posts: []
   })
+  // Thumbnails are saved for subscribed channels, named like in the app.
+  const { channels, ...thumbnails } = configuration.thumbnails
+  assert.deepEqual(thumbnails, { folder: 'content://folder', pattern: '%c - %v', baseUrl: 'https://i.ytimg.com' })
+  assert.deepEqual(Object.keys(channels), ['UC-separate'])
+  assert.equal(channels['UC-separate'].name, 'Separate channel')
+  assert.equal(channels['UC-separate'].rule.enabledAt, 2000)
 })

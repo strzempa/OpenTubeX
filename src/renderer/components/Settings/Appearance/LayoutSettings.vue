@@ -50,6 +50,16 @@
         :icon="['fas', 'underline']"
         @change="store.dispatch('updateLinkUnderline', $event)"
       />
+      <FtSelect
+        size-to-content
+        :placeholder="t('Settings.General Settings.Reduced Motion.Reduced Motion')"
+        :value="store.getters.getReducedMotion"
+        setting-key="reducedMotion"
+        :select-names="reducedMotionNames"
+        :select-values="REDUCED_MOTION_VALUES"
+        :icon="['fas', 'gauge']"
+        @change="store.dispatch('updateReducedMotion', $event)"
+      />
     </FtFlexBox>
     <div
       v-if="usingElectron"
@@ -451,7 +461,7 @@
       :extra-labels="[$t('Settings[\'The app needs to restart for changes to take effect. Restart and apply change?\']')]"
       :option-names="restartPromptNames"
       :option-values="RESTART_PROMPT_VALUES"
-      :option-icons="[['fas', 'sync'], ['fas', 'xmark']]"
+      :option-icons="[['fas', 'arrows-rotate'], ['fas', 'xmark']]"
       @click="handleRestartPrompt"
     />
   </FtSettingsSection>
@@ -524,6 +534,14 @@ const capacitorLayoutModeNames = computed(() => [
 ])
 
 const MODAL_BACKDROP_VALUES = ['blur', 'dim']
+const REDUCED_MOTION_VALUES = ['system', 'on', 'off']
+
+const reducedMotionNames = computed(() => [
+  t('Settings.General Settings.Reduced Motion.System'),
+  t('Settings.General Settings.Reduced Motion.Force On'),
+  t('Settings.General Settings.Reduced Motion.Force Off')
+])
+
 const modalBackdropNames = computed(() => [
   t('Settings.Theme Settings.Modal Backdrop.Dim and Blur'),
   t('Settings.Theme Settings.Modal Backdrop.Dim Only')
@@ -959,37 +977,16 @@ function handleRestartPrompt(value) {
   margin-inline-start: max(0px, var(--select-indicator-space) - var(--settings-marker-gutter, 0px));
 }
 
-/* Stacked, every select keeps room for all of its possible icons, so the
-   fields share both edges, and a track before them balances that room,
-   minus the marker gutter, so they are centered. When space runs out, the
-   track gives way before the fields narrow past their minimum. */
+/* Stacked, the selects fill the card, as stacked selects on phones do
+   elsewhere. */
 @container settings-content (width <= 460px) {
   .themeSelectRow {
-    --layout-select-indicator-space: calc(8px + 32px + 22px + 22px);
-
-    grid-template-columns:
-      clamp(
-        0px,
-        100% - var(--settings-stacked-field-min, 200px) - var(--settings-marker-gutter, 0px) - var(--layout-select-indicator-space),
-        var(--layout-select-indicator-space) - var(--settings-marker-gutter, 0px)
-      )
-      minmax(0, max-content);
-    column-gap: 0;
-
-    /* The balancing track already keeps the fields off the card's edges. */
+    grid-template-columns: minmax(0, 1fr);
     padding-inline: 8px;
   }
 
   .themeSelectRow :deep(.select) {
-    --select-indicator-space: var(--layout-select-indicator-space);
-
-    grid-column: 2;
     margin-inline-start: 0;
-  }
-
-  /* The Test Toast button keeps the whole row, not the balancing track. */
-  .themeSelectRow > .testToastAction {
-    grid-column: 1 / -1;
   }
 }
 </style>

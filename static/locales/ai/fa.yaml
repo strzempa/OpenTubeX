@@ -129,8 +129,34 @@ Stats:
   Week by week: هفته‌به‌هفته
   Last 14 days: 14 روز گذشته
   Last 8 weeks: 8 هفته گذشته
-  Daily chart aria: زمان تماشای روزانه در 14 روز گذشته
   Weekly chart aria: زمان تماشای هفتگی در 8 هفته گذشته
+  Period: بازه زمانی
+  Last 7 days: 7 روز گذشته
+  Last 30 days: 30 روز گذشته
+  Last 90 days: 90 روز گذشته
+  Last 12 months: 12 ماه گذشته
+  All time: کل زمان
+  Month by month: ماه‌به‌ماه
+  Week of: 'هفته {date}'
+  Period chart aria: 'نمودار زمان تماشا: {period}'
+  Unknown channel: کانال ناشناخته
+  Breakdown: کانال‌ها و گروه‌ها
+  In total: 'در مجموع {duration}'
+  Channels: کانال‌ها
+  Groups: گروه‌ها
+  Sort by: مرتب‌سازی بر اساس
+  Watch time: زمان تماشا
+  Videos: ویدیوها
+  Completion rate: نرخ تکمیل
+  Video count: '{count} ویدیو | {count} ویدیو'
+  Channel count: '{count} کانال | {count} کانال'
+  Completed share: '{percent} تکمیل‌شده'
+  Average per video: '{duration} برای هر ویدیو'
+  No channel data: هنوز در این بازه زمان تماشایی با کانال مشخص وجود ندارد. کانال‌ها برای ویدیوهایی که از این پس تماشا می‌کنید ثبت می‌شوند.
+  Show all: 'نمایش همه ({count})'
+  Show fewer: نمایش کمتر
+  Group totals overlap: کانال‌ها می‌توانند به چند گروه تعلق داشته باشند، بنابراین مجموع گروه‌ها ممکن است از کل زمان تماشا بیشتر شود.
+  Unattributed time: 'بدون کانال مشخص: {duration}، مانند زمانی که پیش از ثبت کانال‌ها تماشا شده است.'
   No data: با تماشای ویدیوها، زمان تماشا اینجا نمایش داده می‌شود.
   Estimate note: زمان تماشای پیش از این به‌روزرسانی بر پایه پیشرفت پخش ذخیره‌شده تخمین زده شده است.
   Adjust imported watch time: تنظیم زمان تماشای واردشده
@@ -169,6 +195,11 @@ Home Page:
   Familiar: "آشنا"
   Balanced: "متعادل"
   Explore: "کاوش"
+  Hide saved videos: پنهان کردن ویدیوهای ذخیره‌شده
+  Hide saved off: خاموش
+  Hide saved favorites and Watch Later: علاقه‌مندی‌ها و تماشا در آینده
+  Hide saved all playlists: همه لیست‌های پخش
+  Hide saved videos description: ویدیوهای ذخیره‌شده همچنان بر پیشنهادهای شما اثر می‌گذارند.
   Related to: "مرتبط با {title}"
   More from: "بیشتر از {channel}"
   Matches interest: "متناسب با علاقهٔ شما به {topic}"
@@ -288,11 +319,11 @@ Subscriptions:
     Platform: پلتفرم
     All Platforms: همهٔ پلتفرم‌ها
     Followed Channels: کانال‌های دنبال‌شده در پلتفرم‌های دیگر
-    Description: کانال‌هایی را در Twitch، SoundCloud، PeerTube، Rumble، Odysee و media.ccc.de دنبال کنید تا محتوای بارگذاری‌شدهٔ آن‌ها را در زبانهٔ پلتفرم‌ها در اشتراک‌هایتان ببینید. کانال‌ها را با جستجو پیدا کنید یا با نشانی صفحه‌شان اضافه کنید. رسانه‌های آن‌ها با yt-dlp پخش می‌شوند.
+    Description: کانال‌هایی را در Twitch، SoundCloud، PeerTube، Rumble، Odysee، Dailymotion و media.ccc.de دنبال کنید تا محتوای بارگذاری‌شدهٔ آن‌ها را در زبانهٔ پلتفرم‌ها در اشتراک‌هایتان ببینید. کانال‌ها را با جستجو پیدا کنید یا با نشانی صفحه‌شان اضافه کنید. رسانه‌های آن‌ها با yt-dlp پخش می‌شوند.
     Platform Description: کانال‌هایی را در {platform} دنبال کنید تا محتوای بارگذاری‌شدهٔ آن‌ها را در زبانهٔ پلتفرم‌ها در اشتراک‌هایتان ببینید. کانال‌ها را با جستجو پیدا کنید یا با نشانی صفحه‌شان اضافه کنید. رسانه‌های آن‌ها با yt-dlp پخش می‌شوند.
     Add Channel: افزودن کانال
     Search Or Paste Channel: جست‌وجو کنید یا نشانی یک کانال را جای‌گذاری کنید
-    Invalid Channel: نشانی صفحهٔ یک کانال در Twitch، SoundCloud، PeerTube، Rumble، Odysee یا media.ccc.de را وارد کنید.
+    Invalid Channel: نشانی صفحهٔ یک کانال در Twitch، SoundCloud، PeerTube، Rumble، Odysee، Dailymotion یا media.ccc.de را وارد کنید.
     Channel Not Found: در این نشانی کانالی وجود ندارد.
     Channel Already Followed: شما از قبل این کانال را دنبال می‌کنید.
     Channel Could Not Be Loaded: بارگیری کانال ممکن نشد.
@@ -335,7 +366,7 @@ User Playlists:
   Removal threshold: "آستانهٔ حذف"
   Removal threshold Tooltip: "ویدیو پس از رسیدن به درصد انتخابی و باقی‌ماندن حداکثر 2 دقیقه حذف می‌شود. در 0% با آغاز پخش و در 100% با پایان پخش حذف می‌شود."
   Repair Playlists: ترمیم فهرست‌های پخش
-  Repair Description: جزئیات گم‌شدهٔ ویدیوها را پس از وارد کردن فایل ZIP از YouTube Takeout بازیابی کنید. ترتیب ویدیوها در فهرست‌های پخش تغییر نمی‌کند.
+  Repair Description: جزئیات گم‌شدهٔ ویدیوها را پس از وارد کردن فهرست‌های پخش بازیابی کنید. ترتیب ویدیوها در فهرست‌های پخش تغییر نمی‌کند.
   Remove Unavailable Videos: "ویدیوهای غیرقابل دسترس را حذف کنید"
   Remove Unavailable Videos Confirmation: "ویدیوهای غیرقابل دسترس حذف شوند؟ یافت شد: {count}. بررسی ممکن نبود: {uncertain}. ویدیوهای بررسی‌نشده نگه داشته می‌شوند."
   Add Missing Videos: "افزودن ویدیوهای موجود در فهرست پخش منبع که در این فهرست نیستند"
@@ -508,6 +539,7 @@ Settings:
     All Settings: همه تنظیمات
     Profile Selector Hint: برای تعویض نمایه می‌توانید روی نماد نمایه نیز راست‌کلیک کنید
     Profile Selector Touch Hint: برای تعویض نمایه می‌توانید نماد نمایه را لمس کرده و نگه دارید
+    Profile Selector Remote Hint: برای تعویض نمایه می‌توانید نماد نمایه را فشار داده و نگه دارید
   Categories:
     General Description: زبان، راه‌اندازی، زبانه‌ها و ترجمه
     Appearance: ظاهر
@@ -516,7 +548,7 @@ Settings:
     Layout: چیدمان
     Playback Description: پیش‌فرض‌های پخش‌کننده، زیرنویس‌ها و تنظیمات هر کانال
     Subscriptions Description: تازه‌سازی خوراک‌ها، اعلان ویدیوهای جدید و خوراک‌های RSS
-    Downloads Description: پوشه بارگیری، الگوها و بارگیری‌های خودکار
+    Downloads Description: پوشه بارگیری، الگوها، بارگیری‌های خودکار و تصاویر بندانگشتی
     Focus: تمرکز
     Focus Description: محتوای پنهان، محدودیت‌های تماشا، یادآورها و کنترل والدین
     Add-ons: افزونه‌ها
@@ -704,6 +736,14 @@ Settings:
       Tooltip: نظرات را هنگام باز شدن صفحه بارگذاری کن و هنگام پیمایش نظرات بیشتری بارگذاری کن.
     Haptic Feedback: بازخورد لمسی
     Ignore System Haptics Setting: نادیده گرفتن تنظیم بازخورد لمسی سیستم
+    Sections:
+      Startup and Tabs: راه‌اندازی و زبانه‌ها
+      Language and Region: زبان و منطقه
+      System: سیستم
+      Browsing: مرور
+    Content Language:
+      Content Language: زبان محتوا
+      App Language: زبان برنامه
   Context Menu Search Settings:
     Context Menu Search Settings: جست‌وجوی منوی زمینه
     Description: موتورهای جست‌وجویی را انتخاب کنید که با کلیک راست روی متن انتخاب‌شده نمایش داده می‌شوند. جست‌وجوها در مرورگر پیش‌فرض شما باز می‌شوند.
@@ -1051,6 +1091,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: نمایش زمان هماهنگ‌شده با سرعت پخش
     Use YouTube-style Shorts: استفاده از ویدیوهای کوتاه به سبک YouTube
     Loop Shorts: تکرار ویدیوهای کوتاه
+    Autoplay Next Short: پخش خودکار ویدیوی کوتاه بعدی
     Remember Volume: به‌خاطر سپردن بلندی صدا
     Skip Silence: ردکردن سکوت
     Show Skip Silence Toggle: نمایش کلید ردکردن سکوت
@@ -1195,6 +1236,8 @@ Settings:
     Automatic Downloads No Channels: پیش از تنظیم بارگیری خودکار، مشترک یک کانال شوید.
     No Matching Automatic Download Channels: هیچ کانالی با جست‌وجوی شما مطابقت ندارد.
     Automatic Downloads Livestreams: پخش‌های زنده
+    Automatic Downloads Save Thumbnails: ذخیره تصاویر بندانگشتی
+    No Media Download: رسانه بارگیری نشود
     Minimum Duration Seconds: کمترین مدت (ثانیه)
     Maximum Duration Seconds: بیشترین مدت (ثانیه)
     Minimum File Size MB: کمترین حجم فایل (MB)
@@ -1208,6 +1251,18 @@ Settings:
       Download Automatically Only: بارگیری خودکار فقط
       On Unmetered Networks: در شبکه‌های بدون محدودیت
       While Charging: هنگام شارژ
+  Thumbnail Saving:
+    Thumbnail Saving: تصاویر بندانگشتی
+    Enable: فعال‌سازی ذخیره تصاویر بندانگشتی
+    Folder: پوشه تصاویر بندانگشتی
+    Folder Placeholder: در اولین ذخیره پرسیده می‌شود
+    Ask Where To Save Description: این دستگاه برای هر تصویر بندانگشتی می‌پرسد کجا ذخیره شود.
+    File Name Label: الگوی نام فایل
+    File Name Tooltip: می‌توانید از متغیرهای زیر استفاده کنید. %c نام کانال. %v عنوان ویدیو. %i شناسه ویدیو. %Y سال 4 رقمی. %M ماه 2 رقمی. %D روز 2 رقمی. %H ساعت 2 رقمی. %N دقیقه 2 رقمی. %S ثانیه 2 رقمی. تاریخ، زمان انتشار ویدیو است، یا اگر نامشخص باشد، زمان ذخیره تصویر بندانگشتی.
+    Automatic Saving Description: برای ذخیره خودکار تصاویر بندانگشتی ویدیوهای جدید، «ذخیره تصاویر بندانگشتی» را برای کانال‌های آن‌ها در «مدیریت بارگیری خودکار» روشن کنید. ذخیره خودکار به یک پوشه تصاویر بندانگشتی نیاز دارد.
+    Example:
+      Title: عنوان ویدیو
+      Channel: نام کانال
   External Software Settings:
     Create YouTube session: "ایجاد نشست YouTube"
     YouTube session hint: "در صورت نیاز وارد شوید و نشست را ذخیره کنید. در تنظیمات انتخاب کنید که برای بارگیری، پخش یا زیرنویس استفاده شود."
@@ -1361,6 +1416,7 @@ Settings:
     History Data: تاریخچه‌های ذخیره‌شده
     Video Metadata Description: عنوان‌ها، تصاویر بندانگشتی و توضیحات پیشین ویدیوهای پشتیبانی‌شده را نگه می‌دارد. پس از حذف، نسخه‌های قدیمی دوباره ساخته نمی‌شوند.
     Video Metadata Effect: نسخه‌های ذخیره‌شدهٔ فراداده برای همیشه حذف می‌شوند. جزئیات کنونی ویدیو همچنان قابل دریافت است.
+    Removed Videos Effect: "ویدیوهای حذف‌شده‌ای که در اشتراک‌های شما پیدا شده‌اند نیز پاک می‌شوند، از جمله آن‌هایی که نگه داشته‌اید."
     Watch History: تاریخچه و آمار تماشا
     Watch History Description: تاریخچهٔ تماشا ویدیوهای دیده‌شده و میزان پیشرفت را ثبت می‌کند. آمار تماشا مجموع تماشای روزانه را نگه می‌دارد. مدت نگهداری فقط بر تاریخچهٔ تماشا اثر دارد.
     Clear Watch Statistics: پاک‌کردن آمار تماشا
@@ -1409,6 +1465,11 @@ Settings:
       Enable Twitch Page: فعال‌سازی صفحهٔ Twitch
       Notify When Live: اعلان هنگام شروع پخش زندهٔ کانال‌های دنبال‌شدهٔ Twitch
       Auto Refresh Interval: فاصلهٔ تازه‌سازی خودکار پلتفرم‌های دیگر
+    Track Removed Videos: ردیابی ویدیوهای برداشته‌شده
+    Notify About Removed Videos: اعلان برای ویدیوهای برداشته‌شده
+    Keep Removed Videos For: مدت نگهداری ویدیوهای برداشته‌شده
+    Show Removed Videos: نمایش ویدیوهای برداشته‌شده
+    Check Older Videos: بررسی ویدیوهای قدیمی‌تر
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "پنهان کردن ویدیوهای تماشاشده در جستجو و پیشنهادها"
     Hide Full Screen Video Title: پنهان کردن عنوان ویدیو در پنجرهٔ کامل / تمام‌صفحه
@@ -1444,6 +1505,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "توقف پخش خودکار در زمان خواب و پس از رسیدن به محدودیت روزانه"
     Hide Popularity Graph: "پنهان کردن نمودار محبوبیت"
     AI Video Summaries: خلاصه‌های ویدیویی هوش مصنوعی
+    Video Card AI Summaries:
+      Video Card AI Summaries: "خلاصه‌های هوش مصنوعی روی کارت‌های ویدیو"
+      Context Menu: "منوی زمینه"
+      Hover: "هنگام قرار گرفتن نشانگر"
     Hide: پنهان
     Collapsed: جمع‌شده
     Expanded: بازشده
@@ -1461,6 +1526,8 @@ Settings:
     Sections:
       Digital Wellbeing: "سلامت دیجیتال"
       Visible While Paused: نمایش هنگام توقف در پنجرهٔ کامل / تمام‌صفحه
+      Subscriptions and Channels: اشتراک‌ها و کانال‌ها
+      Blocked Content: محتوای مسدودشده
     Hide Channel Avatars: پنهان‌کردن آواتار کانال‌ها
     Shorten View Counts: کوتاه‌کردن شمار بازدید، دیدگاه‌ها و پسند دیدگاه‌ها
     Hide Live Chat Replay: پنهان‌کردن بازپخش گفت‌وگوی زنده
@@ -1475,9 +1542,43 @@ Settings:
     Add: افزودن
     Remove: حذف
     Hide Channel Shows: پنهان کردن زبانه "برنامه‌ها" کانال
+    Rows:
+      Video Lists: فهرست‌های ویدیو
+      Video Lists Description: خوراک‌ها، نتایج جستجو، صفحه‌های کانال و «تا بعدی»
+      App Interface: رابط برنامه
+      Engagement: تعامل
+      Comments and Chat: نظرات و گفت‌وگو
+      Recommendations: پیشنهادها
+      Player Extras: امکانات اضافی پخش‌کننده
+    Chips:
+      Channel Avatars: آواتار کانال‌ها
+      Subscriber Counts: تعداد دنبال‌کنندگان
+      Live Streams: پخش‌های زنده
+      Upcoming Premieres: اولین نمایش‌های آینده
+      Playlist Stats: آمار فهرست پخش
+      Recommendation Details: دلیل پیشنهادها
+      Sharing Actions: فعالیت‌های اشتراک‌گذاری
+      Watched in Subscriptions: ویدیوهای تماشاشده در اشتراک‌ها
+      Watched in Search and Recommendations: ویدیوهای تماشاشده در جستجو و پیشنهادها
+      Startup Splash: صفحهٔ آغازین
+      Header Sync Indicator: نشانگر همگام‌سازی در سربرگ
+      Featured Channels: کانال‌های ویژه
+      Likes and Dislikes: لایک‌ها و دیسلایک‌ها
+      Comment Likes: لایک‌های نظرات
+      Popularity Graph: نمودار محبوبیت
+      Repeat Stats: آمار تکرار
+      Profile Pictures in Comments: تصاویر پروفایل در نظرات
+      Live Chat: چت زنده
+      Live Chat Replay: بازپخش گفت‌وگوی زنده
+      End-Screen Recommendations: پیشنهادهای صفحهٔ پایانی
+      End-Screen Annotations: حاشیه‌نویسی‌های صفحهٔ پایانی
+      Paid Promotion Badge: نشان تبلیغ پولی
+      A-B Repeat: تکرار A-B
+      Full Screen Video Title: عنوان ویدیو در پنجرهٔ کامل و تمام‌صفحه
   Data Settings:
     Backup separate profile data: "این پشتیبان شامل داده‌های {count} نمایهٔ جدا نیز هست که در همان نمایه بازیابی می‌شود. | این پشتیبان شامل داده‌های {count} نمایهٔ جدا نیز هست که در همان نمایه‌ها بازیابی می‌شوند."
     Subscription cache file: "این فایل فقط ویدیوهای اشتراک‌های شما را در حافظهٔ پنهان نگه می‌دارد، نه خود کانال‌ها را. به‌جای آن profiles.db یا یک خروجی اشتراک‌ها را انتخاب کنید."
+    Not a NewPipe backup: "این فایل ZIP پشتیبان NewPipe نیست."
     Settings could not be imported: "وارد کردن تنظیمات ممکن نشد"
     Some settings could not be imported: "وارد کردن همه تنظیمات ممکن نشد ({failed} از {total} ناموفق بود)"
     Scheduled backups: "پشتیبان‌گیری زمان‌بندی‌شده"
@@ -1538,10 +1639,10 @@ Settings:
     Setting object has insufficient data, skipping item: داده‌های شیء تنظیمات کافی نیست؛ مورد نادیده گرفته شد
     Unknown setting key: 'کلید تنظیمات ناشناخته: {key}'
     Non-transferable setting key: 'کلید تنظیمات انتقال‌ناپذیر: {key}'
-    Import subscriptions formats: 'قالب‌های پشتیبانی‌شده: OpenTubeX / FreeTube (.db)، YouTube Takeout (.csv، .json، .opml)، NewPipe (.json)، پشتیبان LibreTube یا خروجی FreeTube (.json)'
-    Import history formats: 'قالب‌های پشتیبانی‌شده: OpenTubeX / FreeTube (.db)، YouTube Takeout (.json)، پشتیبان LibreTube (.json)'
-    Import playlists formats: 'قالب‌های پشتیبانی‌شده: OpenTubeX / FreeTube (.db)، YouTube Takeout (.csv)'
-    Import search history formats: 'قالب‌های پشتیبانی‌شده: OpenTubeX / FreeTube (.db)، YouTube Takeout (.json)'
+    Import subscriptions formats: 'قالب‌های پشتیبانی‌شده: OpenTubeX / FreeTube (.db)، YouTube Takeout (.csv، .json، .opml)، NewPipe (.json)، پشتیبان NewPipe (.zip)، پشتیبان LibreTube یا خروجی FreeTube (.json)'
+    Import history formats: 'قالب‌های پشتیبانی‌شده: OpenTubeX / FreeTube (.db)، YouTube Takeout (.json)، پشتیبان LibreTube (.json)، Invidious (.json)، پشتیبان NewPipe (.zip)'
+    Import playlists formats: 'قالب‌های پشتیبانی‌شده: OpenTubeX / FreeTube (.db)، YouTube Takeout (.csv)، Invidious (.json)، پشتیبان NewPipe (.zip)، LibreTube (.json)، Piped (.json)'
+    Import search history formats: 'قالب‌های پشتیبانی‌شده: OpenTubeX / FreeTube (.db)، YouTube Takeout (.json)، پشتیبان NewPipe (.zip)، پشتیبان LibreTube (.json)'
     Channel playback speeds: "سرعت‌های پخش کانال‌ها"
     Import channel playback speeds: "وارد کردن سرعت‌های پخش کانال‌ها"
     Channel playback speeds file: "فایل سرعت‌های پخش کانال‌ها"
@@ -1830,6 +1931,7 @@ Tutorial:
     Title: تنظیمات و نمایه‌ها
     Description: منوی نمایهٔ شما شامل تنظیمات سریع، دانلودها و همهٔ تنظیمات دیگر است. برای تغییر نمایه، روی آن راست‌کلیک کنید.
     Touch Description: منوی نمایهٔ شما شامل تنظیمات سریع، دانلودها و همهٔ تنظیمات دیگر است. برای تغییر نمایه، آن را لمس کرده و نگه دارید.
+    Remote Description: منوی نمایهٔ شما شامل تنظیمات سریع، دانلودها و همهٔ تنظیمات دیگر است. برای تغییر نمایه، آن را فشار داده و نگه دارید.
 About:
   Project: پروژه
   Community: جامعه
@@ -1924,6 +2026,7 @@ Channel:
     Shows: برنامه‌ها
     This channel does not currently have any shows: این کانال در حال حاضر هیچ برنامه‌ای ندارد
   Show refresh errors: "نمایش خطاهای به‌روزرسانی"
+  Track removed videos: ردیابی ویدیوهای برداشته‌شده
 Video:
   Play in Background: "پخش در پس‌زمینه"
   Info panel source: 'منبع: {source}'
@@ -1932,6 +2035,9 @@ Video:
   Mark As Fully Watched: علامت‌گذاری به‌عنوان کاملاً دیده‌شده
   AI-generated video summary: "خلاصهٔ تولیدشده با هوش مصنوعی از ویدیو"
   Quality and accuracy may vary: "کیفیت و دقت ممکن است متفاوت باشد"
+  Show AI Summary: "نمایش خلاصه هوش مصنوعی"
+  No AI summary: "یوتیوب خلاصه هوش مصنوعی برای این ویدیو ندارد"
+  Failed to load AI summary: "بارگذاری خلاصه هوش مصنوعی ناموفق بود"
   Includes paid promotion: دارای تبلیغ پولی
   Age Restricted Badge: دارای محدودیت سنی
   Music Video Badge: ویدیوی موسیقی
@@ -2311,6 +2417,7 @@ Video:
     Confirm Arguments Warning: "برخی آرگومان‌ها می‌توانند برنامه اجرا کنند یا فایل‌ها را بازنویسی کنند. فقط اگر خودتان آن‌ها را افزوده‌اید ادامه دهید."
     Run: "اجرا"
     LaunchCanceledTemplate: "{externalPlayer} باز نشد"
+  Save Thumbnail: ذخیره تصویر بندانگشتی
 Playlist:
   Playlist Already Preloaded: "همه ویدیوهای فهرست پخش از قبل پیش‌بارگذاری شده‌اند"
   Playlist Preload Progress: "در حال پیش‌بارگذاری ویدیوها: {completed} از {requested}"
@@ -2325,6 +2432,8 @@ Playlist:
   Unavailable videos are hidden: ویدیوهای در دسترس‌نبوده پنهان هستند
   Add Playlist to Queue: "افزودن فهرست پخش به صف"
   Playlist Added to Queue: "فهرست پخش به صف افزوده شد"
+  Sort By:
+    Default: پیش‌فرض
 Change Format:
   yt-dlp Error Template: "yt-dlp نتوانست جریان‌ها را فراهم کند: {error}"
   Local Video File: فایل ویدیویی محلی
@@ -2425,6 +2534,7 @@ Context Menu:
   Selection Too Long: متن انتخاب‌شده برای جست‌وجو بیش از حد بلند است (> {count} نویسه)
   Background Tab: زبانه پس‌زمینه
   Open in an Incognito Tab: باز کردن در زبانهٔ ناشناس
+  Copy Links: "کپی پیوندها"
 Tab Organizer:
   Tab History: "تاریخچهٔ زبانه"
   Current Page: "صفحهٔ کنونی"
@@ -2481,6 +2591,7 @@ Tab Organizer:
   Close Tab: بستن {title}
   No Open Results: هیچ زبانهٔ بازی با این جست‌وجو مطابقت ندارد.
   Recently Closed: اخیراً بسته‌شده
+  Recently Closed Hint: "برای دیدن همه برگه‌های اخیراً بسته‌شده، لمس کنید و نگه دارید"
   Clear: پاک کردن
   No Closed Results: هیچ زبانهٔ اخیراً بسته‌شده‌ای با این جست‌وجو مطابقت ندارد.
   Drag Tab: برای انتقال به گروه بکشید
@@ -2588,6 +2699,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: جریان‌های ویدیو و صدا را از طریق سرور منتقل می‌کند. این گزینه را روشن نگه دارید، مگر اینکه سرور از همان اتصال اینترنت شما استفاده کند؛ زیرا YouTube جریان‌ها را فقط به نشانی‌ای می‌فرستد که آن‌ها را درخواست کرده است. تصاویر بندانگشتی همیشه مستقیماً از YouTube بارگذاری می‌شوند.
     Notifications: انتخاب کنید OpenTubeX چگونه شما را از پخش‌های زنده، ویدیوهای جدید و بارگیری‌های خودکار باخبر کند. با گزینهٔ سیستم و داخل برنامه، اعلان‌ها هنگام استفاده از OpenTubeX داخل آن و در غیر این صورت به‌صورت اعلان سیستم نمایش داده می‌شوند و زنگوله آن‌ها را نگه می‌دارد. گزینهٔ خاموش گزینه‌های اعلان را هم پنهان می‌کند.
     Ignore System Haptics Setting: هنگام فشار طولانی و حرکات اشاره‌ای لرزش ایجاد شود، حتی اگر بازخورد لمسی در تنظیمات Android خاموش باشد.
+    Content Language: زبانی که YouTube عنوان‌ها و توضیحات ویدیوها را، در صورت وجود ترجمه، به آن ترجمه می‌کند و برای تاریخ‌ها و شمارش‌ها به کار می‌برد. فقط برای API محلی اعمال می‌شود.
   Proxy Settings:
     IP Block Recovery Script Path: مسیر فایل اسکریپتی که هنگام شناسایی مسدودشدن IP اجرا می‌شود. OpenTubeX تا پایان آن منتظر می‌ماند و سپس ویدیو را دوباره بارگیری می‌کند. اگر روش جایگزین فعال باشد، اسکریپت فقط در صورت شکست آن نیز اجرا می‌شود.
   Player Settings:
@@ -2604,6 +2716,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: در صورت فعال بودن و تفاوت سرعت پخش با 1x، پخش‌کننده زمان تنظیم‌شده بر اساس سرعت پخش را پس از زمان عادی و داخل پرانتز نشان می‌دهد.
     Use YouTube-style Shorts: ویدیوهای کوتاه را در صفحه‌های اشتراک و کانال به‌صورت شبکه‌ای عمودی نشان می‌دهد و از پخش‌کننده ویدیوهای کوتاه به سبک YouTube استفاده می‌کند.
     Loop Shorts: در صورت فعال بودن، ویدیوهای کوتاه خودکار از ابتدا پخش می‌شوند. در صورت غیرفعال بودن، در پایان متوقف می‌شوند و دکمه پخش دوباره نمایش داده می‌شود.
+    Autoplay Next Short: در صورت فعال بودن، با پایان یک ویدیوی کوتاه، ویدیوی کوتاه بعدی در فید پخش می‌شود. آخرین ویدیوی کوتاه، و ویدیوی کوتاهی که نظرات یا پنل دیگری در آن باز است، به‌جای آن از تنظیم تکرار ویدیوهای کوتاه پیروی می‌کنند.
     Enable Video Zoom: کنترل بزرگ‌نمایی را در منوی تنظیمات پخش‌کننده نشان می‌دهد و میان‌برهای صفحه‌کلید و کنترل‌های جابه‌جایی آن را فعال می‌کند.
     Enable Seek History: تا زمان بسته شدن برنامه، به خاطر می‌سپارد در هر ویدیو از کجا پرش کرده‌اید. فهرست تاریخچهٔ پرش‌ها را در منوی تنظیمات پخش‌کننده نشان می‌دهد و میان‌برهای صفحه‌کلید آن را فعال می‌کند.
     Voice-over Translation: هنگام درخواست ترجمه، شناسه ویدیو، مدت‌زمان و زبان انتخابی را به سرویس غیررسمی ترجمه صوتی Yandex می‌فرستد. به‌طور پیش‌فرض غیرفعال است.
@@ -2669,6 +2782,8 @@ Tooltips:
     Platforms Auto Refresh Interval: هر چند وقت یک بار OpenTubeX کانال‌هایی را که در پلتفرم‌های دیگر دنبال می‌کنید هنگام باز بودن برنامه به‌طور خودکار تازه‌سازی می‌کند.
     Enable Twitch Page: به شما اجازه می‌دهد صفحهٔ Twitch را از ناوبری و پالت فرمان باز کنید. در آن‌جا می‌توانید دسته‌بندی‌های محبوب و کانال‌های زنده را مرور کنید و در Twitch جست‌وجو کنید.
     Twitch Notify When Live: وقتی یکی از کانال‌های Twitch دنبال‌شدهٔ شما پخش را آغاز کند، به شما اعلان می‌دهد. OpenTubeX تا زمانی که باز است هر چند دقیقه یک بار بررسی می‌کند، و هنگامی که بسته است نیز اگر در آن زمان اشتراک‌ها را تازه کند.
+    Track Removed Videos: وقتی ویدیویی از آخرین بارگذاری‌های یک کانال دنبال‌شده ناپدید شود، OpenTubeX آن را دو بار بررسی می‌کند و اگر حذف، خصوصی یا بدون لیست شده باشد یا دیگر در دسترس نباشد، آن را در ویدیوهای برداشته‌شده فهرست می‌کند. فقط ویدیوهایی را می‌تواند تشخیص دهد که قبلاً در خوراک‌ها فهرست شده‌اند و ویدیوهای قدیمی‌تر را هر از گاهی بررسی می‌کند. می‌توانید آن را برای یک کانال در تنظیمات اشتراک آن خاموش کنید. به تاریخچهٔ فراداده نیاز دارد که همراه با آن روشن می‌شود. این تاریخچه عنوان‌ها و تصاویر بندانگشتی ویدیوها را نگه می‌دارد و پاک کردن آن، ویدیوهای برداشته‌شده را نیز پاک می‌کند.
+    Check Older Videos: اینکه OpenTubeX هر چند وقت یک بار برخی از ویدیوهایی را که دیگر جزو آخرین بارگذاری‌های کانال‌های ردیابی‌شده نیستند، و مجموع بازدیدهای برخی کانال‌ها را بررسی کند. وقتی تعداد بازدیدهای یک کانال کاهش یابد، ویدیوهای آن زودتر بررسی می‌شوند، اما فقط بررسی هر ویدیو تعیین می‌کند که برداشته شده است یا نه.
   Theme Settings:
     Toggle Playback With Tab Icon: کلیک روی نماد زبانه‌ای که ویدیوی در حال پخش یا متوقف‌شده دارد، آن را بدون رفتن به آن زبانه متوقف یا از سر گرفته می‌کند.
     Only Show Important Notifications: اعلان‌های درون‌برنامه‌ای را که فقط یک کار را تأیید می‌کنند یا وضعیتی را گزارش می‌دهند، از جمله آن‌هایی که بازگردانی را ارائه می‌دهند، پنهان می‌کند. خطاها، هشدارها، یادآورهایی که تنظیم کرده‌اید و اعلان‌هایی که از شما تصمیمی می‌خواهند، مانند درخواست‌های به‌روزرسانی، همچنان نمایش داده می‌شوند. پیشرفت کارهای پس‌زمینه، مانند تازه‌سازی اشتراک‌ها، به‌جای اعلان در نوار پیشرفت سراسری نمایش داده می‌شود. اعلان‌های سیستم تحت تأثیر قرار نمی‌گیرند.
@@ -2708,9 +2823,9 @@ KeyboardShortcutPrompt:
   Reassign: اختصاص دوباره
   Sections:
     App:
-      Tabs: "برنامه:\_زبانه‌ها"
-      Search and Page: "برنامه:\_جست‌وجو و صفحه"
-      Window and View: "برنامه:\_پنجره و نما"
+      Tabs: "برنامه: زبانه‌ها"
+      Search and Page: "برنامه: جست‌وجو و صفحه"
+      Window and View: "برنامه: پنجره و نما"
   New Tab: ایجاد زبانه جدید
   Close Tab: بستن زبانه فعلی
   Reload Tab: بارگیری دوباره زبانه فعلی
@@ -2765,9 +2880,9 @@ CommandPalette:
     One Tab: ابتدا زبانه دیگری باز کنید
     Active Tab: این زبانه فعال است
     Active Profile: این نمایه فعال است
-    Download Finished: این بارگیری دیگر در حال اجرا نیست
     Video: ابتدا ویدیویی باز کنید
 Downloads:
+  Unsupported yt-dlp Option: 'این گزینه yt-dlp مجاز نیست: {option}'
   Customize Download: 'سفارشی‌سازی…'
   Download Started: 'بارگیری «{title}» آغاز شد'
   Already Downloading: '«{title}» در حال بارگیری است'
@@ -2799,6 +2914,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: پاک‌کردن موارد ناموفق، لغوشده، ردشده و ناموجود
   Clear From List: حذف از فهرست
   Show in Folder: نمایش در پوشه
+  Share: هم‌رسانی
+  Open With: باز کردن با…
   Play Download: پخش فایل بارگیری‌شده
   Retry Download: تلاش دوباره برای بارگیری
   Pause Download: مکث بارگیری
@@ -3061,6 +3178,9 @@ Subscription Groups:
   Delete Failed: گروه حذف نشد.
   Group Icon: نماد گروه
   No Icon: بدون نماد
+  Show Channels in All: نمایش کانال‌ها در «همه»
+  Show Channels in All Description: در صورت غیرفعال بودن، کانال‌هایی که فقط در این گروه هستند از فید اشتراک‌های «همه» پنهان می‌شوند.
+  All Hidden From All: همه کانال‌های نمایه فعلی از فید «همه» پنهان شده‌اند.
 Yattee Server:
   API Error (Click to copy): خطای سرور Yattee (برای کپی کلیک کنید)
   Unsupported page: این صفحه با سرور Yattee در دسترس نیست. برای بارگذاری آن با API محلی، «{fallbackSetting}» را روشن کنید.
@@ -3072,6 +3192,7 @@ Yattee Server:
     Not configured: نشانی سرور Yattee خود را در تنظیمات → پیشرفته وارد کنید.
     HTTPS required: Android فقط می‌تواند ویدیوها را از سرورهای Yattee که از HTTPS استفاده می‌کنند پخش کند.
     Streams unavailable: بارگیری جریان‌های این ویدیو از سرور Yattee ممکن نشد. برای بررسی سرور از «آزمایش اتصال» در تنظیمات → پیشرفته استفاده کنید.
+    Unreachable: دسترسی به سرور Yattee ({instance}) ممکن نشد. نشانی و فعال بودن سرور را در تنظیمات ← پیشرفته بررسی کنید.
 Yattee Fallback Warning: این درخواست سرور Yattee پیکربندی‌شدهٔ شما را دور می‌زند و مستقیماً به YouTube وصل می‌شود و نشانی IP شما را آشکار می‌کند.
 Update With Package Manager: 'به‌روزرسانی با {packageManager}:'
 Update Command Copied: 'فرمان به‌روزرسانی کپی شد'
@@ -3182,3 +3303,37 @@ Incognito Tab: زبانه ناشناس
 Text Translation:
   Translating, please wait: در حال ترجمه، لطفاً صبر کنید
   Translation failed: ترجمه ناموفق بود
+Invidious:
+  Errors:
+    Not configured: هیچ نمونهٔ Invidious تنظیم نشده است. یکی را در تنظیمات ← پیشرفته انتخاب کنید.
+    Unreachable: دسترسی به نمونهٔ Invidious ({instance}) ممکن نشد. ممکن است از کار افتاده باشد یا اتصال شما را مسدود کرده باشد. نمونهٔ دیگری را در تنظیمات ← پیشرفته امتحان کنید.
+    Unreachable Web: دسترسی به نمونهٔ Invidious ({instance}) ممکن نشد. ممکن است از کار افتاده باشد، اتصال شما (مانند VPN) را مسدود کرده باشد، یا سرآیندهای CORS را نداشته باشد. نمونهٔ دیگری را در تنظیمات ← پیشرفته امتحان کنید.
+    Server error: نمونهٔ Invidious ({instance}) خطا برگرداند (HTTP {status}).
+Thumbnail Saved: تصویر بندانگشتی ذخیره شد
+Thumbnail Save Failed: ذخیره تصویر بندانگشتی ممکن نشد. {error}
+Thumbnail File Not Found: تصویر بندانگشتی ذخیره‌شده پیدا نشد.
+Automatic Thumbnail Save Failed: ذخیره تصویر بندانگشتی «{title}» ممکن نشد
+Removed Videos:
+  Removed Videos: ویدیوهای برداشته‌شده
+  Description: ویدیوهایی که از آخرین بارگذاری‌های کانال‌های دنبال‌شدهٔ شما ناپدید شده‌اند، همراه با آنچه OpenTubeX هنگام بررسی آن‌ها یافت. ویدیوهایی که نگه می‌دارید پس از پایان دورهٔ نگهداری باقی می‌مانند.
+  Tracking Off: ردیابی ویدیوهای برداشته‌شده خاموش است.
+  Open Settings: باز کردن تنظیمات
+  Empty: هنوز هیچ ویدیوی برداشته‌شده‌ای یافت نشده است
+  Empty Filter Message: هیچ ویدیوی برداشته‌شده‌ای با این فیلترها مطابقت ندارد.
+  Status Filter: وضعیت
+  All Statuses: همهٔ وضعیت‌ها
+  Detected Filter: زمان شناسایی
+  Detected: "شناسایی‌شده: {date}"
+  Last Seen: "آخرین بار دیده‌شده: {date}"
+  Keep: نگه داشتن
+  Statuses:
+    Deleted: حذف‌شده
+    Private: خصوصی
+    Unlisted: بدون لیست
+    Unavailable: دیگر در دسترس نیست
+    Unverified: بررسی ممکن نشد
+  Notifications:
+    Deleted: "{channel} یک ویدیو را حذف کرد"
+    Private: "{channel} یک ویدیو را خصوصی کرد"
+    Unlisted: "{channel} یک ویدیو را از لیست خارج کرد"
+    Unavailable: یک ویدیو از {channel} دیگر در دسترس نیست

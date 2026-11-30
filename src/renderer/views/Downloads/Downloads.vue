@@ -167,6 +167,7 @@
         @queue-next="queueDownload(download, true)"
         @remove="pendingRemoval = download"
         @retry="retryDownload(download)"
+        @share="shareDownload(download.id)"
       />
     </section>
 
@@ -270,6 +271,7 @@ import store from '../../store/index'
 import { formatBytes } from '../../helpers/fileSize'
 import { downloadQueueVideos, playDownloadedFile, refreshDownloadRecords } from '../../helpers/downloadPlayback'
 import { downloadFormats, filterCompletedDownloads } from '../../helpers/downloadFilters'
+import { downloadStartFailedMessage } from '../../helpers/downloadErrors'
 import { showToast } from '../../helpers/utils'
 import { openButtonMenu } from '../../helpers/buttonMenu'
 import { useSettingsOverlay } from '../../composables/useSettingsOverlay'
@@ -419,6 +421,12 @@ async function openDownload(id) {
     showToast({ message: t('Downloads.File Not Found'), icon: ['fas', 'circle-exclamation'] })
   }
 }
+async function shareDownload(id) {
+  if (!await ytDlp.ytDlpShareDownload(id)) {
+    await refreshDownloads()
+    showToast({ message: t('Downloads.File Not Found'), icon: ['fas', 'circle-exclamation'] })
+  }
+}
 async function queueDownload(download, playNext = false) {
   const refreshedDownload = (await refreshDownloads()).find(record => record.id === download.id)
   const videos = refreshedDownload ? downloadQueueVideos(refreshedDownload) : []
@@ -468,7 +476,7 @@ async function retryDownload(download) {
     retryingDownloadIds.value = retryingDownloadIds.value.filter(id => id !== download.id)
   }
   if (result == null || !('id' in result)) {
-    showToast({ message: t('Downloads.Download Failed'), icon: ['fas', 'circle-exclamation'] })
+    showToast({ message: downloadStartFailedMessage(result, retryPayload.customArgs, store.getters.getYtDlpDownloadCustomArgs, t), icon: ['fas', 'circle-exclamation'] })
     return
   }
 

@@ -99,8 +99,8 @@ final class SubscriptionRefreshHttpClient {
                 if (format.equals("local") || format.equals("localPlaylist")) {
                     if (format.equals("local") && channelHasNoFeed(response, feed.type, channelId)) return emptyFeed(feed.type);
                     if (format.equals("local") && hasErrorAlert(response)) throw new ChannelUnavailableException();
-                    if (format.equals("localPlaylist") && topicChannelWithoutVideosTab &&
-                        response.optString("alerts").contains("The playlist does not exist.")) return emptyFeed(feed.type);
+                    // YouTube translates "The playlist does not exist.", but not the alert's type
+                    if (format.equals("localPlaylist") && topicChannelWithoutVideosTab && hasErrorAlert(response)) return emptyFeed(feed.type);
                     if (!hasSelectedContentTab(response.optJSONObject("contents"), format.equals("local") ? optionalTabPath(feed.type) : null) || hasErrorAlert(response)) {
                         throw new IOException("Channel unavailable");
                     }
@@ -112,6 +112,11 @@ final class SubscriptionRefreshHttpClient {
                         throw new IOException("Topic channel requires its uploads playlist");
                     }
                     JSONObject payload = new JSONObject().put("backgroundFormat", format).put("data", response);
+                    // The app parses the response in the language it was requested in, which the settings may have changed since
+                    String requestBody = request.optString("body");
+                    JSONObject context = requestBody.isEmpty() ? null : new JSONObject(requestBody).optJSONObject("context");
+                    String language = context == null || context.optJSONObject("client") == null ? "" : context.getJSONObject("client").optString("hl");
+                    if (!language.isEmpty()) payload.put("language", language);
                     if (format.equals("local") && feed.type.equals("live")) {
                         JSONObject page = response;
                         for (int count = 0; ; count++) {

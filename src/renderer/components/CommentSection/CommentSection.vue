@@ -717,6 +717,7 @@
 <script setup>
 import { FtIcon } from '@opentubex/icons'
 import { inject, computed, nextTick, onBeforeUnmount, provide, reactive, ref, shallowRef, toRaw, useTemplateRef, watch } from 'vue'
+import { isRendered } from '../../helpers/rendered'
 import { useI18n } from 'vue-i18n'
 import { ObserveVisibility as vObserveVisibility } from 'vue-observe-visibility'
 
@@ -775,6 +776,7 @@ import {
   parseLocalSubscriberCount,
   translateCommentText
 } from '../../helpers/api/local'
+import { getRequestLanguage, parseInRequestLanguage, setRequestLanguage } from '../../helpers/youtube-text'
 import {
   getInvidiousCommunityPostCommentReplies,
   getInvidiousCommunityPostComments,
@@ -853,9 +855,9 @@ const props = defineProps({
     type: String,
     default: '',
   },
-  // Playback position in seconds, which the Timed sort follows.
+  // Playback position in seconds (or a reactive getter), which the Timed sort follows.
   currentTime: {
-    type: Number,
+    type: [Number, Function],
     default: null,
   }
 })
@@ -1291,6 +1293,9 @@ const commentPlainTextCache = new WeakMap()
 
 function getCommentPlainText(comment) {
   const text = comment.text ?? ''
+  if (!/[<&\r]/.test(text)) {
+    return text
+  }
   const cacheKey = toRaw(comment)
   const cached = commentPlainTextCache.get(cacheKey)
   if (cached !== undefined && cached.text === text) {
@@ -1470,7 +1475,7 @@ const commentEntries = computed(() => {
 // changes when a comment appears or disappears, not on every time update.
 const timedCommentCutoff = computed(() => {
   if (!isTimedSort.value) return Infinity
-  const time = props.currentTime ?? 0
+  const time = (typeof props.currentTime === 'function' ? props.currentTime() : props.currentTime) ?? 0
   return commentData.value.reduce((cutoff, comment) => {
     return comment.timedSeconds <= time ? Math.max(cutoff, comment.timedSeconds) : cutoff
   }, -1)
@@ -1478,7 +1483,7 @@ const timedCommentCutoff = computed(() => {
 
 const nextTimedCommentSeconds = computed(() => {
   if (!isTimedSort.value) return null
-  const time = props.currentTime ?? 0
+  const time = (typeof props.currentTime === 'function' ? props.currentTime() : props.currentTime) ?? 0
   return commentData.value.reduce((next, comment) => {
     return comment.timedSeconds > time && (next === null || comment.timedSeconds < next) ? comment.timedSeconds : next
   }, null)
@@ -1749,6 +1754,9 @@ function normalizeCommentAuthor(author) {
  * @returns {{ channelId: string, handle: string, author: string } | null}
  */
 function getLeadingMention(html) {
+  if (!/<a[\s>]/i.test(html)) {
+    return null
+  }
   const document = new DOMParser().parseFromString(html, 'text/html')
   const firstAnchor = document.body.querySelector('a')
 
@@ -2268,7 +2276,7 @@ const phoneHeaderActionCount = computed(() => {
 
 function updatePhoneHeaderOverflow() {
   const header = commentHeader.value
-  if (!header || !phonePanelHeader?.value) return
+  if (!header || !phonePanelHeader?.value || !isRendered(header)) return
   const heading = header.querySelector('h3')
   const titleWidth = heading.firstElementChild.getBoundingClientRect().width +
     parseFloat(getComputedStyle(heading).columnGap) + heading.querySelector('.commentHeaderTitle').scrollWidth
@@ -2601,9 +2609,14 @@ async function getCommentDataLocal(more = false) {
     let comments
     let loadedSortNewest
     if (more) {
-      comments = await nextPageToken.value.getContinuation()
+      const previousPage = nextPageToken.value
+      comments = setRequestLanguage(await previousPage.getContinuation(), getRequestLanguage(previousPage))
     } else if (localCommentsInstance?.header?.sort_menu?.sub_menu_items?.[sortNewest.value ? 1 : 0] && !props.highlightedCommentId) {
-      comments = await localCommentsInstance.applySort(sortNewest.value ? 'NEWEST_FIRST' : 'TOP_COMMENTS')
+      const previousInstance = localCommentsInstance
+      comments = setRequestLanguage(
+        await previousInstance.applySort(sortNewest.value ? 'NEWEST_FIRST' : 'TOP_COMMENTS'),
+        getRequestLanguage(previousInstance)
+      )
     } else {
       const sortBy = sortNewest.value ? 'NEWEST_FIRST' : undefined
       if (props.isPostComments) {
@@ -2628,13 +2641,11 @@ async function getCommentDataLocal(more = false) {
       localCommentsInstance = comments
     }
 
-    setLocalCommentCount(comments)
+    parseInRequestLanguage(comments, () => setLocalCommentCount(comments))
 
-    const parsedComments = prioritizeHighlightedComment(
-      comments.contents
-        .map(commentThread => parseLocalCommentThread(commentThread, false))
-        .filter(Boolean)
-    )
+    const parsedComments = prioritizeHighlightedComment(parseInRequestLanguage(comments, () => comments.contents
+      .map(commentThread => parseLocalCommentThread(commentThread, false))
+      .filter(Boolean)))
 
     if (more) {
       commentData.value = commentData.value.concat(withLocalCommentChanges(parsedComments))
@@ -2723,7 +2734,7 @@ async function getTimedCommentDataLocal() {
 async function getTimedCommentThread(commentId) {
   const comments = await getLocalComments(props.id, undefined, commentId)
   const thread = comments.contents.find(thread => thread.comment?.comment_id === commentId)
-  return thread?.has_replies ? thread : null
+  return thread?.has_replies ? setRequestLanguage(thread, getRequestLanguage(comments)) : null
 }
 
 /**
@@ -2784,6 +2795,8 @@ async function getCommentRepliesLocal(index, commentId = null) {
 
     let replyThreads
     let nextContinuation
+    // Replies come from the session of the comments they answer, or of the thread a timed comment loaded
+    const languageSource = getRequestLanguage(continuation) ? continuation : localCommentsInstance
     const hasLoadedReplyBatch = !!continuation.replies
     const loadInitialReplies = 'getReplies' in continuation &&
       shouldLoadInitialReplies(
@@ -2800,7 +2813,7 @@ async function getCommentRepliesLocal(index, commentId = null) {
       replyThreads = continuation.replies ?? []
       nextContinuation = continuation.has_continuation ? continuation : null
     } else {
-      const response = await continuation.getContinuation()
+      const response = setRequestLanguage(await continuation.getContinuation(), getRequestLanguage(languageSource))
       replyThreads = response.replies
       nextContinuation = response.has_continuation ? response : null
     }
@@ -2811,9 +2824,9 @@ async function getCommentRepliesLocal(index, commentId = null) {
     const shown = findShownComment(getRootCommentId(comment.id), comment.id)
     if (!shown) return
 
-    const parsedReplies = replyThreads
+    const parsedReplies = parseInRequestLanguage(languageSource, () => replyThreads
       .map(reply => parseLocalCommentThread(reply))
-      .filter(Boolean)
+      .filter(Boolean))
 
     if (isEmptyReplyContinuation(parsedReplies.length, nextContinuation !== null)) {
       replyTokens.delete(shown.id)

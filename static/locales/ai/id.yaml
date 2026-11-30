@@ -112,8 +112,34 @@ Stats:
   Week by week: Per minggu
   Last 14 days: 14 hari terakhir
   Last 8 weeks: 8 minggu terakhir
-  Daily chart aria: Waktu tonton harian selama 14 hari terakhir
   Weekly chart aria: Waktu tonton mingguan selama 8 minggu terakhir
+  Period: Periode
+  Last 7 days: 7 hari terakhir
+  Last 30 days: 30 hari terakhir
+  Last 90 days: 90 hari terakhir
+  Last 12 months: 12 bulan terakhir
+  All time: Sepanjang waktu
+  Month by month: Per bulan
+  Week of: 'Minggu mulai {date}'
+  Period chart aria: 'Grafik waktu tonton: {period}'
+  Unknown channel: Kanal tidak dikenal
+  Breakdown: Kanal dan grup
+  In total: 'Total {duration}'
+  Channels: Kanal
+  Groups: Grup
+  Sort by: Urutkan menurut
+  Watch time: Waktu tonton
+  Videos: Video
+  Completion rate: Tingkat penyelesaian
+  Video count: '{count} video'
+  Channel count: '{count} kanal'
+  Completed share: '{percent} selesai'
+  Average per video: '{duration} per video'
+  No channel data: Belum ada waktu tonton dengan kanal yang dikenal pada periode ini. Kanal dicatat untuk video yang Anda tonton mulai sekarang.
+  Show all: 'Tampilkan semua ({count})'
+  Show fewer: Tampilkan lebih sedikit
+  Group totals overlap: Kanal bisa termasuk dalam beberapa grup, sehingga total grup bisa melebihi total waktu tonton.
+  Unattributed time: 'Tanpa kanal yang dikenal: {duration}, seperti waktu yang ditonton sebelum kanal mulai dicatat.'
   No data: Waktu tonton akan muncul di sini setelah Anda menonton video.
   Estimate note: Waktu tonton sebelum pembaruan ini diperkirakan dari progres pemutaran yang tersimpan.
   Adjust imported watch time: Sesuaikan waktu tonton yang diimpor
@@ -152,6 +178,11 @@ Home Page:
   Familiar: "Familier"
   Balanced: "Seimbang"
   Explore: "Jelajahi"
+  Hide saved videos: Sembunyikan video tersimpan
+  Hide saved off: Nonaktif
+  Hide saved favorites and Watch Later: Favorit dan Tonton Nanti
+  Hide saved all playlists: Semua daftar putar
+  Hide saved videos description: Video tersimpan tetap memengaruhi rekomendasi Anda.
   Related to: "Terkait dengan {title}"
   More from: "Lainnya dari {channel}"
   Matches interest: "Sesuai minat Anda pada {topic}"
@@ -269,11 +300,11 @@ Subscriptions:
     Platform: Platform
     All Platforms: Semua platform
     Followed Channels: Kanal yang diikuti di platform lain
-    Description: Ikuti kanal di Twitch, SoundCloud, PeerTube, Rumble, Odysee, dan media.ccc.de untuk melihat unggahan mereka di tab Platform pada langganan Anda. Temukan kanal melalui pencarian, atau tambahkan menggunakan alamat halamannya. Media mereka diputar dengan yt-dlp.
+    Description: Ikuti kanal di Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion, dan media.ccc.de untuk melihat unggahan mereka di tab Platform pada langganan Anda. Temukan kanal melalui pencarian, atau tambahkan menggunakan alamat halamannya. Media mereka diputar dengan yt-dlp.
     Platform Description: Ikuti kanal di {platform} untuk melihat unggahan mereka di tab Platform pada langganan Anda. Temukan kanal melalui pencarian, atau tambahkan menggunakan alamat halamannya. Media mereka diputar dengan yt-dlp.
     Add Channel: Tambah Kanal
     Search Or Paste Channel: Cari atau tempel alamat kanal
-    Invalid Channel: Masukkan alamat halaman kanal di Twitch, SoundCloud, PeerTube, Rumble, Odysee, atau media.ccc.de.
+    Invalid Channel: Masukkan alamat halaman kanal di Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion, atau media.ccc.de.
     Channel Not Found: Tidak ada kanal di alamat ini.
     Channel Already Followed: Anda sudah mengikuti kanal ini.
     Channel Could Not Be Loaded: Kanal tidak dapat dimuat.
@@ -316,7 +347,7 @@ User Playlists:
   Removal threshold: "Ambang penghapusan"
   Removal threshold Tooltip: "Video dihapus setelah mencapai persentase yang dipilih dan menyisakan waktu tidak lebih dari 2 menit. Pada 0%, video dihapus saat pemutaran dimulai. Pada 100%, video dihapus saat pemutaran berakhir."
   Repair Playlists: Perbaiki playlist
-  Repair Description: Pulihkan detail video yang hilang setelah mengimpor ZIP YouTube Takeout. Urutan playlist tetap sama.
+  Repair Description: Pulihkan detail video yang hilang setelah mengimpor playlist. Urutan playlist tetap sama.
   Remove Unavailable Videos: "Hapus video yang tidak tersedia"
   Remove Unavailable Videos Confirmation: "Hapus video yang tidak tersedia? Ditemukan: {count}. Tidak dapat diperiksa: {uncertain}. Video yang tidak dapat diperiksa akan disimpan."
   Add Missing Videos: "Tambahkan video yang belum ada dari playlist sumber"
@@ -485,6 +516,7 @@ Settings:
     All Settings: Semua pengaturan
     Profile Selector Hint: Anda juga dapat mengeklik kanan ikon profil untuk berganti profil
     Profile Selector Touch Hint: Anda juga dapat mengetuk lama ikon profil untuk berganti profil
+    Profile Selector Remote Hint: Anda juga dapat menekan lama ikon profil untuk berganti profil
   Categories:
     General Description: Bahasa, saat mulai, tab, dan terjemahan
     Appearance: Tampilan
@@ -493,7 +525,7 @@ Settings:
     Layout: Tata letak
     Playback Description: Bawaan pemutar, takarir, dan pengaturan per saluran
     Subscriptions Description: Pembaruan umpan, notifikasi video baru, dan umpan RSS
-    Downloads Description: Folder unduhan, templat, dan unduhan otomatis
+    Downloads Description: Folder unduhan, templat, unduhan otomatis, dan thumbnail
     Focus: Fokus
     Focus Description: Konten tersembunyi, batas menonton, pengingat, dan kontrol orang tua
     Add-ons: Pengaya
@@ -681,6 +713,14 @@ Settings:
       Tooltip: Muat komentar saat halaman dibuka dan muat lebih banyak komentar saat Anda menggulir.
     Haptic Feedback: Umpan balik haptik
     Ignore System Haptics Setting: Abaikan setelan haptik sistem
+    Sections:
+      Startup and Tabs: Mulai aplikasi dan tab
+      Language and Region: Bahasa dan wilayah
+      System: Sistem
+      Browsing: Penjelajahan
+    Content Language:
+      Content Language: Bahasa Konten
+      App Language: Bahasa Aplikasi
   Context Menu Search Settings:
     Context Menu Search Settings: Pencarian Menu Konteks
     Description: Pilih mesin pencari yang muncul saat Anda mengeklik kanan teks terpilih. Pencarian dibuka di peramban bawaan.
@@ -1021,6 +1061,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Tampilkan Stempel Waktu yang Disesuaikan dengan Kecepatan Pemutaran
     Use YouTube-style Shorts: Gunakan Shorts Bergaya YouTube
     Loop Shorts: Putar Ulang Shorts
+    Autoplay Next Short: Putar Otomatis Shorts Berikutnya
     Remember Volume: Ingat Volume
     Skip Silence: Lewati Bagian Hening
     Show Skip Silence Toggle: Tampilkan Tombol Lewati Bagian Hening
@@ -1161,6 +1202,8 @@ Settings:
     Automatic Downloads No Channels: Langgani saluran sebelum mengatur unduhan otomatis.
     No Matching Automatic Download Channels: Tidak ada saluran yang cocok dengan pencarian Anda.
     Automatic Downloads Livestreams: Siaran langsung
+    Automatic Downloads Save Thumbnails: Simpan thumbnail
+    No Media Download: Jangan unduh media
     Minimum Duration Seconds: Durasi minimum (detik)
     Maximum Duration Seconds: Durasi maksimum (detik)
     Minimum File Size MB: Ukuran berkas minimum (MB)
@@ -1174,6 +1217,18 @@ Settings:
       Download Automatically Only: Unduh otomatis hanya
       On Unmetered Networks: Di jaringan tidak terukur
       While Charging: Saat mengisi daya
+  Thumbnail Saving:
+    Thumbnail Saving: Thumbnail
+    Enable: Aktifkan Penyimpanan Thumbnail
+    Folder: Folder Thumbnail
+    Folder Placeholder: Ditanyakan saat pertama kali menyimpan
+    Ask Where To Save Description: Perangkat ini menanyakan lokasi penyimpanan setiap thumbnail.
+    File Name Label: Pola Nama Berkas
+    File Name Tooltip: Anda dapat menggunakan variabel di bawah ini. %c Nama kanal. %v Judul video. %i ID Video. %Y Tahun 4 digit. %M Bulan 2 digit. %D Hari 2 digit. %H Jam 2 digit. %N Menit 2 digit. %S Detik 2 digit. Tanggalnya adalah saat video diterbitkan, atau saat thumbnail disimpan jika tidak diketahui.
+    Automatic Saving Description: Untuk menyimpan thumbnail unggahan baru secara otomatis, aktifkan Simpan thumbnail untuk kanalnya di Kelola Unduhan Otomatis. Penyimpanan otomatis memerlukan folder thumbnail.
+    Example:
+      Title: Judul video
+      Channel: Nama kanal
   External Software Settings:
     Create YouTube session: "Buat sesi YouTube"
     YouTube session hint: "Masuk jika diperlukan, lalu simpan sesi. Pilih di pengaturan apakah sesi digunakan untuk unduhan, pemutaran, atau subtitel."
@@ -1327,6 +1382,7 @@ Settings:
     History Data: Riwayat tersimpan
     Video Metadata Description: Menyimpan judul, gambar mini, dan deskripsi terdahulu untuk video yang didukung. Revisi lama tidak dapat dibuat ulang setelah dihapus.
     Video Metadata Effect: Revisi metadata yang tersimpan akan dihapus permanen. Detail video saat ini masih dapat diambil ulang.
+    Removed Videos Effect: "Video yang dihapus yang ditemukan di langganan Anda juga akan dihapus, termasuk yang Anda simpan."
     Watch History: Riwayat dan statistik tontonan
     Watch History Description: Riwayat tontonan mencatat video yang ditonton dan progresnya. Statistik tontonan menyimpan total tontonan harian. Masa penyimpanan hanya berlaku untuk riwayat tontonan.
     Clear Watch Statistics: Bersihkan statistik tontonan
@@ -1375,6 +1431,11 @@ Settings:
       Enable Twitch Page: Aktifkan Halaman Twitch
       Notify When Live: Beri Tahu Saat Kanal Twitch yang Diikuti Mulai Siaran Langsung
       Auto Refresh Interval: Interval Pembaruan Otomatis Platform Lain
+    Track Removed Videos: Lacak Video yang Hilang
+    Notify About Removed Videos: Beri Notifikasi Video yang Hilang
+    Keep Removed Videos For: Simpan Video yang Hilang Selama
+    Show Removed Videos: Tampilkan Video yang Hilang
+    Check Older Videos: Periksa Video Lama
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Sembunyikan video yang sudah ditonton di pencarian dan rekomendasi"
     Hide Full Screen Video Title: Sembunyikan Judul Video dalam Jendela Penuh / Layar Penuh
@@ -1410,6 +1471,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "Hentikan Putar Otomatis Saat Waktu Tidur dan Setelah Batas Harian"
     Hide Popularity Graph: "Sembunyikan Grafik Popularitas"
     AI Video Summaries: Ringkasan video buatan AI
+    Video Card AI Summaries:
+      Video Card AI Summaries: "Ringkasan AI di kartu video"
+      Context Menu: "Menu konteks"
+      Hover: "Saat kursor diarahkan"
     Hide: Sembunyikan
     Collapsed: Diciutkan
     Expanded: Diperluas
@@ -1427,6 +1492,8 @@ Settings:
     Sections:
       Digital Wellbeing: "Kesejahteraan Digital"
       Visible While Paused: Terlihat Saat Dijeda dalam Jendela Penuh / Layar Penuh
+      Subscriptions and Channels: Langganan dan kanal
+      Blocked Content: Konten yang diblokir
     Hide Channel Avatars: Sembunyikan Avatar Saluran
     Shorten View Counts: Persingkat Jumlah Penayangan, Komentar dan Suka Komentar
     Hide Live Chat Replay: Sembunyikan Pemutaran Ulang Chat Langsung
@@ -1439,9 +1506,43 @@ Settings:
     Show Bottom Right Actions Dock: Tampilkan Dok Tindakan Kanan Bawah
     Paused Interface Hide Delay: Jeda Sebelum Menyembunyikan Antarmuka yang Dijeda
     Hide Channel Shows: Sembunyikan Tab "Acara" Saluran
+    Rows:
+      Video Lists: Daftar video
+      Video Lists Description: Umpan, hasil pencarian, halaman kanal, dan Akan Datang
+      App Interface: Antarmuka aplikasi
+      Engagement: Interaksi
+      Comments and Chat: Komentar dan obrolan
+      Recommendations: Rekomendasi
+      Player Extras: Fitur tambahan pemutar
+    Chips:
+      Channel Avatars: Avatar kanal
+      Subscriber Counts: Jumlah pelanggan
+      Live Streams: Siaran langsung
+      Upcoming Premieres: Tayangan perdana mendatang
+      Playlist Stats: Statistik daftar putar
+      Recommendation Details: Alasan rekomendasi
+      Sharing Actions: Tindakan berbagi
+      Watched in Subscriptions: Video yang sudah ditonton di langganan
+      Watched in Search and Recommendations: Video yang sudah ditonton di pencarian dan rekomendasi
+      Startup Splash: Layar pembuka
+      Header Sync Indicator: Indikator sinkronisasi di header
+      Featured Channels: Kanal unggulan
+      Likes and Dislikes: Suka dan tidak suka
+      Comment Likes: Suka pada komentar
+      Popularity Graph: Grafik popularitas
+      Repeat Stats: Statistik pengulangan
+      Profile Pictures in Comments: Gambar profil di komentar
+      Live Chat: Obrolan langsung
+      Live Chat Replay: Pemutaran ulang obrolan langsung
+      End-Screen Recommendations: Rekomendasi layar akhir
+      End-Screen Annotations: Anotasi layar akhir
+      Paid Promotion Badge: Lencana promosi berbayar
+      A-B Repeat: Pengulangan A-B
+      Full Screen Video Title: Judul video dalam jendela penuh dan layar penuh
   Data Settings:
     Backup separate profile data: "Cadangan ini juga berisi data {count} profil terpisah, yang dipulihkan ke profil tersebut."
     Subscription cache file: "File ini hanya menyimpan cache video dari langganan Anda, bukan salurannya. Pilih profiles.db atau ekspor langganan sebagai gantinya."
+    Not a NewPipe backup: "File ZIP ini bukan cadangan NewPipe."
     Settings could not be imported: "Pengaturan tidak dapat diimpor"
     Some settings could not be imported: "Tidak semua pengaturan dapat diimpor ({failed} dari {total} gagal)"
     Scheduled backups: "Cadangan terjadwal"
@@ -1487,10 +1588,10 @@ Settings:
     Profile Directory: Direktori profil
     Open Profile Directory: Buka direktori profil
     Invalid JSON row, skipping item: JSON pada baris {row} tidak valid, melewati item
-    Import subscriptions formats: 'Format yang didukung: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), cadangan LibreTube, atau ekspor FreeTube (.json)'
-    Import history formats: 'Format yang didukung: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), cadangan LibreTube (.json)'
-    Import playlists formats: 'Format yang didukung: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Format yang didukung: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Format yang didukung: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), cadangan NewPipe (.zip), cadangan LibreTube, atau ekspor FreeTube (.json)'
+    Import history formats: 'Format yang didukung: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), cadangan LibreTube (.json), Invidious (.json), cadangan NewPipe (.zip)'
+    Import playlists formats: 'Format yang didukung: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), cadangan NewPipe (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Format yang didukung: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), cadangan NewPipe (.zip), cadangan LibreTube (.json)'
     Channel playback speeds: "Kecepatan pemutaran kanal"
     Import channel playback speeds: "Impor kecepatan pemutaran kanal"
     Channel playback speeds file: "Berkas kecepatan pemutaran kanal"
@@ -1775,6 +1876,7 @@ Tutorial:
     Title: Pengaturan dan profil
     Description: Menu profil Anda berisi pengaturan cepat, unduhan, dan semua pengaturan lainnya. Klik kanan menu tersebut untuk beralih profil.
     Touch Description: Menu profil Anda berisi pengaturan cepat, unduhan, dan semua pengaturan lainnya. Ketuk dan tahan menu tersebut untuk beralih profil.
+    Remote Description: Menu profil Anda berisi pengaturan cepat, unduhan, dan semua pengaturan lainnya. Tekan dan tahan menu tersebut untuk beralih profil.
 About:
   Project: Proyek
   Community: Komunitas
@@ -1864,6 +1966,7 @@ Channel:
     Shows: Acara
     This channel does not currently have any shows: Saluran ini saat ini tidak memiliki acara apa pun
   Show refresh errors: "Tampilkan galat penyegaran"
+  Track removed videos: Lacak video yang hilang
 Video:
   Play in Background: "Putar di Latar Belakang"
   Info panel source: 'Sumber: {source}'
@@ -1872,6 +1975,9 @@ Video:
   Mark As Fully Watched: Tandai sebagai sudah ditonton sepenuhnya
   AI-generated video summary: "Ringkasan video buatan AI"
   Quality and accuracy may vary: "Kualitas dan akurasi dapat bervariasi"
+  Show AI Summary: "Tampilkan Ringkasan AI"
+  No AI summary: "YouTube tidak memiliki ringkasan AI untuk video ini"
+  Failed to load AI summary: "Gagal memuat ringkasan AI"
   Includes paid promotion: Memuat promosi berbayar
   Age Restricted Badge: Dibatasi usia
   Music Video Badge: Video musik
@@ -2242,6 +2348,7 @@ Video:
     Confirm Arguments Warning: "Beberapa argumen dapat menjalankan program atau menimpa file. Lanjutkan hanya jika Anda sendiri yang menambahkannya."
     Run: "Jalankan"
     LaunchCanceledTemplate: "{externalPlayer} tidak dibuka"
+  Save Thumbnail: Simpan Thumbnail
 Playlist:
   Playlist Already Preloaded: "Semua video dalam daftar putar sudah dimuat sebelumnya"
   Playlist Preload Progress: "Memuat video terlebih dahulu: {completed} dari {requested}"
@@ -2255,6 +2362,8 @@ Playlist:
   Playlist Preload Pagination Failed: "Daftar putar lengkap tidak dapat dimuat, sehingga pramuat dibatalkan."
   Add Playlist to Queue: "Tambahkan Daftar Putar ke Antrean"
   Playlist Added to Queue: "Daftar putar ditambahkan ke antrean"
+  Sort By:
+    Default: Default
 Change Format:
   yt-dlp Error Template: "yt-dlp tidak dapat menyediakan stream: {error}"
   Local Video File: Berkas video lokal
@@ -2354,6 +2463,7 @@ Context Menu:
   Selection Too Long: Pilihan terlalu panjang untuk dicari (> {count} karakter)
   Background Tab: Tab latar belakang
   Open in an Incognito Tab: Buka di Tab Penyamaran
+  Copy Links: "Salin Tautan"
 Tab Organizer:
   Tab History: "Riwayat tab"
   Current Page: "Halaman saat ini"
@@ -2410,6 +2520,7 @@ Tab Organizer:
   Close Tab: Tutup {title}
   No Open Results: Tidak ada tab terbuka yang cocok dengan pencarian ini.
   Recently Closed: Baru Saja Ditutup
+  Recently Closed Hint: "Sentuh lama untuk melihat semua tab yang baru ditutup"
   Clear: Bersihkan
   No Closed Results: Tidak ada tab yang baru ditutup dan cocok dengan pencarian ini.
   Drag Tab: Seret untuk memindahkan ke grup
@@ -2513,6 +2624,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: Meneruskan stream video dan audio melalui server. Biarkan tetap aktif kecuali server menggunakan koneksi internet yang sama dengan Anda, karena YouTube hanya mengirim stream ke alamat yang memintanya. Thumbnail selalu dimuat langsung dari YouTube.
     Notifications: Pilih cara OpenTubeX memberi tahu Anda tentang siaran langsung, unggahan baru, dan unduhan otomatis. Dengan Sistem dan di aplikasi, notifikasi muncul di dalam OpenTubeX saat Anda menggunakannya dan sebagai notifikasi sistem jika tidak, dan lonceng menyimpannya. Nonaktif juga menyembunyikan opsi notifikasi.
     Ignore System Haptics Setting: Bergetar saat tekan lama dan gestur meskipun umpan balik sentuhan dinonaktifkan di setelan Android.
+    Content Language: Bahasa yang digunakan YouTube untuk menerjemahkan judul dan deskripsi video, jika ada terjemahannya, serta untuk tanggal dan jumlah. Hanya berlaku untuk API lokal.
   Proxy Settings:
     IP Block Recovery Script Path: Jalur berkas skrip yang dijalankan saat blokir IP terdeteksi. OpenTubeX menunggu skrip selesai, lalu memuat ulang video. Jika metode cadangan diaktifkan, skrip hanya berjalan ketika metode cadangan juga gagal.
   Player Settings:
@@ -2529,6 +2641,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Jika diaktifkan dan kecepatan pemutaran bukan 1x, pemutar menampilkan stempel waktu yang disesuaikan dengan kecepatan pemutaran dalam tanda kurung setelah stempel waktu biasa.
     Use YouTube-style Shorts: Menampilkan Shorts dalam kisi potret pada halaman langganan dan saluran, serta menggunakan pemutar Shorts bergaya YouTube.
     Loop Shorts: Jika diaktifkan, Shorts dimulai ulang secara otomatis. Jika dinonaktifkan, Shorts berhenti di akhir dan menampilkan tombol putar ulang.
+    Autoplay Next Short: Jika diaktifkan, Shorts berikutnya di feed diputar saat satu Shorts berakhir. Shorts terakhir, serta Shorts dengan komentar atau panel lain yang terbuka, mengikuti Putar Ulang Shorts sebagai gantinya.
     Enable Video Zoom: Menampilkan kontrol Zoom dalam menu pengaturan pemutar dan mengaktifkan pintasan papan ketik serta kontrol gesernya.
     Enable Seek History: Mengingat posisi tempat Anda melompat di setiap video hingga aplikasi ditutup. Menampilkan daftar riwayat lompatan di menu pengaturan pemutar dan mengaktifkan pintasan keyboard-nya.
     Voice-over Translation: Mengirim ID video, durasi, dan bahasa yang dipilih ke layanan tidak resmi terjemahan sulih suara Yandex saat Anda meminta terjemahan. Nonaktif secara bawaan.
@@ -2594,6 +2707,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Seberapa sering OpenTubeX memperbarui kanal yang Anda ikuti di platform lain secara otomatis saat aplikasi terbuka.
     Enable Twitch Page: Memungkinkan Anda membuka halaman Twitch dari navigasi dan palet perintah. Di sana Anda dapat menjelajahi kategori populer dan kanal langsung serta mencari di Twitch.
     Twitch Notify When Live: Memberi tahu Anda saat salah satu kanal Twitch yang Anda ikuti mulai bersiaran. OpenTubeX memeriksa setiap beberapa menit saat terbuka, dan juga saat ditutup jika saat itu memperbarui langganan.
+    Track Removed Videos: Saat sebuah video hilang dari unggahan terbaru kanal yang Anda langgani, OpenTubeX memeriksanya dua kali dan mencantumkannya di Video yang Hilang jika video tersebut dihapus, dijadikan pribadi, dijadikan tidak terdaftar, atau tidak tersedia lagi. Fitur ini hanya dapat mendeteksi video yang sebelumnya tercantum di feed, dan sesekali memeriksa video yang lebih lama. Anda dapat menonaktifkannya untuk suatu kanal di pengaturan langganannya. Memerlukan riwayat metadata, yang ikut diaktifkan bersamanya. Riwayat ini menyimpan judul dan thumbnail video, dan menghapusnya juga akan menghapus video yang hilang.
+    Check Older Videos: Seberapa sering OpenTubeX memeriksa sebagian video yang tidak lagi termasuk unggahan terbaru kanal yang dilacak, serta total penayangan sebagian kanal. Saat jumlah penayangan suatu kanal turun, videonya diperiksa lebih cepat, tetapi hanya pemeriksaan tiap video yang menentukan apakah video tersebut hilang.
   Theme Settings:
     Toggle Playback With Tab Icon: Mengklik ikon tab yang berisi video yang sedang diputar atau dijeda akan menjeda atau melanjutkannya tanpa beralih ke tab tersebut.
     Only Show Important Notifications: Menyembunyikan notifikasi dalam aplikasi yang hanya mengonfirmasi tindakan atau melaporkan status, termasuk yang menawarkan Urungkan. Kesalahan, peringatan, pengingat yang Anda atur, dan notifikasi yang meminta keputusan, seperti permintaan pembaruan, tetap muncul. Progres operasi latar belakang, seperti penyegaran langganan, ditampilkan di bilah progres global, bukan sebagai notifikasi. Notifikasi sistem tidak terpengaruh.
@@ -2629,9 +2744,9 @@ KeyboardShortcutPrompt:
   Reassign: Tetapkan ulang
   Sections:
     App:
-      Tabs: "Aplikasi:\_Tab"
-      Search and Page: "Aplikasi:\_Pencarian & Halaman"
-      Window and View: "Aplikasi:\_Jendela & Tampilan"
+      Tabs: "Aplikasi: Tab"
+      Search and Page: "Aplikasi: Pencarian & Halaman"
+      Window and View: "Aplikasi: Jendela & Tampilan"
   New Tab: Buat tab baru
   Close Tab: Tutup tab saat ini
   Reload Tab: Muat ulang tab saat ini
@@ -2686,9 +2801,9 @@ CommandPalette:
     One Tab: Buka tab lain terlebih dahulu
     Active Tab: Ini tab aktif
     Active Profile: Ini profil aktif
-    Download Finished: Unduhan ini tidak lagi berjalan
     Video: Buka video terlebih dahulu
 Downloads:
+  Unsupported yt-dlp Option: 'Opsi yt-dlp ini tidak diizinkan: {option}'
   Customize Download: 'Sesuaikan…'
   Download Started: 'Mulai mengunduh "{title}"'
   Already Downloading: '"{title}" sudah sedang diunduh'
@@ -2720,6 +2835,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Bersihkan yang gagal, dibatalkan, dilewati, dan hilang
   Clear From List: Hapus dari Daftar
   Show in Folder: Tampilkan di Folder
+  Share: Bagikan
+  Open With: Buka dengan…
   Play Download: Putar unduhan
   Retry Download: Coba lagi unduhan
   Pause Download: Jeda unduhan
@@ -2990,6 +3107,9 @@ Subscription Groups:
   Delete Failed: Tidak dapat menghapus grup.
   Group Icon: Ikon grup
   No Icon: Tanpa ikon
+  Show Channels in All: Tampilkan saluran di Semua
+  Show Channels in All Description: Saat dinonaktifkan, saluran yang hanya ada di grup ini disembunyikan dari umpan langganan Semua.
+  All Hidden From All: Semua saluran di profil saat ini disembunyikan dari umpan Semua.
 Yattee Server:
   API Error (Click to copy): Galat Server Yattee (Klik untuk menyalin)
   Unsupported page: Halaman ini tidak tersedia dengan server Yattee. Aktifkan “{fallbackSetting}” untuk memuatnya dengan API lokal.
@@ -3001,6 +3121,7 @@ Yattee Server:
     Not configured: Masukkan URL server Yattee Anda di Pengaturan → Lanjutan.
     HTTPS required: Android hanya dapat memutar video dari server Yattee yang menggunakan HTTPS.
     Streams unavailable: Tidak dapat memuat stream video ini dari server Yattee. Gunakan “Uji Koneksi” di Pengaturan → Lanjutan untuk memeriksa server.
+    Unreachable: Tidak dapat menghubungi server Yattee ({instance}). Periksa URL dan apakah server berjalan di Pengaturan → Lanjutan.
 Yattee Fallback Warning: Permintaan ini melewati server Yattee yang Anda konfigurasi dan terhubung langsung ke YouTube, sehingga mengungkap alamat IP Anda.
 Update With Package Manager: 'Perbarui dengan {packageManager}:'
 Update Command Copied: 'Perintah pembaruan disalin'
@@ -3111,3 +3232,37 @@ Incognito Tab: Tab penyamaran
 Text Translation:
   Translating, please wait: Menerjemahkan, harap tunggu
   Translation failed: Terjemahan gagal
+Invidious:
+  Errors:
+    Not configured: Belum ada instans Invidious yang dikonfigurasi. Pilih satu di Pengaturan → Lanjutan.
+    Unreachable: Tidak dapat menghubungi instans Invidious ({instance}). Instans mungkin sedang mati atau memblokir koneksi Anda. Coba instans lain di Pengaturan → Lanjutan.
+    Unreachable Web: Tidak dapat menghubungi instans Invidious ({instance}). Instans mungkin sedang mati, memblokir koneksi Anda (misalnya VPN), atau tidak memiliki header CORS. Coba instans lain di Pengaturan → Lanjutan.
+    Server error: Instans Invidious ({instance}) mengembalikan kesalahan (HTTP {status}).
+Thumbnail Saved: Thumbnail disimpan
+Thumbnail Save Failed: Tidak dapat menyimpan thumbnail. {error}
+Thumbnail File Not Found: Thumbnail yang disimpan tidak dapat ditemukan.
+Automatic Thumbnail Save Failed: Tidak dapat menyimpan thumbnail "{title}"
+Removed Videos:
+  Removed Videos: Video yang Hilang
+  Description: Video yang hilang dari unggahan terbaru langganan Anda, beserta hasil pemeriksaan OpenTubeX terhadapnya. Video yang Anda simpan tetap ada setelah masa penyimpanan berakhir.
+  Tracking Off: Pelacakan video yang hilang dinonaktifkan.
+  Open Settings: Buka Pengaturan
+  Empty: Belum ada video hilang yang ditemukan
+  Empty Filter Message: Tidak ada video hilang yang cocok dengan filter ini.
+  Status Filter: Status
+  All Statuses: Semua status
+  Detected Filter: Terdeteksi
+  Detected: "Terdeteksi: {date}"
+  Last Seen: "Terakhir terlihat: {date}"
+  Keep: Simpan
+  Statuses:
+    Deleted: Dihapus
+    Private: Pribadi
+    Unlisted: Tidak terdaftar
+    Unavailable: Tidak tersedia lagi
+    Unverified: Tidak dapat diverifikasi
+  Notifications:
+    Deleted: "{channel} menghapus sebuah video"
+    Private: "{channel} menjadikan sebuah video pribadi"
+    Unlisted: "{channel} menjadikan sebuah video tidak terdaftar"
+    Unavailable: Sebuah video dari {channel} tidak tersedia lagi

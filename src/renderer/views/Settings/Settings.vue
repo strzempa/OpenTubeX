@@ -453,7 +453,7 @@
 import FtInput from '../../components/FtInput/FtInput.vue'
 import FtTabs from '../../components/FtTabs/FtTabs.vue'
 import FtDataScopeNotice from '../../components/FtDataScopeNotice/FtDataScopeNotice.vue'
-import { supportsYtDlp } from '../../helpers/ytDlpCapabilities'
+import { supportsThumbnailSaving } from '../../helpers/thumbnailSaving'
 import { supportsYouTubeAccount } from '../../helpers/youtube-account-state'
 import { useRootClass } from '../../helpers/rootClasses'
 import { applyAnimationSpeed } from '../../helpers/animationSpeed'
@@ -480,7 +480,7 @@ import {
 import { useI18n } from 'vue-i18n'
 import { tmWithFallback } from '../../i18n/index'
 
-import DownloadSettings from '../../components/Settings/Downloads/DownloadSettings.vue'
+import DownloadsSection from '../../components/Settings/Downloads/DownloadsSection.vue'
 import DataSection from '../../components/Settings/Data/DataSection.vue'
 import AccountsSection from '../../components/Settings/Accounts/AccountsSection.vue'
 import PasswordDialog from '../../components/PasswordDialog/PasswordDialog.vue'
@@ -508,6 +508,7 @@ import {
   updateOverlayScrollbars
 } from '../../helpers/overlayScrollbars'
 import { initializePlatformInfo, isLinuxWayland, supportsAutoPictureInPictureMinimize } from '../../helpers/platform'
+import { getWindowFieldPlacement } from '../../helpers/fixedBackground'
 import {
   createSettingsSearchIndex,
   findSettingsSearchTab,
@@ -581,7 +582,6 @@ const settingsSearchSubsectionTargets = computed(() => ({
     target: t('Settings.Storage Settings.Search History')
   }]
 }))
-const isInDesktopView = ref(true)
 const isMaximized = ref(false)
 const isNarrowLayout = ref(window.innerWidth < SETTINGS_DESKTOP_WIDTH_THRESHOLD)
 const activeSection = ref(
@@ -682,6 +682,9 @@ let preservedScrollPositions = []
 const windowBounds = ref(getInitialBounds())
 const isMaximizationForced = computed(() => IS_CAPACITOR || isNarrowLayout.value)
 const isWindowMaximized = computed(() => isMaximized.value || isMaximizationForced.value)
+const isInDesktopView = ref(
+  (isWindowMaximized.value ? window.innerWidth : windowBounds.value.width) >= SETTINGS_DESKTOP_WIDTH_THRESHOLD
+)
 const windowStyle = computed(() => isWindowMaximized.value
   ? {
       left: '0',
@@ -710,6 +713,8 @@ const canReturnFromDownloads = computed(() => (
 ))
 const isStandaloneViewOpen = computed(() => isAboutOpen.value || isDownloadsOpen.value)
 const showMinimizeButton = computed(() => {
+  // A window that always fills the app reopens from quick settings just as fast.
+  if (isMaximizationForced.value) return false
   if (isDownloadsOpen.value) return !store.getters.getMoveDownloadsToAppHeader
   if (isAboutOpen.value) return true
   return !store.getters.getMoveSettingsToAppHeader
@@ -762,7 +767,8 @@ const settingsComponentsData = computed(() => [
     group: 2,
     component: SubscriptionsSection
   },
-  ...(supportsYtDlp
+  // Builds without yt-dlp still save thumbnails
+  ...(supportsThumbnailSaving
     ? [{
         type: 'download',
         title: t('Settings.Download Settings.Download Settings'),
@@ -770,7 +776,7 @@ const settingsComponentsData = computed(() => [
         icon: ['fas', 'download'],
         hue: 195,
         group: 2,
-        component: DownloadSettings
+        component: DownloadsSection
       }]
     : []),
   {
@@ -1146,9 +1152,12 @@ function handleMounted() {
       passwordDialogRef.value?.focus()
       return
     }
-    const initialFocus = isNarrowLayout.value || (IS_CAPACITOR && !props.hardwareKeyboardAttached)
-      ? settingsCloseButtonRef.value
-      : settingsSearchInputRef.value ?? settingsCloseButtonRef.value
+    // A TV remote starts on the section it shows, and its keyboard stays closed.
+    const initialFocus = store.getters.getTelevision
+      ? menuRef.value?.$el?.querySelector('.title.active') ?? settingsCloseButtonRef.value
+      : isNarrowLayout.value || (IS_CAPACITOR && !props.hardwareKeyboardAttached)
+        ? settingsCloseButtonRef.value
+        : settingsSearchInputRef.value ?? settingsCloseButtonRef.value
     initialFocus?.focus()
   })
   if (settingsResizeObserver !== null || observationScheduled) {
@@ -1527,7 +1536,8 @@ async function openSearchResult(sectionType, match) {
         : null
       const control = settingsSection ?? labelElement?.closest(
         '.switch-ctn, .select, .ft-input-component, .pure-material-slider, ' +
-        '.pure-checkbox, .captionControl, .preferenceToggle, .themePickerEntry'
+        '.pure-checkbox, .captionControl, .preferenceToggle, .themePickerEntry, ' +
+        '.settingChip, .settingsRow'
       ) ?? labelElement
       target = control?.classList.contains('ft-input-component')
         ? control.querySelector('.ft-input')
@@ -1669,14 +1679,20 @@ function getAndroidBackTarget() {
       position = { top: padding + view.scrollTop - parent.scrollTop, inline: padding }
     }
   }
+  const elementRect = element.getBoundingClientRect()
+  const field = getWindowFieldPlacement(elementRect.left, elementRect.top)
   return {
     element,
     area: page,
-    // The window's own background, which the page area shows through.
+    // The window's own background, which the page area shows through. Sized to
+    // the viewport instead of background-attachment: fixed so the transformed
+    // back-slide does not repaint every frame.
     styles: {
       'background-color': 'var(--card-bg-color)',
       'background-image': 'var(--card-bg-image)',
-      'background-attachment': 'fixed',
+      'background-size': field.size,
+      'background-position': field.position,
+      'background-repeat': 'no-repeat',
       position: 'relative',
       'z-index': '2'
     },
@@ -1964,17 +1980,32 @@ function dragWindow(event) {
   })
   // Updating reactive bounds here also rerenders the settings controls and their
   // scrollbar directives. Only commit the final bounds when the drag stops.
-  applyLiveBounds()
+  applyLiveBounds(false)
 }
 
-function applyLiveBounds() {
+/** @type {number | null} */
+let resizeLiveBoundsFrame = null
+
+function applyLiveBounds(includeSize = true) {
+  if (!liveBounds || !settingsWindowRef.value) return
   const { style } = settingsWindowRef.value
   style.translate = getWindowTranslate(liveBounds)
-  style.inlineSize = `${liveBounds.width}px`
-  style.blockSize = `${liveBounds.height}px`
+  if (includeSize) {
+    style.inlineSize = `${liveBounds.width}px`
+    style.blockSize = `${liveBounds.height}px`
+  }
+}
+
+function flushResizeLiveBounds() {
+  resizeLiveBoundsFrame = null
+  applyLiveBounds(true)
 }
 
 function commitLiveBounds() {
+  if (resizeLiveBoundsFrame !== null) {
+    cancelAnimationFrame(resizeLiveBoundsFrame)
+    resizeLiveBoundsFrame = null
+  }
   if (liveBounds === null) return
   windowBounds.value = liveBounds
   liveBounds = null
@@ -2053,7 +2084,7 @@ function resizeWindow(event) {
     height: bottom - top
   }
   // As with dragging, commit the reactive bounds only when the resize stops.
-  applyLiveBounds()
+  resizeLiveBoundsFrame ??= requestAnimationFrame(flushResizeLiveBounds)
 }
 
 function stopResizing(event) {

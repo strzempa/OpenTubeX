@@ -6,6 +6,7 @@
       compact,
       trailing,
       labelHidden: hideLabel,
+      inSettingsRow,
       disabled: disabled,
       containsTooltip: tooltip.length > 0
     }"
@@ -19,7 +20,7 @@
       :checked="currentValue"
       :indeterminate="indeterminate"
       :aria-checked="indeterminate ? 'mixed' : undefined"
-      :aria-describedby="description ? descriptionId : undefined"
+      :aria-describedby="describedBy"
       :disabled="disabled"
       @change="change"
     >
@@ -29,7 +30,8 @@
     >
       <span class="switch-label-main">
         <!-- The icons flow inline after the text, so they follow the last
-             word when the label wraps, and never move to a line of their own. -->
+             word when the label wraps. Only beside a trailing switch's track
+             can they move to a line of their own. -->
         <span
           ref="labelText"
           class="switch-label-text"
@@ -92,13 +94,14 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
+import { computed, inject, onActivated, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FtIcon } from '@opentubex/icons'
 
 import FtTooltip from '../FtTooltip/FtTooltip.vue'
 import FtPerformanceImpact from '../FtPerformanceImpact/FtPerformanceImpact.vue'
 import FtSyncedSettingIndicator from '../FtSyncedSettingIndicator/FtSyncedSettingIndicator.vue'
+import { SETTINGS_ROW_DESCRIPTION_ID } from '../FtSettingsRow/settingsRowContext'
 
 const props = defineProps({
   label: {
@@ -184,6 +187,9 @@ const { t } = useI18n()
 
 const id = useId()
 const descriptionId = `${id}-description`
+const rowDescriptionId = inject(SETTINGS_ROW_DESCRIPTION_ID, null)
+const inSettingsRow = rowDescriptionId !== null
+const describedBy = computed(() => [props.description ? descriptionId : null, rowDescriptionId?.value].filter(Boolean).join(' ') || undefined)
 
 const currentValue = ref(props.defaultValue)
 
@@ -224,18 +230,24 @@ function measureFittedLabelWidth(text) {
   range.setStartBefore(names[0])
   range.setEndAfter(names[names.length - 1])
   const textRects = [...range.getClientRects()].filter(rect => rect.width > 0)
-  const lineCount = new Set(textRects.map(rect => Math.round(rect.top))).size
+  const box = text.getBoundingClientRect()
+  const style = getComputedStyle(text)
+  // Client rects include transforms, such as the settings window's opening
+  // morph from its button, while lines and the maximum width are in layout
+  // pixels. Scaled down that far, two lines are less than a pixel apart. The
+  // rounded offsetWidth would skew the scale enough to cut the width short.
+  const layoutWidth = ['width', 'paddingInlineStart', 'paddingInlineEnd', 'borderInlineStartWidth', 'borderInlineEndWidth']
+    .reduce((sum, property) => sum + Number.parseFloat(style[property]), 0)
+  const scale = box.width / layoutWidth
+  if (!(scale > 0)) return ''
+  const lineCount = new Set(textRects.map(rect => Math.round((rect.top - box.top) / scale))).size
   if (lineCount < 2) return ''
   const icons = text.querySelector('.switch-label-icons').getBoundingClientRect()
   const rects = icons.width > 0 ? [...textRects, icons] : textRects
-  const box = text.getBoundingClientRect()
-  const width = getComputedStyle(text).direction === 'rtl'
+  const width = style.direction === 'rtl'
     ? box.right - Math.min(...rects.map(rect => rect.left))
     : Math.max(...rects.map(rect => rect.right)) - box.left
-  // Client rects include transforms, such as the settings window's opening
-  // scale, while the maximum width is in layout pixels.
-  const scale = box.width / text.offsetWidth
-  return scale > 0 && width < box.width - scale ? `${Math.ceil(width / scale)}px` : ''
+  return width < box.width - scale ? `${Math.ceil(width / scale)}px` : ''
 }
 
 /** Labels waiting to be fitted together, so they share one layout. */
@@ -290,6 +302,12 @@ onMounted(() => {
   labelResizeObserver.observe(grid)
   labelResizeObserver.observe(text)
 })
+
+// A kept-alive page, such as the closed settings window, can come back in
+// another width, which the observer would only refit a frame after it shows.
+// Settings settles its layout during activation, so the fit waits for the
+// next frame, which is still before the reopened window first paints.
+onActivated(() => refitLabel?.())
 
 onBeforeUnmount(() => {
   labelResizeObserver?.disconnect()

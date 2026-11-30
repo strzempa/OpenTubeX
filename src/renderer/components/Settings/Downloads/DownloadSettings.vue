@@ -48,6 +48,7 @@
         @input="updateYtDlpDownloadCustomArgs"
       />
       <FtSelect
+        :icon="['fas', 'downloading']"
         :placeholder="t('Settings.Download Settings.Concurrent Downloads')"
         :value="ytDlpMaxConcurrentDownloads"
         setting-key="ytDlpMaxConcurrentDownloads"
@@ -101,7 +102,7 @@ const enableDownloads = computed(() => store.getters.getEnableDownloads)
 
 /** @type {import('vue').ComputedRef<string>} */
 const ytDlpDownloadFolderPath = computed(() => store.getters.getYtDlpDownloadFolderPath)
-const downloadFolderRequired = computed(() => (isCapacitor || window.ftElectron?.isFlatpak) && ytDlpDownloadFolderPath.value === '')
+const downloadFolderRequired = computed(() => isCapacitor && ytDlpDownloadFolderPath.value === '')
 
 /** @type {import('vue').ComputedRef<string>} */
 const ytDlpDownloadCustomArgs = computed(() => store.getters.getYtDlpDownloadCustomArgs)

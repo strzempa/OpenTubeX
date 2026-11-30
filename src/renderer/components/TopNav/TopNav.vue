@@ -75,7 +75,7 @@
           @click="focusSearch"
         >
           <FtIcon
-            :icon="['fas', 'search']"
+            :icon="['fas', 'magnifying-glass']"
             aria-hidden="true"
           />
           <span class="pinnedSearchLabel">{{ pinnedSearchText || t('Search / Go to URL') }}</span>
@@ -184,7 +184,7 @@
         >
           <FtIcon
             class="navIcon"
-            :icon="['fas', 'search']"
+            :icon="['fas', 'magnifying-glass']"
             aria-hidden="true"
           />
         </button>
@@ -198,7 +198,7 @@
         >
           <FtIcon
             class="navIcon"
-            :icon="['fas', 'sync']"
+            :icon="['fas', 'arrows-rotate']"
             aria-hidden="true"
           />
         </button>
@@ -245,7 +245,7 @@
         >
           <FtIcon
             class="navIcon"
-            :icon="['fas', 'cog']"
+            :icon="['fas', 'gear']"
           />
         </button>
         <CapacitorPhoneTabSwitcher
@@ -257,17 +257,17 @@
           :compact-header="phoneLayout"
           :header-actions-overflow="headerShortcutsOverflow"
         >
-          <template #overflow-actions="{ close }">
+          <template #overflow-actions="{ openOverlay }">
             <template v-if="compactPhoneActions">
               <button
                 v-if="syncing && !hideHeaderSyncIndicator"
                 type="button"
                 class="phoneOverflowAction phoneOverflowSync"
-                @click="close(); openSyncSettings()"
+                @click="openOverlay(openSyncSettings)"
               >
                 <FtIcon
                   class="phoneOverflowIcon"
-                  :icon="['fas', 'sync']"
+                  :icon="['fas', 'arrows-rotate']"
                   aria-hidden="true"
                 />
                 <span>{{ syncIndicatorLabel }}</span>
@@ -276,7 +276,7 @@
                 v-if="settingsWindowMinimized"
                 type="button"
                 class="phoneOverflowAction phoneOverflowRestore"
-                @click="close(); restoreSettingsWindow()"
+                @click="openOverlay(restoreSettingsWindow)"
               >
                 <FtIcon
                   class="phoneOverflowIcon"
@@ -588,9 +588,9 @@ const minimizedSettingsWindowTitle = computed(() => {
   return t('Settings.Settings')
 })
 const minimizedSettingsWindowIcon = computed(() => {
-  if (settingsWindowView.value === 'about') return ['fas', 'info-circle']
+  if (settingsWindowView.value === 'about') return ['fas', 'circle-info']
   if (settingsWindowView.value === 'downloads') return ['fas', 'download']
-  return ['fas', 'cog']
+  return ['fas', 'gear']
 })
 const restoreSettingsWindowLabel = computed(() => `${t('Restore')}: ${minimizedSettingsWindowTitle.value}`)
 

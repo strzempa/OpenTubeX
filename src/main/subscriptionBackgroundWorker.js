@@ -1,10 +1,11 @@
 import { createSubscriptionBackgroundResults } from './subscriptionBackgroundResults'
 import { randomUUID } from 'node:crypto'
 import { createSubscriptionBackgroundScheduler } from './subscriptionBackgroundScheduler'
-import { parseAndEnrichBackgroundFeed } from '../renderer/helpers/api/background-feed-parser'
+import { isUnresolvedRssEntry, parseAndEnrichBackgroundFeed } from '../renderer/helpers/api/background-feed-parser'
 import { fetchBackgroundSubscriptionChannel } from '../subscriptionBackgroundRequests'
 import { processSubscriptionFeed } from './subscriptionFeedProcessing.js'
 import { normalizeUploadEntries } from '../newUploadNotifications.js'
+import { matchesClosedAppThumbnailRule } from '../renderer/helpers/automaticDownloadRules.js'
 
 const results = createSubscriptionBackgroundResults(process.argv[2])
 const requests = new Map()
@@ -47,7 +48,7 @@ const scheduler = createSubscriptionBackgroundScheduler({
   fetchChannel: async (configuration, feed, channel, signal) => {
     const cachedShorts = feed === 'shorts' ? shortDates.get(channel) : undefined
     const payload = await fetchBackgroundSubscriptionChannel(configuration, feed, channel, signal, fetchText, async payload => ({
-      backgroundFormat: 'entries', entries: await parseAndEnrichBackgroundFeed(payload, feed, channel, configuration.instanceUrl, fetchText, signal, cachedShorts)
+      backgroundFormat: 'entries', entries: await parseAndEnrichBackgroundFeed(payload, feed, channel, configuration.instanceUrl, fetchText, signal, cachedShorts, configuration.language)
     }))
     if (feed === 'shorts' && payload?.backgroundFormat === 'entries') {
       const dates = new Map((cachedShorts ?? []).map(({ videoId, published }) => [videoId, published]))
@@ -57,6 +58,16 @@ const scheduler = createSubscriptionBackgroundScheduler({
     }
     if (payload?.backgroundFormat === 'entries' && uploadChannels?.[channel]?.feedTypes.includes(feed)) {
       process.parentPort.postMessage({ type: 'uploads', channelId: channel, feedType: feed, entries: normalizeUploadEntries(payload.entries) })
+    }
+    const thumbnails = configuration.thumbnails?.channels?.[channel]
+    if (thumbnails && feed !== 'posts' && payload?.backgroundFormat === 'entries') {
+      // The main process saves them, skipping those saved before. Entries whose kind is unknown
+      // wait for a later refresh, unless the rule takes every kind.
+      const takesAllKinds = thumbnails.rule.includeVideos && thumbnails.rule.includeLivestreams
+      const videos = payload.entries
+        .filter(entry => (takesAllKinds || !isUnresolvedRssEntry(entry)) && matchesClosedAppThumbnailRule(entry, feed, thumbnails.rule))
+        .map(({ videoId, title, author, published }) => ({ videoId, title, author, published }))
+      if (videos.length > 0) process.parentPort.postMessage({ type: 'thumbnails', channelName: thumbnails.name, videos })
     }
     return payload
   },

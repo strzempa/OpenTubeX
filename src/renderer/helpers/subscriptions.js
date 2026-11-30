@@ -32,10 +32,12 @@ import {
   getLocalChannelCollaborations,
   getLocalChannelVideos,
   getLocalPlaylist,
+  isLocalPlaylistAlertError,
   localApiFetch,
   parseLocalChannelShorts,
   parseLocalPlaylistVideos
 } from './api/local'
+import { parseInRequestLanguage } from './youtube-text'
 import {
   getInvidiousApiErrorMessage,
   showInvidiousFallbackToast,
@@ -46,6 +48,7 @@ import {
   showToastOnAllTabs,
 } from './utils'
 import { getSubscriptionsForFeed, listsSubscriptionChannelError } from './subscription-channels'
+import { filterSubscriptionsForFeed } from './subscription-groups'
 import {
   applyRssPremiereVerdict,
   collectResolvedNonPremiereVideoIds,
@@ -516,12 +519,29 @@ export function notifyNewSubscriptionChannelErrors(errors, t) {
     message: t('Subscriptions.Channel Errors.Toast'),
     icon: ['fas', 'circle-exclamation'],
     action: () => {
-      // The box only lists the selected group's channels
-      const groupChannelIds = new Set(store.getters.getActiveGroupSubscriptions.map(channel => channel.id))
-      if (!hiddenErrors.every(({ channelId }) => groupChannelIds.has(channelId))) {
-        store.dispatch('selectSubscriptionGroup', null)
+      // The toast can be clicked after switching profiles, so only consider
+      // errors belonging to channels in the current profile.
+      const activeSubscriptions = store.getters.getActiveProfile.subscriptions
+      const activeChannelIds = new Set(activeSubscriptions.map(channel => channel.id))
+      const relevantErrors = hiddenErrors.filter(({ channelId }) => activeChannelIds.has(channelId))
+      if (relevantErrors.length > 0) {
+        // The box only lists the channels shown by the active feed view
+        const shownChannelIds = new Set(store.getters.getActiveFeedSubscriptions.map(channel => channel.id))
+        if (!relevantErrors.every(({ channelId }) => shownChannelIds.has(channelId))) {
+          const groups = store.getters.getSubscriptionGroupList ?? []
+          const allChannelIds = new Set(
+            filterSubscriptionsForFeed(activeSubscriptions, null, groups).map(channel => channel.id)
+          )
+          if (relevantErrors.every(({ channelId }) => allChannelIds.has(channelId))) {
+            store.dispatch('selectSubscriptionGroup', null)
+          } else {
+            const matchingGroup = groups.find(group => relevantErrors.every(({ channelId }) => group.channelIds.includes(channelId))) ??
+              groups.find(group => group.channelIds.includes(relevantErrors[0].channelId))
+            store.dispatch('selectSubscriptionGroup', matchingGroup?.id ?? null)
+          }
+        }
       }
-      const { feed } = hiddenErrors[0]
+      const { feed } = relevantErrors[0] ?? hiddenErrors[0]
       openInternalPath({
         path: '/subscriptions',
         query: { tab: feed === 'posts' ? 'community' : feed }
@@ -1857,7 +1877,7 @@ async function getChannelShortsLocal(channel, t, failedAttempts = 0) {
       if (!channelPage.has_shorts) return { videos: [] }
       try {
         const playlist = await getLocalPlaylist(playlistId, activeRefresh?.controller.signal)
-        const videos = parseLocalPlaylistVideos(playlist.items)
+        const videos = parseInRequestLanguage(playlist, () => parseLocalPlaylistVideos(playlist.items))
         videos.forEach(video => {
           video.isShort = true
           // Shorts playlist entries can omit the channel byline.
@@ -1869,10 +1889,10 @@ async function getChannelShortsLocal(channel, t, failedAttempts = 0) {
         // A playlist lists up to 100 Shorts, so only date those that can be new.
         return { videos: await fillLocalShortDates(videos, channel.id, true) }
       } catch (error) {
-        if (error.message !== 'The playlist does not exist.') throw error
+        if (!isLocalPlaylistAlertError(error)) throw error
         // Some channels have Shorts even though their automatic playlist is missing.
         const shortsTab = await channelPage.getShorts()
-        const videos = parseLocalChannelShorts(shortsTab.videos, channel.id, channel.name)
+        const videos = parseInRequestLanguage(shortsTab, () => parseLocalChannelShorts(shortsTab.videos, channel.id, channel.name))
         return { videos: await fillLocalShortDates(videos, channel.id) }
       }
     }
@@ -1955,7 +1975,7 @@ async function fillLocalShortDates(videos, channelId, newOnly = false) {
 async function getLocalShortThumbnailEntries(playlistId) {
   try {
     const playlist = await getLocalPlaylist(playlistId, activeRefresh?.controller.signal)
-    return parseLocalPlaylistVideos(playlist.items)
+    return parseInRequestLanguage(playlist, () => parseLocalPlaylistVideos(playlist.items))
   } catch (error) {
     console.warn(`Failed to load selected Shorts thumbnails for ${playlistId}`, error)
     return []

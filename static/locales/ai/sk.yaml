@@ -112,8 +112,34 @@ Stats:
   Week by week: Po týždňoch
   Last 14 days: Posledných 14 dní
   Last 8 weeks: Posledných 8 týždňov
-  Daily chart aria: Denný čas sledovania za posledných 14 dní
   Weekly chart aria: Týždenný čas sledovania za posledných 8 týždňov
+  Period: Obdobie
+  Last 7 days: Posledných 7 dní
+  Last 30 days: Posledných 30 dní
+  Last 90 days: Posledných 90 dní
+  Last 12 months: Posledných 12 mesiacov
+  All time: Celé obdobie
+  Month by month: Po mesiacoch
+  Week of: 'Týždeň od {date}'
+  Period chart aria: 'Graf času sledovania: {period}'
+  Unknown channel: Neznámy kanál
+  Breakdown: Kanály a skupiny
+  In total: 'Celkovo {duration}'
+  Channels: Kanály
+  Groups: Skupiny
+  Sort by: Zoradiť podľa
+  Watch time: Čas sledovania
+  Videos: Videá
+  Completion rate: Podiel dopozeraných
+  Video count: '{count} video | {count} videá | {count} videí'
+  Channel count: '{count} kanál | {count} kanály | {count} kanálov'
+  Completed share: '{percent} dopozeraných'
+  Average per video: '{duration} na video'
+  No channel data: V tomto období zatiaľ nie je žiadny čas sledovania so známym kanálom. Kanály sa zaznamenávajú pre videá, ktoré budete sledovať odteraz.
+  Show all: 'Zobraziť všetko ({count})'
+  Show fewer: Zobraziť menej
+  Group totals overlap: Kanály môžu patriť do viacerých skupín, takže súčet časov skupín môže prekročiť celkový čas sledovania.
+  Unattributed time: 'Bez známeho kanála: {duration}, napríklad čas sledovania pred začatím zaznamenávania kanálov.'
   No data: Čas sledovania sa tu zobrazí po prehratí videí.
   Estimate note: Čas sledovania pred touto aktualizáciou je odhadnutý z uloženého priebehu prehrávania.
   Adjust imported watch time: Upraviť importovaný čas sledovania
@@ -152,6 +178,11 @@ Home Page:
   Familiar: "Známe"
   Balanced: "Vyvážené"
   Explore: "Preskúmať"
+  Hide saved videos: Skryť uložené videá
+  Hide saved off: Vypnuté
+  Hide saved favorites and Watch Later: Obľúbené a Pozrieť neskôr
+  Hide saved all playlists: Všetky playlisty
+  Hide saved videos description: Uložené videá naďalej ovplyvňujú vaše odporúčania.
   Related to: "Súvisí s {title}"
   More from: "Viac od {channel}"
   Matches interest: "Zodpovedá vášmu záujmu o {topic}"
@@ -269,11 +300,11 @@ Subscriptions:
     Platform: Platforma
     All Platforms: Všetky platformy
     Followed Channels: Sledované kanály na iných platformách
-    Description: Sledujte kanály na platformách Twitch, SoundCloud, PeerTube, Rumble, Odysee a media.ccc.de a ich novo nahraný obsah uvidíte na karte Platformy vo svojich odberoch. Kanály nájdete pomocou vyhľadávania alebo ich pridajte podľa adresy ich stránky. Ich médiá sa prehrávajú pomocou yt-dlp.
+    Description: Sledujte kanály na platformách Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion a media.ccc.de a ich novo nahraný obsah uvidíte na karte Platformy vo svojich odberoch. Kanály nájdete pomocou vyhľadávania alebo ich pridajte podľa adresy ich stránky. Ich médiá sa prehrávajú pomocou yt-dlp.
     Platform Description: Sledujte kanály na platforme {platform} a ich novo nahraný obsah uvidíte na karte Platformy vo svojich odberoch. Kanály nájdete pomocou vyhľadávania alebo ich pridajte podľa adresy ich stránky. Ich médiá sa prehrávajú pomocou yt-dlp.
     Add Channel: Pridať kanál
     Search Or Paste Channel: Hľadajte alebo vložte adresu kanála
-    Invalid Channel: Zadajte adresu stránky kanála na platforme Twitch, SoundCloud, PeerTube, Rumble, Odysee alebo media.ccc.de.
+    Invalid Channel: Zadajte adresu stránky kanála na platforme Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion alebo media.ccc.de.
     Channel Not Found: Na tejto adrese nie je žiadny kanál.
     Channel Already Followed: Tento kanál už sledujete.
     Channel Could Not Be Loaded: Kanál sa nepodarilo načítať.
@@ -319,7 +350,7 @@ User Playlists:
   Removal threshold: "Prah na odstránenie"
   Removal threshold Tooltip: "Videá sa odstránia po dosiahnutí vybraného percenta, ak do konca zostávajú najviac 2 minúty. Pri hodnote 0 % sa odstránia pri začatí prehrávania. Pri hodnote 100 % sa odstránia po skončení prehrávania."
   Repair Playlists: Opraviť playlisty
-  Repair Description: Obnovte chýbajúce údaje o videách po importe ZIP archívu YouTube Takeout. Poradie v playlistoch sa nezmení.
+  Repair Description: Obnovte chýbajúce údaje o videách po importe playlistov. Poradie v playlistoch sa nezmení.
   Remove Unavailable Videos: "Odstráňte nedostupné videá"
   Remove Unavailable Videos Confirmation: "Chcete odstrániť nedostupné videá? Nájdených: {count}. Nepodarilo sa skontrolovať: {uncertain}. Neskontrolované videá sa zachovajú."
   Add Missing Videos: "Pridať chýbajúce videá zo zdrojového zoznamu videí"
@@ -484,6 +515,7 @@ Settings:
     All Settings: Všetky nastavenia
     Profile Selector Hint: Profil môžete prepnúť aj kliknutím pravým tlačidlom na ikonu profilu
     Profile Selector Touch Hint: Profil môžete prepnúť aj podržaním prsta na ikone profilu
+    Profile Selector Remote Hint: Profil môžete prepnúť aj stlačením a podržaním ikony profilu
   Categories:
     General Description: Jazyk, spustenie, karty a preklad
     Appearance: Vzhľad
@@ -492,7 +524,7 @@ Settings:
     Layout: Rozloženie
     Playback Description: Predvolené nastavenia prehrávača, titulky a nastavenia pre jednotlivé kanály
     Subscriptions Description: Obnovenie kanálov, upozornenia na nové videá a kanály RSS
-    Downloads Description: Priečinok na sťahovanie, šablóny a automatické sťahovanie
+    Downloads Description: Priečinok na sťahovanie, šablóny, automatické sťahovanie a miniatúry
     Focus: Sústredenie
     Focus Description: Skrytý obsah, limity sledovania, pripomienky a rodičovská kontrola
     Add-ons: Doplnky
@@ -680,6 +712,14 @@ Settings:
       Tooltip: Načíta komentáre pri otvorení stránky a pri posúvaní načíta ďalšie.
     Haptic Feedback: Haptická odozva
     Ignore System Haptics Setting: Ignorovať systémové nastavenie haptiky
+    Sections:
+      Startup and Tabs: Spustenie a karty
+      Language and Region: Jazyk a oblasť
+      System: Systém
+      Browsing: Prehliadanie
+    Content Language:
+      Content Language: Jazyk obsahu
+      App Language: Jazyk aplikácie
   Context Menu Search Settings:
     Context Menu Search Settings: Hľadanie v kontextovej ponuke
     Description: Vyberte vyhľadávače, ktoré sa zobrazia po kliknutí pravým tlačidlom na označený text. Výsledky hľadania sa otvoria v predvolenom prehliadači.
@@ -1018,6 +1058,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Zobraziť čas upravený podľa rýchlosti prehrávania
     Use YouTube-style Shorts: Použiť krátke videá v štýle YouTube Shorts
     Loop Shorts: Opakovať krátke videá
+    Autoplay Next Short: Automaticky prehrať ďalšie krátke video
     Remember Volume: Zapamätať si hlasitosť
     Skip Silence: Preskakovať ticho
     Show Skip Silence Toggle: Zobraziť prepínač preskakovania ticha
@@ -1158,6 +1199,8 @@ Settings:
     Automatic Downloads No Channels: Pred nastavením automatického sťahovania začnite odoberať kanál.
     No Matching Automatic Download Channels: Hľadaniu nezodpovedajú žiadne kanály.
     Automatic Downloads Livestreams: Živé prenosy
+    Automatic Downloads Save Thumbnails: Ukladať miniatúry
+    No Media Download: Nesťahovať médiá
     Minimum Duration Seconds: Minimálne trvanie (sekundy)
     Maximum Duration Seconds: Maximálne trvanie (sekundy)
     Minimum File Size MB: Minimálna veľkosť súboru (MB)
@@ -1171,6 +1214,18 @@ Settings:
       Download Automatically Only: Automaticky sťahovať iba
       On Unmetered Networks: V nemeraných sieťach
       While Charging: Počas nabíjania
+  Thumbnail Saving:
+    Thumbnail Saving: Miniatúry
+    Enable: Povoliť ukladanie miniatúr
+    Folder: Priečinok miniatúr
+    Folder Placeholder: Opýta sa pri prvom uložení
+    Ask Where To Save Description: Toto zariadenie sa pri každej miniatúre opýta, kam ju uložiť.
+    File Name Label: Vzor názvu súboru
+    File Name Tooltip: Môžete používať nasledujúce premenné. %c Názov kanála. %v Názov videa. %i ID videa. %Y Rok 4 číslice. %M Mesiac 2 číslice. %D Deň 2 číslice. %H Hodina 2 číslice. %N Minúta 2 číslice. %S Sekunda 2 číslice. Dátum je čas zverejnenia videa, alebo čas uloženia miniatúry, ak nie je známy.
+    Automatic Saving Description: Ak chcete miniatúry nových videí ukladať automaticky, zapnite pre ich kanály možnosť Ukladať miniatúry v časti Spravovať automatické sťahovanie. Automatické ukladanie vyžaduje priečinok miniatúr.
+    Example:
+      Title: Názov videa
+      Channel: Názov kanála
   External Software Settings:
     Create YouTube session: "Vytvoriť reláciu YouTube"
     YouTube session hint: "V prípade potreby sa prihláste a uložte reláciu. V nastaveniach zvoľte, či ju používať na sťahovanie, prehrávanie alebo titulky."
@@ -1324,6 +1379,7 @@ Settings:
     History Data: Uložené histórie
     Video Metadata Description: Uchováva predchádzajúce názvy, miniatúry a opisy podporovaných videí. Staré revízie sa po odstránení nedajú znova vytvoriť.
     Video Metadata Effect: Uložené revízie metaúdajov sa natrvalo odstránia. Aktuálne údaje videa možno znova načítať.
+    Removed Videos Effect: "Odstránené videá nájdené vo vašich odberoch sa tiež vymažú, vrátane tých, ktoré ste si ponechali."
     Watch History: História a štatistiky sledovania
     Watch History Description: História sledovania zaznamenáva pozreté videá a priebeh. Štatistiky sledovania uchovávajú denné súčty. Doba uchovávania sa týka len histórie sledovania.
     Clear Watch Statistics: Vymazať štatistiky sledovania
@@ -1372,6 +1428,11 @@ Settings:
       Enable Twitch Page: Povoliť stránku Twitch
       Notify When Live: Upozorniť, keď sledované kanály na Twitchi začnú vysielať
       Auto Refresh Interval: Interval automatického obnovenia iných platforiem
+    Track Removed Videos: Sledovať odstránené videá
+    Notify About Removed Videos: Oznamovať odstránené videá
+    Keep Removed Videos For: Uchovávať odstránené videá
+    Show Removed Videos: Zobraziť odstránené videá
+    Check Older Videos: Kontrolovať staršie videá
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Skryť pozreté videá vo vyhľadávaní a odporúčaniach"
     Hide Full Screen Video Title: Skryť názov videa v režime celého okna alebo celej obrazovky
@@ -1407,6 +1468,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "Zastaviť automatické prehrávanie počas času spánku a po dosiahnutí denného limitu"
     Hide Popularity Graph: "Skryť graf popularity"
     AI Video Summaries: Zhrnutia videí od AI
+    Video Card AI Summaries:
+      Video Card AI Summaries: "Zhrnutia od AI na kartách videí"
+      Context Menu: "Kontextová ponuka"
+      Hover: "Pri prechode myšou"
     Hide: Skryť
     Collapsed: Zbalené
     Expanded: Rozbalené
@@ -1424,6 +1489,8 @@ Settings:
     Sections:
       Digital Wellbeing: "Digitálna pohoda"
       Visible While Paused: Viditeľné počas pozastavenia v režime celého okna alebo celej obrazovky
+      Subscriptions and Channels: Odbery a kanály
+      Blocked Content: Blokovaný obsah
     Hide Channel Avatars: Skryť avatary kanálov
     Shorten View Counts: Skrátiť počty pozretí, komentárov a označení Páči sa mi to pri komentároch
     Hide Live Chat Replay: Skryť záznam živého četu
@@ -1435,9 +1502,43 @@ Settings:
     Show Video Title: Zobraziť názov videa
     Show Bottom Right Actions Dock: Zobraziť panel akcií vpravo dole
     Paused Interface Hide Delay: Oneskorenie skrytia rozhrania pri pozastavení
+    Rows:
+      Video Lists: Zoznamy videí
+      Video Lists Description: Kanály, výsledky vyhľadávania, stránky kanálov a Ďalšie
+      App Interface: Rozhranie aplikácie
+      Engagement: Interakcia
+      Comments and Chat: Komentáre a chat
+      Recommendations: Odporúčania
+      Player Extras: Doplnky prehrávača
+    Chips:
+      Channel Avatars: Avatary kanálov
+      Subscriber Counts: Počty odberateľov
+      Live Streams: Živé prenosy
+      Upcoming Premieres: Nadchádzajúce premiéry
+      Playlist Stats: Štatistiky playlistu
+      Recommendation Details: Dôvody odporúčaní
+      Sharing Actions: Akcie zdieľania
+      Watched in Subscriptions: Pozreté videá v odberoch
+      Watched in Search and Recommendations: Pozreté videá vo vyhľadávaní a odporúčaniach
+      Startup Splash: Úvodná obrazovka
+      Header Sync Indicator: Indikátor synchronizácie v hlavičke
+      Featured Channels: Odporúčané kanály
+      Likes and Dislikes: Hodnotenie videa
+      Comment Likes: Hodnotenie komentárov
+      Popularity Graph: Graf popularity
+      Repeat Stats: Štatistiky opakovania
+      Profile Pictures in Comments: Profilové obrázky v komentároch
+      Live Chat: Živý chat
+      Live Chat Replay: Záznam živého četu
+      End-Screen Recommendations: Odporúčania na záverečnej obrazovke
+      End-Screen Annotations: Poznámky na záverečnej obrazovke
+      Paid Promotion Badge: Označenie platenej propagácie
+      A-B Repeat: Opakovanie A-B
+      Full Screen Video Title: Názov videa v režime celého okna a celej obrazovky
   Data Settings:
     Backup separate profile data: "Táto záloha obsahuje aj údaje {count} samostatného profilu, ktoré sa obnovia do tohto profilu. | Táto záloha obsahuje aj údaje {count} samostatných profilov, ktoré sa obnovia do týchto profilov. | Táto záloha obsahuje aj údaje {count} samostatných profilov, ktoré sa obnovia do týchto profilov."
     Subscription cache file: "Tento súbor obsahuje iba vyrovnávaciu pamäť videí z vašich odberov, nie samotné kanály. Namiesto neho vyberte profiles.db alebo export odberov."
+    Not a NewPipe backup: "Tento súbor ZIP nie je záloha NewPipe."
     Settings could not be imported: "Nastavenia sa nepodarilo importovať"
     Some settings could not be imported: "Niektoré nastavenia sa nepodarilo importovať (zlyhalo {failed} z {total})"
     Scheduled backups: "Plánované zálohy"
@@ -1483,10 +1584,10 @@ Settings:
     Profile Directory: Priečinok profilu
     Open Profile Directory: Otvoriť priečinok profilu
     Invalid JSON row, skipping item: Neplatný JSON v riadku {row}, položka sa preskočí
-    Import subscriptions formats: 'Podporované formáty: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), záloha LibreTube alebo export FreeTube (.json)'
-    Import history formats: 'Podporované formáty: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), záloha LibreTube (.json)'
-    Import playlists formats: 'Podporované formáty: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Podporované formáty: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Podporované formáty: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), záloha NewPipe (.zip), záloha LibreTube alebo export FreeTube (.json)'
+    Import history formats: 'Podporované formáty: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), záloha LibreTube (.json), Invidious (.json), záloha NewPipe (.zip)'
+    Import playlists formats: 'Podporované formáty: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), záloha NewPipe (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Podporované formáty: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), záloha NewPipe (.zip), záloha LibreTube (.json)'
     Channel playback speeds: "Rýchlosti prehrávania kanálov"
     Import channel playback speeds: "Importovať rýchlosti prehrávania kanálov"
     Channel playback speeds file: "Súbor rýchlostí prehrávania kanálov"
@@ -1766,6 +1867,7 @@ Tutorial:
     Title: Nastavenia a profily
     Description: Ponuka profilu obsahuje rýchle nastavenia, sťahovanie a všetky ostatné nastavenia. Kliknutím pravým tlačidlom na ňu prepnete profil.
     Touch Description: Ponuka profilu obsahuje rýchle nastavenia, sťahovanie a všetky ostatné nastavenia. Ťuknutím a podržaním prepnete profil.
+    Remote Description: Ponuka profilu obsahuje rýchle nastavenia, sťahovanie a všetky ostatné nastavenia. Stlačením a podržaním prepnete profil.
 About:
   Project: Projekt
   Community: Komunita
@@ -1848,6 +1950,7 @@ Channel:
     Correct: "Správne"
     Incorrect: "Nesprávne"
   Show refresh errors: "Zobrazovať chyby obnovenia"
+  Track removed videos: Sledovať odstránené videá
 Video:
   Play in Background: "Prehrať na pozadí"
   Info panel source: 'Zdroj: {source}'
@@ -1856,6 +1959,9 @@ Video:
   Mark As Fully Watched: Označiť ako úplne pozreté
   AI-generated video summary: "Zhrnutie videa vytvorené AI"
   Quality and accuracy may vary: "Kvalita a presnosť sa môžu líšiť"
+  Show AI Summary: "Zobraziť zhrnutie od AI"
+  No AI summary: "YouTube pre toto video nemá zhrnutie od AI"
+  Failed to load AI summary: "Zhrnutie od AI sa nepodarilo načítať"
   Includes paid promotion: Obsahuje platenú propagáciu
   Age Restricted Badge: Vekovo obmedzené
   Music Video Badge: Hudobné video
@@ -2215,6 +2321,7 @@ Video:
     Confirm Arguments Warning: "Niektoré argumenty môžu spúšťať programy alebo prepisovať súbory. Pokračujte, len ak ste ich pridali sami."
     Run: "Spustiť"
     LaunchCanceledTemplate: "{externalPlayer} sa neotvoril"
+  Save Thumbnail: Uložiť miniatúru
 Playlist:
   Playlist Already Preloaded: "Všetky videá v playliste sú už predbežne načítané"
   Playlist Preload Progress: "Predbežné načítavanie videí: {completed} z {requested}"
@@ -2228,6 +2335,8 @@ Playlist:
   Playlist Preload Pagination Failed: "Celý zoznam sa nepodarilo načítať, preto bolo prednačítanie zrušené."
   Add Playlist to Queue: "Pridať playlist do poradia"
   Playlist Added to Queue: "Playlist bol pridaný do poradia"
+  Sort By:
+    Default: Predvolené
 Change Format:
   yt-dlp Error Template: "yt-dlp nedokázal poskytnúť streamy: {error}"
   Local Video File: Miestny súbor videa
@@ -2327,6 +2436,7 @@ Context Menu:
   Selection Too Long: Označený text je príliš dlhý na vyhľadanie (> {count} znakov)
   Background Tab: Karta na pozadí
   Open in an Incognito Tab: Otvoriť na karte inkognito
+  Copy Links: "Kopírovať odkazy"
 Tab Organizer:
   Tab History: "História karty"
   Current Page: "Aktuálna stránka"
@@ -2383,6 +2493,7 @@ Tab Organizer:
   Close Tab: Zavrieť {title}
   No Open Results: Hľadaniu nezodpovedajú žiadne otvorené karty.
   Recently Closed: Nedávno zavreté
+  Recently Closed Hint: "Podržaním zobrazíte všetky nedávno zatvorené karty"
   Clear: Vymazať
   No Closed Results: Hľadaniu nezodpovedajú žiadne nedávno zavreté karty.
   Drag Tab: Potiahnutím presunúť do skupiny
@@ -2486,6 +2597,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: Smeruje video a zvukové streamy cez server. Nechajte túto možnosť zapnutú, pokiaľ server nepoužíva rovnaké internetové pripojenie ako vy, pretože YouTube poskytuje streamy iba adrese, ktorá si ich vyžiadala. Náhľady sa vždy načítavajú priamo z YouTube.
     Notifications: Vyberte, ako vás OpenTubeX upozorňuje na živé prenosy, nové videá a automatické sťahovania. Pri možnosti Systém a v aplikácii sa upozornenia zobrazujú v OpenTubeX, keď ho používate, inak ako systémové upozornenia, a zvonček ich uchováva. Vypnuté skryje aj možnosti upozornení.
     Ignore System Haptics Setting: Vibrovať pri dlhom stlačení a gestách, aj keď je v nastaveniach Androidu vypnutá odozva pri dotyku.
+    Content Language: Jazyk, do ktorého YouTube prekladá názvy a popisy videí, ak majú preklad, a ktorý používa pre dátumy a počty. Platí len pre lokálne API.
   Proxy Settings:
     IP Block Recovery Script Path: Cesta k súboru skriptu, ktorý sa spustí po zistení zablokovania IP adresy. OpenTubeX počká na jeho dokončenie a potom znova načíta video. Ak je zapnutý záložný backend, skript sa spustí až po jeho zlyhaní.
   Player Settings:
@@ -2502,6 +2614,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Ak je táto možnosť zapnutá a rýchlosť prehrávania sa líši od 1×, prehrávač za bežným časovým údajom zobrazí v zátvorkách čas upravený podľa rýchlosti prehrávania.
     Use YouTube-style Shorts: Na stránkach odberov a kanálov zobrazí krátke videá v mriežke na výšku a použije prehrávač v štýle YouTube Shorts.
     Loop Shorts: Po zapnutí sa krátke videá automaticky spustia odznova. Po vypnutí sa na konci zastavia a zobrazia tlačidlo opätovného prehrania.
+    Autoplay Next Short: Keď je zapnuté, po skončení krátkeho videa sa prehrá ďalšie krátke video v kanáli. Posledné krátke video a krátke video s otvorenými komentármi alebo iným panelom sa namiesto toho riadia nastavením Opakovať krátke videá.
     Enable Video Zoom: V ponuke nastavení prehrávača zobrazí ovládací prvok Priblíženie a zapne jeho klávesové skratky a ovládanie posúvania obrazu.
     Enable Seek History: Pamätá si, odkiaľ ste v každom videu preskočili, kým sa aplikácia nezavrie. Zobrazí zoznam histórie posunov v ponuke nastavení prehrávača a zapne jej klávesové skratky.
     Voice-over Translation: Po vyžiadaní prekladu odošle ID videa, jeho trvanie a vybraný jazyk neoficiálnej službe Yandex na preklad hlasového komentára. Predvolene je táto možnosť vypnutá.
@@ -2567,6 +2680,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Ako často OpenTubeX automaticky obnovuje kanály, ktoré sledujete na iných platformách, kým je aplikácia otvorená.
     Enable Twitch Page: Umožní otvoriť stránku Twitch z navigácie a z palety príkazov. Nájdete na nej obľúbené kategórie a kanály naživo a môžete na Twitchi vyhľadávať.
     Twitch Notify When Live: Upozorní vás, keď niektorý z vašich sledovaných kanálov na Twitchi začne vysielať. OpenTubeX kontroluje každých pár minút, keď je otvorený, a tiež keď je zatvorený, ak vtedy aktualizuje odbery.
+    Track Removed Videos: Keď video zmizne z najnovšieho obsahu odoberaného kanála, OpenTubeX ho dvakrát skontroluje a zobrazí v sekcii Odstránené videá, ak bolo odstránené, nastavené ako súkromné, zmenené na neuvedené alebo už nie je dostupné. Dokáže zaznamenať iba videá, ktoré už predtým boli v kanáloch obsahu, a staršie z času na čas skontroluje. Pre kanál to môžete vypnúť v jeho nastaveniach odberu. Vyžaduje históriu metaúdajov, ktorá sa zapne spolu s touto funkciou. Uchováva ich názvy a miniatúry a jej vymazanie vymaže aj odstránené videá.
+    Check Older Videos: Ako často OpenTubeX kontroluje časť videí, ktoré už nepatria medzi najnovší obsah sledovaných kanálov, a celkový počet zhliadnutí niektorých kanálov. Keď počet zhliadnutí kanála klesne, jeho videá sa skontrolujú skôr, ale o tom, či bolo video odstránené, rozhoduje iba kontrola každého videa.
   Theme Settings:
     Toggle Playback With Tab Icon: Kliknutím na ikonu karty s prehrávaným alebo pozastaveným videom ho pozastavíte alebo obnovíte bez prepnutia na túto kartu.
     Only Show Important Notifications: Skryje upozornenia v aplikácii, ktoré iba potvrdzujú akciu alebo hlásia stav, vrátane tých s možnosťou Vrátiť späť. Chyby, varovania, nastavené pripomienky a upozornenia vyžadujúce rozhodnutie, napríklad výzvy na aktualizáciu, sa zobrazujú aj naďalej. Priebeh operácií na pozadí, napríklad obnovovania odberov, sa namiesto upozornenia zobrazuje v globálnom ukazovateli priebehu. Systémové upozornenia nie sú ovplyvnené.
@@ -2602,9 +2717,9 @@ KeyboardShortcutPrompt:
   Reassign: Priradiť znova
   Sections:
     App:
-      Tabs: "Aplikácia:\_Karty"
-      Search and Page: "Aplikácia:\_Hľadanie a stránka"
-      Window and View: "Aplikácia:\_Okno a zobrazenie"
+      Tabs: "Aplikácia: Karty"
+      Search and Page: "Aplikácia: Hľadanie a stránka"
+      Window and View: "Aplikácia: Okno a zobrazenie"
   New Tab: Vytvoriť novú kartu
   Close Tab: Zavrieť aktuálnu kartu
   Reload Tab: Znova načítať aktuálnu kartu
@@ -2659,9 +2774,9 @@ CommandPalette:
     One Tab: Najprv otvorte ďalšiu kartu
     Active Tab: Toto je aktívna karta
     Active Profile: Toto je aktívny profil
-    Download Finished: Toto sťahovanie už neprebieha
     Video: Najprv otvorte video
 Downloads:
+  Unsupported yt-dlp Option: 'Táto možnosť yt-dlp nie je povolená: {option}'
   Customize Download: 'Prispôsobiť…'
   Download Started: 'Začalo sa sťahovanie „{title}“'
   Already Downloading: '„{title}“ sa už sťahuje'
@@ -2693,6 +2808,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Vymazať neúspešné, zrušené, preskočené a chýbajúce
   Clear From List: Odstrániť zo zoznamu
   Show in Folder: Zobraziť v priečinku
+  Share: Zdieľať
+  Open With: Otvoriť pomocou…
   Play Download: Prehrať stiahnutý súbor
   Retry Download: Zopakovať sťahovanie
   Pause Download: Pozastaviť sťahovanie
@@ -2963,6 +3080,9 @@ Subscription Groups:
   Delete Failed: Skupinu sa nepodarilo vymazať.
   Group Icon: Ikona skupiny
   No Icon: Bez ikony
+  Show Channels in All: Zobrazovať kanály vo Všetko
+  Show Channels in All Description: Ak je vypnuté, kanály zaradené iba v tejto skupine sa skryjú z informačného kanála odberov Všetko.
+  All Hidden From All: Všetky kanály v aktuálnom profile sú skryté z informačného kanála Všetko.
 Yattee Server:
   API Error (Click to copy): Chyba servera Yattee (kliknite pre kopírovanie)
   Unsupported page: Táto stránka nie je so serverom Yattee dostupná. Zapnite možnosť „{fallbackSetting}“, aby sa načítala pomocou lokálneho API.
@@ -2974,6 +3094,7 @@ Yattee Server:
     Not configured: Zadajte adresu URL svojho servera Yattee v časti Nastavenia → Rozšírené.
     HTTPS required: Android dokáže prehrávať videá iba zo serverov Yattee, ktoré používajú HTTPS.
     Streams unavailable: Streamy tohto videa sa nepodarilo načítať zo servera Yattee. Server skontrolujte pomocou „Testovať pripojenie“ v časti Nastavenia → Rozšírené.
+    Unreachable: Nepodarilo sa spojiť so serverom Yattee ({instance}). Skontrolujte URL a či server beží v Nastavenia → Pokročilé.
 Yattee Fallback Warning: Táto požiadavka obchádza nastavený server Yattee a pripája sa priamo k YouTube, čím odhaľuje vašu IP adresu.
 Update With Package Manager: 'Aktualizovať pomocou {packageManager}:'
 Update Command Copied: 'Príkaz na aktualizáciu bol skopírovaný'
@@ -3084,3 +3205,37 @@ Incognito Tab: Karta inkognito
 Text Translation:
   Translating, please wait: Prekladá sa, čakajte
   Translation failed: Preklad zlyhal
+Invidious:
+  Errors:
+    Not configured: Nie je nastavená žiadna inštancia Invidious. Vyberte ju v Nastavenia → Pokročilé.
+    Unreachable: Nepodarilo sa spojiť s inštanciou Invidious ({instance}). Môže byť nedostupná alebo blokovať vaše pripojenie. Skúste inú inštanciu v Nastavenia → Pokročilé.
+    Unreachable Web: Nepodarilo sa spojiť s inštanciou Invidious ({instance}). Môže byť nedostupná, blokovať vaše pripojenie (napr. VPN) alebo jej chýbajú hlavičky CORS. Skúste inú inštanciu v Nastavenia → Pokročilé.
+    Server error: Inštancia Invidious ({instance}) vrátila chybu (HTTP {status}).
+Thumbnail Saved: Miniatúra uložená
+Thumbnail Save Failed: Miniatúru sa nepodarilo uložiť. {error}
+Thumbnail File Not Found: Uloženú miniatúru sa nepodarilo nájsť.
+Automatic Thumbnail Save Failed: Miniatúru videa „{title}“ sa nepodarilo uložiť
+Removed Videos:
+  Removed Videos: Odstránené videá
+  Description: Videá, ktoré zmizli z najnovšieho obsahu vašich odberov, spolu s tým, čo OpenTubeX zistil pri ich kontrole. Videá, ktoré si ponecháte, zostanú aj po uplynutí doby uchovania.
+  Tracking Off: Sledovanie odstránených videí je vypnuté.
+  Open Settings: Otvoriť nastavenia
+  Empty: Zatiaľ sa nenašli žiadne odstránené videá
+  Empty Filter Message: Týmto filtrom nezodpovedajú žiadne odstránené videá.
+  Status Filter: Stav
+  All Statuses: Všetky stavy
+  Detected Filter: Zistené
+  Detected: Zistené {date}
+  Last Seen: Naposledy videné {date}
+  Keep: Ponechať
+  Statuses:
+    Deleted: Odstránené
+    Private: Súkromné
+    Unlisted: Neuvedené
+    Unavailable: Už nie je dostupné
+    Unverified: Nepodarilo sa overiť
+  Notifications:
+    Deleted: "{channel} odstránil video"
+    Private: "{channel} nastavil video ako súkromné"
+    Unlisted: "{channel} zmenil video na neuvedené"
+    Unavailable: Video z kanála {channel} už nie je dostupné

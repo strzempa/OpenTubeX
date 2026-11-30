@@ -9,6 +9,7 @@ import {
 import { initializePageScrollbar, observePageScrollbarStart, observePageScrollbarVisibility } from './pageScrollbar'
 import { addScrollbarAutoHide } from './scrollbarAutoHide'
 import { setAndroidAlwaysShowScrollbars, setAndroidPageScrollbarInsetTop, setAndroidPageScrollbarsHidden } from './androidUi'
+import { isRendered } from './rendered'
 
 /*
  * Chromium's own overlay scrollbars can't be styled and fade out when idle,
@@ -311,6 +312,10 @@ function create(element) {
     // once shown, so skip measuring it until then.
     if (!isPage && !element.checkVisibility()) {
       instance.measurement = ''
+      // A background tab keeps its layout, so its bars keep their state and
+      // hide with it. It reports the sizes that changed meanwhile once shown,
+      // but unchanged ones don't report again to show the bars.
+      if (element.closest('.backgroundTab')) return null
       return {
         write() {
           for (const bar of scrollbars) {
@@ -900,6 +905,18 @@ export function updateOverlayScrollbars(element) {
 }
 
 /**
+ * Whether a nested container is hidden, such as in a background tab. Those
+ * keep their layout without rendering it, and their scroll position until
+ * shown, like a container that is display: none. Measuring or scrolling one
+ * would lay out the hidden tab.
+ *
+ * @param {HTMLElement} element
+ */
+function isSkipped(element) {
+  return element !== document.body && !isRendered(element)
+}
+
+/**
  * Restores a consumer-managed scroll position, for example after a scroll
  * container moves between layouts, and updates its bars for the new range.
  *
@@ -907,6 +924,7 @@ export function updateOverlayScrollbars(element) {
  * @param {number} scrollTop
  */
 export function restoreOverlayScrollTop(element, scrollTop) {
+  if (isSkipped(element)) return
   element.scrollTop = scrollTop
   const instance = instances.get(element)
   instance?.syncScrollPosition(true)
@@ -921,6 +939,7 @@ export function restoreOverlayScrollTop(element, scrollTop) {
  * @param {HTMLElement | null} contentElement the element whose rendered end defines the real scroll range
  */
 export function clampOverlayScrollTop(element, contentElement = null) {
+  if (isSkipped(element)) return
   const isPage = element === document.body
   const scrollElement = isPage ? document.documentElement : element
   const maximumScrollTop = getMaximumOverlayScrollTop(
@@ -944,6 +963,7 @@ export function clampOverlayScrollTop(element, contentElement = null) {
  * @param {HTMLElement | null} contentElement
  */
 export function clampOverlayScrollLeft(element, contentElement = null) {
+  if (isSkipped(element)) return
   // scrollWidth stops at the padding box, but the content's borders are rendered too.
   const contentWidth = contentElement === null
     ? element.scrollWidth

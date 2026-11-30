@@ -19,6 +19,7 @@ import {
   isExpiredSessionReauthentication,
   isAccountDeletedError,
   isSessionExpiredError,
+  isServerBusyError,
   normalizeSyncServerUrl,
   syncHistory,
   syncPlaylistBookmarks,
@@ -36,9 +37,13 @@ import {
   decryptSyncDocument,
   encryptSyncChange,
   encryptSyncDocument,
+  encryptSyncEvent,
   loadLegacySyncDocument,
   migrateLegacyPlaybackSpeedsToSettings,
   readSyncCollection,
+  SYNC_EVENT_CONTEXT,
+  SYNC_LEGACY_DOCUMENT_CONTEXT,
+  syncCollectionContext,
 } from '../../helpers/sync-server-privacy'
 import {
   assertValidPrivacyPassphrase,
@@ -130,6 +135,8 @@ let reconnectSync = null
 let reminderSyncListenerStarted = false
 let notificationSyncListenerStarted = false
 let deviceRefreshId = 0
+// Automatic syncs in a row that failed because the server stayed busy.
+let automaticBusyFailures = 0
 let syncServerEnabledChange = Promise.resolve()
 
 /** @type {ReturnType<typeof createSyncScheduler> | null} */
@@ -240,6 +247,8 @@ const state = {
   syncServerStatus: 'idle',
   syncServerProgress: null,
   syncServerError: '',
+  /** Whether the error should not be notified because the next sync retries it */
+  syncServerErrorQuiet: false,
   syncServerLastResult: null,
   syncServerHistorySupported: null,
   syncServerWatchStatsSupported: null,
@@ -271,6 +280,7 @@ const getters = {
     : state.syncServerError === SYNC_SERVER_RESTORED_DEVICE_MESSAGE
       ? i18n.global.t('Settings.Sync Settings.Signed Out After Restore')
       : state.syncServerError,
+  getSyncServerErrorQuiet: state => state.syncServerErrorQuiet,
   getSyncServerLastResult: state => state.syncServerLastResult,
   getSyncServerPendingDeletion: state => state.syncServerPendingDeletion,
   getSyncServerOidcPending: state => state.syncServerOidcPending,
@@ -640,7 +650,9 @@ async function runSync(context, { allowDataLoss = false, notifyDataLoss = true, 
       settings.syncServerSyncSessions
       ? ['sessionsV2']
       : []),
-    ...(encrypted && settings.syncServerSyncSettings
+    // The settings collection also holds the settings of channels and
+    // playlists, which sync with them.
+    ...(encrypted && (settings.syncServerSyncSettings || settings.syncServerSyncSubscriptions || settings.syncServerSyncPlaylists)
       ? ['settings']
       : []),
     ...(encrypted ? ['upload'] : []),
@@ -658,6 +670,7 @@ async function runSync(context, { allowDataLoss = false, notifyDataLoss = true, 
   }
 
   function finishProgress() {
+    automaticBusyFailures = 0
     if (!progressStarted && context.state.syncServerStatus !== 'error') return
     commit('setSyncServerError', '')
     commit('setSyncServerProgress', null)
@@ -739,7 +752,10 @@ async function runSync(context, { allowDataLoss = false, notifyDataLoss = true, 
         const saved = await networkClient.putEncryptedSyncCollection(
           SYNC_DELETION_MARKS_COLLECTION,
           revision,
-          await encryptSyncDocument(marks, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt)
+          await encryptSyncDocument(
+            marks, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt,
+            syncCollectionContext(SYNC_DELETION_MARKS_COLLECTION)
+          )
         )
         collectionCache.put(SYNC_DELETION_MARKS_COLLECTION, saved.revision, marks, cacheIdentity)
         return true
@@ -1136,7 +1152,8 @@ async function runSync(context, { allowDataLoss = false, notifyDataLoss = true, 
                 name, capabilities.collection_changes === 1 ? known?.revision ?? 0 : undefined
               ),
               known,
-              settings.syncServerPrivacyKey
+              settings.syncServerPrivacyKey,
+              name
             )
           }
           // The document, its baseline and the cache share this value. The sync
@@ -1242,8 +1259,11 @@ async function runSync(context, { allowDataLoss = false, notifyDataLoss = true, 
           // Untouched collections are still the downloaded value, and history
           // merges only write changed entries. Sending a collection to a worker
           // for comparison would cost more than serializing it here.
-          if (revision > 0 && (!client.touched.has(collection) || (collection !== 'history' &&
-              JSON.stringify(data) === JSON.stringify(encryptedCollections.original[collection])))) {
+          // Accounts that only sync channel or playlist settings, which have
+          // none yet, need no settings collection.
+          if ((revision > 0 && (!client.touched.has(collection) || (collection !== 'history' &&
+              JSON.stringify(data) === JSON.stringify(encryptedCollections.original[collection])))) ||
+              (revision === 0 && collection === 'settings' && data.length === 0)) {
             await persistUploaded()
             uploadedCollections.add(collection)
             continue
@@ -1266,9 +1286,7 @@ async function runSync(context, { allowDataLoss = false, notifyDataLoss = true, 
                     : []
                 )
             const activityPayload = activity
-              ? await encryptSyncDocument(
-                  activity, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt
-                )
+              ? await encryptSyncEvent(activity, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt)
               : undefined
             try {
               assertSyncStillActive()
@@ -1282,7 +1300,7 @@ async function runSync(context, { allowDataLoss = false, notifyDataLoss = true, 
                   saved = await networkClient.appendEncryptedSyncChange(
                     name,
                     revision,
-                    await encryptSyncChange(change, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt),
+                    await encryptSyncChange(change, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt, name),
                     activityPayload
                   )
                 } catch (error) {
@@ -1295,7 +1313,9 @@ async function runSync(context, { allowDataLoss = false, notifyDataLoss = true, 
               saved ??= await networkClient.putEncryptedSyncCollection(
                 name,
                 revision,
-                await encryptSyncDocument(data, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt),
+                await encryptSyncDocument(
+                  data, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt, syncCollectionContext(name)
+                ),
                 activityPayload
               )
               collectionCache.put(name, saved.revision, data, cacheIdentity)
@@ -1311,7 +1331,8 @@ async function runSync(context, { allowDataLoss = false, notifyDataLoss = true, 
                   name, capabilities.collection_changes === 1 ? revision : undefined
                 ),
                 { revision, data: activityBefore },
-                settings.syncServerPrivacyKey
+                settings.syncServerPrivacyKey,
+                name
               )
               const retryDocument = createEmptySyncDocument()
               const remoteData = remote.data ?? null
@@ -1459,7 +1480,10 @@ async function runSync(context, { allowDataLoss = false, notifyDataLoss = true, 
       await dispatch('expireSyncServerSession')
       throw new Error(SYNC_SERVER_SESSION_EXPIRED_MESSAGE, { cause: error })
     }
-    commit('setSyncServerError', error.message)
+    // Automatic syncs retry a failed sync soon, which usually outlasts a short
+    // busy spell of the server, so only a second failure in a row is notified.
+    automaticBusyFailures = automatic && isServerBusyError(error) ? automaticBusyFailures + 1 : 0
+    commit(automaticBusyFailures === 1 ? 'setSyncServerQuietError' : 'setSyncServerError', error.message)
     commit('setSyncServerStatus', 'error')
     // Sync settings reviews these deletions when it opens. The review accepts
     // a choice only after the sync stopped.
@@ -1614,7 +1638,7 @@ const actions = {
         if (event.expires_at <= Date.now()) continue
         let value
         try {
-          value = await decryptSyncDocument(event.payload, settings.syncServerPrivacyKey)
+          value = await decryptSyncDocument(event.payload, settings.syncServerPrivacyKey, SYNC_EVENT_CONTEXT)
         } catch {
           // An unreadable event must not block all following device requests.
           continue
@@ -1715,7 +1739,7 @@ const actions = {
         !validateDeviceRequest(request, recipient)) throw new Error('Invalid device request')
     const client = trackSyncClient(new SyncServerClient(settings.syncServerUrl, settings.syncServerToken))
     try {
-      const payload = await encryptSyncDocument(request, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt)
+      const payload = await encryptSyncEvent(request, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt)
       assertSyncEnabled(rootState, client)
       await client.sendDeviceRequest(recipient, payload)
     } finally {
@@ -1792,7 +1816,8 @@ const actions = {
           const payload = await encryptSyncDocument(
             nextSessions,
             settings.syncServerPrivacyKey,
-            settings.syncServerPrivacySalt
+            settings.syncServerPrivacySalt,
+            syncCollectionContext('sessionsV2')
           )
 
           // A reconnect can introduce another login while loading or retrying
@@ -1874,7 +1899,7 @@ const actions = {
         for (let attempt = 0; attempt < ENCRYPTED_SYNC_RETRIES; attempt++) {
           assertCurrentAccount(client)
           const remote = await readSyncCollection(
-            'watchStats', await client.getEncryptedSyncCollection(collection, 0), null, settings.syncServerPrivacyKey
+            'watchStats', await client.getEncryptedSyncCollection(collection, 0), null, settings.syncServerPrivacyKey, collection
           )
           const devices = remote.data ?? []
           const records = await DBWatchStatsHandlers.find()
@@ -1892,7 +1917,9 @@ const actions = {
           const merged = mergeWatchStats(devices, records, settings.syncServerDeviceId,
             settings.syncServerDeviceName, current?.platform, savedReset)
           const next = replaceWatchStatsDevice(merged, settings.syncServerDeviceId, source.deviceId, overlap, Date.now())
-          const payload = await encryptSyncDocument(next, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt)
+          const payload = await encryptSyncDocument(
+            next, settings.syncServerPrivacyKey, settings.syncServerPrivacySalt, syncCollectionContext(collection)
+          )
           assertCurrentAccount(client)
           let saved
           try {
@@ -2033,7 +2060,11 @@ const actions = {
           : manifest.legacy_encrypted_data
             ? await client.getLegacyEncryptedSync()
             : null
-        const privacy = await preparePrivacyKeyFromPassphrase(remote?.payload, privacyPassphrase)
+        const privacy = await preparePrivacyKeyFromPassphrase(
+          remote?.payload,
+          privacyPassphrase,
+          firstCollection ? syncCollectionContext(firstCollection) : SYNC_LEGACY_DOCUMENT_CONTEXT
+        )
         privacyKey = privacy.key
         privacySalt = privacy.salt
       }
@@ -2607,6 +2638,11 @@ const mutations = {
   },
   setSyncServerError(state, error) {
     state.syncServerError = error
+    state.syncServerErrorQuiet = false
+  },
+  setSyncServerQuietError(state, error) {
+    state.syncServerError = error
+    state.syncServerErrorQuiet = true
   },
   setSyncServerLastResult(state, result) {
     state.syncServerLastResult = result

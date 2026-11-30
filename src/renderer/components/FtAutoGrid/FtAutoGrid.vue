@@ -26,6 +26,7 @@
 
 <script setup>
 import { computed, inject, nextTick, onActivated, onBeforeUnmount, onBeforeUpdate, onDeactivated, onMounted, onUpdated, provide, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
 import store from '../../store/index'
 
@@ -39,6 +40,8 @@ import { usePhoneLayout } from '../../composables/usePhoneLayout'
 import { getLastScrollY, getViewportWidth } from '../../helpers/viewport'
 import { measureLeavingItemLayouts } from './leavingItemLayout'
 import { findAdjacentTileIndex, focusTile, getPageTiles, getTileDirection, isTileFocusable, tileKeyboardShortcutsKey } from '../../helpers/tileNavigation'
+import { isRendered } from '../../helpers/rendered'
+import { getRememberedGridWidth, rememberGridWidth } from '../../helpers/windowedList.js'
 
 const props = defineProps({
   appear: {
@@ -79,10 +82,6 @@ provide(tileKeyboardShortcutsKey, true)
 const thumbnailSizeSetting = inject(thumbnailSizeSettingKey, 'thumbnailSize')
 const isTabPresented = inject(tabPresentedKey, null)
 const getCardSizes = styles => getThumbnailGridSizes(Number.parseFloat(styles['--thumbnail-grid-size']))
-// Only the thumbnails read this, so a new card width does not re-render the
-// grid. Until the grid is measured, cards have their default width.
-const gridThumbnailSizes = shallowRef(getCardSizes(getThumbnailGridStyles(store.state.settings[thumbnailSizeSetting])))
-provide(thumbnailSizesKey, computed(() => props.grid ? gridThumbnailSizes.value : getThumbnailListSizes(store.state.settings[thumbnailSizeSetting])))
 const animationSpeedMultiplier = computed(() => getAnimationSpeedMultiplier(store.getters.getAnimationSpeed))
 const feedTransitionDuration = computed(() => `${300 / animationSpeedMultiplier.value}ms`)
 
@@ -92,18 +91,43 @@ const feedTransitionDuration = computed(() => `${300 / animationSpeedMultiplier.
 // getBoundingClientRect() on every child, so any re-render of this component
 // costs a layout pass over the whole feed. Dragging the thumbnail size slider
 // emits an event per step, which turned that into hundreds of forced layouts.
-let gridWidth = 0
+// Back restores the page's scroll offset before the grid is measured. In the
+// default columns, a page that fits more or fewer cards per row would place it
+// on other cards, or past the end of a page that was shorter, so the grid
+// starts at the width it last had on the same page.
+const route = useRoute()
+const getGridWidthKey = () => `${thumbnailSizeSetting}:${route.path}`
+let gridWidth = getRememberedGridWidth(getGridWidthKey())
+let measured = false
+// A page that stays mounted for another path, such as another channel, keeps
+// its grid and the width it has.
+watch(() => route.path, () => {
+  if (measured) rememberGridWidth(getGridWidthKey(), gridWidth)
+})
 let active = true
 let hidden = false
 // A hidden grid has nothing to measure, so it applies the change once shown.
 let phoneWidthChangedWhileHidden = false
 
+/**
+ * A grid in a background tab keeps its layout without rendering it, and
+ * reports no resize while its tab hides or shows.
+ * @param {Element} element
+ */
+function isGridRendered(element) {
+  return !hidden && isRendered(element)
+}
+
 function updateGridSliderLimit() {
   const element = gridElement.value?.$el
-  if (element) setThumbnailGridVisible(element, active && !hidden && props.grid && gridWidth > 0, thumbnailSizeSetting)
+  if (element) setThumbnailGridVisible(element, active && isGridRendered(element) && props.grid && gridWidth > 0, thumbnailSizeSetting)
 }
 
 watch(() => props.grid, updateGridSliderLimit)
+watch(() => isTabPresented?.value, () => {
+  updateGridSliderLimit()
+  if (phoneWidthChangedWhileHidden) handlePhoneWidthChange()
+}, { flush: 'post' })
 onActivated(() => {
   active = true
   updateGridSliderLimit()
@@ -115,8 +139,8 @@ onDeactivated(() => {
 })
 
 // Only whether the width is known needs to reach the template, and that flips
-// just once, right after mount.
-const thumbnailSizeReady = ref(false)
+// at most once, right after mount.
+const thumbnailSizeReady = ref(gridWidth > 0)
 
 // While the container itself is being sized or resized (initial layout or
 // window resize), the FLIP move transition must not run — it should only
@@ -150,15 +174,34 @@ function getTransitionDurations() {
 // 'feed-move-suppressed' has no transition, and data-skip-move tells the
 // patched TransitionGroup not to measure every child before each update.
 function getMoveClass() {
+  // Measuring the cards of a background tab would lay out the hidden tab.
   const suppressed = suppressMoveTransition ||
     props.disableMoveTransition ||
     reducedMotion.value ||
-    props.itemCount > MOVE_TRANSITION_MAX_ITEMS
+    props.itemCount > MOVE_TRANSITION_MAX_ITEMS ||
+    (gridElement.value?.$el != null && !isRendered(gridElement.value.$el))
 
   return suppressed ? 'feed-move-suppressed' : undefined
 }
 
 const fullWidth = computed(() => store.state.settings[VIEW_TYPE_SETTINGS[thumbnailSizeSetting]] === 'fullWidth')
+
+function getGridStyles() {
+  return getThumbnailGridStyles(
+    store.state.settings[thumbnailSizeSetting],
+    gridWidth,
+    getViewportWidth(),
+    gridWidth,
+    getGridColumns(thumbnailSizeSetting),
+    getUiDensityScale(store.state.settings.uiDensity)
+  )
+}
+
+// Only the thumbnails read this, so a new card width does not re-render the
+// grid. Until the grid is measured, cards have the width the grid last had on
+// the page, or else their default width.
+const gridThumbnailSizes = shallowRef(getCardSizes(getGridStyles()))
+provide(thumbnailSizesKey, computed(() => props.grid ? gridThumbnailSizes.value : getThumbnailListSizes(store.state.settings[thumbnailSizeSetting])))
 
 function applyThumbnailSizeStyles() {
   const element = gridElement.value?.$el
@@ -167,15 +210,7 @@ function applyThumbnailSizeStyles() {
     return
   }
 
-  const styles = getThumbnailGridStyles(
-    store.state.settings[thumbnailSizeSetting],
-    gridWidth,
-    getViewportWidth(),
-    gridWidth,
-    getGridColumns(thumbnailSizeSetting),
-    getUiDensityScale(store.state.settings.uiDensity)
-  )
-
+  const styles = getGridStyles()
   for (const [property, value] of Object.entries(styles)) {
     element.style.setProperty(property, value)
   }
@@ -231,7 +266,8 @@ onBeforeUpdate(() => {
   const grid = gridElement.value?.$el
   fillingEmptyGrid = grid instanceof Element && grid.childElementCount === 0 && !reducedMotion.value
   if (fillingEmptyGrid) grid.setAttribute(ENTER_TOGETHER_ATTRIBUTE, '')
-  if (!props.itemKeys || !(grid instanceof Element) || grid.closest('.newFeed') === null) return
+  // Measuring a background tab's cards would lay out the hidden tab.
+  if (!props.itemKeys || !(grid instanceof Element) || grid.closest('.newFeed') === null || !isRendered(grid)) return
   const retainedKeys = new Set(props.itemKeys)
   const leaving = Array.from(grid.children).filter(element => (
     !retainedKeys.has(element.getAttribute('data-feed-item-key')) &&
@@ -255,7 +291,7 @@ function captureLeavingItemLayout(element) {
   // Only the New feed takes leaving items out of flow and consumes these
   // geometry variables. Measuring every removed card in other feeds forces
   // repeated layouts during a large subscription refresh.
-  if (!(element instanceof Element) || element.closest('.newFeed') === null) {
+  if (!(element instanceof Element) || element.closest('.newFeed') === null || !isRendered(element)) {
     return
   }
 
@@ -375,14 +411,20 @@ function handleWindowScroll() {
 function updateGridWidth(contentWidth, viewportCrossedPhoneWidth = false) {
   const element = gridElement.value?.$el
   if (!element) return
+  // A grid without a width, such as in a hidden page, has not been measured.
+  const firstMeasurement = !measured
+  if (contentWidth > 0) {
+    measured = true
+    rememberGridWidth(getGridWidthKey(), contentWidth)
+  }
 
   if (contentWidth !== gridWidth) {
     // Scroll anchoring keeps the top visible card in place, which leaves a
     // page that was scrolled to its end above the new end. This includes the
     // first measurement, when a grid replaces a list at the end of the page.
     // Resize observations run after layout and any restored scroll position.
-    if (gridWidth === 0) updatePageAtBottom()
-    const keepBottom = pageAtBottom && contentWidth > 0 && !element.closest('[inert]')
+    if (firstMeasurement) updatePageAtBottom()
+    const keepBottom = pageAtBottom && contentWidth > 0 && !element.closest('[inert], [aria-hidden="true"]')
     suppressMoveTransition = true
     clearTimeout(suppressResetTimeout)
     suppressResetTimeout = setTimeout(() => {
@@ -403,6 +445,8 @@ function updateGridWidth(contentWidth, viewportCrossedPhoneWidth = false) {
     // updates whether the page is at its end.
     return
   }
+  // A grid that started at its remembered width shows the slider limit now.
+  if (firstMeasurement) updateGridSliderLimit()
   if (viewportCrossedPhoneWidth) {
     // Applies the phone column minimum to a constrained grid.
     applyThumbnailSizeStyles()
@@ -415,10 +459,11 @@ function updateGridWidth(contentWidth, viewportCrossedPhoneWidth = false) {
 function handlePhoneWidthChange() {
   const element = gridElement.value?.$el
   if (!element || gridWidth === 0) return
-  if (hidden) {
+  if (!isGridRendered(element)) {
     phoneWidthChangedWhileHidden = true
     return
   }
+  phoneWidthChangedWhileHidden = false
   const style = getComputedStyle(element)
   const horizontalInsets = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
     .reduce((total, property) => total + (Number.parseFloat(style[property]) || 0), 0)
@@ -429,6 +474,7 @@ onMounted(() => {
   inNewFeed = gridElement.value.$el.closest('.newFeed') !== null
   phoneWidthQuery = window.matchMedia(`(width <= ${PHONE_THUMBNAIL_VIEWPORT_WIDTH}px)`)
   phoneWidthQuery.addEventListener('change', handlePhoneWidthChange)
+  if (gridWidth > 0) applyThumbnailSizeStyles()
 
   resizeObserver = new ResizeObserver(([entry]) => {
     const width = entry.contentRect.width

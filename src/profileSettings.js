@@ -72,6 +72,10 @@ export const SHARED_ONLY_SETTINGS = new Set([
   'historyRetentionDays',
   'searchHistoryRetentionDays',
   'enableVideoMetadataCache',
+  'trackRemovedVideos',
+  'removedVideoNotifications',
+  'removedVideoRetentionDays',
+  'removedVideoCheckIntervalHours',
   // Identities and drafts
   'sponsorBlockUserId',
   'sponsorBlockGeneratedUserId',

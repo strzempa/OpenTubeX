@@ -188,7 +188,9 @@
             />
             <HomeRecommendationOptions
               :exploration="recommendationExploration"
+              :hide-saved="recommendationHideSaved"
               @update:exploration="setRecommendationExploration"
+              @update:hide-saved="setRecommendationHideSaved"
               @reset="resetRecommendations"
               @disable="setRecommendationsEnabled(false)"
             />
@@ -663,6 +665,8 @@ const {
   setEnabled: setRecommendationsEnabled,
   exploration: recommendationExploration,
   setExploration: setRecommendationExploration,
+  hideSaved: recommendationHideSaved,
+  setHideSaved: setRecommendationHideSaved,
   reset: resetRecommendations,
   feedback: recommendationFeedback,
   recordImpression: recordRecommendationImpression,
@@ -937,7 +941,7 @@ function continueWatchingRoute(video) {
 
 function activateExistingContinueWatchingTab(event, video) {
   if (
-    !IS_ELECTRON ||
+    !(IS_ELECTRON || (process.env.IS_CAPACITOR && store.getters.getTabsEnabled)) ||
     event.button !== 0 ||
     event.ctrlKey ||
     event.metaKey ||

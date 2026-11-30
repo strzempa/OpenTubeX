@@ -89,11 +89,11 @@ Search Filters:
     4K: 4K
     3D: 3D
     Location: Location
-  Clear Filters: Clear Filters
+  Clear Filters: Reset filters
 Subscriptions:
     # On Subscriptions Page
   Subscriptions: 'Subscriptions'
-  'Your Subscription list is currently empty. Start adding subscriptions to see them here.': 'Your Subscription list is currently empty. If you want to import your subscriptions you can go to Data Settings and select Import Subscriptions or you can search for a channel and subscribe to them.'
+  'Your Subscription list is currently empty. Start adding subscriptions to see them here.': 'Your Subscription list is currently empty. To import subscriptions, open Settings → Data and select Import next to Subscriptions. You can also search for a channel and subscribe to it.'
   Load More Videos: Load more videos
   This profile has a large number of subscriptions. Forcing RSS to avoid rate limiting: This profile has a large number of subscriptions.  Forcing RSS to avoid rate limiting
   Error Channels: Channels with errors
@@ -247,6 +247,9 @@ Settings:
       Copy YouTube Link: Copy YouTube link
       Open in YouTube: Open in YouTube
     Region for Trending: 'Region for trending'
+    Content Language:
+      Content Language: Content language
+      App Language: App language
         #! List countries
     View all Invidious instance information: View all Invidious instance information
     System Default: System default
@@ -1022,6 +1025,7 @@ Tooltips:
     Skip by Scrolling Over Video Player: Use the scroll wheel to skip through the video, MPV style.
   General Settings:
     Region for Trending: The region of trends allows you to pick which country’s trending videos you want to have displayed.
+    Content Language: The language that YouTube translates video titles and descriptions into, if they have a translation, and uses for dates and counts. Only applies to the local API.
     Invidious Instance: The Invidious instance that OpenTubeX will connect to for API calls.
     Thumbnail Preference: All thumbnails throughout OpenTubeX will be replaced with a frame of the video, blurred or hidden instead of the default thumbnail.
     Fallback to Non-Preferred Backend on Failure: When your preferred API has a problem, OpenTubeX will automatically attempt to use your non-preferred API as a fallback method when enabled.

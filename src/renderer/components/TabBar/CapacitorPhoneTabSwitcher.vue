@@ -46,8 +46,8 @@
             role="dialog"
             aria-modal="true"
             aria-labelledby="capacitor-phone-tab-dialog-title"
-            :data-android-back-nested="activeView === 'history' || selecting || undefined"
-            :inert="organizerGesture || sessionToDelete !== null || sessionToOpen !== null"
+            :data-android-back-nested="activeView === 'history' || activeView === 'closed' || selecting || searchOpen || undefined"
+            :inert="organizerGesture || sessionToDelete !== null || sessionToOpen !== null || multipleTabsActionPromptOpen"
           >
             <header
               class="capacitorPhoneTabHeader"
@@ -67,7 +67,7 @@
                 />
               </button>
               <button
-                v-else-if="activeView === 'history'"
+                v-else-if="activeView === 'history' || activeView === 'closed'"
                 type="button"
                 class="capacitorPhoneTabHeaderButton"
                 :aria-label="t('Back')"
@@ -89,24 +89,52 @@
                   v-else-if="activeView === 'history'"
                   dir="auto"
                 >{{ presentedTab ? tabTitle(presentedTab) : '' }}</span>
-                <span v-else>{{ t('Settings.Sync Settings.Tabs From Other Devices') }}</span>
+                <span v-else-if="activeView === 'synced'">{{ t('Settings.Sync Settings.Tabs From Other Devices') }}</span>
               </div>
+              <button
+                v-if="selecting"
+                type="button"
+                class="capacitorPhoneTabHeaderButton"
+                :aria-label="t('Tab Organizer.Select All')"
+                :title="t('Tab Organizer.Select All')"
+                :disabled="visibleTabs.every(tab => selectedTabIds.has(tab.id))"
+                @click="selectAllTabs(visibleTabs.map(tab => tab.id))"
+              >
+                <FtIcon
+                  :icon="['fas', 'check-double']"
+                  aria-hidden="true"
+                />
+              </button>
+              <button
+                v-else-if="activeView === 'open'"
+                type="button"
+                class="capacitorPhoneTabHeaderButton"
+                :aria-label="t('Tab Organizer.Search Label')"
+                :title="t('Tab Organizer.Search Label')"
+                :aria-pressed="searchOpen"
+                @click="searchOpen ? closeSearch() : openSearch()"
+              >
+                <FtIcon
+                  :icon="['fas', 'magnifying-glass']"
+                  aria-hidden="true"
+                />
+              </button>
               <button
                 v-if="!selecting"
                 type="button"
                 class="capacitorPhoneTabHeaderButton"
                 :aria-label="t('Close')"
                 :title="t('Close')"
-                @click="closeSwitcher"
+                @click="closeSwitcherToPage"
               >
                 <FtIcon
-                  :icon="['fas', 'times']"
+                  :icon="['fas', 'xmark']"
                   aria-hidden="true"
                 />
               </button>
             </header>
             <FtTabs
-              v-if="showSyncedTabsView && activeView !== 'history'"
+              v-if="showSyncedTabsView && (activeView === 'open' || activeView === 'synced')"
               class="capacitorPhoneTabViewTabs"
               role="tablist"
               :aria-label="t('Tab Organizer.Title')"
@@ -138,6 +166,24 @@
                 {{ t('Settings.Sync Settings.Tabs From Other Devices') }}
               </button>
             </FtTabs>
+            <label
+              v-if="activeView === 'open' && searchOpen"
+              class="capacitorPhoneTabSearch"
+            >
+              <FtIcon
+                :icon="['fas', 'magnifying-glass']"
+                aria-hidden="true"
+              />
+              <input
+                ref="searchInputRef"
+                v-model="searchQuery"
+                type="search"
+                autocomplete="off"
+                enterkeyhint="search"
+                :placeholder="t('Tab Organizer.Search Label')"
+                :aria-label="t('Tab Organizer.Search Label')"
+              >
+            </label>
             <div
               v-if="activeView === 'open'"
               id="capacitor-phone-open-tabs-panel"
@@ -153,8 +199,15 @@
                 role="tablist"
                 :aria-label="t('Tab Organizer.Title')"
               >
+                <p
+                  v-if="visibleTabs.length === 0"
+                  class="capacitorPhoneTabEmpty"
+                  role="status"
+                >
+                  {{ t('Tab Organizer.No Open Results') }}
+                </p>
                 <div
-                  v-for="tab in tabs"
+                  v-for="tab in visibleTabs"
                   :key="tab.id"
                   class="capacitorPhoneTabRow"
                   :class="{
@@ -183,21 +236,52 @@
                     :data-tab-id="tab.id"
                     :aria-selected="tab.id === activeTabId"
                     :aria-label="tabAriaLabel(tab)"
-                    :tabindex="tab.id === activeTabId ? 0 : -1"
+                    :tabindex="tab.id === focusableTabId ? 0 : -1"
                     @click="activateTab(tab.id, $event)"
                     @keydown="handleTabTargetKeydown($event, tab.id)"
                   >
                     <CapacitorTabPreview :tab="tab" />
                     <span class="capacitorPhoneTabTitle">
                       <span
-                        v-if="tab.isLoading"
-                        class="tabLoadingDot"
-                        aria-hidden="true"
-                      />
+                        v-if="tab.isLoading || (showTabIcons && (getTabAvatarUrl(tab) || getTabPageIcon(tab)))"
+                        class="capacitorPhoneTabIcon"
+                      >
+                        <span
+                          v-if="tab.isLoading"
+                          class="tabLoadingDot"
+                          aria-hidden="true"
+                        />
+                        <FtRetryImage
+                          v-else-if="getTabAvatarUrl(tab)"
+                          :fallback-icon="getTabPageIcon(tab) || ['fas', 'display']"
+                          :src="getTabAvatarUrl(tab)"
+                          class="capacitorPhoneTabAvatar"
+                          alt=""
+                          loading="lazy"
+                          draggable="false"
+                        />
+                        <FtIcon
+                          v-else-if="getTabPageIcon(tab)"
+                          :icon="getTabPageIcon(tab)"
+                          aria-hidden="true"
+                        />
+                      </span>
                       <FtIcon
                         v-if="tab.isIncognito"
                         :icon="['fas', 'user-secret']"
                         class="capacitorPhoneTabIncognitoIcon"
+                        aria-hidden="true"
+                      />
+                      <FtIcon
+                        v-if="isTabPlaying(tab)"
+                        :icon="['fas', 'play']"
+                        class="capacitorPhoneTabStateIcon"
+                        aria-hidden="true"
+                      />
+                      <FtIcon
+                        v-else-if="tab.isUnloaded && tab.automaticallyUnloaded"
+                        :icon="['fas', 'memory']"
+                        class="capacitorPhoneTabStateIcon"
                         aria-hidden="true"
                       />
                       <span dir="auto">{{ tabTitle(tab) }}</span>
@@ -230,7 +314,7 @@
                     @click="closeTab(tab.id)"
                   >
                     <FtIcon
-                      :icon="['fas', 'times']"
+                      :icon="['fas', 'xmark']"
                       aria-hidden="true"
                     />
                   </button>
@@ -329,11 +413,78 @@
                         @click="openOtherDeviceSession({ ...activeOtherDeviceSession, tabs: [tab] })"
                       >
                         <CapacitorTabPreview :tab="tab" />
-                        <span dir="auto">{{ tab.title || tab.url }}</span>
+                        <span class="capacitorPhoneSyncedTabTitle">
+                          <span
+                            v-if="showTabIcons && (getTabAvatarUrl(tab) || getTabPageIcon(tab))"
+                            class="capacitorPhoneTabIcon"
+                          >
+                            <FtRetryImage
+                              v-if="getTabAvatarUrl(tab)"
+                              :fallback-icon="getTabPageIcon(tab) || ['fas', 'display']"
+                              :src="getTabAvatarUrl(tab)"
+                              class="capacitorPhoneTabAvatar"
+                              alt=""
+                              loading="lazy"
+                              draggable="false"
+                            />
+                            <FtIcon
+                              v-else-if="getTabPageIcon(tab)"
+                              :icon="getTabPageIcon(tab)"
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span dir="auto">{{ tab.title || tab.url }}</span>
+                        </span>
                       </button>
                     </div>
                   </article>
                 </div>
+              </div>
+            </div>
+            <div
+              v-else-if="activeView === 'closed'"
+              ref="closedScrollRef"
+              v-overlay-scrollbars
+              class="capacitorPhoneTabHistory"
+            >
+              <div
+                ref="closedContentRef"
+                class="capacitorPhoneTabHistoryContent"
+              >
+                <div class="capacitorPhoneClosedTabsHeader">
+                  <button
+                    type="button"
+                    class="capacitorPhoneSyncedTabButton dangerButton"
+                    @click="clearClosedTabs"
+                  >
+                    <FtIcon
+                      :icon="['fas', 'trash']"
+                      aria-hidden="true"
+                    />
+                    {{ t('Tab Organizer.Clear') }}
+                  </button>
+                </div>
+                <button
+                  v-for="tab in closedTabs"
+                  :key="tab.id"
+                  type="button"
+                  class="capacitorPhoneTabHistoryEntry"
+                  :aria-label="`${t('Restore')}: ${tab.title || tab.route.fullPath}`"
+                  @click="restoreClosedTab(tab.id)"
+                >
+                  <FtIcon
+                    :icon="getTabPageIcon(tab) || ['fas', 'display']"
+                    aria-hidden="true"
+                  />
+                  <span
+                    class="historyEntryLabel"
+                    dir="auto"
+                  >{{ tab.title || tab.route.fullPath }}</span>
+                  <FtIcon
+                    :icon="['fas', 'clock-rotate-left']"
+                    aria-hidden="true"
+                  />
+                </button>
               </div>
             </div>
             <div
@@ -382,6 +533,8 @@
               :can-unpin="canUnpinSelectedTabs"
               :can-load="canLoadSelectedTabs"
               :can-unload="canUnloadSelectedTabs"
+              :can-copy-links="canCopySelectedTabLinks"
+              :all-youtube-links="selectedTabLinks.every(link => link?.isYouTube)"
               floating
               @action="runSelectedTabAction"
               @close="closeSelectedTabs"
@@ -407,8 +560,15 @@
                 type="button"
                 class="capacitorPhoneTabSecondaryAction capacitorPhoneTabReopen"
                 :aria-label="t('KeyboardShortcutPrompt.Reopen Closed Tab')"
+                :aria-description="t('Tab Organizer.Recently Closed Hint')"
                 :title="t('KeyboardShortcutPrompt.Reopen Closed Tab')"
-                @click="restoreClosedTab"
+                @pointerdown="reopenHold.start"
+                @pointerup="reopenHold.cancel"
+                @pointercancel="reopenHold.cancel"
+                @pointerleave="reopenHold.cancel"
+                @contextmenu.prevent="reopenHold.contextMenu"
+                @keydown="reopenHold.keydown"
+                @click="reopenHold.click($event, () => restoreClosedTab())"
               >
                 <FtIcon
                   :icon="['fas', 'clock-rotate-left']"
@@ -432,14 +592,14 @@
               :related-tab-ids="relatedTabIds"
               :tab="actionTab"
               :title="actionTab ? tabTitle(actionTab) : ''"
-              :youtube-url="actionTabYoutubeUrl"
+              :share-link="actionTabShareLink"
               :can-toggle-loaded="canToggleActionTabLoaded"
               :show-history="!selecting && actionTab?.id === presentedTabId && actionTab?.history.length > 1"
               mode="phone"
               @select="selectActionTab"
               @close-related="closeRelatedTabs"
               @close="closeActionTab"
-              @copy-youtube-link="copyActionTabYoutubeLink"
+              @copy-link="copyActionTabLink"
               @dismiss="closeTabActions"
               @duplicate="duplicateActionTab"
               @reload="reloadActionTab"
@@ -454,7 +614,7 @@
     <FtPrompt
       v-if="sessionToOpen"
       :busy="isOpeningSession"
-      card-class="capacitorPhoneSessionPrompt"
+      card-class="capacitorTabsPrompt"
       :label="t('Settings.Sync Settings.Open All Tabs Confirmation')"
       :extra-labels="[formatDeviceSessionLabel(sessionToOpen, t)]"
       :option-names="[t('Settings.Sync Settings.Open All Tabs'), t('Cancel')]"
@@ -465,7 +625,7 @@
     />
     <FtPrompt
       v-if="sessionToDelete"
-      card-class="capacitorPhoneSessionPrompt"
+      card-class="capacitorTabsPrompt"
       :label="t('Delete')"
       :extra-labels="[formatDeviceSessionLabel(sessionToDelete, t)]"
       :option-names="[t('Delete'), t('Cancel')]"
@@ -482,7 +642,7 @@
 import FtTabs from '../FtTabs/FtTabs.vue'
 import { useChannelTabAvatars } from '../../composables/useChannelTabAvatars'
 import { FtIcon } from '@opentubex/icons'
-import { computed, nextTick, onBeforeUnmount, reactive, ref, useId, useTemplateRef, watch } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, reactive, ref, useId, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import store from '../../store/index'
@@ -496,17 +656,19 @@ import { createAndroidBackSlidePreview } from '../../helpers/androidBackSlide'
 import { formatDeviceSessionLabel, shouldShowOtherDeviceSessions } from '../../helpers/sync-sessions'
 import { showToast } from '../../helpers/utils'
 import { getCapacitorTabService } from '../../tabs/CapacitorTabService'
-import { getSyncedTabPreview } from '../../tabs/tabPreview'
+import { getSyncedTabPreview, getTabAvatarUrl, getTabPageIcon } from '../../tabs/tabPreview'
 import FtPrompt from '../FtPrompt/FtPrompt.vue'
+import FtRetryImage from '../FtRetryImage.vue'
 import { prepareForTabOrganizer } from '../../tabs/capacitorTabPreviews'
 import CapacitorTabPreview from './CapacitorTabPreview.vue'
 import { lockBodyScroll, unlockBodyScroll } from '../FtPrompt/scrollLock'
 import CapacitorTabSelectionControls from './CapacitorTabSelectionControls.vue'
 import CapacitorTabActionsMenu from './CapacitorTabActionsMenu.vue'
 import { useCapacitorTabActions } from './useCapacitorTabActions'
+import { useHoldAction } from './useHoldAction'
 import { getTabGridReorder } from './tabGridReorder'
 import { getTabNavigationService } from '../../tabs/TabNavigationService'
-import { getTabPageIcon } from '../../tabs/tabPageIcon'
+import { multipleTabsActionConfirmationKey } from '../../tabs/multipleTabsActionConfirmation'
 
 const props = defineProps({
   enabled: {
@@ -515,7 +677,10 @@ const props = defineProps({
   },
 })
 const emit = defineEmits(['request-exit'])
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const multipleTabsActionConfirmation = inject(multipleTabsActionConfirmationKey, null)
+// The shared bulk tab prompt opens above the organizer, which must not take focus from it.
+const multipleTabsActionPromptOpen = computed(() => multipleTabsActionConfirmation?.open.value === true)
 const open = ref(false)
 const organizerGesture = ref(false)
 const skipDialogTransition = ref(false)
@@ -535,6 +700,11 @@ const syncedTabsScrollRef = useTemplateRef('syncedTabsScrollRef')
 const syncedTabsContentRef = useTemplateRef('syncedTabsContentRef')
 const historyScrollRef = useTemplateRef('historyScrollRef')
 const historyContentRef = useTemplateRef('historyContentRef')
+const closedScrollRef = useTemplateRef('closedScrollRef')
+const closedContentRef = useTemplateRef('closedContentRef')
+const searchInputRef = useTemplateRef('searchInputRef')
+const searchOpen = ref(false)
+const searchQuery = ref('')
 
 if (process.env.IS_CAPACITOR && !process.env.IS_IOS) {
   // Back from tab history slides it off toward the open tabs, which come in behind it.
@@ -542,9 +712,9 @@ if (process.env.IS_CAPACITOR && !process.env.IS_IOS) {
     if (!dialog) return
     onCleanup(registerAndroidBackView(dialog, options => createAndroidBackSlidePreview({
       ...options,
-      getTarget: () => activeView.value === 'history' && !selecting.value && historyScrollRef.value
+      getTarget: () => (activeView.value === 'history' || activeView.value === 'closed') && !selecting.value && activeScrollRef()
         ? {
-            element: historyScrollRef.value,
+            element: activeScrollRef(),
             area: dialog,
             // Nothing waits behind it, so it casts no shadow.
             styles: { 'box-shadow': 'none' },
@@ -558,8 +728,22 @@ if (process.env.IS_CAPACITOR && !process.env.IS_IOS) {
   })
 }
 const tabs = computed(() => store.getters.getTabs)
+const showTabIcons = computed(() => store.getters.getShowTabIcons)
+const normalizedSearchQuery = computed(() => searchQuery.value.trim().toLocaleLowerCase(locale.value))
+const visibleTabs = computed(() => {
+  const needle = normalizedSearchQuery.value
+  if (needle.length === 0) return tabs.value
+  return tabs.value.filter(tab => [tabTitle(tab), tab.route.fullPath]
+    .join(' ')
+    .toLocaleLowerCase(locale.value)
+    .includes(needle))
+})
 const closedTabs = computed(() => store.getters.getClosedTabs)
 const activeTabId = computed(() => store.getters.getActiveTabId)
+// The keyboard reaches the tabs through the active one, or the first result when a search hides it.
+const focusableTabId = computed(() => (
+  visibleTabs.value.some(tab => tab.id === activeTabId.value) ? activeTabId.value : visibleTabs.value[0]?.id ?? null
+))
 const presentedTabId = computed(() => store.getters.getPresentedTabId)
 const presentedTab = computed(() => store.getters.getTabById(presentedTabId.value))
 const tabHistoryEntries = computed(() => presentedTab.value?.history.map((entry, index) => ({
@@ -615,6 +799,7 @@ let swipeElement = null
 const pendingSwipeCloses = new Map()
 let swipeCloseQueue = Promise.resolve()
 let holdTimer = null
+let holdFrame = null
 let activatedTouchPointerId = null
 let pendingTouchTabId = null
 let dropTimer = null
@@ -628,7 +813,7 @@ const dragOffsets = ref({})
 const dragSettling = ref(false)
 const suppressDragTransition = ref(false)
 let contentResizeObserver = null
-const viewScrollTop = { open: 0, synced: 0, history: 0 }
+const viewScrollTop = { open: 0, synced: 0, history: 0, closed: 0 }
 // Pointer samples are transient: updating them must not render the entire grid.
 const swipe = {
   tabId: null,
@@ -662,7 +847,10 @@ const {
   canUnpinSelectedTabs,
   canLoadSelectedTabs,
   canUnloadSelectedTabs,
+  canCopySelectedTabLinks,
+  selectedTabLinks,
   clearSelection,
+  selectAllTabs,
   toggleTabSelection,
   selectActionTab,
   relatedTabIds,
@@ -670,7 +858,7 @@ const {
   closeSelectedTabs,
   runSelectedTabAction,
   actionTab,
-  actionTabYoutubeUrl,
+  actionTabShareLink,
   activateTab: activateTabAction,
   canToggleActionTabLoaded,
   closeActionTab,
@@ -678,9 +866,10 @@ const {
   closeTabActions,
   createTab,
   createIncognitoTab,
-  copyActionTabYoutubeLink,
+  copyActionTabLink,
   duplicateActionTab,
   handleTabTargetKeydown,
+  isTabPlaying,
   openTabActions,
   reloadActionTab,
   tabAriaLabel,
@@ -698,7 +887,7 @@ const {
     emit('request-exit')
   },
   afterCreate: closeSwitcher,
-  afterActivate: closeSwitcher,
+  afterActivate: closeSwitcherToPage,
   afterClose: async () => {
     await nextTick()
     focusActiveTab()
@@ -717,14 +906,26 @@ const {
 
 let disposed = false
 function openSwitcher() {
-  if (organizerSwipe.begin()) organizerSwipe.finish(0, false, true)
+  if (organizerSwipe.begin(true)) organizerSwipe.finish(0, false, true)
 }
 
 // The header owns pointer capture and direction locking. This component owns
 // the destination geometry and only becomes modal after the gesture commits.
 let organizerTransition = null
+// Set once the organizer has been modal, after which it needs no prewarm.
+let organizerHasOpened = false
+// How far prewarm() opens the organizer: the organizer shows at 1% opacity and
+// the page shrinks by less than a pixel.
+const PREWARM_PROGRESS = 0.0018
 const organizerSwipe = {
-  begin() {
+  /**
+   * @param {boolean} [committed] Opens the organizer without a gesture that
+   *   could still cancel it, so it is modal from the start instead of turning
+   *   modal (and restyling) once the gesture commits.
+   */
+  begin(committed = false) {
+    // A real opening takes over from the prewarm.
+    if (organizerTransition?.prewarm) organizerSwipe.cancel()
     if (!props.enabled || open.value || organizerTransition || disposed) return false
     const page = document.querySelector('.app > .routerView')
     if (!page) return false
@@ -732,7 +933,7 @@ const organizerSwipe = {
     const state = { distance: 0, height: window.innerHeight, animation: null, ready: null, restoreScroll: null, committed: false }
     organizerTransition = state
     window.addEventListener('resize', organizerSwipe.resize)
-    organizerGesture.value = true
+    organizerGesture.value = !committed
     skipDialogTransition.value = true
     activeView.value = 'open'
     state.ready = (async () => {
@@ -808,6 +1009,26 @@ const organizerSwipe = {
     window.removeEventListener('resize', organizerSwipe.resize)
     if (commit) skipDialogTransition.value = false
   },
+  /**
+   * Opens the organizer a little for a few frames, then cancels. The first
+   * opening after launch creates the GPU pipelines that draw the organizer and
+   * the page's morph, which held its first frame for 110–180 ms on a Pixel 8
+   * Pro, so the app does that once while idle instead.
+   */
+  async prewarm() {
+    // A slow phone can reach its idle startup work after the user has
+    // opened the organizer, which has drawn it already.
+    if (organizerHasOpened || !organizerSwipe.begin()) return
+    const state = organizerTransition
+    state.prewarm = true
+    await state.ready
+    if (organizerTransition !== state) return
+    state.animation.update(PREWARM_PROGRESS)
+    // Raster can take longer than a frame; the change after the last frame
+    // only reaches the screen once this one has been drawn.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    if (organizerTransition === state) organizerSwipe.cancel()
+  },
   resize() {
     if (!organizerTransition?.committed) {
       organizerSwipe.cancel()
@@ -832,8 +1053,57 @@ const organizerSwipe = {
 }
 defineExpose({ organizerSwipe })
 
+// Leaving the organizer for a page reverses the opening morph: the presented
+// page grows from its card back to full size. Other ways out fade instead.
+async function closeSwitcherToPage() {
+  if (!open.value || organizerTransition || activeView.value !== 'open') {
+    closeSwitcher()
+    return
+  }
+  const state = { animation: null }
+  organizerTransition = state
+  reopenHold.cancel()
+  clearSelection()
+  closeTabActions()
+  resetTabSwipe()
+  resetTabDrag()
+  // The organizer stays modal so taps cannot reach the app behind it, but its
+  // controls ignore taps meant for the growing page. Closing removes the
+  // dialog, so it never stays inert.
+  dialogRef.value.inert = true
+  skipDialogTransition.value = true
+  await nextTick()
+  if (organizerTransition !== state) return
+  const page = document.querySelector('.app > .routerView')
+  const preview = dialogRef.value
+    ?.querySelector(`[data-tab-id="${CSS.escape(presentedTabId.value)}"] .capacitorTabPreview`)
+  const scroll = openTabsScrollRef.value
+  const bounds = preview?.closest('.capacitorPhoneTabRow').getBoundingClientRect()
+  const viewport = scroll?.getBoundingClientRect()
+  const style = scroll && getComputedStyle(scroll)
+  // Like opening, require the whole card clear of the header and the
+  // floating bottom actions, which overlap the list's padding. Allow a pixel
+  // for the fractional scroll offsets of UI Scale.
+  if (!page || !bounds || !viewport || bounds.top < viewport.top + Number.parseFloat(style.paddingTop) - 1 ||
+    bounds.bottom > viewport.bottom - Number.parseFloat(style.paddingBottom) + 1) {
+    skipDialogTransition.value = false
+    organizerSwipe.cancel()
+    return
+  }
+  state.animation = createOrganizerSwipeAnimation(page, preview, dialogRef.value.closest('.capacitorPhoneTabOverlay'))
+  state.animation.update(1)
+  await state.animation.finish(false)
+  if (organizerTransition !== state) return
+  open.value = false
+  await nextTick()
+  state.animation.dispose()
+  organizerTransition = null
+  skipDialogTransition.value = false
+}
+
 const headerTitle = computed(() => {
   if (selecting.value) return t('Profile.{number} selected', { number: selectedTabIds.value.size })
+  if (activeView.value === 'closed') return t('Tab Organizer.Recently Closed')
   return activeView.value === 'history' ? t('Tab Organizer.Tab History') : t('Tab Organizer.Title')
 })
 
@@ -850,7 +1120,7 @@ async function selectView(view, focus = false) {
   observeActiveContent()
   if (!focus) return
 
-  if (view === 'open' && (previousView === 'history' || !showSyncedTabsView.value)) {
+  if (view === 'open' && (previousView === 'history' || previousView === 'closed' || !showSyncedTabsView.value)) {
     focusActiveTab()
     return
   }
@@ -862,12 +1132,45 @@ async function selectView(view, focus = false) {
 
 function activeScrollRef() {
   if (activeView.value === 'history') return historyScrollRef.value
+  if (activeView.value === 'closed') return closedScrollRef.value
   return activeView.value === 'open' ? openTabsScrollRef.value : syncedTabsScrollRef.value
 }
 
 function activeContentRef() {
   if (activeView.value === 'history') return historyContentRef.value
+  if (activeView.value === 'closed') return closedContentRef.value
   return activeView.value === 'open' ? openTabsContentRef.value : syncedTabsContentRef.value
+}
+
+async function openSearch() {
+  searchOpen.value = true
+  await nextTick()
+  searchInputRef.value?.focus({ preventScroll: true })
+}
+
+async function closeSearch() {
+  const hadFocus = dialogRef.value?.contains(document.activeElement)
+  searchOpen.value = false
+  searchQuery.value = ''
+  await nextTick()
+  if (hadFocus && !dialogRef.value?.contains(document.activeElement)) focusActiveTab()
+}
+
+async function openClosedTabs() {
+  if (closedTabs.value.length === 0) return
+  clearSelection()
+  closeTabActions()
+  viewScrollTop.closed = 0
+  await selectView('closed')
+  closedContentRef.value?.querySelector('.capacitorPhoneTabHistoryEntry')?.focus({ preventScroll: true })
+}
+
+// A tap reopens the last closed tab; holding it, or its context menu, lists them all.
+const reopenHold = useHoldAction(openClosedTabs, () => activeView.value === 'closed')
+
+// The emptied list returns to the open tabs, see the closed tab count watcher.
+async function clearClosedTabs() {
+  await store.dispatch('clearClosedTabs')
 }
 
 async function openTabHistory() {
@@ -910,6 +1213,7 @@ function stopObservingContent() {
 
 function closeSwitcher() {
   organizerSwipe.cancel()
+  reopenHold.cancel()
   clearSelection()
   closeTabActions()
   resetTabSwipe()
@@ -917,14 +1221,25 @@ function closeSwitcher() {
   open.value = false
 }
 
+// Set once the organizer becomes modal, until it has closed. Prewarming it at
+// startup or cancelling a pull never makes it modal or gives it focus.
+let organizerWasModal = false
 function restoreTriggerFocus() {
+  if (!organizerWasModal) return
+  organizerWasModal = false
+  // Focus inside the organizer falls back to the body when it closes. Keep
+  // focus that something else has taken since.
+  if (document.activeElement && document.activeElement !== document.body) return
   triggerRef.value?.focus({ preventScroll: true })
 }
 
-async function restoreClosedTab() {
+/**
+ * @param {string | null} [closedTabId] the most recently closed tab if omitted
+ */
+async function restoreClosedTab(closedTabId = null) {
   if (closedTabs.value.length === 0) return
 
-  await getCapacitorTabService().restoreClosedTab()
+  await getCapacitorTabService().restoreClosedTab(closedTabId)
   closeSwitcher()
 }
 
@@ -1016,6 +1331,36 @@ function tabCardStyle(tabId) {
   return undefined
 }
 
+function holdTab(tabId, target, pointerId) {
+  dragRects = Array.from(openTabsContentRef.value.querySelectorAll('.capacitorPhoneTabRow')).map(row => {
+    const rect = row.getBoundingClientRect()
+    const id = row.querySelector('[data-tab-id]').dataset.tabId
+    return {
+      id,
+      left: rect.left,
+      top: rect.top,
+      width: rect.width,
+      height: rect.height,
+      isPinned: tabs.value.find(tab => tab.id === id).isPinned === true,
+    }
+  })
+  // Filtered rows hide their neighbors, so reordering waits for the full list.
+  if (normalizedSearchQuery.value.length > 0) {
+    openTabActions(tabId)
+    lightHaptic()
+    return
+  }
+  dragScrollStart = openTabsScrollRef.value.scrollTop
+  const viewport = openTabsScrollRef.value
+  const contentBottom = openTabsContentRef.value.getBoundingClientRect().bottom
+  dragMaximumScrollTop = Math.max(0, contentBottom - viewport.getBoundingClientRect().top +
+    dragScrollStart + Number.parseFloat(getComputedStyle(viewport).paddingBottom) - viewport.clientHeight)
+  drag.ready = true
+  target?.setPointerCapture(pointerId)
+  openTabActions(tabId)
+  lightHaptic()
+}
+
 function startTabGesture(event, tabId) {
   activatedTouchPointerId = null
   pendingTouchTabId = null
@@ -1033,28 +1378,15 @@ function startTabGesture(event, tabId) {
   drag.currentY = event.clientY
   const target = event.target.closest('.capacitorPhoneTabTarget')
   holdTimer = window.setTimeout(() => {
+    // A busy page, such as one still settling the organizer's opening, can
+    // run this timer before a release that came well before it. The page
+    // handles waiting input before its next frame, so hold only if the
+    // touch is still down then.
     holdTimer = null
-    dragRects = Array.from(openTabsContentRef.value.querySelectorAll('.capacitorPhoneTabRow')).map(row => {
-      const rect = row.getBoundingClientRect()
-      const id = row.querySelector('[data-tab-id]').dataset.tabId
-      return {
-        id,
-        left: rect.left,
-        top: rect.top,
-        width: rect.width,
-        height: rect.height,
-        isPinned: tabs.value.find(tab => tab.id === id).isPinned === true,
-      }
+    holdFrame = requestAnimationFrame(() => {
+      holdFrame = null
+      holdTab(tabId, target, event.pointerId)
     })
-    dragScrollStart = openTabsScrollRef.value.scrollTop
-    const viewport = openTabsScrollRef.value
-    const contentBottom = openTabsContentRef.value.getBoundingClientRect().bottom
-    dragMaximumScrollTop = Math.max(0, contentBottom - viewport.getBoundingClientRect().top +
-      dragScrollStart + Number.parseFloat(getComputedStyle(viewport).paddingBottom) - viewport.clientHeight)
-    drag.ready = true
-    target?.setPointerCapture(event.pointerId)
-    openTabActions(tabId)
-    lightHaptic()
   }, TAB_HOLD_DELAY)
 
   const tab = tabs.value.find(candidate => candidate.id === tabId)
@@ -1216,6 +1548,8 @@ function resetTabDrag() {
   dragDirty = false
   window.clearTimeout(holdTimer)
   holdTimer = null
+  cancelAnimationFrame(holdFrame)
+  holdFrame = null
   drag.tabId = null
   drag.pointerId = null
   drag.ready = false
@@ -1367,17 +1701,20 @@ async function cancelSelection() {
   if (hadFocus && !dialogRef.value?.contains(document.activeElement)) focusActiveTab()
 }
 
+// The active tab, or the first search result while a search hides it
 function focusActiveTab() {
+  if (!focusableTabId.value) return
   dialogRef.value
-    ?.querySelector('.capacitorPhoneTabTarget[aria-selected="true"]')
+    ?.querySelector(`.capacitorPhoneTabTarget[data-tab-id="${CSS.escape(focusableTabId.value)}"]`)
     ?.focus({ preventScroll: true })
 }
 
 function handleDialogKeydown(event) {
   if (event.key === 'Escape') {
     event.preventDefault()
-    if (activeView.value === 'history') selectView('open', true)
+    if (activeView.value === 'history' || activeView.value === 'closed') selectView('open', true)
     else if (selecting.value) cancelSelection()
+    else if (searchOpen.value) closeSearch()
     else closeSwitcher()
     return
   }
@@ -1423,6 +1760,8 @@ watch(() => open.value && !organizerGesture.value, modal => {
   if (modal) {
     lockBodyScroll()
     modalLocked = true
+    organizerWasModal = true
+    organizerHasOpened = true
     store.commit('addOpenPrompt', promptId)
     if (showSyncedTabsView.value) {
       store.dispatch('refreshSyncServerDevices').catch(error => {
@@ -1438,6 +1777,20 @@ watch(() => [props.enabled, presentedTabId.value, store.getters.isAnyPromptOpen]
   if (organizerGesture.value) organizerSwipe.cancel()
 })
 
+// Each opening starts with every tab, like the desktop organizer.
+watch(open, (isOpen) => {
+  if (isOpen) return
+  searchOpen.value = false
+  searchQuery.value = ''
+})
+
+watch(normalizedSearchQuery, async () => {
+  if (drag.ready) cancelTabGesture()
+  await nextTick()
+  if (openTabsScrollRef.value) restoreOverlayScrollTop(openTabsScrollRef.value, 0)
+  clampActiveContentScroll()
+})
+
 watch(showSyncedTabsView, (visible) => {
   if (!visible && activeView.value === 'synced') selectView('open')
 })
@@ -1447,15 +1800,20 @@ watch(() => tabs.value.map(tab => `${tab.id}:${tab.isPinned}`).join(','), () => 
 })
 
 watch(
-  () => [tabs.value.length, tabHistoryEntries.value.length, ...otherDeviceSessions.value.map(session => session.tabs.length)],
+  () => [visibleTabs.value.length, closedTabs.value.length, tabHistoryEntries.value.length, ...otherDeviceSessions.value.map(session => session.tabs.length)],
   async () => {
     await nextTick()
     clampActiveContentScroll()
   }
 )
 
+watch(() => closedTabs.value.length, length => {
+  if (length === 0 && activeView.value === 'closed') selectView('open', true)
+})
+
 onBeforeUnmount(() => {
   disposed = true
+  reopenHold.cancel()
   // Honor accepted closes even when the organizer disappears before animation ends.
   for (const { timer, finish } of pendingSwipeCloses.values()) {
     window.clearTimeout(timer)

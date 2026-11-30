@@ -112,8 +112,34 @@ Stats:
   Week by week: Từng tuần
   Last 14 days: 14 ngày qua
   Last 8 weeks: 8 tuần qua
-  Daily chart aria: Thời gian xem mỗi ngày trong 14 ngày qua
   Weekly chart aria: Thời gian xem mỗi tuần trong 8 tuần qua
+  Period: Khoảng thời gian
+  Last 7 days: 7 ngày qua
+  Last 30 days: 30 ngày qua
+  Last 90 days: 90 ngày qua
+  Last 12 months: 12 tháng qua
+  All time: Toàn bộ thời gian
+  Month by month: Từng tháng
+  Week of: 'Tuần từ {date}'
+  Period chart aria: 'Biểu đồ thời gian xem: {period}'
+  Unknown channel: Kênh không xác định
+  Breakdown: Kênh và nhóm
+  In total: 'Tổng cộng {duration}'
+  Channels: Kênh
+  Groups: Nhóm
+  Sort by: Sắp xếp theo
+  Watch time: Thời gian xem
+  Videos: Số video
+  Completion rate: Tỷ lệ xem hết
+  Video count: '{count} video'
+  Channel count: '{count} kênh'
+  Completed share: 'Đã xem hết {percent}'
+  Average per video: '{duration} mỗi video'
+  No channel data: Chưa có thời gian xem nào với kênh đã biết trong khoảng thời gian này. Kênh sẽ được ghi lại cho các video bạn xem từ bây giờ.
+  Show all: 'Hiện tất cả ({count})'
+  Show fewer: Ẩn bớt
+  Group totals overlap: Một kênh có thể thuộc nhiều nhóm, nên tổng thời gian của các nhóm có thể lớn hơn tổng thời gian xem.
+  Unattributed time: 'Không có kênh xác định: {duration}, chẳng hạn thời gian xem trước khi kênh được ghi lại.'
   No data: Thời gian xem sẽ xuất hiện ở đây khi bạn xem video.
   Estimate note: Thời gian xem trước bản cập nhật này được ước tính từ tiến độ phát đã lưu.
   Adjust imported watch time: Điều chỉnh thời gian xem đã nhập
@@ -152,6 +178,11 @@ Home Page:
   Familiar: "Quen thuộc"
   Balanced: "Cân bằng"
   Explore: "Khám phá mới"
+  Hide saved videos: Ẩn video đã lưu
+  Hide saved off: Tắt
+  Hide saved favorites and Watch Later: Yêu thích và Xem sau
+  Hide saved all playlists: Tất cả danh sách phát
+  Hide saved videos description: Video đã lưu vẫn tiếp tục định hình đề xuất của bạn.
   Related to: "Liên quan đến {title}"
   More from: "Thêm từ {channel}"
   Matches interest: "Phù hợp với sự quan tâm của bạn về {topic}"
@@ -269,11 +300,11 @@ Subscriptions:
     Platform: Nền tảng
     All Platforms: Tất cả nền tảng
     Followed Channels: Kênh đang theo dõi trên các nền tảng khác
-    Description: Theo dõi các kênh trên Twitch, SoundCloud, PeerTube, Rumble, Odysee và media.ccc.de để xem nội dung họ tải lên trong thẻ Nền tảng của mục đăng ký. Tìm kênh bằng tính năng tìm kiếm hoặc thêm kênh bằng địa chỉ trang của kênh. Nội dung của các kênh được phát bằng yt-dlp.
+    Description: Theo dõi các kênh trên Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion và media.ccc.de để xem nội dung họ tải lên trong thẻ Nền tảng của mục đăng ký. Tìm kênh bằng tính năng tìm kiếm hoặc thêm kênh bằng địa chỉ trang của kênh. Nội dung của các kênh được phát bằng yt-dlp.
     Platform Description: Theo dõi các kênh trên {platform} để xem nội dung họ tải lên trong thẻ Nền tảng của mục đăng ký. Tìm kênh bằng tính năng tìm kiếm hoặc thêm kênh bằng địa chỉ trang của kênh. Nội dung của các kênh được phát bằng yt-dlp.
     Add Channel: Thêm kênh
     Search Or Paste Channel: Tìm kiếm hoặc dán địa chỉ kênh
-    Invalid Channel: Nhập địa chỉ trang của một kênh trên Twitch, SoundCloud, PeerTube, Rumble, Odysee hoặc media.ccc.de.
+    Invalid Channel: Nhập địa chỉ trang của một kênh trên Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion hoặc media.ccc.de.
     Channel Not Found: Không có kênh nào ở địa chỉ này.
     Channel Already Followed: Bạn đã theo dõi kênh này rồi.
     Channel Could Not Be Loaded: Không thể tải kênh.
@@ -319,7 +350,7 @@ User Playlists:
   Removal threshold: "Ngưỡng xóa"
   Removal threshold Tooltip: "Video bị xóa sau khi đạt tỷ lệ đã chọn và còn không quá 2 phút. Ở mức 0%, video bị xóa khi bắt đầu phát. Ở mức 100%, video bị xóa khi phát xong."
   Repair Playlists: Sửa danh sách phát
-  Repair Description: Khôi phục thông tin video bị thiếu sau khi nhập ZIP YouTube Takeout. Thứ tự danh sách phát không thay đổi.
+  Repair Description: Khôi phục thông tin video bị thiếu sau khi nhập danh sách phát. Thứ tự danh sách phát không thay đổi.
   Remove Unavailable Videos: "Xóa video không có sẵn"
   Remove Unavailable Videos Confirmation: "Xóa video không có sẵn? Đã tìm thấy: {count}. Không thể kiểm tra: {uncertain}. Các video không được kiểm tra sẽ được giữ lại."
   Add Missing Videos: "Thêm video còn thiếu từ danh sách phát nguồn"
@@ -484,6 +515,7 @@ Settings:
     All Settings: Tất cả cài đặt
     Profile Selector Hint: Bạn cũng có thể nhấp chuột phải vào biểu tượng hồ sơ để chuyển hồ sơ
     Profile Selector Touch Hint: Bạn cũng có thể nhấn giữ biểu tượng hồ sơ để chuyển hồ sơ
+    Profile Selector Remote Hint: Bạn cũng có thể nhấn giữ biểu tượng hồ sơ để chuyển hồ sơ
   Categories:
     General Description: Ngôn ngữ, khởi động, thẻ và bản dịch
     Appearance: Giao diện
@@ -492,7 +524,7 @@ Settings:
     Layout: Bố cục
     Playback Description: Mặc định của trình phát, phụ đề và cài đặt theo từng kênh
     Subscriptions Description: Làm mới bảng tin, thông báo video mới và nguồn cấp RSS
-    Downloads Description: Thư mục tải xuống, mẫu và tải xuống tự động
+    Downloads Description: Thư mục tải xuống, mẫu, tải xuống tự động và hình thu nhỏ
     Focus: Tập trung
     Focus Description: Nội dung bị ẩn, giới hạn xem, lời nhắc và kiểm soát của phụ huynh
     Add-ons: Tiện ích bổ sung
@@ -680,6 +712,14 @@ Settings:
       Tooltip: Tải bình luận khi mở trang và tải thêm khi bạn cuộn.
     Haptic Feedback: Phản hồi xúc giác
     Ignore System Haptics Setting: Bỏ qua cài đặt xúc giác của hệ thống
+    Sections:
+      Startup and Tabs: Khởi động và thẻ
+      Language and Region: Ngôn ngữ và khu vực
+      System: Hệ thống
+      Browsing: Duyệt
+    Content Language:
+      Content Language: Ngôn ngữ nội dung
+      App Language: Ngôn ngữ ứng dụng
   Context Menu Search Settings:
     Context Menu Search Settings: Tìm kiếm trong menu ngữ cảnh
     Description: Chọn công cụ tìm kiếm xuất hiện khi bạn nhấp chuột phải vào văn bản đã chọn. Kết quả tìm kiếm sẽ mở trong trình duyệt mặc định.
@@ -1018,6 +1058,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Hiện mốc thời gian đã điều chỉnh theo tốc độ phát
     Use YouTube-style Shorts: Dùng video ngắn kiểu YouTube
     Loop Shorts: Lặp lại video ngắn
+    Autoplay Next Short: Tự động phát video ngắn tiếp theo
     Remember Volume: Ghi nhớ âm lượng
     Skip Silence: Bỏ qua đoạn im lặng
     Show Skip Silence Toggle: Hiện nút bật/tắt bỏ qua đoạn im lặng
@@ -1158,6 +1199,8 @@ Settings:
     Automatic Downloads No Channels: Hãy đăng ký một kênh trước khi thiết lập tự động tải xuống.
     No Matching Automatic Download Channels: Không có kênh phù hợp với tìm kiếm.
     Automatic Downloads Livestreams: Luồng trực tiếp
+    Automatic Downloads Save Thumbnails: Lưu hình thu nhỏ
+    No Media Download: Không tải xuống nội dung đa phương tiện
     Minimum Duration Seconds: Thời lượng tối thiểu (giây)
     Maximum Duration Seconds: Thời lượng tối đa (giây)
     Minimum File Size MB: Kích thước tệp tối thiểu (MB)
@@ -1171,6 +1214,18 @@ Settings:
       Download Automatically Only: Chỉ tự động tải xuống
       On Unmetered Networks: Trên mạng không đo lưu lượng
       While Charging: Khi đang sạc
+  Thumbnail Saving:
+    Thumbnail Saving: Hình thu nhỏ
+    Enable: Bật lưu hình thu nhỏ
+    Folder: Thư mục hình thu nhỏ
+    Folder Placeholder: Hỏi khi lưu lần đầu
+    Ask Where To Save Description: Thiết bị này sẽ hỏi nơi lưu từng hình thu nhỏ.
+    File Name Label: Mẫu tên tệp
+    File Name Tooltip: Bạn có thể dùng các biến số dưới đây. %c Tên kênh. %v Tiêu đề video. %i ID video. %Y Năm 4 chữ số. %M Tháng 2 chữ số. %D Ngày 2 chữ số. %H Giờ 2 chữ số. %N Phút 2 chữ số. %S Giây 2 chữ số. Ngày là thời điểm video được đăng, hoặc thời điểm lưu hình thu nhỏ nếu không rõ.
+    Automatic Saving Description: Để tự động lưu hình thu nhỏ của các video mới tải lên, hãy bật Lưu hình thu nhỏ cho kênh của chúng trong Quản lý tự động tải xuống. Lưu tự động cần có thư mục hình thu nhỏ.
+    Example:
+      Title: Tiêu đề video
+      Channel: Tên kênh
   External Software Settings:
     Create YouTube session: "Tạo phiên YouTube"
     YouTube session hint: "Đăng nhập nếu cần rồi lưu phiên. Chọn trong cài đặt để sử dụng phiên cho tải xuống, phát hoặc phụ đề."
@@ -1324,6 +1379,7 @@ Settings:
     History Data: Lịch sử đã lưu
     Video Metadata Description: Lưu tiêu đề, hình thu nhỏ và mô tả trước đây của các video được hỗ trợ. Không thể tạo lại các bản cũ sau khi xóa.
     Video Metadata Effect: Các bản siêu dữ liệu đã lưu sẽ bị xóa vĩnh viễn. Vẫn có thể tải lại thông tin hiện tại của video.
+    Removed Videos Effect: "Các video đã bị gỡ được tìm thấy trong kênh đăng ký của bạn cũng sẽ bị xóa, kể cả những video bạn đã giữ lại."
     Watch History: Lịch sử xem và thống kê
     Watch History Description: Lịch sử xem ghi lại video đã xem và tiến độ. Thống kê xem lưu tổng thời gian xem mỗi ngày. Thời hạn lưu chỉ áp dụng cho lịch sử xem.
     Clear Watch Statistics: Xóa thống kê xem
@@ -1372,6 +1428,11 @@ Settings:
       Enable Twitch Page: Bật trang Twitch
       Notify When Live: Thông báo khi các kênh Twitch đang theo dõi bắt đầu phát trực tiếp
       Auto Refresh Interval: Khoảng tự động làm mới nền tảng khác
+    Track Removed Videos: Theo dõi video đã bị gỡ
+    Notify About Removed Videos: Thông báo về video đã bị gỡ
+    Keep Removed Videos For: Giữ video đã bị gỡ trong
+    Show Removed Videos: Hiện video đã bị gỡ
+    Check Older Videos: Kiểm tra video cũ hơn
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Ẩn video đã xem trong tìm kiếm và đề xuất"
     Hide Full Screen Video Title: Ẩn tiêu đề video ở chế độ toàn cửa sổ / toàn màn hình
@@ -1407,6 +1468,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "Dừng tự động phát trong giờ đi ngủ và sau khi đạt giới hạn hằng ngày"
     Hide Popularity Graph: "Ẩn biểu đồ mức độ phổ biến"
     AI Video Summaries: Bản tóm tắt video bằng AI
+    Video Card AI Summaries:
+      Video Card AI Summaries: "Bản tóm tắt AI trên thẻ video"
+      Context Menu: "Menu ngữ cảnh"
+      Hover: "Khi di chuột"
     Hide: Ẩn
     Collapsed: Thu gọn
     Expanded: Mở rộng
@@ -1424,6 +1489,8 @@ Settings:
     Sections:
       Digital Wellbeing: "Sức khỏe kỹ thuật số"
       Visible While Paused: Hiện khi tạm dừng ở chế độ toàn cửa sổ / toàn màn hình
+      Subscriptions and Channels: Đăng ký và kênh
+      Blocked Content: Nội dung bị chặn
     Hide Channel Avatars: Ẩn ảnh đại diện kênh
     Shorten View Counts: Rút gọn số lượt xem, bình luận và lượt thích bình luận
     Hide Live Chat Replay: Ẩn bản phát lại trò chuyện trực tiếp
@@ -1436,9 +1503,43 @@ Settings:
     Show Bottom Right Actions Dock: Hiện thanh thao tác dưới bên phải
     Paused Interface Hide Delay: Độ trễ ẩn giao diện khi tạm dừng
     Hide Channel Shows: Ẩn Tab "Chương trình" của Kênh
+    Rows:
+      Video Lists: Danh sách video
+      Video Lists Description: Bảng tin, kết quả tìm kiếm, trang kênh và Tiếp theo
+      App Interface: Giao diện ứng dụng
+      Engagement: Tương tác
+      Comments and Chat: Bình luận và trò chuyện
+      Recommendations: Đề xuất
+      Player Extras: Tính năng bổ sung của trình phát
+    Chips:
+      Channel Avatars: Ảnh đại diện kênh
+      Subscriber Counts: Số người đăng ký
+      Live Streams: Phát trực tiếp
+      Upcoming Premieres: Video sắp ra mắt
+      Playlist Stats: Thống kê danh sách phát
+      Recommendation Details: Lý do đề xuất
+      Sharing Actions: Nút chia sẻ
+      Watched in Subscriptions: Video đã xem trong mục đăng ký
+      Watched in Search and Recommendations: Video đã xem trong tìm kiếm và đề xuất
+      Startup Splash: Màn hình khởi động
+      Header Sync Indicator: Chỉ báo đồng bộ hóa trên thanh đầu
+      Featured Channels: Các kênh nổi bật
+      Likes and Dislikes: Lượt thích và không thích
+      Comment Likes: Lượt thích bình luận
+      Popularity Graph: Biểu đồ mức độ phổ biến
+      Repeat Stats: Thống kê lặp lại
+      Profile Pictures in Comments: Ảnh đại diện trong bình luận
+      Live Chat: Chat trực tiếp
+      Live Chat Replay: Bản phát lại trò chuyện trực tiếp
+      End-Screen Recommendations: Đề xuất trên màn hình kết thúc
+      End-Screen Annotations: Chú thích ở màn hình kết thúc
+      Paid Promotion Badge: Huy hiệu quảng cáo trả phí
+      A-B Repeat: Lặp A-B
+      Full Screen Video Title: Tiêu đề video ở chế độ toàn cửa sổ và toàn màn hình
   Data Settings:
     Backup separate profile data: "Bản sao lưu này cũng chứa dữ liệu của {count} hồ sơ riêng biệt, sẽ được khôi phục vào các hồ sơ đó."
     Subscription cache file: "Tệp này chỉ lưu bộ nhớ đệm video từ các kênh bạn đăng ký, không phải bản thân các kênh. Hãy chọn profiles.db hoặc tệp xuất danh sách đăng ký."
+    Not a NewPipe backup: "Tệp ZIP này không phải là bản sao lưu NewPipe."
     Settings could not be imported: "Không thể nhập cài đặt"
     Some settings could not be imported: "Không thể nhập tất cả cài đặt ({failed}/{total} không thành công)"
     Scheduled backups: "Sao lưu theo lịch"
@@ -1487,10 +1588,10 @@ Settings:
     Setting object has insufficient data, skipping item: Đối tượng cài đặt thiếu dữ liệu, bỏ qua mục
     Unknown setting key: 'Khóa cài đặt không xác định: {key}'
     Non-transferable setting key: 'Khóa cài đặt không thể chuyển: {key}'
-    Import subscriptions formats: 'Định dạng được hỗ trợ: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), bản sao lưu LibreTube hoặc bản xuất FreeTube (.json)'
-    Import history formats: 'Định dạng được hỗ trợ: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), bản sao lưu LibreTube (.json)'
-    Import playlists formats: 'Định dạng được hỗ trợ: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Định dạng được hỗ trợ: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Định dạng được hỗ trợ: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), bản sao lưu NewPipe (.zip), bản sao lưu LibreTube hoặc bản xuất FreeTube (.json)'
+    Import history formats: 'Định dạng được hỗ trợ: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), bản sao lưu LibreTube (.json), Invidious (.json), bản sao lưu NewPipe (.zip)'
+    Import playlists formats: 'Định dạng được hỗ trợ: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), bản sao lưu NewPipe (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Định dạng được hỗ trợ: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), bản sao lưu NewPipe (.zip), bản sao lưu LibreTube (.json)'
     Channel playback speeds: "Tốc độ phát của kênh"
     Import channel playback speeds: "Nhập tốc độ phát của kênh"
     Channel playback speeds file: "Tệp tốc độ phát của kênh"
@@ -1772,6 +1873,7 @@ Tutorial:
     Title: Cài đặt và hồ sơ
     Description: Menu hồ sơ chứa cài đặt nhanh, tải xuống và mọi cài đặt khác. Nhấn chuột phải vào menu để chuyển hồ sơ.
     Touch Description: Menu hồ sơ chứa cài đặt nhanh, tải xuống và mọi cài đặt khác. Nhấn giữ menu để chuyển hồ sơ.
+    Remote Description: Menu hồ sơ chứa cài đặt nhanh, tải xuống và mọi cài đặt khác. Nhấn giữ menu để chuyển hồ sơ.
 About:
   Project: Dự án
   Community: Cộng đồng
@@ -1857,6 +1959,7 @@ Channel:
     Shows: Chương trình
     This channel does not currently have any shows: Kênh này hiện không có chương trình nào
   Show refresh errors: "Hiển thị lỗi làm mới"
+  Track removed videos: Theo dõi video đã bị gỡ
 Video:
   Play in Background: "Phát trong nền"
   Info panel source: 'Nguồn: {source}'
@@ -1865,6 +1968,9 @@ Video:
   Mark As Fully Watched: Đánh dấu là đã xem hết
   AI-generated video summary: "Bản tóm tắt video do AI tạo"
   Quality and accuracy may vary: "Chất lượng và độ chính xác có thể khác nhau"
+  Show AI Summary: "Hiện bản tóm tắt AI"
+  No AI summary: "YouTube không có bản tóm tắt AI cho video này"
+  Failed to load AI summary: "Không thể tải bản tóm tắt AI"
   Includes paid promotion: Có quảng cáo trả phí
   Age Restricted Badge: Giới hạn độ tuổi
   Music Video Badge: Video âm nhạc
@@ -2230,6 +2336,7 @@ Video:
     Confirm Arguments Warning: "Một số đối số có thể chạy chương trình hoặc ghi đè tệp. Chỉ tiếp tục nếu bạn tự thêm chúng."
     Run: "Chạy"
     LaunchCanceledTemplate: "Chưa mở {externalPlayer}"
+  Save Thumbnail: Lưu hình thu nhỏ
 Playlist:
   Playlist Already Preloaded: "Tất cả video trong danh sách phát đã được tải trước"
   Playlist Preload Progress: "Đang tải trước video: {completed}/{requested}"
@@ -2244,6 +2351,8 @@ Playlist:
   Unavailable videos are hidden: Các video không có sẵn đã bị ẩn
   Add Playlist to Queue: "Thêm danh sách phát vào hàng đợi"
   Playlist Added to Queue: "Đã thêm danh sách phát vào hàng đợi"
+  Sort By:
+    Default: Mặc định
 Change Format:
   yt-dlp Error Template: "yt-dlp không thể cung cấp các luồng: {error}"
   Local Video File: Tệp video cục bộ
@@ -2343,6 +2452,7 @@ Context Menu:
   Selection Too Long: Phần đã chọn quá dài để tìm kiếm (> {count} ký tự)
   Background Tab: Thẻ nền
   Open in an Incognito Tab: Mở trong thẻ ẩn danh
+  Copy Links: "Sao chép các liên kết"
 Tab Organizer:
   Tab History: "Lịch sử thẻ"
   Current Page: "Trang hiện tại"
@@ -2399,6 +2509,7 @@ Tab Organizer:
   Close Tab: Đóng {title}
   No Open Results: Không có thẻ đang mở phù hợp với tìm kiếm.
   Recently Closed: Đã đóng gần đây
+  Recently Closed Hint: "Chạm và giữ để xem tất cả các thẻ đã đóng gần đây"
   Clear: Xóa
   No Closed Results: Không có thẻ đóng gần đây phù hợp với tìm kiếm.
   Drag Tab: Kéo để chuyển vào nhóm
@@ -2503,6 +2614,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: Chuyển tiếp luồng video và âm thanh qua máy chủ. Hãy giữ tùy chọn này bật, trừ khi máy chủ dùng chung kết nối Internet với bạn, vì YouTube chỉ cung cấp luồng cho địa chỉ đã yêu cầu chúng. Ảnh xem trước luôn được tải trực tiếp từ YouTube.
     Notifications: Chọn cách OpenTubeX thông báo cho bạn về phát trực tiếp, video mới và tải xuống tự động. Với Hệ thống và trong ứng dụng, thông báo xuất hiện trong OpenTubeX khi bạn đang dùng và dưới dạng thông báo hệ thống trong trường hợp khác, và chuông sẽ lưu giữ chúng. Tắt cũng ẩn các tùy chọn thông báo.
     Ignore System Haptics Setting: Rung khi nhấn giữ và thực hiện cử chỉ ngay cả khi phản hồi chạm bị tắt trong cài đặt Android.
+    Content Language: Ngôn ngữ mà YouTube dịch tiêu đề và mô tả video sang, nếu có bản dịch, và dùng cho ngày tháng và số đếm. Chỉ áp dụng cho API cục bộ.
   Proxy Settings:
     IP Block Recovery Script Path: Đường dẫn tệp tập lệnh sẽ chạy khi phát hiện bị chặn IP. OpenTubeX chờ tập lệnh chạy xong rồi tải lại video. Nếu bật phương án dự phòng, tập lệnh chỉ chạy khi phương án đó cũng thất bại.
   Player Settings:
@@ -2519,6 +2631,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Khi bật và tốc độ phát khác 1x, trình phát hiện mốc thời gian đã điều chỉnh theo tốc độ phát trong ngoặc đơn sau mốc thời gian thông thường.
     Use YouTube-style Shorts: Hiện video ngắn trong lưới dọc trên trang đăng ký và trang kênh, đồng thời dùng trình phát video ngắn kiểu YouTube.
     Loop Shorts: Khi bật, video ngắn sẽ tự động phát lại. Khi tắt, video ngắn sẽ dừng ở cuối và hiện nút phát lại.
+    Autoplay Next Short: Khi bật, video ngắn tiếp theo trong nguồn cấp sẽ phát khi một video kết thúc. Video ngắn cuối cùng, và video ngắn đang mở bình luận hoặc bảng khác, sẽ tuân theo tùy chọn Lặp lại video ngắn thay vào đó.
     Enable Video Zoom: Hiện điều khiển Thu phóng trong menu cài đặt của trình phát và bật các phím tắt cùng điều khiển di chuyển khung hình.
     Enable Seek History: Ghi nhớ vị trí bạn đã tua đi trong mỗi video cho đến khi đóng ứng dụng. Hiển thị danh sách lịch sử tua trong menu cài đặt của trình phát và bật các phím tắt của tính năng này.
     Voice-over Translation: Gửi ID video, thời lượng và ngôn ngữ đã chọn đến dịch vụ dịch lồng tiếng Yandex không chính thức khi bạn yêu cầu dịch. Tính năng này mặc định tắt.
@@ -2584,6 +2697,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Tần suất OpenTubeX tự động làm mới các kênh bạn theo dõi trên các nền tảng khác khi ứng dụng đang mở.
     Enable Twitch Page: Cho phép bạn mở trang Twitch từ thanh điều hướng và bảng lệnh. Tại đó bạn có thể duyệt các danh mục phổ biến và kênh đang phát trực tiếp, đồng thời tìm kiếm trên Twitch.
     Twitch Notify When Live: Thông báo cho bạn khi một trong các kênh Twitch bạn theo dõi bắt đầu phát. OpenTubeX kiểm tra vài phút một lần khi đang mở, và cả khi đã đóng nếu lúc đó ứng dụng làm mới mục đăng ký.
+    Track Removed Videos: Khi một video biến mất khỏi nội dung tải lên mới nhất của kênh bạn đăng ký, OpenTubeX sẽ kiểm tra hai lần và liệt kê video đó trong Video đã bị gỡ nếu video đã bị xóa, chuyển sang riêng tư, không liệt kê hoặc không còn khả dụng. Tính năng này chỉ nhận ra được các video mà nguồn cấp đã liệt kê trước đó, và thỉnh thoảng kiểm tra các video cũ hơn. Bạn có thể tắt tính năng này cho một kênh trong phần cài đặt đăng ký của kênh đó. Cần có lịch sử siêu dữ liệu, tính năng này sẽ được bật cùng. Lịch sử này lưu tiêu đề và hình thu nhỏ của video, và khi xóa lịch sử thì các video đã bị gỡ cũng bị xóa.
+    Check Older Videos: Tần suất OpenTubeX kiểm tra một số video không còn nằm trong nội dung tải lên mới nhất của các kênh được theo dõi, cùng tổng lượt xem của một số kênh. Khi lượt xem của một kênh giảm, video của kênh đó sẽ được kiểm tra sớm hơn, nhưng chỉ lần kiểm tra từng video mới quyết định video đó có bị gỡ hay không.
   Theme Settings:
     Toggle Playback With Tab Icon: Nhấp vào biểu tượng của thẻ có video đang phát hoặc đã tạm dừng sẽ tạm dừng hoặc tiếp tục video mà không chuyển sang thẻ đó.
     Only Show Important Notifications: Ẩn các thông báo trong ứng dụng chỉ xác nhận một thao tác hoặc báo cáo trạng thái, kể cả những thông báo có Hoàn tác. Lỗi, cảnh báo, lời nhắc bạn đã thiết lập và các thông báo yêu cầu bạn đưa ra quyết định, chẳng hạn như đề nghị cập nhật, vẫn hiển thị. Tiến trình của các thao tác chạy nền, chẳng hạn như làm mới kênh đăng ký, được hiển thị trên thanh tiến trình chung thay vì trong thông báo. Thông báo hệ thống không bị ảnh hưởng.
@@ -2621,9 +2736,9 @@ KeyboardShortcutPrompt:
   Reassign: Gán lại
   Sections:
     App:
-      Tabs: "Ứng dụng:\_Thẻ"
-      Search and Page: "Ứng dụng:\_Tìm kiếm & Trang"
-      Window and View: "Ứng dụng:\_Cửa sổ & Chế độ xem"
+      Tabs: "Ứng dụng: Thẻ"
+      Search and Page: "Ứng dụng: Tìm kiếm & Trang"
+      Window and View: "Ứng dụng: Cửa sổ & Chế độ xem"
   New Tab: Tạo thẻ mới
   Close Tab: Đóng thẻ hiện tại
   Reload Tab: Tải lại thẻ hiện tại
@@ -2678,9 +2793,9 @@ CommandPalette:
     One Tab: Hãy mở một thẻ khác trước
     Active Tab: Đây là thẻ đang hoạt động
     Active Profile: Đây là hồ sơ đang hoạt động
-    Download Finished: Lượt tải này không còn chạy
     Video: Hãy mở một video trước
 Downloads:
+  Unsupported yt-dlp Option: 'Tùy chọn yt-dlp này không được phép: {option}'
   Customize Download: 'Tùy chỉnh…'
   Download Started: 'Đã bắt đầu tải xuống "{title}"'
   Already Downloading: '"{title}" đang được tải xuống'
@@ -2712,6 +2827,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Xóa mục lỗi, đã hủy, bị bỏ qua và bị thiếu
   Clear From List: Xóa khỏi danh sách
   Show in Folder: Hiện trong thư mục
+  Share: Chia sẻ
+  Open With: Mở bằng…
   Play Download: Phát tệp đã tải
   Retry Download: Tải lại
   Pause Download: Tạm dừng tải
@@ -2981,6 +3098,9 @@ Subscription Groups:
   Delete Failed: Không thể xóa nhóm.
   Group Icon: Biểu tượng nhóm
   No Icon: Không có biểu tượng
+  Show Channels in All: Hiển thị kênh trong Tất cả
+  Show Channels in All Description: Khi tắt, các kênh chỉ thuộc nhóm này sẽ bị ẩn khỏi nguồn cấp đăng ký Tất cả.
+  All Hidden From All: Tất cả kênh trong hồ sơ hiện tại đều đang bị ẩn khỏi nguồn cấp Tất cả.
 Yattee Server:
   API Error (Click to copy): Lỗi máy chủ Yattee (Nhấn để copy)
   Unsupported page: Trang này không khả dụng với máy chủ Yattee. Hãy bật “{fallbackSetting}” để tải trang bằng API cục bộ.
@@ -2992,6 +3112,7 @@ Yattee Server:
     Not configured: Nhập URL máy chủ Yattee của bạn trong Cài đặt → Nâng cao.
     HTTPS required: Android chỉ có thể phát video từ các máy chủ Yattee sử dụng HTTPS.
     Streams unavailable: Không thể tải luồng của video này từ máy chủ Yattee. Hãy dùng “Kiểm tra kết nối” trong Cài đặt → Nâng cao để kiểm tra máy chủ.
+    Unreachable: Không thể kết nối đến máy chủ Yattee ({instance}). Hãy kiểm tra URL và xem máy chủ có đang chạy không trong Cài đặt → Nâng cao.
 Yattee Fallback Warning: Yêu cầu này bỏ qua máy chủ Yattee bạn đã cấu hình và kết nối trực tiếp đến YouTube, làm lộ địa chỉ IP của bạn.
 Update With Package Manager: 'Cập nhật bằng {packageManager}:'
 Update Command Copied: 'Đã sao chép lệnh cập nhật'
@@ -3102,3 +3223,37 @@ Incognito Tab: Thẻ ẩn danh
 Text Translation:
   Translating, please wait: Đang dịch, vui lòng chờ
   Translation failed: Không thể dịch
+Invidious:
+  Errors:
+    Not configured: Chưa cấu hình máy chủ Invidious nào. Hãy chọn một máy chủ trong Cài đặt → Nâng cao.
+    Unreachable: Không thể kết nối đến máy chủ Invidious ({instance}). Máy chủ có thể đang ngừng hoạt động hoặc chặn kết nối của bạn. Hãy thử máy chủ khác trong Cài đặt → Nâng cao.
+    Unreachable Web: Không thể kết nối đến máy chủ Invidious ({instance}). Máy chủ có thể đang ngừng hoạt động, chặn kết nối của bạn (chẳng hạn VPN) hoặc thiếu tiêu đề CORS. Hãy thử máy chủ khác trong Cài đặt → Nâng cao.
+    Server error: Máy chủ Invidious ({instance}) đã trả về lỗi (HTTP {status}).
+Thumbnail Saved: Đã lưu hình thu nhỏ
+Thumbnail Save Failed: Không thể lưu hình thu nhỏ. {error}
+Thumbnail File Not Found: Không thể tìm thấy hình thu nhỏ đã lưu.
+Automatic Thumbnail Save Failed: Không thể lưu hình thu nhỏ của "{title}"
+Removed Videos:
+  Removed Videos: Video đã bị gỡ
+  Description: Các video đã biến mất khỏi nội dung tải lên mới nhất của các kênh bạn đăng ký, kèm theo kết quả OpenTubeX tìm thấy khi kiểm tra. Các video bạn giữ lại sẽ vẫn còn sau thời gian lưu giữ.
+  Tracking Off: Tính năng theo dõi video đã bị gỡ đang tắt.
+  Open Settings: Mở cài đặt
+  Empty: Chưa tìm thấy video nào đã bị gỡ
+  Empty Filter Message: Không có video đã bị gỡ nào khớp với các bộ lọc này.
+  Status Filter: Trạng thái
+  All Statuses: Tất cả trạng thái
+  Detected Filter: Phát hiện
+  Detected: Phát hiện {date}
+  Last Seen: Thấy lần cuối {date}
+  Keep: Giữ lại
+  Statuses:
+    Deleted: Đã xóa
+    Private: Riêng tư
+    Unlisted: Không liệt kê
+    Unavailable: Không còn khả dụng
+    Unverified: Không thể xác minh
+  Notifications:
+    Deleted: "{channel} đã xóa một video"
+    Private: "{channel} đã chuyển một video sang riêng tư"
+    Unlisted: "{channel} đã chuyển một video sang không liệt kê"
+    Unavailable: Một video của {channel} không còn khả dụng

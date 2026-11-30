@@ -101,6 +101,7 @@ export async function loadSubscriptionAutoRefresh(env) {
     [sourceUrl('src/renderer/store/index.js')]: {
       default: new Proxy({}, { get: (_target, key) => hooks.store[key] }),
     },
+    [sourceUrl('src/renderer/i18n/index.js')]: { default: { global: { locale: { value: 'en-US' } } } },
     [sourceUrl('src/renderer/helpers/appVisibility.js')]: { isAppHidden: call('isAppHidden') },
     [sourceUrl('src/renderer/helpers/ytDlpCapabilities.js')]: { supportsYtDlp: false },
     [sourceUrl('src/renderer/helpers/utils.js')]: {
@@ -109,6 +110,10 @@ export async function loadSubscriptionAutoRefresh(env) {
       showToast: () => {},
     },
     [sourceUrl('src/renderer/helpers/capacitorUi.js')]: { openNotificationSettings: () => {} },
+    [sourceUrl('src/renderer/helpers/thumbnailSaving.js')]: {
+      automaticThumbnailSavingEnabled: () => false,
+      getThumbnailBaseUrl: () => 'https://i.ytimg.com',
+    },
     [sourceUrl('src/renderer/helpers/androidSubscriptionRefresh.js')]: {
       acknowledgeAndroidSubscriptionRefreshResult: call('acknowledge'),
       addAndroidSubscriptionRefreshCancelledListener: call('addCancelledListener'),

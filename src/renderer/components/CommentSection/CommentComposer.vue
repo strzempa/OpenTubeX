@@ -3,7 +3,7 @@
     ref="root"
     class="commentComposer"
     :class="{ topLevelComposer: isTopLevel }"
-    @keydown.stop
+    @keydown="stopKeyExceptRemoteNavigation"
     @input.capture="rememberInputType"
   >
     <!-- Shows which channel the comment will be posted as, and switches it
@@ -136,6 +136,8 @@ import { supportsAnchorPositioning } from '../../helpers/anchoredPosition'
 import { useYouTubeProfileSwitch } from '../../composables/useYouTubeProfileSwitch'
 
 import { ERROR_TOAST_ICON, showToast } from '../../helpers/utils'
+import { stopKeyExceptRemoteNavigation } from '../../helpers/gamepadNavigation'
+import { isComposingKey } from '../../helpers/imeComposition'
 import { editYouTubeComment, postYouTubeComment } from '../../helpers/api/youtube-account'
 import { trackCommentReplies, updateEditedWatchedComment } from '../../helpers/commentReplyNotifications'
 import { MENTION_START, findCommentMentions, getCommentEditDraft, getCommentSubmitText, getRootCommentId, youTubeCommentsKey } from './youTubeComments'
@@ -173,7 +175,9 @@ const { switching, switchProfile } = useYouTubeProfileSwitch()
 const profiles = computed(() => store.getters.getYouTubeAccount?.profiles ?? [])
 const canSwitchProfile = computed(() => profiles.value.length > 1)
 const profileMenuItems = computed(() => profiles.value.map(entry => ({
-  label: entry.handle ? `${entry.name} (${entry.handle})` : entry.name,
+  label: entry.name,
+  // A second line, so a long handle doesn't break off its last characters.
+  detail: entry.handle,
   // An image, or the fallback icon without one.
   icon: entry.thumbnail ?? '',
   fallbackIcon: ['fas', 'circle-user'],
@@ -310,7 +314,7 @@ function insertMention({ handle, channelId }) {
 /** @param {KeyboardEvent} event */
 function handleKeydown(event) {
   const textarea = event.target
-  if (event.isComposing || !(textarea instanceof HTMLTextAreaElement)) return
+  if (isComposingKey(event) || !(textarea instanceof HTMLTextAreaElement)) return
 
   // Ctrl+Enter, or Cmd+Enter on macOS, sends like the submit button.
   if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey) {
@@ -502,7 +506,7 @@ onBeforeUnmount(() => resizeObserver.disconnect())
 }
 
 .commentComposerAvatar:disabled {
-  cursor: default;
+  cursor: not-allowed;
   opacity: 0.6;
 }
 

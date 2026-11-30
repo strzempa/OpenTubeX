@@ -61,6 +61,11 @@ public class AndroidUiPlugin extends Plugin {
     public void load() {
         PictureInPictureActions.setListener(applyPictureInPictureActions);
 
+        // Settings start with lighter defaults on TVs, which the page needs to
+        // know before its scripts run. Plugins load before the bridge loads the
+        // page, and the bridge adds the script to its own, which every WebView runs first.
+        if (isTelevision()) getBridge().injectScriptBeforeLoad("android-television.js");
+
         // Capability updates repeat for signal changes, so only report metered changes.
         networkMeteredCallback = new ConnectivityManager.NetworkCallback() {
             @Override
@@ -127,6 +132,12 @@ public class AndroidUiPlugin extends Plugin {
         // Some fingerprint sensors claim to be joysticks.
         return !"uinput-fpc".equals(name)
             && (sources & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK;
+    }
+
+    /** Android TV and Google TV, which are controlled with a remote's D-pad. */
+    private boolean isTelevision() {
+        int type = getContext().getResources().getConfiguration().uiMode & Configuration.UI_MODE_TYPE_MASK;
+        return type == Configuration.UI_MODE_TYPE_TELEVISION;
     }
 
     @PluginMethod
@@ -321,6 +332,7 @@ public class AndroidUiPlugin extends Plugin {
             notifyPictureInPictureEntering();
             setPictureInPictureScrollbars(true);
             surface().prepare(pictureInPictureSourceRect);
+            surface().showVideoOnly();
             if (getActivity().isFinishing() || getActivity().isDestroyed()) {
                 cancelPictureInPictureEntry();
                 call.reject("Activity closed before Picture-in-Picture entry");
@@ -556,7 +568,11 @@ public class AndroidUiPlugin extends Plugin {
         }
         notifyPictureInPictureEntering();
         preparePictureInPictureSurface();
+        // Android 12 to 14 decide after this hint whether automatic entry
+        // starts, and the user can deny PiP for the app. Show only the video
+        // once onPause confirms the entry, so an ordinary exit keeps the page.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return;
+        surface().showVideoOnly();
         boolean entered = false;
         try {
             entered = PictureInPicture.enter(getActivity(), pictureInPictureAspectRatio, false,
@@ -573,6 +589,19 @@ public class AndroidUiPlugin extends Plugin {
             pictureInPictureSurface = new PictureInPictureSurface(getActivity(), getBridge().getWebView());
         }
         return pictureInPictureSurface;
+    }
+
+    /**
+     * Shows only the video once Android has confirmed automatic entry.
+     * onUserLeaveHint has usually notified the renderer and pinned the
+     * viewport already, so notify the renderer only when it has not.
+     */
+    void showPictureInPictureVideoOnly() {
+        if (!surface().isPrepared()) {
+            notifyPictureInPictureEntering();
+            preparePictureInPictureSurface();
+        }
+        surface().showVideoOnly();
     }
 
     void preparePictureInPictureSurface() {

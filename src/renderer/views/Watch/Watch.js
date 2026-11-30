@@ -73,8 +73,9 @@ import { downloadWatchRoute, isPlayableDownloadFile, watchRouteForVideo } from '
 import { requestQueuedPlayback, takeQueuedPlayback } from '../../helpers/queuedPlayback'
 import { parseLocalVideoGames } from '../../helpers/video-games'
 import { parseLocalVideoDescriptionSections } from '../../helpers/video-description-sections'
-import { escapeHTML } from '../../helpers/feed-metadata'
-import { isAppHidden } from '../../helpers/appVisibility.js'
+import { escapeHTML, parseViewCountText } from '../../helpers/feed-metadata'
+import { getYouTubeTextLanguage, parseInRequestLanguage, parseYouTubeDate } from '../../helpers/youtube-text'
+import { isAppInBackground } from '../../helpers/appVisibility.js'
 import { parseLocalVideoMusicTracks, parseVideoMusicTracks } from '../../helpers/video-music'
 import { saveChannelPreference, saveChannelPreferenceWithToast } from '../../helpers/channel-preferences'
 import {
@@ -103,8 +104,10 @@ import {
   parseLocalEndscreen,
   parseLocalVideoCollaborators,
   parseLocalTextRuns,
-  parseLocalWatchNextVideo
+  parseLocalWatchNextVideo,
+  prefetchLocalVideoStreams
 } from '../../helpers/api/local'
+import { createPlaybackStartGate } from '../../helpers/player/playbackStartGate'
 import { disableVisionOsStreams, isVisionOsStreamUrl } from '../../helpers/api/visionos-streams'
 import { getAuthorVerification, isOriginalLocalText } from '../../helpers/api/local-feed-parsers'
 import {
@@ -216,6 +219,8 @@ const STREAM_RECOVERY_NOTICE_SETTLE_SECONDS = 10
 const MAX_SABR_ERROR_RECOVERIES_PER_VIDEO = 8
 // Comments and recommendations wait for the player's first media, or this long
 const SECONDARY_CONTENT_MAX_DELAY_MS = 2500
+// The streams of the video that autoplays next load this long before the current one ends
+const NEXT_VIDEO_STREAMS_PRELOAD_SECONDS = 30
 const ANDROID_HTTP_ERROR_RETRY_DELAY_MS = 750
 // Network recovery retries unreachable YouTube metadata indefinitely while the
 // internet check succeeds, so a completed download stops waiting for it.
@@ -263,18 +268,7 @@ export default defineComponent({
       phonePanelPlayer: () => this.$refs.player?.$refs.container,
       phonePanelInlinePlayer: () => this.$refs.player?.scrollMiniPlayerActive
         ? this.$refs.player.$refs.scrollMiniPlaceholder
-        : this.$refs.player?.$refs.container,
-      expandPhonePanel: () => {
-        const player = this.$refs.player
-        if (!player || player.isPaused()) return null
-        const videoId = this.videoId
-        player.pause()
-        return () => {
-          if (this.$refs.player === player && this.videoId === videoId && this.isTabPresented) {
-            player.play()?.catch(() => {})
-          }
-        }
-      }
+        : this.$refs.player?.$refs.container
     }
   },
   setup: function () {
@@ -415,6 +409,7 @@ export default defineComponent({
       downloadedMetadataLoading: false,
       isOffline: getConnectionState() === 'offline',
       waitingOrigins: getWaitingOrigins(),
+      retryingConnection: false,
       thumbnail: '',
       videoId: '',
       videoTitle: '',
@@ -423,6 +418,13 @@ export default defineComponent({
       videoSummary: [],
       videoDescriptionHtml: '',
       videoMetadataHistory: null,
+      /**
+       * The creator's title and description, and YouTube's translation of them,
+       * when the local API resolved them. The metadata history keeps the originals
+       * whichever of them the page shows.
+       * @type {{ title: string, description: string, localizedTitle: string, localizedDescription: string } | null}
+       */
+      videoMetadataTexts: null,
       videoCategory: '',
       videoTags: [],
       /** @type {import('../../helpers/video-games').LocalVideoGame[]} */
@@ -575,6 +577,7 @@ export default defineComponent({
       playlistSkipAvailability: { canPlayNext: true, canPlayPrevious: true },
       playlistId: '',
       playlistType: '',
+      playlistSortOrder: '',
       playlistItemId: null,
       /** @type {number|null} */
       timestamp: null,
@@ -1091,6 +1094,17 @@ export default defineComponent({
         this.$store.getters.getBuiltInStreams,
       ])
     },
+    /**
+     * Whether the next Short in the feed plays once this one ends, instead of
+     * looping or stopping. Panels stay on their Short, so it waits while one is open.
+     */
+    autoplaysNextShort: function () {
+      return this.$store.getters.getAutoplayNextShort &&
+        this.hasNextSubscriptionShort &&
+        !this.shortsNavigationPanelOpen &&
+        // Phone sheets other than comments are not part of the navigation guard.
+        !(this.shortsPhonePanelsEnabled && this.mobilePanel)
+    },
     hasPreviousSubscriptionShort: function () {
       return this.subscriptionShortsFeedIndex > 0
     },
@@ -1262,7 +1276,7 @@ export default defineComponent({
         !this.manifestSrc.includes('/demuxed/1'))
     },
     autoplayEnabled: function () {
-      if (this.isStandaloneShort) { return false }
+      if (this.isStandaloneShort) { return this.autoplaysNextShort }
       if (this.nextQueuedVideo) { return true }
       return this.watchingPlaylist || this.returnsToPlaylist ? this.autoplayNextPlaylistVideo : this.autoplayNextRecommendedVideo
     },
@@ -1430,7 +1444,9 @@ export default defineComponent({
     autoplayPossible: function () {
       return !this.isStandaloneShort && (
         !!this.nextQueuedVideo || this.returnsToPlaylist ||
-        (!this.watchingPlaylist && !this.hideRecommendedVideos && !!this.nextRecommendedVideo) ||
+        // The recommendations arrive with the late /next data. Adding the
+        // autoplay toggle then would rebuild the controls and close open menus.
+        (!this.watchingPlaylist && !this.hideRecommendedVideos && (!!this.nextRecommendedVideo || this.watchNextPending)) ||
         (this.watchingPlaylist && !this.$refs.watchVideoPlaylist?.shouldStopDueToPlaylistEnd)
       )
     },
@@ -1786,11 +1802,22 @@ export default defineComponent({
     },
   },
   created: function () {
+    /** @type {ReturnType<typeof createPlaybackStartGate> | null} */
+    this.playbackStartGate = null
+    this.nextVideoStreamsPreloaded = false
     // Digital wellbeing limits count playback even when watch statistics are off.
     this.watchTimeIsShort = false
     this.watchTimeTracker = createWatchTimeTracker(
       () => !this.isPlaybackPaused() && !this.chromecastStatus?.buffering,
-      (date, seconds, retry) => this.$store.dispatch('recordPlaybackTime', { date, seconds, isShort: this.watchTimeIsShort, incognito: this.isIncognitoTab, retry })
+      (date, seconds, retry, source) => this.$store.dispatch('recordPlaybackTime', { date, seconds, isShort: this.watchTimeIsShort, incognito: this.isIncognitoTab, retry, source }),
+      {
+        // Local files can play before their channel metadata loads.
+        getSource: () => ({
+          id: this.channelId || this.historyEntry?.authorId,
+          name: this.channelName || this.historyEntry?.author,
+          videoId: this.videoId,
+        }),
+      }
     )
     retainIosMediaSources(() => this.legacyFormats.map(format => format.url))
     this.layoutAnimator = createWatchLayoutAnimator()
@@ -1842,6 +1869,11 @@ export default defineComponent({
     window.addEventListener('resize', this.updateShortsViewportHeight)
     window.addEventListener('resize', this.updateTheatreLayoutAvailability)
     document.addEventListener('visibilitychange', this.handleBackgroundAudioVisibility)
+    if (process.env.IS_IOS) {
+      // The native scene events can arrive after WebKit's visibilitychange.
+      window.addEventListener('opentubex:enter-background', this.handleBackgroundAudioVisibility)
+      window.addEventListener('opentubex:enter-foreground', this.handleBackgroundAudioVisibility)
+    }
     this.removeTabLifecycle = this.tabLifecycle?.register(this.tabId, {
       activate: this.activateWatchRuntime,
       deactivate: this.deactivateWatchRuntime,
@@ -1873,6 +1905,7 @@ export default defineComponent({
     // player still waiting for its turn must leave the queue
     this.videoLoadGeneration++
     this.backgroundPlaybackTurnController?.abort()
+    this.playbackStartGate?.cancel()
     this.releasePlaybackStartup?.()
     clearTimeout(this.secondaryContentTimer)
     keepTabLoaded(this.tabId, 'casting', false)
@@ -1886,6 +1919,8 @@ export default defineComponent({
     window.removeEventListener('resize', this.updateShortsViewportHeight)
     window.removeEventListener('resize', this.updateTheatreLayoutAvailability)
     document.removeEventListener('visibilitychange', this.handleBackgroundAudioVisibility)
+    window.removeEventListener('opentubex:enter-background', this.handleBackgroundAudioVisibility)
+    window.removeEventListener('opentubex:enter-foreground', this.handleBackgroundAudioVisibility)
     this.layoutAnimator.cancel()
     this.clearLiveReminderStartTimer()
     this.removeLiveReminderUpdatedListener?.()
@@ -1939,7 +1974,16 @@ export default defineComponent({
     updateWaitingOrigins({ detail }) {
       this.waitingOrigins = detail
     },
-    retryWaitingRequests,
+    async retryConnection() {
+      if (this.retryingConnection) return
+      this.retryingConnection = true
+      try {
+        // A failure can come back at once, so keep the spinner long enough to notice
+        await Promise.all([retryWaitingRequests(), new Promise(resolve => setTimeout(resolve, 1000))])
+      } finally {
+        this.retryingConnection = false
+      }
+    },
     handleDownloadConnectionChange({ detail }) {
       this.isOffline = detail === 'offline'
       if (this.isOffline && !this.watchingPlaylist) {
@@ -2013,7 +2057,9 @@ export default defineComponent({
         return getLocalVideoInfo(videoId, {
           reloadPlaybackContext,
           lateWatchNext: true,
-          shouldGeneratePoToken: () => !process.env.IS_CAPACITOR || !useYtDlp
+          shouldGeneratePoToken: () => !process.env.IS_CAPACITOR || !useYtDlp,
+          // Preloaded Shorts don't compete with the one that starts
+          afterPlaybackStarts: videoId === this.videoId ? this.getAfterPlaybackStarts() : undefined
         }).then(result => {
           if (result.watchPageIpBlocked || result.info?.playability_status?.status !== 'OK') {
             // Recovery and opening a preloaded failure require fresh metadata.
@@ -2148,12 +2194,17 @@ export default defineComponent({
 
       const loadGeneration = this.videoLoadGeneration
       const videoId = this.videoId
+      const texts = this.videoMetadataTexts
 
       try {
         const history = await window.ftElectron.videoMetadataCache.update({
           videoId,
-          title: this.videoTitle,
-          description: this.videoDescription ?? '',
+          // The history tracks the creator's edits, so it keeps the original
+          // title and description, not YouTube's translation of them.
+          title: texts?.title || this.videoTitle,
+          description: texts ? texts.description : this.videoDescription ?? '',
+          localizedTitle: texts?.localizedTitle,
+          localizedDescription: texts?.localizedDescription,
           thumbnailUrl: this.thumbnail ?? '',
           observedAt: Date.now()
         })
@@ -2667,7 +2718,7 @@ export default defineComponent({
         ? 'audio'
         : this.defaultVideoFormat
       // A video that starts in the background also plays audio until the app is visible.
-      this.formatBeforeBackground = this.formatBeforeBackground !== null && format !== 'audio' && isAppHidden() ? format : null
+      this.formatBeforeBackground = this.formatBeforeBackground !== null && format !== 'audio' && isAppInBackground() ? format : null
       this.activeFormat = this.formatBeforeBackground === null ? format : 'audio'
       if (backgroundStart) {
         this.queuedPlaybackVideoId = this.tabRoute.params.id
@@ -2680,21 +2731,24 @@ export default defineComponent({
     /**
      * Plays audio formats while the app is in the background or the screen
      * is off, where nobody can see the video, if the user enabled it.
-     * Android Picture-in-Picture keeps the app visible, so it keeps the video.
+     * Picture-in-Picture keeps the video: Android keeps the app visible, and
+     * iOS shows it while the app is hidden. iOS switches when the native scene
+     * enters the background, before WebKit pauses video there, and not for
+     * overlays such as Control Center that only make the app inactive.
      */
     switchToAudioInBackground() {
-      if (!process.env.IS_CAPACITOR || process.env.IS_IOS || !isAppHidden() || this.formatBeforeBackground !== null ||
+      if (!process.env.IS_CAPACITOR || !isAppInBackground() || this.formatBeforeBackground !== null ||
         !this.$store.getters.getSwitchToAudioInBackground ||
         // Playback pauses in the background without it.
         !this.$store.getters.getContinuePlaybackWhenScreenIsLocked ||
         this.activeFormat === 'audio' || !this.audioFormatAvailable || this.castingActive ||
-        !this.videoPlaying || !this.isPlaybackPresented()) return
+        !this.videoPlaying || !this.isPlaybackPresented() || this.$refs.player?.isInPictureInPicture()) return
       this.formatBeforeBackground = this.activeFormat
       this.activeFormat = 'audio'
     },
 
     handleBackgroundAudioVisibility() {
-      if (isAppHidden()) {
+      if (isAppInBackground()) {
         this.switchToAudioInBackground()
         return
       }
@@ -2771,7 +2825,7 @@ export default defineComponent({
       // Opening anything but the route the queue opened, even the same video from
       // another playlist, leaves the interrupted playlist behind. Before the first
       // await, so a skip during the load cannot go back to it.
-      if (this.playlistAfterQueue && this.playlistAfterQueue.queuedPath !== this.watchRouteWithoutTimestamp(this.tabRoute.fullPath)) {
+      if (this.playlistAfterQueue && this.playlistAfterQueue.queuedPath !== this.queuedRoutePath(this.tabRoute.fullPath)) {
         this.playlistAfterQueue = null
       }
       this.loadingTheatreMode = this.useTheatreMode
@@ -2780,6 +2834,7 @@ export default defineComponent({
       // A player still queued for the previous video must not take a turn now
       this.backgroundPlaybackTurnController?.abort()
       this.loadingInBackground = !this.isPlaybackPresented()
+      this.startPlaybackStartGate()
       const videoInfoPrefetch = this.prefetchLocalVideoInfo(loadGeneration, requestedVideoId, reloadPlaybackContext)
 
       try {
@@ -2821,6 +2876,7 @@ export default defineComponent({
           this.playbackNetworkRetryPending = false
           this.streamRecoveryNotice = null
           this.playbackProgressedForCurrentVideo = false
+          this.nextVideoStreamsPreloaded = false
           this.playbackEngineFallbackAttemptedForCurrentVideo = false
           this.playbackEngineFallbackTarget = null
           this.ytDlpDefaultClientsFallbackToastShown = false
@@ -2952,6 +3008,7 @@ export default defineComponent({
       this.videoDescription = ''
       this.videoDescriptionHtml = ''
       this.videoMetadataHistory = null
+      this.videoMetadataTexts = null
       this.videoCategory = ''
       this.videoTags = []
       this.videoGames = []
@@ -3173,6 +3230,13 @@ export default defineComponent({
       return `${url.pathname}${url.search}${url.hash}`
     },
 
+    /** The route of a queued video, which a reload at its playback position keeps */
+    queuedRoutePath: function (fullPath) {
+      const url = new URL(this.watchRouteWithoutTimestamp(fullPath), 'https://opentubex.invalid')
+      url.searchParams.delete('oneTimeTimestamp')
+      return `${url.pathname}${url.search}${url.hash}`
+    },
+
     replacePlaybackSourceRoute: async function (downloadId = null) {
       const query = { ...this.tabRoute.query }
       delete query.downloadFilePath
@@ -3259,6 +3323,7 @@ export default defineComponent({
       this.setViewingModeOnFirstLoad()
 
       const loadGeneration = ++this.videoLoadGeneration
+      this.startPlaybackStartGate()
       // A player still queued for the previous video must not take a turn now
       this.backgroundPlaybackTurnController?.abort()
       // Play in Background shows the video in the mini player before it has a player
@@ -3386,7 +3451,8 @@ export default defineComponent({
       if (!this.customShortsPlayerActive) return
       const player = this.$refs.player
       if (player?.hasPlaybackPosition) {
-        this.shortsPlaybackCache.savePosition(this.videoId, player.getCurrentTime())
+        // A Short that played to its end starts over when the viewer returns to it.
+        this.shortsPlaybackCache.savePosition(this.videoId, player.hasEnded() ? 0 : player.getCurrentTime())
       }
     },
 
@@ -3651,6 +3717,47 @@ export default defineComponent({
       }
     },
 
+    /** Holds back the optional requests of the load that starts until its video plays. */
+    startPlaybackStartGate: function () {
+      // The previous video's held requests are no longer needed
+      this.playbackStartGate?.cancel()
+      this.playbackStartGate = createPlaybackStartGate()
+    },
+
+    /**
+     * @returns {() => Promise<void>} resolves once the current load's video plays, or after a short delay
+     */
+    getAfterPlaybackStarts: function () {
+      const gate = this.playbackStartGate
+      return () => gate?.promise ?? Promise.resolve()
+    },
+
+    /**
+     * Loads the streams of the video that autoplays next shortly before this one
+     * ends, so it doesn't wait for them.
+     * @param {number} currentSeconds
+     */
+    preloadNextVideoStreams: function (currentSeconds) {
+      if (this.nextVideoStreamsPreloaded || this.isLive || this.customShortsPlayerActive || this.videoLengthSeconds <= 0 ||
+        this.videoLengthSeconds - currentSeconds > NEXT_VIDEO_STREAMS_PRELOAD_SECONDS ||
+        this.backendPreference !== 'local' || this.activePlaybackEngine !== 'built-in') return
+
+      const queued = this.nextQueuedVideo
+      let nextVideoId = null
+      if (queued) {
+        // Queued media from other sites plays on its own page
+        if (!queued.route || queued.route.path?.startsWith('/watch/')) nextVideoId = queued.videoId
+      } else if (this.autoplayEnabled) {
+        const nextVideo = this.watchingPlaylist ? this.$refs.watchVideoPlaylist?.nextVideo : this.nextRecommendedVideo
+        nextVideoId = nextVideo?.videoId
+      }
+      // Recommendations that arrive later can still provide the next video
+      if (typeof nextVideoId !== 'string' || nextVideoId === this.videoId) return
+      this.nextVideoStreamsPreloaded = true
+      // It only plays after the countdown, so its connection would close before then
+      prefetchLocalVideoStreams(nextVideoId, { warmConnection: false })
+    },
+
     /**
      * Requests the next video while the previous one saves its progress and
      * destroys its player. Shorts may use their own extraction, so they wait.
@@ -3661,11 +3768,13 @@ export default defineComponent({
     prefetchLocalVideoInfo: function (loadGeneration, videoId, reloadPlaybackContext = undefined) {
       if (this.backendPreference !== 'local' || this.tabRoute.query.short === 'true') return null
 
+      const afterPlaybackStarts = this.getAfterPlaybackStarts()
       const prefetch = initializeNetworkRecovery().ready.then(() => (
         this.isCurrentVideoLoad(loadGeneration, videoId) && getConnectionState() !== 'offline'
           ? getLocalVideoInfo(videoId, {
               reloadPlaybackContext,
               lateWatchNext: true,
+              afterPlaybackStarts,
               // As in getVideoInformationLocal, but the previous video's engine
               // fallback is only reset once its player is gone. Until then, a
               // different video uses the engine setting without that fallback.
@@ -3694,6 +3803,7 @@ export default defineComponent({
       }
 
       const videoId = this.tabRoute.params.id
+      const afterPlaybackStarts = this.getAfterPlaybackStarts()
       await initializeNetworkRecovery().ready
       if (!this.isCurrentVideoLoad(loadGeneration, videoId)) return
       // The late /next data has already arrived
@@ -3717,6 +3827,7 @@ export default defineComponent({
           : (await videoInfoPrefetch?.catch(() => null)) ?? await getLocalVideoInfo(videoId, {
               reloadPlaybackContext,
               lateWatchNext: true,
+              afterPlaybackStarts,
               // Metadata extraction can outlive a playback engine switch. Decide
               // when the token is needed, after the preceding network requests.
               shouldGeneratePoToken: () => this.isCurrentVideoLoad(loadGeneration, videoId) &&
@@ -3735,16 +3846,24 @@ export default defineComponent({
           isPremiere,
           isLiveDvrEnabled,
           watchPageIpBlocked,
+          isAgeRestricted,
           musicMediaType,
           contentDisclosures,
           infoPanels,
           androidLiveHlsManifestUrl,
           androidLiveDashManifestUrl,
           watchNextPromise,
+          musicMediaTypePromise,
         } = videoInfo
         if (!lateWatchNext) this.watchNextPending = !!watchNextPromise
 
-        this.musicMediaType = musicMediaType
+        // The late metadata starts over from the /player type until its YouTube Music lookup is back
+        if (!metadataOnly || musicMediaType !== MUSIC_MEDIA_TYPE.UNKNOWN) this.musicMediaType = musicMediaType
+        musicMediaTypePromise?.then(type => {
+          if (type !== MUSIC_MEDIA_TYPE.UNKNOWN && !backendFailed && this.isCurrentVideoLoad(loadGeneration, videoId)) {
+            this.musicMediaType = type
+          }
+        })
         this.contentDisclosures = contentDisclosures ?? null
         this.infoPanels = infoPanels ?? null
 
@@ -3790,14 +3909,15 @@ export default defineComponent({
         this.commentsDisabled = areLocalCommentsDisabled(result)
         const avoidTranslation = this.$store.getters.getAvoidTranslation !== 'disabled'
 
-        this.recommendedVideos = result.watch_next_feed
+        // The settings can change the content language while the video loads
+        this.recommendedVideos = parseInRequestLanguage(result, () => result.watch_next_feed
           ?.filter((item) => {
             return item.type === 'CompactVideo' || item.type === 'CompactMovie' ||
               (item.type === 'LockupView' && (item.content_type === 'VIDEO' || item.content_type === 'STATION'))
           })
           .map(parseLocalWatchNextVideo).filter(_ => _)
           // place watched recommended videos last
-          .sort(this.sortWatchedVideosLast) ?? []
+          .sort(this.sortWatchedVideosLast) ?? [])
 
         this.videoAnnotations = parseLocalEndscreen(result.endscreen)
         if (avoidTranslation) {
@@ -3834,7 +3954,7 @@ export default defineComponent({
           return
         }
 
-        this.videoSummary = parseLocalVideoSummary(result)
+        this.videoSummary = parseLocalVideoSummary(result.page[1])
 
         // YouTube can omit the main watch panels while retaining metadata in the description panel.
         /** @type {import('youtubei.js').YTNodes.StructuredDescriptionContent | undefined} */
@@ -3848,12 +3968,10 @@ export default defineComponent({
           ? result.secondary_info.description
           : descriptionBody?.attributed_description_body_text
 
-        if (avoidTranslation) {
-          this.videoTitle = result.basic_info.title?.trim() ?? ''
-        } else {
-          // extract localised title first and fall back to the not localised one
-          this.videoTitle = result.primary_info?.title?.text?.trim() || titleHeader?.video_title.text?.trim() || descriptionHeader?.title.text?.trim() || result.basic_info.title?.trim() || ''
-        }
+        const originalTitle = result.basic_info.title?.trim() ?? ''
+        // extract localised title first and fall back to the not localised one
+        const localizedTitle = result.primary_info?.title?.text?.trim() || titleHeader?.video_title.text?.trim() || descriptionHeader?.title.text?.trim() || originalTitle
+        this.videoTitle = avoidTranslation ? originalTitle : localizedTitle
         this.hasResolvedVideoTitle = this.videoTitle.length > 0
         if (!this.hasResolvedVideoTitle) {
           // Reuse the cache and in-flight request used by original-language list titles.
@@ -3867,16 +3985,16 @@ export default defineComponent({
         const localizedViews = result.primary_info?.view_count?.text || descriptionHeader?.views.text
         const viewCount = Number.isFinite(result.basic_info.view_count)
           ? result.basic_info.view_count
-          : localizedViews?.toLowerCase() === 'no views'
-            ? 0
-            : parseLocalSubscriberCount(localizedViews ?? '')
+          : localizedViews ? parseInRequestLanguage(result, () => parseViewCountText(localizedViews)) : NaN
         this.videoViewCount = Number.isFinite(viewCount) ? viewCount : null
-        this.license = result.secondary_info?.metadata?.rows.find(element => element.title?.text === 'License')?.contents[0]?.text
+        // The row's title is translated, but its text links to YouTube's Creative Commons page
+        this.license = result.secondary_info?.metadata?.rows.find(element => element.title?.text === 'License' ||
+          element.contents?.some(content => content.endpoint?.metadata?.url?.includes('/t/creative_commons')))?.contents[0]?.text
         this.videoGames = parseLocalVideoGames(result)
         this.videoDescriptionSections = parseLocalVideoDescriptionSections(result)
         this.videoMusicTracks = parseLocalVideoMusicTracks(result)
 
-        this.channelCollaborators = parseLocalVideoCollaborators(result)
+        this.channelCollaborators = parseInRequestLanguage(result, () => parseLocalVideoCollaborators(result))
         const primaryCollaborator = this.channelCollaborators[0]
         const ownerAuthor = result.secondary_info?.owner?.author
         // YouTube.js uses N/A for an owner whose identifying fields were omitted.
@@ -3916,24 +4034,39 @@ export default defineComponent({
           published = Date.parse(result.page[0].microformat.publish_date)
         } else {
           // text date Jan 1, 2000, not as accurate but better than nothing
-          published = Date.parse(result.primary_info?.published?.text || descriptionHeader?.publish_date.text)
+          const publishedText = result.primary_info?.published?.text || descriptionHeader?.publish_date.text
+          // Date.parse reads "03.04.2026" as March 4, so only English text falls back to it
+          published = parseInRequestLanguage(result, () => parseYouTubeDate(publishedText) ??
+            (getYouTubeTextLanguage() === 'en' ? Date.parse(publishedText) : NaN))
         }
         this.videoPublished = Number.isFinite(published) ? published : 0
 
         // The description is HTML, like the parsed text runs, while the short description is plain text
         const shortDescription = escapeHTML(result.basic_info.short_description ?? '')
-        // The parsed description shows YouTube's link titles and icons, so keep it unless it is translated
-        if (localizedDescription?.runs &&
-          (!avoidTranslation || isOriginalLocalText(localizedDescription.runs, result.basic_info.short_description ?? ''))) {
+        let parsedDescription = null
+        if (localizedDescription?.runs) {
           try {
-            this.videoDescription = parseLocalTextRuns(localizedDescription.runs)
+            parsedDescription = parseLocalTextRuns(localizedDescription.runs)
           } catch (error) {
             console.error('Failed to extract the localised description, falling back to the standard one.', error, JSON.stringify(localizedDescription.runs))
-            this.videoDescription = shortDescription
           }
-        } else {
-          this.videoDescription = shortDescription
         }
+        const localizedDescriptionText = parsedDescription ?? shortDescription
+        // The parsed description shows YouTube's link titles and icons, so keep it unless it is translated
+        const originalDescription = parsedDescription !== null &&
+          isOriginalLocalText(localizedDescription.runs, result.basic_info.short_description ?? '')
+          ? parsedDescription
+          : shortDescription
+        this.videoDescription = avoidTranslation ? originalDescription : localizedDescriptionText
+        // Without the player response, the original texts are unknown.
+        this.videoMetadataTexts = result.basic_info.title?.trim() && typeof result.basic_info.short_description === 'string'
+          ? {
+              title: originalTitle,
+              description: originalDescription,
+              localizedTitle,
+              localizedDescription: localizedDescriptionText
+            }
+          : null
 
         switch (this.thumbnailPreference) {
           case 'start':
@@ -3946,7 +4079,7 @@ export default defineComponent({
             this.thumbnail = `https://i.ytimg.com/vi/${this.videoId}/maxres3.jpg`
             break
           default:
-            this.thumbnail = result.basic_info.thumbnail?.[0].url ?? `https://i.ytimg.com/vi/${this.videoId}/maxresdefault.jpg`
+            this.thumbnail = result.basic_info.thumbnail?.[0]?.url ?? `https://i.ytimg.com/vi/${this.videoId}/maxresdefault.jpg`
             break
         }
 
@@ -3954,11 +4087,13 @@ export default defineComponent({
           this.videoLikeCount = null
           this.videoDislikeCount = null
         } else {
-          // Watch HTML and the WEB session use English for numeric metadata.
-          const descriptionLikes = descriptionHeader?.factoids.find(item => item.is(YTNodes.Factoid) && item.label.text === 'Likes')
+          // The likes come right before the views, whose label other languages translate
+          const factoids = descriptionHeader?.factoids ?? []
+          const descriptionLikes = factoids.find(item => item.is(YTNodes.Factoid) && item.label.text === 'Likes') ??
+            (factoids[0]?.is(YTNodes.Factoid) && factoids[1]?.is(YTNodes.ViewCountFactoid) ? factoids[0] : undefined)
           const likeCount = Number.isFinite(result.basic_info.like_count)
             ? result.basic_info.like_count
-            : parseLocalSubscriberCount(descriptionLikes?.accessibility_text ?? descriptionLikes?.value.text ?? '')
+            : parseInRequestLanguage(result, () => parseLocalSubscriberCount(descriptionLikes?.accessibility_text ?? descriptionLikes?.value.text ?? ''))
           // Only /next has the like count
           this.videoLikeCount = !result.page[1] ? null : isNaN(likeCount) ? 0 : likeCount
 
@@ -3967,7 +4102,9 @@ export default defineComponent({
             this.videoDislikeCount = null
 
             if (this.useReturnYouTubeDislikes) {
-              this.fetchVideoDislikes()
+              afterPlaybackStarts().then(() => {
+                if (!backendFailed && this.isCurrentVideoLoad(loadGeneration, videoId)) this.fetchVideoDislikes()
+              })
             }
           }
         }
@@ -3984,14 +4121,14 @@ export default defineComponent({
         this.isPostLiveDvr = !!result.basic_info.is_post_live_dvr
         this.isUnlisted = !!result.basic_info.is_unlisted
         this.hasAiGeneratedContent = (result.primary_info?.badges?.some(badge => badge.label === 'AI') ?? false) ||
-          (this.contentDisclosures?.some(item => /\b(ai|artificial intelligence|altered|synthetic)\b/i.test(item.label)) ?? false)
+          (this.contentDisclosures?.some(item => item.isAiGenerated || /\b(ai|artificial intelligence|altered|synthetic)\b/i.test(item.label)) ?? false)
 
         if (this.isLive && !this.isLiveContent) {
           this.videoPublished = result.basic_info.start_timestamp.getTime()
         }
 
         const subscriberCountText = result.secondary_info?.owner?.subscriber_count?.text?.trim() || descriptionChannel?.section_subtitle.text
-        const subCount = parseLocalSubscriberCount(subscriberCountText ?? '')
+        const subCount = parseInRequestLanguage(result, () => parseLocalSubscriberCount(subscriberCountText ?? ''))
 
         if (!isNaN(subCount)) {
           this.channelSubscriptionCountText = subCount >= 10000 ? formatNumber(subCount, { notation: 'compact' }) : formatSubscriberCount(subCount)
@@ -4054,7 +4191,7 @@ export default defineComponent({
           } else if (!watchNextPromise) {
             // Community chapters are optional: keep playback and the page skeleton
             // independent of SponsorBlock's response time.
-            this.getSponsorBlockCommunityChapters(result.basic_info.duration).then(chapters => {
+            afterPlaybackStarts().then(() => this.getSponsorBlockCommunityChapters(result.basic_info.duration)).then(chapters => {
               if (backendFailed || !this.isCurrentVideoLoad(loadGeneration, videoId) || this.hideChapters) return
               this.videoChapters = chapters
             })
@@ -4072,7 +4209,7 @@ export default defineComponent({
         if (!metadataOnly && (playabilityStatus.status === 'UNPLAYABLE' || playabilityStatus.status === 'LOGIN_REQUIRED' || isDrmProtected)) {
           if (playabilityStatus.error_screen?.offer_id === 'sponsors_only_video') {
             this.setRestrictedPlaybackError('members')
-          } else if (playabilityStatus.reason === 'Sign in to confirm your age' || (result.has_trailer && result.getTrailerInfo() === null)) {
+          } else if (isAgeRestricted || playabilityStatus.reason === 'Sign in to confirm your age' || (result.has_trailer && result.getTrailerInfo() === null)) {
             this.setRestrictedPlaybackError('age')
           } else if (isDrmProtected) {
             // DRM protected videos (e.g. movies) cannot be played in FreeTube,
@@ -4231,6 +4368,7 @@ export default defineComponent({
                   label: caption.name.text,
                   language: caption.language_code,
                   mimeType: 'text/vtt',
+                  isAutoGenerated: caption.kind === 'asr',
                   isDubbed: caption.kind === 'asr' &&
                     isDubbedCaptionLanguage(caption.language_code, originalLanguage, captionLanguages),
                   isOriginalLanguage: !!originalLanguage && isSameBaseLanguage(caption.language_code, originalLanguage)
@@ -4431,6 +4569,12 @@ export default defineComponent({
           }
         }
 
+        // Playback that started from the visionOS streams gets the WEB legacy formats with the late metadata
+        if (metadataOnly && lateWatchNext && videoInfo.loadLegacyFormats && this.loadWebLegacyFormats === null &&
+          this.refreshVisionOsStreams !== null) {
+          this.loadWebLegacyFormats = videoInfo.loadLegacyFormats
+        }
+
         this.updateShortsPlayerState(
           result.basic_info.duration,
           result.streaming_data?.adaptive_formats
@@ -4519,12 +4663,15 @@ export default defineComponent({
      * @param {Awaited<ReturnType<typeof getLocalVideoInfo>>} videoInfo
      */
     applyLateWatchNext: async function (loadGeneration, videoInfo) {
+      const afterPlaybackStarts = this.getAfterPlaybackStarts()
       const late = await videoInfo.watchNextPromise.catch(error => {
         console.warn(`Could not load the /next data of ${videoInfo.info.basic_info.id}`, error)
         // The /player metadata fills in, but must not be cached as if it were complete
         if (this.isCurrentVideoLoad(loadGeneration, videoInfo.info.basic_info.id)) this.videoMetadataIncomplete = true
         return null
       })
+      // Rendering the rest of the page must not delay the first frames
+      await afterPlaybackStarts()
       await this.getVideoInformationLocal(
         loadGeneration,
         true,
@@ -5147,6 +5294,14 @@ export default defineComponent({
       this.currentTime = currentSeconds
     },
 
+    getCurrentTime: function () {
+      return this.currentTime
+    },
+
+    getLiveChatCurrentTime: function () {
+      return this.liveChatCurrentTime
+    },
+
     handleTimeUpdate: function (currentSeconds, fromChromecast = false) {
       if (this.videoId !== this.tabRoute.params.id) return
       if (this.chromecastActive && !fromChromecast) return
@@ -5198,6 +5353,8 @@ export default defineComponent({
         !this.isPlaybackPaused()
       ) {
         this.playbackProgressedForCurrentVideo = true
+        // While a reload prepares or loads, the outgoing player still reports its time
+        if (!this.isLoading && this.preparingVideoLoadGeneration === null) this.playbackStartGate?.open()
         if (this.playbackNetworkRetryPending) {
           this.playbackNetworkRetryPlayedSeconds += elapsedSeconds
           if (this.playbackNetworkRetryPlayedSeconds >= SABR_ERROR_RECOVERY_SETTLE_SECONDS) {
@@ -5219,6 +5376,7 @@ export default defineComponent({
       const shortReachedEnd = shortsCompletion.reachedEnd
 
       this.updateCurrentTime(currentSeconds)
+      this.preloadNextVideoStreams(currentSeconds)
 
       if (
         this.rememberHistory &&
@@ -5356,6 +5514,7 @@ export default defineComponent({
 
     markAsWatchedIfFinished(currentSeconds, isFinished = false) {
       this.removeFromPlaylistIfWatched(currentSeconds, isFinished)
+      this.markWatchTimeCompleted(currentSeconds, isFinished)
 
       // A video that ends within the first seconds of playback still counts as played
       if (isFinished && this.historyPlaybackSeconds > 0) this.engageHistory()
@@ -5393,6 +5552,24 @@ export default defineComponent({
           this.watchedMarkPendingVideoIds.delete(videoId)
         })
       }
+    },
+
+    /**
+     * Counts the video as completed in the watch statistics once it reaches
+     * the watched threshold, even when the history marked it watched before.
+     * @param {number} currentSeconds
+     * @param {boolean} isFinished
+     */
+    markWatchTimeCompleted(currentSeconds, isFinished) {
+      if (this.isUpcoming || this.isLive) return
+      if (!isFinished && (this.isPlaybackPaused() || !hasReachedWatchedThreshold(
+        currentSeconds,
+        this.videoLengthSeconds,
+        this.watchedPercentageThreshold
+      ))) {
+        return
+      }
+      this.watchTimeTracker.markCompleted()
     },
 
     /**
@@ -5773,6 +5950,8 @@ export default defineComponent({
     handleVideoLoaded: function (mediaMetadata) {
       if (this.isLoading || this.preparingVideoLoadGeneration !== null) { return }
       this.showSecondaryContent()
+      // A video that doesn't autoplay has started as far as it will
+      if (!this.$store.getters.getAutoplayVideos) this.playbackStartGate?.open()
 
       // Only used one time = remove after use
       this.oneTimeTimestamp = null
@@ -5819,6 +5998,7 @@ export default defineComponent({
 
       if (this.playlistId == null || this.playlistId.length === 0) {
         this.playlistType = ''
+        this.playlistSortOrder = ''
         this.playlistItemId = null
         this.watchingPlaylist = false
         return
@@ -5837,6 +6017,7 @@ export default defineComponent({
         if (!removedOnceWatched && !this.selectedUserPlaylist.videos.some((video) => video.videoId === this.videoId)) {
           this.playlistId = ''
           this.playlistType = ''
+          this.playlistSortOrder = ''
           this.playlistItemId = null
           this.watchingPlaylist = false
           return
@@ -5844,6 +6025,7 @@ export default defineComponent({
 
         // If playlist ID matches a user playlist, it must be user playlist
         this.playlistType = 'user'
+        this.playlistSortOrder = ''
         this.watchingPlaylist = true
         return
       }
@@ -5853,6 +6035,9 @@ export default defineComponent({
       this.playlistType = this.tabRoute.query.playlistType
       if (this.playlistType !== 'user') {
         // Remote playlist
+        this.playlistSortOrder = typeof this.tabRoute.query.playlistSortOrder === 'string'
+          ? this.tabRoute.query.playlistSortOrder
+          : ''
         this.playlistItemId = null
         this.watchingPlaylist = true
         return
@@ -5864,6 +6049,7 @@ export default defineComponent({
         // Clear playlist data so that watch history will be properly updated
         this.playlistId = ''
         this.playlistType = ''
+        this.playlistSortOrder = ''
         this.playlistItemId = null
       }
       this.watchingPlaylist = this.selectedUserPlaylist != null
@@ -6179,12 +6365,14 @@ export default defineComponent({
       }
       this.handleWatchProgressAutoSaveWhenProgressEnabled()
       // Standalone YouTube-style Shorts stop for the replay control instead of
-      // advancing. Playlist Shorts still follow the playlist autoplay setting.
-      const standaloneShortStops = this.customShortsPlayerActive && this.isStandaloneShort
+      // advancing, unless the next Short in their feed autoplays. Playlist
+      // Shorts still follow the playlist autoplay setting.
+      const youTubeStyleStandaloneShort = this.customShortsPlayerActive && this.isStandaloneShort
+      const nextShortAutoplays = youTubeStyleStandaloneShort && this.autoplaysNextShort
       // Queued videos were chosen by the user, unlike autoplay, so bedtime and
       // the daily limit wait until the queue has finished. A limit that blocks
       // playback keeps the queue for later.
-      if (!standaloneShortStops && !this.$store.getters.getWellbeingPlaybackBlock(false) && this.playNextQueuedVideo()) {
+      if (!youTubeStyleStandaloneShort && !this.$store.getters.getWellbeingPlaybackBlock(false) && this.playNextQueuedVideo()) {
         return true
       }
       // A bedtime reminder that waited for this video replaces whatever plays next.
@@ -6192,10 +6380,10 @@ export default defineComponent({
         this.$store.commit('showWellbeingPrompt', 'bedtime')
         return false
       }
-      if (standaloneShortStops || this.$store.getters.getWellbeingStopsAutoplay) {
+      if (this.$store.getters.getWellbeingStopsAutoplay) {
         return false
       }
-      if (this.isStandaloneShort) {
+      if (this.isStandaloneShort && !nextShortAutoplays) {
         return false
       }
       if (!this.autoplayEnabled) {
@@ -6215,6 +6403,10 @@ export default defineComponent({
         })
         this.resetAutoplayInterruptionTimeout()
         return false
+      }
+
+      if (nextShortAutoplays) {
+        return this.shortsNavigation.navigate(1)
       }
 
       if (this.returnToPlaylistAfterQueue()) {
@@ -6281,6 +6473,7 @@ export default defineComponent({
         }
         this.playNextCountDownIntervalId = setInterval(() => {
           const remainingSeconds = Math.max(1, Math.ceil((countdownEndsAt - Date.now()) / 1000))
+          if (this.autoplayCountdown?.remainingSeconds === remainingSeconds) return
           this.autoplayCountdown = {
             ...this.autoplayCountdown,
             remainingSeconds
@@ -6362,14 +6555,11 @@ export default defineComponent({
       this.$store.commit('removeVideoFromWatchQueue', nextVideo.queueItemId)
       const route = nextVideo.route ?? this.watchRouteForVideo(nextVideo)
       const nextFullPath = this.tabRouter.resolve(route).fullPath
-      if (
-        this.watchRouteWithoutTimestamp(nextFullPath) ===
-        this.watchRouteWithoutTimestamp(this.tabRoute.fullPath)
-      ) {
+      if (this.queuedRoutePath(nextFullPath) === this.queuedRoutePath(this.tabRoute.fullPath)) {
         this.restartCurrentVideo()
       } else {
         // The playlist continues after the queue, from where the queue interrupted it.
-        const queuedPath = this.watchRouteWithoutTimestamp(nextFullPath)
+        const queuedPath = this.queuedRoutePath(nextFullPath)
         if (this.playlistAfterQueue) {
           this.playlistAfterQueue = { ...this.playlistAfterQueue, queuedPath }
         } else if (this.watchingPlaylist) {
@@ -6512,8 +6702,10 @@ export default defineComponent({
       const sameVideo = this.videoId === this.tabRoute.params.id
       if (sameVideo) {
         this.setPlayerReloadState(this.$refs.player?.getSabrReloadState())
+        await this.reloadViewAtPlaybackPosition()
+      } else {
+        await this.reloadView()
       }
-      await this.reloadView({ preserveTitle: sameVideo })
       return true
     },
 
@@ -6681,11 +6873,7 @@ export default defineComponent({
       const playbackEngineSwitchGeneration = this.playbackEngineSwitchGeneration
       this.setPlayerReloadState(this.$refs.player?.getSabrReloadState())
       this.initializeVideoQuality()
-
-      const timestamp = this.getTimestamp()
-      if (timestamp > 0) {
-        this.oneTimeTimestamp = timestamp
-      }
+      this.keepPlaybackPositionForNextPlayer()
 
       if (this.$refs.player) {
         await this.destroyPlayer()
@@ -6744,6 +6932,10 @@ export default defineComponent({
       if (this.isLoading) {
         return
       }
+
+      // The video won't play, so its held requests needn't wait for it. Before
+      // loading starts, a reload's preparation gets errors of the outgoing player.
+      if (this.preparingVideoLoadGeneration === null) this.playbackStartGate?.open()
 
       const { Code } = shaka.util.Error
       const errorLabel = `[PLAYER_ERROR: ${error.code === Code.BAD_HTTP_STATUS ? error.data[1] : error.code}]`
@@ -7014,6 +7206,7 @@ export default defineComponent({
         this.playbackEngineFallbackAttemptedForCurrentVideo = true
         this.playbackEngineFallbackTarget = 'built-in'
         console.warn(`Switching stream extraction to built-in for ${videoId} after ${reason}`)
+        this.keepPlaybackPositionForNextPlayer()
 
         if (this.$refs.player) {
           await this.destroyPlayer()
@@ -7054,6 +7247,7 @@ export default defineComponent({
       this.playbackEngineFallbackAttemptedForCurrentVideo = true
       this.playbackEngineFallbackTarget = 'yt-dlp'
       console.warn(`Switching stream extraction to yt-dlp for ${videoId} after ${reason}`)
+      this.keepPlaybackPositionForNextPlayer()
 
       if (this.$refs.player) {
         await this.destroyPlayer()
@@ -7695,7 +7889,8 @@ export default defineComponent({
       }
       const player = this.$refs.player
 
-      if (!this.isLoading && player?.hasLoaded) {
+      // A player whose stream failed to load reports the position it was loading from
+      if (!this.isLoading && player) {
         return player.getCurrentTime()
       }
 
@@ -7704,6 +7899,14 @@ export default defineComponent({
 
     getTimestamp: function () {
       return Math.floor(this.getWatchedProgress())
+    },
+
+    /** The player that replaces the current one starts where it is, also without saved progress */
+    keepPlaybackPositionForNextPlayer: function () {
+      const timestamp = this.getTimestamp()
+      if (timestamp > 0) {
+        this.oneTimeTimestamp = timestamp
+      }
     },
 
     getPlaylistState: function () {
@@ -8030,10 +8233,6 @@ export default defineComponent({
         this.showStreamRecoveryNotice(this.t('Video.Player.Stream Recovery.Legacy Fallback', { error: '[PLAYER_ERROR: SABR_RELOAD]' }))
         this.enableLegacyFormat()
       } else {
-        const timestamp = this.getTimestamp()
-        if (timestamp > 0) {
-          this.oneTimeTimestamp = timestamp
-        }
         this.setPlayerReloadState(payload)
         let fallbackStarted = false
         try {
@@ -8077,13 +8276,18 @@ export default defineComponent({
         ? { videoId: this.videoId, context: payload.reloadPlaybackContext }
         : null
       this.setPlayerReloadState(payload)
-      this.preserveTitleOnNextReload = true
       if (failure) {
         this.showStreamRecoveryNotice(message)
       } else {
         this.showTabToast({ message, icon: ['fas', 'arrows-rotate'] })
       }
 
+      await this.reloadViewAtPlaybackPosition()
+    },
+
+    /** Reloads the current video where it is playing, also without saved progress */
+    async reloadViewAtPlaybackPosition() {
+      this.preserveTitleOnNextReload = true
       const timestamp = this.getTimestamp()
       if (timestamp > 0) {
         // Reload at the middle should restart at current timestamp

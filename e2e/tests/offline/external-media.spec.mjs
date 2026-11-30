@@ -3,11 +3,12 @@ import { createServer } from 'node:http'
 import path from 'node:path'
 
 import { defaultThemeClass, choosePickerPaths, dropInlineHandlerViolations, expect, goTo, repoRoot, sel, setWindowSize, test } from '../../helpers/app.mjs'
-import { activeTab, openMockedVideo, waitForPlayback, openPlayerOptions, seekAsViewer } from '../../helpers/player.mjs'
+import { activeTab, openMockedVideo, waitForPlayback, openPlayerOptions, revealScrollMiniControls, seekAsViewer } from '../../helpers/player.mjs'
 import { mockPlayableWatchPage } from '../../helpers/watch.mjs'
 import { DEMO_MEDIA_PATH, DEMO_MEDIA_URL, routeDemoMedia } from '../../helpers/media.mjs'
 import { expectImagesLoaded, fulfillVisualFixture } from '../../helpers/visual-fixtures.mjs'
 import { DBActions, IpcChannels } from '../../../src/constants.js'
+import { mapExternalPlaybackMetadata } from '../../../src/ytDlpMetadata.js'
 import {
   externalHistoryEntry as savedExternalEntry,
   externalResumePosition as savedExternalPosition,
@@ -668,6 +669,7 @@ test('external media keeps playing in the mini player while browsing and returni
   await expect(player).toHaveClass(/scrollMiniPlayer/)
   const time = await video.evaluate(element => element.currentTime)
   await expect.poll(() => video.evaluate(element => element.currentTime)).toBeGreaterThan(time)
+  await revealScrollMiniControls(page, player)
   await player.locator('.scrollMiniScrollTop').click()
   await expect(page).toHaveURL(/#\/external-media\?/)
   await expect(player).not.toHaveClass(/scrollMiniPlayer/)
@@ -810,14 +812,10 @@ for (const withChat of [false, true]) {
       await page.evaluate(async () => {
         const store = window.$store
         await store.dispatch('updateBaseTheme', 'system')
-        await store.dispatch('updateSystemDarkTheme', 'dark')
-        await store.dispatch('updateSystemLightTheme', 'light')
-        await store.dispatch('updateMainColor', 'Red')
-        await store.dispatch('updateSecColor', 'Blue')
       })
       for (const theme of ['dark', 'light']) {
         await page.emulateMedia({ colorScheme: theme })
-        await expect(page.locator('body')).toHaveClass(new RegExp(`\\b${theme}\\b`))
+        await expect(page.locator('body')).toHaveClass(defaultThemeClass(theme))
         // The current chapter is a filled row, so check one that is not current.
         await expect.poll(() => panel.locator('.chapter:not(.current) .chapterSeek').first().evaluate(element =>
           getComputedStyle(element).color === getComputedStyle(document.body).color)).toBe(true)
@@ -1142,6 +1140,66 @@ test('adds a web URL from Downloads and passes it to yt-dlp', async ({ app, page
   await expect(page.getByRole('dialog', { name: 'Add download' }).getByRole('textbox', { name: 'URL' })).toBeEmpty()
 })
 
+test('opens the template menu from the Download button on external media pages', async ({ app, page }) => {
+  test.skip(process.platform === 'win32', 'The fake yt-dlp executable uses a POSIX shell')
+  const mediaUrl = 'https://vimeo.com/123456789'
+  const executable = path.join(app.userDataDir, 'external-watch-download-yt-dlp.sh')
+  const argsFile = path.join(app.userDataDir, 'external-watch-download-args.txt')
+  const response = JSON.stringify({
+    title: 'External download video',
+    webpage_url: mediaUrl,
+    duration: 30,
+    formats: [{
+      format_id: 'webm-360',
+      url: DEMO_MEDIA_URL,
+      protocol: 'https',
+      ext: 'webm',
+      vcodec: 'vp9',
+      acodec: 'opus',
+      width: 640,
+      height: 360,
+      tbr: 200
+    }]
+  })
+  await writeFile(executable, [
+    '#!/bin/sh',
+    'if [ "$1" = "--version" ]; then printf "%s\\n" "2026.09.01"; exit; fi',
+    'for arg in "$@"; do',
+    `  if [ "$arg" = "--ignore-no-formats-error" ]; then printf '%s\\n' '${response}'; exit; fi`,
+    'done',
+    `printf '%s\\n' "$@" > '${argsFile}'`
+  ].join('\n'))
+  await chmod(executable, 0o755)
+  await routeDemoMedia(page)
+  await choosePickerPaths(app, page, { ytDlpPath: executable, ytDlpDownloadFolderPath: app.userDataDir })
+  await page.evaluate(async () => {
+    const store = window.$store
+    await store.dispatch('updateYtDlpSource', 'system')
+    await store.dispatch('updateYtDlpFfmpegSource', 'system')
+  })
+
+  await openLiveStream(page, mediaUrl)
+  const downloadButton = page.locator(`${activeTab} .videoOptions`).getByRole('button', { name: 'Download Video', exact: true })
+  await expect(downloadButton).toBeVisible()
+
+  await downloadButton.click()
+  const menu = page.locator('.contextMenu')
+  await expect(menu).toBeVisible()
+  await expect(page.locator('.downloadPromptCard')).toHaveCount(0)
+
+  await menu.getByRole('menuitem', { name: 'Customize…', exact: true }).click()
+  const prompt = page.locator('.downloadPromptCard')
+  await expect(prompt).toBeVisible()
+  await prompt.getByRole('button', { name: 'Cancel', exact: true }).click()
+  await expect(prompt).toHaveCount(0)
+
+  await downloadButton.click()
+  await expect(menu).toBeVisible()
+  await menu.getByRole('menuitem', { name: 'Video - 720p', exact: true }).click()
+  await expect(prompt).toHaveCount(0)
+  await expect.poll(() => readFile(argsFile, 'utf8').catch(() => '')).toContain(mediaUrl)
+})
+
 test('offers in-app playback for YouTube URL downloads only', async ({ page }) => {
   await page.evaluate(() => {
     const store = window.$store
@@ -1443,6 +1501,110 @@ https://vod.example.test/720p60/segment-unmuted.mp4
   await expect(player.locator('.shaka-player-ui-thumbnail-image-container')).toBeVisible()
   await expectImagesLoaded(player.locator('.shaka-player-ui-thumbnail-image'))
   await expect(player.locator('.shaka-player-ui-thumbnail-image')).toHaveAttribute('src', storyboardUrl)
+})
+
+/**
+ * Serves a Twitch VOD of 4-second MPEG-TS segments from the media fixtures.
+ * Like Twitch's, it has more than one quality, which lets Shaka recover from
+ * media errors by itself.
+ * @param {string[]} segments the fixture of each segment
+ */
+async function mockTwitchTsVod(app, page, segments) {
+  const masterUrl = 'https://vod.example.test/master.m3u8'
+  const master = `#EXTM3U
+#EXT-X-STREAM-INF:BANDWIDTH=2000000,RESOLUTION=64x36,CODECS="avc1.42c00a,mp4a.40.2"
+chunked/index-dvr.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=1000000,RESOLUTION=64x36,CODECS="avc1.42c00a,mp4a.40.2"
+360p30/index-dvr.m3u8
+`
+  const playlist = `#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:4
+#EXT-X-MEDIA-SEQUENCE:0
+#EXT-X-PLAYLIST-TYPE:VOD
+${segments.map((name, index) => `${index > 0 ? '#EXT-X-DISCONTINUITY\n' : ''}#EXTINF:4.000,\n${index}.ts`).join('\n')}
+#EXT-X-ENDLIST
+`
+  const fixtures = await Promise.all(segments.map(name => readFile(path.join(repoRoot, `e2e/fixtures/media/${name}.mpegts`))))
+  await page.route('https://vod.example.test/**', route => {
+    const url = route.request().url()
+    const headers = { 'Access-Control-Allow-Origin': '*' }
+    if (url.endsWith('.m3u8')) {
+      return route.fulfill({ contentType: 'application/vnd.apple.mpegurl', headers, body: url === masterUrl ? master : playlist })
+    }
+    return route.fulfill({ contentType: 'video/mp2t', headers, body: fixtures[parseInt(url.split('/').pop())] })
+  })
+  await app.electronApp.evaluate(({ ipcMain }, info) => {
+    ipcMain.removeHandler('yt-dlp-get-playback-info')
+    // A test can fail the extraction with an error message
+    ipcMain.handle('yt-dlp-get-playback-info', () => globalThis.extractionError ? { error: globalThis.extractionError } : info)
+  }, {
+    title: 'A Twitch broadcast',
+    isLive: false,
+    liveStatus: 'was_live',
+    hlsManifestUrl: masterUrl,
+    formats: [],
+    duration: segments.length * 4,
+    storyboardVtt: null,
+    captions: [],
+    captionTranslations: [],
+    externalMetadata: mapExternalPlaybackMetadata({})
+  })
+}
+
+test('Twitch VOD plays on past an audio frame that the decoder rejects', async ({ app, page }) => {
+  // The corrupt frame is 2 seconds into the second segment
+  await mockTwitchTsVod(app, page, ['hls-audio-video', 'hls-corrupt-audio-frame', 'hls-audio-video'])
+  await page.locator(sel.searchInput).fill('https://www.twitch.tv/videos/123456789')
+  await page.locator(sel.searchInput).press('Enter')
+  const video = await waitForPlayback(page)
+  await expect.poll(async () => {
+    const diagnostic = page.locator(`${activeTab} .externalMediaDiagnostic`)
+    if (await diagnostic.count()) return await diagnostic.textContent()
+    return await video.evaluate(element => element.ended || (element.currentTime > 7 && !element.paused) ? 'past the frame' : 'pending')
+  }, { timeout: 20_000 }).toBe('past the frame')
+})
+
+test('external media reports undecodable audio and retries from where it failed', async ({ app, page }) => {
+  // Without the history, so that the retry can't resume at a saved position
+  await page.evaluate(() => window.$store.dispatch('updateRememberHistory', false))
+  // Every audio frame from 4 to 20 seconds is corrupt, more than restarting
+  // further and further past the rejected frames skips
+  await mockTwitchTsVod(app, page, ['hls-audio-video', 'hls-corrupt-audio', 'hls-corrupt-audio', 'hls-corrupt-audio', 'hls-corrupt-audio', 'hls-audio-video'])
+  await page.locator(sel.searchInput).fill('https://www.twitch.tv/videos/123456789')
+  await page.locator(sel.searchInput).press('Enter')
+  // A seek consumes the timestamp link, of which there is none
+  await (await waitForPlayback(page)).evaluate(seekAsViewer, 1)
+  const error = page.locator(`${activeTab} .externalMediaError`)
+  await expect(error).toBeVisible({ timeout: 30_000 })
+  // A retry whose extraction fails keeps the position for the next one
+  await app.electronApp.evaluate(() => { globalThis.extractionError = 'The network connection was lost' })
+  await error.getByRole('button', { name: 'Retry', exact: true }).click()
+  await expect(page.locator(`${activeTab} .externalMediaDiagnostic`)).toHaveText('The network connection was lost')
+  await app.electronApp.evaluate(() => { globalThis.extractionError = null })
+  await error.getByRole('button', { name: 'Retry', exact: true }).click()
+  // The last restart was at 19 seconds, which leaves a second of corrupt frames
+  const video = await waitForPlayback(page)
+  await expect.poll(() => video.evaluate(element => element.currentTime > 20.5 && !element.paused), { timeout: 20_000 }).toBe(true)
+})
+
+test('external media retries a stream that failed to load from its saved position', async ({ app, page }) => {
+  const mediaUrl = 'https://www.twitch.tv/videos/123456789'
+  await mockTwitchTsVod(app, page, ['hls-audio-video', 'hls-audio-video', 'hls-audio-video', 'hls-audio-video', 'hls-audio-video'])
+  let playlistAvailable = false
+  await page.route('https://vod.example.test/*/index-dvr.m3u8', route => playlistAvailable
+    ? route.fallback()
+    : route.fulfill({ status: 500, headers: { 'Access-Control-Allow-Origin': '*' } }))
+  await saveExternalHistoryEntry(page, mediaUrl, { lengthSeconds: 20, watchProgress: 9 })
+  await page.locator(sel.searchInput).fill(mediaUrl)
+  await page.locator(sel.searchInput).press('Enter')
+  const error = page.locator(`${activeTab} .externalMediaError`)
+  await expect(error).toBeVisible({ timeout: 30_000 })
+  // The media element reported 0 before it had a position
+  playlistAvailable = true
+  await error.getByRole('button', { name: 'Retry', exact: true }).click()
+  const video = await waitForPlayback(page)
+  expect(await video.evaluate(element => element.currentTime)).toBeGreaterThanOrEqual(9)
 })
 
 test('Twitch livestream omits playback speed from player options', async ({ app, page }) => {

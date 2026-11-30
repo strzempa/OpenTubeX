@@ -23,7 +23,10 @@
           {{ t('Settings.Download Settings.Automatic Downloads New Only') }}
         </p>
       </div>
-      <div class="automaticDownloadRequirements">
+      <div
+        v-if="mediaDownloadsEnabled"
+        class="automaticDownloadRequirements"
+      >
         <FtSelect
           v-if="isAndroid"
           multiple
@@ -51,7 +54,7 @@
       <FtInput
         input-type="search"
         :label="t('Settings.Channel Settings.Search Channels')"
-        :icon="['fas', 'search']"
+        :icon="['fas', 'magnifying-glass']"
         :placeholder="t('Form Inputs.Search Text Hint')"
         :show-action-button="false"
         :value="searchQuery"
@@ -111,8 +114,12 @@
               v-if="rules[channel.id] !== undefined"
               class="channelRuleOptions"
             >
-              <div class="templateAndTypes">
+              <div
+                class="templateAndTypes"
+                :class="{ withoutTemplate: !mediaDownloadsEnabled }"
+              >
                 <FtSelect
+                  v-if="mediaDownloadsEnabled"
                   class="templateSelect"
                   :placeholder="t('Downloads.Template')"
                   :value="ruleFor(channel.id).template"
@@ -140,6 +147,13 @@
                   @change="value => updateRule(channel.id, 'includeLivestreams', value)"
                 />
               </div>
+              <FtToggleSwitch
+                v-if="thumbnailSavingEnabled"
+                :label="t('Settings.Download Settings.Automatic Downloads Save Thumbnails')"
+                :compact="true"
+                :default-value="ruleFor(channel.id).saveThumbnail"
+                @change="value => updateSaveThumbnail(channel.id, value)"
+              />
               <div class="filterGrid">
                 <FtInput
                   input-type="number"
@@ -166,6 +180,7 @@
                   @input="value => updateNumber(channel.id, 'maxDurationSeconds', value)"
                 />
                 <FtInput
+                  v-if="downloadsMedia(channel.id)"
                   input-type="number"
                   min="1"
                   :icon="['fas', 'file-lines']"
@@ -178,6 +193,7 @@
                   @input="value => updateNumber(channel.id, 'minFileSizeMb', value)"
                 />
                 <FtInput
+                  v-if="downloadsMedia(channel.id)"
                   input-type="number"
                   min="1"
                   :icon="['fas', 'file-lines']"
@@ -268,14 +284,20 @@ import FtToggleSwitch from '../../FtToggleSwitch/FtToggleSwitch.vue'
 import store from '../../../store/index'
 import {
   DEFAULT_AUTOMATIC_DOWNLOAD_RULE,
+  NO_MEDIA_TEMPLATE,
   normalizeAutomaticDownloadRule,
   parseAutomaticDownloadRules
 } from '../../../helpers/automaticDownloadRules'
 import { DEFAULT_DOWNLOAD_TEMPLATES } from '../../../helpers/downloadTemplates'
+import { supportsThumbnailFolder } from '../../../helpers/thumbnailSaving'
+import { supportsYtDlp } from '../../../helpers/ytDlpCapabilities'
 import { clampOverlayScrollTop } from '../../../helpers/overlayScrollbars'
 import { useListPagination } from '../../../composables/useListPagination'
 
 const { locale, t } = useI18n()
+// Rules can save thumbnails without downloading media, and the other way around.
+const mediaDownloadsEnabled = computed(() => supportsYtDlp && store.getters.getEnableDownloads)
+const thumbnailSavingEnabled = computed(() => supportsThumbnailFolder && store.getters.getEnableThumbnailSaving)
 // Electron cannot detect metered connections; Android exposes both states.
 const isAndroid = process.env.IS_CAPACITOR && !process.env.IS_IOS
 /** @type {import('vue').ComputedRef<string[]>} */
@@ -369,15 +391,24 @@ const customTemplates = computed(() => {
 })
 const templateNames = computed(() => [
   ...DEFAULT_DOWNLOAD_TEMPLATES.map(template => template.label(t)),
-  ...customTemplates.value.map(template => template.name)
+  ...customTemplates.value.map(template => template.name),
+  t('Settings.Download Settings.No Media Download')
 ])
 const templateValues = computed(() => [
   ...DEFAULT_DOWNLOAD_TEMPLATES.map(template => template.value),
-  ...customTemplates.value.map(template => `template:${template.name}`)
+  ...customTemplates.value.map(template => `template:${template.name}`),
+  NO_MEDIA_TEMPLATE
 ])
 
 function ruleFor(channelId) {
   return normalizeAutomaticDownloadRule(rules.value[channelId])
+}
+
+/**
+ * @param {string} channelId
+ */
+function downloadsMedia(channelId) {
+  return mediaDownloadsEnabled.value && ruleFor(channelId).template !== NO_MEDIA_TEMPLATE
 }
 
 function saveRules(updateRules) {
@@ -403,6 +434,10 @@ function setChannelEnabled(channelId, enabled) {
 }
 
 function updateRule(channelId, key, value) {
+  updateRuleFields(channelId, { [key]: value })
+}
+
+function updateRuleFields(channelId, changes) {
   saveRules(currentRules => {
     // A field edit must not re-enable a rule removed by another writer.
     if (currentRules[channelId] === undefined) return currentRules
@@ -410,10 +445,20 @@ function updateRule(channelId, key, value) {
       ...currentRules,
       [channelId]: {
         ...normalizeAutomaticDownloadRule(currentRules[channelId]),
-        [key]: value
+        ...changes
       }
     }
   })
+}
+
+/**
+ * Thumbnails are saved for uploads published from now on, like media from
+ * when the rule was enabled.
+ * @param {string} channelId
+ * @param {boolean} value
+ */
+function updateSaveThumbnail(channelId, value) {
+  updateRuleFields(channelId, value ? { saveThumbnail: true, saveThumbnailEnabledAt: Date.now() } : { saveThumbnail: false })
 }
 
 function updateNumber(channelId, key, value) {
@@ -542,6 +587,10 @@ function displayNumber(value) {
 .templateAndTypes {
   align-items: center;
   grid-template-columns: minmax(260px, 500px) repeat(3, minmax(0, max-content));
+}
+
+.templateAndTypes.withoutTemplate {
+  grid-template-columns: repeat(3, minmax(0, max-content));
 }
 
 .templateSelect {

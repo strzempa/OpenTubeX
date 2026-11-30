@@ -1,3 +1,5 @@
+import { getFullscreenLayer } from './fullscreenLayer'
+
 export const supportsAnchorPositioning = CSS.supports('position-anchor', '--popup')
 
 /**
@@ -34,7 +36,7 @@ function measureAnchorBox(anchor) {
   const probe = document.createElement('div')
   probe.style.cssText = 'position: fixed; left: anchor(left); top: anchor(top); visibility: hidden'
   probe.style.positionAnchor = anchor
-  ;(document.fullscreenElement ?? document.body).append(probe)
+  ;(getFullscreenLayer() ?? document.body).append(probe)
   const rect = probe.getBoundingClientRect()
   probe.remove()
   return rect
@@ -97,6 +99,29 @@ export function getAnchoredPosition(anchor, triggerRect, left, top, limits, plac
           positionTryFallbacks: placement.above ? '--anchored-popup-below' : '--anchored-popup-above'
         }
       : {})
+  }
+}
+
+/**
+ * The translate that moves an anchored popup inside the viewport limits from
+ * getAnchoredPosition, which useAnchoredViewportBounds applies.
+ * @param {HTMLElement} popup
+ * @returns {{x: number, y: number}|null} null without limits
+ */
+export function getAnchoredViewportCorrection(popup) {
+  const minLeft = Number.parseFloat(popup.style.getPropertyValue('--anchor-min-left'))
+  const maxLeft = Number.parseFloat(popup.style.getPropertyValue('--anchor-max-left'))
+  const minTop = Number.parseFloat(popup.style.getPropertyValue('--anchor-min-top'))
+  const maxTop = Number.parseFloat(popup.style.getPropertyValue('--anchor-max-top'))
+  if (![minLeft, maxLeft, minTop, maxTop].every(Number.isFinite)) return null
+
+  const [tx = 0, ty = 0] = popup.style.translate.split(' ').map(Number.parseFloat)
+  const rect = getUntransformedRect(popup)
+  const left = rect.left - (tx || 0)
+  const top = rect.top - (ty || 0)
+  return {
+    x: Math.max(minLeft, Math.min(left, maxLeft)) - left,
+    y: Math.max(minTop, Math.min(top, maxTop)) - top
   }
 }
 

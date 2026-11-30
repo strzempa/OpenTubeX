@@ -1,4 +1,5 @@
 import { clampOverlayScrollLeft } from '../../../helpers/overlayScrollbars'
+import { isRendered } from '../../../helpers/rendered'
 
 /**
  * OpenTubeX's control bar decoration and adaptive layout: groups the volume and time controls,
@@ -123,8 +124,11 @@ export function useAdaptiveControlPanelLayout({
 
     // Pill ends must follow the visible controls, including buttons hidden
     // by the adaptive layout rather than by Shaka's own visibility class.
-    for (const button of controlPanel.querySelectorAll(':scope > .shaka-spacer ~ button')) {
-      button.toggleAttribute('data-ft-control-hidden', window.getComputedStyle(button).display === 'none')
+    // Batch style reads before attribute writes to avoid forced recalcs per button.
+    const hiddenButtons = [...controlPanel.querySelectorAll(':scope > .shaka-spacer ~ button')]
+      .map(button => [button, window.getComputedStyle(button).display === 'none'])
+    for (const [button, hidden] of hiddenButtons) {
+      button.toggleAttribute('data-ft-control-hidden', hidden)
     }
 
     updateRightControlGlass(controlPanel)
@@ -173,15 +177,17 @@ export function useAdaptiveControlPanelLayout({
     if (rightGlass instanceof HTMLElement) {
       const rightButtons = [...controlPanel.querySelectorAll(':scope > .shaka-spacer ~ button:not(.shaka-hidden)')]
         .filter(button => button.getClientRects().length > 0)
-      rightGlass.hidden = rightButtons.length === 0
 
       if (rightButtons.length > 0) {
         const panelBounds = controlPanel.getBoundingClientRect()
         const firstBounds = rightButtons[0].getBoundingClientRect()
         const lastBounds = rightButtons[rightButtons.length - 1].getBoundingClientRect()
         const scale = controlPanel.clientWidth > 0 ? panelBounds.width / controlPanel.clientWidth : 1
+        rightGlass.hidden = false
         rightGlass.style.left = `${(firstBounds.left - panelBounds.left) / scale}px`
         rightGlass.style.width = `${(lastBounds.right - firstBounds.left) / scale}px`
+      } else {
+        rightGlass.hidden = true
       }
     }
   }
@@ -191,8 +197,8 @@ export function useAdaptiveControlPanelLayout({
    * @param {boolean} [panelResized] whether only the panel's own size changed
    */
   function scheduleControlPanelLayout(controlPanel, panelResized = false) {
-    // Background tabs remain mounted but are hidden with display:none. Do not
-    // let their zero-size control bars enter a resize/mutation feedback loop.
+    // Background tabs remain mounted but hidden. Do not let their control bars
+    // enter a resize/mutation feedback loop or lay out the hidden tab.
     // The active-tab watcher schedules a fresh measurement when presented.
     if (!isActiveTab.value || scrollMiniPlayerActive.value || scrollMiniPlayerAnimating.value || scrollMiniPlayerDragStyle.value) {
       return
@@ -208,6 +214,14 @@ export function useAdaptiveControlPanelLayout({
 
     controlPanelLayoutFrame = requestAnimationFrame(() => {
       controlPanelLayoutFrame = null
+      // Native picture-in-picture hides the controls. Measuring a copy of the
+      // hidden panel would only force style recalculations while the window
+      // enters picture-in-picture; showing the panel again resizes it, which
+      // measures then.
+      if (controlPanel.getClientRects().length === 0) {
+        controlPanelMeasurementPending = true
+        return
+      }
       if (!scrollMiniPlayerActive.value && !scrollMiniPlayerAnimating.value && !scrollMiniPlayerDragStyle.value) {
         const measure = controlPanelMeasurementPending
         controlPanelMeasurementPending = false
@@ -323,7 +337,9 @@ export function useAdaptiveControlPanelLayout({
       }
       // Button visibility and volume/preset sizes can move the right controls
       // without resizing the panel. Keep their glass aligned with the buttons.
-      updateRightControlGlass(controlPanel)
+      if (isActiveTab.value && isRendered(controlPanel)) {
+        updateRightControlGlass(controlPanel)
+      }
     })
     controlPanelResizeObserver.observe(controlPanel)
     for (const control of controlPanel.querySelectorAll(':scope > button, :scope > .ft-volume-control-group, :scope > .ft-quick-playback-rate-bar')) {
@@ -340,6 +356,14 @@ export function useAdaptiveControlPanelLayout({
         const target = mutation.target
         if (target === controlPanel || target instanceof SVGElement ||
           (mutation.type !== 'attributes' && timeDisplayGroup?.contains(target))) {
+          return false
+        }
+        // A control that Shaka hides before and after a change takes no space,
+        // such as the SponsorBlock highlight button while the video has no
+        // highlight, whose label still collapses and changes its shortcut.
+        // A control that shows or hides changes its own class in the same batch.
+        const hidden = (target instanceof Element ? target : target.parentElement)?.closest('.shaka-hidden')
+        if (hidden && (hidden !== target || mutation.oldValue?.split(/\s+/).includes('shaka-hidden'))) {
           return false
         }
         // Shaka replaces icon paths and reapplies classes on media events.

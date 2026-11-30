@@ -69,7 +69,7 @@
             :title="$t('Chapters.Copy Timestamp Link', { timestamp: chapter.timestamp })"
             @click="copyTimestamp(index)"
           >
-            <FtIcon :icon="['fas', 'share-alt']" />
+            <FtIcon :icon="['fas', 'share-nodes']" />
           </button>
         </div>
       </div>
@@ -100,6 +100,9 @@ import { ObserveVisibility as vObserveVisibility } from 'vue-observe-visibility'
 
 import { getCenteredChapterScrollTop } from './chapterScroll'
 import { clampOverlayScrollTop } from '../../helpers/overlayScrollbars'
+import { useTabContext } from '../../tabs/TabContext'
+import { isRendered } from '../../helpers/rendered'
+import { isReducedMotionEnabled } from '../../helpers/reducedMotion'
 
 const props = defineProps({
   chapters: {
@@ -133,6 +136,7 @@ defineExpose({ chaptersWrapper })
 
 const chaptersContent = useTemplateRef('chaptersContent')
 let scrollFrame = null
+let hasAlignedCurrentChapter = false
 // Scrolling the list by hand stops it from following playback until the
 // sync button, a chapter click, or reopening the list brings it back.
 const followCurrentChapter = ref(true)
@@ -182,9 +186,10 @@ function scheduleScrollClamp() {
   if (scrollFrame !== null) return
   scrollFrame = requestAnimationFrame(() => {
     scrollFrame = null
-    // A hidden tab has no layout and so no scroll range to judge; the
-    // observer runs again once the list is shown.
-    if (chaptersWrapper.value?.clientHeight > 0 && chaptersContent.value) {
+    // A hidden list has no scroll range to judge. A background tab keeps its
+    // layout without rendering it, and measuring it would lay out the hidden
+    // tab, so the list catches up once the tab shows again.
+    if (chaptersWrapper.value && isRendered(chaptersWrapper.value) && chaptersWrapper.value.clientHeight > 0 && chaptersContent.value) {
       clampOverlayScrollTop(chaptersWrapper.value, chaptersContent.value)
       // Nothing is left to scroll away from, so there is nothing to sync back to.
       if (!canScroll()) followCurrentChapter.value = true
@@ -192,6 +197,11 @@ function scheduleScrollClamp() {
     }
   })
 }
+
+const { isTabPresented } = useTabContext()
+watch(() => isTabPresented?.value, presented => {
+  if (presented) scheduleScrollClamp()
+})
 
 onMounted(() => {
   resizeObserver.observe(chaptersWrapper.value)
@@ -320,8 +330,9 @@ function scrollToCurrentChapter(remainingAttempts = 5) {
   const container = chaptersWrapper.value
   const currentItem = chaptersContent.value?.children[currentIndex.value]
 
-  // Deferred and retried calls run a frame later; a manual scroll in between wins.
-  if (!followCurrentChapter.value || !container || !currentItem) {
+  // Deferred and retried calls run a frame later; a manual scroll in between
+  // wins. A background tab catches up once it shows again.
+  if (!followCurrentChapter.value || !container || !currentItem || !isRendered(container)) {
     return
   }
 
@@ -353,9 +364,16 @@ function scrollToCurrentChapter(remainingAttempts = 5) {
   // Stopping short of it lets the next touch swipe latch onto the list
   // instead of chaining to the page, so let the browser clamp to its end.
   if (top >= maxScrollTop) top = container.scrollHeight
-  // Writing scrollTop here would stop a composited smooth scroll that's still
-  // running, and with it the new one.
-  container.scrollTo({ top, behavior: 'smooth' })
+  // Opening mid-video jumps straight to the active chapter so rows do not
+  // animate while the panel itself enters; later chapter changes scroll smoothly.
+  if (!hasAlignedCurrentChapter || isReducedMotionEnabled()) {
+    hasAlignedCurrentChapter = true
+    container.scrollTop = top
+  } else {
+    // Writing scrollTop here would stop a composited smooth scroll that's still
+    // running, and with it the new one.
+    container.scrollTo({ top, behavior: 'smooth' })
+  }
 }
 
 </script>

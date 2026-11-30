@@ -1,6 +1,6 @@
-import { test, expect, expectScrollAtRenderedEnd, goToSettingsSection, sel, setWindowSize } from '../../helpers/app.mjs'
+import { test, expect, expectScrollAtRenderedEnd, goToSettingsSection, sel, setWindowSize, defaultThemeClass } from '../../helpers/app.mjs'
 
-for (const baseTheme of ['dark']) {
+for (const baseTheme of ['openTubeXDark']) {
   test.describe(`outlined selects in ${baseTheme}`, () => {
     test.use({ seed: { settings: { currentLocale: 'en-US', baseTheme, rememberHistory: true, enableWatchStats: true } } })
 
@@ -47,6 +47,7 @@ test.describe('select indicators', { tag: '@scale' }, () => {
         syncServerEnabled: true,
         syncServerAutoSync: false,
         syncServerSyncSettings: true,
+        syncServerPrivacyMode: 'enhanced',
         syncServerToken: 'e2e-select-indicators',
         enableScreenshot: true,
         screenshotMode: 'clipboard',
@@ -56,7 +57,7 @@ test.describe('select indicators', { tag: '@scale' }, () => {
     }
   })
 
-  test('places sync and reset after selects with and without tooltips', async ({ app, page, uiScale }, testInfo) => {
+  test('places sync and reset beside selects with and without tooltips', async ({ app, page, uiScale }, testInfo) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     for (const width of [1200, 400]) {
       // Keep the CSS viewport width independent of the UI scale.
@@ -78,10 +79,10 @@ test.describe('select indicators', { tag: '@scale' }, () => {
             const field = element.querySelector('.select-text').getBoundingClientRect()
             const icons = element.querySelector('.selectIndicators').getBoundingClientRect()
             const viewport = element.closest('.settingsContent').getBoundingClientRect()
-            const bounds = element.getBoundingClientRect()
-            const rtl = getComputedStyle(element).direction === 'rtl'
+            // Beside a settings row's text, the icons come before the select.
+            const bounds = (element.closest('.settingsRow') ?? element).getBoundingClientRect()
             return {
-              gap: rtl ? field.left - icons.right : icons.left - field.right,
+              gap: Math.max(icons.left - field.right, field.left - icons.right),
               centers: Math.abs(field.top + field.height / 2 - icons.top - icons.height / 2),
               overflow: Math.max(viewport.left - icons.left, icons.right - viewport.right),
               rootOverflow: Math.max(bounds.left - icons.left, icons.right - bounds.right)
@@ -113,7 +114,7 @@ test.describe('select indicators', { tag: '@scale' }, () => {
 })
 
 test.describe('modal control regressions', () => {
-  test.use({ seed: { settings: { currentLocale: 'en-US', baseTheme: 'dark' } } })
+  test.use({ seed: { settings: { currentLocale: 'en-US', baseTheme: 'openTubeXDark' } } })
 
   test('organizer combines group appearance controls', { tag: '@scale' }, async ({ app, page, uiScale }, testInfo) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -185,7 +186,7 @@ test.describe('modal control regressions', () => {
 
 for (const width of [360, 400, 680, 760, 1000, 1200]) {
   test.describe(`settings window at ${width}px`, { tag: '@scale' }, () => {
-    test.use({ seed: async ({ uiScale }, use) => use({ settings: { currentLocale: 'en-US', baseTheme: uiScale === 100 ? 'dark' : 'light', bounds: { x: 0, y: 0, width: 1400, height: 1000, maximized: false } } }) })
+    test.use({ seed: async ({ uiScale }, use) => use({ settings: { currentLocale: 'en-US', baseTheme: uiScale === 100 ? 'openTubeXDark' : 'openTubeXLight', bounds: { x: 0, y: 0, width: 1400, height: 1000, maximized: false } } }) })
 
     test('keeps subscription controls inside a resized desktop settings window', async ({ page, uiScale }, testInfo) => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -220,7 +221,7 @@ for (const width of [360, 400, 680, 760, 1000, 1200]) {
 }
 
 test.describe('paired switch alignment', { tag: '@scale' }, () => {
-  test.use({ seed: async ({ uiScale }, use) => use({ settings: { currentLocale: 'en-US', baseTheme: uiScale === 100 ? 'dark' : 'light', bounds: { x: 0, y: 0, width: 1600, height: 1000, maximized: false } } }) })
+  test.use({ seed: async ({ uiScale }, use) => use({ settings: { currentLocale: 'en-US', baseTheme: uiScale === 100 ? 'openTubeXDark' : 'openTubeXLight', bounds: { x: 0, y: 0, width: 1600, height: 1000, maximized: false } } }) })
 
   test('centers switches within changed markers and spaces caption rows evenly', async ({ app, page }, testInfo) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -290,10 +291,6 @@ for (const { name, theme, width, height, scale, rtl } of [
       seed: {
         settings: {
           baseTheme: 'system',
-          systemDarkTheme: 'dark',
-          systemLightTheme: 'light',
-          mainColor: 'Red',
-          secColor: 'Blue',
           rememberHistory: false,
           saveVideoHistoryWithLastViewedPlaylist: false,
           bounds: { x: 0, y: 0, width, height, maximized: false }
@@ -303,7 +300,7 @@ for (const { name, theme, width, height, scale, rtl } of [
 
     test('Material switches keep labels, keyboard interaction and disabled states', async ({ page }, testInfo) => {
       await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: theme })
-      await expect(page.locator('body')).toHaveClass(new RegExp(theme))
+      await expect(page.locator('body')).toHaveClass(defaultThemeClass(theme))
       if (rtl) await page.evaluate(() => { document.body.dir = 'rtl' })
       const section = await goToSettingsSection(page, 'privacy')
       const control = section.locator('[data-setting-key="rememberHistory"]')
@@ -318,21 +315,23 @@ for (const { name, theme, width, height, scale, rtl } of [
         const track = getComputedStyle(element.querySelector('.switch-label-text'), '::before')
         const thumb = getComputedStyle(element.querySelector('.switch-thumb'))
         const text = element.querySelector('.switch-label-text').getBoundingClientRect()
-        const bounds = element.getBoundingClientRect()
+        const input = element.parentElement.querySelector('.switch-input').getBoundingClientRect()
         return {
           trackWidth: parseFloat(track.width),
           trackHeight: parseFloat(track.height),
           thumbWidth: parseFloat(thumb.width),
           duration: thumb.transitionDuration,
-          textClearance: getComputedStyle(element).direction === 'rtl'
-            ? bounds.right - text.right
-            : text.left - bounds.left
+          // The input lies over the track, which may come before or after the text.
+          trackGap: Math.max(text.left - input.right, input.left - text.right),
+          inputWidth: input.width
         }
       })
       expect(geometry.duration).toBe('0s')
-      for (const [key, value] of Object.entries({ trackWidth: 40, trackHeight: 24, thumbWidth: 18, textClearance: 58 })) {
+      for (const [key, value] of Object.entries({ trackWidth: 40, trackHeight: 24, thumbWidth: 18 })) {
         expect(geometry[key]).toBeCloseTo(value, 1)
       }
+      expect(geometry.trackGap).toBeGreaterThan(0)
+      expect(geometry.inputWidth).toBeCloseTo(geometry.trackWidth, 1)
 
       await input.focus()
       await input.press('Space')
@@ -343,7 +342,18 @@ for (const { name, theme, width, height, scale, rtl } of [
       await label.hover()
       await page.mouse.down()
       expect(await label.evaluate(element => parseFloat(getComputedStyle(element.querySelector('.switch-thumb')).width))).toBeCloseTo(20, 1)
-      expect(await label.evaluate(element => parseFloat(getComputedStyle(element).paddingInlineStart) + parseFloat(getComputedStyle(element.querySelector('.switch-thumb')).insetInlineStart))).toBeCloseTo(24, 1)
+      // The pressed thumb stays inside the track, under the input, at its checked end.
+      const pressed = await label.evaluate(element => {
+        const thumb = element.querySelector('.switch-thumb').getBoundingClientRect()
+        const track = element.parentElement.querySelector('.switch-input').getBoundingClientRect()
+        const rtl = getComputedStyle(element).direction === 'rtl'
+        return {
+          start: rtl ? track.right - thumb.right : thumb.left - track.left,
+          end: rtl ? thumb.left - track.left : track.right - thumb.right
+        }
+      })
+      expect(pressed.start).toBeGreaterThan(pressed.end)
+      expect(pressed.end).toBeGreaterThanOrEqual(0)
       await page.mouse.up()
       await expect(input).not.toBeChecked()
       await expect(dependent).toBeDisabled()
@@ -355,7 +365,7 @@ for (const { name, theme, width, height, scale, rtl } of [
       if (scale !== 100) await page.evaluate(() => window.ftElectron.setZoomFactor(1))
       await label.scrollIntoViewIfNeeded()
       const screenshot = testInfo.outputPath('material-switches.png')
-      await section.locator('.switchColumnGrid').first().screenshot({ path: screenshot })
+      await section.locator('.settingsRows').first().screenshot({ path: screenshot })
       await testInfo.attach('material-switches', { path: screenshot, contentType: 'image/png' })
     })
   })

@@ -107,6 +107,16 @@ public class SubscriptionRefreshBackendTest {
     }
 
     @Test
+    public void localPayloadsKeepTheLanguageTheyWereRequestedIn() throws Exception {
+        JSONArray requests = new JSONArray().put(new JSONObject().put("format", "local")
+            .put("body", "{\"context\":{\"client\":{\"hl\":\"de\"}},\"browseId\":\"%CHANNEL%\",\"params\":\"videos\"}"));
+        String page = channelPage("UCtest", "videos").toString();
+        JSONObject result = SubscriptionRefreshHttpClient.fetch(feed("videos", requests), "UCtest", (request, type, id) -> page);
+        assertEquals("local", result.getString("backgroundFormat"));
+        assertEquals("de", result.getString("language"));
+    }
+
+    @Test
     public void channelWithoutShortsDoesNotFailItsBackgroundRefresh() throws Exception {
         JSONArray requests = new JSONArray()
             .put(new JSONObject().put("format", "rss"))
@@ -367,6 +377,51 @@ public class SubscriptionRefreshBackendTest {
         parsed = SubscriptionRefreshDownloadMetadata.forDownloads(response, 4000000000L).getJSONArray("videos").getJSONObject(0);
         assertEquals(0, parsed.getLong("published"));
         assertFalse(YtDlpAutomaticDownloads.matches(parsed, "videos", new JSONObject().put("includeVideos", true).put("enabledAt", 1000), 4000000000L));
+    }
+
+    @Test
+    public void downloadsReadLockupsInTheContentLanguage() throws Exception {
+        // Patterns as the app builds them for German
+        SubscriptionRefreshDownloadMetadata.configureRelativeTimes(new JSONArray()
+            .put(new JSONObject().put("pattern", "(?<![\\p{L}\\p{M}])vor\\s*(\\d+)\\s*tagen(?![\\p{L}\\p{M}])").put("seconds", 86400))
+            .put(new JSONObject().put("pattern", "\\s*(\\d+)\\s*tagen(?![\\p{L}\\p{M}])").put("seconds", 86400)));
+        try {
+            JSONObject lockup = new JSONObject("{\"contentId\":\"abcdefghijk\",\"contentType\":\"LOCKUP_CONTENT_TYPE_VIDEO\",\"metadata\":{\"lockupMetadataViewModel\":{\"title\":{\"content\":\"Video\"},\"metadata\":{\"contentMetadataViewModel\":{\"metadataRows\":[{\"metadataParts\":[{\"text\":{\"content\":\"35.538 Aufrufe\"}},{\"text\":{\"content\":\"Vor\u00a03 Tagen\"}}]}]}}}},\"contentImage\":{\"thumbnailViewModel\":{\"overlays\":[{\"thumbnailBottomOverlayViewModel\":{\"badges\":[{\"thumbnailBadgeViewModel\":{\"text\":\"24:58\",\"badgeStyle\":\"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT\"}}]}}]}}}");
+            JSONObject response = new JSONObject().put("backgroundFormat", "local")
+                .put("data", new JSONObject().put("contents", new JSONObject().put("lockupViewModel", lockup)));
+            JSONObject parsed = SubscriptionRefreshDownloadMetadata.forDownloads(response, 4000000000L).getJSONArray("videos").getJSONObject(0);
+            assertEquals(4000000 - 3 * 86400, parsed.getLong("published"));
+            assertFalse(parsed.optBoolean("isUpcoming"));
+            assertFalse(parsed.has("textBadge"));
+            // English text still parses, such as from feeds saved before the language changed
+            assertEquals(4000000 - 3600, SubscriptionRefreshDownloadMetadata.published("1 hour ago", 4000000000L));
+
+            // An upcoming stream has a translated badge instead of its duration, and a date instead of a relative time
+            lockup.getJSONObject("contentImage").getJSONObject("thumbnailViewModel").getJSONArray("overlays").getJSONObject(0)
+                .getJSONObject("thumbnailBottomOverlayViewModel").getJSONArray("badges").getJSONObject(0)
+                .getJSONObject("thumbnailBadgeViewModel").put("text", "Anstehend");
+            lockup.getJSONObject("metadata").getJSONObject("lockupMetadataViewModel").getJSONObject("metadata")
+                .getJSONObject("contentMetadataViewModel").getJSONArray("metadataRows").getJSONObject(0).getJSONArray("metadataParts")
+                .getJSONObject(1).getJSONObject("text").put("content", "Geplant für: 29.11.26, 16:25");
+            parsed = SubscriptionRefreshDownloadMetadata.forDownloads(response, 4000000000L).getJSONArray("videos").getJSONObject(0);
+            assertTrue(parsed.getBoolean("isUpcoming"));
+            assertFalse(parsed.has("textBadge"));
+
+            // A live premiere's badge, in Spanish
+            SubscriptionRefreshDownloadMetadata.configurePremiereBadge("ESTRENO");
+            JSONObject badge = lockup.getJSONObject("contentImage").getJSONObject("thumbnailViewModel").getJSONArray("overlays").getJSONObject(0)
+                .getJSONObject("thumbnailBottomOverlayViewModel").getJSONArray("badges").getJSONObject(0).getJSONObject("thumbnailBadgeViewModel");
+            badge.put("text", "ESTRENO").put("badgeStyle", "THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE");
+            parsed = SubscriptionRefreshDownloadMetadata.forDownloads(response, 4000000000L).getJSONArray("videos").getJSONObject(0);
+            assertTrue(parsed.getBoolean("premiere"));
+            badge.put("text", "EN DIRECTO");
+            parsed = SubscriptionRefreshDownloadMetadata.forDownloads(response, 4000000000L).getJSONArray("videos").getJSONObject(0);
+            assertFalse(parsed.optBoolean("premiere"));
+            assertTrue(parsed.getBoolean("liveNow"));
+        } finally {
+            SubscriptionRefreshDownloadMetadata.configureRelativeTimes(null);
+            SubscriptionRefreshDownloadMetadata.configurePremiereBadge(null);
+        }
     }
 
     @Test

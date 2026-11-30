@@ -191,15 +191,56 @@ export async function chooseSelectOption(select, value) {
  * @param {import('@playwright/test').Locator} control
  */
 export async function clickInFullscreen(control) {
-  await expect.poll(() => control.evaluate(async element => {
-    element.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-    const before = element.getBoundingClientRect()
-    await new Promise(resolve => requestAnimationFrame(resolve))
-    const rect = element.getBoundingClientRect()
-    return ['x', 'y', 'width', 'height'].every(key => rect[key] === before[key]) &&
-      !!document.fullscreenElement?.contains(element) &&
-      element.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
-  })).toBe(true)
+  let state = null
+  let calls = 0
+  const token = `${Date.now()}-${Math.random()}`
+  await expect.poll(async () => {
+    calls++
+    state = await control.evaluate(async (element, token) => {
+      // Tells a failure report whether this evaluation reached the page and
+      // which await it stopped at.
+      window.__clickInFullscreenProbe = { token, stage: 'frame', at: performance.now() }
+      element.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      const before = element.getBoundingClientRect()
+      await new Promise(resolve => requestAnimationFrame(resolve))
+      window.__clickInFullscreenProbe = { token, stage: 'measured', at: performance.now() }
+      const rect = element.getBoundingClientRect()
+      const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
+      return {
+        stable: ['x', 'y', 'width', 'height'].every(key => rect[key] === before[key]),
+        inFullscreen: !!document.fullscreenElement?.contains(element),
+        receivesPointer: element.contains(hit),
+        before: before.toJSON(),
+        rect: rect.toJSON(),
+        fullscreenElement: document.fullscreenElement?.className ?? null,
+        hit: hit && {
+          element: `${hit.tagName.toLowerCase()}.${[...hit.classList].join('.')}`,
+          within: hit.closest('[class]')?.className ?? null,
+          text: hit.textContent.trim().slice(0, 60),
+        },
+      }
+    }, token).catch(error => ({ error: String(error?.message ?? error) }))
+    return state.stable && state.inFullscreen && state.receivesPointer
+  }).toBe(true).catch(async error => {
+    // With no state, no evaluation finished: the locator matched nothing it
+    // could act on, or the page never ran the frame callback.
+    const pending = state
+      ? null
+      : {
+          calls,
+          matches: await control.count().catch(countError => String(countError?.message ?? countError)),
+          probe: await control.page().evaluate(token => window.__clickInFullscreenProbe && {
+            ...window.__clickInFullscreenProbe,
+            thisCall: window.__clickInFullscreenProbe.token === token,
+            now: performance.now(),
+            visibility: document.visibilityState,
+          }, token).catch(probeError => String(probeError?.message ?? probeError)),
+        }
+    const report = `\nLast fullscreen control state: ${JSON.stringify(state)}${pending ? `\nPending fullscreen control evaluation: ${JSON.stringify(pending)}` : ''}`
+    error.message += report
+    if (error.stack) error.stack += report
+    throw error
+  })
   await control.click({ force: true })
 }
 
@@ -1010,6 +1051,7 @@ async function attachStallReport(testInfo, step, elapsed, output) {
 }
 
 const UNPOSITIONED_VIEWPORT_ERROR = 'Overlay scrollbars need a positioned scroll container'
+const UNMAPPED_ICON_ERROR = '[icon-pack] no mapping for'
 // Chromium logs every script and eval() it blocks.
 const CSP_VIOLATION = /Content Security Policy/
 const INLINE_HANDLER_VIOLATION = 'Executing inline event handler'
@@ -1086,6 +1128,8 @@ export const test = base.extend({
       // overlayScrollbars.js reports once, also while mounting, without
       // breaking any assertion.
       const scrollbarErrors = []
+      // An icon missing from the icon map renders as nothing.
+      const unmappedIcons = []
       // The renderer may only run its own scripts. A violation means a script
       // the app needs is blocked, or untrusted markup tried to run one.
       const cspViolations = []
@@ -1101,6 +1145,8 @@ export const test = base.extend({
           if (message.type() !== 'error') return
           if (message.text().startsWith(UNPOSITIONED_VIEWPORT_ERROR)) {
             scrollbarErrors.push(message.text())
+          } else if (message.text().startsWith(UNMAPPED_ICON_ERROR)) {
+            unmappedIcons.push(message.text())
           } else if (CSP_VIOLATION.test(message.text())) {
             cspViolations.push(message.text())
           }
@@ -1141,6 +1187,7 @@ export const test = base.extend({
       settingUp = false
       await use(appHandle)
       expect.soft(scrollbarErrors, 'Overlay scrollbar containers must not be static').toEqual([])
+      expect.soft(unmappedIcons, 'Every icon the app shows must be in the icon map').toEqual([])
       expect.soft(cspViolations, 'The renderer must not violate its Content-Security-Policy').toEqual([])
     } finally {
       // A failed launch has not set the test's status yet.

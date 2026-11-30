@@ -1,19 +1,20 @@
 <template>
   <div
-    v-show="isPresented || isSwipeFrom || isSwipeTarget || isPrewarmed"
     ref="tabContentRef"
     class="tabContent"
     :class="{
+      backgroundTab: isBackground,
       pageSwipeFrom: isSwipeFrom,
       pageSwipeTo: isSwipeTarget,
       pageSwipePresented: isPresented && isCapacitor,
       pageSwipePrewarm: isPrewarmed,
+      pageSwipeWarm: isPrewarmed && !prewarmSettling,
       pageSwipeSettling: pageSwipe?.settling,
       hasWatchPreview: watchPreviewing
     }"
     :style="pageSwipeStyle"
     :data-tab-id="tab.id"
-    :inert="!isPresented"
+    :inert="!HIDES_WITH_CONTENT_VISIBILITY && !isPresented && !isBackground"
     :aria-hidden="String(!isPresented)"
   >
     <div
@@ -33,17 +34,20 @@
           v-if="page.key === currentPageKey && backReveal"
           class="backSlideCover"
           :style="backReveal.cover"
-        />
+        >
+          <div class="backSlideCoverField" />
+        </div>
         <TabBrowsingPage
           :tab-id="tab.id"
           :route="page.route"
           :current="page.key === currentPageKey"
           :presented="isBrowsingPresented && page.key === currentPageKey"
+          :suspended="isWatchRoute && !watchPreviewing && page.key === currentPageKey"
           class="routerView"
           :class="page.key === currentPageKey
-            ? { browsingBehindWatch: isWatchRoute, backSlidePage: RETAINS_PAGES }
+            ? { browsingBehindWatch: isWatchRoute, browsingSettling: isWatchRoute && behindWatchSettling, backSlidePage: RETAINS_PAGES }
             : { retainedPage: true, retainedPagePreview: backReveal?.key === page.key }"
-          :inert="isWatchRoute || page.key !== currentPageKey"
+          :inert="!HIDES_WITH_CONTENT_VISIBILITY && isWatchRoute"
           :aria-hidden="String(isWatchRoute || page.key !== currentPageKey)"
         />
         <!-- Dims the page Back reveals, between it and the current page. -->
@@ -93,6 +97,8 @@ import { getPreviousBrowsingRoute, isPlayerRoutePath } from '../../tabs/playerDo
 import { showTabPage } from '../../tabs/tabPages'
 import { registerAndroidBackPage } from '../../helpers/androidBackGesture'
 import { createAndroidBackSlidePreview } from '../../helpers/androidBackSlide'
+import { getFixedBackgroundContainment, getWindowFieldPlacement } from '../../helpers/fixedBackground'
+import { resumeWindowedListRemeasures } from '../../helpers/windowedList'
 
 const TAB_LOADER_SELECTOR = '[data-tab-loading-indicator]'
 const TAB_LOADER_LOADING_SOURCE = 'loader'
@@ -101,6 +107,14 @@ const TAB_LOADER_SETTLE_DELAY_MS = 100
 // predictive back gesture and return to it without reloading.
 const RETAINS_PAGES = process.env.IS_CAPACITOR && !process.env.IS_IOS
 const RETAINED_PAGE_LIMIT = 1
+// Engines that hide content that isn't shown with content-visibility: hidden,
+// which keeps its style and layout and keeps it from being focused or read by
+// assistive technology. Toggling inert or an inherited property such as
+// pointer-events instead restyles every element of the page. Matches the
+// @supports conditions of the styles below.
+const HIDES_WITH_CONTENT_VISIBILITY = globalThis.CSS?.supports?.(
+  '(content-visibility: hidden) and selector(:has(*)) and (not (font: -apple-system-body))'
+) ?? false
 
 const props = defineProps({
   tab: {
@@ -125,6 +139,7 @@ const isPresented = computed(() => store.getters.getPresentedTabId === props.tab
 const isSwipeFrom = computed(() => props.pageSwipe?.fromId === props.tab.id)
 const isSwipeTarget = computed(() => props.pageSwipe?.toId === props.tab.id)
 const isPrewarmed = computed(() => props.prewarm && !isPresented.value && !isSwipeFrom.value && !isSwipeTarget.value)
+const isBackground = computed(() => !isPresented.value && !isSwipeFrom.value && !isSwipeTarget.value && !isPrewarmed.value)
 const pageSwipeStyle = computed(() => {
   if (isSwipeFrom.value) return { left: `${props.pageSwipe.offset}px` }
   if (isSwipeTarget.value) {
@@ -174,6 +189,18 @@ const currentPageKey = computed(() => pages.value.at(-1)?.key)
 const backReveal = shallowRef(null)
 /** @type {HTMLElement | null} */
 let backRevealPage = null
+/** @type {{ element: HTMLElement, name: string }[]} */
+let backRevealFields = []
+
+function clearBackRevealFields() {
+  backRevealFields.forEach(({ element, name }) => element.style.removeProperty(name))
+  backRevealFields = []
+}
+
+// The page Back reveals loses its layer hint in the render that makes it the
+// current page, which Back can reach frames before the gesture ends. Its card
+// fields must return to the viewport in the same render.
+watch(currentPageKey, clearBackRevealFields, { flush: 'sync' })
 
 /** @param {{ key: number | null, top: number, cover: Record<string, string> } | null} reveal */
 async function setBackReveal(reveal) {
@@ -183,6 +210,7 @@ async function setBackReveal(reveal) {
   // tab would restyle the current page as well.
   backRevealPage?.style.removeProperty('--retained-page-top')
   backRevealPage = null
+  clearBackRevealFields()
   if (!reveal) return null
   await nextTick()
   const root = tabContentRef.value
@@ -190,6 +218,9 @@ async function setBackReveal(reveal) {
   const page = root.querySelector(':scope > .retainedPagePreview')
   if (page instanceof HTMLElement) {
     page.style.setProperty('--retained-page-top', `${reveal.top}px`)
+    // Its layer hint would move its card fields, see getFixedBackgroundContainment.
+    backRevealFields = getFixedBackgroundContainment(page)
+    backRevealFields.forEach(({ element, name, value }) => element.style.setProperty(name, value))
     backRevealPage = page
   }
   return {
@@ -212,6 +243,127 @@ watch([resolvedRoute, () => props.tab.historyIndex], ([route]) => {
 }, { immediate: true })
 
 const watchPreviewing = ref(false)
+
+/**
+ * Content hidden with content-visibility keeps its layout, but lists, grids
+ * and other components that measure themselves skip it, and resize observers
+ * don't report in it. While settling, it renders once more, transparent, until
+ * those measurements have run.
+ */
+function createHiddenContentSettle() {
+  const settling = ref(false)
+  let generation = 0
+  let idleId = null
+  function stop() {
+    generation++
+    settling.value = false
+    if (idleId === null) return
+    if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idleId)
+    else window.clearTimeout(idleId)
+    idleId = null
+  }
+  function settle() {
+    stop()
+    if (!HIDES_WITH_CONTENT_VISIBILITY) return
+    settling.value = true
+    const current = generation
+    // Resize observers report in the frame after the content renders, and the
+    // measurements they start run in the frames after that.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (current !== generation) return
+      const done = () => {
+        idleId = null
+        settling.value = false
+      }
+      idleId = typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(done, { timeout: 1000 })
+        : window.setTimeout(done, 100)
+    }))
+  }
+  return { settling, settle, stop }
+}
+
+// A neighbor kept for page swipes and the page behind Watch settle when they
+// hide, and again when their content changes or the window resizes, so a
+// swipe or the dock gesture shows them laid out.
+const { settling: prewarmSettling, settle: settlePrewarm, stop: stopPrewarmSettle } = createHiddenContentSettle()
+watch(isPrewarmed, prewarmed => {
+  if (prewarmed) settlePrewarm()
+  else stopPrewarmSettle()
+}, { immediate: true })
+
+const isBehindWatch = computed(() => isWatchRoute.value && !watchPreviewing.value)
+const { settling: behindWatchSettling, settle: settleBehindWatch, stop: stopBehindWatchSettle } = createHiddenContentSettle()
+watch([isBehindWatch, currentPageKey, browsingInitialized], ([behindWatch]) => {
+  if (!behindWatch) {
+    stopBehindWatchSettle()
+    return
+  }
+  // Like inert did, Watch takes focus from the page it hides, such as from
+  // the video link that opened it, which stays rendered while it settles.
+  const focused = document.activeElement
+  if (HIDES_WITH_CONTENT_VISIBILITY && focused instanceof HTMLElement && tabContentRef.value?.contains(focused) &&
+    !focused.closest('.watchPreviewHost')) {
+    focused.blur()
+  }
+  settleBehindWatch()
+}, { immediate: true })
+
+/** @param {MutationRecord} record */
+function changesPageBehindWatch(record) {
+  // Watch changes as it plays. Only the page behind it, which an async route
+  // component can also replace, counts.
+  if (record.target === tabContentRef.value) {
+    return [...record.addedNodes].some(node => node instanceof Element && node.classList.contains('browsingBehindWatch'))
+  }
+  const element = record.target instanceof Element ? record.target : record.target.parentElement
+  return element?.closest('.browsingBehindWatch') != null
+}
+/** @param {MutationRecord[]} [records] none for a resize */
+function settleChangedHiddenContent(records) {
+  if (isPrewarmed.value) settlePrewarm()
+  if (isBehindWatch.value && (!records || records.some(changesPageBehindWatch))) settleBehindWatch()
+}
+function settleResizedHiddenContent() {
+  settleChangedHiddenContent()
+}
+/**
+ * Settling content renders transparently, so keyboard focus could reach it.
+ * Inert would restyle every element on each settle instead.
+ * @param {FocusEvent} event
+ */
+function keepFocusOutOfHiddenContent(event) {
+  const target = event.target
+  if (target instanceof HTMLElement && (isPrewarmed.value || (isBehindWatch.value && target.closest('.browsingBehindWatch')))) {
+    target.blur()
+  }
+}
+let hiddenContentObserver = null
+let observedHiddenContentRoot = null
+function stopObservingHiddenContent() {
+  hiddenContentObserver?.disconnect()
+  window.removeEventListener('resize', settleResizedHiddenContent)
+  observedHiddenContentRoot?.removeEventListener('focusin', keepFocusOutOfHiddenContent)
+  observedHiddenContentRoot = null
+}
+const observesHiddenContent = computed(() => HIDES_WITH_CONTENT_VISIBILITY && (isPrewarmed.value || isBehindWatch.value))
+watch([observesHiddenContent, tabContentRef], ([observes, root]) => {
+  stopObservingHiddenContent()
+  if (!observes || !root) return
+  hiddenContentObserver ??= new MutationObserver(settleChangedHiddenContent)
+  hiddenContentObserver.observe(root, { childList: true, characterData: true, subtree: true })
+  window.addEventListener('resize', settleResizedHiddenContent)
+  root.addEventListener('focusin', keepFocusOutOfHiddenContent)
+  observedHiddenContentRoot = root
+}, { flush: 'post', immediate: true })
+
+// Background tabs, settled neighbors, retained pages and the page behind
+// Watch keep their layout, so their rows report no resize when shown.
+const browsingRendered = computed(() => !isBackground.value && !(isPrewarmed.value && !prewarmSettling.value) &&
+  (!isBehindWatch.value || behindWatchSettling.value))
+watch([browsingRendered, currentPageKey], ([rendered]) => {
+  if (rendered) resumeWindowedListRemeasures()
+}, { flush: 'post' })
 // Background Watch tabs only need to preload the video. Mount their browsing
 // page on first presentation, then retain it so a dock gesture can reveal it
 // without mounting a route while the video is moving. Mobile swipe prewarming
@@ -370,7 +522,15 @@ function getAndroidBackTarget() {
  */
 function getAndroidBackCoverArea(element) {
   const { top, left, width } = element.getBoundingClientRect()
-  return { top: `${Math.max(0, top)}px`, left: `${left}px`, width: `${width}px` }
+  const coverTop = Math.max(0, top)
+  const { size, position } = getWindowFieldPlacement(left, coverTop)
+  return {
+    top: `${coverTop}px`,
+    left: `${left}px`,
+    width: `${width}px`,
+    '--window-field-size': size,
+    '--window-field-position': position
+  }
 }
 
 /**
@@ -378,9 +538,15 @@ function getAndroidBackCoverArea(element) {
  * @param {HTMLElement} element
  */
 function getAndroidBackCover(element) {
+  const { top, left } = element.getBoundingClientRect()
+  const { size, position } = getWindowFieldPlacement(left, top)
   return {
     'background-color': 'var(--bg-color)',
-    'min-block-size': `${Math.max(0, window.innerHeight - element.getBoundingClientRect().top)}px`
+    'background-image': 'var(--bg-image)',
+    'background-repeat': 'no-repeat',
+    'background-size': size,
+    'background-position': position,
+    'min-block-size': `${Math.max(0, window.innerHeight - top)}px`
   }
 }
 
@@ -429,6 +595,9 @@ onErrorCaptured((error) => {
 
 onBeforeUnmount(() => {
   lifecycleRevision += 1
+  stopPrewarmSettle()
+  stopBehindWatchSettle()
+  stopObservingHiddenContent()
   disposeMountedContent().catch(error => {
     console.error(`Failed to dispose logical tab ${props.tab.id}:`, error)
   })
@@ -518,18 +687,71 @@ function cancelLoaderSettle() {
   inline-size: 100%;
 }
 
+/* A background tab keeps its style and layout without rendering them, so
+   showing it again does not restyle and lay out the whole page, which takes
+   long for large pages such as a long channel list. Like display: none, this
+   keeps its content from being focused or read by assistive technology.
+   Inherited properties set here, such as pointer-events, or an inert
+   attribute would restyle every element of the tab on each switch. */
+.backgroundTab {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  content-visibility: hidden;
+}
+
+/* WebKit builds from before 2025 could keep showing a tab after hiding it
+   this way, and VoiceOver missed a tab shown again. CSS can't tell those
+   builds apart, so every WebKit build, the only engine that supports this
+   system font, hides background tabs with display: none. Chromium 85 to 104 lacks checkVisibility(), which isRendered()
+   needs to tell a background tab apart; :has() arrived with it in 105. */
+@supports not ((content-visibility: hidden) and selector(:has(*)) and (not (font: -apple-system-body))) {
+  .backgroundTab {
+    display: none;
+  }
+}
+
+/* TabBrowsingPage sets the width a page behind Watch keeps on the page itself.
+   Its descendants don't use it, and an inherited custom property would
+   restyle every one of them when it changes. */
+@property --browsing-page-width {
+  syntax: '*';
+  inherits: false;
+}
+
 .browsingBehindWatch {
   position: absolute;
   inset: 0;
   z-index: 0;
-  inline-size: 100%;
-  pointer-events: none;
-  visibility: hidden;
+  inline-size: var(--browsing-page-width, 100%);
 }
 
 /* Retained browsing content must not extend the Watch page's scroll range. */
 .tabContent:not(.hasWatchPreview) > .browsingBehindWatch {
   overflow: clip;
+}
+
+/* The page behind Watch keeps its style and layout without rendering them,
+   like a background tab, so returning to it or revealing it for the dock
+   gesture does not restyle every element of a long page. */
+@supports (content-visibility: hidden) and selector(:has(*)) and (not (font: -apple-system-body)) {
+  /* Below Watch and transparent, its own box neither paints nor takes input. */
+  .tabContent:not(.hasWatchPreview) > .browsingBehindWatch {
+    z-index: -1;
+    opacity: 0;
+    content-visibility: hidden;
+  }
+
+  .tabContent:not(.hasWatchPreview) > .browsingBehindWatch.browsingSettling {
+    content-visibility: visible;
+  }
+}
+
+@supports not ((content-visibility: hidden) and selector(:has(*)) and (not (font: -apple-system-body))) {
+  .browsingBehindWatch {
+    pointer-events: none;
+    visibility: hidden;
+  }
 }
 
 /* Keep positioned items in the browsing page below the returning Watch preview. */
@@ -551,7 +773,6 @@ function cancelLoaderSettle() {
   inset-block-start: 0;
   inset-inline: 0;
   content-visibility: hidden;
-  pointer-events: none;
 
   /* Positioned overlays inside it, such as thumbnail badges, must not paint over the current page. */
   isolation: isolate;
@@ -602,6 +823,21 @@ function cancelLoaderSettle() {
   will-change: transform;
 }
 
+/* Pages let the window's field show through in themes that paint one, so the
+   cover paints it too, where it covers it (getWindowFieldPlacement). Its own
+   layer keeps the cover a solid color, which shows if the field is not
+   rastered yet as the gesture starts. */
+.backSlideCoverField {
+  display: var(--fixed-background-display, none);
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-image);
+  background-repeat: no-repeat;
+  background-size: var(--window-field-size);
+  background-position: var(--window-field-position);
+  will-change: transform;
+}
+
 /* A shadow on each side, like the one androidBackSlide gives other views. The
    page slides away from the edge the swipe starts at, which takes the other
    side's shadow off the screen. Their own layers keep the cover a solid color,
@@ -638,7 +874,16 @@ function cancelLoaderSettle() {
      or allowing their fixed-position children to show over the active tab. */
   opacity: 0;
   overflow: hidden;
-  pointer-events: none;
+}
+
+/* Once its content has settled, a neighbor keeps its style and layout without
+   rendering them. Toggling an inherited property such as pointer-events on
+   each neighbor change, and on the tab a swipe lands on, would restyle every
+   element of those tabs. */
+@supports (content-visibility: hidden) and selector(:has(*)) and (not (font: -apple-system-body)) {
+  .pageSwipeWarm {
+    content-visibility: hidden;
+  }
 }
 
 /* The thumbnail morph names every player (themes.css). A neighbor's player
@@ -647,18 +892,24 @@ function cancelLoaderSettle() {
   view-transition-name: none !important;
 }
 
-/* Android WebView ticks animations under this opacity: 0 layer on the main
-   thread. A spinner in a neighbor would otherwise render a frame per refresh.
-   Hidden browsing pages behind Watch keep ticking their animations as well. */
-.pageSwipePrewarm,
-.pageSwipePrewarm :deep(*),
-.pageSwipePrewarm :deep(*::before),
-.pageSwipePrewarm :deep(*::after),
-.tabContent:not(.hasWatchPreview) > .browsingBehindWatch,
-.tabContent:not(.hasWatchPreview) > .browsingBehindWatch :deep(*),
-.tabContent:not(.hasWatchPreview) > .browsingBehindWatch :deep(*::before),
-.tabContent:not(.hasWatchPreview) > .browsingBehindWatch :deep(*::after) {
-  animation-play-state: paused !important;
+/* Engines that keep neighbors rendered, transparent, and pages behind Watch
+   hidden with visibility tick their animations, a spinner a frame per
+   refresh. Content hidden with content-visibility does not. */
+@supports not ((content-visibility: hidden) and selector(:has(*)) and (not (font: -apple-system-body))) {
+  .pageSwipePrewarm {
+    pointer-events: none;
+  }
+
+  .pageSwipePrewarm,
+  .pageSwipePrewarm :deep(*),
+  .pageSwipePrewarm :deep(*::before),
+  .pageSwipePrewarm :deep(*::after),
+  .tabContent:not(.hasWatchPreview) > .browsingBehindWatch,
+  .tabContent:not(.hasWatchPreview) > .browsingBehindWatch :deep(*),
+  .tabContent:not(.hasWatchPreview) > .browsingBehindWatch :deep(*::before),
+  .tabContent:not(.hasWatchPreview) > .browsingBehindWatch :deep(*::after) {
+    animation-play-state: paused !important;
+  }
 }
 
 .pageSwipePlaceholder {

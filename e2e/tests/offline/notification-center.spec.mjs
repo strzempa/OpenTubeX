@@ -412,11 +412,11 @@ test('the notification setting turns the bell and the notification options off a
   await expect.poll(() => latestSettings(readDatastore(app.userDataDir, 'settings')).notificationMode).toBe('off')
   await expect(page.locator('.notificationCenter')).toHaveCount(0)
   const subscriptions = await goToSettingsSection(page, 'subscription')
-  await expect(subscriptions.getByText('Notify About New Uploads', { exact: true })).toHaveCount(0)
+  await expect(subscriptions.getByRole('checkbox', { name: 'Notify About New Uploads', exact: true })).toHaveCount(0)
 
   await chooseSelectOption((await goToSettingsSection(page, 'general')).locator('.select').filter({ hasText: 'Notifications' }).locator('select'), 'system')
   await expect(page.locator('.notificationCenter')).toHaveCount(0)
-  await expect((await goToSettingsSection(page, 'subscription')).getByText('Notify About New Uploads', { exact: true })).toBeVisible()
+  await expect((await goToSettingsSection(page, 'subscription')).getByRole('checkbox', { name: 'Notify About New Uploads', exact: true })).toHaveCount(1)
 })
 
 test('system notifications and the bell stay in step', async ({ app, page }) => {
@@ -528,7 +528,7 @@ test.describe('with notification sync', () => {
   })
 
   test('notifications read or removed on another device are handled here, and the other way around', async ({ app, page }) => {
-    const { encryptSyncDocument, decryptSyncDocument } = await import('../../../src/renderer/helpers/sync-server-privacy.js')
+    const { encryptSyncDocument, decryptSyncDocument, syncCollectionContext } = await import('../../../src/renderer/helpers/sync-server-privacy.js')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await mockSystemNotifications(app)
     const [removedElsewhere, readElsewhere, readHere] = await announceUploads(page, ['c', 'b', 'a'])
@@ -544,7 +544,7 @@ test.describe('with notification sync', () => {
           { key: `video:/watch/${removedElsewhere}`, at: now, removedAt: now },
           { key: `video:/watch/${readElsewhere}`, at: now }
         ]
-      }, key, salt)
+      }, key, salt, syncCollectionContext('notificationDismissals'))
     }
     await page.route('https://sync-notifications.example/**', async route => {
       const request = route.request()
@@ -586,7 +586,7 @@ test.describe('with notification sync', () => {
     await expect(bell).not.toHaveAttribute('data-unread-count')
     expect(await sync()).toBe('success')
     expect(remote.revision).toBe(2)
-    const uploaded = await decryptSyncDocument(remote.payload, key)
+    const uploaded = await decryptSyncDocument(remote.payload, key, syncCollectionContext('notificationDismissals'))
     expect(uploaded.dismissals.map(({ key, removedAt }) => [key, removedAt !== undefined]).toSorted()).toStrictEqual([
       [`video:/watch/${readHere}`, false],
       [`video:/watch/${readElsewhere}`, false],

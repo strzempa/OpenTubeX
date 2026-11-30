@@ -112,8 +112,34 @@ Stats:
   Week by week: Po tjednima
   Last 14 days: Posljednjih 14 dana
   Last 8 weeks: Posljednjih 8 tjedana
-  Daily chart aria: Dnevno vrijeme gledanja u posljednjih 14 dana
   Weekly chart aria: Tjedno vrijeme gledanja u posljednjih 8 tjedana
+  Period: Razdoblje
+  Last 7 days: Posljednjih 7 dana
+  Last 30 days: Posljednjih 30 dana
+  Last 90 days: Posljednjih 90 dana
+  Last 12 months: Posljednjih 12 mjeseci
+  All time: Cijelo vrijeme
+  Month by month: Po mjesecima
+  Week of: 'Tjedan od {date}'
+  Period chart aria: 'Grafikon vremena gledanja: {period}'
+  Unknown channel: Nepoznati kanal
+  Breakdown: Kanali i grupe
+  In total: 'Ukupno {duration}'
+  Channels: Kanali
+  Groups: Grupe
+  Sort by: Poredaj po
+  Watch time: Vrijeme gledanja
+  Videos: Videozapisi
+  Completion rate: Stopa dovršenosti
+  Video count: '{count} videozapis | {count} videozapisa | {count} videozapisa'
+  Channel count: '{count} kanal | {count} kanala | {count} kanala'
+  Completed share: '{percent} dovršeno'
+  Average per video: '{duration} po videozapisu'
+  No channel data: U ovom razdoblju još nema vremena gledanja s poznatim kanalom. Kanali se bilježe za videozapise koje gledate od sada.
+  Show all: 'Prikaži sve ({count})'
+  Show fewer: Prikaži manje
+  Group totals overlap: Kanali mogu pripadati u više grupa, pa zbroj grupa može biti veći od ukupnog vremena gledanja.
+  Unattributed time: 'Bez poznatog kanala: {duration}, na primjer vrijeme gledanja prije nego što su se kanali počeli bilježiti.'
   No data: Vrijeme gledanja pojavit će se ovdje dok gledate videozapise.
   Estimate note: Vrijeme gledanja prije ovog ažuriranja procijenjeno je iz spremljenog napretka reprodukcije.
   Adjust imported watch time: Prilagodi uvezeno vrijeme gledanja
@@ -152,6 +178,11 @@ Home Page:
   Familiar: "Poznato"
   Balanced: "Uravnoteženo"
   Explore: "Istraži"
+  Hide saved videos: Sakrij spremljene videozapise
+  Hide saved off: Isključeno
+  Hide saved favorites and Watch Later: Favoriti i Pogledaj kasnije
+  Hide saved all playlists: Sve zbirke
+  Hide saved videos description: Spremljeni videozapisi i dalje oblikuju tvoje preporuke.
   Related to: "Povezano s {title}"
   More from: "Više s kanala {channel}"
   Matches interest: "Odgovara vašem interesu za {topic}"
@@ -271,11 +302,11 @@ Subscriptions:
     Platform: Platforma
     All Platforms: Sve platforme
     Followed Channels: Praćeni kanali na drugim platformama
-    Description: Pratite kanale na platformama Twitch, SoundCloud, PeerTube, Rumble, Odysee i media.ccc.de kako biste vidjeli njihove objave na kartici Platforme u svojim pretplatama. Pronađite kanale pretraživanjem ili ih dodajte prema adresi njihove stranice. Njihovi se mediji reproduciraju pomoću yt-dlp.
+    Description: Pratite kanale na platformama Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion i media.ccc.de kako biste vidjeli njihove objave na kartici Platforme u svojim pretplatama. Pronađite kanale pretraživanjem ili ih dodajte prema adresi njihove stranice. Njihovi se mediji reproduciraju pomoću yt-dlp.
     Platform Description: Pratite kanale na platformi {platform} kako biste vidjeli njihove objave na kartici Platforme u svojim pretplatama. Pronađite kanale pretraživanjem ili ih dodajte prema adresi njihove stranice. Njihovi se mediji reproduciraju pomoću yt-dlp.
     Add Channel: Dodaj kanal
     Search Or Paste Channel: Pretražite ili zalijepite adresu kanala
-    Invalid Channel: Unesite adresu stranice kanala na platformi Twitch, SoundCloud, PeerTube, Rumble, Odysee ili media.ccc.de.
+    Invalid Channel: Unesite adresu stranice kanala na platformi Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion ili media.ccc.de.
     Channel Not Found: Na ovoj adresi nema kanala.
     Channel Already Followed: Već pratite ovaj kanal.
     Channel Could Not Be Loaded: Kanal se nije mogao učitati.
@@ -318,7 +349,7 @@ User Playlists:
   Removal threshold: "Prag za uklanjanje"
   Removal threshold Tooltip: "Videozapisi se uklanjaju nakon što dosegnu odabrani postotak i preostanu im najviše 2 minute. Pri 0 % uklanjaju se na početku reprodukcije. Pri 100 % uklanjaju se na završetku reprodukcije."
   Repair Playlists: Popravi popise za reprodukciju
-  Repair Description: Vrati nedostajuće podatke o videozapisima nakon uvoza ZIP datoteke iz usluge YouTube Takeout. Redoslijed u popisima ostaje isti.
+  Repair Description: Vrati nedostajuće podatke o videozapisima nakon uvoza popisa za reprodukciju. Redoslijed u popisima ostaje isti.
   Remove Unavailable Videos: "Uklonite nedostupne videozapise"
   Remove Unavailable Videos Confirmation: "Ukloniti nedostupne videozapise? Pronađeno: {count}. Nije moguće provjeriti: {uncertain}. Neprovjereni videozapisi će se zadržati."
   Add Missing Videos: "Dodaj videozapise koji nedostaju iz izvornog popisa za reprodukciju"
@@ -487,6 +518,7 @@ Settings:
     All Settings: Sve postavke
     Profile Selector Hint: Profil možete promijeniti i desnim klikom na ikonu profila
     Profile Selector Touch Hint: Profil možete promijeniti i dugim pritiskom na ikonu profila
+    Profile Selector Remote Hint: Profil možete promijeniti i dugim pritiskom na ikonu profila
   Categories:
     General Description: Jezik, pokretanje, kartice i prijevod
     Appearance: Izgled
@@ -495,7 +527,7 @@ Settings:
     Layout: Raspored
     Playback Description: Zadane postavke reproduktora, titlovi i postavke po kanalu
     Subscriptions Description: Osvježavanje izvora, obavijesti o novim videozapisima i RSS izvori
-    Downloads Description: Mapa za preuzimanja, predlošci i automatska preuzimanja
+    Downloads Description: Mapa za preuzimanja, predlošci, automatska preuzimanja i minijature
     Focus: Fokus
     Focus Description: Skriveni sadržaj, ograničenja gledanja, podsjetnici i roditeljski nadzor
     Add-ons: Dodaci
@@ -683,6 +715,14 @@ Settings:
       Tooltip: Učitaj komentare pri otvaranju stranice i učitavaj još komentara dok se pomičeš.
     Haptic Feedback: Haptička povratna informacija
     Ignore System Haptics Setting: Zanemari postavku haptike sustava
+    Sections:
+      Startup and Tabs: Pokretanje i kartice
+      Language and Region: Jezik i regija
+      System: Sustav
+      Browsing: Pregledavanje
+    Content Language:
+      Content Language: Jezik sadržaja
+      App Language: Jezik aplikacije
   Context Menu Search Settings:
     Context Menu Search Settings: Pretraživanje iz kontekstnog izbornika
     Description: Odaberite tražilice koje se prikazuju kada desnom tipkom miša kliknete odabrani tekst. Pretraživanja se otvaraju u zadanom pregledniku.
@@ -1023,6 +1063,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Prikaži vremensku oznaku prilagođenu brzini reprodukcije
     Use YouTube-style Shorts: Upotrebljavaj Shorts u stilu YouTubea
     Loop Shorts: Ponavljaj Shorts
+    Autoplay Next Short: Automatski reproduciraj sljedeći Short
     Remember Volume: Zapamti glasnoću
     Skip Silence: Preskoči tišinu
     Show Skip Silence Toggle: Prikaži prekidač za preskakanje tišine
@@ -1163,6 +1204,8 @@ Settings:
     Automatic Downloads No Channels: Pretplatite se na kanal prije postavljanja automatskih preuzimanja.
     No Matching Automatic Download Channels: Nijedan kanal ne odgovara pretraživanju.
     Automatic Downloads Livestreams: Prijenosi uživo
+    Automatic Downloads Save Thumbnails: Spremaj minijature
+    No Media Download: Bez preuzimanja medija
     Minimum Duration Seconds: Najkraće trajanje (sekunde)
     Maximum Duration Seconds: Najdulje trajanje (sekunde)
     Minimum File Size MB: Najmanja veličina datoteke (MB)
@@ -1176,6 +1219,18 @@ Settings:
       Download Automatically Only: Automatski preuzimaj samo
       On Unmetered Networks: Na mrežama bez ograničenja podataka
       While Charging: Tijekom punjenja
+  Thumbnail Saving:
+    Thumbnail Saving: Minijature
+    Enable: Aktiviraj spremanje minijatura
+    Folder: Mapa minijatura
+    Folder Placeholder: Pita pri prvom spremanju
+    Ask Where To Save Description: Ovaj uređaj pita gdje spremiti svaku minijaturu.
+    File Name Label: Format imena datoteke
+    File Name Tooltip: Možeš koristiti sljedeće varijable. %c ime kanala. %v naslov videa. %i ID videa. %Y godina 4 znamenke. %M mjesec 2 znamenke. %D dan 2 znamenke. %H sat 2 znamenke. %N minuta 2 znamenke. %S sekunda 2 znamenke. Datum je vrijeme objave videa ili, ako to nije poznato, vrijeme spremanja minijature.
+    Automatic Saving Description: Za automatsko spremanje minijatura novih videa uključi „Spremaj minijature” za njihove kanale pod „Upravljaj automatskim preuzimanjima”. Za automatsko spremanje potrebna je mapa minijatura.
+    Example:
+      Title: Naslov videa
+      Channel: Ime kanala
   External Software Settings:
     Create YouTube session: "Stvori YouTube sesiju"
     YouTube session hint: "Prijavite se po potrebi i spremite sesiju. U postavkama odaberite hoće li se koristiti za preuzimanja, reprodukciju ili titlove."
@@ -1329,6 +1384,7 @@ Settings:
     History Data: Pohranjeni podaci povijesti
     Video Metadata Description: Pohranjuje prethodne naslove, minijature i opise podržanih videozapisa. Stare se inačice nakon brisanja ne mogu ponovno stvoriti.
     Video Metadata Effect: Spremljene inačice metapodataka trajno će se izbrisati. Trenutačni podaci o videozapisu i dalje se mogu ponovno dohvatiti.
+    Removed Videos Effect: "Uklonjeni videozapisi pronađeni u vašim pretplatama također će biti izbrisani, uključujući one koje ste zadržali."
     Watch History: Povijest gledanja i statistika
     Watch History Description: Povijest gledanja bilježi pogledane videozapise i napredak. Statistika gledanja pohranjuje dnevne zbirne podatke o gledanju. Razdoblje čuvanja primjenjuje se samo na povijest gledanja.
     Clear Watch Statistics: Očisti statistiku gledanja
@@ -1377,6 +1433,11 @@ Settings:
       Enable Twitch Page: Omogući stranicu Twitch
       Notify When Live: Obavijesti kada praćeni Twitch kanali počnu prijenos uživo
       Auto Refresh Interval: Razmak automatskog osvježavanja drugih platformi
+    Track Removed Videos: Prati uklonjena videa
+    Notify About Removed Videos: Obavijesti o uklonjenim videima
+    Keep Removed Videos For: Čuvaj uklonjena videa
+    Show Removed Videos: Prikaži uklonjena videa
+    Check Older Videos: Provjeravaj starija videa
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Sakrij pogledane videozapise u pretraživanju i preporukama"
     Hide Full Screen Video Title: Sakrij naslov videozapisa u punom prozoru / preko cijelog zaslona
@@ -1412,6 +1473,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "Zaustavi automatsku reprodukciju tijekom vremena za spavanje i nakon dnevnog ograničenja"
     Hide Popularity Graph: "Sakrij grafikon popularnosti"
     AI Video Summaries: AI sažeci videozapisa
+    Video Card AI Summaries:
+      Video Card AI Summaries: "AI sažeci na karticama videozapisa"
+      Context Menu: "Kontekstni izbornik"
+      Hover: "Pri prelasku mišem"
     Hide: Sakrij
     Collapsed: Sažeti
     Expanded: Prošireni
@@ -1429,6 +1494,8 @@ Settings:
     Sections:
       Digital Wellbeing: "Digitalna dobrobit"
       Visible While Paused: Vidljivo tijekom pauze u punom prozoru / preko cijelog zaslona
+      Subscriptions and Channels: Pretplate i kanali
+      Blocked Content: Blokirani sadržaj
     Hide Channel Avatars: Sakrij avatare kanala
     Shorten View Counts: Skrati prikaz broja pregleda, komentara i oznaka „sviđa mi se” na komentarima
     Hide Live Chat Replay: Sakrij ponovnu reprodukciju razgovora uživo
@@ -1443,9 +1510,43 @@ Settings:
     Add: Dodaj
     Remove: Ukloni
     Hide Channel Shows: Sakrij karticu "Emisije" kanala
+    Rows:
+      Video Lists: Popisi videozapisa
+      Video Lists Description: Izvori, rezultati pretraživanja, stranice kanala i Sljedeći
+      App Interface: Sučelje aplikacije
+      Engagement: Interakcija
+      Comments and Chat: Komentari i razgovor
+      Recommendations: Preporuke
+      Player Extras: Dodatne mogućnosti reprodukcije
+    Chips:
+      Channel Avatars: Avatari kanala
+      Subscriber Counts: Broj pretplatnika
+      Live Streams: Prijenosi uživo
+      Upcoming Premieres: Nadolazeće premijere
+      Playlist Stats: Statistika popisa za reprodukciju
+      Recommendation Details: Razlozi preporuka
+      Sharing Actions: Radnje dijeljenja
+      Watched in Subscriptions: Pogledani videozapisi u pretplatama
+      Watched in Search and Recommendations: Pogledani videozapisi u pretraživanju i preporukama
+      Startup Splash: Početni zaslon
+      Header Sync Indicator: Pokazatelj sinkronizacije u zaglavlju
+      Featured Channels: Istaknuti kanali
+      Likes and Dislikes: Sviđanja i nesviđanja
+      Comment Likes: Ocjene komentara
+      Popularity Graph: Grafikon popularnosti
+      Repeat Stats: Statistika ponavljanja
+      Profile Pictures in Comments: Slike profila u komentarima
+      Live Chat: Razgovor uživo
+      Live Chat Replay: Ponovna reprodukcija razgovora uživo
+      End-Screen Recommendations: Preporuke na završnom zaslonu
+      End-Screen Annotations: Napomene na završnom zaslonu
+      Paid Promotion Badge: Oznaka plaćene promocije
+      A-B Repeat: A-B ponavljanje
+      Full Screen Video Title: Naslov videozapisa u punom prozoru i preko cijelog zaslona
   Data Settings:
     Backup separate profile data: "Ova sigurnosna kopija sadrži i podatke {count} odvojenog profila, koji se vraćaju u taj profil. | Ova sigurnosna kopija sadrži i podatke za {count} odvojena profila, koji se vraćaju u te profile. | Ova sigurnosna kopija sadrži i podatke za {count} odvojenih profila, koji se vraćaju u te profile."
     Subscription cache file: "Ova datoteka samo sprema u predmemoriju videozapise iz tvojih pretplata, ne kanale. Umjesto nje odaberi profiles.db ili izvoz pretplata."
+    Not a NewPipe backup: "Ova ZIP datoteka nije sigurnosna kopija NewPipea."
     Settings could not be imported: "Postavke nije bilo moguće uvesti"
     Some settings could not be imported: "Nije bilo moguće uvesti sve postavke (neuspjelo: {failed} od {total})"
     Scheduled backups: "Zakazane sigurnosne kopije"
@@ -1491,10 +1592,10 @@ Settings:
     Profile Directory: Mapa profila
     Open Profile Directory: Otvori mapu profila
     Invalid JSON row, skipping item: Neispravan JSON u retku {row}, stavka se preskače
-    Import subscriptions formats: 'Podržani formati: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), sigurnosna kopija LibreTubea ili izvoz iz FreeTubea (.json)'
-    Import history formats: 'Podržani formati: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), sigurnosna kopija LibreTubea (.json)'
-    Import playlists formats: 'Podržani formati: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Podržani formati: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Podržani formati: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), sigurnosna kopija NewPipea (.zip), sigurnosna kopija LibreTubea ili izvoz iz FreeTubea (.json)'
+    Import history formats: 'Podržani formati: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), sigurnosna kopija LibreTubea (.json), Invidious (.json), sigurnosna kopija NewPipea (.zip)'
+    Import playlists formats: 'Podržani formati: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), sigurnosna kopija NewPipea (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Podržani formati: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), sigurnosna kopija NewPipea (.zip), sigurnosna kopija LibreTubea (.json)'
     Channel playback speeds: "Brzine reprodukcije kanala"
     Import channel playback speeds: "Uvezi brzine reprodukcije kanala"
     Channel playback speeds file: "Datoteka brzina reprodukcije kanala"
@@ -1781,6 +1882,7 @@ Tutorial:
     Title: Postavke i profili
     Description: Izbornik profila sadrži brze postavke, preuzimanja i sve ostale postavke. Desnom tipkom miša kliknite na njega za promjenu profila.
     Touch Description: Izbornik profila sadrži brze postavke, preuzimanja i sve ostale postavke. Dodirnite ga i zadržite za promjenu profila.
+    Remote Description: Izbornik profila sadrži brze postavke, preuzimanja i sve ostale postavke. Pritisnite ga i zadržite za promjenu profila.
 About:
   Project: Projekt
   Community: Zajednica
@@ -1871,6 +1973,7 @@ Channel:
     Shows: Emisije
     This channel does not currently have any shows: Ovaj kanal trenutno nema emisije
   Show refresh errors: "Prikaži pogreške osvježavanja"
+  Track removed videos: Prati uklonjena videa
 Video:
   Play in Background: "Reproduciraj u pozadini"
   Info panel source: 'Izvor: {source}'
@@ -1879,6 +1982,9 @@ Video:
   Mark As Fully Watched: Označi kao pogledano do kraja
   AI-generated video summary: "Sažetak videozapisa generiran umjetnom inteligencijom"
   Quality and accuracy may vary: "Kvaliteta i točnost mogu varirati"
+  Show AI Summary: "Prikaži AI sažetak"
+  No AI summary: "YouTube nema AI sažetak za ovaj videozapis"
+  Failed to load AI summary: "Učitavanje AI sažetka nije uspjelo"
   Includes paid promotion: Sadržava plaćenu promociju
   Age Restricted Badge: Dobno ograničeno
   Music Video Badge: Glazbeni video
@@ -2251,6 +2357,7 @@ Video:
     Confirm Arguments Warning: "Neki argumenti mogu pokretati programe ili prepisivati datoteke. Nastavite samo ako ste ih sami dodali."
     Run: "Pokreni"
     LaunchCanceledTemplate: "{externalPlayer} nije otvoren"
+  Save Thumbnail: Spremi minijaturu
 Playlist:
   Playlist Already Preloaded: "Svi videozapisi na popisu već su predučitani"
   Playlist Preload Progress: "Predučitavanje videozapisa: {completed} od {requested}"
@@ -2265,6 +2372,8 @@ Playlist:
   Unavailable videos are hidden: Nedostupni videozapisi su skriveni
   Add Playlist to Queue: "Dodaj zbirku u red čekanja"
   Playlist Added to Queue: "Zbirka je dodana u red čekanja"
+  Sort By:
+    Default: Zadano
 Change Format:
   yt-dlp Error Template: "yt-dlp nije mogao pružiti streamove: {error}"
   Local Video File: Lokalna videodatoteka
@@ -2364,6 +2473,7 @@ Context Menu:
   Selection Too Long: Odabir je predug za pretraživanje (> {count} znakova)
   Background Tab: Kartica u pozadini
   Open in an Incognito Tab: Otvori u anonimnoj kartici
+  Copy Links: "Kopiraj poveznice"
 Tab Organizer:
   Tab History: "Povijest kartice"
   Current Page: "Trenutna stranica"
@@ -2420,6 +2530,7 @@ Tab Organizer:
   Close Tab: Zatvori {title}
   No Open Results: Nijedna otvorena kartica ne odgovara ovom pretraživanju.
   Recently Closed: Nedavno zatvoreno
+  Recently Closed Hint: "Dodirnite i zadržite za prikaz svih nedavno zatvorenih kartica"
   Clear: Očisti
   No Closed Results: Nijedna nedavno zatvorena kartica ne odgovara ovom pretraživanju.
   Drag Tab: Povucite za premještanje u grupu
@@ -2524,6 +2635,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: Prosljeđuje video i audio tokove putem poslužitelja. Ostavite ovo uključeno, osim ako poslužitelj dijeli vašu internetsku vezu, jer YouTube šalje tokove samo na adresu koja ih je zatražila. Minijature se uvijek učitavaju izravno s YouTubea.
     Notifications: Odaberi kako te OpenTubeX obavještava o prijenosima uživo, novim videozapisima i automatskim preuzimanjima. Uz Sustav i u aplikaciji obavijesti se prikazuju u OpenTubeXu dok ga koristiš, a inače kao obavijesti sustava, i zvono ih čuva. Isključeno skriva i opcije obavijesti.
     Ignore System Haptics Setting: Vibriraj pri dugom pritisku i gestama čak i kada je povratna informacija na dodir isključena u postavkama Androida.
+    Content Language: Jezik na koji YouTube prevodi naslove i opise videozapisa, ako imaju prijevod, i koji koristi za datume i brojeve. Odnosi se samo na lokalni API.
   Proxy Settings:
     IP Block Recovery Script Path: Putanja datoteke skripte koja se pokreće kada se otkrije blokada IP adrese. OpenTubeX čeka da završi, a zatim ponovno učitava videozapis. Ako je pričuvna metoda omogućena, skripta se pokreće samo ako ni pričuvna metoda ne uspije.
   Player Settings:
@@ -2540,6 +2652,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Kada je omogućeno i brzina reprodukcije nije 1x, reproduktor iza uobičajenog prikaza vremena u zagradama prikazuje vremenske oznake prilagođene brzini reprodukcije.
     Use YouTube-style Shorts: Prikazuje Shorts videozapise u okomitoj mreži na stranicama pretplata i kanala te upotrebljava reproduktor za Shorts videozapise u stilu YouTubea.
     Loop Shorts: Kada je omogućeno, Shorts videozapisi automatski se ponovno pokreću. Kada je isključeno, zaustavljaju se na kraju i prikazuju gumb za ponovnu reprodukciju.
+    Autoplay Next Short: Kad je uključeno, nakon završetka jednog Shorta reproducira se sljedeći Short u feedu. Posljednji Short i Short s otvorenim komentarima ili drugom pločom umjesto toga prate postavku Ponavljaj Shorts.
     Enable Video Zoom: Prikazuje kontrolu Zumiranje u izborniku postavki reproduktora te omogućuje njezine tipkovne prečace i kontrole pomicanja.
     Enable Seek History: Pamti odakle ste premotali u svakom videozapisu dok se aplikacija ne zatvori. Prikazuje popis povijesti premotavanja u izborniku postavki reproduktora i omogućuje njegove tipkovničke prečace.
     Voice-over Translation: Pri zahtjevu za prijevod šalje ID videozapisa, trajanje i odabrani jezik neslužbenoj Yandexovoj usluzi glasovnog prijevoda. Prema zadanim je postavkama isključena.
@@ -2605,6 +2718,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Koliko često OpenTubeX automatski osvježava kanale koje pratite na drugim platformama dok je aplikacija otvorena.
     Enable Twitch Page: Omogućuje otvaranje stranice Twitch iz navigacije i palete naredbi. Ondje možete pregledavati popularne kategorije i kanale uživo te pretraživati Twitch.
     Twitch Notify When Live: Obavještava vas kada neki od Twitch kanala koje pratite počne s prijenosom. OpenTubeX provjerava svakih nekoliko minuta dok je otvoren, a i dok je zatvoren ako tada osvježava pretplate.
+    Track Removed Videos: Kad video nestane iz najnovijih objava pretplaćenog kanala, OpenTubeX ga provjeri dvaput i navede pod Uklonjena videa ako je izbrisan, postavljen kao privatan, skriven za javnost ili više nije dostupan. Može primijetiti samo videa koja su feedovi prije prikazali, a starija povremeno provjerava. Za kanal to možeš isključiti u njegovim postavkama pretplate. Zahtijeva povijest metapodataka, koja se uključuje zajedno s ovom opcijom. Ona čuva njihove naslove i minijature, a njezino brisanje briše i uklonjena videa.
+    Check Older Videos: Koliko često OpenTubeX provjerava dio videa koja više nisu među najnovijim objavama praćenih kanala te ukupan broj pregleda nekih kanala. Kad broj pregleda kanala padne, njegova se videa provjeravaju ranije, ali samo provjera svakog videa odlučuje je li uklonjen.
   Theme Settings:
     Toggle Playback With Tab Icon: Klik na ikonu kartice s videozapisom koji se reproducira ili je pauziran pauzira ga ili nastavlja bez prebacivanja na tu karticu.
     Only Show Important Notifications: Skriva obavijesti u aplikaciji koje samo potvrđuju radnju ili javljaju stanje, uključujući one koje nude Poništi. Pogreške, upozorenja, podsjetnici koje ste postavili i obavijesti koje traže odluku, poput upita za ažuriranje, i dalje se prikazuju. Napredak pozadinskih radnji, poput osvježavanja pretplata, prikazuje se na globalnoj traci napretka umjesto u obavijesti. Obavijesti sustava nisu obuhvaćene.
@@ -2642,9 +2757,9 @@ KeyboardShortcutPrompt:
   Reassign: Ponovno dodijeli
   Sections:
     App:
-      Tabs: "Aplikacija:\_Kartice"
-      Search and Page: "Aplikacija:\_Pretraživanje i stranica"
-      Window and View: "Aplikacija:\_Prozor i prikaz"
+      Tabs: "Aplikacija: Kartice"
+      Search and Page: "Aplikacija: Pretraživanje i stranica"
+      Window and View: "Aplikacija: Prozor i prikaz"
   New Tab: Stvori novu karticu
   Close Tab: Zatvori trenutačnu karticu
   Reload Tab: Ponovno učitaj trenutačnu karticu
@@ -2699,9 +2814,9 @@ CommandPalette:
     One Tab: Najprije otvorite drugu karticu
     Active Tab: Ovo je aktivna kartica
     Active Profile: Ovo je aktivni profil
-    Download Finished: Ovo preuzimanje više nije u tijeku
     Video: Najprije otvorite videozapis
 Downloads:
+  Unsupported yt-dlp Option: 'Ova yt-dlp opcija nije dopuštena: {option}'
   Customize Download: 'Prilagodi…'
   Download Started: 'Započelo je preuzimanje „{title}”'
   Already Downloading: '„{title}” se već preuzima'
@@ -2733,6 +2848,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Očisti neuspjela, otkazana, preskočena i nedostupna preuzimanja
   Clear From List: Ukloni s popisa
   Show in Folder: Prikaži u mapi
+  Share: Podijeli
+  Open With: Otvori pomoću…
   Play Download: Reproduciraj preuzetu datoteku
   Retry Download: Ponovi preuzimanje
   Pause Download: Pauziraj preuzimanje
@@ -3004,6 +3121,9 @@ Subscription Groups:
   Delete Failed: Nije moguće izbrisati grupu.
   Group Icon: Ikona grupe
   No Icon: Bez ikone
+  Show Channels in All: Prikaži kanale u Sve
+  Show Channels in All Description: Kada je isključeno, kanali koji pripadaju samo ovoj grupi sakriveni su iz sažetka pretplata Sve.
+  All Hidden From All: Svi kanali u trenutnom profilu sakriveni su iz sažetka Sve.
 Yattee Server:
   API Error (Click to copy): Greška Yattee poslužitelja (pritisni za kopiranje)
   Unsupported page: Ova stranica nije dostupna s Yattee poslužiteljem. Uključite „{fallbackSetting}” kako biste je učitali lokalnim sučeljem.
@@ -3015,6 +3135,7 @@ Yattee Server:
     Not configured: Unesite URL svog Yattee poslužitelja u odjeljku Postavke → Napredno.
     HTTPS required: Android može reproducirati videa samo s Yattee poslužitelja koji koriste HTTPS.
     Streams unavailable: Streamove ovog videozapisa nije moguće učitati s Yattee poslužitelja. Provjerite poslužitelj pomoću „Testiraj vezu” u odjeljku Postavke → Napredno.
+    Unreachable: Nije moguće pristupiti Yattee poslužitelju ({instance}). Provjerite URL i radi li poslužitelj u Postavke → Napredno.
 Yattee Fallback Warning: Ovaj zahtjev zaobilazi postavljeni Yattee poslužitelj i povezuje se izravno s YouTubeom, otkrivajući vašu IP adresu.
 Update With Package Manager: 'Ažuriraj pomoću {packageManager}:'
 Update Command Copied: 'Naredba za ažuriranje kopirana'
@@ -3125,3 +3246,37 @@ Incognito Tab: Anonimna kartica
 Text Translation:
   Translating, please wait: Pričekajte, prevodi se
   Translation failed: Prevođenje nije uspjelo
+Invidious:
+  Errors:
+    Not configured: Nijedna Invidious instanca nije postavljena. Odaberite jednu u Postavke → Napredno.
+    Unreachable: Nije moguće pristupiti Invidious instanci ({instance}). Možda ne radi ili blokira vašu vezu. Pokušajte drugu instancu u Postavke → Napredno.
+    Unreachable Web: Nije moguće pristupiti Invidious instanci ({instance}). Možda ne radi, blokira vašu vezu (npr. VPN) ili nedostaju CORS zaglavlja. Pokušajte drugu instancu u Postavke → Napredno.
+    Server error: Invidious instanca ({instance}) vratila je pogrešku (HTTP {status}).
+Thumbnail Saved: Minijatura spremljena
+Thumbnail Save Failed: Nije moguće spremiti minijaturu. {error}
+Thumbnail File Not Found: Spremljena minijatura nije pronađena.
+Automatic Thumbnail Save Failed: Nije moguće spremiti minijaturu za „{title}”
+Removed Videos:
+  Removed Videos: Uklonjena videa
+  Description: Videa koja su nestala iz najnovijih objava tvojih pretplata, uz ono što je OpenTubeX utvrdio kad ih je provjerio. Videa koja zadržiš ostaju i nakon razdoblja čuvanja.
+  Tracking Off: Praćenje uklonjenih videa je isključeno.
+  Open Settings: Otvori postavke
+  Empty: Još nisu pronađena uklonjena videa
+  Empty Filter Message: Nijedan uklonjeni video ne odgovara ovim filtrima.
+  Status Filter: Status
+  All Statuses: Svi statusi
+  Detected Filter: Otkriveno
+  Detected: "Otkriveno: {date}"
+  Last Seen: "Zadnji put viđeno: {date}"
+  Keep: Zadrži
+  Statuses:
+    Deleted: Izbrisan
+    Private: Privatan
+    Unlisted: Skriven za javnost
+    Unavailable: Više nije dostupan
+    Unverified: Provjera nije uspjela
+  Notifications:
+    Deleted: Kanal {channel} je izbrisao video
+    Private: Kanal {channel} je postavio video kao privatan
+    Unlisted: Kanal {channel} je skrio video za javnost
+    Unavailable: Video s kanala {channel} više nije dostupan

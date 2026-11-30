@@ -112,8 +112,34 @@ Stats:
   Week by week: Həftəbəhəftə
   Last 14 days: Son 14 gün
   Last 8 weeks: Son 8 həftə
-  Daily chart aria: Son 14 gün ərzində gündəlik baxış müddəti
   Weekly chart aria: Son 8 həftə ərzində həftəlik baxış müddəti
+  Period: Dövr
+  Last 7 days: Son 7 gün
+  Last 30 days: Son 30 gün
+  Last 90 days: Son 90 gün
+  Last 12 months: Son 12 ay
+  All time: Bütün vaxt
+  Month by month: Aybaay
+  Week of: '{date} həftəsi'
+  Period chart aria: 'Baxış müddəti qrafiki: {period}'
+  Unknown channel: Naməlum kanal
+  Breakdown: Kanallar və qruplar
+  In total: 'Cəmi {duration}'
+  Channels: Kanallar
+  Groups: Qruplar
+  Sort by: Sırala
+  Watch time: Baxış müddəti
+  Videos: Videolar
+  Completion rate: Tamamlanma faizi
+  Video count: '{count} video | {count} video'
+  Channel count: '{count} kanal | {count} kanal'
+  Completed share: '{percent} tamamlanıb'
+  Average per video: 'Hər videoya {duration}'
+  No channel data: Bu dövrdə hələ məlum kanalla bağlı baxış müddəti yoxdur. Kanallar bundan sonra baxdığınız videolar üçün qeydə alınacaq.
+  Show all: 'Hamısını göstər ({count})'
+  Show fewer: Daha az göstər
+  Group totals overlap: Kanallar bir neçə qrupa aid ola bilər, buna görə qrupların cəmi ümumi baxış müddətindən çox ola bilər.
+  Unattributed time: 'Məlum kanal olmadan: {duration}, məsələn, kanallar qeydə alınmazdan əvvəl baxılan vaxt.'
   No data: Videolara baxdıqca baxış müddəti burada görünəcək.
   Estimate note: Bu yeniləmədən əvvəlki baxış müddəti saxlanılmış oynatma irəliləyişiniz əsasında təxmin edilir.
   Adjust imported watch time: İdxal edilmiş baxış müddətini tənzimlə
@@ -152,6 +178,11 @@ Home Page:
   Familiar: Tanış
   Balanced: Balanslı
   Explore: Kəşf et
+  Hide saved videos: Saxlanmış videoları gizlət
+  Hide saved off: Sönülü
+  Hide saved favorites and Watch Later: Sevimlilər və Sonra bax
+  Hide saved all playlists: Bütün pleylistlər
+  Hide saved videos description: Saxlanmış videolar tövsiyələrinizə təsir etməyə davam edir.
   Related to: "{title} ilə əlaqəli"
   More from: "{channel} kanalından daha çox"
   Matches interest: "{topic} mövzusuna marağınıza uyğundur"
@@ -269,11 +300,11 @@ Subscriptions:
     Platform: Platforma
     All Platforms: Bütün platformalar
     Followed Channels: Digər platformalarda izlənilən kanallar
-    Description: Abunəliklərinizin Platformalar tabında yükləmələrini görmək üçün Twitch, SoundCloud, PeerTube, Rumble, Odysee və media.ccc.de platformalarındakı kanalları izləyin. Kanalları axtarışla tapın və ya səhifələrinin ünvanı ilə əlavə edin. Onların mediası yt-dlp ilə oynadılır.
+    Description: Abunəliklərinizin Platformalar tabında yükləmələrini görmək üçün Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion və media.ccc.de platformalarındakı kanalları izləyin. Kanalları axtarışla tapın və ya səhifələrinin ünvanı ilə əlavə edin. Onların mediası yt-dlp ilə oynadılır.
     Platform Description: Abunəliklərinizin Platformalar tabında yükləmələrini görmək üçün {platform} platformasındakı kanalları izləyin. Kanalları axtarışla tapın və ya səhifələrinin ünvanı ilə əlavə edin. Onların mediası yt-dlp ilə oynadılır.
     Add Channel: Kanal əlavə et
     Search Or Paste Channel: Axtarın və ya kanal ünvanını yapışdırın
-    Invalid Channel: Twitch, SoundCloud, PeerTube, Rumble, Odysee və ya media.ccc.de platformasında kanal səhifəsinin ünvanını daxil edin.
+    Invalid Channel: Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion və ya media.ccc.de platformasında kanal səhifəsinin ünvanını daxil edin.
     Channel Not Found: Bu ünvanda kanal yoxdur.
     Channel Already Followed: Bu kanalı artıq izləyirsiniz.
     Channel Could Not Be Loaded: Kanal yüklənə bilmədi.
@@ -317,7 +348,7 @@ User Playlists:
   Removal threshold: "Silinmə həddi"
   Removal threshold Tooltip: "Seçilmiş faizə çatdıqda və sonuna ən çox 2 dəqiqə qaldıqda videolar silinir. 0% seçildikdə oxutma başlayanda, 100% seçildikdə isə oxutma bitəndə silinir."
   Repair Playlists: Pleylistləri düzəlt
-  Repair Description: YouTube Takeout ZIP faylını idxal etdikdən sonra çatışmayan video məlumatlarını bərpa edin. Pleylist sırası dəyişmir.
+  Repair Description: Pleylistləri idxal etdikdən sonra çatışmayan video məlumatlarını bərpa edin. Pleylist sırası dəyişmir.
   Remove Unavailable Videos: "Əlçatan olmayan videoları silin"
   Remove Unavailable Videos Confirmation: "Əlçatan olmayan videoları silmək istəyirsiniz? Tapıldı: {count}. Yoxlamaq mümkün olmadı: {uncertain}. Yoxlanılmayan videolar saxlanılacaq."
   Add Missing Videos: Çatışmayan videoları mənbə pleylistdən əlavə et
@@ -486,6 +517,7 @@ Settings:
     All Settings: Bütün tənzimləmələr
     Profile Selector Hint: Profilləri dəyişmək üçün profil nişanına sağ klikləyə də bilərsiniz
     Profile Selector Touch Hint: Profilləri dəyişmək üçün profil nişanına basıb saxlaya da bilərsiniz
+    Profile Selector Remote Hint: Profilləri dəyişmək üçün profil nişanını basıb saxlaya da bilərsiniz
   Categories:
     General Description: Dil, başlanğıc, tablar və tərcümə
     Appearance: Görünüş
@@ -494,7 +526,7 @@ Settings:
     Layout: Düzülüş
     Playback Description: Oynadıcının defolt ayarları, titrlər və kanal üzrə ayarlar
     Subscriptions Description: Lent yeniləməsi, yeni video bildirişləri və RSS lentləri
-    Downloads Description: Endirmə qovluğu, şablonlar və avtomatik endirmələr
+    Downloads Description: Endirmə qovluğu, şablonlar, avtomatik endirmələr və miniatürlər
     Focus: Fokus
     Focus Description: Gizlədilmiş məzmun, baxış limitləri, xatırlatmalar və valideyn nəzarəti
     Add-ons: Əlavələr
@@ -682,6 +714,14 @@ Settings:
       Tooltip: Səhifə açılanda şərhləri yüklə və sürüşdürdükcə daha çox şərh yüklə.
     Haptic Feedback: Haptik rəy
     Ignore System Haptics Setting: Sistemin haptik ayarına məhəl qoyma
+    Sections:
+      Startup and Tabs: Başlanğıc və vərəqlər
+      Language and Region: Dil və bölgə
+      System: Sistem
+      Browsing: Gəzinti
+    Content Language:
+      Content Language: Məzmun dili
+      App Language: Tətbiq dili
   Context Menu Search Settings:
     Context Menu Search Settings: Kontekst menyusunda axtarış
     Description: Seçilmiş mətnə sağ kliklədikdə görünəcək axtarış sistemlərini seçin. Axtarışlar ilkin brauzerinizdə açılır.
@@ -1019,6 +1059,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Oynatma sürətinə uyğunlaşdırılmış vaxt göstəricisini göstər
     Use YouTube-style Shorts: YouTube üslubunda qısa videolardan istifadə et
     Loop Shorts: Qısa videoları təkrarla
+    Autoplay Next Short: Növbəti qısa videonu avtomatik oynat
     Upcoming Videos to Preload: Əvvəlcədən yüklənəcək növbəti videolar
     Concurrent Preloads: Eyni vaxtda əvvəlcədən yükləmələr
     Remember Volume: Səs səviyyəsini yadda saxla
@@ -1160,6 +1201,8 @@ Settings:
     Automatic Downloads No Channels: Avtomatik endirmələri tənzimləməzdən əvvəl bir kanala abunə olun.
     No Matching Automatic Download Channels: Axtarışınıza uyğun kanal yoxdur.
     Automatic Downloads Livestreams: Canlı yayımlar
+    Automatic Downloads Save Thumbnails: Miniatürləri saxla
+    No Media Download: Medianı endirmə
     Minimum Duration Seconds: Minimum müddət (saniyə)
     Maximum Duration Seconds: Maksimum müddət (saniyə)
     Minimum File Size MB: Minimum fayl ölçüsü (MB)
@@ -1173,6 +1216,18 @@ Settings:
       Download Automatically Only: Yalnız bu hallarda avtomatik endir
       On Unmetered Networks: Limitsiz şəbəkələrdə
       While Charging: Şarj olunarkən
+  Thumbnail Saving:
+    Thumbnail Saving: Miniatürlər
+    Enable: Miniatür Saxlamanı Aktivləşdir
+    Folder: Miniatür Qovluğu
+    Folder Placeholder: İlk saxlamada soruşulur
+    Ask Where To Save Description: Bu cihaz hər miniatürün harada saxlanacağını soruşur.
+    File Name Label: Fayl Adı Şablonu
+    File Name Tooltip: Aşağıdakı dəyişənləri istifadə edə bilərsiniz. %c Kanal adı. %v Video başlığı. %i Video ID. %Y İl 4 rəqəm. %M Ay 2 rəqəm. %D Gün 2 rəqəm. %H Saat 2 rəqəm. %N Dəqiqə 2 rəqəm. %S Saniyə 2 rəqəm. Tarix videonun dərc olunduğu vaxtdır, bu məlum deyilsə, miniatürün saxlandığı vaxtdır.
+    Automatic Saving Description: Yeni yükləmələrin miniatürlərini avtomatik saxlamaq üçün Avtomatik endirmələri idarə et bölməsində onların kanalları üçün Miniatürləri saxla seçimini aktivləşdirin. Avtomatik saxlama üçün miniatür qovluğu lazımdır.
+    Example:
+      Title: Video başlığı
+      Channel: Kanal adı
   External Software Settings:
     Create YouTube session: "YouTube sessiyası yarat"
     YouTube session hint: "Lazım gələrsə daxil olun və sessiyanı yadda saxlayın. Ayarlarda sessiyanın endirmələr, oxutma və ya subtitrlər üçün istifadəsini seçin."
@@ -1326,6 +1381,7 @@ Settings:
     History Data: Saxlanmış tarixçələr
     Video Metadata Description: Dəstəklənən videoların əvvəlki başlıqlarını, miniatürlərini və təsvirlərini saxlayır. Köhnə versiyalar silindikdən sonra bərpa edilə bilməz.
     Video Metadata Effect: Saxlanmış metaməlumat versiyaları həmişəlik silinəcək. Videonun cari məlumatları yenidən alına bilər.
+    Removed Videos Effect: "Abunəliklərinizdə tapılan silinmiş videolar da, saxladıqlarınız daxil olmaqla, silinəcək."
     Watch History: Baxış tarixçəsi və statistikası
     Watch History Description: Baxış tarixçəsi baxılmış videoları və irəliləyişi qeyd edir. Baxış statistikası gündəlik baxış cəmlərini saxlayır. Saxlanma müddəti yalnız baxış tarixçəsinə aiddir.
     Clear Watch Statistics: Baxış statistikasını təmizlə
@@ -1374,6 +1430,11 @@ Settings:
       Enable Twitch Page: Twitch səhifəsini aktiv et
       Notify When Live: İzlənilən Twitch kanalları canlı yayına başlayanda bildiriş göndər
       Auto Refresh Interval: Digər platformaların avtomatik yenilənmə aralığı
+    Track Removed Videos: Silinmiş videoları izlə
+    Notify About Removed Videos: Silinmiş videolar barədə bildiriş göndər
+    Keep Removed Videos For: Silinmiş videoları saxlama müddəti
+    Show Removed Videos: Silinmiş videoları göstər
+    Check Older Videos: Köhnə videoları yoxla
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Baxılmış videoları axtarışda və tövsiyələrdə gizlət"
     Hide Full Screen Video Title: Tam pəncərədə / tam ekranda video başlığını gizlət
@@ -1409,6 +1470,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "Yatma Vaxtında və Gündəlik Limitdən Sonra Avtomatik Oynatmanı Dayandır"
     Hide Popularity Graph: "Populyarlıq qrafikini gizlət"
     AI Video Summaries: Süni intellekt video xülasələri
+    Video Card AI Summaries:
+      Video Card AI Summaries: "Videoların kartlarında süni intellekt xülasələri"
+      Context Menu: "Kontekst menyusu"
+      Hover: "Üzərinə gətirdikdə"
     Hide: Gizlət
     Collapsed: Yığılmış
     Expanded: Genişləndirilmiş
@@ -1423,6 +1488,8 @@ Settings:
     Sections:
       Digital Wellbeing: "Rəqəmsal Rifah"
       Visible While Paused: Tam pəncərədə / tam ekranda fasilə zamanı görünənlər
+      Subscriptions and Channels: Abunəliklər və kanallar
+      Blocked Content: Bloklanmış məzmun
     Hide Channel Avatars: Kanal avatarlarını gizlət
     Shorten View Counts: Baxış, şərh və şərh bəyənmə saylarını qısalt
     Hide Live Chat Replay: Canlı söhbətin təkrarını gizlət
@@ -1437,9 +1504,43 @@ Settings:
     Show Video Title: Video başlığını göstər
     Show Bottom Right Actions Dock: Aşağı sağdakı əməliyyat panelini göstər
     Paused Interface Hide Delay: Fasilə interfeysinin gizlənmə gecikməsi
+    Rows:
+      Video Lists: Video siyahıları
+      Video Lists Description: Lentlər, axtarış nəticələri, kanal səhifələri və Növbəti
+      App Interface: Tətbiq interfeysi
+      Engagement: Qarşılıqlı əlaqə
+      Comments and Chat: Şərhlər və söhbət
+      Recommendations: Tövsiyələr
+      Player Extras: Oynadıcı əlavələri
+    Chips:
+      Channel Avatars: Kanal avatarları
+      Subscriber Counts: Abunəçi sayları
+      Live Streams: Canlı yayımlar
+      Upcoming Premieres: Yaxınlaşan premyeralar
+      Playlist Stats: Pleylist statistikası
+      Recommendation Details: Tövsiyə səbəbləri
+      Sharing Actions: Paylaşım fəaliyyətləri
+      Watched in Subscriptions: Abunəliklərdə baxılmış videolar
+      Watched in Search and Recommendations: Axtarışda və tövsiyələrdə baxılmış videolar
+      Startup Splash: Başlanğıc ekranı
+      Header Sync Indicator: Başlıqdakı sinxronizasiya göstəricisi
+      Featured Channels: Seçilmiş kanallar
+      Likes and Dislikes: Bəyənmələr və bəyənməmələr
+      Comment Likes: Şərh bəyənmələri
+      Popularity Graph: Populyarlıq qrafiki
+      Repeat Stats: Təkrar statistikası
+      Profile Pictures in Comments: Şərhlərdəki profil şəkilləri
+      Live Chat: Canlı söhbət
+      Live Chat Replay: Canlı söhbətin təkrarı
+      End-Screen Recommendations: Son ekran tövsiyələri
+      End-Screen Annotations: Son ekran qeydləri
+      Paid Promotion Badge: Ödənişli tanıtım nişanı
+      A-B Repeat: A-B təkrarı
+      Full Screen Video Title: Tam pəncərədə və tam ekranda video başlığı
   Data Settings:
     Backup separate profile data: "Bu ehtiyat nüsxə həmçinin {count} ayrı profilin məlumatlarını ehtiva edir, bunlar həmin profilə bərpa olunur. | Bu ehtiyat nüsxə həmçinin {count} ayrı profilin məlumatlarını ehtiva edir, bunlar həmin profillərə bərpa olunur."
     Subscription cache file: "Bu fayl yalnız abunəliklərinizin videolarını keşləyir, kanalları yox. Bunun əvəzinə profiles.db və ya abunəlik ixracını seçin."
+    Not a NewPipe backup: "Bu ZIP faylı NewPipe ehtiyat nüsxəsi deyil."
     Settings could not be imported: "Parametrləri idxal etmək mümkün olmadı"
     Some settings could not be imported: "Bütün parametrləri idxal etmək mümkün olmadı ({total} parametrdən {failed} uğursuz oldu)"
     Scheduled backups: "Planlaşdırılmış ehtiyat nüsxələr"
@@ -1486,10 +1587,10 @@ Settings:
     Open Profile Directory: Profil qovluğunu aç
     Export OpenTubeX: OpenTubeX məlumatlarını ixrac et
     Invalid JSON row, skipping item: "{row} sətrində etibarsız JSON var, element ötürülür"
-    Import subscriptions formats: 'Dəstəklənən formatlar: OpenTubeX (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), LibreTube ehtiyat nüsxəsi və ya OpenTubeX ixracı (.json)'
-    Import history formats: 'Dəstəklənən formatlar: OpenTubeX (.db), YouTube Takeout (.json), LibreTube ehtiyat nüsxəsi (.json)'
-    Import playlists formats: 'Dəstəklənən formatlar: OpenTubeX (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Dəstəklənən formatlar: OpenTubeX (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Dəstəklənən formatlar: OpenTubeX (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), NewPipe ehtiyat nüsxəsi (.zip), LibreTube ehtiyat nüsxəsi və ya OpenTubeX ixracı (.json)'
+    Import history formats: 'Dəstəklənən formatlar: OpenTubeX (.db), YouTube Takeout (.json), LibreTube ehtiyat nüsxəsi (.json), Invidious (.json), NewPipe ehtiyat nüsxəsi (.zip)'
+    Import playlists formats: 'Dəstəklənən formatlar: OpenTubeX (.db), YouTube Takeout (.csv), Invidious (.json), NewPipe ehtiyat nüsxəsi (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Dəstəklənən formatlar: OpenTubeX (.db), YouTube Takeout (.json), NewPipe ehtiyat nüsxəsi (.zip), LibreTube ehtiyat nüsxəsi (.json)'
     Channel playback speeds: "Kanal oynatma sürətləri"
     Import channel playback speeds: "Kanal oynatma sürətlərini idxal et"
     Channel playback speeds file: "Kanal oynatma sürətləri faylı"
@@ -1769,6 +1870,7 @@ Tutorial:
     Title: Tənzimləmələr və profillər
     Description: Profil menyunuzda cəld tənzimləmələr, yükləmələr və bütün digər tənzimləmələr var. Profillər arasında keçid etmək üçün onun üzərinə sağ klikləyin.
     Touch Description: Profil menyunuzda cəld tənzimləmələr, yükləmələr və bütün digər tənzimləmələr var. Profillər arasında keçid etmək üçün ona toxunub saxlayın.
+    Remote Description: Profil menyunuzda cəld tənzimləmələr, yükləmələr və bütün digər tənzimləmələr var. Profillər arasında keçid etmək üçün onu basıb saxlayın.
 About:
   Project: Layihə
   Community: İcma
@@ -1851,6 +1953,7 @@ Channel:
     Correct: "Düzgün"
     Incorrect: "Səhv"
   Show refresh errors: "Yeniləmə xətalarını göstər"
+  Track removed videos: Silinmiş videoları izlə
 Video:
   Play in Background: "Arxa planda oynat"
   Info panel source: 'Mənbə: {source}'
@@ -1859,6 +1962,9 @@ Video:
   Mark As Fully Watched: Tam baxılmış kimi işarələ
   AI-generated video summary: "Süni intellektlə yaradılmış video xülasəsi"
   Quality and accuracy may vary: "Keyfiyyət və dəqiqlik dəyişə bilər"
+  Show AI Summary: "Süni intellekt xülasəsini göstər"
+  No AI summary: "YouTube-da bu video üçün süni intellekt xülasəsi yoxdur"
+  Failed to load AI summary: "Süni intellekt xülasəsini yükləmək alınmadı"
   Includes paid promotion: Ödənişli tanıtım daxildir
   Age Restricted Badge: Yaş məhdudiyyətli
   Music Video Badge: Musiqi videosu
@@ -2227,6 +2333,7 @@ Video:
     Confirm Arguments Warning: "Bəzi arqumentlər proqramları işə sala və ya faylların üzərinə yaza bilər. Yalnız onları özünüz əlavə etmisinizsə davam edin."
     Run: "İşə sal"
     LaunchCanceledTemplate: "{externalPlayer} açılmadı"
+  Save Thumbnail: Miniatürü Saxla
 Playlist:
   Close Playlist: Pleylisti bağla
   Preload Playlist: Bütün videoları öncədən yüklə
@@ -2240,6 +2347,8 @@ Playlist:
   Playlist Preload Pagination Failed: Pleylist tam yüklənə bilmədiyi üçün öncədən yükləmə ləğv edildi.
   Add Playlist to Queue: "Pleylisti növbəyə əlavə et"
   Playlist Added to Queue: "Pleylist növbəyə əlavə edildi"
+  Sort By:
+    Default: İlkin
 Change Format:
   yt-dlp Error Template: "yt-dlp axınları təmin edə bilmədi: {error}"
   Local Video File: Yerli video faylı
@@ -2339,6 +2448,7 @@ Context Menu:
   Selection Too Long: Seçim axtarış üçün çox uzundur (> {count} simvol)
   Background Tab: Arxa plan tabı
   Open in an Incognito Tab: Gizli vərəqdə aç
+  Copy Links: "Linkləri köçür"
 Tab Organizer:
   Tab History: "Vərəqçə tarixçəsi"
   Current Page: "Cari səhifə"
@@ -2395,6 +2505,7 @@ Tab Organizer:
   Close Tab: "{title} bağla"
   No Open Results: Bu axtarışa uyğun açıq vərəq yoxdur.
   Recently Closed: Son bağlananlar
+  Recently Closed Hint: "Bütün son bağlanmış tabları görmək üçün toxunub saxlayın"
   Clear: Təmizlə
   No Closed Results: Bu axtarışa uyğun son bağlanmış vərəq yoxdur.
   Drag Tab: Qrupa köçürmək üçün sürüklə
@@ -2499,6 +2610,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: Video və audio axınlarını server vasitəsilə ötürür. Server sizinlə eyni internet bağlantısından istifadə etmirsə, bunu aktiv saxlayın, çünki YouTube axınları yalnız onları sorğulayan ünvana təqdim edir. Miniatürlər həmişə birbaşa YouTube-dan yüklənir.
     Notifications: OpenTubeX-in sizi canlı yayımlar, yeni yükləmələr və avtomatik endirmələr barədə necə xəbərdar edəcəyini seçin. Sistem və tətbiqdaxili seçimində bildirişlər OpenTubeX-dən istifadə edərkən tətbiqin içində, əks halda sistem bildirişi kimi görünür və zəng onları saxlayır. Söndürülüb seçimi bildiriş seçimlərini də gizlədir.
     Ignore System Haptics Setting: Android ayarlarında toxunma rəyi söndürülsə belə, uzun basma və jestlərdə titrə.
+    Content Language: YouTube-un video başlıqlarını və təsvirlərini, tərcüməsi olduqda, tərcümə etdiyi və tarixlər və saylar üçün istifadə etdiyi dil. Yalnız yerli API-yə aiddir.
   Proxy Settings:
     IP Block Recovery Script Path: IP bloklanması aşkarlandıqda icra ediləcək skript faylının yolu. OpenTubeX onun bitməsini gözləyir, sonra videonu yenidən yükləyir. Ehtiyat mənbəyə keçid aktivdirsə, skript yalnız həmin keçid də uğursuz olduqda icra edilir.
   Player Settings:
@@ -2512,6 +2624,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Aktivləşdirildikdə və oynatma sürəti 1x-dən fərqli olduqda, oynadıcı adi vaxt göstəricisindən sonra mötərizədə oynatma sürətinə uyğunlaşdırılmış vaxt göstəricilərini göstərir.
     Use YouTube-style Shorts: Abunəlik və kanal səhifələrində Shorts videolarını şaquli torda göstərir və YouTube üslublu Shorts oynadıcısından istifadə edir.
     Loop Shorts: Aktivləşdirildikdə, Shorts videoları avtomatik yenidən başlayır. Bağlandıqda, Shorts videoları sonda dayanır və yenidən oynatma düyməsini göstərir.
+    Autoplay Next Short: Aktiv olduqda, biri bitəndə lentdəki növbəti qısa video oynadılır. Sonuncu qısa video və şərhləri və ya başqa paneli açıq olan qısa video isə Qısa videoları təkrarla ayarına uyğun davranır.
     Enable Video Zoom: Oynadıcının tənzimləmələr menyusunda miqyas idarəsini göstərir və onun klaviatura qısayollarını və görüntünü sürüşdürmə idarələrini aktivləşdirir.
     Enable Seek History: Tətbiq bağlanana qədər hər videoda haradan keçid etdiyinizi yadda saxlayır. Pleyerin parametrlər menyusunda keçid tarixçəsi siyahısını göstərir və onun klaviatura qısayollarını aktivləşdirir.
     Continue Playback When Screen Is Locked: Səsi arxa planda oynatmağa davam edir və Android media idarələrini təmin edir. Tətbiq artıq görünmədikdə oynatmanı dayandırmaq üçün bunu bağlayın.
@@ -2580,6 +2693,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Tətbiq açıq olarkən OpenTubeX-in digər platformalarda izlədiyiniz kanalları nə qədər tez-tez avtomatik yenilədiyi.
     Enable Twitch Page: Twitch səhifəsini naviqasiyadan və əmr palitrasından açmağa imkan verir. Orada məşhur kateqoriyalara və canlı kanallara baxa, Twitch-də axtarış edə bilərsiniz.
     Twitch Notify When Live: İzlədiyiniz Twitch kanallarından biri yayına başlayanda sizə bildiriş göndərir. OpenTubeX açıq olarkən hər bir neçə dəqiqədən bir yoxlayır, bağlı olarkən isə abunəlikləri yeniləyirsə, onda da yoxlayır.
+    Track Removed Videos: Abunə olduğunuz kanalın son yükləmələrindən video yox olduqda, OpenTubeX onu iki dəfə yoxlayır və video silinibsə, şəxsi edilibsə, siyahıdan çıxarılıbsa və ya artıq mövcud deyilsə, onu Silinmiş videolar bölməsində göstərir. Yalnız lentlərin əvvəllər göstərdiyi videoları aşkar edə bilər və köhnələrini vaxtaşırı yoxlayır. Kanal üçün bunu onun abunəlik ayarlarında söndürə bilərsiniz. Metaməlumat tarixçəsi tələb olunur və bununla birlikdə aktivləşir. Tarixçə videoların başlıqlarını və miniatürlərini saxlayır, onu təmizləmək silinmiş videoları da təmizləyir.
+    Check Older Videos: OpenTubeX-in izlənən kanalların son yükləmələri arasında artıq olmayan videoların bir qismini və bəzi kanalların ümumi baxış sayını nə qədər tez-tez yoxladığı. Kanalın baxış sayı azaldıqda onun videoları daha tez yoxlanılır, lakin videonun silinib-silinmədiyinə yalnız hər videonun öz yoxlanışı qərar verir.
   Theme Settings:
     Toggle Playback With Tab Icon: Oxudulan və ya fasilə verilmiş videosu olan vərəqin ikonuna klikləmək, həmin vərəqə keçmədən videonu fasiləyə verir və ya davam etdirir.
     Only Show Important Notifications: Yalnız əməliyyatı təsdiqləyən və ya vəziyyət bildirən tətbiqdaxili bildirişləri, o cümlədən Geri al təklif edənləri gizlədir. Xətalar, xəbərdarlıqlar, qurduğunuz xatırlatmalar və yeniləmə təklifləri kimi qərar tələb edən bildirişlər yenə də görünür. Abunəliklərin yenilənməsi kimi arxa fon əməliyyatlarının gedişatı bildiriş əvəzinə ümumi irəliləyiş zolağında göstərilir. Sistem bildirişlərinə təsir etmir.
@@ -2672,9 +2787,9 @@ CommandPalette:
     One Tab: Əvvəlcə başqa vərəq açın
     Active Tab: Bu, aktiv vərəqdir
     Active Profile: Bu, aktiv profildir
-    Download Finished: Bu endirmə artıq davam etmir
     Video: Əvvəlcə video açın
 Downloads:
+  Unsupported yt-dlp Option: 'Bu yt-dlp seçiminə icazə verilmir: {option}'
   Customize Download: 'Fərdiləşdir…'
   Download Started: '"{title}" endirilməyə başladı'
   Already Downloading: '"{title}" artıq endirilir'
@@ -2706,6 +2821,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Uğursuz, ləğv edilmiş, keçilmiş və çatışmayanları təmizlə
   Clear From List: Siyahıdan təmizlə
   Show in Folder: Qovluqda göstər
+  Share: Paylaş
+  Open With: Bununla aç…
   Play Download: Endiriləni oynat
   Retry Download: Endirməni yenidən sına
   Pause Download: Endirməni dayandır
@@ -2973,6 +3090,9 @@ Subscription Groups:
   Delete Failed: Qrupu silmək mümkün olmadı.
   Group Icon: Qrup nişanı
   No Icon: Nişan yoxdur
+  Show Channels in All: Kanalları Hamısı bölməsində göstər
+  Show Channels in All Description: Deaktiv edildikdə, yalnız bu qrupda olan kanallar Hamısı abunəlik lentindən gizlədilir.
+  All Hidden From All: Cari profildəki bütün kanallar Hamısı lentindən gizlədilib.
 Yattee Server:
   API Error (Click to copy): Yattee Server Xətası (Köçürmək üçün kliklə)
   Unsupported page: Bu səhifə Yattee serveri ilə əlçatan deyil. Onu yerli API ilə yükləmək üçün “{fallbackSetting}” seçimini aktiv edin.
@@ -2984,6 +3104,7 @@ Yattee Server:
     Not configured: Yattee serverinizin URL-ini Tənzimləmələr → Qabaqcıl bölməsində daxil edin.
     HTTPS required: Android yalnız HTTPS istifadə edən Yattee serverlərindəki videoları oynada bilər.
     Streams unavailable: Bu videonun axınları Yattee serverindən yüklənə bilmədi. Serveri yoxlamaq üçün Tənzimləmələr → Qabaqcıl bölməsində “Bağlantını yoxla” düyməsindən istifadə edin.
+    Unreachable: Yattee serverinə ({instance}) qoşulmaq olmadı. Ayarlar → Əlavə bölməsində URL-i və serverin işlədiyini yoxlayın.
 Yattee Fallback Warning: Bu sorğu konfiqurasiya etdiyiniz Yattee serverindən yan keçərək birbaşa YouTube-a qoşulur və IP ünvanınızı açıqlayır.
 Update With Package Manager: '{packageManager} ilə yeniləyin:'
 Update Command Copied: 'Yeniləmə əmri kopyalandı'
@@ -3094,3 +3215,37 @@ Incognito Tab: Gizli vərəq
 Text Translation:
   Translating, please wait: Tərcümə edilir, zəhmət olmasa gözləyin
   Translation failed: Tərcümə alınmadı
+Invidious:
+  Errors:
+    Not configured: Heç bir Invidious instansiyası quraşdırılmayıb. Ayarlar → Əlavə bölməsindən birini seçin.
+    Unreachable: Invidious instansiyasına ({instance}) qoşulmaq olmadı. O, işləmir və ya bağlantınızı bloklayır ola bilər. Ayarlar → Əlavə bölməsindən başqa instansiya sınayın.
+    Unreachable Web: Invidious instansiyasına ({instance}) qoşulmaq olmadı. O, işləmir, bağlantınızı bloklayır (məsələn, VPN) və ya CORS başlıqları çatışmır ola bilər. Ayarlar → Əlavə bölməsindən başqa instansiya sınayın.
+    Server error: Invidious instansiyası ({instance}) xəta qaytardı (HTTP {status}).
+Thumbnail Saved: Miniatür saxlanıldı
+Thumbnail Save Failed: Miniatür saxlanıla bilmədi. {error}
+Thumbnail File Not Found: Saxlanılmış miniatür tapılmadı.
+Automatic Thumbnail Save Failed: '"{title}" videosunun miniatürü saxlanıla bilmədi'
+Removed Videos:
+  Removed Videos: Silinmiş videolar
+  Description: Abunəliklərinizin son yükləmələrindən yox olan videolar və onları yoxlayarkən OpenTubeX tərəfindən tapılan nəticələr. Saxladığınız videolar saxlama müddəti bitdikdən sonra da qalır.
+  Tracking Off: Silinmiş videoların izlənməsi söndürülüb.
+  Open Settings: Tənzimləmələri aç
+  Empty: Hələ silinmiş video tapılmayıb
+  Empty Filter Message: Bu filtrlərə uyğun silinmiş video yoxdur.
+  Status Filter: Status
+  All Statuses: Bütün statuslar
+  Detected Filter: Aşkarlanma
+  Detected: "Aşkarlanıb: {date}"
+  Last Seen: "Son görülmə: {date}"
+  Keep: Saxla
+  Statuses:
+    Deleted: Silinib
+    Private: Şəxsi
+    Unlisted: Siyahıda olmayan
+    Unavailable: Artıq mövcud deyil
+    Unverified: Yoxlamaq mümkün olmadı
+  Notifications:
+    Deleted: "{channel} bir videonu sildi"
+    Private: "{channel} bir videonu şəxsi etdi"
+    Unlisted: "{channel} bir videonu siyahıdan çıxardı"
+    Unavailable: "{channel} kanalından bir video artıq mövcud deyil"

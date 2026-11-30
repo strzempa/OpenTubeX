@@ -8,8 +8,10 @@ import { numberSyncMessage, readSynced, settingSyncMessage, writeSynced } from '
 import { canRendererWriteSetting } from './settingWriteGuard'
 import { TabManager } from './tabs/TabManager'
 import { recordSubscriptionFeedTitles } from './videoMetadataCache'
+import { observeSubscriptionFeedReplacements } from './removedVideos'
 import { seenMarksSettingId } from '../subscriptionSeenMarkSettings.js'
 import { hasSeenMarkChanges } from '../seenMarks.js'
+import { normalizeWatchTimeSource } from '../renderer/helpers/watchStatsChannels.js'
 
 /**
  * Whether a datastore request reads the whole datastore.
@@ -334,10 +336,15 @@ export function setupDatastoreIpc({ datastoreRequests, onSettingUpserted, onSett
           return merged
         }
 
-        case DBActions.WATCH_STATS.ADD_WATCH_TIME:
-          await handlers.watchStats.addWatchTime(data.date, data.seconds)
-          syncOtherWindows(IpcChannels.SYNC_WATCH_STATS, event, scope, { event: SyncEvents.WATCH_STATS.ADD_WATCH_TIME, data })
+        case DBActions.WATCH_STATS.ADD_WATCH_TIME: {
+          const source = normalizeWatchTimeSource(data.source)
+          await handlers.watchStats.addWatchTime(data.date, data.seconds, source)
+          syncOtherWindows(IpcChannels.SYNC_WATCH_STATS, event, scope, {
+            event: SyncEvents.WATCH_STATS.ADD_WATCH_TIME,
+            data: { date: data.date, seconds: data.seconds, source },
+          })
           return null
+        }
 
         case DBActions.WATCH_STATS.MIGRATE_HISTORY:
           return await handlers.watchStats.migrateHistory()
@@ -698,9 +705,11 @@ export function setupDatastoreIpc({ datastoreRequests, onSettingUpserted, onSett
           return null
 
         case DBActions.SUBSCRIPTION_CACHE.UPDATE_FEEDS: {
-          const applied = await baseHandlers.subscriptionCache.updateFeeds(data)
+          const replacements = []
+          const applied = await baseHandlers.subscriptionCache.updateFeeds(data, replacement => replacements.push(replacement))
           const updates = data.filter((_, index) => applied[index])
           recordSubscriptionFeedTitles(updates)
+          observeSubscriptionFeedReplacements(replacements)
           if (updates.length > 0) {
             syncOtherWindows(IpcChannels.SYNC_SUBSCRIPTION_CACHE, event, null, { event: SyncEvents.SUBSCRIPTION_CACHE.UPDATE_FEEDS, data: updates })
           }

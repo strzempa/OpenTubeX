@@ -69,7 +69,7 @@
     <FtFlexBox
       class="flexBox routerView"
       role="main"
-      :inert="isAnyPromptOpen"
+      :inert="isAnyPromptOpen && !rotationFullscreen"
     >
       <template v-if="usesLogicalTabs">
         <TabContent
@@ -93,10 +93,12 @@
         </Transition>
       </RouterView>
     </FtFlexBox>
-    <!-- Leave keyframes avoid staging classes that restyle the settings subtree. -->
+    <!-- Keyframes avoid staging classes that restyle the settings subtree. -->
     <Transition
       name="settings-window"
       :css="!settingsWindowMorphing"
+      enter-from-class=""
+      enter-to-class=""
       leave-from-class=""
       leave-to-class=""
       v-bind="settingsWindowMorphing ? getUtilityWindowMorphHooks() : {}"
@@ -203,6 +205,7 @@
     <FtPrompt
       v-if="multipleTabsActionPrompt != null"
       autosize
+      :card-class="isCapacitor ? 'capacitorTabsPrompt' : ''"
       :label="multipleTabsActionPromptTitle"
       :extra-labels="[multipleTabsActionPromptMessage, t('Confirmations.Settings Hint')]"
       :option-names="multipleTabsActionPromptNames"
@@ -264,8 +267,15 @@
       @open="openSharedYoutubeLink"
       @close="sharedYoutubeLink = null"
     />
+    <!-- Phones pick playlists for a single video in the same sheet as the video's own Save button -->
+    <FtAddToPlaylistDropdown
+      v-if="addToPlaylistSheetVideo"
+      :video-data="addToPlaylistSheetVideo"
+      force-sheet
+      @closed="store.dispatch('hideAddToPlaylistPrompt')"
+    />
     <FtPlaylistAddVideoPrompt
-      v-if="showAddToPlaylistPrompt"
+      v-else-if="showAddToPlaylistPrompt"
     />
     <FtCreatePlaylistPrompt
       v-if="showCreatePlaylistPrompt"
@@ -285,9 +295,16 @@
           @touchstart.stop
           @touchend.stop
           @dblclick.stop
-          @click.stop.self="closeMobileLinkActions"
+          @click.stop
           @keydown.esc.stop="backMobileContextMenu"
         >
+          <!-- Escape on the sheet closes it from the keyboard. -->
+          <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
+          <div
+            class="bottomSheetBackdrop"
+            data-bottom-sheet-backdrop
+            @click="closeMobileLinkActions"
+          />
           <section
             ref="mobileLinkActionsRef"
             class="mobileLinkActions"
@@ -383,7 +400,8 @@
                     type="button"
                     :role="action.checked === undefined ? 'menuitem' : action.type === 'radio' ? 'menuitemradio' : 'menuitemcheckbox'"
                     :aria-checked="action.checked"
-                    :aria-label="action.label"
+                    :aria-label="action.detail ? `${action.label} ${action.detail}` : action.label"
+                    :data-label="action.label"
                     :disabled="action.enabled === false"
                     :aria-haspopup="action.submenu ? 'menu' : undefined"
                     @click="runMobileContextAction(action)"
@@ -406,7 +424,13 @@
                       v-else
                       aria-hidden="true"
                     />
-                    <span>{{ action.label }}</span>
+                    <span>
+                      {{ action.label }}
+                      <span
+                        v-if="action.detail"
+                        class="mobileLinkActionDetail"
+                      >{{ action.detail }}</span>
+                    </span>
                     <span
                       v-if="action.submenu"
                       class="mobileLinkSubmenuArrow"
@@ -639,6 +663,7 @@
 import { useBottomSheetDismiss } from './composables/useBottomSheetDismiss'
 import { OPEN_MOBILE_CONTEXT_MENU_EVENT } from './helpers/buttonMenu'
 import { installIosContextMenu } from './helpers/iosContextMenu'
+import { getFullscreenLayer, onFullscreenLayerChange } from './helpers/fullscreenLayer'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/google-sans'
 import '@fontsource-variable/figtree'
@@ -678,6 +703,7 @@ import SideNav from './components/SideNav/SideNav.vue'
 import TabBar from './components/TabBar/TabBar.vue'
 import WindowControls from './components/WindowControls/WindowControls.vue'
 import CapacitorTabletTabBar from './components/TabBar/CapacitorTabletTabBar.vue'
+import { multipleTabsActionConfirmationKey } from './tabs/multipleTabsActionConfirmation'
 import TabContent from './components/TabContent/TabContent.vue'
 import FtPrompt from './components/FtPrompt/FtPrompt.vue'
 import { initializeAndroidIncomingShare } from './helpers/androidIncomingShare'
@@ -688,7 +714,7 @@ import { isExternalMediaHistoryId } from './helpers/externalMediaHistory'
 import DigitalWellbeing from './components/DigitalWellbeing/DigitalWellbeing.vue'
 import FtButton from './components/FtButton/FtButton.vue'
 import FtToast from './components/FtToast/FtToast.vue'
-import { initializeNetworkRecovery } from './helpers/networkRecovery'
+import { getConnectionState, initializeNetworkRecovery } from './helpers/networkRecovery'
 import FtProgressBar from './components/FtProgressBar/FtProgressBar.vue'
 import FtContextMenu from './components/FtContextMenu/FtContextMenu.vue'
 import { lockBodyScroll, unlockBodyScroll } from './components/FtPrompt/scrollLock'
@@ -724,7 +750,7 @@ import { updateAppIcon, updateTrayIcon } from './helpers/desktopIcons'
 import { resolveBaseTheme, resolveSystemThemeSettings } from '../appearanceSettings'
 import { calculateColorLuminance, resolveColor } from './helpers/colors'
 import { matchesKeyboardShortcut } from './helpers/keyboardShortcuts'
-import { hasVisibleGamepadLayer, initializeGamepadNavigation } from './helpers/gamepadNavigation'
+import { deactivateActiveRangeInput, hasVisibleGamepadLayer, initializeGamepadNavigation, initializeRemoteNavigation } from './helpers/gamepadNavigation'
 import { initializeAndroidBack } from './helpers/androidBack'
 import {
   combineAndroidBackPreviews,
@@ -744,7 +770,7 @@ import {
 import { startProgressBarOperation } from './helpers/progressBar'
 import { initializePlatformInfo, isLinuxWayland, supportsAutoPictureInPictureMinimize } from './helpers/platform'
 import { cacheStartupAppearance, revealStartupSplash } from './helpers/startupSplash'
-import { mirrorAppState } from './helpers/rootClasses'
+import { mirrorAppState, useRootClass } from './helpers/rootClasses'
 import {
   shouldShowProgressStartToast,
   shouldUseProgressToast,
@@ -792,6 +818,7 @@ import {
   normalizeTabBarPosition
 } from './constants/tabBarPosition'
 import {
+  cacheCompletedTutorialAudience,
   getLastUsedVersion,
   getTutorialAudience,
   markTutorialCompleted,
@@ -808,8 +835,10 @@ import { initializeCapacitorTabService } from './tabs/CapacitorTabService'
 import { tabMediaCoordinator } from './tabs/TabMediaCoordinator'
 import { tabRuntimeRegistry } from './tabs/TabRuntimeRegistry'
 import { getTabAvatarUrl, getTabPageIcon, getTabPreviewFallbackUrl } from './tabs/tabPreview'
-import { preloadResolvedRoute, preloadUtilityRoutes } from './router/index'
+import { preloadResolvedRoute, preloadUtilityRoutes, SettingsWindow } from './router/index'
 import { installRoutePreloadIntent } from './helpers/routePreloadIntent'
+import { installVideoPrefetchIntent } from './helpers/videoPrefetchIntent'
+import { startPlayerScriptRefresh } from './helpers/api/playerScriptRefresh'
 import { installFocusClearance } from './helpers/focusClearance'
 import { getTabsKeptLoaded } from './tabs/TabResidency'
 import { initializeCapacitorPullToRefresh } from './helpers/capacitorPullToRefresh'
@@ -817,9 +846,10 @@ import { initializeHapticFeedback } from './helpers/mobileHaptics'
 import { getWebViewHeapStatistics, startMemoryPressureMonitor } from './helpers/memoryPressure'
 import { collapseSeparators } from './helpers/menuSeparators'
 import { supportsYouTubeAccount } from './helpers/youtube-account-state'
+import { holdWindowedLists } from './helpers/windowedList'
 
-const SettingsWindow = defineAsyncComponent(() => import('./views/Settings/Settings.vue'))
 const SharedYoutubeLinkPrompt = defineAsyncComponent(() => import('./components/SharedYoutubeLinkPrompt/SharedYoutubeLinkPrompt.vue'))
+const FtAddToPlaylistDropdown = defineAsyncComponent(() => import('./components/FtAddToPlaylistDropdown/FtAddToPlaylistDropdown.vue'))
 const FtPlaylistAddVideoPrompt = defineAsyncComponent(() => import('./components/FtPlaylistAddVideoPrompt/FtPlaylistAddVideoPrompt.vue'))
 const FtCreatePlaylistPrompt = defineAsyncComponent(() => import('./components/FtCreatePlaylistPrompt/FtCreatePlaylistPrompt.vue'))
 const FtSearchFilters = defineAsyncComponent(() => import('./components/FtSearchFilters/FtSearchFilters.vue'))
@@ -862,7 +892,18 @@ const pageSwipeNeighborIds = computed(() => {
 
 const topNav = useTemplateRef('topNav')
 const organizerSwipeActive = ref(false)
+const organizerPrewarming = ref(false)
 const pageSwipe = shallowRef(null)
+// The pages slide out of the viewport sideways, which must not evict their rows.
+let releasePageSwipeWindowedLists = null
+watch(() => pageSwipe.value !== null, swiping => {
+  if (swiping) {
+    releasePageSwipeWindowedLists ??= holdWindowedLists()
+  } else {
+    releasePageSwipeWindowedLists?.()
+    releasePageSwipeWindowedLists = null
+  }
+}, { flush: 'sync' })
 let pageSwipePointer = null
 let pageSwipeClickPointerId = null
 let pageSwipeClickTimeout = null
@@ -891,13 +932,13 @@ function startPageSwipe(event) {
     time: event.timeStamp,
     width,
     dragging: false,
-    cancelled: false
+    canceled: false
   }
 }
 
 function movePageSwipe(event) {
   const pointer = pageSwipePointer
-  if (!pointer || pointer.id !== event.pointerId || pointer.cancelled) return
+  if (!pointer || pointer.id !== event.pointerId || pointer.canceled) return
 
   const distance = event.clientX - pointer.x
   const verticalDistance = Math.abs(event.clientY - pointer.y)
@@ -918,7 +959,7 @@ function movePageSwipe(event) {
 
   if (isAnyPromptOpen.value || activeTabId.value !== pointer.fromId || presentedTabId.value !== pointer.fromId) {
     // Keep tracking the release so cancellation cannot turn a drag into a click.
-    pointer.cancelled = true
+    pointer.canceled = true
     pageSwipe.value = null
     if (pointer.organizer) {
       pointer.organizer.cancel()
@@ -930,7 +971,8 @@ function movePageSwipe(event) {
   if (!pointer.dragging) {
     pointer.dragging = true
     pageSwipeClickPointerId = event.pointerId
-    event.currentTarget.setPointerCapture(event.pointerId)
+    // A drag that starts with the release has nothing left to capture.
+    if (event.type !== 'pointerup') event.currentTarget.setPointerCapture(event.pointerId)
   }
   event.preventDefault()
 
@@ -961,16 +1003,20 @@ function suppressPageSwipeClick(event) {
   event.stopPropagation()
 }
 
-async function finishPageSwipe(event, cancelled = false) {
+async function finishPageSwipe(event, canceled = false) {
   const pointer = pageSwipePointer
   if (!pointer || pointer.id !== event.pointerId) return
+  // A busy page can merge its last moves, even the first one past the drag
+  // threshold, into the release, so a drag ends where the finger lifted, not
+  // at the last move the page handled.
+  if (!canceled) movePageSwipe(event)
   pageSwipePointer = null
   // Keep suppression for the click dispatched with pointerup, then expire it
   // even when capture release or cancellation produces no click.
   if (pointer.dragging) pageSwipeClickTimeout = window.setTimeout(clearPageSwipeClick, 0)
   if (pointer.organizer) {
     try {
-      await pointer.organizer.finish(event.timeStamp - pointer.time, cancelled || pointer.cancelled || isAnyPromptOpen.value || activeTabId.value !== pointer.fromId || presentedTabId.value !== pointer.fromId)
+      await pointer.organizer.finish(event.timeStamp - pointer.time, canceled || pointer.canceled || isAnyPromptOpen.value || activeTabId.value !== pointer.fromId || presentedTabId.value !== pointer.fromId)
     } finally {
       organizerSwipeActive.value = false
     }
@@ -979,7 +1025,7 @@ async function finishPageSwipe(event, cancelled = false) {
   const swipe = pageSwipe.value
   if (!swipe) return
 
-  const commit = !cancelled && !isAnyPromptOpen.value && shouldFinishPageSwipe(swipe.offset, swipe.width, event.timeStamp - pointer.time) &&
+  const commit = !canceled && !isAnyPromptOpen.value && shouldFinishPageSwipe(swipe.offset, swipe.width, event.timeStamp - pointer.time) &&
     findSwipeTab(store.getters.getTabs, swipe.fromId, swipe.direction)?.id === swipe.toId
   const reducedMotion = document.documentElement.dataset.reducedMotion === 'reduce'
   if (!reducedMotion) {
@@ -1023,6 +1069,19 @@ async function finishPageSwipe(event, cancelled = false) {
     }
   } finally {
     pageSwipe.value = null
+  }
+}
+
+/** Lets the phone tab organizer draw once before its first opening, see its prewarm(). */
+async function prewarmTabOrganizer() {
+  const organizer = topNav.value?.organizerSwipe
+  if (!organizer || document.visibilityState !== 'visible' || pageSwipePointer || pageSwipe.value ||
+    organizerSwipeActive.value || isAnyPromptOpen.value || activeTabId.value !== presentedTabId.value) return
+  organizerPrewarming.value = true
+  try {
+    await organizer.prewarm()
+  } finally {
+    organizerPrewarming.value = false
   }
 }
 
@@ -1158,6 +1217,22 @@ const settingsWindowMorphing = computed(() => store.getters.getSettingsWindowMor
 /** @type {import('vue').ComputedRef<boolean>} */
 const showAddToPlaylistPrompt = computed(() => store.getters.getShowAddToPlaylistPrompt)
 
+/**
+ * The single video to show in the phone playlist sheet instead of the prompt.
+ * Loading videos, several videos, and copies of a playlist (which name the new playlist) keep the prompt.
+ * It is chosen when the prompt opens, so resizing the window does not swap one for the other.
+ * @type {import('vue').ShallowRef<object | null>}
+ */
+const addToPlaylistSheetVideo = shallowRef(null)
+watch(showAddToPlaylistPrompt, (show) => {
+  const videos = store.getters.getToBeAddedToPlaylistVideoList
+  addToPlaylistSheetVideo.value = show && phoneLayout.value && videos.length === 1 &&
+    store.getters.getToBeAddedToPlaylistPendingVideos == null &&
+    Object.keys(store.getters.getNewPlaylistDefaultProperties).length === 0
+    ? videos[0]
+    : null
+})
+
 /** @type {import('vue').ComputedRef<boolean>} */
 const showCreatePlaylistPrompt = computed(() => store.getters.getShowCreatePlaylistPrompt)
 
@@ -1221,12 +1296,17 @@ const hardwareKeyboardAttached = ref(!isCapacitor)
 provide('hardwareKeyboardAttached', hardwareKeyboardAttached)
 const mobileContextLink = ref(null)
 const mobileContextActions = shallowRef(null)
-const mobileContextMenuTarget = shallowRef(document.fullscreenElement ?? document.body)
-function updateMobileContextMenuTarget() {
-  mobileContextMenuTarget.value = document.fullscreenElement ?? document.body
+const mobileContextMenuTarget = shallowRef(getFullscreenLayer() ?? document.body)
+// Android's rotation fullscreen is a popover in the watch layout, which, unlike
+// a fullscreen element, stays inert with the route. It covers the route anyway.
+const rotationFullscreen = ref(false)
+function updateFullscreenLayer() {
+  const layer = getFullscreenLayer()
+  mobileContextMenuTarget.value = layer ?? document.body
+  rotationFullscreen.value = layer !== null && layer !== document.fullscreenElement
 }
-document.addEventListener('fullscreenchange', updateMobileContextMenuTarget)
-onBeforeUnmount(() => document.removeEventListener('fullscreenchange', updateMobileContextMenuTarget))
+updateFullscreenLayer()
+onBeforeUnmount(onFullscreenLayerChange(updateFullscreenLayer))
 const mobileContextMenuPath = ref([])
 const mobileContextMenuStack = computed(() => {
   const stack = [{ label: mobileContextLinkLabel.value, items: unref(mobileContextActions.value?.actions) ?? [] }]
@@ -1278,14 +1358,34 @@ async function openMobileContextActions(menu) {
   if (!mobileContextActions.value) {
     mobileContextTrigger = menu.trigger ?? null
     setMobileContextTriggerExpanded(mobileContextTrigger, true)
+    rememberMobileContextFocus()
   }
   mobileContextMenuPath.value = []
   mobileContextLink.value = null
   mobileContextActions.value = menu
   await nextTick()
-  mobileLinkActionsRef.value?.focus({ preventScroll: true })
+  focusMobileLinkActions()
 }
 provide('openMobileContextActions', openMobileContextActions)
+
+/**
+ * A menu opened from a control's context menu, such as by a keyboard or a TV
+ * remote, returns the focus to that control when it closes.
+ */
+function rememberMobileContextFocus() {
+  const focused = document.activeElement
+  if (mobileContextTrigger === null && focused instanceof HTMLElement && focused !== document.body &&
+    !mobileLinkActionsRef.value?.contains(focused)) {
+    mobileContextReturnFocus = focused
+  }
+}
+
+/** A TV remote starts on the first action, as it has no other way to point at one. */
+function focusMobileLinkActions() {
+  const sheet = mobileLinkActionsRef.value
+  const target = (television.value && sheet?.querySelector('button:enabled')) || sheet
+  target?.focus({ preventScroll: true })
+}
 /** @param {CustomEvent} event */
 function handleOpenMobileContextMenu(event) {
   openMobileContextActions(event.detail)
@@ -1345,10 +1445,19 @@ const mobileContextLinkCopyUrl = computed(() => {
     ? resolveMobileContextLinkCopyUrl(href, window.location.href.split('#')[0])
     : null
 })
+/**
+ * A hold opens the sheet under the finger, and the platform's own hold then
+ * selects text there: an action label, or text of the inert page behind it.
+ * @param {Event} event
+ */
+function preventMobileContextSelection(event) {
+  event.preventDefault()
+}
 watch(() => mobileContextLink.value !== null || mobileContextActions.value !== null, (isOpen) => {
   if (isOpen && !mobileLinkActionsLocked) {
     lockBodyScroll()
     store.commit('addOpenPrompt', mobileLinkActionsPromptId)
+    document.addEventListener('selectstart', preventMobileContextSelection, true)
     mobileLinkActionsLocked = true
   }
 })
@@ -1356,6 +1465,7 @@ function releaseMobileContextSheet() {
   if (mobileContextLink.value || mobileContextActions.value || !mobileLinkActionsLocked) return
   store.commit('removeOpenPrompt', mobileLinkActionsPromptId)
   unlockBodyScroll()
+  document.removeEventListener('selectstart', preventMobileContextSelection, true)
   mobileLinkActionsLocked = false
   const trigger = mobileContextReturnFocus
   mobileContextReturnFocus = null
@@ -1414,6 +1524,8 @@ let removeLibraryNoticesListener = null
 let removeOpenUrlListener = null
 let stopTitlingUnloadedTabs = null
 let removeRoutePreloadIntent = null
+let removeVideoPrefetchIntent = null
+let stopPlayerScriptRefresh = null
 let removeFocusClearance = null
 let removeCapacitorIntegrationListeners = null
 let removeAndroidIncomingShare = null
@@ -1435,9 +1547,14 @@ function isSyncSettingsVisible() {
   return settingsWindowOpen.value && section !== null && section.getClientRects().length > 0
 }
 
-watch([dataReady, () => store.getters.getSyncServerError], ([ready, error]) => {
+watch([
+  dataReady,
+  () => store.getters.getSyncServerError,
+  // An automatic sync that fails again with the same error only stops being quiet.
+  () => store.getters.getSyncServerErrorQuiet,
+], ([ready, error, quiet]) => {
   // Blocked deletions have their own notification that opens their review.
-  if (!ready || error === '' || isSyncSettingsVisible() || store.getters.getSyncServerPendingDeletion) return
+  if (!ready || error === '' || quiet || isSyncSettingsVisible() || store.getters.getSyncServerPendingDeletion) return
 
   showToast({
     message: t('Settings.Sync Settings.Sync failed', { error }),
@@ -1454,6 +1571,14 @@ function scheduleIdleStartupWork() {
   const run = () => {
     idleStartupWorkId = null
     preloadUtilityRoutes()
+    if (process.env.SUPPORTS_LOCAL_API) {
+      stopPlayerScriptRefresh ??= startPlayerScriptRefresh({
+        shouldRefresh: () => store.getters.getBackendPreference === 'local' && getConnectionState() !== 'offline' &&
+          !document.hidden,
+        refresh: () => import('./helpers/api/local').then(({ prepareLocalPlayerScript }) => prepareLocalPlayerScript())
+      })
+    }
+    if (isCapacitor) prewarmTabOrganizer()
     // Chromium starts polling gamepads as soon as a page listens for them,
     // which blocks this thread until the main process has set that up.
     const startGamepadNavigation = () => initializeGamepadNavigation({
@@ -1792,6 +1917,7 @@ function previewManagedExternalSoftwareUpdatePrompt(event) {
 async function initializeTutorial(hasExistingInstallation, lastUsedVersion, persistedAudience) {
   try {
     const audience = getTutorialAudience(persistedAudience)
+    if (audience === 'completed') cacheCompletedTutorialAudience()
     if (audience === 'completed' || audience === 'existing') return false
     if (hasExistingInstallation === null) return false
 
@@ -1850,6 +1976,15 @@ onMounted(async () => {
   removeRoutePreloadIntent = installRoutePreloadIntent({
     preload: path => preloadResolvedRoute(router.resolve(path))
   })
+  if (process.env.SUPPORTS_LOCAL_API) {
+    removeVideoPrefetchIntent = installVideoPrefetchIntent({
+      prefetch: videoId => {
+        import('./helpers/api/local')
+          .then(({ prefetchLocalVideoStreams }) => prefetchLocalVideoStreams(videoId))
+          .catch(error => console.warn('Could not prefetch the pressed video', error))
+      }
+    })
+  }
   let tabsReady = Promise.resolve()
   if (supportsYtDlp) {
     removeYtDlpBinaryUpdatedListener = ytDlp.addYtDlpBinaryUpdatedListener(() => {
@@ -1906,7 +2041,7 @@ onMounted(async () => {
         removeCapacitorIntegrationListeners = cleanup
       })
     ))
-    removeCapacitorTabPreviews = initializeCapacitorTabPreviews(store, computed(() => pageSwipe.value || organizerSwipeActive.value), tabsReady, tabId => navigation.isTabLoading(tabId))
+    removeCapacitorTabPreviews = initializeCapacitorTabPreviews(store, computed(() => pageSwipe.value || organizerSwipeActive.value || organizerPrewarming.value), tabsReady, tabId => navigation.isTabLoading(tabId))
     removeCapacitorTabAvatars = initializeCapacitorTabAvatars(store, tabsReady)
   }
   // A failed load is no empty catalog, so it repairs no theme selections.
@@ -2178,9 +2313,11 @@ onBeforeUnmount(() => {
   if (mobileLinkActionsLocked) {
     store.commit('removeOpenPrompt', mobileLinkActionsPromptId)
     unlockBodyScroll()
+    document.removeEventListener('selectstart', preventMobileContextSelection, true)
     mobileLinkActionsLocked = false
   }
   tabletTabStripQuery.removeEventListener('change', handleTabletTabStripChange)
+  releasePageSwipeWindowedLists?.()
   capacitorTabService?.dispose()
   removeCapacitorTabPreviews?.()
   removeCapacitorTabAvatars?.()
@@ -2204,6 +2341,7 @@ onBeforeUnmount(() => {
   rssFeedAutoRefresh.stop()
   platformFeedAutoRefresh.stop()
   stopTwitchLiveNotifications?.()
+  stopRemovedVideoChecks?.()
   stopCommentReplyNotifications?.()
   stopAndroidNotificationSuppressions?.()
   clearInterval(historyCleanupTimer)
@@ -2235,6 +2373,8 @@ onBeforeUnmount(() => {
   removeOpenUrlListener?.()
   stopTitlingUnloadedTabs?.()
   removeRoutePreloadIntent?.()
+  removeVideoPrefetchIntent?.()
+  stopPlayerScriptRefresh?.()
   removeFocusClearance?.()
   removeCapacitorIntegrationListeners?.()
   removeAndroidIncomingShare?.()
@@ -2375,8 +2515,18 @@ let stopTwitchLiveNotifications = null
 let stopCommentReplyNotifications = null
 let commentReplyNotificationsLoading = false
 let stopAndroidNotificationSuppressions = null
+let stopRemovedVideoChecks = null
 watch(dataReady, (ready) => {
   if (ready && stopTwitchLiveNotifications === null) stopTwitchLiveNotifications = startTwitchLiveNotifications()
+  if (ready && process.env.IS_ELECTRON && stopRemovedVideoChecks === null) {
+    // Checks the videos that disappeared from subscription feeds, see the main process' removedVideos.js
+    stopRemovedVideoChecks = () => {}
+    import('./helpers/removedVideos')
+      .then(({ startRemovedVideoChecks }) => {
+        if (!appUnmounted) stopRemovedVideoChecks = startRemovedVideoChecks()
+      })
+      .catch(error => console.error('Failed to start removed video checks', error))
+  }
   if (ready && stopAndroidNotificationSuppressions === null) {
     stopAndroidNotificationSuppressions = startAndroidNotificationSuppressions()
   }
@@ -2907,6 +3057,22 @@ watch(outlinesHidden, hidden => {
   document.documentElement.classList.toggle('hideOutlines', hidden)
 }, { flush: 'sync', immediate: true })
 
+// Android TV and Google TV: the remote's D-pad moves the focus, which therefore always shows.
+const television = computed(() => store.getters.getTelevision)
+useRootClass('appTelevision', television)
+let removeRemoteNavigation = null
+watch(television, enabled => {
+  removeRemoteNavigation?.()
+  removeRemoteNavigation = null
+  if (enabled) {
+    store.dispatch('showOutlines')
+    removeRemoteNavigation = initializeRemoteNavigation({
+      onNavigate: () => store.dispatch('showOutlines'),
+    })
+  }
+}, { immediate: true })
+onBeforeUnmount(() => removeRemoteNavigation?.())
+
 // On <html>, like hideOutlines, so every list in the document matches.
 watch(() => store.getters.getTitleLineLimit, lines => {
   const root = document.documentElement
@@ -3134,6 +3300,8 @@ function getAndroidBackTarget() {
 }
 
 async function handleAndroidBack() {
+  // A remote's Back releases a slider before it closes the view around it.
+  if (deactivateActiveRangeInput()) return
   if (mobileContextLink.value !== null || mobileContextActions.value !== null) {
     backMobileContextMenu()
     return
@@ -3176,7 +3344,7 @@ function shouldInterceptAndroidBack() {
     (tabId && store.getters.getTabHistoryState(tabId).canGoBack) ||
     isSideNavShown() || settingsWindowOpen.value || isAnyPromptOpen.value ||
     mobileContextLink.value || mobileContextActions.value ||
-    document.fullscreenElement || document.querySelector('.ftVideoPlayer.fullWindow, dialog[open], .topNav.phoneSearchOpen, .iconDropdown') ||
+    document.fullscreenElement || document.querySelector('.ftVideoPlayer.fullWindow, dialog[open], .topNav.phoneSearchOpen, .iconDropdown, [data-gamepad-active]') ||
     hasVisibleGamepadLayer())
 }
 
@@ -3473,8 +3641,9 @@ function handleKeyboardShortcuts(event) {
     store.dispatch('showOutlines')
   }
 
-  // Tab keyboard shortcuts (Electron only)
-  if (process.env.IS_ELECTRON) {
+  // Tab keyboard shortcuts, also for hardware keyboards with mobile tabs.
+  // The mobile tab switcher and sheets are modal, so tabs stay put behind them.
+  if (process.env.IS_ELECTRON || (isCapacitor && store.getters.getTabsEnabled && !isAnyPromptOpen.value)) {
     // Ctrl+1..9: Switch to tab by number
     if (matchesKeyboardShortcut(event, shortcuts.SWITCH_TO_TAB)) {
       if (!isTypingTarget(event.target)) {
@@ -3489,7 +3658,7 @@ function handleKeyboardShortcuts(event) {
     }
 
     // F1: Toggle between horizontal and vertical tabs
-    if (matchesKeyboardShortcut(event, shortcuts.TOGGLE_TAB_ORIENTATION) && !isTypingTarget(event.target)) {
+    if (process.env.IS_ELECTRON && matchesKeyboardShortcut(event, shortcuts.TOGGLE_TAB_ORIENTATION) && !isTypingTarget(event.target)) {
       event.preventDefault()
       cycleTabLayout()
       return
@@ -3508,7 +3677,7 @@ function handleKeyboardShortcuts(event) {
       return
     }
 
-    if (matchesKeyboardShortcut(event, shortcuts.RESTORE_CLOSED_WINDOW)) {
+    if (process.env.IS_ELECTRON && matchesKeyboardShortcut(event, shortcuts.RESTORE_CLOSED_WINDOW)) {
       event.preventDefault()
       window.ftElectron.reopenClosedWindow()
       return
@@ -3525,24 +3694,27 @@ function handleKeyboardShortcuts(event) {
     if (matchesKeyboardShortcut(event, shortcuts.CLOSE_TAB)) {
       event.preventDefault()
       closeShortcutTabs().then((hasRemainingTabs) => {
-        if (!hasRemainingTabs) {
+        if (!hasRemainingTabs && process.env.IS_ELECTRON) {
           window.close()
         }
       })
       return
     }
 
-    // Ctrl+Tab: Next tab
+    // Ctrl+Tab: Next tab. The mobile apps switch directly, without the
+    // desktop switcher and its captured previews.
     if (matchesKeyboardShortcut(event, shortcuts.NEXT_TAB)) {
       event.preventDefault()
-      cycleTabSwitcher(1)
+      if (isCapacitor) store.dispatch('nextTab')
+      else cycleTabSwitcher(1)
       return
     }
 
     // Ctrl+Shift+Tab: Previous tab
     if (matchesKeyboardShortcut(event, shortcuts.PREV_TAB)) {
       event.preventDefault()
-      cycleTabSwitcher(-1)
+      if (isCapacitor) store.dispatch('prevTab')
+      else cycleTabSwitcher(-1)
       return
     }
 
@@ -4168,6 +4340,11 @@ function confirmMultipleTabsAction(count, action) {
   return multipleTabsActionPromptPromise
 }
 
+provide(multipleTabsActionConfirmationKey, {
+  confirm: confirmMultipleTabsAction,
+  open: computed(() => multipleTabsActionPrompt.value != null),
+})
+
 /**
  * @param {'confirm' | 'cancel' | 'neverAskAgain' | null} option
  */
@@ -4332,13 +4509,14 @@ async function handleMobileLinkContextMenu(event) {
 
   event.preventDefault()
   event.stopPropagation()
+  if (!mobileContextActions.value && !mobileContextLink.value) rememberMobileContextFocus()
   const channel = getChannelLinkDetails(link)
   mobileContextActions.value = channel
     ? { title: channel.name, actions: getChannelLinkMenuItems(channel, t) }
     : null
   mobileContextLink.value = link
   await nextTick()
-  mobileLinkActionsRef.value?.focus({ preventScroll: true })
+  focusMobileLinkActions()
 }
 
 /** @param {'yes' | 'no' | null} answer */
@@ -4383,7 +4561,7 @@ function handleMobileContextKeydown(event) {
   const row = focused?.closest('.mobileLinkQuickActionRow')
   if ((forward || backward) && !row) {
     if (forward && focused?.getAttribute('aria-haspopup') === 'menu') {
-      const action = mobileContextMenuRows.value.find(item => item.label === focused.getAttribute('aria-label'))
+      const action = mobileContextMenuRows.value.find(item => item.label === focused.dataset.label)
       if (action) runMobileContextAction(action, { focusFirstItem: true })
     } else if (backward && mobileContextMenuStack.value.length > 1) {
       backMobileContextMenu()
@@ -4409,7 +4587,7 @@ async function backMobileContextMenu() {
   const triggerLabel = mobileContextMenuStack.value.at(-1).label
   mobileContextMenuPath.value = mobileContextMenuPath.value.slice(0, mobileContextMenuStack.value.length - 2)
   await nextTick()
-  mobileLinkActionsRef.value?.querySelector(`[role="menuitem"][aria-label="${CSS.escape(triggerLabel)}"]:not(:disabled)`)?.focus({ preventScroll: true })
+  mobileLinkActionsRef.value?.querySelector(`[role="menuitem"][data-label="${CSS.escape(triggerLabel)}"]:not(:disabled)`)?.focus({ preventScroll: true })
 }
 
 async function runMobileContextAction(action, { focusFirstItem = false } = {}) {

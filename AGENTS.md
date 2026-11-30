@@ -26,9 +26,17 @@ Screenshots, recordings, logs, URLs, and data the user shares show their own con
 
 ## Follow-ups
 
-Fix follow-ups in the current task by default, including bugs that predate it: a missing test, an edge case or cleanup, a bug in a component you touched or of the same kind as the one you are fixing. "It predates this PR" or "it affects other places too" is not a reason to defer.
+Finish the whole task before you hand off; do not leave parts of it as follow-ups. The task includes:
 
-Record a follow-up instead only when it lies in an unrelated area, is larger or riskier work, or needs the user's decision. Contributors list it in the PR description; maintainers record it as their instructions describe.
+- everything the request and its linked issue ask for
+- rough edges, gaps, and missing polish in what you built
+- missing tests, edge cases, and cleanups
+- bugs in the components and flows you touched, or of the same kind as the one you are fixing, including ones that predate your change
+- failures within the task's own scope, such as another failing workflow or test when your task is fixing failed workflows
+
+Size, risk, a different root cause, new strings and their translations, native or platform work, more test runs, "it predates this PR", and "it affects other places too" are not reasons to defer. A change too large for one PR gets split into several PRs. A risky change gets more verification. When part of the task needs the user's decision, ask with your question tool and keep working on the rest instead of listing it as open.
+
+Record a follow-up only when it lies in an area the task does not touch, when it needs something you cannot get (hardware, an account, an upstream fix or release, a reply from someone else), or when the user chose to leave it for later. Something that cannot be done at all is a limitation: explain it in your reply instead. Contributors list follow-ups in the PR description; maintainers record them as their instructions describe.
 
 ## Documentation
 
@@ -66,6 +74,7 @@ Do not add tests that assert exact cosmetic styling (colors, spacing, alignment,
 
 - Before running E2E tests, `dist-e2e` must reflect the current sources, assets, and build configuration. Run `pnpm run test:e2e:pack` if it is missing, any of those changed, or its freshness is uncertain, including when running unchanged tests against application changes.
 - For filtered runs, invoke Playwright directly, for example `pnpm exec playwright test -c e2e/playwright.config.mjs e2e/tests/network/channel.spec.mjs --project=network --grep "test name"`. Never use `pnpm run test:e2e -- ...`; the extra `--` breaks argument parsing and can launch the full suite.
+- Tests, including throwaway reproductions and captures, use the default Tally themes: leave `baseTheme`, `systemDarkTheme`, and `systemLightTheme` at their defaults, or set `baseTheme` to `openTubeXDark` or `openTubeXLight` for a fixed one, and match the body class with `defaultThemeClass`. `dark` and `light` are the classic themes; seed them or another theme only when the test covers that theme or needs main and secondary colors, which the Tally themes lack, and say why in a comment.
 - Never run a whole E2E project locally; it takes one to two hours and loads the machine the whole time. This includes changes to shared components, theme tokens, or fixtures, dependency and Playwright upgrades, and audits. Pick specs by grepping for the changed component, class, token, or helper and for assertions on the changed behavior; for changes that affect every test, start with one spec per area. If a change still needs the full suite, push the branch and run `gh workflow run e2e.yml --ref <branch> -f project=offline`, or ask the user.
 - On a user's graphical desktop, keep test windows out of their session. On Linux with Xvfb installed, each worker starts a private display automatically; do not set `E2E_XVFB=0`. Otherwise install Xvfb or use another private X server. Not needed in CI or headless environments.
 - Tag an offline test with `@scale` only when fractional UI Scale can break what it measures (scroll-range clamping, virtualized lists, drag and position math, measured overflow), instead of looping over scales; the `offline-95` and `offline-125` projects rerun them, so each tag triples the test's cost, and the `uiScale` fixture holds the current value.
@@ -73,7 +82,7 @@ Do not add tests that assert exact cosmetic styling (colors, spacing, alignment,
 
 ### Android
 
-- Debug builds install as `org.opentubex.app.dev` (OpenTubeX Dev). Launch `org.opentubex.app.dev/org.opentubex.app.MainActivity`; instrumentation uses `org.opentubex.app.dev.test`. Use `assembleNightly` only to build the published nightly identity. See `android/SIGNING.md`.
+- Debug builds install as `org.opentubex.app.dev` (OpenTubeX Dev). Launch `org.opentubex.app.dev/org.opentubex.app.MainActivity`; instrumentation uses `org.opentubex.app.dev.test`. Use `assembleNightly` only to build the published nightly identity.
 - Verify Android-targeted work (native code, Capacitor behavior, mobile-only components affecting Android, bugs seen on Android) on an emulator with a current debug APK, and report the API level, WebView version, and result. Electron tests and mobile-sized viewports do not replace this.
 - iOS-only changes do not need an emulator, nor do shared renderer or CSS changes merely because the component also appears on phones; cover responsive effects with Electron tests. Use the emulator if an Android-specific failure emerges.
 

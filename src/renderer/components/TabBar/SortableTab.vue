@@ -6,7 +6,6 @@
     :is-active="tab.isActive"
     :tab-bar-position="tabBarPosition"
     :disable-tooltips="disableTooltips || isDragging"
-    :close-tooltips-signal="closeTooltipsSignal"
     :show-preview="showPreview"
   >
     <template #anchor="{ bindings }">
@@ -132,7 +131,7 @@
           @pointerdown.stop
         >
           <FtIcon
-            :icon="['fas', 'times']"
+            :icon="['fas', 'xmark']"
             class="closeIcon"
           />
         </button>
@@ -198,10 +197,6 @@ const props = defineProps({
   disableTooltips: {
     type: Boolean,
     default: false
-  },
-  closeTooltipsSignal: {
-    type: Number,
-    default: 0
   },
   showIcon: {
     type: Boolean,
@@ -374,9 +369,7 @@ watch(tabAvatarUrl, (avatarUrl) => {
   border: 1px solid transparent;
   transition: transform 0.2s ease;
   position: relative;
-  user-select: none;
   touch-action: none;
-  will-change: transform;
 }
 
 .tab.noTransition {
@@ -448,10 +441,12 @@ watch(tabAvatarUrl, (avatarUrl) => {
   cursor: grabbing;
   transition: none;
   box-shadow: 0 4px 12px rgb(0 0 0 / 18%);
+  will-change: transform;
 }
 
 .tab.settling {
   z-index: 10;
+  will-change: transform;
 }
 
 .tabTitle {

@@ -112,8 +112,34 @@ Stats:
   Week by week: Uke for uke
   Last 14 days: Siste 14 dager
   Last 8 weeks: Siste 8 uker
-  Daily chart aria: Daglig seertid de siste 14 dagene
   Weekly chart aria: Ukentlig seertid de siste 8 ukene
+  Period: Periode
+  Last 7 days: Siste 7 dager
+  Last 30 days: Siste 30 dager
+  Last 90 days: Siste 90 dager
+  Last 12 months: Siste 12 måneder
+  All time: Hele perioden
+  Month by month: Måned for måned
+  Week of: 'Uken fra {date}'
+  Period chart aria: 'Diagram over seertid: {period}'
+  Unknown channel: Ukjent kanal
+  Breakdown: Kanaler og grupper
+  In total: '{duration} totalt'
+  Channels: Kanaler
+  Groups: Grupper
+  Sort by: Sorter etter
+  Watch time: Seertid
+  Videos: Videoer
+  Completion rate: Fullføringsgrad
+  Video count: '{count} video | {count} videoer'
+  Channel count: '{count} kanal | {count} kanaler'
+  Completed share: '{percent} sett ferdig'
+  Average per video: '{duration} per video'
+  No channel data: Ingen seertid med kjent kanal i denne perioden ennå. Kanaler registreres for videoer du ser fra nå av.
+  Show all: 'Vis alle ({count})'
+  Show fewer: Vis færre
+  Group totals overlap: Kanaler kan høre til flere grupper, så summen av gruppene kan bli høyere enn den samlede seertiden.
+  Unattributed time: 'Uten kjent kanal: {duration}, for eksempel tid sett før kanaler ble registrert.'
   No data: Seertiden vises her når du ser på videoer.
   Estimate note: Seertiden fra før denne oppdateringen er beregnet ut fra den lagrede avspillingsfremdriften din.
   Adjust imported watch time: Juster importert seertid
@@ -152,6 +178,11 @@ Home Page:
   Familiar: "Kjent"
   Balanced: "Balansert"
   Explore: "Utforsk"
+  Hide saved videos: Skjul lagrede videoer
+  Hide saved off: Av
+  Hide saved favorites and Watch Later: Favoritter og Se senere
+  Hide saved all playlists: Alle spillelister
+  Hide saved videos description: Lagrede videoer påvirker fortsatt anbefalingene dine.
   Related to: "Relatert til {title}"
   More from: "Mer fra {channel}"
   Matches interest: "Samsvarer med interessen din for {topic}"
@@ -269,11 +300,11 @@ Subscriptions:
     Platform: Plattform
     All Platforms: Alle plattformer
     Followed Channels: Fulgte kanaler på andre plattformer
-    Description: Følg kanaler på Twitch, SoundCloud, PeerTube, Rumble, Odysee og media.ccc.de for å se opplastingene deres i Plattformer-fanen i abonnementene dine. Finn kanaler med søket, eller legg dem til med adressen til siden deres. Mediene deres spilles av med yt-dlp.
+    Description: Følg kanaler på Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion og media.ccc.de for å se opplastingene deres i Plattformer-fanen i abonnementene dine. Finn kanaler med søket, eller legg dem til med adressen til siden deres. Mediene deres spilles av med yt-dlp.
     Platform Description: Følg kanaler på {platform} for å se opplastingene deres i Plattformer-fanen i abonnementene dine. Finn kanaler med søket, eller legg dem til med adressen til siden deres. Mediene deres spilles av med yt-dlp.
     Add Channel: Legg til kanal
     Search Or Paste Channel: Søk, eller lim inn en kanaladresse
-    Invalid Channel: Skriv inn adressen til en kanalside på Twitch, SoundCloud, PeerTube, Rumble, Odysee eller media.ccc.de.
+    Invalid Channel: Skriv inn adressen til en kanalside på Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion eller media.ccc.de.
     Channel Not Found: Det finnes ingen kanal på denne adressen.
     Channel Already Followed: Du følger allerede denne kanalen.
     Channel Could Not Be Loaded: Kunne ikke laste inn kanalen.
@@ -315,7 +346,7 @@ User Playlists:
   Removal threshold: "Terskel for fjerning"
   Removal threshold Tooltip: "Videoer fjernes når valgt prosentandel er nådd og det gjenstår maksimalt 2 minutter. Ved 0 % fjernes de når avspillingen starter. Ved 100 % fjernes de når avspillingen avsluttes."
   Repair Playlists: Reparer spillelister
-  Repair Description: Gjenopprett manglende videodetaljer etter import av en YouTube Takeout-ZIP. Rekkefølgen i spillelistene forblir uendret.
+  Repair Description: Gjenopprett manglende videodetaljer etter import av spillelister. Rekkefølgen i spillelistene forblir uendret.
   Remove Unavailable Videos: "Fjern utilgjengelige videoer"
   Remove Unavailable Videos Confirmation: "Vil du fjerne utilgjengelige videoer? Funnet: {count}. Kunne ikke sjekke: {uncertain}. Ukontrollerte videoer blir beholdt."
   Add Missing Videos: "Legg til manglende videoer fra den opprinnelige spillelisten"
@@ -484,6 +515,7 @@ Settings:
     All Settings: Alle innstillinger
     Profile Selector Hint: Du kan også høyreklikke på profilikonet for å bytte profil
     Profile Selector Touch Hint: Du kan også trykke lenge på profilikonet for å bytte profil
+    Profile Selector Remote Hint: Du kan også trykke og holde på profilikonet for å bytte profil
   Categories:
     General Description: Språk, oppstart, faner og oversettelse
     Appearance: Utseende
@@ -492,7 +524,7 @@ Settings:
     Layout: Oppsett
     Playback Description: Standardinnstillinger for avspiller, undertekster og innstillinger per kanal
     Subscriptions Description: Oppdatering av innholdsstrømmer, varsler om nye videoer og RSS-strømmer
-    Downloads Description: Nedlastingsmappe, maler og automatiske nedlastinger
+    Downloads Description: Nedlastingsmappe, maler, automatiske nedlastinger og miniatyrbilder
     Focus: Fokus
     Focus Description: Skjult innhold, visningsgrenser, påminnelser og foreldrekontroll
     Add-ons: Tillegg
@@ -680,6 +712,14 @@ Settings:
       Tooltip: Last inn kommentarer når siden åpnes, og last inn flere mens du blar.
     Haptic Feedback: Haptisk tilbakemelding
     Ignore System Haptics Setting: Ignorer systemets innstilling for haptisk tilbakemelding
+    Sections:
+      Startup and Tabs: Oppstart og faner
+      Language and Region: Språk og region
+      System: System
+      Browsing: Navigering
+    Content Language:
+      Content Language: Innholdsspråk
+      App Language: Appspråk
   Context Menu Search Settings:
     Context Menu Search Settings: Søk fra hurtigmenyen
     Description: Velg hvilke søkemotorer som vises når du høyreklikker på merket tekst. Søk åpnes i standardnettleseren din.
@@ -1018,6 +1058,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Vis tidsstempel justert etter avspillingshastigheten
     Use YouTube-style Shorts: Bruk Shorts i YouTube-stil
     Loop Shorts: Gjenta Shorts
+    Autoplay Next Short: Spill av neste Short automatisk
     Remember Volume: Husk lydstyrken
     Skip Silence: Hopp over stillhet
     Show Skip Silence Toggle: Vis bryteren for å hoppe over stillhet
@@ -1158,6 +1199,8 @@ Settings:
     Automatic Downloads No Channels: Abonner på en kanal før du konfigurerer automatiske nedlastinger.
     No Matching Automatic Download Channels: Ingen kanaler samsvarer med søket.
     Automatic Downloads Livestreams: Direktesendinger
+    Automatic Downloads Save Thumbnails: Lagre miniatyrbilder
+    No Media Download: Ikke last ned medier
     Minimum Duration Seconds: Minste varighet (sekunder)
     Maximum Duration Seconds: Maksimal varighet (sekunder)
     Minimum File Size MB: Minste filstørrelse (MB)
@@ -1171,6 +1214,18 @@ Settings:
       Download Automatically Only: Last ned automatisk bare
       On Unmetered Networks: På nettverk uten datamåling
       While Charging: Under lading
+  Thumbnail Saving:
+    Thumbnail Saving: Miniatyrbilder
+    Enable: Aktiver lagring av miniatyrbilder
+    Folder: Mappe for miniatyrbilder
+    Folder Placeholder: Spør ved første lagring
+    Ask Where To Save Description: Denne enheten spør hvor hvert miniatyrbilde skal lagres.
+    File Name Label: Filnavnsmønster
+    File Name Tooltip: Du kan bruke variablene nedenfor. %c kanalnavn. %v videotittel. %i video-ID. %Y år, i fire siffer. %M måned, i to siffer. %D dag, i to siffer. %H time, i to siffer. %N minutt, i to siffer. %S sekund, i to siffer. Datoen er når videoen ble publisert, eller når miniatyrbildet ble lagret hvis det er ukjent.
+    Automatic Saving Description: For å lagre miniatyrbildene til nye opplastinger automatisk, slå på Lagre miniatyrbilder for kanalene deres under Administrer automatiske nedlastinger. Automatisk lagring krever en mappe for miniatyrbilder.
+    Example:
+      Title: Videotittel
+      Channel: Kanalnavn
   External Software Settings:
     Create YouTube session: "Opprett YouTube-økt"
     YouTube session hint: "Logg inn om nødvendig, og lagre økten. Velg i innstillingene om den skal brukes til nedlastinger, avspilling eller undertekster."
@@ -1324,6 +1379,7 @@ Settings:
     History Data: Lagret historikk
     Video Metadata Description: Lagrer tidligere titler, miniatyrbilder og beskrivelser for støttede videoer. Eldre versjoner kan ikke gjenopprettes etter sletting.
     Video Metadata Effect: Lagrede versjoner av metadata slettes permanent. Gjeldende videodetaljer kan fortsatt hentes på nytt.
+    Removed Videos Effect: "Fjernede videoer funnet i abonnementene dine slettes også, inkludert de du har beholdt."
     Watch History: Seerhistorikk og statistikk
     Watch History Description: Seerhistorikken registrerer videoer du har sett, og avspillingsfremdriften. Seerstatistikken lagrer daglige visningstall. Lagringstiden gjelder bare seerhistorikken.
     Clear Watch Statistics: Tøm seerstatistikken
@@ -1372,6 +1428,11 @@ Settings:
       Enable Twitch Page: Aktiver Twitch-siden
       Notify When Live: Varsle når fulgte Twitch-kanaler starter direktesending
       Auto Refresh Interval: Intervall for automatisk oppdatering av andre plattformer
+    Track Removed Videos: Spor fjernede videoer
+    Notify About Removed Videos: Varsle om fjernede videoer
+    Keep Removed Videos For: Behold fjernede videoer i
+    Show Removed Videos: Vis fjernede videoer
+    Check Older Videos: Sjekk eldre videoer
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Skjul sette videoer i søk og anbefalinger"
     Hide Full Screen Video Title: Skjul videotittel i fullt vindu / fullskjerm
@@ -1407,6 +1468,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "Stopp automatisk avspilling ved leggetid og etter den daglige grensen"
     Hide Popularity Graph: "Skjul popularitetsgraf"
     AI Video Summaries: KI-videosammendrag
+    Video Card AI Summaries:
+      Video Card AI Summaries: "KI-sammendrag på kortene for videoer"
+      Context Menu: "Hurtigmeny"
+      Hover: "Ved holding over"
     Hide: Skjul
     Collapsed: Sammenfoldet
     Expanded: Utvidet
@@ -1424,6 +1489,8 @@ Settings:
     Sections:
       Digital Wellbeing: "Digital velvære"
       Visible While Paused: Synlig ved pause i fullt vindu / fullskjerm
+      Subscriptions and Channels: Abonnementer og kanaler
+      Blocked Content: Blokkert innhold
     Hide Channel Avatars: Skjul kanalavatarer
     Shorten View Counts: Forkort antall visninger, kommentarer og likerklikk på kommentarer
     Hide Live Chat Replay: Skjul reprise av direktechat
@@ -1435,9 +1502,43 @@ Settings:
     Show Video Title: Vis videotittel
     Show Bottom Right Actions Dock: Vis handlingsfelt nederst til høyre
     Paused Interface Hide Delay: Forsinkelse før grensesnittet skjules ved pause
+    Rows:
+      Video Lists: Videolister
+      Video Lists Description: Innholdsstrømmer, søkeresultater, kanalsider og Neste
+      App Interface: Appgrensesnitt
+      Engagement: Engasjement
+      Comments and Chat: Kommentarer og chat
+      Recommendations: Anbefalinger
+      Player Extras: Ekstra avspillerfunksjoner
+    Chips:
+      Channel Avatars: Kanalavatarer
+      Subscriber Counts: Antall abonnenter
+      Live Streams: Direktesendinger
+      Upcoming Premieres: Kommende premièrer
+      Playlist Stats: Spillelistestatistikk
+      Recommendation Details: Årsaker til anbefalinger
+      Sharing Actions: Delingshandlinger
+      Watched in Subscriptions: Sette videoer i abonnementer
+      Watched in Search and Recommendations: Sette videoer i søk og anbefalinger
+      Startup Splash: Oppstartsskjerm
+      Header Sync Indicator: Synkroniseringsindikator i apphodet
+      Featured Channels: Fremhevede kanaler
+      Likes and Dislikes: Liker og ikke liker
+      Comment Likes: Liker på kommentarer
+      Popularity Graph: Popularitetsgraf
+      Repeat Stats: Gjentakelsesstatistikk
+      Profile Pictures in Comments: Profilbilder i kommentarfeltet
+      Live Chat: Direktechat
+      Live Chat Replay: Reprise av direktechat
+      End-Screen Recommendations: Anbefalinger på sluttskjermen
+      End-Screen Annotations: Merknader på sluttskjermen
+      Paid Promotion Badge: Merket for betalt promotering
+      A-B Repeat: A-B-gjentakelse
+      Full Screen Video Title: Videotittel i fullt vindu og fullskjerm
   Data Settings:
     Backup separate profile data: "Denne sikkerhetskopien inneholder også dataene til {count} separat profil, som gjenopprettes i den profilen. | Denne sikkerhetskopien inneholder også dataene til {count} separate profiler, som gjenopprettes i disse profilene."
     Subscription cache file: "Denne filen mellomlagrer bare videoene fra abonnementene dine, ikke kanalene. Velg profiles.db eller en eksport av abonnementer i stedet."
+    Not a NewPipe backup: "Denne ZIP-filen er ikke en NewPipe-sikkerhetskopi."
     Settings could not be imported: "Innstillingene kunne ikke importeres"
     Some settings could not be imported: "Ikke alle innstillingene kunne importeres ({failed} av {total} mislyktes)"
     Scheduled backups: "Planlagte sikkerhetskopier"
@@ -1483,10 +1584,10 @@ Settings:
     Profile Directory: Profilmappe
     Open Profile Directory: Åpne profilmappen
     Invalid JSON row, skipping item: Ugyldig JSON på rad {row}. Hopper over elementet
-    Import subscriptions formats: 'Støttede formater: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), LibreTube-sikkerhetskopi eller FreeTube-eksport (.json)'
-    Import history formats: 'Støttede formater: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), LibreTube-sikkerhetskopi (.json)'
-    Import playlists formats: 'Støttede formater: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Støttede formater: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Støttede formater: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), NewPipe-sikkerhetskopi (.zip), LibreTube-sikkerhetskopi eller FreeTube-eksport (.json)'
+    Import history formats: 'Støttede formater: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), LibreTube-sikkerhetskopi (.json), Invidious (.json), NewPipe-sikkerhetskopi (.zip)'
+    Import playlists formats: 'Støttede formater: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), NewPipe-sikkerhetskopi (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Støttede formater: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), NewPipe-sikkerhetskopi (.zip), LibreTube-sikkerhetskopi (.json)'
     Channel playback speeds: "Avspillingshastigheter for kanaler"
     Import channel playback speeds: "Importer avspillingshastigheter for kanaler"
     Channel playback speeds file: "Fil med avspillingshastigheter for kanaler"
@@ -1766,6 +1867,7 @@ Tutorial:
     Title: Innstillinger og profiler
     Description: Profilmenyen inneholder hurtiginnstillinger, nedlastinger og alle andre innstillinger. Høyreklikk på den for å bytte profil.
     Touch Description: Profilmenyen inneholder hurtiginnstillinger, nedlastinger og alle andre innstillinger. Trykk og hold på den for å bytte profil.
+    Remote Description: Profilmenyen inneholder hurtiginnstillinger, nedlastinger og alle andre innstillinger. Trykk og hold på den for å bytte profil.
 About:
   Project: Prosjekt
   Community: Fellesskap
@@ -1848,6 +1950,7 @@ Channel:
     Correct: "Riktig"
     Incorrect: "Feil"
   Show refresh errors: "Vis oppdateringsfeil"
+  Track removed videos: Spor fjernede videoer
 Video:
   Play in Background: "Spill av i bakgrunnen"
   Info panel source: 'Kilde: {source}'
@@ -1856,6 +1959,9 @@ Video:
   Mark As Fully Watched: Merk som ferdig sett
   AI-generated video summary: "KI-generert videosammendrag"
   Quality and accuracy may vary: "Kvalitet og nøyaktighet kan variere"
+  Show AI Summary: "Vis KI-sammendrag"
+  No AI summary: "YouTube har ikke noe KI-sammendrag for denne videoen"
+  Failed to load AI summary: "Kunne ikke laste inn KI-sammendraget"
   Includes paid promotion: Inneholder betalt promotering
   Age Restricted Badge: Aldersbegrenset
   Music Video Badge: Musikkvideo
@@ -2220,6 +2326,7 @@ Video:
     Confirm Arguments Warning: "Noen argumenter kan kjøre programmer eller overskrive filer. Fortsett bare hvis du la dem til selv."
     Run: "Kjør"
     LaunchCanceledTemplate: "{externalPlayer} ble ikke åpnet"
+  Save Thumbnail: Lagre miniatyrbilde
 Playlist:
   Playlist Already Preloaded: "Alle videoene i spillelisten er allerede forhåndslastet"
   Playlist Preload Progress: "Forhåndslaster videoer: {completed} av {requested}"
@@ -2233,6 +2340,8 @@ Playlist:
   Playlist Preload Pagination Failed: "Hele spillelisten kunne ikke lastes, så forhåndslastingen ble avbrutt."
   Add Playlist to Queue: "Legg spilleliste i kø"
   Playlist Added to Queue: "Spillelisten er lagt i køen"
+  Sort By:
+    Default: Standard
 Change Format:
   yt-dlp Error Template: "yt-dlp kunne ikke hente strømmene: {error}"
   Local Video File: Lokal videofil
@@ -2332,6 +2441,7 @@ Context Menu:
   Selection Too Long: Den merkede teksten er for lang for søk (> {count} tegn)
   Background Tab: Bakgrunnsfane
   Open in an Incognito Tab: Åpne i en inkognitofane
+  Copy Links: "Kopier lenkene"
 Tab Organizer:
   Tab History: "Fanehistorikk"
   Current Page: "Gjeldende side"
@@ -2388,6 +2498,7 @@ Tab Organizer:
   Close Tab: Lukk {title}
   No Open Results: Ingen åpne faner samsvarer med dette søket.
   Recently Closed: Nylig lukket
+  Recently Closed Hint: "Trykk og hold for å se alle nylig lukkede faner"
   Clear: Tøm
   No Closed Results: Ingen nylig lukkede faner samsvarer med dette søket.
   Drag Tab: Dra for å flytte til en gruppe
@@ -2491,6 +2602,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: Videresender video- og lydstrømmer gjennom tjeneren. La dette være på med mindre tjeneren deler internettforbindelsen din, fordi YouTube bare leverer strømmer til adressen som ba om dem. Miniatyrbilder lastes alltid direkte fra YouTube.
     Notifications: Velg hvordan OpenTubeX varsler deg om direktesendinger, nye opplastinger og automatiske nedlastinger. Med System og i appen vises varsler i OpenTubeX mens du bruker det, og ellers som systemvarsler, og bjellen tar vare på dem. Av skjuler også varselvalgene.
     Ignore System Haptics Setting: Vibrer ved lange trykk og bevegelser selv når berøringstilbakemelding er slått av i Android-innstillingene.
+    Content Language: Språket YouTube oversetter videotitler og -beskrivelser til, hvis de har en oversettelse, og bruker for datoer og antall. Gjelder bare det lokale API-et.
   Proxy Settings:
     IP Block Recovery Script Path: Filbane til skriptet som skal kjøres når en IP-blokkering oppdages. OpenTubeX venter til det er ferdig og laster deretter inn videoen på nytt. Hvis reserveløsning er slått på, kjøres skriptet bare når også reserveløsningen mislykkes.
   Player Settings:
@@ -2507,6 +2619,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Når dette er slått på og avspillingshastigheten avviker fra 1x, viser spilleren hastighetsjusterte tidsstempler i parentes etter den vanlige tidsvisningen.
     Use YouTube-style Shorts: Viser Shorts i et stående rutenett på abonnements- og kanalsider og bruker Shorts-spilleren i YouTube-stil.
     Loop Shorts: Når dette er slått på, starter Shorts automatisk på nytt. Når det er slått av, stopper Shorts på slutten og viser en knapp for å spille av på nytt.
+    Autoplay Next Short: Når dette er på, spilles neste Short i feeden av når en slutter. Den siste Shorten, og en Short med kommentarer eller et annet panel åpent, følger i stedet Gjenta Shorts.
     Enable Video Zoom: Viser zoomkontrollen i innstillingsmenyen til spilleren og slår på hurtigtastene og panoreringskontrollene.
     Enable Seek History: Husker hvor du hoppet fra i hver video til appen lukkes. Viser hopphistorikklisten i avspillerens innstillingsmeny og slår på hurtigtastene for den.
     Voice-over Translation: Sender video-ID-en, varigheten og valgt språk til Yandex' uoffisielle tjeneste for taleoversettelse når du ber om en oversettelse. Slått av som standard.
@@ -2572,6 +2685,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Hvor ofte OpenTubeX automatisk oppdaterer kanalene du følger på andre plattformer mens appen er åpen.
     Enable Twitch Page: Lar deg åpne Twitch-siden fra navigasjonen og kommandopaletten. Der kan du bla gjennom populære kategorier og direktesendende kanaler og søke på Twitch.
     Twitch Notify When Live: Varsler deg når en av Twitch-kanalene du følger, begynner å strømme. OpenTubeX sjekker med noen minutters mellomrom mens det er åpent, og også mens det er lukket hvis det da oppdaterer abonnementer.
+    Track Removed Videos: Når en video forsvinner fra de nyeste opplastingene til en kanal du abonnerer på, sjekker OpenTubeX den to ganger og viser den under Fjernede videoer hvis den ble slettet, gjort privat eller ikke oppført, eller ikke lenger er tilgjengelig. Den kan bare oppdage videoer som feedene viste tidligere, og sjekker de eldre fra tid til annen. Du kan slå det av for en kanal i abonnementsinnstillingene dens. Krever metadatahistorikken, som slås på sammen med denne. Den lagrer titlene og miniatyrbildene deres, og tømmer du den, tømmes også de fjernede videoene.
+    Check Older Videos: Hvor ofte OpenTubeX sjekker noen av videoene som ikke lenger er blant de nyeste opplastingene til sporede kanaler, og det totale antallet visninger for noen kanaler. Når antallet visninger for en kanal synker, sjekkes videoene dens tidligere, men bare sjekken av hver video avgjør om den ble fjernet.
   Theme Settings:
     Toggle Playback With Tab Icon: Et klikk på ikonet til en fane med en video som spilles av eller er satt på pause, setter den på pause eller gjenopptar den uten å bytte til fanen.
     Only Show Important Notifications: Skjuler varsler i appen som bare bekrefter en handling eller melder en status, inkludert de som tilbyr Angre. Feil, advarsler, påminnelser du har satt opp, og varsler som ber deg ta et valg, som oppdateringsforespørsler, vises fortsatt. Fremdrift for bakgrunnsoperasjoner, som oppdatering av abonnementer, vises i den globale fremdriftslinjen i stedet for som et varsel. Systemvarsler påvirkes ikke.
@@ -2607,9 +2722,9 @@ KeyboardShortcutPrompt:
   Reassign: Tilordne på nytt
   Sections:
     App:
-      Tabs: "App:\_Faner"
-      Search and Page: "App:\_Søk og side"
-      Window and View: "App:\_Vindu og visning"
+      Tabs: "App: Faner"
+      Search and Page: "App: Søk og side"
+      Window and View: "App: Vindu og visning"
   New Tab: Opprett en ny fane
   Close Tab: Lukk den gjeldende fanen
   Reload Tab: Last inn den gjeldende fanen på nytt
@@ -2664,9 +2779,9 @@ CommandPalette:
     One Tab: Åpne en annen fane først
     Active Tab: Dette er den aktive fanen
     Active Profile: Dette er den aktive profilen
-    Download Finished: Denne nedlastingen pågår ikke lenger
     Video: Åpne en video først
 Downloads:
+  Unsupported yt-dlp Option: 'Dette yt-dlp-valget er ikke tillatt: {option}'
   Customize Download: 'Tilpass…'
   Download Started: 'Begynte å laste ned «{title}»'
   Already Downloading: '«{title}» lastes allerede ned'
@@ -2698,6 +2813,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Fjern mislykkede, avbrutte og manglende nedlastinger samt nedlastinger som ble hoppet over
   Clear From List: Fjern fra listen
   Show in Folder: Vis i mappe
+  Share: Del
+  Open With: Åpne med…
   Play Download: Spill av nedlastingen
   Retry Download: Prøv nedlastingen på nytt
   Pause Download: Sett nedlastingen på pause
@@ -2967,6 +3084,9 @@ Subscription Groups:
   Delete Failed: Kunne ikke slette gruppen.
   Group Icon: Gruppeikon
   No Icon: Ikke noe ikon
+  Show Channels in All: Vis kanaler i Alle
+  Show Channels in All Description: Når dette er deaktivert, skjules kanaler som bare tilhører denne gruppen fra abonnementsstrømmen Alle.
+  All Hidden From All: Alle kanaler i den gjeldende profilen er skjult fra strømmen Alle.
 Yattee Server:
   API Error (Click to copy): Yattee-tjenerfeil (Klikk her for å kopiere)
   Unsupported page: Denne siden er ikke tilgjengelig med Yattee-tjeneren. Slå på «{fallbackSetting}» for å laste den inn med det lokale API-et.
@@ -2978,6 +3098,7 @@ Yattee Server:
     Not configured: Skriv inn URL-en til Yattee-tjeneren din under Innstillinger → Avansert.
     HTTPS required: Android kan bare spille av videoer fra Yattee-tjenere som bruker HTTPS.
     Streams unavailable: Kunne ikke laste inn strømmene til denne videoen fra Yattee-tjeneren. Bruk «Test tilkobling» under Innstillinger → Avansert for å kontrollere tjeneren.
+    Unreachable: Kunne ikke nå Yattee-serveren ({instance}). Sjekk URL-en og om serveren kjører under Innstillinger → Avansert.
 Yattee Fallback Warning: Denne forespørselen omgår den konfigurerte Yattee-tjeneren din og kobler direkte til YouTube, noe som avslører IP-adressen din.
 Update With Package Manager: 'Oppdater med {packageManager}:'
 Update Command Copied: 'Oppdateringskommandoen er kopiert'
@@ -3088,3 +3209,37 @@ Incognito Tab: Inkognitofane
 Text Translation:
   Translating, please wait: Oversetter, vent litt
   Translation failed: Oversettelsen mislyktes
+Invidious:
+  Errors:
+    Not configured: Ingen Invidious-instans er konfigurert. Velg en under Innstillinger → Avansert.
+    Unreachable: Kunne ikke nå Invidious-instansen ({instance}). Den kan være nede eller blokkere tilkoblingen din. Prøv en annen instans under Innstillinger → Avansert.
+    Unreachable Web: Kunne ikke nå Invidious-instansen ({instance}). Den kan være nede, blokkere tilkoblingen din (for eksempel en VPN) eller mangle CORS-hoder. Prøv en annen instans under Innstillinger → Avansert.
+    Server error: Invidious-instansen ({instance}) returnerte en feil (HTTP {status}).
+Thumbnail Saved: Miniatyrbilde lagret
+Thumbnail Save Failed: Kunne ikke lagre miniatyrbildet. {error}
+Thumbnail File Not Found: Fant ikke det lagrede miniatyrbildet.
+Automatic Thumbnail Save Failed: Kunne ikke lagre miniatyrbildet for «{title}»
+Removed Videos:
+  Removed Videos: Fjernede videoer
+  Description: Videoer som har forsvunnet fra de nyeste opplastingene til abonnementene dine, med det OpenTubeX fant da den sjekket dem. Videoer du beholder, blir værende etter oppbevaringsperioden.
+  Tracking Off: Sporing av fjernede videoer er slått av.
+  Open Settings: Åpne innstillinger
+  Empty: Ingen fjernede videoer funnet ennå
+  Empty Filter Message: Ingen fjernede videoer samsvarer med disse filtrene.
+  Status Filter: Status
+  All Statuses: Alle statuser
+  Detected Filter: Oppdaget
+  Detected: Oppdaget {date}
+  Last Seen: Sist sett {date}
+  Keep: Behold
+  Statuses:
+    Deleted: Slettet
+    Private: Privat
+    Unlisted: Ikke oppført
+    Unavailable: Ikke lenger tilgjengelig
+    Unverified: Kunne ikke bekreftes
+  Notifications:
+    Deleted: "{channel} slettet en video"
+    Private: "{channel} gjorde en video privat"
+    Unlisted: "{channel} gjorde en video ikke oppført"
+    Unavailable: En video fra {channel} er ikke lenger tilgjengelig

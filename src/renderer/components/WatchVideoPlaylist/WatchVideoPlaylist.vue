@@ -184,7 +184,7 @@
               >
                 <FtIcon
                   class="playlistIcon"
-                  :icon="['fas', 'random']"
+                  :icon="['fas', 'shuffle']"
                 />
               </button>
               <button
@@ -197,7 +197,7 @@
               >
                 <FtIcon
                   class="playlistIcon"
-                  :icon="['fas', 'exchange-alt']"
+                  :icon="['fas', 'right-left']"
                 />
               </button>
               <button
@@ -235,7 +235,8 @@
             :data="item"
             :playlist-id="playlistId"
             :playlist-type="playlistType"
-            :playlist-index="reversePlaylist ? playlistItems.length - index - 1 : index"
+            :playlist-sort-order="!isUserPlaylist && remotePlaylistSortOrder !== SORT_BY_VALUES.Custom ? remotePlaylistSortOrder : ''"
+            :playlist-index="!isUserPlaylist && typeof item.index === 'number' ? item.index : (reversePlaylist ? playlistItems.length - index - 1 : index)"
             :playlist-item-id="item.playlistItemId"
             :download-id="downloadId"
             :playlist-reverse="reversePlaylist"
@@ -284,7 +285,7 @@
 <script setup>
 import FtRetryImage from '../FtRetryImage.vue'
 import { FtIcon } from '@opentubex/icons'
-import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, TransitionGroup, triggerRef, useTemplateRef, watch } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, toRaw, TransitionGroup, triggerRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -302,16 +303,18 @@ import {
   getLocalCachedFeedContinuation,
   getLocalPlaylist,
   getLocalPlaylistContinuation,
-  parseLocalPlaylistVideos,
+  parseLocalPlaylistPage,
 } from '../../helpers/api/local'
+import { parseInRequestLanguage } from '../../helpers/youtube-text'
 import { invidiousGetPlaylistInfo } from '../../helpers/api/invidious'
 import { hasMoreInvidiousPlaylistPages, mergeInvidiousPlaylistVideos } from '../../helpers/api/invidious-playlists'
 import { navigationDownloadId } from '../../helpers/downloadPlayback'
 import { isHistoryEntryWatched } from '../../helpers/history'
 import { clampOverlayScrollTop, restoreOverlayScrollTop } from '../../helpers/overlayScrollbars'
-import { getPlaylistSkipAvailability, getPlaylistSortOrder, getSortedPlaylistItems, isSortedByYouTube, SORT_BY_VALUES } from '../../helpers/playlists'
+import { fillMissingPlaylistVideoDurations, getPlaylistSkipAvailability, getPlaylistSortOrder, getSortedPlaylistItems, isDurationSortOrder, isPlaylistSortOrder, isSortedByYouTube, SORT_BY_VALUES } from '../../helpers/playlists'
 import { useTabContext } from '../../tabs/TabContext'
 import { droppedIndex, useGridReorder } from '../../composables/useGridReorder'
+import { isRendered } from '../../helpers/rendered'
 
 const props = defineProps({
   playlistId: {
@@ -321,6 +324,10 @@ const props = defineProps({
   playlistType: {
     type: String,
     default: null
+  },
+  playlistSortOrder: {
+    type: String,
+    default: ''
   },
   videoId: {
     type: String,
@@ -461,7 +468,8 @@ const selectedUserPlaylistLastUpdatedAt = computed(() => selectedUserPlaylist.va
 const userPlaylistWatchedVideoCount = computed(() => {
   if (!isUserPlaylist.value) { return 0 }
 
-  const historyCacheById = store.getters.getHistoryCacheById
+  store.getters.getHistoryEntriesRevision // eslint-disable-line no-unused-expressions
+  const historyCacheById = toRaw(store.getters.getHistoryCacheById)
   return selectedUserPlaylist.value?.videos.reduce((count, video) => {
     return isHistoryEntryWatched(historyCacheById[video.videoId]) ? count + 1 : count
   }, 0) ?? 0
@@ -521,10 +529,11 @@ const videoIsNotPlaylistItem = computed(() => videoIndexInPlaylistItems.value ==
 // Until the last page loads, the loaded videos are not the whole playlist.
 const canLoadMorePlaylistVideos = computed(() => hasUnloadedPlaylistVideos.value && !playlistContinuationFailed.value)
 
-// The current video may still be on an unloaded page, so do not fall back to
-// the playlist start while later pages can still load.
+// The current video may still be on an unloaded page, and a sorted remote
+// playlist may receive a video that belongs before the current next entry,
+// so do not select or wrap to the next video while later pages can still load.
 const isWaitingForNextVideo = computed(() => canLoadMorePlaylistVideos.value &&
-  (videoIsLastPlaylistItem.value || videoIsNotPlaylistItem.value))
+  (videoIsLastPlaylistItem.value || videoIsNotPlaylistItem.value || remotePlaylistSortOrder.value !== SORT_BY_VALUES.Custom))
 
 // A page that is still loading or failed to load may hold the current video;
 // wrapping to the first or last entry would jump away from its real neighbors.
@@ -535,8 +544,9 @@ const PLAYLIST_PRELOAD_DISTANCE = 50
 
 const needsMorePlaylistVideos = computed(() => {
   if (!canLoadMorePlaylistVideos.value) return false
-  // Reversed playback starts at the end and shuffle picks from the whole playlist.
-  if (reversePlaylist.value || shuffleEnabled.value || playlistPanelNearEnd.value) return true
+  // Reversed playback starts at the end, shuffle picks from the whole playlist,
+  // and a sorted remote playlist needs every page to order its videos accurately.
+  if (reversePlaylist.value || shuffleEnabled.value || playlistPanelNearEnd.value || remotePlaylistSortOrder.value !== SORT_BY_VALUES.Custom) return true
   if (playlistItems.value.length < requestedPlaylistVideoCount.value) return true
   const index = currentVideoIndexZeroBased.value
   // -1: the current video is on a later page. Loop steps back from the first video to the last.
@@ -580,6 +590,11 @@ const playlistPageLinkTo = computed(() => ({
 
 /** @type {import('vue').ComputedRef<string>} */
 const userPlaylistSortOrder = computed(() => store.getters.getUserPlaylistSortOrder)
+const remotePlaylistSortOrder = ref(
+  !isUserPlaylist.value && isPlaylistSortOrder(props.playlistSortOrder)
+    ? props.playlistSortOrder
+    : SORT_BY_VALUES.Custom
+)
 
 // Playlists without their own sort order follow the setting
 const sortOrder = computed(() => {
@@ -744,6 +759,9 @@ watch(() => props.playlistId, () => {
   pendingProgressBarIndex = null
   progressBarTargetIndex.value = -1
   resetUnavailableSkipChain()
+  remotePlaylistSortOrder.value = !isUserPlaylist.value && isPlaylistSortOrder(props.playlistSortOrder)
+    ? props.playlistSortOrder
+    : SORT_BY_VALUES.Custom
   reversePlaylist.value = storedReversePlaylist.value
   applyShuffleByDefault()
 
@@ -885,17 +903,17 @@ function toggleShuffle() {
   shuffleFromDefault = false
   if (shuffleEnabled.value) {
     shuffleEnabled.value = false
-    showToast({ message: t('Shuffle is now disabled'), icon: ['fas', 'random'] })
+    showToast({ message: t('Shuffle is now disabled'), icon: ['fas', 'shuffle'] })
   } else {
     shuffleEnabled.value = true
-    showToast({ message: t('Shuffle is now enabled'), icon: ['fas', 'random'] })
+    showToast({ message: t('Shuffle is now enabled'), icon: ['fas', 'shuffle'] })
     shufflePlaylistItems()
   }
 }
 
 function toggleReversePlaylist() {
   isLoading.value = true
-  showToast({ message: t('The playlist has been reversed'), icon: ['fas', 'exchange-alt'] })
+  showToast({ message: t('The playlist has been reversed'), icon: ['fas', 'right-left'] })
 
   reversePlaylist.value = !reversePlaylist.value
   persistReversePlaylistState()
@@ -1084,7 +1102,7 @@ function playNextVideo({ autoplay = false } = {}) {
 
     navigate()
 
-    showToast({ message: t('Playing Next Video'), icon: ['fas', 'step-forward'] })
+    showToast({ message: t('Playing Next Video'), icon: ['fas', 'forward-step'] })
 
     if (doShufflePlaylistItems && expectedAutoSkipItem === null) {
       shufflePlaylistItems()
@@ -1098,7 +1116,7 @@ function playNextVideo({ autoplay = false } = {}) {
     }
 
     navigate()
-    showToast({ message: t('Playing Next Video'), icon: ['fas', 'step-forward'] })
+    showToast({ message: t('Playing Next Video'), icon: ['fas', 'forward-step'] })
   }
   return staysOnRoute ? null : targetPlaylistItem.videoId
 }
@@ -1112,6 +1130,9 @@ function playlistItemRoute(item) {
       playlistId: props.playlistId,
       playlistType: props.playlistType,
       playlistItemId: item.playlistItemId,
+      ...(!isUserPlaylist.value && remotePlaylistSortOrder.value !== SORT_BY_VALUES.Custom
+        ? { playlistSortOrder: remotePlaylistSortOrder.value }
+        : {}),
       ...(downloadId ? { downloadId } : {})
     }
   }
@@ -1143,7 +1164,7 @@ function playPreviousVideo() {
     return
   }
 
-  showToast({ message: t('Playing Previous Video'), icon: ['fas', 'step-backward'] })
+  showToast({ message: t('Playing Previous Video'), icon: ['fas', 'backward-step'] })
 
   router.push(playlistItemRoute(targetPlaylistItem))
 }
@@ -1157,9 +1178,12 @@ function filterVisiblePlaylistVideos(videos) {
   return videos.filter(video => !isVideoHiddenByPreferences(video, { membersOnlyChannelIds }))
 }
 
-/** @param {object[]} items */
-function parseVisibleLocalPlaylistVideos(items) {
-  return filterVisiblePlaylistVideos(parseLocalPlaylistVideos(items))
+/**
+ * @param {object[]} items
+ * @param {number} [offset]
+ */
+function parseVisibleLocalPlaylistVideos(items, offset = 0) {
+  return filterVisiblePlaylistVideos(parseLocalPlaylistPage(items, offset))
 }
 
 /**
@@ -1169,7 +1193,12 @@ function parseVisibleLocalPlaylistVideos(items) {
  */
 function appendPlaylistVideos(newVideos) {
   if (newVideos.length === 0) return
-  if (reversePlaylist.value) {
+  if (remotePlaylistSortOrder.value !== SORT_BY_VALUES.Custom) {
+    playlistItems.value = sortPlaylistItemsForDisplay(
+      playlistItems.value.concat(newVideos),
+      remotePlaylistSortOrder.value
+    )
+  } else if (reversePlaylist.value) {
     playlistItems.value = newVideos.toReversed().concat(playlistItems.value)
   } else {
     playlistItems.value.push(...newVideos)
@@ -1236,14 +1265,17 @@ async function continueLoadingPlaylistPages() {
 /**
  * @param {import('youtubei.js').YT.Playlist | null} playlist the last loaded page
  * @param {string} [cachedContinuation] the next page of a playlist the Playlist page loaded
+ * @param {number} [offset] the number of raw playlist entries before the next page
  */
-function localPlaylistPageLoader(playlist, cachedContinuation) {
+function localPlaylistPageLoader(playlist, cachedContinuation, offset = 0) {
   return async () => {
     playlist = playlist == null
       ? await getLocalCachedFeedContinuation('playlist', cachedContinuation)
       : await getLocalPlaylistContinuation(playlist)
     if (playlist == null) return { videos: [], hasMore: false }
-    return { videos: parseVisibleLocalPlaylistVideos(playlist.items), hasMore: playlist.has_continuation }
+    const pageOffset = offset
+    offset += playlist.items.length
+    return { videos: parseInRequestLanguage(playlist, () => parseVisibleLocalPlaylistVideos(playlist.items, pageOffset)), hasMore: playlist.has_continuation }
   }
 }
 
@@ -1264,7 +1296,20 @@ function invidiousPlaylistPageLoader(playlistId, loaded, { videoCount, pageNumbe
 }
 
 /**
- * @param {{ id: string, title: string, channelName: string, channelId: string, items: VideoData[], continuationData: string | null, nextInvidiousPage?: number | null }} cachedPlaylist
+ * Sorts playlist items for playback and display, falling back to history
+ * durations when sorting by length so the watch page matches the playlist page.
+ * @param {VideoData[]} videos
+ * @param {string} order
+ */
+function sortPlaylistItemsForDisplay(videos, order) {
+  const items = isDurationSortOrder(order)
+    ? fillMissingPlaylistVideoDurations(videos, toRaw(store.getters.getHistoryCacheById)).items
+    : videos
+  return getSortedPlaylistItems(items, order, locale.value, reversePlaylist.value)
+}
+
+/**
+ * @param {{ id: string, title: string, channelName: string, channelId: string, items: VideoData[], sortOrder?: string, continuationData: string | null, nextInvidiousPage?: number | null }} cachedPlaylist
  */
 function loadCachedPlaylistInformation(cachedPlaylist) {
   getPlaylistInfoRun = true
@@ -1274,6 +1319,9 @@ function loadCachedPlaylistInformation(cachedPlaylist) {
   playlistTotalVideoCount.value = cachedPlaylist.totalVideoCount
   channelName.value = cachedPlaylist.channelName
   channelId.value = cachedPlaylist.channelId
+  remotePlaylistSortOrder.value = !isUserPlaylist.value && isPlaylistSortOrder(cachedPlaylist.sortOrder)
+    ? cachedPlaylist.sortOrder
+    : (!isUserPlaylist.value && isPlaylistSortOrder(props.playlistSortOrder) ? props.playlistSortOrder : SORT_BY_VALUES.Custom)
 
   const nextInvidiousPage = cachedPlaylist.nextInvidiousPage ?? null
   const videos = cachedPlaylist.items.slice()
@@ -1283,7 +1331,10 @@ function loadCachedPlaylistInformation(cachedPlaylist) {
     }), getInvidiousApiErrorMessage(backendPreference.value))
   } else if (process.env.SUPPORTS_LOCAL_API && cachedPlaylist.continuationData !== null) {
     // The local API caches continuations, including when it was the fallback
-    setPlaylistPageLoader(localPlaylistPageLoader(null, cachedPlaylist.continuationData), t('Local API Error (Click to copy)'))
+    setPlaylistPageLoader(
+      localPlaylistPageLoader(null, cachedPlaylist.continuationData, cachedPlaylist.fetchedLocalPlaylistItemCount ?? videos.length),
+      t('Local API Error (Click to copy)')
+    )
   } else {
     setPlaylistPageLoader(null)
   }
@@ -1291,7 +1342,7 @@ function loadCachedPlaylistInformation(cachedPlaylist) {
   // Playback must not wait for later pages when the next video is already cached.
   // A sort preference can finish saving after the page cached its previous order.
   playlistItems.value = isUserPlaylist.value
-    ? getSortedPlaylistItems(videos, appliedSortOrder.value, locale.value, reversePlaylist.value)
+    ? sortPlaylistItemsForDisplay(videos, appliedSortOrder.value)
     : applyReversePlaylistState(videos.slice())
   // Shuffle stays enabled across playlists, so rebuild the order from this one.
   if (shuffleEnabled.value) shufflePlaylistItems()
@@ -1325,10 +1376,16 @@ async function getPlaylistInformationLocal() {
     channelName.value = channelName_
     channelId.value = playlist.info.author?.id
 
-    setPlaylistPageLoader(playlist.has_continuation ? localPlaylistPageLoader(playlist) : null, t('Local API Error (Click to copy)'))
+    setPlaylistPageLoader(playlist.has_continuation ? localPlaylistPageLoader(playlist, undefined, playlist.items.length) : null, t('Local API Error (Click to copy)'))
 
     // Show the first page right away; later pages load as playback approaches them.
-    playlistItems.value = applyReversePlaylistState(parseVisibleLocalPlaylistVideos(playlist.items))
+    if (isPlaylistSortOrder(props.playlistSortOrder)) {
+      remotePlaylistSortOrder.value = props.playlistSortOrder
+    }
+    const firstPageVideos = parseInRequestLanguage(playlist, () => parseVisibleLocalPlaylistVideos(playlist.items, 0))
+    playlistItems.value = remotePlaylistSortOrder.value !== SORT_BY_VALUES.Custom
+      ? sortPlaylistItemsForDisplay(firstPageVideos, remotePlaylistSortOrder.value)
+      : applyReversePlaylistState(firstPageVideos)
     if (shuffleEnabled.value) shufflePlaylistItems()
     isLoading.value = false
   } catch (err) {
@@ -1337,7 +1394,7 @@ async function getPlaylistInformationLocal() {
     const errorMessage = t('Local API Error (Click to copy)')
     showApiErrorToast(errorMessage, err)
     if (backendPreference.value === 'local' && backendFallback.value) {
-      showToast({ message: t('Falling back to Invidious API'), icon: ['fas', 'exchange-alt'] })
+      showToast({ message: t('Falling back to Invidious API'), icon: ['fas', 'right-left'] })
       getPlaylistInformationInvidious()
     } else {
       isLoading.value = false
@@ -1371,7 +1428,13 @@ async function getPlaylistInformationInvidious() {
     )
 
     // Show the first page right away; later pages load as playback approaches them.
-    playlistItems.value = applyReversePlaylistState(filterVisiblePlaylistVideos(result.videos))
+    if (isPlaylistSortOrder(props.playlistSortOrder)) {
+      remotePlaylistSortOrder.value = props.playlistSortOrder
+    }
+    const firstPageVideos = filterVisiblePlaylistVideos(result.videos)
+    playlistItems.value = remotePlaylistSortOrder.value !== SORT_BY_VALUES.Custom
+      ? sortPlaylistItemsForDisplay(firstPageVideos, remotePlaylistSortOrder.value)
+      : applyReversePlaylistState(firstPageVideos)
     if (shuffleEnabled.value) shufflePlaylistItems()
     isLoading.value = false
   } catch (err) {
@@ -1406,7 +1469,7 @@ function parseUserPlaylist(playlist) {
     prevVideoBeforeDeletion.value = targetVideoIndex >= 0 ? playlistItems.value[targetVideoIndex] : null
   }
 
-  playlistItems.value = getSortedPlaylistItems(playlist.videos, appliedSortOrder.value, locale.value, reversePlaylist.value)
+  playlistItems.value = sortPlaylistItemsForDisplay(playlist.videos, appliedSortOrder.value)
 
   isLoading.value = false
 }
@@ -1486,7 +1549,7 @@ watch(playlistItemsWrapper, (wrapper) => {
         container,
         items[items.length - 1] ?? null
       )
-      if (needsInitialCenter.value && container.clientHeight > 0) {
+      if (needsInitialCenter.value && isRendered(container) && container.clientHeight > 0) {
         centerCurrentVideo()
       }
       updatePlaylistPanelNearEnd()
@@ -1519,7 +1582,7 @@ onBeforeUnmount(stopObservingPlaylistItems)
 // Load later pages before the end of the panel scrolls into view.
 function updatePlaylistPanelNearEnd() {
   const container = playlistItemsWrapper.value?.$el ?? playlistItemsWrapper.value
-  playlistPanelNearEnd.value = canLoadMorePlaylistVideos.value && container != null && container.clientHeight > 0 &&
+  playlistPanelNearEnd.value = canLoadMorePlaylistVideos.value && container != null && isRendered(container) && container.clientHeight > 0 &&
     container.scrollHeight - container.scrollTop - container.clientHeight < container.clientHeight * 2
 }
 
@@ -1610,12 +1673,13 @@ function applyScrollPosition(container, { index, offset }) {
 /**
  * @param {number} index
  * @returns {boolean} whether the scroll could actually be applied. It cannot
- * when the tab is hidden (`display: none`), because the list then has no layout.
+ * when the list is hidden, such as in a background tab, which keeps its layout
+ * without rendering it.
  */
 function scrollToVideo(index) {
   const container = playlistItemsWrapper.value?.$el ?? playlistItemsWrapper.value
 
-  if (container == null || container.clientHeight === 0) {
+  if (container == null || !isRendered(container) || container.clientHeight === 0) {
     return false
   }
 
@@ -1692,10 +1756,10 @@ async function renderProgressBarPreview() {
     const boundaryRect = boundary.getBoundingClientRect()
     const margin = 8
     const availableWidth = Math.max(0, boundaryRect.width - (margin * 2))
-    progressBarPreview.value.style.setProperty(
-      '--playlist-preview-max-inline-size',
-      `${availableWidth}px`
-    )
+    const maxInlineSize = `${availableWidth}px`
+    if (progressBarPreview.value.style.getPropertyValue?.('--playlist-preview-max-inline-size') !== maxInlineSize) {
+      progressBarPreview.value.style.setProperty('--playlist-preview-max-inline-size', maxInlineSize)
+    }
     const previewWidth = Math.min(progressBarPreview.value.offsetWidth, availableWidth)
     const minimumViewportLeft = boundaryRect.left + margin
     const maximumViewportLeft = boundaryRect.right - margin - previewWidth

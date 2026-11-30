@@ -59,6 +59,7 @@
   .toast.actionable,
   .playlistProgressBar,
   .mobileLinkActionsBackdrop,
+  .bottomSheetBackdrop,
   .tabOrganizerBackdrop,
   .capacitorPhoneTabOverlay,
   .capacitorTabActionsBackdrop,
@@ -111,8 +112,6 @@
   --desktop-nav-rail-width: calc(104px * max(1, var(--font-scale, 1)));
   --tab-bar-inline-padding: 4px;
   --app-safe-area-inset-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0));
-  --app-safe-area-inset-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0));
-  --app-safe-area-inset-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0));
   --mobile-nav-reveal-transition: transform var(--motion-default-effects);
   --mobile-nav-hide-transition: transform var(--motion-fast-effects);
   --top-nav-sticky-offset: calc(var(--app-safe-area-inset-top) + var(--top-nav-height));
@@ -131,13 +130,13 @@
 }
 
 .app.capacitorTabs {
-  padding-inline: var(--app-safe-area-inset-left) var(--app-safe-area-inset-right);
+  padding-inline: var(--safe-area-inset-inline-start) var(--safe-area-inset-inline-end);
 }
 
 @media only screen and (width <= 680px) {
   .app.capacitorTabs :deep(.topNav),
   .app.capacitorTabs :deep(.sideNav) {
-    inset-inline: var(--app-safe-area-inset-left) var(--app-safe-area-inset-right);
+    inset-inline: var(--safe-area-inset-inline-start) var(--safe-area-inset-inline-end);
     inline-size: auto;
   }
 }
@@ -179,9 +178,11 @@
 
 :global([data-bottom-sheet]) {
   touch-action: none;
+}
 
-  /* Stays on its own layer so the backdrop's layer does not re-raster when the
-     sheet stops sliding, which flickers on Android. See FtPrompt's card. */
+/* Stays on its own layer on Android so the backdrop's layer does not re-raster
+   when the sheet stops sliding, which flickers on Android. See FtPrompt's card. */
+:global(:root.appCapacitorTabs [data-bottom-sheet]) {
   will-change: transform;
 }
 
@@ -201,6 +202,18 @@
 
 :global([data-bottom-sheet] [data-overlayscrollbars-viewport]) {
   touch-action: var(--bottom-sheet-scroll-action, pan-down);
+}
+
+/* The dim and blur behind a bottom sheet, which sits beside the sheet rather
+   than around it. A backdrop filter draws its element, with everything inside
+   it, as a separate full-screen pass, so a sheet inside it would add that pass
+   to every frame of a drag. Its container must be a stacking context. */
+:global(.bottomSheetBackdrop) {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgb(0 0 0 / 48%);
+  backdrop-filter: var(--modal-backdrop-blur);
 }
 
 :global(.bottomSheetHandle) {
@@ -224,8 +237,6 @@
   inset: 0;
   display: grid;
   align-items: end;
-  background-color: rgb(0 0 0 / 48%);
-  backdrop-filter: var(--modal-backdrop-blur);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -237,7 +248,7 @@
   max-block-size: calc(var(--phone-viewport-height, 100dvh) - var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) - 24px);
   gap: 4px;
   padding-block: 0 max(16px, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
-  padding-inline: 16px;
+  padding-inline: max(16px, var(--safe-area-inset-inline-start)) max(16px, var(--safe-area-inset-inline-end));
   color: var(--primary-text-color);
   background-color: var(--card-bg-color);
   border-start-start-radius: var(--shape-corner-extra-large);
@@ -288,6 +299,13 @@
 .mobileLinkActionImage.roundImageIcon {
   border-radius: 50%;
   object-fit: cover;
+}
+
+.mobileLinkActionDetail {
+  display: block;
+  color: var(--secondary-text-color);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
 }
 
 .mobileLinkActionCheck {
@@ -701,10 +719,12 @@
 }
 
 @media only screen and (width > 680px) {
+  /* Fixed, so it keeps clear of the screen's edge itself, such as a notch or a TV's overscan */
   .watchSideNavOverlay :deep(.sideNav) {
     position: fixed;
+    inset-inline-start: var(--safe-area-inset-inline-start);
     inline-size: 200px;
-    transform: translateX(-100%);
+    transform: translateX(calc(-100% - var(--safe-area-inset-inline-start)));
 
     /* Hide the closed side bar once it has slid out, so it leaves the tab order */
     visibility: hidden;
@@ -712,7 +732,7 @@
   }
 
   .watchSideNavOverlay.isLocaleRightToLeft :deep(.sideNav) {
-    transform: translateX(100%);
+    transform: translateX(calc(100% + var(--safe-area-inset-inline-start)));
   }
 
   .watchSideNavOverlay :deep(.sideNav.opened) {
@@ -1386,8 +1406,25 @@
   z-index: 1101;
   transform-origin: top left;
   pointer-events: none;
-  background: var(--bg-color);
   will-change: transform, clip-path;
+}
+
+/* Covers the organizer behind the page with the window's field, placed where
+   the page covers it (createOrganizerSwipeAnimation), so the page keeps the
+   look it has before the morph. */
+.app.capacitorPhoneLayout > .routerView.organizerSwipePage::before {
+  --organizer-swipe-field-size: inherit;
+  --organizer-swipe-field-position: inherit;
+
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--bg-color);
+  background-image: var(--bg-image);
+  background-repeat: no-repeat;
+  background-size: var(--organizer-swipe-field-size);
+  background-position: var(--organizer-swipe-field-position);
 }
 
 .libraryNoticeText {

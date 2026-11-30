@@ -1,6 +1,7 @@
 import store from '../store/index'
 import { ytDlp } from './ytDlp'
 import { showToast } from './utils'
+import { downloadStartFailedMessage } from './downloadErrors'
 import {
   baseDownloadOptions,
   DEFAULT_DOWNLOAD_TEMPLATES,
@@ -91,7 +92,7 @@ export async function startTemplateDownload(templateValue, target, { t, locale }
  * @param {{ t: Function, locale: string }} i18n
  */
 async function requestTemplateDownload(templateValue, target, { t, locale }) {
-  const folderRequired = (process.env.IS_CAPACITOR || window.ftElectron?.isFlatpak) &&
+  const folderRequired = process.env.IS_CAPACITOR &&
     store.getters.getYtDlpDownloadFolderPath === ''
   if (folderRequired) {
     let folder = null
@@ -106,10 +107,11 @@ async function requestTemplateDownload(templateValue, target, { t, locale }) {
   const templateOptions = getDownloadTemplateOptions(templateValue, parseCustomDownloadTemplates(store.getters.getYtDlpDownloadTemplates))
   if (templateOptions === null) return
 
+  const options = normalizeDownloadOptions(templateOptions, baseDownloadOptions(locale))
   let result
   try {
     result = await ytDlp.ytDlpDownload({
-      ...normalizeDownloadOptions(templateOptions, baseDownloadOptions(locale)),
+      ...options,
       videoId: target.videoId ?? '',
       ...(target.externalUrl ? { externalUrl: target.externalUrl } : {}),
       videoIds: [...(target.videoIds ?? [])],
@@ -132,7 +134,7 @@ async function requestTemplateDownload(templateValue, target, { t, locale }) {
       buttons: [openDownloadsButton(t)]
     })
   } else {
-    showToast({ message: t('Downloads.Download Failed'), icon: ['fas', 'circle-exclamation'] })
+    showToast({ message: downloadStartFailedMessage(result, options.customArgs, store.getters.getYtDlpDownloadCustomArgs, t), icon: ['fas', 'circle-exclamation'] })
   }
 }
 
@@ -163,6 +165,7 @@ export function downloadTemplateMenuItems({ target, customize, t, locale }) {
       label: t('Downloads.Customize Download'),
       icon: ['fas', 'sliders'],
       enabled: true,
+      nearAnchor: true,
       run: customize
     },
     { type: 'separator' },

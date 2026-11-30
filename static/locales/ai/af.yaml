@@ -117,7 +117,7 @@ Search Filters:
   Fetching results. Please wait: Haal resultate op. Wag asseblief
   Fetch more results: Haal meer resultate op
   There are no more results for this search: Daar is geen verdere resultate vir hierdie soektog nie
-  Clear Filters: Wis filters
+  Clear Filters: Stel filters terug
 Stats:
   Left of daily limit: '{duration} oor van u daaglikse limiet van {limit}'
   Daily limit reached: Daaglikse limiet van {limit} bereik
@@ -149,8 +149,34 @@ Stats:
   Week by week: Week vir week
   Last 14 days: Laaste 14 dae
   Last 8 weeks: Laaste 8 weke
-  Daily chart aria: Daaglikse kyktyd vir die laaste 14 dae
   Weekly chart aria: Weeklikse kyktyd vir die laaste 8 weke
+  Period: Tydperk
+  Last 7 days: Laaste 7 dae
+  Last 30 days: Laaste 30 dae
+  Last 90 days: Laaste 90 dae
+  Last 12 months: Laaste 12 maande
+  All time: Alle tyd
+  Month by month: Maand vir maand
+  Week of: 'Week van {date}'
+  Period chart aria: 'Kyktydgrafiek: {period}'
+  Unknown channel: Onbekende kanaal
+  Breakdown: Kanale en groepe
+  In total: '{duration} in totaal'
+  Channels: Kanale
+  Groups: Groepe
+  Sort by: Sorteer volgens
+  Watch time: Kyktyd
+  Videos: Video’s
+  Completion rate: Voltooiingskoers
+  Video count: '{count} video | {count} video’s'
+  Channel count: '{count} kanaal | {count} kanale'
+  Completed share: '{percent} voltooi'
+  Average per video: '{duration} per video'
+  No channel data: Nog geen kyktyd met ’n bekende kanaal in hierdie tydperk nie. Kanale word aangeteken vir video’s wat u van nou af kyk.
+  Show all: 'Wys alles ({count})'
+  Show fewer: Wys minder
+  Group totals overlap: Kanale kan aan verskeie groepe behoort, dus kan groeptotale meer as die totale kyktyd beloop.
+  Unattributed time: 'Sonder bekende kanaal: {duration}, soos tyd wat gekyk is voordat kanale aangeteken is.'
   No data: Kyktyd sal hier verskyn soos u video’s kyk.
   Estimate note: Kyktyd van voor hierdie bywerking word geskat op grond van u gestoorde afspeelvoortgang.
   Adjust imported watch time: Pas ingevoerde kyktyd aan
@@ -189,6 +215,11 @@ Home Page:
   Familiar: Bekend
   Balanced: Gebalanseerd
   Explore: Verken
+  Hide saved videos: Versteek gestoorde video’s
+  Hide saved off: Af
+  Hide saved favorites and Watch Later: Gunstelinge en Kyk later
+  Hide saved all playlists: Alle snitlyste
+  Hide saved videos description: Gestoorde video’s vorm steeds jou aanbevelings.
   Related to: Verwant aan {title}
   More from: Meer van {channel}
   Matches interest: Pas by u belangstelling in {topic}
@@ -235,7 +266,7 @@ Subscriptions:
   Copy Error Details: Kopieer tegniese besonderhede
   Never show {type} from this channel in feeds again: Moet nooit weer {type} van hierdie kanaal in voere wys nie
   This profile has a large number of subscriptions. Forcing RSS to avoid rate limiting: Hierdie profiel het ’n groot aantal intekeninge.  RSS word afgedwing om tempobeperking te vermy
-  Your Subscription list is currently empty. Start adding subscriptions to see them here.: U intekeninglys is tans leeg. Om intekeninge in te voer, maak Instellings → Data oop en kies Voer intekenings in. U kan ook na ’n kanaal soek en daarop inteken.
+  Your Subscription list is currently empty. Start adding subscriptions to see them here.: U intekeninglys is tans leeg. Om intekeninge in te voer, maak Instellings → Data oop en kies Voer in langs Intekeninge. U kan ook na ’n kanaal soek en daarop inteken.
   Disabled Automatic Fetching: U het outomatiese ophaal van intekeninge gedeaktiveer. Verfris intekeninge om hulle hier te sien.
   Empty Channels: U ingetekende kanale het tans geen video’s nie.
   Empty Posts: U ingetekende kanale het tans geen plasings nie.
@@ -317,11 +348,11 @@ Subscriptions:
     Platform: Platform
     All Platforms: Alle platforms
     Followed Channels: Gevolgde kanale op ander platforms
-    Description: Volg kanale op Twitch, SoundCloud, PeerTube, Rumble, Odysee en media.ccc.de om hul oplaaie in die Platforms-oortjie van u intekeninge te sien. Vind kanale met die soekfunksie, of voeg hulle by met die adres van hul bladsy. Hul media speel met yt-dlp.
+    Description: Volg kanale op Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion en media.ccc.de om hul oplaaie in die Platforms-oortjie van u intekeninge te sien. Vind kanale met die soekfunksie, of voeg hulle by met die adres van hul bladsy. Hul media speel met yt-dlp.
     Platform Description: Volg kanale op {platform} om hul oplaaie in die Platforms-oortjie van u intekeninge te sien. Vind kanale met die soekfunksie, of voeg hulle by met die adres van hul bladsy. Hul media speel met yt-dlp.
     Add Channel: Voeg kanaal by
     Search Or Paste Channel: Soek of plak ’n kanaaladres
-    Invalid Channel: Voer die adres van ’n kanaalbladsy op Twitch, SoundCloud, PeerTube, Rumble, Odysee of media.ccc.de in.
+    Invalid Channel: Voer die adres van ’n kanaalbladsy op Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion of media.ccc.de in.
     Channel Not Found: Daar is geen kanaal by hierdie adres nie.
     Channel Already Followed: U volg reeds hierdie kanaal.
     Channel Could Not Be Loaded: Die kanaal kon nie gelaai word nie.
@@ -357,6 +388,9 @@ Subscription Groups:
   Delete Failed: Die groep kon nie geskrap word nie.
   Group Icon: Groepikoon
   No Icon: Geen ikoon
+  Show Channels in All: Wys kanale in Alles
+  Show Channels in All Description: Wanneer gedeaktiveer, word kanale wat net in hierdie groep is, uit die Alles-intekeningstroom versteek.
+  All Hidden From All: Alle kanale in die huidige profiel word uit die Alles-stroom versteek.
 Trending:
   Trending: Stygend
   Music: Musiek
@@ -383,7 +417,7 @@ User Playlists:
   Removal threshold: "Verwyderingsdrempel"
   Removal threshold Tooltip: "Video's word verwyder nadat die gekose persentasie bereik is en daar nie meer as 2 minute oor is nie. By 0% word hulle verwyder wanneer afspeel begin. By 100% word hulle verwyder wanneer afspeel eindig."
   Repair Playlists: Herstel afspeellyste
-  Repair Description: Herstel ontbrekende videobesonderhede nadat ’n YouTube Takeout-ZIP ingevoer is. Die volgorde van die afspeellys bly onveranderd.
+  Repair Description: Herstel ontbrekende videobesonderhede nadat afspeellyste ingevoer is. Die volgorde van die afspeellys bly onveranderd.
   Add Missing Videos: Voeg ontbrekende video’s van die bronafspeellys by
   Source Playlist: Bronafspeellys
   Your Playlists: U afspeellyste
@@ -645,6 +679,7 @@ Settings:
     All Settings: Alle instellings
     Profile Selector Hint: U kan ook regs op die profielikoon klik om profiele te wissel
     Profile Selector Touch Hint: U kan ook die profielikoon druk en hou om profiele te wissel
+    Profile Selector Remote Hint: U kan ook die profielikoon ingedruk hou om profiele te wissel
   Categories:
     General Description: Taal, opstart, oortjies en vertaling
     Appearance: Voorkoms
@@ -653,7 +688,7 @@ Settings:
     Layout: Uitleg
     Playback Description: Speler-verstekke, onderskrifte en instellings per kanaal
     Subscriptions Description: Voerverfrissing, kennisgewings oor nuwe video’s en RSS-voere
-    Downloads Description: Aflaaivouer, sjablone en outomatiese aflaaie
+    Downloads Description: Aflaaivouer, sjablone, outomatiese aflaaie en duimnaels
     Focus: Fokus
     Focus Description: Versteekte inhoud, kyklimiete, herinneringe en ouerbeheer
     Add-ons: Byvoegings
@@ -846,6 +881,14 @@ Settings:
       Tooltip: Laai kommentaar wanneer die blad oopmaak en laai meer kommentaar soos jy blaai.
     Haptic Feedback: Haptiese terugvoer
     Ignore System Haptics Setting: Ignoreer stelsel se haptiese instelling
+    Sections:
+      Startup and Tabs: Opstart en oortjies
+      Language and Region: Taal en streek
+      System: Stelsel
+      Browsing: Blaai
+    Content Language:
+      Content Language: Inhoudtaal
+      App Language: Programtaal
   Context Menu Search Settings:
     Context Menu Search Settings: Kontekskieslys-soektog
     Description: Kies watter soekenjins verskyn wanneer u regs op geselekteerde teks klik. Soektogte word in u verstekblaaier oopgemaak.
@@ -1174,6 +1217,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Wys tydstempel aangepas vir afspeelspoed
     Use YouTube-style Shorts: Gebruik kortvideo’s in YouTube-styl
     Loop Shorts: Herhaal kortvideo’s
+    Autoplay Next Short: Speel volgende kortvideo outomaties
     Upcoming Videos to Preload: Komende video’s om vooraf te laai
     Concurrent Preloads: Gelyktydige voorlaaie
     Remember Volume: Onthou volume
@@ -1337,6 +1381,8 @@ Settings:
     Automatic Downloads No Channels: Teken op ’n kanaal in voordat u outomatiese aflaaie opstel.
     No Matching Automatic Download Channels: Geen kanale pas by u soektog nie.
     Automatic Downloads Livestreams: Regstreekse uitsendings
+    Automatic Downloads Save Thumbnails: Bewaar duimnaels
+    No Media Download: Moenie media aflaai nie
     Automatic Downloads Require Charging: Slegs tydens laai
     Automatic Download Conditions:
       Download Automatically Only: Laai slegs outomaties af
@@ -1350,6 +1396,18 @@ Settings:
     Title Includes: Titel bevat
     Title Excludes: Titel bevat nie
     Title Filter Hint: Skei veelvuldige titelterme met kommas. ’n Video moet by ten minste een ingeslote term en geen uitgeslote terme pas nie.
+  Thumbnail Saving:
+    Thumbnail Saving: Duimnaels
+    Enable: Aktiveer bewaring van duimnaels
+    Folder: Duimnaelvouer
+    Folder Placeholder: Vra by eerste bewaring
+    Ask Where To Save Description: Hierdie toestel vra waar om elke duimnael te bewaar.
+    File Name Label: Lêernaampatroon
+    File Name Tooltip: 'U kan die volgende veranderlikes gebruik: %c kanaalnaam, %v videotitel, %i video-ID, %Y viersyferjaartal, %M tweesyfermaandtal, %D tweesyferdagtal, %H tweesyferuurtal, %N tweesyferminuuttal, %S tweesyfersekondetal. Die datum is wanneer die video gepubliseer is, of wanneer die duimnael bewaar is as dit onbekend is.'
+    Automatic Saving Description: Om die duimnaels van nuwe oplaaie outomaties te bewaar, skakel Bewaar duimnaels vir hul kanale aan onder Bestuur outomatiese aflaaie. Outomatiese bewaring vereis 'n duimnaelvouer.
+    Example:
+      Title: Videotitel
+      Channel: Kanaalnaam
   External Software Settings:
     Create YouTube session: Skep YouTube-sessie
     YouTube session hint: Meld aan indien nodig en stoor dan. Kies in die instellings of hierdie sessie vir aflaaie, afspeel of onderskrifte gebruik moet word.
@@ -1509,6 +1567,7 @@ Settings:
     History Data: Gestoorde geskiedenisse
     Video Metadata Description: Stoor vorige titels, duimnaels en beskrywings vir ondersteunde video’s. Ou hersienings kan nie na skrapping herskep word nie.
     Video Metadata Effect: Gestoorde metadatahersienings sal permanent geskrap word. Huidige videobesonderhede kan steeds weer opgehaal word.
+    Removed Videos Effect: "Verwyderde video's wat in jou intekeninge gevind is, sal ook geskrap word, insluitend dié wat jy gehou het."
     Watch History: Kykgeskiedenis en statistieke
     Watch History Description: Kykgeskiedenis teken gekykte video’s en voortgang aan. Kykstatistieke stoor daaglikse kyktotale. Behoud geld slegs vir kykgeskiedenis.
     Clear Watch Statistics: Wis kykstatistieke
@@ -1557,6 +1616,11 @@ Settings:
       Enable Twitch Page: Aktiveer Twitch-bladsy
       Notify When Live: Stel in kennis wanneer gevolgde Twitch-kanale regstreeks gaan
       Auto Refresh Interval: Interval vir outomatiese verfrissing van ander platforms
+    Track Removed Videos: Spoor verwyderde video’s na
+    Notify About Removed Videos: Stel in kennis oor verwyderde video’s
+    Keep Removed Videos For: Hou verwyderde video’s vir
+    Show Removed Videos: Wys verwyderde video’s
+    Check Older Videos: Gaan ouer video’s na
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Versteek gekykte video’s in soektogte en aanbevelings"
     Hide Full Screen Video Title: Versteek videotitel in volle venster / volskerm
@@ -1591,6 +1655,10 @@ Settings:
       Silence Upload Notifications at Bedtime: Demp oplaaikennisgewings tydens slaaptyd
       Stop Autoplay at Bedtime and After the Daily Limit: Stop outo-afspeel tydens slaaptyd en na die daaglikse limiet
     AI Video Summaries: KI-video-opsommings
+    Video Card AI Summaries:
+      Video Card AI Summaries: "KI-opsommings op die kaarte van video's"
+      Context Menu: "Kontekskieslys"
+      Hover: "Sweef"
     Hide: Versteek
     Collapsed: Ingevou
     Expanded: Uitgevou
@@ -1608,6 +1676,8 @@ Settings:
     Sections:
       Digital Wellbeing: Digitale welstand
       Visible While Paused: Sigbaar terwyl gepouseer in volle venster / volskerm
+      Subscriptions and Channels: Intekeninge en kanale
+      Blocked Content: Geblokkeerde inhoud
     Hide Channel Avatars: Versteek kanaalavatars
     Shorten View Counts: Verkort getalle van kyke, kommentaar en kommentaar-hou-van’s
     Hide Live Chat Replay: Versteek herspeel van regstreekse klets
@@ -1626,9 +1696,43 @@ Settings:
     Paused Interface Hide Delay: Versteekvertraging van koppelvlak tydens pouse
     Add: Voeg by
     Remove: Verwyder
+    Rows:
+      Video Lists: Videolyste
+      Video Lists Description: Voere, soekresultate, kanaalblaaie en Volgende
+      App Interface: Toepassingskoppelvlak
+      Engagement: Interaksie
+      Comments and Chat: Kommentaar en klets
+      Recommendations: Aanbevelings
+      Player Extras: Spelerekstras
+    Chips:
+      Channel Avatars: Kanaalavatars
+      Subscriber Counts: Intekenaartellings
+      Live Streams: Direkte strome
+      Upcoming Premieres: Komende premières
+      Playlist Stats: Snitlysstatistieke
+      Recommendation Details: Aanbevelingsredes
+      Sharing Actions: Deel-aksies
+      Watched in Subscriptions: Gekykte video’s in intekeninge
+      Watched in Search and Recommendations: Gekykte video’s in soektogte en aanbevelings
+      Startup Splash: Opstartskerm
+      Header Sync Indicator: Sinkroniseringsaanwyser in kopstuk
+      Featured Channels: Uitgeligte kanale
+      Likes and Dislikes: Hou van en Hou nie van
+      Comment Likes: Hou van op kommentare
+      Popularity Graph: Gewildheidsgrafiek
+      Repeat Stats: Herhaalstatistieke
+      Profile Pictures in Comments: Profielprente in kommentaar
+      Live Chat: Regstreekse klets
+      Live Chat Replay: Herspeel van regstreekse klets
+      End-Screen Recommendations: Eindskermaanbevelings
+      End-Screen Annotations: Eindskermaantekeninge
+      Paid Promotion Badge: Kenteken vir betaalde promosie
+      A-B Repeat: A-B-herhaling
+      Full Screen Video Title: Videotitel in volle venster en volskerm
   Data Settings:
     Backup separate profile data: "Hierdie rugsteun bevat ook die data van {count} afsonderlike profiel, wat in daardie profiel herstel word. | Hierdie rugsteun bevat ook die data van {count} afsonderlike profiele, wat in daardie profiele herstel word."
     Subscription cache file: "Hierdie lêer kas net die video's van jou intekeninge, nie die kanale nie. Kies eerder profiles.db of 'n uitvoer van intekeninge."
+    Not a NewPipe backup: "Hierdie ZIP-lêer is nie ’n NewPipe-rugsteun nie."
     Settings could not be imported: "Instellings kon nie ingevoer word nie"
     Some settings could not be imported: "Nie alle instellings kon ingevoer word nie ({failed} van {total} het misluk)"
     Scheduled backups: Geskeduleerde rugsteune
@@ -1689,10 +1793,10 @@ Settings:
     Setting object has insufficient data, skipping item: Instellingsobjek het onvoldoende data, item word oorgeslaan
     Unknown setting key: 'Onbekende instellingsleutel: {key}'
     Non-transferable setting key: 'Nie-oordraagbare instellingsleutel: {key}'
-    Import subscriptions formats: 'Ondersteunde formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), LibreTube-rugsteun of FreeTube-uitvoer (.json)'
-    Import history formats: 'Ondersteunde formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), LibreTube-rugsteun (.json)'
-    Import playlists formats: 'Ondersteunde formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Ondersteunde formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Ondersteunde formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), NewPipe-rugsteun (.zip), LibreTube-rugsteun of FreeTube-uitvoer (.json)'
+    Import history formats: 'Ondersteunde formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), LibreTube-rugsteun (.json), Invidious (.json), NewPipe-rugsteun (.zip)'
+    Import playlists formats: 'Ondersteunde formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), NewPipe-rugsteun (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Ondersteunde formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), NewPipe-rugsteun (.zip), LibreTube-rugsteun (.json)'
     Channel playback speeds: Afspeelspoed per kanaal
     Import channel playback speeds: Voer afspeelspoed per kanaal in
     Channel playback speeds file: Lêer met afspeelspoed per kanaal
@@ -1988,6 +2092,7 @@ Tutorial:
     Title: Instellings en profiele
     Description: U profielkieslys bevat vinnige instellings, aflaaie en alle ander instellings. Regskliek daarop om van profiel te wissel.
     Touch Description: U profielkieslys bevat vinnige instellings, aflaaie en alle ander instellings. Tik en hou daarop om van profiel te wissel.
+    Remote Description: U profielkieslys bevat vinnige instellings, aflaaie en alle ander instellings. Hou dit ingedruk om van profiel te wissel.
 About:
   Project: Projek
   Community: Gemeenskap
@@ -2084,11 +2189,15 @@ Channel:
     Shows: Programme
     This channel does not currently have any shows: Hierdie kanaal het tans geen programme nie
   Show refresh errors: "Wys herlaaifoute"
+  Track removed videos: Spoor verwyderde video’s na
 Video:
   Play in Background: "Speel in die agtergrond"
   Mark As Fully Watched: Merk as volledig gekyk
   AI-generated video summary: KI-gegenereerde video-opsomming
   Quality and accuracy may vary: Kwaliteit en akkuraatheid kan wissel
+  Show AI Summary: "Wys KI-opsomming"
+  No AI summary: "YouTube het geen KI-opsomming vir hierdie video nie"
+  Failed to load AI summary: "Kon nie die KI-opsomming laai nie"
   Includes paid promotion: Bevat betaalde promosie
   Age Restricted Badge: Ouderdomsbeperk
   Music Video Badge: Musiekvideo
@@ -2475,6 +2584,7 @@ Video:
     Confirm Arguments Warning: "Sommige argumente kan programme laat loop of lêers oorskryf. Gaan net voort as jy dit self bygevoeg het."
     Run: "Laat loop"
     LaunchCanceledTemplate: "{externalPlayer} is nie oopgemaak nie"
+  Save Thumbnail: Bewaar duimnael
 Playlist:
   Close Playlist: Sluit afspeellys
   Add Playlist to Queue: Voeg afspeellys by tou
@@ -2489,6 +2599,8 @@ Playlist:
   Playlist Preload Partial: '{preloaded} van {requested} video’s vooraf gelaai. {failed} kon nie vooraf gelaai word nie.'
   Playlist Preload Pagination Failed: Die volledige afspeellys kon nie gelaai word nie, dus is voorlaai gekanselleer.
   Unavailable videos are hidden: Onbeskikbare video’s is versteek
+  Sort By:
+    Default: Verstek
 Change Format:
   yt-dlp Error Template: 'yt-dlp kon nie die strome verskaf nie: {error}'
   Local Video File: Plaaslike videolêer
@@ -2588,6 +2700,7 @@ Context Menu:
   Selection Too Long: Seleksie is te lank vir soektog (> {count} karakters)
   Background Tab: Agtergrondoortjie
   Open in an Incognito Tab: Maak oop in ’n incognito-oortjie
+  Copy Links: "Kopieer skakels"
 Tab Organizer:
   Tab History: Oortjiegeskiedenis
   Current Page: Huidige blad
@@ -2644,6 +2757,7 @@ Tab Organizer:
   Close Tab: Sluit {title}
   No Open Results: Geen oop oortjies pas by hierdie soektog nie.
   Recently Closed: Onlangs gesluit
+  Recently Closed Hint: "Raak en hou om alle onlangs geslote oortjies te sien"
   Clear: Wis
   No Closed Results: Geen onlangs geslote oortjies pas by hierdie soektog nie.
   Drag Tab: Sleep om na ’n groep te skuif
@@ -2747,6 +2861,7 @@ Tooltips:
     Remember Tab Navigation History: Elke oortjie se terug- en vorentoe-navigasiegeskiedenis word gestoor en herstel wanneer OpenTubeX herbegin.
     Notifications: Kies hoe OpenTubeX jou van regstreekse uitsendings, nuwe oplaaie en outomatiese aflaaie in kennis stel. Met Stelsel en in die app verskyn kennisgewings in OpenTubeX terwyl jy dit gebruik, andersins as stelselkennisgewings, en die klok hou hulle. Af versteek ook die kennisgewingopsies.
     Ignore System Haptics Setting: Vibreer by lang drukke en gebare, selfs wanneer aanraakterugvoer in Android se instellings af is.
+    Content Language: Die taal waarin YouTube videotitels en -beskrywings vertaal, as daar 'n vertaling is, en wat dit vir datums en tellings gebruik. Geld slegs vir die plaaslike API.
   Proxy Settings:
     IP Block Recovery Script Path: Pad na skriplêer wat uitgevoer word wanneer ’n IP-blokkering bespeur word. OpenTubeX wag totdat dit klaar is en herlaai dan die video. As terugval geaktiveer is, loop dit slegs wanneer terugval ook misluk.
   Player Settings:
@@ -2758,6 +2873,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Wanneer geaktiveer en die afspeelspoed van 1x verskil, wys die speler tydstempels aangepas vir afspeelspoed tussen hakies ná die normale tydstempel.
     Use YouTube-style Shorts: Vertoon kortvideo’s in ’n portretrooster op intekening- en kanaalblaaie en gebruik die kortvideospeler in YouTube-styl.
     Loop Shorts: Wanneer geaktiveer, begin kortvideo’s outomaties weer. Wanneer gedeaktiveer, stop kortvideo’s aan die einde en wys ’n herspeelknoppie.
+    Autoplay Next Short: Wanneer geaktiveer, speel die volgende kortvideo in die voer wanneer een eindig. Die laaste kortvideo, en ’n kortvideo met kommentaar of ’n ander paneel oop, volg eerder Herhaal kortvideo’s.
     Enable Video Zoom: Wys die zoemkontrole in die speler se instellingskieslys en aktiveer die sleutelbordkortpaaie en panneerkontroles daarvan.
     Enable Seek History: Onthou waarvandaan u in elke video gespring het totdat die toep sluit. Wys die spoelgeskiedenislys in die speler se instellingskieslys en aktiveer die sleutelbordkortpaaie daarvan.
     Pause on Stream Recovery: Wanneer die videostroom misluk en die speler dit herlaai of na ’n ander formaat of enjin oorskakel, pouseer afspeel en hou die fout bo-aan die speler totdat u dit toemaak. Wanneer gedeaktiveer, gaan afspeel voort en verskyn die fout kortliks as ’n kennisgewing.
@@ -2828,6 +2944,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Hoe gereeld OpenTubeX die kanale wat u op ander platforms volg, outomaties verfris terwyl die toep oop is.
     Enable Twitch Page: Laat jou die Twitch-bladsy vanaf die navigasie en die opdragpalet oopmaak. Daar kan jy gewilde kategorieë en regstreekse kanale deursoek en Twitch deursoek.
     Twitch Notify When Live: Stel jou in kennis wanneer een van jou gevolgde Twitch-kanale begin uitsaai. OpenTubeX kyk elke paar minute terwyl dit oop is, en ook terwyl dit toe is as dit dan intekeninge verfris.
+    Track Removed Videos: Wanneer ’n video uit die nuutste oplaaie van ’n kanaal waarop u ingeteken is verdwyn, gaan OpenTubeX dit twee keer na en lys dit onder Verwyderde video’s as dit geskrap, privaat gemaak of ongelys gemaak is, of nie meer beskikbaar is nie. Dit kan net video’s opmerk wat voorheen in die voere verskyn het, en gaan die ouer video’s van tyd tot tyd na. U kan dit vir ’n kanaal in sy intekeninstellings afskakel. Vereis die metadatageskiedenis, wat saam daarmee aangeskakel word. Dit hou hul titels en duimnaels, en as u dit uitvee, word die verwyderde video’s ook uitgevee.
+    Check Older Videos: Hoe gereeld OpenTubeX sommige van die video’s nagaan wat nie meer onder die nuutste oplaaie van nagespoorde kanale is nie, en die totale kyktellings van sommige kanale. Wanneer ’n kanaal se kyktelling daal, word sy video’s gouer nagegaan, maar slegs die nagaan van elke video besluit of dit verwyder is.
   Theme Settings:
     Toggle Playback With Tab Icon: Om op die ikoon van ’n oortjie met ’n video wat speel of gepouseer is te klik, pouseer of hervat dit sonder om na daardie oortjie oor te skakel.
     Only Show Important Notifications: Versteek kennisgewings in die app wat slegs 'n aksie bevestig of 'n status meld, insluitend dié wat Ontdoen bied. Foute, waarskuwings, herinneringe wat jy opgestel het en kennisgewings wat vir 'n besluit vra, soos bywerkingsversoeke, verskyn steeds. Agtergrondvordering, soos die verfris van intekeninge, word in die globale vorderingsbalk gewys in plaas van as 'n kennisgewing. Stelselkennisgewings word nie geraak nie.
@@ -2856,6 +2974,7 @@ Yattee Server:
     Not configured: Voer die URL van u Yattee-bediener in Instellings → Gevorderd in.
     HTTPS required: Android kan slegs video’s speel van Yattee-bedieners wat HTTPS gebruik.
     Streams unavailable: Kon nie die strome van hierdie video van die Yattee-bediener laai nie. Gebruik Toets verbinding in Instellings → Gevorderd om die bediener na te gaan.
+    Unreachable: Kon nie die Yattee-bediener ({instance}) bereik nie. Kontroleer die URL en of die bediener loop onder Instellings → Gevorderd.
   Unsupported page: Hierdie blad is nie met die Yattee-bediener beskikbaar nie. Skakel “{fallbackSetting}” aan om dit met die lokale API te laai.
   Posts unavailable: Yattee-bedieners verskaf nie plasings nie. Skakel “{fallbackSetting}” aan om hulle met die lokale API te laai.
 The playlist is at the beginning. Enable loop to continue playing: Die afspeellys is aan die begin. Aktiveer herhaling om verder te speel
@@ -2877,9 +2996,9 @@ KeyboardShortcutPrompt:
   Reassign: Hertoeken
   Sections:
     App:
-      Tabs: "Toep:\_Oortjies"
-      Search and Page: "Toep:\_Soek en blad"
-      Window and View: "Toep:\_Venster en aansig"
+      Tabs: "Toep: Oortjies"
+      Search and Page: "Toep: Soek en blad"
+      Window and View: "Toep: Venster en aansig"
   New Tab: Skep ’n nuwe oortjie
   Close Tab: Sluit die huidige oortjie
   Reload Tab: Herlaai die huidige oortjie
@@ -2935,9 +3054,9 @@ CommandPalette:
     One Tab: Maak eers ’n ander oortjie oop
     Active Tab: Dit is die aktiewe oortjie
     Active Profile: Dit is die aktiewe profiel
-    Download Finished: Hierdie aflaai loop nie meer nie
     Video: Maak eers ’n video oop
 Downloads:
+  Unsupported yt-dlp Option: 'Hierdie yt-dlp-opsie word nie toegelaat nie: {option}'
   Customize Download: 'Pas aan…'
   Download Started: 'Begin om "{title}" af te laai'
   Already Downloading: '"{title}" word reeds afgelaai'
@@ -2969,6 +3088,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Wis mislukte, gekanselleerde, oorgeslane en ontbrekende
   Clear From List: Verwyder uit lys
   Show in Folder: Wys in vouer
+  Share: Deel
+  Open With: Maak oop met…
   Play Download: Speel aflaai
   Retry Download: Probeer aflaai weer
   Pause Download: Pouseer aflaai
@@ -3295,3 +3416,37 @@ Incognito Tab: Incognito-oortjie
 Text Translation:
   Translating, please wait: Vertaal tans, wag asseblief
   Translation failed: Vertaling het misluk
+Invidious:
+  Errors:
+    Not configured: Geen Invidious-instansie is gekonfigureer nie. Kies een onder Instellings → Gevorderd.
+    Unreachable: Kon nie die Invidious-instansie ({instance}) bereik nie. Dit is moontlik af of blokkeer jou verbinding. Probeer ’n ander instansie onder Instellings → Gevorderd.
+    Unreachable Web: Kon nie die Invidious-instansie ({instance}) bereik nie. Dit is moontlik af, blokkeer jou verbinding (soos ’n VPN), of kort CORS-koptekste. Probeer ’n ander instansie onder Instellings → Gevorderd.
+    Server error: Die Invidious-instansie ({instance}) het ’n fout teruggestuur (HTTP {status}).
+Thumbnail Saved: Duimnael bewaar
+Thumbnail Save Failed: Kon nie die duimnael bewaar nie. {error}
+Thumbnail File Not Found: Die bewaarde duimnael kon nie gevind word nie.
+Automatic Thumbnail Save Failed: Kon nie die duimnael van ‘{title}’ bewaar nie
+Removed Videos:
+  Removed Videos: Verwyderde video’s
+  Description: Video’s wat uit die nuutste oplaaie van u intekeninge verdwyn het, met wat OpenTubeX gevind het toe dit hulle nagegaan het. Video’s wat u hou, bly ná die bewaartydperk.
+  Tracking Off: Die nasporing van verwyderde video’s is afgeskakel.
+  Open Settings: Maak instellings oop
+  Empty: Nog geen verwyderde video’s gevind nie
+  Empty Filter Message: Geen verwyderde video’s pas by hierdie filters nie.
+  Status Filter: Status
+  All Statuses: Alle statusse
+  Detected Filter: Bespeur
+  Detected: Bespeur {date}
+  Last Seen: Laas gesien {date}
+  Keep: Hou
+  Statuses:
+    Deleted: Geskrap
+    Private: Privaat
+    Unlisted: Ongelys
+    Unavailable: Nie meer beskikbaar nie
+    Unverified: Kon nie verifieer nie
+  Notifications:
+    Deleted: "{channel} het ’n video geskrap"
+    Private: "{channel} het ’n video privaat gemaak"
+    Unlisted: "{channel} het ’n video ongelys gemaak"
+    Unavailable: ’n Video van {channel} is nie meer beskikbaar nie

@@ -56,71 +56,101 @@
           />
         </component>
       </div>
-      <FtFlexBox>
-        <FtToggleSwitch
-          :label="t('Settings.YouTube Account Settings.Sync Subscriptions')"
-          :default-value="syncSubscriptions"
-          setting-key="youTubeAccountSyncSubscriptions"
-          :tooltip="t('Tooltips.YouTube Account Settings.Sync Subscriptions')"
-          compact
-          @change="store.dispatch('updateYouTubeAccountSyncSubscriptions', $event)"
-        />
-        <FtToggleSwitch
-          :label="t('Settings.YouTube Account Settings.Sync Playlists')"
-          :default-value="syncPlaylists"
-          setting-key="youTubeAccountSyncPlaylists"
+      <div class="settingsRows">
+        <FtSettingsRow
+          :description="t('Tooltips.YouTube Account Settings.Sync Subscriptions')"
+          :title="t('Settings.YouTube Account Settings.Sync Subscriptions')"
+          :icon="['fas', 'subscriptions']"
+        >
+          <FtToggleSwitch
+            :label="t('Settings.YouTube Account Settings.Sync Subscriptions')"
+            hide-label
+            :default-value="syncSubscriptions"
+            setting-key="youTubeAccountSyncSubscriptions"
+            @change="store.dispatch('updateYouTubeAccountSyncSubscriptions', $event)"
+          />
+        </FtSettingsRow>
+        <FtSettingsRow
           :tooltip="t('Tooltips.YouTube Account Settings.Sync Playlists')"
-          controlled
-          compact
-          @change="changeSyncPlaylists"
-        />
-        <FtToggleSwitch
-          :label="t('Settings.YouTube Account Settings.YouTube Watch History')"
-          :default-value="historyPaused === false"
-          :disabled="historyPaused === null || pausingHistory"
-          :tooltip="t('Tooltips.YouTube Account Settings.YouTube Watch History')"
-          controlled
-          compact
-          @change="setHistoryPaused(!$event)"
-        />
-        <FtToggleSwitch
-          :label="t('Settings.YouTube Account Settings.Add to YouTube Watch History')"
-          :default-value="watchHistory"
-          setting-key="youTubeAccountWatchHistory"
-          :disabled="historyPaused === true"
-          :tooltip="t('Tooltips.YouTube Account Settings.Add to YouTube Watch History')"
-          compact
-          @change="store.dispatch('updateYouTubeAccountWatchHistory', $event)"
-        />
-        <FtToggleSwitch
-          :label="t('Settings.YouTube Account Settings.Rate Videos')"
-          :default-value="videoRatings"
-          setting-key="youTubeAccountVideoRatings"
+          :title="t('Settings.YouTube Account Settings.Sync Playlists')"
+          :icon="['fas', 'playlist-merge']"
+        >
+          <FtToggleSwitch
+            :label="t('Settings.YouTube Account Settings.Sync Playlists')"
+            hide-label
+            :default-value="syncPlaylists"
+            setting-key="youTubeAccountSyncPlaylists"
+            controlled
+            @change="changeSyncPlaylists"
+          />
+        </FtSettingsRow>
+        <FtSettingsRow
+          :description="t('Tooltips.YouTube Account Settings.YouTube Watch History')"
+          :title="t('Settings.YouTube Account Settings.YouTube Watch History')"
+          :icon="['fas', 'clock-rotate-left']"
+        >
+          <FtToggleSwitch
+            :label="t('Settings.YouTube Account Settings.YouTube Watch History')"
+            hide-label
+            :default-value="historyPaused === false"
+            :disabled="historyPaused === null || pausingHistory"
+            controlled
+            @change="setHistoryPaused(!$event)"
+          />
+        </FtSettingsRow>
+        <FtSettingsRow
+          :description="t('Tooltips.YouTube Account Settings.Add to YouTube Watch History')"
+          :title="t('Settings.YouTube Account Settings.Add to YouTube Watch History')"
+          :icon="['fas', 'circle-play']"
+        >
+          <FtToggleSwitch
+            :label="t('Settings.YouTube Account Settings.Add to YouTube Watch History')"
+            hide-label
+            :default-value="watchHistory"
+            setting-key="youTubeAccountWatchHistory"
+            :disabled="historyPaused === true"
+            @change="store.dispatch('updateYouTubeAccountWatchHistory', $event)"
+          />
+        </FtSettingsRow>
+        <FtSettingsRow
           :tooltip="t('Tooltips.YouTube Account Settings.Rate Videos')"
-          compact
-          @change="store.dispatch('updateYouTubeAccountVideoRatings', $event)"
-        />
-        <FtToggleSwitch
+          :title="t('Settings.YouTube Account Settings.Rate Videos')"
+          :icon="['fas', 'thumbs-up']"
+        >
+          <FtToggleSwitch
+            :label="t('Settings.YouTube Account Settings.Rate Videos')"
+            hide-label
+            :default-value="videoRatings"
+            setting-key="youTubeAccountVideoRatings"
+            @change="store.dispatch('updateYouTubeAccountVideoRatings', $event)"
+          />
+        </FtSettingsRow>
+        <FtSettingsRow
           v-if="supportsNotificationHistory"
-          :label="t('Settings.YouTube Account Settings.Watch Posted Comments')"
-          :default-value="store.getters.getYouTubeAccountReplyNotifications"
-          setting-key="youTubeAccountReplyNotifications"
-          :disabled="!isCommentWatchingEnabled()"
-          :tooltip="t('Tooltips.YouTube Account Settings.Watch Posted Comments')"
-          compact
-          @change="store.dispatch('updateYouTubeAccountReplyNotifications', $event)"
-        />
-      </FtFlexBox>
+          :description="t('Tooltips.YouTube Account Settings.Watch Posted Comments')"
+          :title="t('Settings.YouTube Account Settings.Watch Posted Comments')"
+          :icon="['fas', 'comment-unread']"
+        >
+          <FtToggleSwitch
+            :label="t('Settings.YouTube Account Settings.Watch Posted Comments')"
+            hide-label
+            :default-value="store.getters.getYouTubeAccountReplyNotifications"
+            setting-key="youTubeAccountReplyNotifications"
+            :disabled="!isCommentWatchingEnabled()"
+            @change="store.dispatch('updateYouTubeAccountReplyNotifications', $event)"
+          />
+        </FtSettingsRow>
+      </div>
       <FtFlexBox>
         <FtButton
           :label="t('Settings.YouTube Account Settings.Sync Now')"
-          :icon="['fas', 'sync']"
+          :icon="['fas', 'arrows-rotate']"
           :disabled="syncing || (!syncSubscriptions && !syncPlaylists)"
           @click="syncNow"
         />
         <FtButton
           :label="t('Settings.YouTube Account Settings.Import Watch History')"
-          :icon="['fas', 'history']"
+          :icon="['fas', 'clock-rotate-left']"
           :disabled="importingHistory"
           @click="importPromptOpen = true"
         />
@@ -136,7 +166,7 @@
         :extra-labels="[t('Settings.YouTube Account Settings.Import Watch History Confirmation')]"
         :option-names="[t('Settings.YouTube Account Settings.Import Watch History'), t('Cancel')]"
         :option-values="['import', 'cancel']"
-        :option-icons="[['fas', 'history'], ['fas', 'xmark']]"
+        :option-icons="[['fas', 'clock-rotate-left'], ['fas', 'xmark']]"
         autosize
         @click="handleImportPrompt"
       />
@@ -174,6 +204,7 @@ import FtButton from '../../FtButton/FtButton.vue'
 import FtFlexBox from '../../ft-flex-box/ft-flex-box.vue'
 import FtPrompt from '../../FtPrompt/FtPrompt.vue'
 import FtRetryImage from '../../FtRetryImage.vue'
+import FtSettingsRow from '../../FtSettingsRow/FtSettingsRow.vue'
 import FtSettingsSection from '../../FtSettingsSection/FtSettingsSection.vue'
 import FtToggleSwitch from '../../FtToggleSwitch/FtToggleSwitch.vue'
 import YouTubeSignInPrompt from './YouTubeSignInPrompt.vue'
@@ -284,7 +315,7 @@ async function handleImportPrompt(choice) {
   importingHistory.value = true
   try {
     const count = await importYouTubeWatchHistory()
-    showToast({ message: t('Settings.YouTube Account Settings.Watch History Imported', { count }, count), icon: ['fas', 'history'] })
+    showToast({ message: t('Settings.YouTube Account Settings.Watch History Imported', { count }, count), icon: ['fas', 'clock-rotate-left'] })
   } catch (error) {
     console.error(error)
     showToast({
@@ -371,7 +402,7 @@ async function syncNow() {
   syncing.value = true
   try {
     if (await syncWithYouTube({ manual: true })) {
-      showToast({ message: t('Settings.YouTube Account Settings.Synced'), icon: ['fas', 'sync'] })
+      showToast({ message: t('Settings.YouTube Account Settings.Synced'), icon: ['fas', 'arrows-rotate'] })
     }
   } finally {
     syncing.value = false
@@ -407,18 +438,20 @@ async function syncNow() {
   color: oklch(from var(--primary-text-color) clamp(0.5, l, 0.82) 0.15 75deg);
 }
 
-/* Lines up with the section's controls, which are padded divs. */
 .profileLabel {
   font-weight: 600;
   margin-block: 1rem 0.5rem;
-  padding-inline: 20px;
+  text-align: center;
 }
 
+/* Centered below its heading, and narrow enough that a selected channel's
+   check stays close to its name. The section pads it by 20px on each side. */
 .profileList {
   display: flex;
   flex-direction: column;
   gap: 4px;
   margin-block: 1rem;
+  max-inline-size: calc(480px + 40px);
 }
 
 .profileLabel + .profileList {
@@ -447,7 +480,7 @@ async function syncNow() {
 }
 
 .profileOption:disabled {
-  cursor: default;
+  cursor: not-allowed;
   opacity: 0.6;
 }
 

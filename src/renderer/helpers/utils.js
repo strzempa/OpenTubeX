@@ -39,6 +39,7 @@ export function getIconForSortPreference(sortPreference) {
     case 'latest_played_first':
     case 'date_added_descending':
     case 'published_descending':
+    case 'video_duration_descending':
     case 'last':
     case 'newest':
     case 'popular':
@@ -50,6 +51,7 @@ export function getIconForSortPreference(sortPreference) {
     case 'earliest_played_first':
     case 'date_added_ascending':
     case 'published_ascending':
+    case 'video_duration_ascending':
     case 'oldest':
     default:
       // quantity ascending
@@ -794,6 +796,18 @@ export function createWebURL(path) {
 }
 
 /**
+ * Like `createWebURL`, for the data files under `static/` that keep their
+ * names between builds. The browser build adds a hash of their contents, so
+ * the service worker and the HTTP cache cannot serve an older build's copy.
+ * @param {string} path
+ * @returns {string}
+ */
+export function createStaticDataURL(path) {
+  const url = createWebURL(path)
+  return process.env.STATIC_DATA_VERSION ? `${url}?v=${process.env.STATIC_DATA_VERSION}` : url
+}
+
+/**
  * This formats the duration of a video in seconds into a user friendly timestamp.
  * It will return strings like LIVE or UPCOMING, without making any changes
  * @param {string|number} lengthSeconds the video duration in seconds or the strings LIVE or UPCOMING
@@ -1514,14 +1528,14 @@ export function throttle(func, wait) {
 // Every list item of every feed can add an entry, so the cache is capped and
 // evicts the oldest entries first rather than growing for the whole session.
 const OEMBED_CACHE_LIMIT = 500
-/** @type {Map<string, { title: string, author: string | null }>} */
+/** @type {Map<string, { title: string, author: string | null, fetchedAt: number }>} */
 const oembedCache = new Map()
-/** @type {Map<string, Promise<{ title: string, author: string | null } | null>>} */
+/** @type {Map<string, Promise<{ title: string, author: string | null, fetchedAt: number } | null>>} */
 const oembedRequests = new Map()
 
 /**
  * @param {string} videoId
- * @param {{ title: string, author: string | null }} info
+ * @param {{ title: string, author: string | null, fetchedAt: number }} info
  */
 function cacheOembedInfo(videoId, info) {
   if (oembedCache.size >= OEMBED_CACHE_LIMIT) {
@@ -1535,7 +1549,7 @@ function cacheOembedInfo(videoId, info) {
 /**
  * The untranslated title and channel name of a video.
  * @param {string} videoId
- * @returns {{ title: string, author: string | null } | null}
+ * @returns {{ title: string, author: string | null, fetchedAt: number } | null}
  */
 export function getCachedOembedInfo(videoId) {
   return oembedCache.get(videoId) ?? null
@@ -1552,11 +1566,12 @@ export function getCachedOembedTitle(videoId) {
 /**
  * The untranslated title and channel name of a video, which YouTube's oEmbed endpoint keeps.
  * @param {string} videoId
- * @returns {Promise<{ title: string, author: string | null } | null>}
+ * @param {{ refresh?: boolean }} [options] refresh: look them up again instead of using the cached ones
+ * @returns {Promise<{ title: string, author: string | null, fetchedAt: number } | null>}
  */
-export async function getOembedInfo(videoId) {
+export async function getOembedInfo(videoId, { refresh = false } = {}) {
   const cachedInfo = getCachedOembedInfo(videoId)
-  if (cachedInfo !== null) {
+  if (cachedInfo !== null && !refresh) {
     return cachedInfo
   }
 
@@ -1565,12 +1580,16 @@ export async function getOembedInfo(videoId) {
   }
 
   const request = (async () => {
+    // A title can be renamed while the request is in flight, so the lookup
+    // counts from when it started.
+    const fetchedAt = Date.now()
     try {
       const oembedInfo = await (await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}`)).json()
       if (typeof oembedInfo.title === 'string' && oembedInfo.title.length > 0) {
         const info = {
           title: oembedInfo.title,
-          author: typeof oembedInfo.author_name === 'string' && oembedInfo.author_name.length > 0 ? oembedInfo.author_name : null
+          author: typeof oembedInfo.author_name === 'string' && oembedInfo.author_name.length > 0 ? oembedInfo.author_name : null,
+          fetchedAt
         }
         cacheOembedInfo(videoId, info)
         return info

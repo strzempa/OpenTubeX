@@ -3,6 +3,7 @@ package org.opentubex.app;
 import android.app.PictureInPictureUiState;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.graphics.Color;
 import android.hardware.input.InputManager;
 import android.os.Bundle;
 import android.os.Build;
@@ -11,8 +12,10 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsAnimation;
+import android.view.WindowManager;
 import android.webkit.WebView;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -84,6 +87,18 @@ public class MainActivity extends BridgeActivity {
     }
 
     @Override
+    public void onPause() {
+        // Automatic entry pauses the activity in Picture-in-Picture mode before
+        // Android's entry animation starts. onUserLeaveHint comes earlier but
+        // cannot tell whether entry starts, and onPictureInPictureUiStateChanged
+        // comes too late.
+        if (isInPictureInPictureMode()) {
+            ((AndroidUiPlugin) getBridge().getPlugin("AndroidUi").getInstance()).showPictureInPictureVideoOnly();
+        }
+        super.onPause();
+    }
+
+    @Override
     public void onStop() {
         hiddenAt = AndroidProxyRelay.clock.getAsLong();
         appLock.onStop();
@@ -138,6 +153,7 @@ public class MainActivity extends BridgeActivity {
         // visitor it serves preroll ads, which SABR enforces as long backoffs.
         CookieHandler.setDefault(null);
         lastOrientation = getResources().getConfiguration().orientation;
+        enableEdgeToEdge();
         // Capacitor must select its no-title theme before the decor is created.
         StartupBackground.apply(getWindow(), StartupBackground.getColor(this));
         setTransientSystemBars(false);
@@ -180,7 +196,26 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        return (appLock != null && appLock.interceptKeyEvent(event)) || super.dispatchKeyEvent(event);
+        if (appLock != null && appLock.interceptKeyEvent(event)) return true;
+        if (isHeldRemoteCenter(event)) {
+            if (event.getRepeatCount() == 1 && bridge != null) {
+                bridge.triggerWindowJSEvent("opentubex:remote-center-held");
+            }
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+    /**
+     * A TV remote repeats the center of its D-pad while it is held, which
+     * WebView passes on like separate presses. The page opens a menu instead,
+     * like Android TV's own apps do.
+     */
+    private boolean isHeldRemoteCenter(KeyEvent event) {
+        int key = event.getKeyCode();
+        return event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() > 0 &&
+            (key == KeyEvent.KEYCODE_DPAD_CENTER || key == KeyEvent.KEYCODE_ENTER || key == KeyEvent.KEYCODE_NUMPAD_ENTER) &&
+            (getResources().getConfiguration().uiMode & Configuration.UI_MODE_TYPE_MASK) == Configuration.UI_MODE_TYPE_TELEVISION;
     }
 
     @Override
@@ -225,6 +260,7 @@ public class MainActivity extends BridgeActivity {
             AndroidUiPlugin plugin = (AndroidUiPlugin) getBridge().getPlugin("AndroidUi").getInstance();
             plugin.notifyPictureInPictureEntering();
             plugin.preparePictureInPictureSurface();
+            plugin.showPictureInPictureVideoOnly();
         }
     }
 
@@ -271,6 +307,25 @@ public class MainActivity extends BridgeActivity {
                     ",\"windowHeight\":" + config.screenHeightDp + "}"
             );
         });
+    }
+
+    /**
+     * Lays the page out behind the system bars and display cutout as Android 15
+     * enforces. Older versions would otherwise place the page between the bars
+     * while SystemBars also passes their insets to the page, doubling the space.
+     */
+    private void enableEdgeToEdge() {
+        Window window = getWindow();
+        WindowCompat.setDecorFitsSystemWindows(window, false);
+        window.setStatusBarColor(Color.TRANSPARENT);
+        window.setNavigationBarColor(Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            attributes.layoutInDisplayCutoutMode = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            window.setAttributes(attributes);
+        }
     }
 
     /**

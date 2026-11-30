@@ -26,7 +26,9 @@ export function getScrollMiniInlineLayoutHeight(container, lastKnownHeight = 0) 
     return 0
   }
 
-  const width = container.offsetWidth
+  // A background tab keeps its layout without rendering it, so its player
+  // counts as hidden, and measuring it would lay out the hidden tab.
+  const width = container.checkVisibility?.() === false ? 0 : container.offsetWidth
   if (width <= 0) {
     return 0
   }
@@ -300,6 +302,19 @@ export function getViewportInsets({ includeSideNav = false, revealSideNav = fals
     } else {
       rightInset = Math.max(rightInset, viewportWidth - rect.left + MARGIN)
     }
+  }
+
+  // TVs keep a margin for overscan around the whole interface, which the
+  // header already leaves at the top.
+  if (document.documentElement.classList.contains('appTelevision')) {
+    const probe = document.createElement('div')
+    probe.style.cssText = 'position: fixed; inset: 0 var(--safe-area-inset-right) var(--safe-area-inset-bottom) var(--safe-area-inset-left); visibility: hidden; pointer-events: none'
+    document.body.append(probe)
+    const rect = probe.getBoundingClientRect()
+    probe.remove()
+    leftInset = Math.max(leftInset, rect.left + MARGIN)
+    rightInset = Math.max(rightInset, viewportWidth - rect.right + MARGIN)
+    bottomInset = Math.max(bottomInset, window.innerHeight - rect.bottom + MARGIN)
   }
 
   return {
@@ -576,7 +591,7 @@ export function resizeScrollMiniPlayerFromCorner(rect, corner, pointerX, pointer
     top = rect.top
   }
 
-  const clamped = clampScrollMiniPlayerRect({ left, top, width, height, dock }, normalizedAspectRatio)
+  const clamped = clampScrollMiniPlayerRect({ left, top, width, height, dock }, normalizedAspectRatio, insets)
   return { ...clamped, dock }
 }
 

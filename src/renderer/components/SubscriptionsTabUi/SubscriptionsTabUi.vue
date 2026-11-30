@@ -13,7 +13,7 @@
       </p>
       <FtButton
         :label="$t('User Playlists.SinglePlaylistView.Retry')"
-        :icon="['fas', 'sync']"
+        :icon="['fas', 'arrows-rotate']"
         background-color="var(--primary-color)"
         text-color="var(--text-with-main-color)"
         @click="retrySubscriptionCacheLoad"
@@ -40,6 +40,12 @@
         class="message"
       >
         {{ $t('Subscription Groups.Empty Group') }}
+      </p>
+      <p
+        v-else-if="allFeedHiddenByGroups"
+        class="message"
+      >
+        {{ $t('Subscription Groups.All Hidden From All') }}
       </p>
       <p
         v-else-if="onlyShowNew"
@@ -93,7 +99,7 @@
 </template>
 
 <script setup>
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, toRaw } from 'vue'
 
 import FtAutoLoadNextPageWrapper from '../FtAutoLoadNextPageWrapper.vue'
 import FtButton from '../FtButton/FtButton.vue'
@@ -225,7 +231,11 @@ const activeProfileHasSubscriptions = computed(() => {
 const channelErrorFeeds = computed(() => props.errorFeeds ?? (props.refreshTab === null ? [] : [props.refreshTab]))
 
 const activeGroupIsEmpty = computed(() => {
-  return store.getters.getActiveSubscriptionGroup !== null && store.getters.getActiveGroupSubscriptions.length === 0
+  return store.getters.getActiveSubscriptionGroup !== null && store.getters.getActiveFeedSubscriptions.length === 0
+})
+
+const allFeedHiddenByGroups = computed(() => {
+  return store.getters.getActiveSubscriptionGroup === null && store.getters.getActiveFeedSubscriptions.length === 0
 })
 
 /** @type {import('vue').ComputedRef<boolean>} */
@@ -322,8 +332,10 @@ const filteredVideoList = computed(() => {
   if (props.onlyShowNew) {
     videoList = videoList.filter(entry => entry.isNewInSubscriptionFeed === true)
   } else if (!props.isCommunity && hideWatchedSubs.value) {
+    store.getters.getHistoryEntriesRevision // eslint-disable-line no-unused-expressions
+    const historyCache = toRaw(historyCacheById.value)
     videoList = videoList.filter((video) => {
-      return video.videoId == null || !isHistoryEntryWatched(historyCacheById.value[video.videoId])
+      return video.videoId == null || !isHistoryEntryWatched(historyCache[video.videoId])
     })
   }
 
@@ -341,9 +353,11 @@ const filteredVideoList = computed(() => {
 const hasNewContent = computed(() => {
   // The entries' seen state changes in place, outside this computed's tracking.
   subscriptionEntryVersion.value // eslint-disable-line no-unused-expressions
+  store.getters.getHistoryEntriesRevision // eslint-disable-line no-unused-expressions
+  const historyCache = toRaw(historyCacheById.value)
   return filteredVideoList.value.some(entry => {
     return entry.isNewInSubscriptionFeed === true &&
-      (entry.videoId == null || !isHistoryEntryWatched(historyCacheById.value[entry.videoId]))
+      (entry.videoId == null || !isHistoryEntryWatched(historyCache[entry.videoId]))
   })
 })
 

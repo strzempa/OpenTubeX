@@ -1,10 +1,10 @@
-import { test, expect, goTo } from '../../helpers/app.mjs'
+import { test, expect, goTo, defaultThemeClass } from '../../helpers/app.mjs'
 import { fulfillVisualFixture, expectImagesLoaded } from '../../helpers/visual-fixtures.mjs'
 
 const VIDEO_ID = 'jNQXAC9IVRw'
 test.use({
   seed: {
-    settings: { backendFallback: true, baseTheme: 'system', systemDarkTheme: 'dark', systemLightTheme: 'light' },
+    settings: { backendFallback: true, baseTheme: 'system' },
     history: [{
       _id: VIDEO_ID,
       videoId: VIDEO_ID,
@@ -105,7 +105,7 @@ test('mobile menu sheets drag from rows and animate dismissal', { tag: '@scale' 
 
       // Outside dismissal retains the sheet until its fast exit completes.
       const leaving = await menu.evaluate(element => {
-        const backdrop = element.parentElement
+        const backdrop = element.parentElement.querySelector(':scope > [data-bottom-sheet-backdrop]')
         backdrop.click()
         return new Promise(resolve => requestAnimationFrame(() => resolve({
           connected: element.isConnected,
@@ -123,7 +123,7 @@ test('mobile menu sheets drag from rows and animate dismissal', { tag: '@scale' 
 
       for (const colorScheme of ['dark']) {
         await page.emulateMedia({ colorScheme })
-        await expect(page.locator('body')).toHaveClass(new RegExp(colorScheme))
+        await expect(page.locator('body')).toHaveClass(defaultThemeClass(colorScheme))
         await open()
         const screenshot = testInfo.outputPath(`${kind}-${colorScheme}.png`)
         await expectImagesLoaded(page.locator('.ft-list-video .thumbnailImage:not(.retryImagePlaceholder):not(.thumbnailPreview)'))
@@ -313,7 +313,7 @@ for (const kind of ['more', 'context']) {
       // actionability can wait for the short animation to finish.
       const retained = await menu.evaluate(element => {
         const handle = element.querySelector('.bottomSheetHandle')
-        element.parentElement.click()
+        element.parentElement.querySelector(':scope > [data-bottom-sheet-backdrop]').click()
         return new Promise(resolve => requestAnimationFrame(() => {
           const bounds = handle.getBoundingClientRect()
           const x = bounds.x + bounds.width / 2; const y = bounds.y + bounds.height / 2

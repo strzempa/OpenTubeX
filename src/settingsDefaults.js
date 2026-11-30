@@ -25,8 +25,12 @@ export function resolveDefaultLandingPage(isFreshInstallation) {
   return isFreshInstallation ? DEFAULT_LANDING_PAGE : LEGACY_DEFAULT_LANDING_PAGE
 }
 
-/** Create independent preference defaults for the current application platform. */
-export function createDefaultSettings({ supportsLocalApi, isElectron }) {
+/**
+ * Create independent preference defaults for the current application platform.
+ * TV boxes have slow graphics, so effects that redraw what moves beneath them
+ * start off there.
+ */
+export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevision = false }) {
   return {
     scheduledBackupEnabled: false,
     scheduledBackupFolderPath: '',
@@ -114,6 +118,7 @@ export function createDefaultSettings({ supportsLocalApi, isElectron }) {
     showPlaybackRateAdjustedTimestamp: false,
     useCustomShortsPlayer: true,
     loopShorts: true,
+    autoplayNextShort: false,
     defaultViewingMode: 'default',
     defaultVideoFormat: 'dash',
     disableSmoothScrolling: false,
@@ -123,6 +128,13 @@ export function createDefaultSettings({ supportsLocalApi, isElectron }) {
     musicVisualizer: true,
     showMusicModeToggle: false,
     enableVideoMetadataCache: false,
+    // Needs the metadata history, which keeps what the removed videos looked like
+    trackRemovedVideos: false,
+    removedVideoNotifications: true,
+    // 0 keeps them until they are dismissed
+    removedVideoRetentionDays: 90,
+    // How often videos that left the latest uploads and channel view counts are checked, 0 for never
+    removedVideoCheckIntervalHours: 24,
     enableWatchStats: true,
     statsWeekStartsOn: '1',
     enableSearchSuggestions: true,
@@ -195,6 +207,9 @@ export function createDefaultSettings({ supportsLocalApi, isElectron }) {
     ytDlpAutomaticDownloadRules: '{}',
     // When automatic downloads may run: 'unmetered' | 'charging'
     ytDlpAutomaticDownloadConditions: [],
+    enableThumbnailSaving: false,
+    thumbnailFolderPath: '',
+    thumbnailFilenamePattern: '%c - %v [%i]',
     disableAbRepeat: false,
     hideRepeatStats: false,
     expandSideBar: false,
@@ -226,6 +241,8 @@ export function createDefaultSettings({ supportsLocalApi, isElectron }) {
     showAddedForbiddenTitles: true,
     videoDescriptionMode: 'collapsed',
     aiVideoSummaryMode: 'hide',
+    // Where video cards offer YouTube's AI summary: 'menu' and 'hover'
+    videoCardAiSummaries: [],
     hideLiveChat: false,
     hideLiveChatReplay: false,
     hideLiveStreams: false,
@@ -281,6 +298,7 @@ export function createDefaultSettings({ supportsLocalApi, isElectron }) {
     homeSectionLayout: DEFAULT_HOME_SECTION_LAYOUT.map(section => ({ ...section })),
     enableHomeRecommendations: false,
     recommendationExploration: 0.2,
+    hideSavedRecommendations: 'off',
     showDistractionFreeTitles: false,
     showPlayerControlsWhenPaused: true,
     showVideoTitleWhenPaused: true,
@@ -297,7 +315,7 @@ export function createDefaultSettings({ supportsLocalApi, isElectron }) {
     closeWindowWithLastTab: true,
     startupBehavior: 'loadLastActiveTab',
     showTabIcons: true,
-    showTabPreviews: true,
+    showTabPreviews: !isTelevision,
     toggleTabPlaybackWithIcon: false,
     newTabButtonNextToTabs: true,
     tabLoadingIndicator: 'bar',
@@ -334,6 +352,8 @@ export function createDefaultSettings({ supportsLocalApi, isElectron }) {
     videoIpBlockScriptPath: '',
     proxyVideos: !supportsLocalApi,
     region: 'US',
+    // `app` follows the app's display language
+    contentLanguage: 'app',
     rememberHistory: true,
     // Empty means history is retained indefinitely.
     historyRetentionDays: '',
@@ -399,7 +419,7 @@ export function createDefaultSettings({ supportsLocalApi, isElectron }) {
     // 0 shows titles in full.
     titleLineLimit: 2,
     linkUnderline: 'hover',
-    modalBackdrop: 'blur',
+    modalBackdrop: isTelevision ? 'dim' : 'blur',
     showThumbnailPreviews: true,
     showVideoMenuButton: false,
     thumbnailSize: DEFAULT_THUMBNAIL_SIZE,
@@ -410,7 +430,7 @@ export function createDefaultSettings({ supportsLocalApi, isElectron }) {
     showToastTimeoutIndicator: true,
     onlyShowImportantToasts: false,
     usePlayerMenuGrid: true,
-    useFrostedGlassPlayerUi: true,
+    useFrostedGlassPlayerUi: !isTelevision,
     toastPosition: 'bottom-center',
     extraThumbnailAction: '',
     thumbnailLeftSwipeAction: 'disabled',
@@ -539,7 +559,7 @@ export function createDefaultSettings({ supportsLocalApi, isElectron }) {
     pinnedPlaylistIds: [],
     pinnedChannels: [],
     pinnedChannelMetadata: {},
-    // Groups are independent of profiles: { id, name, channelIds }
+    // Groups are independent of profiles: { id, name, channelIds, icon?, showInAll? }
     subscriptionGroups: [],
     subscribedChannelsSortBy: 'name_ascending',
     subscribedChannelsCustomOrder: [],

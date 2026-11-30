@@ -39,7 +39,7 @@
             v-if="isDirty"
             class="templateActionButton"
             :title="t('Downloads.Save Template')"
-            :icon="['fas', 'save']"
+            :icon="['fas', 'floppy-disk']"
             theme="secondary"
             @click="openSaveTemplatePrompt"
           />
@@ -392,7 +392,7 @@
           <FtButton
             v-if="downloadInProgress"
             :label="t('Downloads.Cancel Download')"
-            :icon="['fas', 'times-circle']"
+            :icon="['fas', 'circle-xmark']"
             theme="destructive"
             @click="cancelDownload"
           />
@@ -436,7 +436,7 @@
       <FtButtonGroup>
         <FtButton
           :label="t('Downloads.Save Template')"
-          :icon="['fas', 'save']"
+          :icon="['fas', 'floppy-disk']"
           theme="primary"
           :disabled="newTemplateName.trim() === '' || filenameTemplateInvalid"
           @click="saveTemplate"
@@ -486,7 +486,7 @@ import {
 import { findActiveDownload } from '../../helpers/templateDownloads'
 import { showToast } from '../../helpers/utils'
 import { canStopRecording, recordingStatusText } from '../../helpers/downloadRecording'
-import { downloadErrorMessage, suggestsYtDlpUpdate } from '../../helpers/downloadErrors'
+import { downloadErrorMessage, downloadStartFailedMessage, suggestsYtDlpUpdate } from '../../helpers/downloadErrors'
 import { isSafeDownloadFilenameTemplate, MAX_LOCAL_PLAYLIST_VIDEOS } from '../../../ytDlpArguments'
 
 const props = defineProps({
@@ -660,7 +660,7 @@ function saveTemplate() {
   isDirty.value = false
   newTemplateName.value = ''
   showSaveTemplatePrompt.value = false
-  showToast({ message: t('Downloads.Template Saved', { name }), icon: ['fas', 'save'] })
+  showToast({ message: t('Downloads.Template Saved', { name }), icon: ['fas', 'floppy-disk'] })
 }
 function openSaveTemplatePrompt() {
   newTemplateName.value = selectedCustomTemplate.value?.name ?? ''
@@ -728,7 +728,7 @@ function handleVideoSelectionToggle(event) {
 const runningDownload = findActiveDownload(store.getters.getYtDlpDownloads, props)
 const downloadId = ref(runningDownload?.id ?? null)
 const downloadFolderPath = computed(() => store.getters.getYtDlpDownloadFolderPath)
-const downloadFolderRequired = computed(() => (process.env.IS_CAPACITOR || window.ftElectron?.isFlatpak) && downloadFolderPath.value === '')
+const downloadFolderRequired = computed(() => process.env.IS_CAPACITOR && downloadFolderPath.value === '')
 const downloadFolderDisplay = computed(() => displayAndroidPath(downloadFolderPath.value) || (downloadFolderRequired.value
   ? t('Downloads.Folder Required')
   : t('Downloads.System Downloads Folder')))
@@ -764,7 +764,9 @@ async function startDownload() {
     template: isDirty.value ? '' : selectedTemplate.value
   })
   if (result != null && 'id' in result) downloadId.value = result.id
-  else if (result != null && 'error' in result) showToast({ message: t('Downloads.Download Failed'), icon: ['fas', 'circle-exclamation'] })
+  else if (result != null && 'error' in result) {
+    showToast({ message: downloadStartFailedMessage(result, options.customArgs, store.getters.getYtDlpDownloadCustomArgs, t), icon: ['fas', 'circle-exclamation'] })
+  }
 }
 const activeDownload = computed(() => downloadId.value === null
   ? null

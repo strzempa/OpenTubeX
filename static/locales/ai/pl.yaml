@@ -34,6 +34,11 @@ Home Page:
   Familiar: "Znajome"
   Balanced: "Zrównoważone"
   Explore: "Odkrywaj"
+  Hide saved videos: Ukryj zapisane filmy
+  Hide saved off: Wyłączone
+  Hide saved favorites and Watch Later: Ulubione i Do obejrzenia
+  Hide saved all playlists: Wszystkie playlisty
+  Hide saved videos description: Zapisane filmy nadal wpływają na Twoje rekomendacje.
   Related to: "Powiązane z {title}"
   More from: "Więcej od {channel}"
   Matches interest: "Pasuje do Twojego zainteresowania tematem {topic}"
@@ -138,11 +143,11 @@ Subscriptions:
     Platform: Platforma
     All Platforms: Wszystkie platformy
     Followed Channels: Obserwowane kanały na innych platformach
-    Description: Obserwuj kanały na platformach Twitch, SoundCloud, PeerTube, Rumble, Odysee i media.ccc.de, aby widzieć ich nowe materiały na karcie Platformy w swoich subskrypcjach. Znajduj kanały za pomocą wyszukiwania lub dodawaj je po adresie ich strony. Ich multimedia są odtwarzane za pomocą yt-dlp.
+    Description: Obserwuj kanały na platformach Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion i media.ccc.de, aby widzieć ich nowe materiały na karcie Platformy w swoich subskrypcjach. Znajduj kanały za pomocą wyszukiwania lub dodawaj je po adresie ich strony. Ich multimedia są odtwarzane za pomocą yt-dlp.
     Platform Description: Obserwuj kanały na platformie {platform}, aby widzieć ich nowe materiały na karcie Platformy w swoich subskrypcjach. Znajduj kanały za pomocą wyszukiwania lub dodawaj je po adresie ich strony. Ich multimedia są odtwarzane za pomocą yt-dlp.
     Add Channel: Dodaj kanał
     Search Or Paste Channel: Wyszukaj lub wklej adres kanału
-    Invalid Channel: Wpisz adres strony kanału na platformie Twitch, SoundCloud, PeerTube, Rumble, Odysee lub media.ccc.de.
+    Invalid Channel: Wpisz adres strony kanału na platformie Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion lub media.ccc.de.
     Channel Not Found: Pod tym adresem nie ma kanału.
     Channel Already Followed: Już obserwujesz ten kanał.
     Channel Could Not Be Loaded: Nie udało się wczytać kanału.
@@ -185,7 +190,7 @@ User Playlists:
   Removal threshold: "Próg usunięcia"
   Removal threshold Tooltip: "Filmy są usuwane po osiągnięciu wybranego procentu i gdy pozostały nie więcej niż 2 minuty. Przy wartości 0% są one usuwane w momencie rozpoczęcia odtwarzania. Przy wartości 100% są one usuwane po zakończeniu odtwarzania."
   Repair Playlists: Napraw playlisty
-  Repair Description: Przywróć brakujące dane filmów po zaimportowaniu archiwum ZIP z YouTube Takeout. Kolejność na playlistach pozostaje bez zmian.
+  Repair Description: Przywróć brakujące dane filmów po zaimportowaniu playlist. Kolejność na playlistach pozostaje bez zmian.
   Remove Unavailable Videos: "Usuń niedostępne filmy"
   Remove Unavailable Videos Confirmation: "Usunąć niedostępne filmy? Znaleziono: {count}. Nie można sprawdzić: {uncertain}. Niesprawdzone filmy zostaną zachowane."
   Add Missing Videos: "Dodaj brakujące filmy ze źródłowej playlisty"
@@ -300,6 +305,7 @@ Settings:
     Customize Quick Settings: Dostosuj szybkie ustawienia
     Add Setting: Dodaj ustawienie
     Profile Selector Touch Hint: Możesz również przytrzymać ikonę profilu, aby przełączać profile
+    Profile Selector Remote Hint: Możesz również przytrzymać ikonę profilu, aby przełączać profile
   Categories:
     General Description: Język, uruchamianie, karty i tłumaczenie
     Appearance: Wygląd
@@ -308,7 +314,7 @@ Settings:
     Layout: Układ
     Playback Description: Domyślne ustawienia odtwarzacza, napisy i ustawienia dla poszczególnych kanałów
     Subscriptions Description: Odświeżanie kanałów, powiadomienia o nowych filmach i kanały RSS
-    Downloads Description: Folder pobierania, szablony i automatyczne pobieranie
+    Downloads Description: Folder pobierania, szablony, automatyczne pobieranie i miniatury
     Focus: Skupienie
     Focus Description: Ukryte treści, limity oglądania, przypomnienia i kontrola rodzicielska
     Add-ons: Dodatki
@@ -444,6 +450,14 @@ Settings:
       Tooltip: Wczytuj komentarze po otwarciu strony i kolejne podczas przewijania.
     Haptic Feedback: Reakcja haptyczna
     Ignore System Haptics Setting: Ignoruj systemowe ustawienie haptyki
+    Sections:
+      Startup and Tabs: Uruchamianie i karty
+      Language and Region: Język i region
+      System: System
+      Browsing: Przeglądanie
+    Content Language:
+      Content Language: Język treści
+      App Language: Język aplikacji
   Context Menu Search Settings:
     Rename Engine: Zmień nazwę wyszukiwarki {engine}
     Edit Engine URL: Edytuj adres URL wyszukiwania wyszukiwarki {engine}
@@ -725,6 +739,7 @@ Settings:
       DLNA: DLNA
       DLNA Description: Smart TV i odtwarzacze multimediów w Twojej sieci
       Cast To: Przesyłaj do
+    Autoplay Next Short: Automatycznie odtwarzaj następny film short
   Channel Settings:
     Enable Channel Playback Settings: Włącz ustawienia odtwarzania dla kanałów
     Auto Save Changes: Automatycznie zapisuj zmiany
@@ -742,6 +757,20 @@ Settings:
       Download Automatically Only: Pobieraj automatycznie tylko
       On Unmetered Networks: W sieciach bez pomiaru użycia danych
       While Charging: Podczas ładowania
+    Automatic Downloads Save Thumbnails: Zapisuj miniatury
+    No Media Download: Nie pobieraj multimediów
+  Thumbnail Saving:
+    Thumbnail Saving: Miniatury
+    Enable: Włącz zapisywanie miniatur
+    Folder: Folder z miniaturami
+    Folder Placeholder: Pytanie przy pierwszym zapisie
+    Ask Where To Save Description: To urządzenie pyta, gdzie zapisać każdą miniaturę.
+    File Name Label: Wzorzec nazwy pliku
+    File Name Tooltip: 'Możesz użyć następujących zmiennych: %c Nazwa kanału. %v Tytuł filmu. %i ID filmu. %Y Rok 4 cyfry. %M Miesiąc 2 cyfry. %D Dzień 2 cyfry. %H Godzina 2 cyfry. %N Minuta 2 cyfry. %S Sekunda 2 cyfry. Data to moment publikacji filmu lub, jeśli jest nieznany, moment zapisania miniatury.'
+    Automatic Saving Description: Aby automatycznie zapisywać miniatury nowych filmów, włącz „Zapisuj miniatury” dla ich kanałów w sekcji „Zarządzaj automatycznym pobieraniem”. Automatyczne zapisywanie wymaga folderu z miniaturami.
+    Example:
+      Title: Tytuł filmu
+      Channel: Nazwa kanału
   External Software Settings:
     Create YouTube session: "Utwórz sesję YouTube"
     YouTube session hint: "Zaloguj się w razie potrzeby i zapisz sesję. W ustawieniach wybierz, czy używać jej do pobierania, odtwarzania lub napisów."
@@ -858,6 +887,7 @@ Settings:
     History Data: Zapisane historie
     Video Metadata Description: Przechowuje poprzednie tytuły, miniatury i opisy obsługiwanych filmów. Po usunięciu nie będzie można odtworzyć starszych wersji.
     Video Metadata Effect: Zapisane wersje metadanych zostaną trwale usunięte. Bieżące informacje o filmie nadal będzie można pobrać ponownie.
+    Removed Videos Effect: "Usunięte filmy znalezione w Twoich subskrypcjach również zostaną skasowane, w tym te, które zachowano."
     Watch History: Historia i statystyki oglądania
     Watch History Description: Historia oglądania zapisuje obejrzane filmy i postęp. Statystyki zawierają dzienny czas oglądania. Okres przechowywania dotyczy tylko historii oglądania.
     Clear Watch Statistics: Wyczyść statystyki oglądania
@@ -898,6 +928,11 @@ Settings:
       Enable Twitch Page: Włącz stronę Twitch
       Notify When Live: Powiadamiaj, gdy obserwowane kanały Twitch rozpoczną transmisję
       Auto Refresh Interval: Interwał odświeżania innych platform
+    Track Removed Videos: Śledź usunięte filmy
+    Notify About Removed Videos: Powiadamiaj o usuniętych filmach
+    Keep Removed Videos For: Przechowuj usunięte filmy przez
+    Show Removed Videos: Pokazuj usunięte filmy
+    Check Older Videos: Sprawdzaj starsze filmy
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Ukrywaj obejrzane filmy w wyszukiwaniu i rekomendacjach"
     Hide Full Screen Video Title: Ukryj tytuł filmu w trybie pełnego okna lub pełnego ekranu
@@ -934,6 +969,10 @@ Settings:
     Hide Popularity Graph: "Ukryj wykres popularności"
     Hide End-Screen Recommendations: "Ukryj rekomendacje na ekranie końcowym"
     AI Video Summaries: Podsumowania filmów SI
+    Video Card AI Summaries:
+      Video Card AI Summaries: "Podsumowania SI na kartach filmów"
+      Context Menu: "Menu kontekstowe"
+      Hover: "Po najechaniu kursorem"
     Hide: Ukryj
     Collapsed: Zwinięte
     Expanded: Rozwinięte
@@ -951,6 +990,8 @@ Settings:
     Sections:
       Digital Wellbeing: "Cyfrowa równowaga"
       Visible While Paused: Widoczne po wstrzymaniu w trybie pełnego okna lub pełnego ekranu
+      Subscriptions and Channels: Subskrypcje i kanały
+      Blocked Content: Zablokowane treści
     Hide Channel Avatars: Ukrywaj awatary kanałów
     Shorten View Counts: Skracaj liczbę wyświetleń, komentarzy i polubień komentarzy
     Hide Live Chat Replay: Ukrywaj powtórkę czatu na żywo
@@ -960,9 +1001,43 @@ Settings:
     Show Video Title: Pokazuj tytuł filmu
     Show Bottom Right Actions Dock: Pokazuj panel działań w prawym dolnym rogu
     Paused Interface Hide Delay: Opóźnienie ukrywania interfejsu po wstrzymaniu
+    Rows:
+      Video Lists: Listy filmów
+      Video Lists Description: Kanały, wyniki wyszukiwania, strony kanałów i Następne
+      App Interface: Interfejs aplikacji
+      Engagement: Zaangażowanie
+      Comments and Chat: Komentarze i czat
+      Recommendations: Rekomendacje
+      Player Extras: Dodatki odtwarzacza
+    Chips:
+      Channel Avatars: Awatary kanałów
+      Subscriber Counts: Liczba subskrybentów
+      Live Streams: Transmisje na żywo
+      Upcoming Premieres: Nadchodzące premiery
+      Playlist Stats: Statystyki playlisty
+      Recommendation Details: Powody rekomendacji
+      Sharing Actions: Opcje udostępniania
+      Watched in Subscriptions: Obejrzane filmy w subskrypcjach
+      Watched in Search and Recommendations: Obejrzane filmy w wyszukiwaniu i rekomendacjach
+      Startup Splash: Ekran startowy
+      Header Sync Indicator: Wskaźnik synchronizacji w nagłówku
+      Featured Channels: Polecane kanały
+      Likes and Dislikes: Łapki w górę i w dół
+      Comment Likes: Polubienia komentarzy
+      Popularity Graph: Wykres popularności
+      Repeat Stats: Statystyki powtarzania
+      Profile Pictures in Comments: Zdjęcia profilowe w komentarzach
+      Live Chat: Czat na żywo
+      Live Chat Replay: Powtórka czatu na żywo
+      End-Screen Recommendations: Rekomendacje na ekranie końcowym
+      End-Screen Annotations: Adnotacje na ekranie końcowym
+      Paid Promotion Badge: Oznaczenie płatnej promocji
+      A-B Repeat: Powtarzanie A-B
+      Full Screen Video Title: Tytuł filmu w trybie pełnego okna i pełnego ekranu
   Data Settings:
     Backup separate profile data: "Ta kopia zapasowa zawiera też dane {count} oddzielnego profilu, które zostaną przywrócone do tego profilu. | Ta kopia zapasowa zawiera też dane {count} oddzielnych profili, które zostaną przywrócone do tych profili. | Ta kopia zapasowa zawiera też dane {count} oddzielnych profili, które zostaną przywrócone do tych profili."
     Subscription cache file: "Ten plik przechowuje w pamięci podręcznej tylko filmy z Twoich subskrypcji, a nie kanały. Zamiast niego wybierz profiles.db lub eksport subskrypcji."
+    Not a NewPipe backup: "Ten plik ZIP nie jest kopią zapasową NewPipe."
     Settings could not be imported: "Nie udało się zaimportować ustawień"
     Some settings could not be imported: "Nie udało się zaimportować wszystkich ustawień (niepowodzenia: {failed} z {total})"
     Channel playback speeds: "Prędkości odtwarzania kanałów"
@@ -1229,6 +1304,7 @@ Tutorial:
     Title: Ustawienia i profile
     Description: Menu profilu zawiera szybkie ustawienia, pobieranie i wszystkie pozostałe ustawienia. Kliknij je prawym przyciskiem myszy, aby przełączyć profil.
     Touch Description: Menu profilu zawiera szybkie ustawienia, pobieranie i wszystkie pozostałe ustawienia. Naciśnij i przytrzymaj je, aby przełączyć profil.
+    Remote Description: Menu profilu zawiera szybkie ustawienia, pobieranie i wszystkie pozostałe ustawienia. Naciśnij i przytrzymaj je, aby przełączyć profil.
 About:
   Project: Projekt
   Community: Społeczność
@@ -1310,6 +1386,7 @@ Channel:
     Correct: "Poprawnie"
     Incorrect: "Niepoprawnie"
   Show refresh errors: "Pokazuj błędy odświeżania"
+  Track removed videos: Śledź usunięte filmy
 Video:
   Play in Background: "Odtwarzaj w tle"
   Info panel source: 'Źródło: {source}'
@@ -1319,6 +1396,9 @@ Video:
   Mark As Fully Watched: Oznacz jako obejrzany w całości
   AI-generated video summary: "Podsumowanie filmu wygenerowane przez SI"
   Quality and accuracy may vary: "Jakość i dokładność mogą się różnić"
+  Show AI Summary: "Pokaż podsumowanie SI"
+  No AI summary: "YouTube nie ma podsumowania SI dla tego filmu"
+  Failed to load AI summary: "Nie udało się wczytać podsumowania SI"
   Includes paid promotion: Zawiera płatną promocję
   Age Restricted Badge: Ograniczenie wiekowe
   Music Video Badge: Teledysk
@@ -1556,6 +1636,7 @@ Video:
     Confirm Arguments Warning: "Niektóre argumenty mogą uruchamiać programy lub nadpisywać pliki. Kontynuuj tylko, jeśli dodano je samodzielnie."
     Run: "Uruchom"
     LaunchCanceledTemplate: "Nie otwarto {externalPlayer}"
+  Save Thumbnail: Zapisz miniaturę
 Change Format:
   yt-dlp Error Template: "yt-dlp nie mógł dostarczyć strumieni: {error}"
   Local Video File: Lokalny plik filmu
@@ -1597,6 +1678,7 @@ Context Menu:
   Unload Tabs Failed: "Nie udało się zwolnić wybranych kart z pamięci."
   Background Tab: Karta w tle
   Open in an Incognito Tab: Otwórz w karcie incognito
+  Copy Links: "Kopiuj odnośniki"
 Tab Organizer:
   Tab History: "Historia karty"
   Current Page: "Bieżąca strona"
@@ -1653,6 +1735,7 @@ Tab Organizer:
   Close Tab: Zamknij kartę {title}
   No Open Results: Żadna otwarta karta nie pasuje do wyszukiwania.
   Recently Closed: Ostatnio zamknięte
+  Recently Closed Hint: "Dotknij i przytrzymaj, aby zobaczyć wszystkie ostatnio zamknięte karty"
   Clear: Wyczyść
   No Closed Results: Żadna z ostatnio zamkniętych kart nie pasuje do wyszukiwania.
   Drag Tab: Przeciągnij, aby przenieść do grupy
@@ -1731,6 +1814,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: Przesyła strumienie wideo i audio przez serwer. Pozostaw tę opcję włączoną, chyba że serwer korzysta z tego samego połączenia internetowego co Ty, ponieważ YouTube udostępnia strumienie tylko adresowi, który o nie poprosił. Miniatury są zawsze wczytywane bezpośrednio z YouTube.
     Notifications: Wybierz, jak OpenTubeX powiadamia o transmisjach na żywo, nowych filmach i automatycznych pobraniach. Przy opcji Systemowe i w aplikacji powiadomienia pojawiają się w OpenTubeX podczas korzystania z niego, a w przeciwnym razie jako powiadomienia systemowe, a dzwonek je przechowuje. Wyłączone ukrywa też opcje powiadomień.
     Ignore System Haptics Setting: Wibruj przy długim naciśnięciu i gestach, nawet gdy reakcja na dotyk jest wyłączona w ustawieniach Androida.
+    Content Language: Język, na który YouTube tłumaczy tytuły i opisy filmów, jeśli mają tłumaczenie, i którego używa dla dat i liczb. Dotyczy tylko lokalnego API.
   Player Settings:
     Hold to Speed Up: Przytrzymaj klawisz spacji lub lewy przycisk myszy nad odtwarzaczem, aby tymczasowo pomnożyć aktualną prędkość odtwarzania przez wybraną wartość.
     Rewind on Resume: "Cofa o tyle sekund po wznowieniu wstrzymanego filmu, aby można było ponownie zobaczyć ostatnie chwile. Ustaw 0, aby wyłączyć."
@@ -1742,6 +1826,7 @@ Tooltips:
     Ignore Headphone Controls: 'Ignoruje polecenia odtwarzania, wstrzymania i pomijania z urządzeń Bluetooth, słuchawek przewodowych i klawiszy multimedialnych na klawiaturach, aby przypadkowe dotknięcia słuchawek nie przerywały odtwarzania. Elementy sterujące w aplikacji i w powiadomieniu multimedialnym nadal działają.'
     Use YouTube-style Shorts: Wyświetla Shorts w pionowej siatce na stronach subskrypcji i kanałów oraz używa odtwarzacza Shorts w stylu YouTube.
     Loop Shorts: Po włączeniu Shorts są automatycznie odtwarzane od początku. Po wyłączeniu zatrzymują się na końcu i wyświetlają przycisk ponownego odtwarzania.
+    Autoplay Next Short: Po włączeniu, gdy film short się skończy, odtwarzany jest następny film short z listy. Ostatni film short oraz film short z otwartymi komentarzami lub innym panelem zamiast tego stosują ustawienie Zapętlaj filmy short.
     Enable Video Zoom: Wyświetla opcję powiększenia w menu ustawień odtwarzacza oraz włącza jej skróty klawiszowe i sterowanie przesuwaniem obrazu.
     Enable Seek History: Zapamiętuje, skąd przeskoczono w każdym filmie, do czasu zamknięcia aplikacji. Wyświetla listę historii przewijania w menu ustawień odtwarzacza i włącza jej skróty klawiszowe.
     Voice-over Translation: Po wybraniu tłumaczenia wysyła identyfikator i czas trwania filmu oraz wybrany język do nieoficjalnej usługi tłumaczenia lektorskiego Yandex. Funkcja jest domyślnie wyłączona.
@@ -1794,6 +1879,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Jak często OpenTubeX automatycznie odświeża kanały, które obserwujesz na innych platformach, gdy aplikacja jest otwarta.
     Enable Twitch Page: Umożliwia otwarcie strony Twitch z nawigacji i palety poleceń. Możesz tam przeglądać popularne kategorie i kanały na żywo oraz wyszukiwać na Twitchu.
     Twitch Notify When Live: Powiadamia, gdy któryś z obserwowanych kanałów Twitch rozpocznie transmisję. OpenTubeX sprawdza co kilka minut, gdy jest otwarty, a także gdy jest zamknięty, jeśli wtedy odświeża subskrypcje.
+    Track Removed Videos: Gdy film zniknie z najnowszych przesłanych filmów subskrybowanego kanału, OpenTubeX sprawdza go dwukrotnie i wyświetla w sekcji Usunięte filmy, jeśli został usunięty, ustawiony jako prywatny lub niepubliczny albo nie jest już dostępny. Wykrywa tylko filmy, które wcześniej pojawiły się w kanałach subskrypcji, a starsze sprawdza od czasu do czasu. Możesz to wyłączyć dla kanału w jego ustawieniach subskrypcji. Wymaga historii metadanych, która włącza się razem z tą opcją. Historia przechowuje ich tytuły i miniatury, a jej wyczyszczenie czyści również listę usuniętych filmów.
+    Check Older Videos: Jak często OpenTubeX sprawdza część filmów, które nie należą już do najnowszych przesłanych filmów śledzonych kanałów, oraz łączną liczbę wyświetleń niektórych kanałów. Gdy liczba wyświetleń kanału spada, jego filmy są sprawdzane wcześniej, ale o tym, czy film został usunięty, decyduje tylko sprawdzenie każdego filmu.
   Theme Settings:
     Toggle Playback With Tab Icon: Kliknięcie ikony karty z odtwarzanym lub wstrzymanym filmem wstrzymuje go lub wznawia bez przełączania na tę kartę.
     Only Show Important Notifications: Ukrywa powiadomienia w aplikacji, które jedynie potwierdzają działanie lub informują o stanie, w tym te oferujące Cofnij. Błędy, ostrzeżenia, ustawione przez Ciebie przypomnienia oraz powiadomienia wymagające decyzji, takie jak monity o aktualizację, nadal się wyświetlają. Postęp operacji w tle, takich jak odświeżanie subskrypcji, jest pokazywany na globalnym pasku postępu zamiast w powiadomieniu. Nie dotyczy to powiadomień systemowych.
@@ -1856,9 +1943,9 @@ CommandPalette:
     One Tab: Najpierw otwórz kolejną kartę
     Active Tab: To jest aktywna karta
     Active Profile: To jest aktywny profil
-    Download Finished: To pobieranie nie jest już uruchomione
     Video: Najpierw otwórz film
 Downloads:
+  Unsupported yt-dlp Option: 'Ta opcja yt-dlp jest niedozwolona: {option}'
   Customize Download: 'Dostosuj…'
   Download Started: 'Rozpoczęto pobieranie „{title}”'
   Already Downloading: '„{title}” jest już pobierane'
@@ -1888,6 +1975,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Wyczyść nieudane, anulowane, pominięte i brakujące
   Clear From List: Usuń z listy
   Show in Folder: Pokaż w folderze
+  Share: Udostępnij
+  Open With: Otwórz za pomocą…
   Play Download: Odtwórz pobrany plik
   Retry Download: Ponów pobieranie
   Pause Download: Wstrzymaj pobieranie
@@ -1977,6 +2066,8 @@ Playlist:
   Unavailable videos are hidden: Niedostępne filmy są ukryte
   Add Playlist to Queue: "Dodaj playlistę do kolejki"
   Playlist Added to Queue: "Playlista dodana do kolejki"
+  Sort By:
+    Default: Domyślny
 Channels:
   Load More Channels: "Wczytaj więcej kanałów"
 
@@ -2084,6 +2175,33 @@ Stats:
   Replacement changed: "Czas oglądania się zmienił. Zamknij i otwórz ponownie ten podgląd, aby sprawdzić nowe sumy."
   Replacement success: "Statystyki urządzeń połączone"
   All devices: Wszystkie urządzenia
+  Period: Okres
+  Last 7 days: Ostatnie 7 dni
+  Last 30 days: Ostatnie 30 dni
+  Last 90 days: Ostatnie 90 dni
+  Last 12 months: Ostatnie 12 miesięcy
+  All time: Cały czas
+  Month by month: Miesiąc po miesiącu
+  Week of: 'Tydzień od {date}'
+  Period chart aria: 'Wykres czasu oglądania: {period}'
+  Unknown channel: Nieznany kanał
+  Breakdown: Kanały i grupy
+  In total: 'Łącznie {duration}'
+  Channels: Kanały
+  Groups: Grupy
+  Sort by: Sortuj według
+  Watch time: Czas oglądania
+  Videos: Filmy
+  Completion rate: Odsetek ukończonych
+  Video count: '{count} film | {count} filmy | {count} filmów'
+  Channel count: '{count} kanał | {count} kanały | {count} kanałów'
+  Completed share: 'Ukończono {percent}'
+  Average per video: '{duration} na film'
+  No channel data: W tym okresie nie ma jeszcze czasu oglądania ze znanym kanałem. Kanały są zapisywane dla filmów oglądanych od teraz.
+  Show all: 'Pokaż wszystkie ({count})'
+  Show fewer: Pokaż mniej
+  Group totals overlap: Kanały mogą należeć do kilku grup, więc suma czasu grup może przekroczyć całkowity czas oglądania.
+  Unattributed time: 'Bez znanego kanału: {duration}, np. czas oglądania sprzed rozpoczęcia zapisywania kanałów.'
 
 Form Inputs:
   Browse: "Przeglądaj"
@@ -2205,6 +2323,9 @@ Subscription Groups:
   Delete Failed: Nie udało się usunąć grupy.
   Group Icon: Ikona grupy
   No Icon: Bez ikony
+  Show Channels in All: Pokaż kanały we Wszystkie
+  Show Channels in All Description: Po wyłączeniu kanały należące wyłącznie do tej grupy są ukrywane na liście subskrypcji Wszystkie.
+  All Hidden From All: Wszystkie kanały z bieżącego profilu są ukryte na liście Wszystkie.
 Yattee Server:
   API Error (Click to copy): Błąd serwera Yattee (kliknij, by skopiować)
   Unsupported page: Ta strona nie jest dostępna z serwerem Yattee. Włącz opcję „{fallbackSetting}”, aby wczytać ją za pomocą lokalnego API.
@@ -2216,6 +2337,7 @@ Yattee Server:
     Not configured: Wpisz adres URL swojego serwera Yattee w sekcji Ustawienia → Zaawansowane.
     HTTPS required: Android może odtwarzać filmy tylko z serwerów Yattee korzystających z HTTPS.
     Streams unavailable: Nie udało się wczytać strumieni tego filmu z serwera Yattee. Sprawdź serwer przyciskiem „Sprawdź połączenie” w sekcji Ustawienia → Zaawansowane.
+    Unreachable: Nie udało się połączyć z serwerem Yattee ({instance}). Sprawdź adres URL i czy serwer działa w Ustawienia → Zaawansowane.
 Yattee Fallback Warning: To żądanie pomija skonfigurowany serwer Yattee i łączy się bezpośrednio z YouTube, ujawniając Twój adres IP.
 Update With Package Manager: 'Zaktualizuj za pomocą {packageManager}:'
 Update Command Copied: 'Skopiowano polecenie aktualizacji'
@@ -2348,3 +2470,37 @@ Incognito Tab: Karta incognito
 Text Translation:
   Translating, please wait: Tłumaczenie, zaczekaj
   Translation failed: Nie udało się przetłumaczyć
+Invidious:
+  Errors:
+    Not configured: Nie skonfigurowano żadnej instancji Invidious. Wybierz jedną w Ustawienia → Zaawansowane.
+    Unreachable: Nie udało się połączyć z instancją Invidious ({instance}). Może być niedostępna lub blokować Twoje połączenie. Spróbuj innej instancji w Ustawienia → Zaawansowane.
+    Unreachable Web: Nie udało się połączyć z instancją Invidious ({instance}). Może być niedostępna, blokować Twoje połączenie (np. VPN) lub nie wysyłać nagłówków CORS. Spróbuj innej instancji w Ustawienia → Zaawansowane.
+    Server error: Instancja Invidious ({instance}) zwróciła błąd (HTTP {status}).
+Thumbnail Saved: Zapisano miniaturę
+Thumbnail Save Failed: Nie udało się zapisać miniatury. {error}
+Thumbnail File Not Found: Nie można znaleźć zapisanej miniatury.
+Automatic Thumbnail Save Failed: Nie udało się zapisać miniatury „{title}”
+Removed Videos:
+  Removed Videos: Usunięte filmy
+  Description: Filmy, które zniknęły z najnowszych przesłanych filmów Twoich subskrypcji, wraz z wynikiem sprawdzenia przez OpenTubeX. Zachowane filmy pozostają po upływie okresu przechowywania.
+  Tracking Off: Śledzenie usuniętych filmów jest wyłączone.
+  Open Settings: Otwórz ustawienia
+  Empty: Nie znaleziono jeszcze usuniętych filmów
+  Empty Filter Message: Brak usuniętych filmów pasujących do tych filtrów.
+  Status Filter: Status
+  All Statuses: Wszystkie statusy
+  Detected Filter: Wykryto
+  Detected: Wykryto {date}
+  Last Seen: Ostatnio widziany {date}
+  Keep: Zachowaj
+  Statuses:
+    Deleted: Usunięty
+    Private: Prywatny
+    Unlisted: Niepubliczny
+    Unavailable: Już niedostępny
+    Unverified: Nie udało się sprawdzić
+  Notifications:
+    Deleted: Kanał {channel} usunął film
+    Private: Kanał {channel} ustawił film jako prywatny
+    Unlisted: Kanał {channel} ustawił film jako niepubliczny
+    Unavailable: Film z kanału {channel} nie jest już dostępny

@@ -56,6 +56,25 @@
     padding-block-end: calc(8px * var(--ui-density) + var(--settings-control-margin));
   }
 
+  /* Each row spaces itself evenly above and below its content, so a list of
+     rows that starts or ends a card replaces the card's padding there. This
+     keeps the first and last rows as balanced as the ones between them. */
+  &:has(> :deep(.settingsRows:first-child)) {
+    padding-block-start: 0;
+  }
+
+  &:has(> :deep(.settingsRows:last-child)) {
+    padding-block-end: 0;
+  }
+
+  > :deep(.settingsRows:first-child) {
+    padding-block-start: 0;
+  }
+
+  > :deep(.settingsRows:last-child) {
+    padding-block-end: 0;
+  }
+
   /* A switch's label padding already adds space below it. Compact switches
      have no margin, so their row makes up the rest. */
   > :deep(:last-child > .switch-ctn:not(.compact):last-child) {
@@ -101,6 +120,14 @@
 .settingsSection > .sectionBody > :deep(*) {
   margin-block: 0;
   margin-inline: auto;
+}
+
+/* In wide windows, every card narrows with the window and stays centered, so
+   a setting's name stays close to its control and the card doesn't frame
+   empty space beside its content. 80cqi is 80% of the settings content. */
+.settingsSection > .sectionBody {
+  margin-inline: auto;
+  max-inline-size: clamp(720px, 80cqi, 900px);
 }
 
 /* Cards nested in a section set themselves apart from the blocks around them. */
@@ -438,9 +465,10 @@
 }
 
 /* Layouts that line their selects up with other fields place them themselves. */
-.sectionBody :deep(:is(.select:only-child, .commentSettings > .select):not(
+.sectionBody :deep(.select:only-child:not(
   .settingsSelectGrid > *,
   .generalSelectGrid > *,
+  .settingsRowControl > *,
   .switchColumn > *,
   .captionControl > *,
   .externalSoftwareToolControls > *,
@@ -569,7 +597,7 @@
 
     /* A checkbox's tooltip stays beside its label. :where() keeps this rule's
        specificity, which rules for specific tooltips rely on. */
-    :deep(:not(.select, .selectLabel, .groupTitle, .checkboxTitle, .dataItemTitle, .selectIndicators, .inputIndicators, .labelMain, .switch-label-icons) > .tooltip:not(:where(.checkboxTooltip))) {
+    :deep(:not(.select, .selectLabel, .groupTitle, .checkboxTitle, .dataItemTitle, .settingsRowTitle, .settingChip, .selectIndicators, .inputIndicators, .labelMain, .switch-label-icons) > .tooltip:not(:where(.checkboxTooltip))) {
       display: inline-block;
       position: absolute;
       inset-inline-end: -25px;
@@ -599,6 +627,49 @@
        that center their controls center it too. */
     :deep(:not(.switchColumn) > .switch-ctn:not(.trailing)) {
       inline-size: fit-content;
+    }
+  }
+}
+
+/* On phones, stacked selects fill the card instead of taking their default
+   option's width, so long captions and values fit. The fields start at the
+   marker gutter and end where their own icons begin: a select keeps no room
+   for icons it does not show, and without icons, it keeps as much room after
+   its field as the marker gutter takes before it. The theme selects keep
+   lining up with the theme picker instead. */
+@container settings-content (width <= 460px) {
+  .sectionBody :deep(.select.contentSized:not(.generalSelectGrid > *, .settingsRowControl > *)) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    margin-inline: 0;
+  }
+
+  /* stylelint-disable length-zero-no-unit -- the values are added inside calc() */
+  .sectionBody :deep(.select.contentSized:not(.themeControls *, .settingsRowControl > *)) {
+    --select-reset-space: 0px;
+    --select-indicator-space: var(--settings-marker-gutter, 0px);
+  }
+  /* stylelint-enable length-zero-no-unit */
+
+  .sectionBody :deep(.select.contentSized:not(.themeControls *, .settingsRowControl > *):has(.changedSettingIndicator:not(.profileSettingIndicator))) {
+    --select-reset-space: 22px;
+  }
+
+  .sectionBody :deep(.select.contentSized:not(.themeControls *, .settingsRowControl > *):has(.selectIndicators > :not(.changedSettingIndicatorPlaceholder))) {
+    --select-indicator-space: calc(8px + var(--select-tooltip-space) + var(--select-sync-space) + var(--select-profile-space) + var(--select-reset-space));
+  }
+
+  /* The placeholder only keeps a dragged slider's label from reflowing. */
+  .sectionBody :deep(.select.contentSized:not(.themeControls *, .settingsRowControl > *) .changedSettingIndicatorPlaceholder) {
+    display: none;
+  }
+
+  .sectionBody :deep(.settingsSelectGrid) {
+    grid-template-columns: minmax(0, 1fr);
+
+    > .select {
+      grid-column: 1;
     }
   }
 }

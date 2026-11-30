@@ -2,14 +2,21 @@
   <Teleport
     to=".app"
     defer
-    :disabled="!docked || fullscreen"
+    :disabled="(!docked && !(enabled && props.teleport)) || fullscreen"
   >
     <dialog
       v-bind="$attrs"
       ref="dialog"
       class="mobileSheet"
-      :class="{ dockedSheet: docked, compactSheet: compact && enabled, bottomSheet: compact && bottom && enabled, mobileSheetEnabled: enabled }"
+      :class="{
+        dockedSheet: docked,
+        compactSheet: compact && enabled,
+        bottomSheet: compact && bottom && enabled,
+        mobileSheetEnabled: enabled,
+        handoffSheet: handingOff
+      }"
       :style="sheetStyle"
+      :inert="handingOff || undefined"
       :role="enabled ? null : 'presentation'"
       :aria-label="enabled ? title : null"
       v-on="enabled && headerSelector ? { pointerdownCapture: startContentHeaderDrag, clickCapture: filterContentHeaderClick } : {}"
@@ -92,6 +99,9 @@ const props = defineProps({
   bottom: { type: Boolean, default: false },
   belowPlayer: { type: Boolean, default: false },
   fullscreen: { type: Boolean, default: false },
+  // Teleports non-docked sheets to .app so non-modal handoffs escape ancestor
+  // containing blocks (such as TopNav's container query) and stack under overlays.
+  teleport: { type: Boolean, default: false },
   headerSelector: { type: String, default: '' }
 })
 const emit = defineEmits(['close', 'back', 'closed', 'suspend', 'resume'])
@@ -101,11 +111,11 @@ let previousFocus = null
 
 const getPlayer = inject('phonePanelPlayer', null)
 const getInlinePlayer = inject('phonePanelInlinePlayer', null)
-const expandPanel = inject('expandPhonePanel', null)
 const landscape = usePhoneLayout('(orientation: landscape)')
 const expanded = ref(false)
-const dragOffset = ref(0)
-const visibleTop = computed(() => Math.max(0, (expanded.value ? 0 : sheetTop.value) + Math.min(0, dragOffset.value)))
+// A moving sheet holds its layout at this top edge and follows the gesture
+// with transforms alone, so it does not lay out its content on every frame.
+const motionTop = ref(null)
 const fullscreenElement = shallowRef(document.fullscreenElement)
 const playerCoversWindow = ref(false)
 const playerDragging = ref(false)
@@ -146,12 +156,16 @@ watch([dialog, () => props.open], updatePresentation, { flush: 'post' })
 onUpdated(updatePresentation)
 document.addEventListener('fullscreenchange', updatePresentation)
 const sheetTop = ref(0)
+// The resting top edge, below the status bar
+const restingTop = computed(() => {
+  const top = !expanded.value
+    ? `${sheetTop.value}px`
+    : shortsPlayer.value && !landscape.value ? 'calc(var(--phone-viewport-height, 100dvh) * 0.3)' : '0px'
+  return `max(var(--app-safe-area-inset-top, 0px), ${top})`
+})
 const sheetStyle = computed(() => {
   if (!docked.value) return null
-  const top = shortsPlayer.value && !landscape.value && expanded.value
-    ? `calc(var(--phone-viewport-height, 100dvh) * 0.3 + ${Math.min(0, dragOffset.value)}px)`
-    : `${visibleTop.value}px`
-  const inset = `max(var(--app-safe-area-inset-top, 0px), ${top})`
+  const inset = motionTop.value ?? restingTop.value
   return {
     insetBlockStart: inset,
     blockSize: `calc(var(--phone-viewport-height, 100dvh) - ${inset})`
@@ -163,15 +177,107 @@ let drag = null
 let suppressDragClick = false
 let animation
 let closing = false
-let resumePlayback = null
 let openingSequence = 0
 let presentationSuspended = false
 let backAnimation = null
+const handingOff = ref(false)
+let handoffToken = 0
 
 function cancelBackGesture() {
   backAnimation?.cancel()
   backAnimation = null
+  updatePlayerCover()
 }
+
+// A sheet resting at full height hides the player behind it. Its controls
+// then skip layout and paint for their playback updates, such as the seek
+// bar and the time, until the sheet moves or closes.
+let coveredPlayer = null
+function updatePlayerCover() {
+  const element = dialog.value
+  const covering = !!element?.open && docked.value && !props.fullscreen && expanded.value &&
+    !(shortsPlayer.value && !landscape.value) && !suspended.value && !closing && !drag?.active &&
+    motionTop.value === null && backAnimation === null && animation?.playState !== 'running'
+  const player = covering ? getPlayer?.() : null
+  const target = player?.hasAttribute('data-phone-panel-video') ? player : null
+  if (target === coveredPlayer) return
+  coveredPlayer?.removeAttribute('data-phone-panel-covered')
+  target?.setAttribute('data-phone-panel-covered', '')
+  coveredPlayer = target
+}
+watch([expanded, docked, suspended, shortsPlayer, landscape], updatePlayerCover, { flush: 'post' })
+
+function finishHandoff(emitClosed = true) {
+  if (!handingOff.value) return
+  handoffToken++
+  handingOff.value = false
+  const element = dialog.value
+  if (element) {
+    element.inert = false
+    element.classList.remove('handoffSheet')
+    if (element.open) element.close()
+  }
+  updateMobileSheetRootClass()
+  if (emitClosed) emit('closed')
+}
+
+/**
+ * Closes a modal sheet immediately without playing its dismiss animation or
+ * returning focus to its trigger, so a destination overlay can open right away.
+ * When `waitUntilCovered` is provided (and motion is enabled), keeps the sheet
+ * non-modally behind the destination (z-index: 8) until it finishes entering.
+ *
+ * @param {() => void} openDestination
+ * @param {{ waitUntilCovered?: () => Promise<void> }} [options]
+ */
+function handoff(openDestination, { waitUntilCovered } = {}) {
+  openingSequence++
+  const element = dialog.value
+  cancelBackGesture()
+  animation?.cancel()
+  closing = false
+  if (!element || !element.open) {
+    release(false, { restoreFocus: false })
+    openDestination()
+    emit('closed')
+    return
+  }
+  // Prevent native <dialog>.close() from returning focus to the trigger button
+  // while handing off to another overlay.
+  const trigger = previousFocus instanceof HTMLElement ? previousFocus : null
+  const triggerWasInert = trigger?.inert ?? false
+  if (trigger) trigger.inert = true
+  try {
+    if (document.activeElement instanceof HTMLElement && element.contains(document.activeElement)) {
+      document.activeElement.blur()
+    }
+    element.close()
+  } finally {
+    if (trigger) trigger.inert = triggerWasInert
+  }
+  release(false, { restoreFocus: false })
+  if (waitUntilCovered && !isReducedMotionEnabled() && !docked.value) {
+    const token = ++handoffToken
+    handingOff.value = true
+    // Set inert synchronously before show() so dialog focusing steps cannot
+    // focus a control inside the retained sheet before Vue flushes :inert.
+    element.inert = true
+    element.classList.add('handoffSheet')
+    element.show()
+    updateMobileSheetRootClass()
+    openDestination()
+    Promise.resolve(waitUntilCovered()).finally(() => {
+      if (token !== handoffToken) return
+      finishHandoff(true)
+    })
+    return
+  }
+  updateMobileSheetRootClass()
+  openDestination()
+  emit('closed')
+}
+
+defineExpose({ handoff })
 
 watch(dialog, (element, _previous, onCleanup) => {
   if (!process.env.IS_CAPACITOR || process.env.IS_IOS || !element) return
@@ -181,11 +287,13 @@ watch(dialog, (element, _previous, onCleanup) => {
       if (!props.enabled || !props.open || !element.open || props.back || props.compact ||
         suspended.value || closing || drag || isReducedMotionEnabled()) return false
       animation?.cancel()
+      resetMotion()
       backAnimation = applyAnimationSpeed(element.animate([
         { transform: 'translateY(0)' },
         { transform: 'translateY(100%)' }
       ], { duration: 180, fill: 'both' }))
       backAnimation.pause()
+      updatePlayerCover()
       return true
     },
     update(progress) {
@@ -213,12 +321,10 @@ watch(dialog, (element, _previous, onCleanup) => {
   })
 }, { immediate: true, flush: 'post' })
 
-function restorePlayback() {
-  resumePlayback?.()
-  resumePlayback = null
-}
-
-function measurePlayer() {
+function measurePlayer(event) {
+  if (event?.type === 'scroll' && event.target && dialog.value?.contains?.(event.target)) {
+    return
+  }
   if (!docked.value || !props.open || suspended.value) return
   if (props.fullscreen) {
     sheetTop.value = window.innerHeight * 0.3
@@ -242,6 +348,10 @@ watch(() => getInlinePlayer?.(), observeInlinePlayer, { flush: 'post' })
 watch([dialog, () => props.enabled, () => props.open, docked, fullscreenElement, suspended], async ([element, enabled, open], previous) => {
   const sequence = ++openingSequence
   if (!element) return
+  if (handingOff.value) {
+    if (enabled && !open && !suspended.value) return
+    finishHandoff(false)
+  }
   if (!enabled || !open || suspended.value) cancelBackGesture()
   if (suspended.value && enabled && open) {
     if (element.open) {
@@ -255,7 +365,6 @@ watch([dialog, () => props.enabled, () => props.open, docked, fullscreenElement,
   if (presentationSuspended && (!enabled || !open)) {
     presentationSuspended = false
     expanded.value = false
-    restorePlayback()
     emit('closed')
   }
   if (element.open && (docked.value !== previous[3] || fullscreenElement.value !== previous[4])) {
@@ -269,6 +378,7 @@ watch([dialog, () => props.enabled, () => props.open, docked, fullscreenElement,
   if (enabled && open && closing) {
     closing = false
     animation?.cancel()
+    resetMotion()
   }
   if (enabled && open && !element.open) {
     previousFocus = document.activeElement
@@ -286,6 +396,7 @@ watch([dialog, () => props.enabled, () => props.open, docked, fullscreenElement,
           { transform: 'translateY(100%)' },
           { transform: 'translateY(0)' }
         ], motionTiming('--motion-slow-effects', 220, 'ease-out')))
+        animation.finished.then(updatePlayerCover, () => {})
       }
       resize = new ResizeObserver(measurePlayer)
       if (player) resize.observe(player)
@@ -306,12 +417,15 @@ watch([dialog, () => props.enabled, () => props.open, docked, fullscreenElement,
     if (sequence !== openingSequence || !element.open) return
     if (presentationSuspended) {
       presentationSuspended = false
+      // A resumed sheet skips the opening animation that would cover the player after it.
+      updatePlayerCover()
       emit('resume')
     }
     if (docked.value) element.querySelector('button')?.focus({ preventScroll: true })
   } else if ((!enabled || !open) && element.open) {
     if (!closing) {
       closing = true
+      updatePlayerCover()
       animation?.cancel()
       animation = applyAnimationSpeed(element.animate([
         { transform: getComputedStyle(element).transform, opacity: getComputedStyle(element).opacity },
@@ -350,29 +464,53 @@ function startDrag(event, header = event.currentTarget) {
   window.addEventListener('pointerup', endDrag, true)
   window.addEventListener('pointercancel', cancelDrag, true)
 }
+// Resolves a top edge in CSS to pixels through the transform, which needs no layout.
+function resolveTop(element, top) {
+  element.style.transform = `translateY(${top})`
+  const transform = getComputedStyle(element).transform
+  return transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m42
+}
+let motionLayoutTop = 0
+function holdLayout(top, pixels) {
+  motionTop.value = top
+  motionLayoutTop = pixels
+}
 function moveDrag(event) {
   if (drag?.id !== event.pointerId) return
   drag.distance = event.clientY - drag.y
+  const element = dialog.value
   if (!drag.active) {
     const horizontalDistance = Math.abs(event.clientX - drag.x)
     if (Math.max(Math.abs(drag.distance), horizontalDistance) < 8) return
     if (horizontalDistance > Math.abs(drag.distance)) {
-      cancelDrag()
+      clearDrag()
       return
     }
+    // A sheet that is still settling continues from where it is on screen.
+    const transform = getComputedStyle(element).transform
+    const offset = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m42
+    const held = motionTop.value !== null
     cancelBackGesture()
     animation?.cancel()
+    element.style.willChange = 'transform'
+    drag.restingTop = resolveTop(element, restingTop.value)
+    drag.startTop = (held ? motionLayoutTop : drag.restingTop) + offset
+    drag.minTop = resolveTop(element, 'max(var(--app-safe-area-inset-top, 0px), 0px)')
+    if (motionTop.value === null) holdLayout(restingTop.value, drag.restingTop)
     drag.active = true
+    updatePlayerCover()
     suppressDragClick = true
     // Keep taps targeted at the control; capture only after a vertical drag.
     drag.header.setPointerCapture(event.pointerId)
   }
-  dragOffset.value = drag.distance
-  dialog.value.style.transform = `translateY(${Math.max(0, drag.distance)}px)`
+  drag.top = Math.max(drag.minTop, drag.startTop + drag.distance)
+  // Pulled above its layout, the sheet fills the window, which lays it out once.
+  if (drag.top < motionLayoutTop) holdLayout('0px', 0)
+  element.style.transform = `translateY(${drag.top - motionLayoutTop}px)`
 }
 function endDrag(event) {
   if (drag?.id !== event.pointerId) return
-  const { distance, start, active } = drag
+  const { distance, start, active, top: from } = drag
   clearDrag()
   if (!active) return
   const expand = !expanded.value && distance < -60
@@ -383,23 +521,19 @@ function endDrag(event) {
     return
   }
   const element = dialog.value
-  const before = element.getBoundingClientRect()
-  if (expand) {
-    expanded.value = true
-    if (!landscape.value) resumePlayback = expandPanel?.()
-  } else if (collapse) {
-    expanded.value = false
-    restorePlayback()
-  }
-  dragOffset.value = 0
-  element.style.transform = ''
-  nextTick(() => {
-    const after = element.getBoundingClientRect()
-    animation = applyAnimationSpeed(element.animate([
-      { top: `${before.top}px`, height: `${before.height}px`, transform: 'translateY(0)' },
-      { top: `${after.top}px`, height: `${after.height}px`, transform: 'translateY(0)' }
-    ], motionTiming('--motion-default-effects', 180, 'ease-out')))
-  })
+  if (expand) expanded.value = true
+  else if (collapse) expanded.value = false
+  // Settle in the held layout, and lay out at the resting size afterward.
+  const to = resolveTop(element, restingTop.value)
+  if (to < motionLayoutTop) holdLayout('0px', 0)
+  element.style.transform = `translateY(${to - motionLayoutTop}px)`
+  const settling = animation = applyAnimationSpeed(element.animate([
+    { transform: `translateY(${from - motionLayoutTop}px)` },
+    { transform: `translateY(${to - motionLayoutTop}px)` }
+  ], motionTiming('--motion-default-effects', 180, 'ease-out')))
+  settling.finished.then(() => {
+    if (animation === settling) resetMotion()
+  }, () => {})
 }
 function clearDrag() {
   drag = null
@@ -409,9 +543,19 @@ function clearDrag() {
 }
 function cancelDrag(event) {
   if (event && drag?.id !== event.pointerId) return
-  dragOffset.value = 0
+  const moved = drag?.active
   clearDrag()
-  if (dialog.value) dialog.value.style.transform = ''
+  if (moved) resetMotion()
+}
+// Returns a moved sheet to its resting layout without a transform.
+function resetMotion() {
+  motionTop.value = null
+  const element = dialog.value
+  if (element) {
+    element.style.transform = ''
+    element.style.willChange = ''
+  }
+  updatePlayerCover()
 }
 
 function handleHeaderClick(event) {
@@ -430,13 +574,11 @@ function handleClick(event) {
   if (props.enabled) event.stopPropagation()
 }
 
-function release(preservePresentation = false) {
+function release(preservePresentation = false, { restoreFocus = true } = {}) {
   cancelBackGesture()
   closing = false
-  if (!preservePresentation) {
-    expanded.value = false
-    restorePlayback()
-  }
+  if (!preservePresentation) expanded.value = false
+  updatePlayerCover()
   if (!locked) return
   const anotherPanelOpen = document.querySelector('.dockedSheet[open]') !== null
   if (!anotherPanelOpen) getPlayer?.()?.removeAttribute('data-phone-panel-video')
@@ -448,9 +590,12 @@ function release(preservePresentation = false) {
   window.visualViewport?.removeEventListener('resize', measurePlayer)
   animation?.cancel()
   cancelDrag()
+  resetMotion()
   unlockBodyScroll()
   locked = false
-  if (!preservePresentation && !anotherPanelOpen && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true })
+  if (!preservePresentation && restoreFocus && !anotherPanelOpen && previousFocus?.isConnected) {
+    previousFocus.focus({ preventScroll: true })
+  }
 }
 // KeepAlive moves an open sheet in and out of the document without closing it.
 // Vue caches a KeepAlive hook's wrapper on the function, which would retain
@@ -460,11 +605,17 @@ onDeactivated(() => updateMobileSheetRootClass())
 
 onBeforeUnmount(() => {
   openingSequence++
+  handoffToken++
+  handingOff.value = false
   document.removeEventListener('fullscreenchange', updatePresentation)
   document.removeEventListener('visibilitychange', updateVisibility)
   pictureInPictureObserver.disconnect()
   presentationObserver?.disconnect()
-  dialog.value?.close()
+  if (dialog.value) {
+    dialog.value.inert = false
+    dialog.value.classList.remove('handoffSheet')
+    dialog.value.close()
+  }
   release()
 })
 </script>

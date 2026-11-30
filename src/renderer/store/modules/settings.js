@@ -1,6 +1,7 @@
 import { createDefaultSettings, resolveDefaultLandingPage } from '../../../settingsDefaults.js'
+import { startsOnTelevision } from '../../helpers/television'
 import { getTransferableSettings, NON_TRANSFERABLE_SETTINGS } from '../../../nonTransferableSettings.js'
-import { splitInvidiousInstanceCredentials } from '../../../apiBackends.js'
+import { getApiOrder, splitInvidiousInstanceCredentials } from '../../../apiBackends.js'
 import { normalizeMaterialSeedColor } from '../../../materialTheme.js'
 import { normalizeSignalAccentColor } from '../../../signalTheme.js'
 import i18n, { loadLocale, rememberStartupLocale, setAITranslationCompletionsEnabled } from '../../i18n/index'
@@ -233,6 +234,7 @@ export const defaultSideEffectsTriggerId = settingId =>
 const state = createDefaultSettings({
   supportsLocalApi: process.env.SUPPORTS_LOCAL_API,
   isElectron: process.env.IS_ELECTRON,
+  isTelevision: startsOnTelevision,
 })
 
 // Keep a snapshot separate from Vuex's reactive state so settings can reliably
@@ -481,6 +483,17 @@ export function isSettingSyncable(settingKey) {
     (Object.prototype.hasOwnProperty.call(state, settingKey) &&
       !NON_SYNCABLE_SETTINGS.has(settingKey) &&
       isSettingSyncableOnPlatform(settingKey))
+}
+
+/**
+ * The sync option a setting syncs with. The settings of channels and playlists
+ * sync with them, not with the app settings.
+ * @param {string} settingKey
+ */
+export function settingSyncOption(settingKey) {
+  if (settingKey === SUBSCRIPTION_CHANNEL_SETTINGS_SYNC_KEY) return 'syncServerSyncSubscriptions'
+  if (PLAYLIST_PREFERENCES_SYNC_KEYS.includes(settingKey)) return 'syncServerSyncPlaylists'
+  return 'syncServerSyncSettings'
 }
 
 export function isSettingSyncEnabled(settings, settingKey) {
@@ -954,6 +967,13 @@ const customGetters = {
   getBackendPreference: (state) => !process.env.SUPPORTS_LOCAL_API && state.backendPreference === 'local'
     ? 'invidious'
     : state.backendPreference,
+  // The original texts come from YouTube, so users who only allow an
+  // Invidious-compatible backend keep the translations. The setting is hidden
+  // then, and the saved choice stays for when YouTube is allowed again.
+  getAvoidTranslation: (state, getters) =>
+    getApiOrder(getters.getBackendPreference, state.backendFallback).includes('local')
+      ? state.avoidTranslation
+      : 'disabled',
 
   // Only Android reports metered networks, so `metered` stays off elsewhere.
   getUseDataSaverThumbnails: (state) => state.thumbnailDataSaverMode === 'always' ||

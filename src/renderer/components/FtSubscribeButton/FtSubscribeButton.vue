@@ -109,9 +109,11 @@
                   :notifications-off="!notificationsEnabled"
                   :daily-video-limit="activeChannelSettings.dailyVideoLimit"
                   :show-members-only="restrictedPlaybackConfigured ? activeChannelSettings.showMembersOnly : null"
+                  :track-removed-videos="removedVideoTrackingEnabled ? activeChannelSettings.trackRemovedVideos : null"
                   @toggle-feed-type="(feedType, key) => updateFeedType(feedType, !isFeedTypeChecked(feedType, key), key)"
                   @update-daily-video-limit="updateDailyVideoLimit"
                   @update-show-members-only="updateShowMembersOnly"
+                  @update-track-removed-videos="value => persistChannelSettings({ trackRemovedVideos: value })"
                 />
               </div>
             </div>
@@ -242,6 +244,7 @@ import store from '../../store/index'
 import { supportsUploadNotifications } from '../../helpers/uploadNotifications'
 
 import { showToast } from '../../helpers/utils'
+import { useTabContext } from '../../tabs/TabContext'
 import {
   isProfileSubscribed as isProfileSubscribedToChannel,
   subscribeToChannel,
@@ -260,6 +263,7 @@ import {
   normalizeSubscriptionChannelSettings,
   parseSubscriptionDailyVideoLimit
 } from '../../helpers/subscription-channels'
+import { isRendered } from '../../helpers/rendered'
 
 const { locale, t } = useI18n()
 
@@ -319,6 +323,7 @@ const profileDropdownAnchor = `--subscription-${id}`
  * @property {number|null|undefined} subscriptions[].dailyVideoLimit
  * @property {boolean|undefined} subscriptions[].showMembersOnly
  * @property {boolean|undefined} subscriptions[].showRefreshErrors
+ * @property {boolean|undefined} subscriptions[].trackRemovedVideos
  */
 
 /**
@@ -533,6 +538,10 @@ const isSubscribed = computed(() => store.getters.getActiveSubscribedChannelIdSe
 const restrictedPlaybackConfigured = computed(() => (
   hasConfiguredRestrictedPlaybackAuthentication(store.getters)
 ))
+// Removed videos are tracked on desktop, with the metadata history.
+const removedVideoTrackingEnabled = computed(() => (
+  !!process.env.IS_ELECTRON && store.getters.getTrackRemovedVideos && store.getters.getEnableVideoMetadataCache
+))
 
 const feedTypes = computed(() => getSubscriptionFeedTypeOptions(t))
 
@@ -541,7 +550,7 @@ const storedChannelSettings = computed(() => {
   return normalizeSubscriptionChannelSettings(subscription)
 })
 
-/** @type {import('vue').Ref<{feedTypes: string[], notificationFeedTypes: string[], dailyVideoLimit: number|null|undefined, showMembersOnly: boolean, showRefreshErrors: boolean} | null>} */
+/** @type {import('vue').Ref<{feedTypes: string[], notificationFeedTypes: string[], dailyVideoLimit: number|null|undefined, showMembersOnly: boolean, showRefreshErrors: boolean, trackRemovedVideos: boolean} | null>} */
 const optimisticChannelSettings = ref(null)
 const activeChannelSettings = computed(() => (
   optimisticChannelSettings.value ?? storedChannelSettings.value
@@ -578,6 +587,14 @@ watch(isSubscribed, (subscribed) => {
   }
 })
 
+// The dropdown renders outside the page, so it would stay open over the tab
+// switched to, whose page keeps the trigger without showing it. Closed
+// dropdowns don't follow the tab, as long lists have a button per row.
+const { isTabPresented } = useTabContext()
+watch(() => isProfileDropdownOpen.value && isTabPresented?.value === false, (hidden) => {
+  if (hidden) isProfileDropdownOpen.value = false
+})
+
 // Pending saves keep the profile they were made in, while this one shows its own settings.
 watch(rootProfileId, () => {
   optimisticChannelSettings.value = null
@@ -602,7 +619,7 @@ function positionProfileDropdown() {
 
   // A hidden trigger, such as the Shorts overlay after leaving full window,
   // leaves nothing to anchor to.
-  if (trigger.getClientRects().length === 0) {
+  if (!isRendered(trigger)) {
     isProfileDropdownOpen.value = false
     return
   }
@@ -903,7 +920,7 @@ function updateShowMembersOnly(value) {
 }
 
 /**
- * @param {{feedTypes?: string[], notificationFeedTypes?: string[], dailyVideoLimit?: number|null|undefined, showMembersOnly?: boolean}} patch
+ * @param {{feedTypes?: string[], notificationFeedTypes?: string[], dailyVideoLimit?: number|null|undefined, showMembersOnly?: boolean, trackRemovedVideos?: boolean}} patch
  * @returns {Promise<boolean>} whether the settings were saved
  */
 function persistChannelSettings(patch) {

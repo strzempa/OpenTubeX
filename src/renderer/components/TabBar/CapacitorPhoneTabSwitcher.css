@@ -162,7 +162,7 @@
 
 .capacitorPhoneTabHeaderButton:disabled {
   opacity: 0.45;
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .capacitorPhoneTabHeaderButton :deep(svg),
@@ -345,15 +345,90 @@
   margin-block: 8px;
   margin-inline: 8px 48px;
   overflow: hidden;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
-.capacitorPhoneTabIncognitoIcon {
+.capacitorPhoneTabIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--secondary-text-color);
+}
+
+.capacitorPhoneTabIcon :deep(.ft-icon) {
+  display: grid;
+  place-items: center;
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+}
+
+.capacitorPhoneTabAvatar {
+  display: block;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.capacitorPhoneTabIncognitoIcon,
+.capacitorPhoneTabStateIcon {
   flex-shrink: 0;
   inline-size: 1em;
   block-size: 1em;
+}
+
+.capacitorPhoneTabStateIcon {
+  color: var(--secondary-text-color);
+}
+
+.capacitorPhoneTabSearch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  margin-block: 8px 0;
+  margin-inline: 12px;
+  padding-inline: 16px;
+  min-block-size: 48px;
+  border-radius: var(--shape-corner-full);
+  color: var(--secondary-text-color);
+  background-color: var(--search-bar-color, var(--card-bg-color));
+}
+
+.capacitorPhoneTabSearch:focus-within {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+
+.capacitorPhoneTabSearch input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 48px;
+  padding: 0;
+  color: var(--primary-text-color);
+  background-color: transparent;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 16px;
+}
+
+.capacitorPhoneTabEmpty {
+  grid-column: 1 / -1;
+  margin-block: 24px;
+  margin-inline: 0;
+  color: var(--secondary-text-color);
+  text-align: center;
+}
+
+.capacitorPhoneClosedTabsHeader {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .capacitorPhoneTabTitle > span[dir] {
@@ -576,20 +651,29 @@
   border: 1px solid var(--border-color);
 }
 
-.capacitorPhoneSyncedTabTarget > span[dir] {
-  display: -webkit-box;
+.capacitorPhoneSyncedTabTitle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
   align-self: stretch;
   min-inline-size: 0;
+  block-size: 2.7em;
   margin: 8px;
   overflow: hidden;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.capacitorPhoneSyncedTabTitle > span[dir] {
+  display: -webkit-box;
+  overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
-:global(.prompt:has(.capacitorPhoneSessionPrompt)) {
+:global(.prompt:has(.capacitorTabsPrompt)) {
   z-index: 1200;
 }
 

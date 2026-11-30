@@ -65,7 +65,9 @@ test('connection loss keeps the previous page covered while Watch is scrolled', 
 
   await expect(page.locator('.connectionStatus')).toBeVisible()
   await expect(page.locator('.watchPreviewHost')).toBeVisible()
-  await expect(previousPage).toBeHidden({ timeout: 2000 })
+  // Its content isn't rendered, and its own box paints nothing.
+  await expect(previousPage.locator(':scope > *').first()).toBeHidden({ timeout: 2000 })
+  expect(await previousPage.evaluate(element => element.checkVisibility({ opacityProperty: true, visibilityProperty: true }))).toBe(false)
   await expect(page).toHaveURL(/#\/watch\/jNQXAC9IVRw/)
 })
 
@@ -1240,6 +1242,63 @@ test.describe('with seek history enabled', () => {
     await openOverflowMenu()
     await expect(seekHistoryButton.locator('.shaka-current-selection-span')).toHaveText('1 position')
   })
+
+  test('hides playing controls after closing a hovered seek history submenu', async ({ app, page }) => {
+    await mockPlayableWatchPage(app, page)
+    const video = await openMockedVideo(page)
+    const player = page.locator(`${activeTab} .ftVideoPlayer`)
+    const controls = player.locator('.shaka-controls-container')
+    const seekHistoryButton = player.locator('.shaka-overflow-menu .seek-history-button')
+    const entries = player.locator('.seek-history-menu .seek-history-entry')
+
+    await page.evaluate(() => window.$store.dispatch('updatePlayingInterfaceHideDelay', 1))
+    await video.evaluate((element) => {
+      element.pause()
+      element.currentTime = 1
+    })
+    await page.evaluate(() => document.activeElement?.blur())
+    await page.keyboard.press('9')
+    await expect.poll(() => video.evaluate(element => element.currentTime)).toBeCloseTo(27, 1)
+    await page.keyboard.press('1')
+    await expect.poll(() => video.evaluate(element => element.currentTime)).toBeCloseTo(3, 1)
+    await video.evaluate(element => element.play())
+
+    await player.hover()
+    await player.getByRole('button', { name: 'More settings' }).click({ force: true })
+    await expect(seekHistoryButton).toBeVisible()
+    await seekHistoryButton.click()
+    await expect(entries.first()).toBeVisible()
+
+    // Click the 0:01 entry (which rebuilds the list under the pointer and
+    // leaves plenty of playback remaining) and close the menu without moving
+    // the pointer away from where the submenu was.
+    await entries.last().click()
+    await page.keyboard.press('Escape')
+    await expect(player.locator('.seek-history-menu')).toHaveClass(/shaka-hidden/)
+
+    await expect(controls).not.toHaveAttribute('shown', 'true', { timeout: 5000 })
+    await expect(player).toHaveClass(/no-cursor/)
+    expect(await video.evaluate(element => ({ paused: element.paused, ended: element.ended }))).toEqual({
+      paused: false,
+      ended: false,
+    })
+
+    // Resting the pointer on a visible control bar still keeps the controls shown.
+    // The hidden bar ignores the pointer, so a hover on it would wait for the
+    // video to end. Moving onto its spot shows the controls first.
+    const buttonPanel = player.locator('.shaka-controls-button-panel')
+    const panelBox = await buttonPanel.boundingBox()
+    await page.mouse.move(panelBox.x + panelBox.width / 2, panelBox.y + panelBox.height / 2)
+    await expect(controls).toHaveAttribute('shown', 'true')
+    await buttonPanel.hover()
+    await video.evaluate(element => element.ui.getControls().hideUI())
+    await expect(controls).toHaveAttribute('shown', 'true')
+    await expect(player).not.toHaveClass(/no-cursor/)
+    expect(await video.evaluate(element => ({ paused: element.paused, ended: element.ended }))).toEqual({
+      paused: false,
+      ended: false,
+    })
+  })
 })
 
 test('mobile skip buttons switch videos when tapped', async ({ app, page }) => {
@@ -1405,7 +1464,7 @@ test('skip controls follow recommended videos outside a playlist while autoplay 
   await view.dispose()
 })
 
-test('desktop skip buttons flank the centered play button without a backdrop', { tag: '@scale' }, async ({ app, page }) => {
+test('desktop skip buttons flank the centered play button', { tag: '@scale' }, async ({ app, page }) => {
   await mockPlayableWatchPage(app, page)
   await page.evaluate(() => window.$store.dispatch('updateDisplayVideoPlayButton', true))
   await openMockedVideo(page)
@@ -1447,14 +1506,6 @@ test('desktop skip buttons flank the centered play button without a backdrop', {
   await expect(buttons.nth(2)).toHaveClass(/skip-next-button/)
   // The control bar keeps its own skip buttons on desktop.
   await expect(player.locator('.shaka-controls-button-panel > .ft-shaka-skip-button:not(.shaka-hidden)')).toHaveCount(2)
-
-  const styles = await buttons.evaluateAll(elements => elements.map(element => {
-    const { backgroundColor, boxShadow } = getComputedStyle(element)
-    return { backgroundColor, boxShadow }
-  }))
-  for (const style of styles) {
-    expect(style).toEqual({ backgroundColor: 'rgba(0, 0, 0, 0)', boxShadow: 'none' })
-  }
 
   const bounds = await buttons.evaluateAll(elements => elements.map(element => {
     const { x, y, width, height } = element.getBoundingClientRect()

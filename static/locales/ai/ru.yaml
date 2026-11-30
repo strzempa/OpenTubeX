@@ -71,8 +71,34 @@ Stats:
   Week by week: По неделям
   Last 14 days: Последние 14 дней
   Last 8 weeks: Последние 8 недель
-  Daily chart aria: Время просмотра по дням за последние 14 дней
   Weekly chart aria: Время просмотра по неделям за последние 8 недель
+  Period: Период
+  Last 7 days: Последние 7 дней
+  Last 30 days: Последние 30 дней
+  Last 90 days: Последние 90 дней
+  Last 12 months: Последние 12 месяцев
+  All time: За все время
+  Month by month: По месяцам
+  Week of: 'Неделя с {date}'
+  Period chart aria: 'График времени просмотра: {period}'
+  Unknown channel: Неизвестный канал
+  Breakdown: Каналы и группы
+  In total: 'Всего {duration}'
+  Channels: Каналы
+  Groups: Группы
+  Sort by: Сортировать по
+  Watch time: Время просмотра
+  Videos: Видео
+  Completion rate: Доля досмотренных
+  Video count: '{count} видео | {count} видео | {count} видео'
+  Channel count: '{count} канал | {count} канала | {count} каналов'
+  Completed share: '{percent} досмотрено'
+  Average per video: '{duration} на видео'
+  No channel data: За этот период пока нет времени просмотра с известным каналом. Каналы записываются для видео, которые вы смотрите с этого момента.
+  Show all: 'Показать все ({count})'
+  Show fewer: Показать меньше
+  Group totals overlap: Канал может входить в несколько групп, поэтому сумма по группам может превышать общее время просмотра.
+  Unattributed time: 'Без известного канала: {duration}, например время просмотра до начала записи каналов.'
   No data: Данные о времени просмотра появятся здесь после просмотра видео.
   Estimate note: Время просмотра до этого обновления рассчитано приблизительно по сохранённой позиции воспроизведения.
   Adjust imported watch time: Скорректировать импортированное время просмотра
@@ -111,6 +137,11 @@ Home Page:
   Familiar: "Знакомое"
   Balanced: "Сбалансированно"
   Explore: "Исследовать"
+  Hide saved videos: Скрывать сохранённые видео
+  Hide saved off: Выкл.
+  Hide saved favorites and Watch Later: Избранное и «Смотреть позже»
+  Hide saved all playlists: Все плейлисты
+  Hide saved videos description: Сохранённые видео по-прежнему влияют на ваши рекомендации.
   Related to: "Связано с {title}"
   More from: "Больше от {channel}"
   Matches interest: "Соответствует вашему интересу к теме {topic}"
@@ -228,11 +259,11 @@ Subscriptions:
     Platform: Платформа
     All Platforms: Все платформы
     Followed Channels: Отслеживаемые каналы на других платформах
-    Description: Отслеживайте каналы на Twitch, SoundCloud, PeerTube, Rumble, Odysee и media.ccc.de, чтобы видеть их новые публикации на вкладке «Платформы» в ваших подписках. Находите каналы через поиск или добавляйте их по адресу их страницы. Их медиа воспроизводятся через yt-dlp.
+    Description: Отслеживайте каналы на Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion и media.ccc.de, чтобы видеть их новые публикации на вкладке «Платформы» в ваших подписках. Находите каналы через поиск или добавляйте их по адресу их страницы. Их медиа воспроизводятся через yt-dlp.
     Platform Description: Отслеживайте каналы на {platform}, чтобы видеть их новые публикации на вкладке «Платформы» в ваших подписках. Находите каналы через поиск или добавляйте их по адресу их страницы. Их медиа воспроизводятся через yt-dlp.
     Add Channel: Добавить канал
     Search Or Paste Channel: Найдите или вставьте адрес канала
-    Invalid Channel: Введите адрес страницы канала на Twitch, SoundCloud, PeerTube, Rumble, Odysee или media.ccc.de.
+    Invalid Channel: Введите адрес страницы канала на Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion или media.ccc.de.
     Channel Not Found: По этому адресу нет канала.
     Channel Already Followed: Вы уже отслеживаете этот канал.
     Channel Could Not Be Loaded: Не удалось загрузить канал.
@@ -278,7 +309,7 @@ User Playlists:
   Removal threshold: "Порог удаления"
   Removal threshold Tooltip: "Видео удаляется, когда достигнут выбранный процент и до конца остаётся не более 2 минут. При 0 % удаление происходит в начале воспроизведения, а при 100 % — в конце."
   Repair Playlists: Восстановить плейлисты
-  Repair Description: Восстановите недостающие сведения о видео после импорта ZIP-архива YouTube Takeout. Порядок в плейлистах не изменится.
+  Repair Description: Восстановите недостающие сведения о видео после импорта плейлистов. Порядок в плейлистах не изменится.
   Remove Unavailable Videos: "Удалить недоступные видео"
   Remove Unavailable Videos Confirmation: "Удалить недоступные видео? Найдено: {count}. Не удалось проверить: {uncertain}. Непроверенные видео будут сохранены."
   Add Missing Videos: "Добавить недостающие видео из исходного плейлиста"
@@ -443,6 +474,7 @@ Settings:
     All Settings: Все настройки
     Profile Selector Hint: Чтобы сменить профиль, можно также нажать правой кнопкой мыши на значок профиля
     Profile Selector Touch Hint: Чтобы сменить профиль, можно также нажать и удерживать значок профиля
+    Profile Selector Remote Hint: Чтобы сменить профиль, можно также нажать и удерживать значок профиля
   Categories:
     General Description: Язык, запуск, вкладки и перевод
     Appearance: Внешний вид
@@ -451,7 +483,7 @@ Settings:
     Layout: Макет
     Playback Description: Параметры проигрывателя по умолчанию, субтитры и настройки для каждого канала
     Subscriptions Description: Обновление лент, уведомления о новых видео и RSS-ленты
-    Downloads Description: Папка загрузок, шаблоны и автоматические загрузки
+    Downloads Description: Папка загрузок, шаблоны, автоматические загрузки и миниатюры
     Focus: Фокус
     Focus Description: Скрытый контент, ограничения просмотра, напоминания и родительский контроль
     Add-ons: Дополнения
@@ -639,6 +671,14 @@ Settings:
       Tooltip: Загружать комментарии при открытии страницы и подгружать новые при прокрутке.
     Haptic Feedback: Тактильная отдача
     Ignore System Haptics Setting: Игнорировать системную настройку тактильной отдачи
+    Sections:
+      Startup and Tabs: Запуск и вкладки
+      Language and Region: Язык и регион
+      System: Система
+      Browsing: Навигация
+    Content Language:
+      Content Language: Язык контента
+      App Language: Язык приложения
   Context Menu Search Settings:
     Context Menu Search Settings: Поиск из контекстного меню
     Description: Выберите поисковые системы, которые будут доступны при нажатии правой кнопкой мыши на выделенный текст. Результаты поиска откроются в браузере по умолчанию.
@@ -977,6 +1017,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Показывать время с поправкой на скорость воспроизведения
     Use YouTube-style Shorts: Использовать формат Shorts в стиле YouTube
     Loop Shorts: Зацикливать Shorts
+    Autoplay Next Short: Автовоспроизведение следующего Shorts
     Remember Volume: Запоминать громкость
     Skip Silence: Пропускать тишину
     Show Skip Silence Toggle: Показывать переключатель пропуска тишины
@@ -1117,6 +1158,8 @@ Settings:
     Automatic Downloads No Channels: Подпишитесь на канал, прежде чем настраивать автоматические загрузки.
     No Matching Automatic Download Channels: Нет каналов, соответствующих запросу.
     Automatic Downloads Livestreams: Прямые трансляции
+    Automatic Downloads Save Thumbnails: Сохранять миниатюры
+    No Media Download: Не загружать медиа
     Minimum Duration Seconds: Минимальная продолжительность (в секундах)
     Maximum Duration Seconds: Максимальная продолжительность (в секундах)
     Minimum File Size MB: Минимальный размер файла (МБ)
@@ -1130,6 +1173,18 @@ Settings:
       Download Automatically Only: Скачивать автоматически только
       On Unmetered Networks: В безлимитных сетях
       While Charging: Во время зарядки
+  Thumbnail Saving:
+    Thumbnail Saving: Миниатюры
+    Enable: Включить сохранение миниатюр
+    Folder: Папка для миниатюр
+    Folder Placeholder: Запрос при первом сохранении
+    Ask Where To Save Description: Это устройство спрашивает, куда сохранить каждую миниатюру.
+    File Name Label: Шаблон имени файла
+    File Name Tooltip: Вы можете использовать эти переменные. %c Название канала. %v Название видео. %i Идентификатор видео. %Y Год 4 цифры. %M Месяц 2 цифры. %D День 2 цифры. %H Час 2 цифры. %N Минуты 2 цифры. %S Секунды 2 цифры. Дата — это время публикации видео, а если оно неизвестно — время сохранения миниатюры.
+    Automatic Saving Description: Чтобы автоматически сохранять миниатюры новых видео, включите «Сохранять миниатюры» для их каналов в разделе «Управление автоматическими загрузками». Для автоматического сохранения нужна папка для миниатюр.
+    Example:
+      Title: Название видео
+      Channel: Название канала
   External Software Settings:
     Create YouTube session: "Создать сеанс YouTube"
     YouTube session hint: "При необходимости войдите в аккаунт и сохраните сеанс. В настройках выберите, использовать ли его для скачивания, воспроизведения или субтитров."
@@ -1283,6 +1338,7 @@ Settings:
     History Data: Сохранённая история
     Video Metadata Description: Хранит прежние названия, миниатюры и описания поддерживаемых видео. После удаления старые версии нельзя будет восстановить.
     Video Metadata Effect: Сохранённые версии метаданных будут удалены безвозвратно. Текущие сведения о видео можно будет загрузить снова.
+    Removed Videos Effect: "Удалённые видео, найденные в ваших подписках, тоже будут удалены, включая сохранённые вами."
     Watch History: История и статистика просмотров
     Watch History Description: История просмотров хранит просмотренные видео и прогресс воспроизведения, а статистика просмотров — итоговые показатели за каждый день. Срок хранения применяется только к истории просмотров.
     Clear Watch Statistics: Очистить статистику просмотров
@@ -1331,6 +1387,11 @@ Settings:
       Enable Twitch Page: Включить страницу Twitch
       Notify When Live: Уведомлять, когда отслеживаемые каналы Twitch начинают трансляцию
       Auto Refresh Interval: Интервал автообновления других платформ
+    Track Removed Videos: Отслеживать удалённые видео
+    Notify About Removed Videos: Уведомлять об удалённых видео
+    Keep Removed Videos For: Хранить удалённые видео
+    Show Removed Videos: Показывать удалённые видео
+    Check Older Videos: Проверять старые видео
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Скрывать просмотренные видео в поиске и рекомендациях"
     Hide Full Screen Video Title: Скрывать название видео в полнооконном и полноэкранном режимах
@@ -1366,6 +1427,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "Останавливать автовоспроизведение во время сна и после дневного лимита"
     Hide Popularity Graph: "Скрыть график популярности"
     AI Video Summaries: Сводки видео от ИИ
+    Video Card AI Summaries:
+      Video Card AI Summaries: "Сводки от ИИ на карточках видео"
+      Context Menu: "Контекстное меню"
+      Hover: "При наведении"
     Hide: Скрывать
     Collapsed: Свёрнутые
     Expanded: Развёрнутые
@@ -1383,6 +1448,8 @@ Settings:
     Sections:
       Digital Wellbeing: "Цифровое благополучие"
       Visible While Paused: Показывать во время паузы в полнооконном и полноэкранном режимах
+      Subscriptions and Channels: Подписки и каналы
+      Blocked Content: Заблокированный контент
     Hide Channel Avatars: Скрывать аватары каналов
     Shorten View Counts: Сокращать числа просмотров, комментариев и отметок «Нравится» у комментариев
     Hide Live Chat Replay: Скрывать запись чата трансляции
@@ -1395,9 +1462,43 @@ Settings:
     Show Bottom Right Actions Dock: Показывать панель действий в правом нижнем углу
     Paused Interface Hide Delay: Задержка скрытия интерфейса во время паузы
     Hide Channel Shows: Скрыть вкладку «Шоу» канала
+    Rows:
+      Video Lists: Списки видео
+      Video Lists Description: Ленты, результаты поиска, страницы каналов и «Следующий»
+      App Interface: Интерфейс приложения
+      Engagement: Взаимодействие
+      Comments and Chat: Комментарии и чат
+      Recommendations: Рекомендации
+      Player Extras: Дополнительные функции плеера
+    Chips:
+      Channel Avatars: Аватары каналов
+      Subscriber Counts: Число подписчиков
+      Live Streams: Прямые трансляции
+      Upcoming Premieres: Предстоящие премьеры
+      Playlist Stats: Статистика плейлиста
+      Recommendation Details: Причины рекомендаций
+      Sharing Actions: Действия «Поделиться»
+      Watched in Subscriptions: Просмотренные видео в подписках
+      Watched in Search and Recommendations: Просмотренные видео в поиске и рекомендациях
+      Startup Splash: Стартовый экран
+      Header Sync Indicator: Индикатор синхронизации в заголовке
+      Featured Channels: Избранные каналы
+      Likes and Dislikes: Лайки и дизлайки
+      Comment Likes: Лайки комментариев
+      Popularity Graph: График популярности
+      Repeat Stats: Статистика повторов
+      Profile Pictures in Comments: Изображения профилей в комментариях
+      Live Chat: Чат прямой трансляции
+      Live Chat Replay: Запись чата трансляции
+      End-Screen Recommendations: Рекомендации на конечном экране
+      End-Screen Annotations: Элементы конечной заставки
+      Paid Promotion Badge: Метка платной рекламы
+      A-B Repeat: Повтор A-B
+      Full Screen Video Title: Название видео в полнооконном и полноэкранном режимах
   Data Settings:
     Backup separate profile data: "Эта резервная копия также содержит данные {count} отдельного профиля, которые будут восстановлены в этот профиль. | Эта резервная копия также содержит данные {count} отдельных профилей, которые будут восстановлены в эти профили. | Эта резервная копия также содержит данные {count} отдельных профилей, которые будут восстановлены в эти профили."
     Subscription cache file: "Этот файл лишь кеширует видео из ваших подписок, а не сами каналы. Выберите вместо него profiles.db или экспорт подписок."
+    Not a NewPipe backup: "Этот ZIP-файл не является резервной копией NewPipe."
     Settings could not be imported: "Не удалось импортировать настройки"
     Some settings could not be imported: "Не все настройки удалось импортировать (не удалось: {failed} из {total})"
     Scheduled backups: "Резервное копирование по расписанию"
@@ -1443,10 +1544,10 @@ Settings:
     Profile Directory: Папка профиля
     Open Profile Directory: Открыть папку профиля
     Invalid JSON row, skipping item: Недопустимый JSON в строке {row}, элемент пропущен
-    Import subscriptions formats: 'Поддерживаемые форматы: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), резервная копия LibreTube или экспорт FreeTube (.json)'
-    Import history formats: 'Поддерживаемые форматы: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), резервная копия LibreTube (.json)'
-    Import playlists formats: 'Поддерживаемые форматы: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Поддерживаемые форматы: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Поддерживаемые форматы: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), резервная копия NewPipe (.zip), резервная копия LibreTube или экспорт FreeTube (.json)'
+    Import history formats: 'Поддерживаемые форматы: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), резервная копия LibreTube (.json), Invidious (.json), резервная копия NewPipe (.zip)'
+    Import playlists formats: 'Поддерживаемые форматы: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), резервная копия NewPipe (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Поддерживаемые форматы: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), резервная копия NewPipe (.zip), резервная копия LibreTube (.json)'
     Channel playback speeds: "Скорости воспроизведения каналов"
     Import channel playback speeds: "Импортировать скорости воспроизведения каналов"
     Channel playback speeds file: "Файл скоростей воспроизведения каналов"
@@ -1728,6 +1829,7 @@ Tutorial:
     Title: Настройки и профили
     Description: В меню профиля собраны быстрые настройки, загрузки и все остальные настройки. Чтобы сменить профиль, нажмите на него правой кнопкой мыши.
     Touch Description: В меню профиля собраны быстрые настройки, загрузки и все остальные настройки. Чтобы сменить профиль, нажмите и удерживайте его.
+    Remote Description: В меню профиля собраны быстрые настройки, загрузки и все остальные настройки. Чтобы сменить профиль, нажмите и удерживайте его.
 About:
   Project: Проект
   Community: Сообщество
@@ -1815,6 +1917,7 @@ Channel:
     Shows: Шоу
     This channel does not currently have any shows: На этом канале в настоящее время нет шоу
   Show refresh errors: "Показывать ошибки обновления"
+  Track removed videos: Отслеживать удалённые видео
 Video:
   Play in Background: "Воспроизвести в фоне"
   Info panel source: 'Источник: {source}'
@@ -1823,6 +1926,9 @@ Video:
   Mark As Fully Watched: Отметить как полностью просмотренное
   AI-generated video summary: "Сводка видео, созданная ИИ"
   Quality and accuracy may vary: "Качество и точность могут различаться"
+  Show AI Summary: "Показать сводку от ИИ"
+  No AI summary: "У YouTube нет сводки от ИИ для этого видео"
+  Failed to load AI summary: "Не удалось загрузить сводку от ИИ"
   Includes paid promotion: Содержит платную рекламу
   Age Restricted Badge: Ограничение по возрасту
   Music Video Badge: Музыкальное видео
@@ -2183,6 +2289,7 @@ Video:
     Confirm Arguments Warning: "Некоторые аргументы могут запускать программы или перезаписывать файлы. Продолжайте, только если добавили их сами."
     Run: "Запустить"
     LaunchCanceledTemplate: "{externalPlayer} не открыт"
+  Save Thumbnail: Сохранить миниатюру
 Playlist:
   Playlist Already Preloaded: "Все видео из плейлиста уже предварительно загружены"
   Playlist Preload Progress: "Предварительная загрузка видео: {completed} из {requested}"
@@ -2196,6 +2303,8 @@ Playlist:
   Playlist Preload Pagination Failed: "Не удалось загрузить весь плейлист, поэтому предзагрузка отменена."
   Add Playlist to Queue: "Добавить плейлист в очередь"
   Playlist Added to Queue: "Плейлист добавлен в очередь"
+  Sort By:
+    Default: По умолчанию
 Change Format:
   yt-dlp Error Template: "yt-dlp не смог получить потоки: {error}"
   Local Video File: Локальный видеофайл
@@ -2295,6 +2404,7 @@ Context Menu:
   Selection Too Long: Выделенный текст слишком длинный для поиска (> {count} символов)
   Background Tab: Фоновая вкладка
   Open in an Incognito Tab: Открыть во вкладке инкогнито
+  Copy Links: "Копировать ссылки"
 Tab Organizer:
   Tab History: "История вкладки"
   Current Page: "Текущая страница"
@@ -2351,6 +2461,7 @@ Tab Organizer:
   Close Tab: Закрыть {title}
   No Open Results: Среди открытых вкладок нет соответствий поисковому запросу.
   Recently Closed: Недавно закрытые
+  Recently Closed Hint: "Нажмите и удерживайте, чтобы увидеть все недавно закрытые вкладки"
   Clear: Очистить
   No Closed Results: Среди недавно закрытых вкладок нет соответствий поисковому запросу.
   Drag Tab: Перетащите, чтобы переместить в группу
@@ -2454,6 +2565,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: 'Передаёт видео- и аудиопотоки через сервер. Не отключайте эту настройку, если только сервер не использует то же интернет-подключение, что и вы: YouTube отдаёт потоки только тому адресу, который их запросил. Миниатюры всегда загружаются напрямую с YouTube.'
     Notifications: Выберите, как OpenTubeX сообщает о трансляциях, новых видео и автоматических загрузках. В режиме «Система и в приложении» уведомления появляются в OpenTubeX, пока вы им пользуетесь, а в остальное время — как системные, и колокольчик хранит их. «Выключены» также скрывает настройки уведомлений.
     Ignore System Haptics Setting: Вибрировать при долгом нажатии и жестах, даже если виброотклик выключен в настройках Android.
+    Content Language: Язык, на который YouTube переводит названия и описания видео, если есть перевод, и который использует для дат и чисел. Действует только для локального API.
   Proxy Settings:
     IP Block Recovery Script Path: Путь к файлу скрипта, который запускается при обнаружении блокировки IP-адреса. OpenTubeX дожидается его завершения, а затем перезагружает видео. Если включён резервный способ, скрипт запускается только в случае его сбоя.
   Player Settings:
@@ -2470,6 +2582,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Если включено и скорость воспроизведения отличается от 1x, проигрыватель показывает после обычной отметки времени в скобках отметку с поправкой на скорость.
     Use YouTube-style Shorts: Показывает Shorts в вертикальной сетке на страницах подписок и каналов и использует проигрыватель Shorts в стиле YouTube.
     Loop Shorts: Если включено, Shorts автоматически запускаются заново. Если отключено, Shorts останавливаются в конце и показывают кнопку повтора.
+    Autoplay Next Short: Если включено, после окончания Shorts воспроизводится следующий Shorts из ленты. Последний Shorts и Shorts с открытыми комментариями или другой панелью вместо этого следуют настройке «Зацикливать Shorts».
     Enable Video Zoom: Показывает элемент управления масштабом в меню настроек проигрывателя и включает соответствующие сочетания клавиш и перемещение изображения.
     Enable Seek History: Запоминает, откуда вы перешли в каждом видео, до закрытия приложения. Показывает список истории перемотки в меню настроек проигрывателя и включает её сочетания клавиш.
     Voice-over Translation: При запросе перевода отправляет идентификатор и длительность видео, а также выбранный язык в неофициальный сервис закадрового перевода Яндекса. По умолчанию отключено.
@@ -2535,6 +2648,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Как часто OpenTubeX автоматически обновляет каналы, которые вы отслеживаете на других платформах, пока приложение открыто.
     Enable Twitch Page: Позволяет открывать страницу Twitch из навигации и палитры команд. Там можно просматривать популярные категории и каналы в эфире, а также искать на Twitch.
     Twitch Notify When Live: Уведомляет вас, когда один из отслеживаемых каналов Twitch начинает стрим. OpenTubeX проверяет каждые несколько минут, пока открыт, а также когда закрыт, если в это время обновляет подписки.
+    Track Removed Videos: Когда видео исчезает из последних загрузок канала, на который вы подписаны, OpenTubeX дважды проверяет его и показывает в разделе «Удалённые видео», если оно было удалено, стало приватным, убрано из списков или больше недоступно. Заметить можно только видео, которые ранее были в лентах, а более старые время от времени проверяются. Для канала это можно отключить в его настройках подписки. Требуется история метаданных, которая включается вместе с этой функцией. Она хранит их названия и миниатюры, а её очистка также удаляет удалённые видео.
+    Check Older Videos: Как часто OpenTubeX проверяет часть видео, которых уже нет среди последних загрузок отслеживаемых каналов, и общее число просмотров некоторых каналов. Когда число просмотров канала уменьшается, его видео проверяются раньше, но было ли видео удалено, решает только проверка каждого видео.
   Theme Settings:
     Toggle Playback With Tab Icon: Нажатие на значок вкладки с воспроизводимым или приостановленным видео ставит его на паузу или возобновляет без перехода на эту вкладку.
     Only Show Important Notifications: Скрывает уведомления в приложении, которые только подтверждают действие или сообщают о состоянии, в том числе с кнопкой «Отменить». Ошибки, предупреждения, настроенные вами напоминания и уведомления, требующие решения, например предложения обновиться, по-прежнему отображаются. Ход фоновых операций, например обновления подписок, отображается в общей полосе прогресса вместо уведомления. Системные уведомления не затрагиваются.
@@ -2570,9 +2685,9 @@ KeyboardShortcutPrompt:
   Reassign: Переназначить
   Sections:
     App:
-      Tabs: "Приложение:\_Вкладки"
-      Search and Page: "Приложение:\_Поиск и страницы"
-      Window and View: "Приложение:\_Окно и вид"
+      Tabs: "Приложение: Вкладки"
+      Search and Page: "Приложение: Поиск и страницы"
+      Window and View: "Приложение: Окно и вид"
   New Tab: Создать вкладку
   Close Tab: Закрыть текущую вкладку
   Reload Tab: Перезагрузить текущую вкладку
@@ -2627,9 +2742,9 @@ CommandPalette:
     One Tab: Сначала откройте ещё одну вкладку
     Active Tab: Это активная вкладка
     Active Profile: Это активный профиль
-    Download Finished: Эта загрузка больше не выполняется
     Video: Сначала откройте видео
 Downloads:
+  Unsupported yt-dlp Option: 'Этот параметр yt-dlp не разрешён: {option}'
   Customize Download: 'Настроить…'
   Download Started: 'Начато скачивание «{title}»'
   Already Downloading: '«{title}» уже скачивается'
@@ -2659,6 +2774,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Удалить из списка загрузки с ошибками, отменённые, пропущенные и недоступные
   Clear From List: Удалить из списка
   Show in Folder: Показать в папке
+  Share: Поделиться
+  Open With: Открыть с помощью…
   Play Download: Воспроизвести загруженный файл
   Retry Download: Повторить загрузку
   Pause Download: Приостановить загрузку
@@ -2931,6 +3048,9 @@ Subscription Groups:
   Delete Failed: Не удалось удалить группу.
   Group Icon: Значок группы
   No Icon: Без значка
+  Show Channels in All: Показывать каналы во «Все»
+  Show Channels in All Description: Если отключено, каналы, входящие только в эту группу, скрываются из ленты подписок «Все».
+  All Hidden From All: Все каналы текущего профиля скрыты из ленты «Все».
 Yattee Server:
   API Error (Click to copy): Ошибка сервера Yattee (Нажмите, чтобы скопировать)
   Unsupported page: Эта страница недоступна при использовании сервера Yattee. Включите настройку «{fallbackSetting}», чтобы загрузить её через локальный API.
@@ -2942,6 +3062,7 @@ Yattee Server:
     Not configured: Укажите URL вашего сервера Yattee в разделе «Настройки» → «Дополнительно».
     HTTPS required: Android может воспроизводить видео только с серверов Yattee, использующих HTTPS.
     Streams unavailable: Не удалось загрузить потоки этого видео с сервера Yattee. Проверьте сервер кнопкой «Проверить подключение» в разделе «Настройки» → «Дополнительно».
+    Unreachable: Не удалось подключиться к серверу Yattee ({instance}). Проверьте URL и работает ли сервер в Настройки → Дополнительно.
 Yattee Fallback Warning: Этот запрос обходит настроенный вами сервер Yattee и подключается напрямую к YouTube, раскрывая ваш IP-адрес.
 Update With Package Manager: 'Обновить с помощью {packageManager}:'
 Update Command Copied: 'Команда обновления скопирована'
@@ -3068,3 +3189,37 @@ Incognito Tab: Вкладка инкогнито
 Text Translation:
   Translating, please wait: Перевод…
   Translation failed: Не удалось перевести
+Invidious:
+  Errors:
+    Not configured: Инстанс Invidious не настроен. Выберите его в Настройки → Дополнительно.
+    Unreachable: Не удалось подключиться к инстансу Invidious ({instance}). Возможно, он недоступен или блокирует ваше подключение. Попробуйте другой инстанс в Настройки → Дополнительно.
+    Unreachable Web: Не удалось подключиться к инстансу Invidious ({instance}). Возможно, он недоступен, блокирует ваше подключение (например, VPN) или не передаёт заголовки CORS. Попробуйте другой инстанс в Настройки → Дополнительно.
+    Server error: Инстанс Invidious ({instance}) вернул ошибку (HTTP {status}).
+Thumbnail Saved: Миниатюра сохранена
+Thumbnail Save Failed: Не удалось сохранить миниатюру. {error}
+Thumbnail File Not Found: Не удалось найти сохранённую миниатюру.
+Automatic Thumbnail Save Failed: Не удалось сохранить миниатюру «{title}»
+Removed Videos:
+  Removed Videos: Удалённые видео
+  Description: Видео, исчезнувшие из последних загрузок ваших подписок, и результаты их проверки OpenTubeX. Сохранённые вами видео остаются и после окончания срока хранения.
+  Tracking Off: Отслеживание удалённых видео выключено.
+  Open Settings: Открыть настройки
+  Empty: Удалённых видео пока не найдено
+  Empty Filter Message: Нет удалённых видео, соответствующих этим фильтрам.
+  Status Filter: Статус
+  All Statuses: Все статусы
+  Detected Filter: Обнаружено
+  Detected: Обнаружено {date}
+  Last Seen: Последний раз видели {date}
+  Keep: Сохранить
+  Statuses:
+    Deleted: Удалено
+    Private: Приватное
+    Unlisted: Отсутствует в списках
+    Unavailable: Больше недоступно
+    Unverified: Не удалось проверить
+  Notifications:
+    Deleted: "{channel} удалил видео"
+    Private: "{channel} сделал видео приватным"
+    Unlisted: "{channel} убрал видео из списков"
+    Unavailable: Видео с канала {channel} больше недоступно

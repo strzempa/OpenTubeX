@@ -120,7 +120,7 @@ Search Filters:
     Location: Ubicació
     HDR: HDR
     VR180: VR180
-  Clear Filters: Neteja els filtres
+  Clear Filters: Restableix els filtres
 Stats:
   Left of daily limit: "Queden {duration} del vostre límit diari de {limit}"
   Daily limit reached: "S'ha arribat al límit diari de {limit}"
@@ -152,8 +152,34 @@ Stats:
   Week by week: Setmana a setmana
   Last 14 days: Darrers 14 dies
   Last 8 weeks: Darreres 8 setmanes
-  Daily chart aria: Temps de reproducció diari dels darrers 14 dies
   Weekly chart aria: Temps de reproducció setmanal de les darreres 8 setmanes
+  Period: Període
+  Last 7 days: Darrers 7 dies
+  Last 30 days: Darrers 30 dies
+  Last 90 days: Darrers 90 dies
+  Last 12 months: Darrers 12 mesos
+  All time: Tot el temps
+  Month by month: Mes a mes
+  Week of: 'Setmana del {date}'
+  Period chart aria: 'Gràfic del temps de reproducció: {period}'
+  Unknown channel: Canal desconegut
+  Breakdown: Canals i grups
+  In total: '{duration} en total'
+  Channels: Canals
+  Groups: Grups
+  Sort by: Ordena per
+  Watch time: Temps de reproducció
+  Videos: Vídeos
+  Completion rate: Taxa de finalització
+  Video count: '{count} vídeo | {count} de vídeos | {count} vídeos'
+  Channel count: '{count} canal | {count} de canals | {count} canals'
+  Completed share: '{percent} completats'
+  Average per video: '{duration} per vídeo'
+  No channel data: Encara no hi ha temps de reproducció amb un canal conegut en aquest període. Els canals es registren per als vídeos que mireu a partir d'ara.
+  Show all: 'Mostra-ho tot ({count})'
+  Show fewer: Mostra'n menys
+  Group totals overlap: Els canals poden pertànyer a diversos grups, de manera que els totals dels grups poden sumar més que el temps total de reproducció.
+  Unattributed time: 'Sense cap canal conegut: {duration}, com ara el temps reproduït abans que es registressin els canals.'
   No data: El temps de reproducció apareixerà aquí a mesura que mireu vídeos.
   Estimate note: El temps de reproducció anterior a aquesta actualització s'estima a partir del progrés de reproducció desat.
   Adjust imported watch time: Ajusta el temps de reproducció importat
@@ -192,6 +218,11 @@ Home Page:
   Familiar: "Familiar"
   Balanced: "Equilibrat"
   Explore: "Explora"
+  Hide saved videos: Amaga els vídeos desats
+  Hide saved off: Desactivat
+  Hide saved favorites and Watch Later: Preferits i Per a més tard
+  Hide saved all playlists: Totes les llistes de reproducció
+  Hide saved videos description: Els vídeos desats continuen influint en les teves recomanacions.
   Related to: "Relacionat amb {title}"
   More from: "Més de {channel}"
   Matches interest: "Coincideix amb el teu interès en {topic}"
@@ -317,11 +348,11 @@ Subscriptions:
     Platform: Plataforma
     All Platforms: Totes les plataformes
     Followed Channels: Canals seguits en altres plataformes
-    Description: Seguiu canals de Twitch, SoundCloud, PeerTube, Rumble, Odysee i media.ccc.de per veure'n les publicacions a la pestanya Plataformes de les vostres subscripcions. Cerqueu canals amb el cercador o afegiu-los amb l'adreça de la seva pàgina. El seu contingut es reprodueix amb yt-dlp.
+    Description: Seguiu canals de Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion i media.ccc.de per veure'n les publicacions a la pestanya Plataformes de les vostres subscripcions. Cerqueu canals amb el cercador o afegiu-los amb l'adreça de la seva pàgina. El seu contingut es reprodueix amb yt-dlp.
     Platform Description: Seguiu canals de {platform} per veure'n les publicacions a la pestanya Plataformes de les vostres subscripcions. Cerqueu canals amb el cercador o afegiu-los amb l'adreça de la seva pàgina. El seu contingut es reprodueix amb yt-dlp.
     Add Channel: Afegeix un canal
     Search Or Paste Channel: Cerqueu o enganxeu l'adreça d'un canal
-    Invalid Channel: Introduïu l'adreça de la pàgina d'un canal de Twitch, SoundCloud, PeerTube, Rumble, Odysee o media.ccc.de.
+    Invalid Channel: Introduïu l'adreça de la pàgina d'un canal de Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion o media.ccc.de.
     Channel Not Found: No hi ha cap canal en aquesta adreça.
     Channel Already Followed: Ja seguiu aquest canal.
     Channel Could Not Be Loaded: No s'ha pogut carregar el canal.
@@ -372,7 +403,7 @@ User Playlists:
   Removal threshold: "Llindar d'eliminació"
   Removal threshold Tooltip: "Els vídeos s'eliminen després d'arribar al percentatge seleccionat i quan no els queden més de 2 minuts. Amb el 0%, s'eliminen en començar la reproducció. Amb el 100%, s'eliminen quan acaba."
   Repair Playlists: Repara les llistes
-  Repair Description: Restaura les dades que falten dels vídeos després d’importar un ZIP de YouTube Takeout. L’ordre dels vídeos a les llistes de reproducció es manté.
+  Repair Description: Restaura les dades que falten dels vídeos després d’importar llistes de reproducció. L’ordre dels vídeos a les llistes de reproducció es manté.
   Remove Unavailable Videos: "Suprimeix els vídeos no disponibles"
   Remove Unavailable Videos Confirmation: "Vols suprimir els vídeos no disponibles? Trobats: {count}. No s'han pogut comprovar: {uncertain}. Els vídeos no comprovats es mantindran."
   Add Missing Videos: "Afegeix els vídeos que falten de la llista de reproducció original"
@@ -617,6 +648,7 @@ Settings:
     All Settings: Tota la configuració
     Profile Selector Hint: També podeu fer clic dret a la icona del perfil per canviar de perfil
     Profile Selector Touch Hint: També podeu mantenir premuda la icona del perfil per canviar de perfil
+    Profile Selector Remote Hint: També podeu mantenir premuda la icona del perfil per canviar de perfil
   Categories:
     General Description: Idioma, inici, pestanyes i traducció
     Appearance: Aparança
@@ -625,7 +657,7 @@ Settings:
     Layout: Disposició
     Playback Description: Valors predeterminats del reproductor, subtítols i configuració per canal
     Subscriptions Description: Actualització dels canals, notificacions de vídeos nous i canals RSS
-    Downloads Description: Carpeta de baixades, plantilles i baixades automàtiques
+    Downloads Description: Carpeta de baixades, plantilles, baixades automàtiques i miniatures
     Focus: Concentració
     Focus Description: Contingut amagat, límits de visualització, recordatoris i control parental
     Add-ons: Complements
@@ -820,6 +852,14 @@ Settings:
       Tooltip: Carrega els comentaris en obrir la pàgina i carrega’n més mentre et desplaces.
     Haptic Feedback: Resposta hàptica
     Ignore System Haptics Setting: Ignora la configuració hàptica del sistema
+    Sections:
+      Startup and Tabs: Inici i pestanyes
+      Language and Region: Llengua i regió
+      System: Sistema
+      Browsing: Navegació
+    Content Language:
+      Content Language: Idioma del contingut
+      App Language: Idioma de l'aplicació
   Context Menu Search Settings:
     Context Menu Search Settings: Cerca al menú contextual
     Description: Trieu quins motors de cerca apareixen en fer clic dret al text seleccionat. Les cerques s'obren al navegador predeterminat.
@@ -1250,6 +1290,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Mostra la marca de temps ajustada a la velocitat de reproducció
     Use YouTube-style Shorts: Utilitza vídeos curts a l'estil de YouTube
     Loop Shorts: Reprodueix els vídeos curts en bucle
+    Autoplay Next Short: Reprodueix automàticament el següent vídeo curt
     Autoplay Interruption Timer: Temporitzador d'interrupció de la reproducció automàtica
     Remember Volume: Recorda el volum
     Skip Silence: Omet els silencis
@@ -1411,6 +1452,8 @@ Settings:
     Automatic Downloads No Channels: Subscriviu-vos a un canal abans de configurar les baixades automàtiques.
     No Matching Automatic Download Channels: Cap canal coincideix amb la cerca.
     Automatic Downloads Livestreams: Emissions en directe
+    Automatic Downloads Save Thumbnails: Desa les miniatures
+    No Media Download: No baixis el contingut multimèdia
     Minimum Duration Seconds: Durada mínima (segons)
     Maximum Duration Seconds: Durada màxima (segons)
     Minimum File Size MB: Mida mínima del fitxer (MB)
@@ -1424,6 +1467,18 @@ Settings:
       Download Automatically Only: Baixa automàticament només
       On Unmetered Networks: En xarxes sense límit de dades
       While Charging: Mentre es carrega
+  Thumbnail Saving:
+    Thumbnail Saving: Miniatures
+    Enable: Activa el desament de miniatures
+    Folder: Carpeta de miniatures
+    Folder Placeholder: Es demana en el primer desament
+    Ask Where To Save Description: Aquest dispositiu pregunta on desar cada miniatura.
+    File Name Label: Patró del nom de fitxer
+    File Name Tooltip: Podeu utilitzar les variables següents. %c Nom del canal. %v Títol del vídeo. %i ID del vídeo. %Y Any de 4 dígits. %M Mes de 2 dígits. %D Dia de 2 dígits. %H Hora de 2 dígits. %N Minut de 2 dígits. %S Segon de 2 dígits. La data és quan es va publicar el vídeo o, si no se sap, quan es va desar la miniatura.
+    Automatic Saving Description: Per desar automàticament les miniatures dels vídeos nous, activeu «Desa les miniatures» per als seus canals a «Gestiona les baixades automàtiques». El desament automàtic necessita una carpeta de miniatures.
+    Example:
+      Title: Títol del vídeo
+      Channel: Nom del canal
   External Software Settings:
     Create YouTube session: "Crea una sessió de YouTube"
     YouTube session hint: "Inicia la sessió si cal i desa-la. Tria a la configuració si vols utilitzar-la per a baixades, reproducció o subtítols."
@@ -1591,6 +1646,7 @@ Settings:
     History Data: Historials desats
     Video Metadata Description: Desa títols, miniatures i descripcions anteriors dels vídeos admesos. Les revisions antigues no es poden tornar a crear després de suprimir-les.
     Video Metadata Effect: Les revisions de metadades desades se suprimiran permanentment. Les dades actuals dels vídeos encara es podran tornar a obtenir.
+    Removed Videos Effect: "També se suprimiran els vídeos eliminats trobats a les teves subscripcions, inclosos els que has conservat."
     Watch History: Historial i estadístiques de reproducció
     Watch History Description: L'historial de reproducció registra els vídeos vistos i el progrés. Les estadístiques de reproducció desen els totals diaris. La conservació només s'aplica a l'historial.
     Clear Watch Statistics: Neteja les estadístiques de reproducció
@@ -1642,6 +1698,11 @@ Settings:
       Enable Twitch Page: Activa la pàgina de Twitch
       Notify When Live: Notifica quan els canals de Twitch seguits comencin una emissió en directe
       Auto Refresh Interval: Interval d'actualització automàtica d'altres plataformes
+    Track Removed Videos: Segueix els vídeos retirats
+    Notify About Removed Videos: Notifica els vídeos retirats
+    Keep Removed Videos For: Conserva els vídeos retirats durant
+    Show Removed Videos: Mostra els vídeos retirats
+    Check Older Videos: Comprova els vídeos més antics
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Oculta els vídeos vistos a la cerca i les recomanacions"
     Hide Full Screen Video Title: Amaga el títol del vídeo a finestra completa o pantalla completa
@@ -1677,6 +1738,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "Atura la reproducció automàtica a l'hora d'anar a dormir i després del límit diari"
     Hide Popularity Graph: "Amaga el gràfic de popularitat"
     AI Video Summaries: Resums de vídeos amb IA
+    Video Card AI Summaries:
+      Video Card AI Summaries: "Resums amb IA a les targetes dels vídeos"
+      Context Menu: "Menú contextual"
+      Hover: "En passar el cursor per sobre"
     Hide: Amaga
     Collapsed: Replegats
     Expanded: Desplegats
@@ -1699,6 +1764,8 @@ Settings:
       Watch Page: Pàgina de reproducció
       General: General
       Visible While Paused: Visible durant la pausa a finestra completa o pantalla completa
+      Subscriptions and Channels: Subscripcions i canals
+      Blocked Content: Contingut bloquejat
     Hide Channel Avatars: Oculta els avatars dels canals
     Shorten View Counts: Abreuja els recomptes de visualitzacions, de comentaris i de m'agrades dels comentaris
     Hide Live Chat Replay: Oculta la repetició del xat en directe
@@ -1741,9 +1808,43 @@ Settings:
     Paused Interface Hide Delay: Retard per ocultar la interfície en pausa
     Add: Afegeix
     Remove: Elimina
+    Rows:
+      Video Lists: Llistes de vídeos
+      Video Lists Description: Canals, resultats de cerca, pàgines de canals i A continuació
+      App Interface: Interfície de l'aplicació
+      Engagement: Interacció
+      Comments and Chat: Comentaris i xat
+      Recommendations: Recomanacions
+      Player Extras: Extres del reproductor
+    Chips:
+      Channel Avatars: Avatars dels canals
+      Subscriber Counts: Nombre de subscriptors
+      Live Streams: Emissions en directe
+      Upcoming Premieres: Properes estrenes
+      Playlist Stats: Estadístiques de la llista de reproducció
+      Recommendation Details: Motius de les recomanacions
+      Sharing Actions: Accions per compartir
+      Watched in Subscriptions: Vídeos vistos a les subscripcions
+      Watched in Search and Recommendations: Vídeos vistos a la cerca i les recomanacions
+      Startup Splash: Pantalla d’inici
+      Header Sync Indicator: Indicador de sincronització de la capçalera
+      Featured Channels: Canals destacats
+      Likes and Dislikes: M'agrada i No m'agrada
+      Comment Likes: M'agrada dels comentaris
+      Popularity Graph: Gràfic de popularitat
+      Repeat Stats: Estadístiques de repetició
+      Profile Pictures in Comments: Imatges de perfil als comentaris
+      Live Chat: Xat en directe
+      Live Chat Replay: Repetició del xat en directe
+      End-Screen Recommendations: Recomanacions de la pantalla final
+      End-Screen Annotations: Anotacions de la pantalla final
+      Paid Promotion Badge: Insígnia de promoció de pagament
+      A-B Repeat: Repetició A-B
+      Full Screen Video Title: Títol del vídeo a finestra completa i pantalla completa
   Data Settings:
     Backup separate profile data: "Aquesta còpia de seguretat també conté les dades de {count} perfil separat, que es restaura en aquest perfil. | Aquesta còpia de seguretat també conté les dades de {count} de perfils separats, que es restauren en aquests perfils. | Aquesta còpia de seguretat també conté les dades de {count} perfils separats, que es restauren en aquests perfils."
     Subscription cache file: "Aquest fitxer només desa a la memòria cau els vídeos de les teves subscripcions, no els canals. Tria profiles.db o una exportació de subscripcions."
+    Not a NewPipe backup: "Aquest fitxer ZIP no és una còpia de seguretat de NewPipe."
     Settings could not be imported: "No s'ha pogut importar la configuració"
     Some settings could not be imported: "No s'ha pogut importar tota la configuració (han fallat {failed} de {total})"
     Scheduled backups: "Còpies de seguretat programades"
@@ -1807,10 +1908,10 @@ Settings:
     Setting object has insufficient data, skipping item: L'objecte de configuració no té prou dades; s'omet l'element
     Unknown setting key: 'Clau de configuració desconeguda: {key}'
     Non-transferable setting key: 'Clau de configuració no transferible: {key}'
-    Import subscriptions formats: 'Formats admesos: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), còpia de seguretat de LibreTube o exportació de FreeTube (.json)'
-    Import history formats: 'Formats admesos: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), còpia de seguretat de LibreTube (.json)'
-    Import playlists formats: 'Formats admesos: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Formats admesos: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Formats admesos: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), còpia de seguretat de NewPipe (.zip), còpia de seguretat de LibreTube o exportació de FreeTube (.json)'
+    Import history formats: 'Formats admesos: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), còpia de seguretat de LibreTube (.json), Invidious (.json), còpia de seguretat de NewPipe (.zip)'
+    Import playlists formats: 'Formats admesos: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), còpia de seguretat de NewPipe (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Formats admesos: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), còpia de seguretat de NewPipe (.zip), còpia de seguretat de LibreTube (.json)'
     Channel playback speeds: "Velocitats de reproducció dels canals"
     Import channel playback speeds: "Importa les velocitats de reproducció dels canals"
     Channel playback speeds file: "Fitxer de velocitats de reproducció dels canals"
@@ -2130,6 +2231,7 @@ Tutorial:
     Title: Configuració i perfils
     Description: El menú del perfil conté la configuració ràpida, les descàrregues i la resta de la configuració. Feu-hi clic dret per canviar de perfil.
     Touch Description: El menú del perfil conté la configuració ràpida, les descàrregues i la resta de la configuració. Manteniu-lo premut per canviar de perfil.
+    Remote Description: El menú del perfil conté la configuració ràpida, les descàrregues i la resta de la configuració. Manteniu-lo premut per canviar de perfil.
 About:
   Project: Projecte
   Community: Comunitat
@@ -2264,6 +2366,7 @@ Channel:
     Shows: Programes
     This channel does not currently have any shows: Aquest canal no té cap programa ara mateix
   Show refresh errors: "Mostra els errors d'actualització"
+  Track removed videos: Segueix els vídeos retirats
 Video:
   Play in Background: "Reprodueix en segon pla"
   Info panel source: 'Font: {source}'
@@ -2272,6 +2375,9 @@ Video:
   Mark As Fully Watched: Marca com a vist completament
   AI-generated video summary: "Resum del vídeo generat per IA"
   Quality and accuracy may vary: "La qualitat i la precisió poden variar"
+  Show AI Summary: "Mostra el resum amb IA"
+  No AI summary: "YouTube no té cap resum amb IA per a aquest vídeo"
+  Failed to load AI summary: "No s'ha pogut carregar el resum amb IA"
   Includes paid promotion: Inclou promoció de pagament
   Age Restricted Badge: Restricció d'edat
   Music Video Badge: Videoclip musical
@@ -2710,6 +2816,7 @@ Video:
   How this was made: Com s’ha fet
   Save Queue to Playlist: "Desa la cua en una llista de reproducció"
   Live Chat is currently not supported with the Yattee server. A direct connection to YouTube is required.: El xat en directe no està actualment suportat pel servidor Yattee. Es requereix una connexió directa a YouTube.
+  Save Thumbnail: Desa la miniatura
 Playlist:
   Playlist Already Preloaded: "Tots els vídeos de la llista ja estan precarregats"
   Playlist Preload Progress: "S'estan precarregant vídeos: {completed} de {requested}"
@@ -2727,6 +2834,7 @@ Playlist:
     VideoDurationAscending: Durada (més curta)
     VideoDurationDescending: Durada (més llarga)
     Custom: Personalitzat
+    Default: Per defecte
   Preload Playlist: "Precarrega tots els vídeos"
   Preload Playlist Warning Title: "Voleu precarregar tots els vídeos?"
   Preload Playlist Warning: "La precàrrega sol·licita a YouTube cada vídeo d'aquesta llista de reproducció. Enviar moltes sol·licituds en poc temps pot fer que YouTube bloquegi temporalment la vostra adreça IP. Voleu continuar?"
@@ -2843,6 +2951,7 @@ Context Menu:
   Selection Too Long: La selecció és massa llarga per cercar-la (> {count} caràcters)
   Background Tab: Pestanya en segon pla
   Open in an Incognito Tab: Obre en una pestanya d’incògnit
+  Copy Links: "Copia els enllaços"
 Tab Organizer:
   Tab History: "Historial de la pestanya"
   Current Page: "Pàgina actual"
@@ -2899,6 +3008,7 @@ Tab Organizer:
   Close Tab: Tanca {title}
   No Open Results: Cap pestanya oberta coincideix amb la cerca.
   Recently Closed: Tancades recentment
+  Recently Closed Hint: "Mantén premut per veure totes les pestanyes tancades recentment"
   Clear: Neteja
   No Closed Results: Cap pestanya tancada recentment coincideix amb la cerca.
   Drag Tab: Arrossegueu per moure-la a un grup
@@ -3036,6 +3146,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: Retransmet els fluxos de vídeo i àudio a través del servidor. Deixeu-ho activat tret que el servidor comparteixi la vostra connexió a Internet, perquè YouTube només serveix els fluxos a l'adreça que els ha sol·licitat. Les miniatures sempre es carreguen directament de YouTube.
     Notifications: Trieu com us avisa OpenTubeX dels directes, els vídeos nous i les baixades automàtiques. Amb Sistema i a l’aplicació, les notificacions apareixen dins d’OpenTubeX mentre l’utilitzeu i com a notificacions del sistema en cas contrari, i la campana les conserva. Desactivades també amaga les opcions de notificació.
     Ignore System Haptics Setting: Vibra en mantenir premut i amb gestos fins i tot quan la resposta tàctil està desactivada a la configuració d’Android.
+    Content Language: L'idioma al qual YouTube tradueix els títols i les descripcions dels vídeos, si en tenen traducció, i que fa servir per a les dates i els recomptes. Només s'aplica a l'API local.
   Proxy Settings:
     IP Block Recovery Script Path: Camí de l'script que s'executa quan es detecta un bloqueig d'IP. L'OpenTubeX espera que acabi i després torna a carregar el vídeo. Si l'alternativa està activada, només s'executa quan també falla.
   Player Settings:
@@ -3056,6 +3167,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Si s'activa i la velocitat de reproducció és diferent d'1x, el reproductor mostra entre parèntesis les marques de temps ajustades a la velocitat després de les normals.
     Use YouTube-style Shorts: Mostra els vídeos curts en una quadrícula vertical a les pàgines de subscripcions i canals i utilitza el reproductor de vídeos curts a l'estil de YouTube.
     Loop Shorts: Si s'activa, els vídeos curts es reinicien automàticament. Si es desactiva, s'aturen al final i mostren un botó per tornar-los a reproduir.
+    Autoplay Next Short: Quan està activat, el següent vídeo curt del feed es reprodueix quan n'acaba un. L'últim vídeo curt, i un vídeo curt amb els comentaris o un altre panell obert, segueixen l'opció Reprodueix els vídeos curts en bucle.
     Enable Video Zoom: Mostra el control de zoom al menú de configuració del reproductor i n'activa les dreceres de teclat i els controls de panoràmica.
     Enable Seek History: Recorda des d'on has saltat en cada vídeo fins que es tanca l'aplicació. Mostra la llista de l'historial de salts al menú de configuració del reproductor i activa les seves dreceres de teclat.
     Voice-over Translation: Envia l'ID, la durada i la llengua seleccionada del vídeo al servei no oficial de traducció de veu en off de Yandex quan sol·liciteu una traducció. Està desactivat de manera predeterminada.
@@ -3133,6 +3245,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Amb quina freqüència OpenTubeX actualitza automàticament els canals que seguiu en altres plataformes mentre l'aplicació és oberta.
     Enable Twitch Page: Permet obrir la pàgina de Twitch des de la navegació i la paleta d'ordres. Hi podeu explorar categories populars i canals en directe i cercar a Twitch.
     Twitch Notify When Live: Et notifica quan un dels canals de Twitch que segueixes comença a emetre. OpenTubeX ho comprova cada pocs minuts mentre és obert, i també mentre és tancat si llavors actualitza les subscripcions.
+    Track Removed Videos: Quan un vídeo desapareix de les darreres pujades d'un canal al qual estàs subscrit, l'OpenTubeX el comprova dues vegades i el mostra a Vídeos retirats si s'ha suprimit, s'ha fet privat, s'ha ocultat o ja no està disponible. Només pot detectar vídeos que abans apareixien a les subscripcions, i comprova els més antics de tant en tant. Pots desactivar-ho per a un canal a la seva configuració de subscripció. Requereix l'historial de metadades, que s'activa juntament amb aquesta opció. L'historial conserva els seus títols i miniatures, i esborrar-lo també esborra els vídeos retirats.
+    Check Older Videos: Amb quina freqüència l'OpenTubeX comprova alguns dels vídeos que ja no són entre les darreres pujades dels canals seguits, i el total de visualitzacions d'alguns canals. Quan les visualitzacions d'un canal baixen, els seus vídeos es comproven abans, però només la comprovació de cada vídeo decideix si s'ha retirat.
   Theme Settings:
     Toggle Playback With Tab Icon: En fer clic a la icona d’una pestanya amb un vídeo en reproducció o en pausa, es posa en pausa o es reprèn sense canviar a aquesta pestanya.
     Only Show Important Notifications: Amaga les notificacions de l'aplicació que només confirmen una acció o informen d'un estat, incloses les que ofereixen Desfés. Els errors, els avisos, els recordatoris que heu configurat i les notificacions que demanen una decisió, com ara les sol·licituds d'actualització, continuen apareixent. El progrés de les operacions en segon pla, com ara l'actualització de les subscripcions, es mostra a la barra de progrés global en lloc d'una notificació. Les notificacions del sistema no es veuen afectades.
@@ -3179,6 +3293,10 @@ External link opening has been disabled in Settings → Privacy: L'obertura d'en
 Screenshot Success: S'ha desat la captura de pantalla
 Screenshot Clipboard Success: S'ha desat la captura de pantalla al porta-retalls
 Screenshot Error: Ha fallat la captura de pantalla. {error}
+Thumbnail Saved: S'ha desat la miniatura
+Thumbnail Save Failed: No s'ha pogut desar la miniatura. {error}
+Thumbnail File Not Found: No s'ha pogut trobar la miniatura desada.
+Automatic Thumbnail Save Failed: No s'ha pogut desar la miniatura de «{title}»
 Screenshot Clipboard Error: No s'ha pogut copiar la captura de pantalla al porta-retalls
 Channel Hidden: 'S''ha afegit {channel} al filtre de canals'
 Channel Unhidden: 'S''ha suprimit {channel} del filtre de canals'
@@ -3224,13 +3342,13 @@ KeyboardShortcutPrompt:
   Reassign: Torna a assignar
   Sections:
     Video:
-      Playback: "Vídeo:\_Reproducció"
-      General: "Vídeo:\_General"
+      Playback: "Vídeo: Reproducció"
+      General: "Vídeo: General"
     App:
-      General: "Aplicació:\_General"
-      Tabs: "Aplicació:\_Pestanyes"
-      Search and Page: "Aplicació:\_Cerca i pàgina"
-      Window and View: "Aplicació:\_Finestra i vista"
+      General: "Aplicació: General"
+      Tabs: "Aplicació: Pestanyes"
+      Search and Page: "Aplicació: Cerca i pàgina"
+      Window and View: "Aplicació: Finestra i vista"
   Show Keyboard Shortcuts: Mostra les dreceres de teclat
   History Backward: Torna una pàgina enrere
   History Forward: Avança una pàgina
@@ -3322,9 +3440,9 @@ CommandPalette:
     One Tab: Obriu primer una altra pestanya
     Active Tab: Aquesta és la pestanya activa
     Active Profile: Aquest és el perfil actiu
-    Download Finished: Aquesta baixada ja no s'està executant
     Video: Obriu primer un vídeo
 Downloads:
+  Unsupported yt-dlp Option: 'Aquesta opció de yt-dlp no està permesa: {option}'
   Customize Download: 'Personalitza…'
   Download Started: 'S’ha començat a baixar «{title}»'
   Already Downloading: '«{title}» ja s’està baixant'
@@ -3356,6 +3474,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Neteja les fallides, cancel·lades, omeses i absents
   Clear From List: Treu de la llista
   Show in Folder: Mostra a la carpeta
+  Share: Comparteix
+  Open With: Obre amb…
   Play Download: Reprodueix la baixada
   Retry Download: Torna a provar la baixada
   Pause Download: Posa la baixada en pausa
@@ -3610,6 +3730,9 @@ Subscription Groups:
   Delete Failed: No s'ha pogut suprimir el grup.
   Group Icon: Icona del grup
   No Icon: Sense icona
+  Show Channels in All: Mostra els canals a Tots
+  Show Channels in All Description: Si està desactivat, els canals que només són en aquest grup s'oculten del canal de subscripcions Tots.
+  All Hidden From All: Tots els canals del perfil actual estan ocults del canal Tots.
 Yattee Server:
   API Error (Click to copy): S'ha produït un error en el servidor Yattee (feu clic per copiar-lo)
   Unsupported page: Aquesta pàgina no està disponible amb el servidor Yattee. Activeu «{fallbackSetting}» per carregar-la amb l'API local.
@@ -3621,6 +3744,7 @@ Yattee Server:
     Not configured: Introduïu l'URL del vostre servidor Yattee a Configuració → Avançat.
     HTTPS required: Android només pot reproduir vídeos de servidors Yattee que utilitzin HTTPS.
     Streams unavailable: No s'han pogut carregar els fluxos d'aquest vídeo des del servidor Yattee. Feu servir «Prova la connexió» a Configuració → Avançat per comprovar el servidor.
+    Unreachable: No s’ha pogut accedir al servidor Yattee ({instance}). Comproveu l’URL i si el servidor s’està executant a Configuració → Avançat.
 Yattee Fallback Warning: Aquesta sol·licitud omet el servidor Yattee que heu configurat i es connecta directament a YouTube, exposant la vostra adreça IP.
 Update With Package Manager: 'Actualitza amb {packageManager}:'
 Update Command Copied: 'S''ha copiat l''ordre d''actualització'
@@ -3731,3 +3855,33 @@ Incognito Tab: Pestanya d’incògnit
 Text Translation:
   Translating, please wait: S'està traduint; espereu
   Translation failed: Ha fallat la traducció
+Invidious:
+  Errors:
+    Not configured: No hi ha cap instància d’Invidious configurada. Seleccioneu-ne una a Configuració → Avançat.
+    Unreachable: No s’ha pogut accedir a la instància d’Invidious ({instance}). Pot estar fora de servei o bloquejar la vostra connexió. Proveu una altra instància a Configuració → Avançat.
+    Unreachable Web: No s’ha pogut accedir a la instància d’Invidious ({instance}). Pot estar fora de servei, bloquejar la vostra connexió (com ara una VPN) o no tenir capçaleres CORS. Proveu una altra instància a Configuració → Avançat.
+    Server error: La instància d’Invidious ({instance}) ha retornat un error (HTTP {status}).
+Removed Videos:
+  Removed Videos: Vídeos retirats
+  Description: Vídeos que han desaparegut de les darreres pujades de les teves subscripcions, amb el que l'OpenTubeX ha trobat en comprovar-los. Els vídeos que conservis es mantenen després del període de conservació.
+  Tracking Off: El seguiment de vídeos retirats està desactivat.
+  Open Settings: Obre la configuració
+  Empty: Encara no s'ha trobat cap vídeo retirat
+  Empty Filter Message: Cap vídeo retirat coincideix amb aquests filtres.
+  Status Filter: Estat
+  All Statuses: Tots els estats
+  Detected Filter: Detectat
+  Detected: Detectat {date}
+  Last Seen: Vist per darrera vegada {date}
+  Keep: Conserva
+  Statuses:
+    Deleted: Suprimit
+    Private: Privat
+    Unlisted: Ocult
+    Unavailable: Ja no està disponible
+    Unverified: No s'ha pogut verificar
+  Notifications:
+    Deleted: "{channel} ha suprimit un vídeo"
+    Private: "{channel} ha fet privat un vídeo"
+    Unlisted: "{channel} ha ocultat un vídeo"
+    Unavailable: Un vídeo de {channel} ja no està disponible

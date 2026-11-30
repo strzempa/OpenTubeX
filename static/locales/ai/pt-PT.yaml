@@ -64,8 +64,34 @@ Stats:
   Week by week: Semana a semana
   Last 14 days: Últimos 14 dias
   Last 8 weeks: Últimas 8 semanas
-  Daily chart aria: Tempo de visualização diário nos últimos 14 dias
   Weekly chart aria: Tempo de visualização semanal nas últimas 8 semanas
+  Period: Período
+  Last 7 days: Últimos 7 dias
+  Last 30 days: Últimos 30 dias
+  Last 90 days: Últimos 90 dias
+  Last 12 months: Últimos 12 meses
+  All time: Desde sempre
+  Month by month: Mês a mês
+  Week of: 'Semana de {date}'
+  Period chart aria: 'Gráfico do tempo de visualização: {period}'
+  Unknown channel: Canal desconhecido
+  Breakdown: Canais e grupos
+  In total: '{duration} no total'
+  Channels: Canais
+  Groups: Grupos
+  Sort by: Ordenar por
+  Watch time: Tempo de visualização
+  Videos: Vídeos
+  Completion rate: Taxa de conclusão
+  Video count: '{count} vídeo | {count} de vídeos | {count} vídeos'
+  Channel count: '{count} canal | {count} de canais | {count} canais'
+  Completed share: '{percent} concluídos'
+  Average per video: '{duration} por vídeo'
+  No channel data: Ainda não há tempo de visualização com um canal conhecido neste período. Os canais são registados para os vídeos que vir a partir de agora.
+  Show all: 'Mostrar tudo ({count})'
+  Show fewer: Mostrar menos
+  Group totals overlap: Os canais podem pertencer a vários grupos, por isso a soma dos totais dos grupos pode ultrapassar o tempo total de visualização.
+  Unattributed time: 'Sem canal conhecido: {duration}, como o tempo visto antes de os canais serem registados.'
   No data: O tempo de visualização aparecerá aqui à medida que vê vídeos.
   Estimate note: O tempo de visualização anterior a esta atualização é estimado a partir do progresso de reprodução guardado.
   Adjust imported watch time: Ajustar tempo de visualização importado
@@ -104,6 +130,11 @@ Home Page:
   Familiar: "Familiar"
   Balanced: "Equilibrado"
   Explore: "Explorar"
+  Hide saved videos: Ocultar vídeos guardados
+  Hide saved off: Desativado
+  Hide saved favorites and Watch Later: Favoritos e Ver mais tarde
+  Hide saved all playlists: Todas as listas de reprodução
+  Hide saved videos description: Os vídeos guardados continuam a influenciar as suas recomendações.
   Related to: "Relacionado com {title}"
   More from: "Mais de {channel}"
   Matches interest: "Corresponde ao teu interesse em {topic}"
@@ -223,11 +254,11 @@ Subscriptions:
     Platform: Plataforma
     All Platforms: Todas as plataformas
     Followed Channels: Canais seguidos noutras plataformas
-    Description: Siga canais da Twitch, SoundCloud, PeerTube, Rumble, Odysee e media.ccc.de para ver as respetivas publicações no separador Plataformas das suas subscrições. Encontre canais através da pesquisa ou adicione-os pelo endereço da respetiva página. O conteúdo multimédia é reproduzido com o yt-dlp.
+    Description: Siga canais da Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion e media.ccc.de para ver as respetivas publicações no separador Plataformas das suas subscrições. Encontre canais através da pesquisa ou adicione-os pelo endereço da respetiva página. O conteúdo multimédia é reproduzido com o yt-dlp.
     Platform Description: Siga canais de {platform} para ver as respetivas publicações no separador Plataformas das suas subscrições. Encontre canais através da pesquisa ou adicione-os pelo endereço da respetiva página. O conteúdo multimédia é reproduzido com o yt-dlp.
     Add Channel: Adicionar canal
     Search Or Paste Channel: Pesquise ou cole o endereço de um canal
-    Invalid Channel: Introduza o endereço da página de um canal da Twitch, SoundCloud, PeerTube, Rumble, Odysee ou media.ccc.de.
+    Invalid Channel: Introduza o endereço da página de um canal da Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion ou media.ccc.de.
     Channel Not Found: Não existe nenhum canal neste endereço.
     Channel Already Followed: Já segue este canal.
     Channel Could Not Be Loaded: Não foi possível carregar o canal.
@@ -274,7 +305,7 @@ User Playlists:
   Removal threshold: "Limiar de remoção"
   Removal threshold Tooltip: "Os vídeos são removidos depois de atingirem a percentagem selecionada e quando faltarem, no máximo, 2 minutos. Com 0%, são removidos quando a reprodução começa. Com 100%, são removidos quando a reprodução termina."
   Repair Playlists: Reparar listas de reprodução
-  Repair Description: Restaure os detalhes dos vídeos em falta após importar um ZIP do YouTube Takeout. A ordem dos vídeos nas listas mantém-se.
+  Repair Description: Restaure os detalhes dos vídeos em falta após importar listas de reprodução. A ordem dos vídeos nas listas mantém-se.
   Remove Unavailable Videos: "Remover vídeos indisponíveis"
   Remove Unavailable Videos Confirmation: "Remover vídeos indisponíveis? Encontrados: {count}. Não foi possível verificar: {uncertain}. Os vídeos não verificados serão mantidos."
   Add Missing Videos: "Adicionar vídeos em falta a partir da lista de reprodução original"
@@ -441,6 +472,7 @@ Settings:
     All Settings: Todas as definições
     Profile Selector Hint: Também pode clicar com o botão direito no ícone de perfil para mudar de perfil
     Profile Selector Touch Hint: Também pode manter premido o ícone de perfil para mudar de perfil
+    Profile Selector Remote Hint: Também pode manter premido o ícone de perfil para mudar de perfil
   Categories:
     General Description: Idioma, arranque, separadores e tradução
     Appearance: Aspeto
@@ -449,7 +481,7 @@ Settings:
     Layout: Disposição
     Playback Description: Predefinições do leitor, legendas e definições por canal
     Subscriptions Description: Atualização dos feeds, notificações de novos vídeos e feeds RSS
-    Downloads Description: Pasta de transferências, modelos e transferências automáticas
+    Downloads Description: Pasta de transferências, modelos, transferências automáticas e miniaturas
     Focus: Foco
     Focus Description: Conteúdo oculto, limites de visualização, lembretes e controlo parental
     Add-ons: Extensões
@@ -637,6 +669,14 @@ Settings:
       Tooltip: Carrega os comentários ao abrir a página e carrega mais à medida que se desloca.
     Haptic Feedback: Feedback háptico
     Ignore System Haptics Setting: Ignorar a definição háptica do sistema
+    Sections:
+      Startup and Tabs: Arranque e separadores
+      Language and Region: Idioma e região
+      System: Sistema
+      Browsing: Navegação
+    Content Language:
+      Content Language: Idioma do conteúdo
+      App Language: Idioma da aplicação
   Context Menu Search Settings:
     Context Menu Search Settings: Pesquisa no menu de contexto
     Description: Escolha os motores de pesquisa apresentados ao clicar com o botão direito em texto selecionado. As pesquisas são abertas no navegador predefinido.
@@ -981,6 +1021,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Mostrar marca temporal ajustada à velocidade de reprodução
     Use YouTube-style Shorts: Usar Shorts ao estilo do YouTube
     Loop Shorts: Repetir Shorts
+    Autoplay Next Short: Reproduzir automaticamente o próximo Short
     Remember Volume: Memorizar volume
     Skip Silence: Saltar silêncio
     Show Skip Silence Toggle: Mostrar botão para saltar silêncio
@@ -1121,6 +1162,8 @@ Settings:
     Automatic Downloads No Channels: Subscreva um canal antes de configurar transferências automáticas.
     No Matching Automatic Download Channels: Nenhum canal corresponde à pesquisa.
     Automatic Downloads Livestreams: Transmissões em direto
+    Automatic Downloads Save Thumbnails: Guardar miniaturas
+    No Media Download: Não transferir multimédia
     Minimum Duration Seconds: Duração mínima (segundos)
     Maximum Duration Seconds: Duração máxima (segundos)
     Minimum File Size MB: Tamanho mínimo do ficheiro (MB)
@@ -1134,6 +1177,18 @@ Settings:
       Download Automatically Only: Transferir automaticamente apenas
       On Unmetered Networks: Em redes não limitadas
       While Charging: Durante o carregamento
+  Thumbnail Saving:
+    Thumbnail Saving: Miniaturas
+    Enable: Permitir guardar miniaturas
+    Folder: Pasta para as miniaturas
+    Folder Placeholder: Pergunta ao guardar pela primeira vez
+    Ask Where To Save Description: Este dispositivo pergunta onde guardar cada miniatura.
+    File Name Label: Padrão para nome de ficheiro
+    File Name Tooltip: 'Pode utilizar estas variáveis: %c nome do canal, %v título do vídeo, %i ID do vídeo, %Y ano com 4 dígitos, %M mês com 2 dígitos, %D dia com 2 dígitos, %H hora com 2 dígitos, %N minuto com 2 dígitos, %S segundos com 2 dígitos. A data é a da publicação do vídeo ou, se for desconhecida, a da gravação da miniatura.'
+    Automatic Saving Description: Para guardar automaticamente as miniaturas dos novos vídeos, ative «Guardar miniaturas» para os respetivos canais em «Gerir transferências automáticas». A gravação automática requer uma pasta para as miniaturas.
+    Example:
+      Title: Título do vídeo
+      Channel: Nome do canal
   External Software Settings:
     Create YouTube session: "Criar sessão do YouTube"
     YouTube session hint: "Inicie sessão se necessário e guarde-a. Escolha nas definições se pretende utilizá-la para transferências, reprodução ou legendas."
@@ -1287,6 +1342,7 @@ Settings:
     History Data: Históricos guardados
     Video Metadata Description: Guarda títulos, miniaturas e descrições anteriores dos vídeos suportados. Não é possível recriar versões antigas depois de as eliminar.
     Video Metadata Effect: As versões de metadados guardadas serão eliminadas permanentemente. Os detalhes atuais dos vídeos podem voltar a ser obtidos.
+    Removed Videos Effect: "Os vídeos removidos encontrados nas suas subscrições também serão eliminados, incluindo os que manteve."
     Watch History: Histórico e estatísticas de visualização
     Watch History Description: O histórico de reprodução regista os vídeos vistos e o progresso. As estatísticas de visualização guardam os totais diários. A retenção só se aplica ao histórico de reprodução.
     Clear Watch Statistics: Limpar estatísticas de visualização
@@ -1335,6 +1391,11 @@ Settings:
       Enable Twitch Page: Ativar a página da Twitch
       Notify When Live: Notificar quando os canais da Twitch seguidos entrarem em direto
       Auto Refresh Interval: Intervalo de atualização automática de outras plataformas
+    Track Removed Videos: Monitorizar vídeos removidos
+    Notify About Removed Videos: Notificar sobre vídeos removidos
+    Keep Removed Videos For: Manter vídeos removidos durante
+    Show Removed Videos: Mostrar vídeos removidos
+    Check Older Videos: Verificar vídeos mais antigos
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Ocultar vídeos visualizados na pesquisa e nas recomendações"
     Hide Full Screen Video Title: Ocultar título do vídeo em janela inteira ou ecrã inteiro
@@ -1370,6 +1431,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "Parar a reprodução automática à hora de dormir e após o limite diário"
     Hide Popularity Graph: "Ocultar gráfico de popularidade"
     AI Video Summaries: Resumos de vídeos por IA
+    Video Card AI Summaries:
+      Video Card AI Summaries: "Resumos por IA nos cartões de vídeo"
+      Context Menu: "Menu de contexto"
+      Hover: "Ao passar o cursor"
     Hide: Ocultar
     Collapsed: Recolhidos
     Expanded: Expandidos
@@ -1387,6 +1452,8 @@ Settings:
     Sections:
       Digital Wellbeing: "Bem-estar digital"
       Visible While Paused: Visível durante a pausa em janela inteira ou ecrã inteiro
+      Subscriptions and Channels: Subscrições e canais
+      Blocked Content: Conteúdo bloqueado
     Hide Channel Avatars: Ocultar avatares dos canais
     Shorten View Counts: Abreviar contagens de visualizações, de comentários e de gostos nos comentários
     Hide Live Chat Replay: Ocultar repetição do chat em direto
@@ -1401,9 +1468,43 @@ Settings:
     Add: Adicionar
     Remove: Remover
     Hide Channel Shows: Ocultar o separador “Programas” do canal
+    Rows:
+      Video Lists: Listas de vídeos
+      Video Lists Description: Feeds, resultados da pesquisa, páginas de canais e Próximo
+      App Interface: Interface da aplicação
+      Engagement: Interação
+      Comments and Chat: Comentários e chat
+      Recommendations: Recomendações
+      Player Extras: Extras do reprodutor
+    Chips:
+      Channel Avatars: Avatares dos canais
+      Subscriber Counts: Número de subscritores
+      Live Streams: Transmissões em direto
+      Upcoming Premieres: Próximas estreias
+      Playlist Stats: Estatísticas da lista de reprodução
+      Recommendation Details: Motivos das recomendações
+      Sharing Actions: Ações de partilha
+      Watched in Subscriptions: Vídeos visualizados nas subscrições
+      Watched in Search and Recommendations: Vídeos visualizados na pesquisa e nas recomendações
+      Startup Splash: Ecrã de arranque
+      Header Sync Indicator: Indicador de sincronização no cabeçalho
+      Featured Channels: Canais em destaque
+      Likes and Dislikes: '"Gostos" e "não gostos"'
+      Comment Likes: '"Gostos" em comentários'
+      Popularity Graph: Gráfico de popularidade
+      Repeat Stats: Estatísticas de repetição
+      Profile Pictures in Comments: Imagens de perfil nos comentários
+      Live Chat: Conversas em direto
+      Live Chat Replay: Repetição do chat em direto
+      End-Screen Recommendations: Recomendações do ecrã final
+      End-Screen Annotations: Anotações do ecrã final
+      Paid Promotion Badge: Emblema de promoção paga
+      A-B Repeat: Repetição A-B
+      Full Screen Video Title: Título do vídeo em janela inteira e ecrã inteiro
   Data Settings:
     Backup separate profile data: "Esta cópia de segurança também contém os dados de {count} perfil separado, que são restaurados nesse perfil. | Esta cópia de segurança também contém os dados de {count} de perfis separados, que são restaurados nesses perfis. | Esta cópia de segurança também contém os dados de {count} perfis separados, que são restaurados nesses perfis."
     Subscription cache file: "Este ficheiro só guarda em cache os vídeos das suas subscrições, não os canais. Escolha antes profiles.db ou uma exportação de subscrições."
+    Not a NewPipe backup: "Este ficheiro ZIP não é uma cópia de segurança do NewPipe."
     Settings could not be imported: "Não foi possível importar as definições"
     Some settings could not be imported: "Não foi possível importar todas as definições (falharam {failed} de {total})"
     Scheduled backups: "Cópias de segurança agendadas"
@@ -1458,10 +1559,10 @@ Settings:
     Setting object has insufficient data, skipping item: O objeto de definição não tem dados suficientes; o item será ignorado
     Unknown setting key: 'Chave de definição desconhecida: {key}'
     Non-transferable setting key: 'Chave de definição não transferível: {key}'
-    Import subscriptions formats: 'Formatos suportados: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), cópia de segurança do LibreTube ou exportação do FreeTube (.json)'
-    Import history formats: 'Formatos suportados: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), cópia de segurança do LibreTube (.json)'
-    Import playlists formats: 'Formatos suportados: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Formatos suportados: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Formatos suportados: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), cópia de segurança do NewPipe (.zip), cópia de segurança do LibreTube ou exportação do FreeTube (.json)'
+    Import history formats: 'Formatos suportados: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), cópia de segurança do LibreTube (.json), Invidious (.json), cópia de segurança do NewPipe (.zip)'
+    Import playlists formats: 'Formatos suportados: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), cópia de segurança do NewPipe (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Formatos suportados: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), cópia de segurança do NewPipe (.zip), cópia de segurança do LibreTube (.json)'
     Channel playback speeds: "Velocidades de reprodução dos canais"
     Import channel playback speeds: "Importar velocidades de reprodução dos canais"
     Channel playback speeds file: "Ficheiro de velocidades de reprodução dos canais"
@@ -1748,6 +1849,7 @@ Tutorial:
     Title: Definições e perfis
     Description: O menu do seu perfil reúne as definições rápidas, as transferências e todas as outras definições. Clique nele com o botão direito do rato para mudar de perfil.
     Touch Description: O menu do seu perfil reúne as definições rápidas, as transferências e todas as outras definições. Mantenha-o premido para mudar de perfil.
+    Remote Description: O menu do seu perfil reúne as definições rápidas, as transferências e todas as outras definições. Mantenha-o premido para mudar de perfil.
 About:
   Project: Projeto
   Community: Comunidade
@@ -1838,6 +1940,7 @@ Channel:
     Shows: Programas
     This channel does not currently have any shows: Este canal não tem atualmente nenhum programa
   Show refresh errors: "Mostrar erros de atualização"
+  Track removed videos: Monitorizar vídeos removidos
 Video:
   Play in Background: "Reproduzir em segundo plano"
   Info panel source: 'Fonte: {source}'
@@ -1846,6 +1949,9 @@ Video:
   Mark As Fully Watched: Marcar como visto na íntegra
   AI-generated video summary: "Resumo do vídeo gerado por IA"
   Quality and accuracy may vary: "A qualidade e a precisão podem variar"
+  Show AI Summary: "Mostrar resumo por IA"
+  No AI summary: "O YouTube não tem um resumo por IA para este vídeo"
+  Failed to load AI summary: "Falha ao carregar o resumo por IA"
   Includes paid promotion: Inclui promoção paga
   Age Restricted Badge: Restrição de idade
   Music Video Badge: Videoclipe
@@ -2215,6 +2321,7 @@ Video:
     Confirm Arguments Warning: "Alguns argumentos podem executar programas ou substituir ficheiros. Continue apenas se os adicionou."
     Run: "Executar"
     LaunchCanceledTemplate: "{externalPlayer} não foi aberto"
+  Save Thumbnail: Guardar miniatura
 Playlist:
   Playlist Already Preloaded: "Todos os vídeos da lista já estão pré-carregados"
   Playlist Preload Progress: "A pré-carregar vídeos: {completed} de {requested}"
@@ -2229,6 +2336,8 @@ Playlist:
   Unavailable videos are hidden: Os vídeos indisponíveis estão ocultos
   Add Playlist to Queue: "Adicionar lista de reprodução à fila"
   Playlist Added to Queue: "Lista de reprodução adicionada à fila"
+  Sort By:
+    Default: Predefinido
 Change Format:
   yt-dlp Error Template: "O yt-dlp não conseguiu fornecer os fluxos: {error}"
   Local Video File: Ficheiro de vídeo local
@@ -2328,6 +2437,7 @@ Context Menu:
   Selection Too Long: A seleção é demasiado longa para pesquisar (> {count} caracteres)
   Background Tab: Separador em segundo plano
   Open in an Incognito Tab: Abrir num separador de navegação anónima
+  Copy Links: "Copiar hiperligações"
 Tab Organizer:
   Tab History: "Histórico do separador"
   Current Page: "Página atual"
@@ -2384,6 +2494,7 @@ Tab Organizer:
   Close Tab: Fechar {title}
   No Open Results: Nenhum separador aberto corresponde a esta pesquisa.
   Recently Closed: Fechados recentemente
+  Recently Closed Hint: "Toque sem soltar para ver todos os separadores fechados recentemente"
   Clear: Limpar
   No Closed Results: Nenhum separador fechado recentemente corresponde a esta pesquisa.
   Drag Tab: Arraste para mover para um grupo
@@ -2487,6 +2598,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: Encaminha os fluxos de vídeo e áudio através do servidor. Mantenha esta opção ativada, a menos que o servidor partilhe a sua ligação à Internet, pois o YouTube só envia os fluxos para o endereço que os pediu. As miniaturas são sempre carregadas diretamente do YouTube.
     Notifications: Escolha como o OpenTubeX o avisa sobre transmissões em direto, novos carregamentos e transferências automáticas. Com Sistema e na aplicação, as notificações aparecem no OpenTubeX enquanto o utiliza e, caso contrário, como notificações do sistema, e o sino guarda-as. Desativadas também oculta as opções de notificação.
     Ignore System Haptics Setting: Vibrar ao manter premido e nos gestos, mesmo quando o feedback tátil está desativado nas definições do Android.
+    Content Language: O idioma para o qual o YouTube traduz os títulos e as descrições dos vídeos, se tiverem tradução, e que utiliza para datas e contagens. Aplica-se apenas à API local.
   Proxy Settings:
     IP Block Recovery Script Path: Caminho do ficheiro de script a executar quando é detetado um bloqueio de IP. O OpenTubeX aguarda que termine e depois recarrega o vídeo. Se o método alternativo estiver ativado, o script só é executado quando esse método também falha.
   Player Settings:
@@ -2503,6 +2615,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Quando esta opção está ativada e a velocidade de reprodução é diferente de 1x, o reprodutor mostra entre parênteses as marcas temporais ajustadas à velocidade de reprodução após as marcas temporais normais.
     Use YouTube-style Shorts: Mostra os Shorts numa grelha vertical nas páginas de subscrições e canais e utiliza o reprodutor de Shorts ao estilo do YouTube.
     Loop Shorts: Quando esta opção está ativada, os Shorts recomeçam automaticamente. Quando está desativada, param no fim e mostram um botão para os reproduzir novamente.
+    Autoplay Next Short: Quando ativado, o próximo Short do feed é reproduzido quando um termina. O último Short, e um Short com os comentários ou outro painel abertos, seguem em vez disso a opção Repetir Shorts.
     Enable Video Zoom: Mostra o controlo de ampliação no menu de definições do reprodutor e ativa os respetivos atalhos de teclado e controlos de deslocação.
     Enable Seek History: Memoriza de onde saltou em cada vídeo até a aplicação ser fechada. Mostra a lista do histórico de saltos no menu de definições do reprodutor e ativa os respetivos atalhos de teclado.
     Voice-over Translation: Quando solicita uma tradução, envia o ID e a duração do vídeo e o idioma selecionado para o serviço não oficial de tradução por voz da Yandex. Está desativado por predefinição.
@@ -2568,6 +2681,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Com que frequência o OpenTubeX atualiza automaticamente os canais que segue noutras plataformas enquanto a aplicação está aberta.
     Enable Twitch Page: Permite-lhe abrir a página da Twitch a partir da navegação e da paleta de comandos. Aí pode explorar categorias populares e canais em direto e pesquisar na Twitch.
     Twitch Notify When Live: Avisa-o quando um dos canais da Twitch que segue começa a transmitir. O OpenTubeX verifica a cada poucos minutos enquanto está aberto, e também enquanto está fechado se nessa altura atualizar as subscrições.
+    Track Removed Videos: Quando um vídeo desaparece dos carregamentos mais recentes de um canal subscrito, o OpenTubeX verifica-o duas vezes e lista-o em Vídeos removidos se tiver sido eliminado, tornado privado ou não listado, ou se já não estiver disponível. Só consegue detetar vídeos que os feeds apresentaram antes, e verifica os mais antigos de vez em quando. Pode desativá-lo para um canal nas definições de subscrição desse canal. Requer o histórico de metadados, que é ativado em conjunto. Este guarda os títulos e miniaturas desses vídeos, e limpá-lo também limpa os vídeos removidos.
+    Check Older Videos: Com que frequência o OpenTubeX verifica alguns dos vídeos que já não estão entre os carregamentos mais recentes dos canais monitorizados, e o total de visualizações de alguns canais. Quando as visualizações de um canal descem, os vídeos dele são verificados mais cedo, mas só a verificação de cada vídeo decide se foi removido.
   Theme Settings:
     Toggle Playback With Tab Icon: Clicar no ícone de um separador com um vídeo em reprodução ou em pausa coloca-o em pausa ou retoma-o sem mudar para esse separador.
     Only Show Important Notifications: Oculta as notificações da aplicação que apenas confirmam uma ação ou informam um estado, incluindo as que oferecem Desfazer. Erros, avisos, lembretes que configurou e notificações que pedem uma decisão, como os pedidos de atualização, continuam a aparecer. O progresso das operações em segundo plano, como a atualização das subscrições, é mostrado na barra de progresso global em vez de numa notificação. As notificações do sistema não são afetadas.
@@ -2605,9 +2720,9 @@ KeyboardShortcutPrompt:
   Reassign: Reatribuir
   Sections:
     App:
-      Tabs: "Aplicação:\_Separadores"
-      Search and Page: "Aplicação:\_Pesquisa e página"
-      Window and View: "Aplicação:\_Janela e vista"
+      Tabs: "Aplicação: Separadores"
+      Search and Page: "Aplicação: Pesquisa e página"
+      Window and View: "Aplicação: Janela e vista"
   New Tab: Criar um novo separador
   Close Tab: Fechar o separador atual
   Reload Tab: Recarregar o separador atual
@@ -2662,9 +2777,9 @@ CommandPalette:
     One Tab: Abra primeiro outro separador
     Active Tab: Este é o separador ativo
     Active Profile: Este é o perfil ativo
-    Download Finished: Esta descarga já não está em curso
     Video: Abra primeiro um vídeo
 Downloads:
+  Unsupported yt-dlp Option: 'Esta opção do yt-dlp não é permitida: {option}'
   Customize Download: 'Personalizar…'
   Download Started: 'Transferência de "{title}" iniciada'
   Already Downloading: '"{title}" já está a ser transferido'
@@ -2696,6 +2811,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Limpar falhadas, canceladas, ignoradas e em falta
   Clear From List: Remover da lista
   Show in Folder: Mostrar na pasta
+  Share: Partilhar
+  Open With: Abrir com…
   Play Download: Reproduzir descarga
   Retry Download: Tentar descarga novamente
   Pause Download: Pausar descarga
@@ -2957,6 +3074,9 @@ Subscription Groups:
   Delete Failed: Não foi possível eliminar o grupo.
   Group Icon: Ícone do grupo
   No Icon: Sem ícone
+  Show Channels in All: Mostrar canais em Todos
+  Show Channels in All Description: Quando desativado, os canais que pertencem apenas a este grupo ficam ocultos no feed de subscrições Todos.
+  All Hidden From All: Todos os canais do perfil atual estão ocultos no feed Todos.
 Yattee Server:
   API Error (Click to copy): Erro no servidor Yattee (clique para copiar)
   Unsupported page: Esta página não está disponível com o servidor Yattee. Ative «{fallbackSetting}» para a carregar com a API local.
@@ -2968,6 +3088,7 @@ Yattee Server:
     Not configured: Introduza o URL do seu servidor Yattee em Definições → Avançadas.
     HTTPS required: O Android só consegue reproduzir vídeos de servidores Yattee que utilizem HTTPS.
     Streams unavailable: Não foi possível carregar as transmissões deste vídeo a partir do servidor Yattee. Utilize «Testar ligação» em Definições → Avançadas para verificar o servidor.
+    Unreachable: Não foi possível aceder ao servidor Yattee ({instance}). Verifique o URL e se o servidor está em execução em Definições → Avançado.
 Yattee Fallback Warning: Este pedido ignora o servidor Yattee configurado e liga-se diretamente ao YouTube, expondo o seu endereço IP.
 Update With Package Manager: 'Atualizar com {packageManager}:'
 Update Command Copied: 'Comando de atualização copiado'
@@ -3078,3 +3199,37 @@ Incognito Tab: Separador de navegação anónima
 Text Translation:
   Translating, please wait: A traduzir. Aguarde
   Translation failed: Falha na tradução
+Invidious:
+  Errors:
+    Not configured: Nenhuma instância do Invidious está configurada. Selecione uma em Definições → Avançado.
+    Unreachable: Não foi possível aceder à instância do Invidious ({instance}). Pode estar em baixo ou a bloquear a sua ligação. Experimente outra instância em Definições → Avançado.
+    Unreachable Web: Não foi possível aceder à instância do Invidious ({instance}). Pode estar em baixo, a bloquear a sua ligação (como uma VPN) ou sem cabeçalhos CORS. Experimente outra instância em Definições → Avançado.
+    Server error: A instância do Invidious ({instance}) devolveu um erro (HTTP {status}).
+Thumbnail Saved: Miniatura guardada
+Thumbnail Save Failed: Não foi possível guardar a miniatura. {error}
+Thumbnail File Not Found: Não foi possível encontrar a miniatura guardada.
+Automatic Thumbnail Save Failed: Não foi possível guardar a miniatura de «{title}»
+Removed Videos:
+  Removed Videos: Vídeos removidos
+  Description: Vídeos que desapareceram dos carregamentos mais recentes das suas subscrições, com o que o OpenTubeX encontrou ao verificá-los. Os vídeos que mantiver permanecem após o período de retenção.
+  Tracking Off: A monitorização de vídeos removidos está desativada.
+  Open Settings: Abrir definições
+  Empty: Ainda não foram encontrados vídeos removidos
+  Empty Filter Message: Nenhum vídeo removido corresponde a estes filtros.
+  Status Filter: Estado
+  All Statuses: Todos os estados
+  Detected Filter: Detetado
+  Detected: Detetado a {date}
+  Last Seen: Visto pela última vez a {date}
+  Keep: Manter
+  Statuses:
+    Deleted: Eliminado
+    Private: Privado
+    Unlisted: Não listado
+    Unavailable: Já não está disponível
+    Unverified: Não foi possível verificar
+  Notifications:
+    Deleted: "{channel} eliminou um vídeo"
+    Private: "{channel} tornou um vídeo privado"
+    Unlisted: "{channel} tornou um vídeo não listado"
+    Unavailable: Um vídeo de {channel} já não está disponível

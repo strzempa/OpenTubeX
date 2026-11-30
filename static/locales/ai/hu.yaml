@@ -112,8 +112,34 @@ Stats:
   Week by week: Hetekre bontva
   Last 14 days: Az elmúlt 14 nap
   Last 8 weeks: Az elmúlt 8 hét
-  Daily chart aria: Napi nézési idő az elmúlt 14 napban
   Weekly chart aria: Heti nézési idő az elmúlt 8 hétben
+  Period: Időszak
+  Last 7 days: Az elmúlt 7 nap
+  Last 30 days: Az elmúlt 30 nap
+  Last 90 days: Az elmúlt 90 nap
+  Last 12 months: Az elmúlt 12 hónap
+  All time: Teljes időszak
+  Month by month: Hónapokra bontva
+  Week of: '{date} kezdetű hét'
+  Period chart aria: 'Nézési idő diagram: {period}'
+  Unknown channel: Ismeretlen csatorna
+  Breakdown: Csatornák és csoportok
+  In total: 'Összesen {duration}'
+  Channels: Csatornák
+  Groups: Csoportok
+  Sort by: Rendezés
+  Watch time: Nézési idő
+  Videos: Videók
+  Completion rate: Végignézési arány
+  Video count: '{count} videó | {count} videó'
+  Channel count: '{count} csatorna | {count} csatorna'
+  Completed share: '{percent} végignézve'
+  Average per video: '{duration} videónként'
+  No channel data: Ebben az időszakban még nincs ismert csatornához tartozó nézési idő. A csatornák a mostantól megnézett videóknál kerülnek rögzítésre.
+  Show all: 'Összes megjelenítése ({count})'
+  Show fewer: Kevesebb megjelenítése
+  Group totals overlap: Egy csatorna több csoportba is tartozhat, így a csoportok összesített ideje meghaladhatja a teljes nézési időt.
+  Unattributed time: 'Ismert csatorna nélkül: {duration}, például a csatornák rögzítése előtt megnézett idő.'
   No data: A videók megtekintése során itt jelenik meg a nézési idő.
   Estimate note: A frissítés előtti nézési idő becslése a mentett lejátszási állapoton alapul.
   Adjust imported watch time: Importált nézési idő módosítása
@@ -152,6 +178,11 @@ Home Page:
   Familiar: "Ismerős"
   Balanced: "Kiegyensúlyozott"
   Explore: "Felfedezés"
+  Hide saved videos: Mentett videók elrejtése
+  Hide saved off: Ki
+  Hide saved favorites and Watch Later: Kedvencek és Megnézendő
+  Hide saved all playlists: Összes lejátszási lista
+  Hide saved videos description: A mentett videók továbbra is alakítják az ajánlásaidat.
   Related to: "Kapcsolódik ehhez: {title}"
   More from: "További videók innen: {channel}"
   Matches interest: "Megfelel a(z) {topic} iránti érdeklődésednek"
@@ -269,11 +300,11 @@ Subscriptions:
     Platform: Platform
     All Platforms: Összes platform
     Followed Channels: Követett csatornák más platformokon
-    Description: Kövessen csatornákat a Twitch, SoundCloud, PeerTube, Rumble, Odysee és media.ccc.de platformon, hogy feltöltéseiket a feliratkozásai Platformok lapján lássa. Keressen csatornákat a keresővel, vagy adja hozzá őket az oldaluk címével. Médiatartalmaik a yt-dlp segítségével játszhatók le.
+    Description: Kövessen csatornákat a Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion és media.ccc.de platformon, hogy feltöltéseiket a feliratkozásai Platformok lapján lássa. Keressen csatornákat a keresővel, vagy adja hozzá őket az oldaluk címével. Médiatartalmaik a yt-dlp segítségével játszhatók le.
     Platform Description: Kövessen csatornákat a {platform} platformon, hogy feltöltéseiket a feliratkozásai Platformok lapján lássa. Keressen csatornákat a keresővel, vagy adja hozzá őket az oldaluk címével. Médiatartalmaik a yt-dlp segítségével játszhatók le.
     Add Channel: Csatorna hozzáadása
     Search Or Paste Channel: Keressen, vagy illesszen be egy csatornacímet
-    Invalid Channel: Adja meg egy Twitch-, SoundCloud-, PeerTube-, Rumble-, Odysee- vagy media.ccc.de-csatornaoldal címét.
+    Invalid Channel: Adja meg egy Twitch-, SoundCloud-, PeerTube-, Rumble-, Odysee-, Dailymotion- vagy media.ccc.de-csatornaoldal címét.
     Channel Not Found: Ezen a címen nincs csatorna.
     Channel Already Followed: Már követi ezt a csatornát.
     Channel Could Not Be Loaded: A csatornát nem sikerült betölteni.
@@ -315,7 +346,7 @@ User Playlists:
   Removal threshold: "Eltávolítási küszöb"
   Removal threshold Tooltip: "A videók eltávolításra kerülnek, ha elérik a kiválasztott százalékot, és legfeljebb 2 perc van hátra belőlük. 0%-nál a lejátszás kezdetekor, 100%-nál a lejátszás végén kerülnek eltávolításra."
   Repair Playlists: Lejátszási listák javítása
-  Repair Description: Állítsa vissza a hiányzó videóadatokat egy YouTube Takeout ZIP importálása után. A listák sorrendje nem változik.
+  Repair Description: Állítsa vissza a hiányzó videóadatokat lejátszási listák importálása után. A listák sorrendje nem változik.
   Remove Unavailable Videos: "Távolítsa el a nem elérhető videókat"
   Remove Unavailable Videos Confirmation: "Eltávolítja a nem elérhető videókat? Talált: {count}. Nem sikerült ellenőrizni: {uncertain}. A nem ellenőrzött videók megmaradnak."
   Add Missing Videos: "Hiányzó videók hozzáadása a forráslejátszási listából"
@@ -484,6 +515,7 @@ Settings:
     All Settings: Minden beállítás
     Profile Selector Hint: A profilok között a profilikonra jobb gombbal kattintva is válthat
     Profile Selector Touch Hint: A profilok között a profilikon hosszú megnyomásával is válthat
+    Profile Selector Remote Hint: A profilok között a profilikon nyomva tartásával is válthat
   Categories:
     General Description: Nyelv, indítás, lapok és fordítás
     Appearance: Megjelenés
@@ -492,7 +524,7 @@ Settings:
     Layout: Elrendezés
     Playback Description: Lejátszó alapértelmezései, feliratok és csatornánkénti beállítások
     Subscriptions Description: Hírfolyam-frissítés, értesítések új videókról és RSS-hírcsatornák
-    Downloads Description: Letöltési mappa, sablonok és automatikus letöltések
+    Downloads Description: Letöltési mappa, sablonok, automatikus letöltések és bélyegképek
     Focus: Fókusz
     Focus Description: Elrejtett tartalom, nézési korlátok, emlékeztetők és szülői felügyelet
     Add-ons: Kiegészítők
@@ -680,6 +712,14 @@ Settings:
       Tooltip: A hozzászólások betöltése az oldal megnyitásakor, görgetéskor pedig további hozzászólások betöltése.
     Haptic Feedback: Haptikus visszajelzés
     Ignore System Haptics Setting: Rendszer haptikus beállításának figyelmen kívül hagyása
+    Sections:
+      Startup and Tabs: Indítás és lapok
+      Language and Region: Nyelv és régió
+      System: Rendszer
+      Browsing: Böngészés
+    Content Language:
+      Content Language: Tartalom nyelve
+      App Language: Alkalmazás nyelve
   Context Menu Search Settings:
     Context Menu Search Settings: Keresés a helyi menüből
     Description: Válassza ki, mely keresőmotorok jelenjenek meg a kijelölt szövegre jobb gombbal kattintva. A keresések az alapértelmezett böngészőben nyílnak meg.
@@ -1018,6 +1058,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Lejátszási sebességhez igazított időbélyeg megjelenítése
     Use YouTube-style Shorts: YouTube-stílusú Shorts használata
     Loop Shorts: Shorts ismétlése
+    Autoplay Next Short: Következő Shorts automatikus lejátszása
     Remember Volume: Hangerő megjegyzése
     Skip Silence: Csend átugrása
     Show Skip Silence Toggle: Csendátugrás kapcsolójának megjelenítése
@@ -1158,6 +1199,8 @@ Settings:
     Automatic Downloads No Channels: Az automatikus letöltések beállítása előtt iratkozzon fel egy csatornára.
     No Matching Automatic Download Channels: Nincs a keresésnek megfelelő csatorna.
     Automatic Downloads Livestreams: Élő közvetítések
+    Automatic Downloads Save Thumbnails: Bélyegképek mentése
+    No Media Download: Nincs médialetöltés
     Minimum Duration Seconds: Legrövidebb időtartam (másodperc)
     Maximum Duration Seconds: Leghosszabb időtartam (másodperc)
     Minimum File Size MB: Legkisebb fájlméret (MB)
@@ -1171,6 +1214,18 @@ Settings:
       Download Automatically Only: Automatikus letöltés csak
       On Unmetered Networks: Nem forgalomkorlátos hálózaton
       While Charging: Töltés közben
+  Thumbnail Saving:
+    Thumbnail Saving: Bélyegképek
+    Enable: Bélyegképmentés engedélyezése
+    Folder: Bélyegképek mappája
+    Folder Placeholder: Az első mentéskor kérdezi
+    Ask Where To Save Description: Ez az eszköz minden bélyegképnél megkérdezi, hová mentse.
+    File Name Label: Fájlnév mintája
+    File Name Tooltip: Az alábbi változókat használhatja. %c csatornanév. %v videócím. %i videóazonosító. %Y 4-számjegyű év. %M 2-számjegyű hónap. %D 2-számjegyű nap. %H 2-számjegyű óra. %N 2-számjegyű perc. %S 2-számjegyű másodperc. A dátum a videó közzétételének időpontja, vagy ha ez nem ismert, a bélyegkép mentésének időpontja.
+    Automatic Saving Description: Az új feltöltések bélyegképeinek automatikus mentéséhez kapcsolja be a Bélyegképek mentése beállítást a csatornáiknál az Automatikus letöltések kezelése alatt. Az automatikus mentéshez bélyegképmappa szükséges.
+    Example:
+      Title: Videó címe
+      Channel: Csatorna neve
   External Software Settings:
     Create YouTube session: "YouTube-munkamenet létrehozása"
     YouTube session hint: "Szükség esetén jelentkezz be, majd mentsd a munkamenetet. A beállításokban válaszd ki, hogy letöltésekhez, lejátszáshoz vagy feliratokhoz használod-e."
@@ -1324,6 +1379,7 @@ Settings:
     History Data: Tárolt előzmények
     Video Metadata Description: A támogatott videók korábbi címeit, bélyegképeit és leírásait tárolja. A régi változatok törlés után nem állíthatók vissza.
     Video Metadata Effect: A mentett metaadat-változatok véglegesen törlődnek. A videó jelenlegi adatai később is újra lekérhetők.
+    Removed Videos Effect: "A feliratkozásaidban talált eltávolított videók is törlődnek, a megtartottakat is beleértve."
     Watch History: Megtekintési előzmények és statisztikák
     Watch History Description: A megtekintési előzmények rögzítik a megtekintett videókat és a lejátszási pozíciót. A megtekintési statisztikák a napi összesítéseket tárolják. A megőrzési idő csak a megtekintési előzményekre vonatkozik.
     Clear Watch Statistics: Megtekintési statisztikák törlése
@@ -1372,6 +1428,11 @@ Settings:
       Enable Twitch Page: Twitch-oldal engedélyezése
       Notify When Live: Értesítés, amikor a követett Twitch-csatornák élő adást indítanak
       Auto Refresh Interval: Más platformok automatikus frissítésének időköze
+    Track Removed Videos: Eltávolított videók követése
+    Notify About Removed Videos: Értesítés eltávolított videókról
+    Keep Removed Videos For: Eltávolított videók megőrzési ideje
+    Show Removed Videos: Eltávolított videók megjelenítése
+    Check Older Videos: Régebbi videók ellenőrzése
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Megtekintett videók elrejtése a keresésben és az ajánlásokban"
     Hide Full Screen Video Title: Videó címének elrejtése teljes ablakos vagy teljes képernyős módban
@@ -1407,6 +1468,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "Automatikus lejátszás leállítása lefekvési időben és a napi korlát elérése után"
     Hide Popularity Graph: "Népszerűségi grafikon elrejtése"
     AI Video Summaries: MI-videóösszefoglalók
+    Video Card AI Summaries:
+      Video Card AI Summaries: "MI-összefoglalók a videók kártyáin"
+      Context Menu: "Helyi menü"
+      Hover: "Rámutatáskor"
     Hide: Elrejtés
     Collapsed: Összecsukva
     Expanded: Kibontva
@@ -1424,6 +1489,8 @@ Settings:
     Sections:
       Digital Wellbeing: "Digitális jóllét"
       Visible While Paused: Szüneteltetéskor látható teljes ablakos vagy teljes képernyős módban
+      Subscriptions and Channels: Feliratkozások és csatornák
+      Blocked Content: Letiltott tartalom
     Hide Channel Avatars: Csatornaavatarok elrejtése
     Shorten View Counts: Megtekintések, hozzászólások és hozzászóláskedvelések számának rövidítése
     Hide Live Chat Replay: Élő csevegés visszajátszásának elrejtése
@@ -1435,9 +1502,43 @@ Settings:
     Show Video Title: Videó címének megjelenítése
     Show Bottom Right Actions Dock: Jobb alsó műveletsáv megjelenítése
     Paused Interface Hide Delay: Szüneteltetett kezelőfelület elrejtési késleltetése
+    Rows:
+      Video Lists: Videólisták
+      Video Lists Description: Hírfolyamok, keresési találatok, csatornaoldalak és Következő
+      App Interface: Alkalmazásfelület
+      Engagement: Interakciók
+      Comments and Chat: Hozzászólások és csevegés
+      Recommendations: Ajánlások
+      Player Extras: További lejátszófunkciók
+    Chips:
+      Channel Avatars: Csatornaavatarok
+      Subscriber Counts: Feliratkozók száma
+      Live Streams: Élő közvetítések
+      Upcoming Premieres: Közelgő bemutatók
+      Playlist Stats: Lejátszási lista statisztikái
+      Recommendation Details: Ajánlási okok
+      Sharing Actions: Megosztási műveletek
+      Watched in Subscriptions: Megtekintett videók a feliratkozásokban
+      Watched in Search and Recommendations: Megtekintett videók a keresésben és az ajánlásokban
+      Startup Splash: Indítóképernyő
+      Header Sync Indicator: Fejléc szinkronizálási jelzője
+      Featured Channels: Kiemelt csatornák
+      Likes and Dislikes: Kedvelések és nemtetszések
+      Comment Likes: Hozzászólások kedvelései
+      Popularity Graph: Népszerűségi grafikon
+      Repeat Stats: Ismétlési statisztikák
+      Profile Pictures in Comments: Profilképek a hozzászólásokban
+      Live Chat: Élő csevegés
+      Live Chat Replay: Élő csevegés visszajátszása
+      End-Screen Recommendations: Záróképernyős ajánlások
+      End-Screen Annotations: Záróképernyő elemei
+      Paid Promotion Badge: Fizetett promóció jelvénye
+      A-B Repeat: A-B ismétlés
+      Full Screen Video Title: Videó címe teljes ablakos és teljes képernyős módban
   Data Settings:
     Backup separate profile data: "Ez a biztonsági mentés {count} különálló profil adatait is tartalmazza, amelyek abba a profilba állíthatók vissza. | Ez a biztonsági mentés {count} különálló profil adatait is tartalmazza, amelyek azokba a profilokba állíthatók vissza."
     Subscription cache file: "Ez a fájl csak a feliratkozásaid videóit tárolja gyorsítótárban, a csatornákat nem. Válaszd helyette a profiles.db fájlt vagy egy feliratkozás-exportot."
+    Not a NewPipe backup: "Ez a ZIP-fájl nem NewPipe biztonsági másolat."
     Settings could not be imported: "A beállításokat nem sikerült importálni"
     Some settings could not be imported: "Nem minden beállítást sikerült importálni ({total} beállításból {failed} sikertelen)"
     Scheduled backups: "Ütemezett biztonsági mentések"
@@ -1483,10 +1584,10 @@ Settings:
     Profile Directory: Profilmappa
     Open Profile Directory: Profilmappa megnyitása
     Invalid JSON row, skipping item: Érvénytelen JSON a(z) {row}. sorban, az elem kihagyva
-    Import subscriptions formats: 'Támogatott formátumok: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), LibreTube biztonsági másolat vagy FreeTube exportálás (.json)'
-    Import history formats: 'Támogatott formátumok: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), LibreTube biztonsági másolat (.json)'
-    Import playlists formats: 'Támogatott formátumok: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Támogatott formátumok: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Támogatott formátumok: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), NewPipe biztonsági másolat (.zip), LibreTube biztonsági másolat vagy FreeTube exportálás (.json)'
+    Import history formats: 'Támogatott formátumok: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), LibreTube biztonsági másolat (.json), Invidious (.json), NewPipe biztonsági másolat (.zip)'
+    Import playlists formats: 'Támogatott formátumok: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), NewPipe biztonsági másolat (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Támogatott formátumok: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), NewPipe biztonsági másolat (.zip), LibreTube biztonsági másolat (.json)'
     Channel playback speeds: "Csatornák lejátszási sebességei"
     Import channel playback speeds: "Csatornák lejátszási sebességeinek importálása"
     Channel playback speeds file: "Csatornák lejátszási sebességeit tartalmazó fájl"
@@ -1766,6 +1867,7 @@ Tutorial:
     Title: Beállítások és profilok
     Description: A profilmenüben megtalálja a gyorsbeállításokat, a letöltéseket és az összes többi beállítást. Profilváltáshoz kattintson rá a jobb gombbal.
     Touch Description: A profilmenüben megtalálja a gyorsbeállításokat, a letöltéseket és az összes többi beállítást. Profilváltáshoz érintse meg és tartsa lenyomva.
+    Remote Description: A profilmenüben megtalálja a gyorsbeállításokat, a letöltéseket és az összes többi beállítást. Profilváltáshoz tartsa lenyomva.
 About:
   Project: Projekt
   Community: Közösség
@@ -1848,6 +1950,7 @@ Channel:
     Correct: "Helyes"
     Incorrect: "Helytelen"
   Show refresh errors: "Frissítési hibák megjelenítése"
+  Track removed videos: Eltávolított videók követése
 Video:
   Play in Background: "Lejátszás a háttérben"
   Info panel source: 'Forrás: {source}'
@@ -1856,6 +1959,9 @@ Video:
   Mark As Fully Watched: Megjelölés teljesen megtekintettként
   AI-generated video summary: "MI által készített videóösszefoglaló"
   Quality and accuracy may vary: "A minőség és a pontosság változó lehet"
+  Show AI Summary: "MI-összefoglaló megjelenítése"
+  No AI summary: "A YouTube nem rendelkezik MI-összefoglalóval ehhez a videóhoz"
+  Failed to load AI summary: "Az MI-összefoglaló betöltése sikertelen"
   Includes paid promotion: Fizetett promóciót tartalmaz
   Age Restricted Badge: Korhatáros
   Music Video Badge: Zenei videó
@@ -2215,6 +2321,7 @@ Video:
     Confirm Arguments Warning: "Egyes argumentumok programokat futtathatnak vagy fájlokat írhatnak felül. Csak akkor folytassa, ha saját maga adta hozzá őket."
     Run: "Futtatás"
     LaunchCanceledTemplate: "A(z) {externalPlayer} nem nyílt meg"
+  Save Thumbnail: Bélyegkép mentése
 Playlist:
   Playlist Already Preloaded: "A lejátszási lista összes videója már elő van töltve"
   Playlist Preload Progress: "Videók előtöltése: {completed}/{requested}"
@@ -2228,6 +2335,8 @@ Playlist:
   Playlist Preload Pagination Failed: "A teljes lejátszási lista nem tölthető be, ezért az előtöltés megszakadt."
   Add Playlist to Queue: "Lejátszási lista hozzáadása a lejátszási sorhoz"
   Playlist Added to Queue: "A lejátszási lista hozzáadva a lejátszási sorhoz"
+  Sort By:
+    Default: Alapértelmezett
 Change Format:
   yt-dlp Error Template: "A yt-dlp nem tudta biztosítani az adatfolyamokat: {error}"
   Local Video File: Helyi videófájl
@@ -2327,6 +2436,7 @@ Context Menu:
   Selection Too Long: A kijelölt szöveg túl hosszú a kereséshez (> {count} karakter)
   Background Tab: Háttérlap
   Open in an Incognito Tab: Megnyitás inkognitólapon
+  Copy Links: "Hivatkozások másolása"
 Tab Organizer:
   Tab History: "Lap előzményei"
   Current Page: "Jelenlegi oldal"
@@ -2383,6 +2493,7 @@ Tab Organizer:
   Close Tab: A(z) {title} bezárása
   No Open Results: Egyik nyitott lap sem felel meg a keresésnek.
   Recently Closed: Nemrég bezárt lapok
+  Recently Closed Hint: "Tartsa lenyomva az összes nemrég bezárt lap megtekintéséhez"
   Clear: Törlés
   No Closed Results: A nemrég bezárt lapok egyike sem felel meg a keresésnek.
   Drag Tab: Húzza át egy csoportba
@@ -2487,6 +2598,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: A videó- és hangadatfolyamokat a kiszolgálón keresztül továbbítja. Hagyja bekapcsolva, kivéve ha a kiszolgáló ugyanazt az internetkapcsolatot használja, mint Ön, mert a YouTube csak annak a címnek küldi az adatfolyamokat, amely kérte őket. A bélyegképek mindig közvetlenül a YouTube-ról töltődnek be.
     Notifications: Válaszd ki, hogyan értesítsen az OpenTubeX élő közvetítésekről, új feltöltésekről és automatikus letöltésekről. A Rendszer és alkalmazáson belül beállításnál az értesítések használat közben az OpenTubeX-ben jelennek meg, egyébként rendszerértesítésként, és a csengő megőrzi őket. A Ki az értesítési beállításokat is elrejti.
     Ignore System Haptics Setting: Rezgés hosszú nyomáskor és kézmozdulatoknál akkor is, ha az érintési visszajelzés ki van kapcsolva az Android beállításaiban.
+    Content Language: Az a nyelv, amelyre a YouTube lefordítja a videók címét és leírását, ha van fordításuk, és amelyet a dátumokhoz és számokhoz használ. Csak a helyi API-ra vonatkozik.
   Proxy Settings:
     IP Block Recovery Script Path: Az IP-cím letiltásának észlelésekor futtatandó parancsfájl elérési útja. Az OpenTubeX megvárja a befejezését, majd újratölti a videót. Ha a tartalék módszer engedélyezett, csak akkor fut le, ha az is sikertelen.
   Player Settings:
@@ -2503,6 +2615,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Bekapcsolva, ha a lejátszási sebesség eltér az 1x értéktől, a lejátszó a szokásos időbélyeg után zárójelben megjeleníti a lejátszási sebességhez igazított időbélyeget.
     Use YouTube-style Shorts: A Shorts-videók álló tájolású rácsban jelennek meg a feliratkozások és a csatornák oldalain, és a YouTube-stílusú Shorts-lejátszót használják.
     Loop Shorts: Bekapcsolva a Shorts-videók automatikusan újraindulnak. Kikapcsolva a végükön megállnak, és megjelenik az újrajátszás gomb.
+    Autoplay Next Short: Ha be van kapcsolva, egy Shorts végén a hírfolyam következő Shortsa indul el. Az utolsó Shorts, valamint az a Shorts, amelynél a hozzászólások vagy egy másik panel nyitva van, ehelyett a Shorts ismétlése beállítást követi.
     Enable Video Zoom: A nagyítási vezérlő megjelenítése a lejátszó beállítási menüjében, valamint a hozzá tartozó billentyűparancsok és pásztázási vezérlők engedélyezése.
     Enable Seek History: Az alkalmazás bezárásáig megjegyzi, honnan ugrott el az egyes videókban. Megjeleníti az ugrási előzmények listáját a lejátszó beállítások menüjében, és engedélyezi a hozzá tartozó billentyűparancsokat.
     Voice-over Translation: Fordítás kérésekor elküldi a videó azonosítóját, hosszát és a kiválasztott nyelvet a Yandex nem hivatalos szinkronfordítási szolgáltatásának. Alapértelmezés szerint ki van kapcsolva.
@@ -2568,6 +2681,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Milyen gyakran frissíti automatikusan az OpenTubeX a más platformokon követett csatornáidat, amíg az alkalmazás nyitva van.
     Enable Twitch Page: Lehetővé teszi, hogy megnyisd a Twitch-oldalt a navigációból és a parancspalettáról. Ott népszerű kategóriákat és élő csatornákat böngészhetsz, valamint kereshetsz a Twitchen.
     Twitch Notify When Live: Értesít, amikor valamelyik követett Twitch-csatornád adást indít. Az OpenTubeX néhány percenként ellenőriz, amíg nyitva van, és akkor is, amikor be van zárva, ha ilyenkor frissíti a feliratkozásokat.
+    Track Removed Videos: Ha egy videó eltűnik egy feliratkozott csatorna legújabb feltöltései közül, az OpenTubeX kétszer ellenőrzi, és felveszi az Eltávolított videók közé, ha törölték, priváttá vagy listázatlanná tették, vagy már nem érhető el. Csak olyan videókat vehet észre, amelyeket a hírfolyamok korábban listáztak, a régebbieket pedig időnként ellenőrzi. Egy csatornánál kikapcsolhatod a feliratkozási beállításaiban. A metaadatok előzményeit igényli, amely vele együtt bekapcsol. Ez megőrzi a videók címét és bélyegképét, törlése pedig az eltávolított videókat is törli.
+    Check Older Videos: Milyen gyakran ellenőrzi az OpenTubeX azon videók egy részét, amelyek már nincsenek a követett csatornák legújabb feltöltései között, valamint néhány csatorna összes megtekintésének számát. Ha egy csatorna megtekintéseinek száma csökken, a videóit hamarabb ellenőrzi, de csak az egyes videók ellenőrzése dönti el, hogy eltávolították-e őket.
   Theme Settings:
     Toggle Playback With Tab Icon: Egy lejátszott vagy szüneteltetett videót tartalmazó lap ikonjára kattintva a videó szünetel vagy folytatódik anélkül, hogy arra a lapra váltana.
     Only Show Important Notifications: Elrejti azokat az alkalmazáson belüli értesítéseket, amelyek csak egy műveletet erősítenek meg vagy állapotot jeleznek, beleértve a Visszavonás lehetőséget kínálókat is. A hibák, figyelmeztetések, az Ön által beállított emlékeztetők és a döntést kérő értesítések, például a frissítési felkérések, továbbra is megjelennek. A háttérfolyamatok, például a feliratkozások frissítésének állapota értesítés helyett a globális folyamatjelző sávon jelenik meg. A rendszerértesítéseket nem érinti.
@@ -2603,9 +2718,9 @@ KeyboardShortcutPrompt:
   Reassign: Átrendelés
   Sections:
     App:
-      Tabs: "Alkalmazás:\_Lapok"
-      Search and Page: "Alkalmazás:\_Keresés és oldal"
-      Window and View: "Alkalmazás:\_Ablak és nézet"
+      Tabs: "Alkalmazás: Lapok"
+      Search and Page: "Alkalmazás: Keresés és oldal"
+      Window and View: "Alkalmazás: Ablak és nézet"
   New Tab: Új lap létrehozása
   Close Tab: Aktuális lap bezárása
   Reload Tab: Aktuális lap újratöltése
@@ -2660,9 +2775,9 @@ CommandPalette:
     One Tab: Előbb nyisson meg egy másik lapot
     Active Tab: Ez az aktív lap
     Active Profile: Ez az aktív profil
-    Download Finished: Ez a letöltés már nem fut
     Video: Előbb nyisson meg egy videót
 Downloads:
+  Unsupported yt-dlp Option: 'Ez a yt-dlp-beállítás nem engedélyezett: {option}'
   Customize Download: 'Testreszabás…'
   Download Started: 'A(z) „{title}” letöltése elkezdődött'
   Already Downloading: 'A(z) „{title}” letöltése már folyamatban van'
@@ -2694,6 +2809,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Sikertelen, megszakított, kihagyott és hiányzó elemek törlése
   Clear From List: Törlés a listáról
   Show in Folder: Megjelenítés a mappában
+  Share: Megosztás
+  Open With: Megnyitás ezzel…
   Play Download: Letöltés lejátszása
   Retry Download: Letöltés újrapróbálása
   Pause Download: Letöltés szüneteltetése
@@ -2964,6 +3081,9 @@ Subscription Groups:
   Delete Failed: Nem sikerült törölni a csoportot.
   Group Icon: Csoportikon
   No Icon: Nincs ikon
+  Show Channels in All: Csatornák megjelenítése az Összes lapon
+  Show Channels in All Description: Kikapcsolva a csak ehhez a csoporthoz tartozó csatornák rejtve maradnak az Összes feliratkozási hírfolyamban.
+  All Hidden From All: Az aktuális profil összes csatornája rejtve van az Összes hírfolyamból.
 Yattee Server:
   API Error (Click to copy): Yattee-kiszolgáló hiba (Kattintson a másoláshoz)
   Unsupported page: Ez az oldal nem érhető el a Yattee-kiszolgálóval. Kapcsolja be a(z) „{fallbackSetting}” beállítást, hogy a helyi API-val töltődjön be.
@@ -2975,6 +3095,7 @@ Yattee Server:
     Not configured: Adja meg Yattee-kiszolgálója URL-jét a Beállítások → Speciális menüben.
     HTTPS required: Az Android csak HTTPS-t használó Yattee-kiszolgálókról tud videókat lejátszani.
     Streams unavailable: A videó streamjeit nem sikerült betölteni a Yattee-kiszolgálóról. Ellenőrizze a kiszolgálót a Beállítások → Speciális menü „Kapcsolat tesztelése” gombjával.
+    Unreachable: Nem érhető el a Yattee-szerver ({instance}). Ellenőrizd az URL-t és hogy fut-e a szerver a Beállítások → Haladó menüben.
 Yattee Fallback Warning: Ez a kérés megkerüli a beállított Yattee-kiszolgálót, és közvetlenül a YouTube-hoz csatlakozik, felfedve az IP-címét.
 Update With Package Manager: 'Frissítés a(z) {packageManager} segítségével:'
 Update Command Copied: 'Frissítési parancs másolva'
@@ -3085,3 +3206,37 @@ Incognito Tab: Inkognitólap
 Text Translation:
   Translating, please wait: Fordítás folyamatban, kis türelmet
   Translation failed: Nem sikerült a fordítás
+Invidious:
+  Errors:
+    Not configured: Nincs beállítva Invidious-példány. Válassz egyet a Beállítások → Haladó menüben.
+    Unreachable: Nem érhető el az Invidious-példány ({instance}). Lehet, hogy nem működik vagy blokkolja a kapcsolatodat. Próbálj másik példányt a Beállítások → Haladó menüben.
+    Unreachable Web: Nem érhető el az Invidious-példány ({instance}). Lehet, hogy nem működik, blokkolja a kapcsolatodat (például VPN miatt), vagy hiányoznak a CORS-fejlécek. Próbálj másik példányt a Beállítások → Haladó menüben.
+    Server error: Az Invidious-példány ({instance}) hibát adott vissza (HTTP {status}).
+Thumbnail Saved: Bélyegkép mentve
+Thumbnail Save Failed: Nem sikerült menteni a bélyegképet. {error}
+Thumbnail File Not Found: A mentett bélyegkép nem található.
+Automatic Thumbnail Save Failed: Nem sikerült menteni a(z) „{title}” bélyegképét
+Removed Videos:
+  Removed Videos: Eltávolított videók
+  Description: Videók, amelyek eltűntek a feliratkozásaid legújabb feltöltései közül, azzal együtt, amit az OpenTubeX az ellenőrzésükkor talált. A megtartott videók a megőrzési idő után is megmaradnak.
+  Tracking Off: Az eltávolított videók követése ki van kapcsolva.
+  Open Settings: Beállítások megnyitása
+  Empty: Még nem található eltávolított videó
+  Empty Filter Message: Egy eltávolított videó sem felel meg ezeknek a szűrőknek.
+  Status Filter: Állapot
+  All Statuses: Minden állapot
+  Detected Filter: Észlelés
+  Detected: "Észlelve: {date}"
+  Last Seen: "Utoljára látva: {date}"
+  Keep: Megtartás
+  Statuses:
+    Deleted: Törölve
+    Private: Privát
+    Unlisted: Listázatlan
+    Unavailable: Már nem érhető el
+    Unverified: Nem sikerült ellenőrizni
+  Notifications:
+    Deleted: "{channel} törölt egy videót"
+    Private: "{channel} priváttá tett egy videót"
+    Unlisted: "{channel} listázatlanná tett egy videót"
+    Unavailable: "{channel} egyik videója már nem érhető el"

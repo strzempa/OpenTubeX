@@ -85,12 +85,19 @@
             >
               <span>{{ $t('Video.Waiting For Connection') }}</span>
               <FtButton
-                :label="$t('Video.Retry Now')"
-                :icon="['fas', 'arrows-rotate']"
                 background-color="var(--primary-color)"
                 text-color="var(--text-with-main-color)"
-                @click="retryWaitingRequests"
-              />
+                :aria-disabled="retryingConnection"
+                :aria-busy="retryingConnection"
+                @click="retryConnection"
+              >
+                <FtIcon
+                  :icon="['fas', 'arrows-rotate']"
+                  :spin="retryingConnection"
+                  aria-hidden="true"
+                />
+                {{ $t('Video.Retry Now') }}
+              </FtButton>
             </div>
             <ft-loader
               v-else
@@ -111,12 +118,19 @@
             >
               <span>{{ $t('Video.Waiting For Connection') }}</span>
               <FtButton
-                :label="$t('Video.Retry Now')"
-                :icon="['fas', 'arrows-rotate']"
                 background-color="var(--primary-color)"
                 text-color="var(--text-with-main-color)"
-                @click="retryWaitingRequests"
-              />
+                :aria-disabled="retryingConnection"
+                :aria-busy="retryingConnection"
+                @click="retryConnection"
+              >
+                <FtIcon
+                  :icon="['fas', 'arrows-rotate']"
+                  :spin="retryingConnection"
+                  aria-hidden="true"
+                />
+                {{ $t('Video.Retry Now') }}
+              </FtButton>
             </div>
             <ft-loader
               v-else
@@ -851,7 +865,7 @@
               :auto-skip-disabled="sponsorBlockAutoSkipTemporarilyDisabled"
               :channel-whitelisted="isSponsorBlockChannelWhitelisted"
               :can-whitelist-channel="Boolean(channelId)"
-              :current-time="liveChatCurrentTime"
+              :current-time="getLiveChatCurrentTime"
               @close="closeSidebarSponsorBlock"
               @refresh="refreshSponsorBlockInfo"
               @skip="skipSponsorBlockInfoSegment"
@@ -866,7 +880,7 @@
               v-show="showTranscript"
               :captions="captions"
               :offline="isOffline"
-              :current-time="showTranscript ? currentTime : liveChatCurrentTime"
+              :current-time="showTranscript ? getCurrentTime : getLiveChatCurrentTime"
               :preferred-caption-index="preferredTranscriptCaptionIndex"
               :video-title="videoTitle"
               class="watchVideoSideBar watchVideoTranscript"
@@ -1189,7 +1203,7 @@
           :auto-skip-disabled="sponsorBlockAutoSkipTemporarilyDisabled"
           :channel-whitelisted="isSponsorBlockChannelWhitelisted"
           :can-whitelist-channel="Boolean(channelId)"
-          :current-time="liveChatCurrentTime"
+          :current-time="getLiveChatCurrentTime"
           @close="closeSidebarSponsorBlock"
           @refresh="refreshSponsorBlockInfo"
           @skip="skipSponsorBlockInfoSegment"
@@ -1213,7 +1227,7 @@
           v-show="showTranscript"
           :captions="captions"
           :offline="isOffline"
-          :current-time="showTranscript ? currentTime : liveChatCurrentTime"
+          :current-time="showTranscript ? getCurrentTime : getLiveChatCurrentTime"
           :preferred-caption-index="preferredTranscriptCaptionIndex"
           :video-title="videoTitle"
           :fullscreen-overlay="fullscreenTranscriptOpen"
@@ -1238,7 +1252,7 @@
           :live-chat="liveChat"
           :video-id="videoId"
           :channel-id="channelId"
-          :current-time="liveChatCurrentTime"
+          :current-time="getLiveChatCurrentTime"
           :seek-request="liveChatSeekRequest"
           :fullscreen-overlay="fullscreenLiveChatOpen"
           class="watchVideoSideBar watchVideoPlaylist phoneLiveChat"
@@ -1290,6 +1304,7 @@
             :auto-skip-unavailable="skipUnavailablePlaylistVideo && $store.getters.getSkipUnavailablePlaylistVideos"
             :playlist-id="playlistId"
             :playlist-type="playlistType"
+            :playlist-sort-order="playlistSortOrder"
             :video-id="videoId"
             :playlist-item-id="playlistItemId"
             :download-id="preferredDownload ? String(preferredDownload.id) : ''"
@@ -1375,7 +1390,7 @@
             :comments-disabled="commentsDisabled"
             :fullscreen-overlay="fullscreenCommentsOpen || (shortsCommentsOpen && !shortsPhonePanelsEnabled)"
             :highlighted-comment-id="tabRoute.query.commentId"
-            :current-time="isLive || isUpcoming ? null : liveChatCurrentTime"
+            :current-time="isLive || isUpcoming ? null : getLiveChatCurrentTime"
             @loaded="commentsLoaded = $event"
             @preview-comments="commentPreviews = $event"
             @close-comments="closeFullscreenComments"

@@ -7,7 +7,7 @@ import * as playlistPreferences from '../../src/renderer/helpers/playlist-prefer
 
 const source = await readFile(new URL('../../src/renderer/components/Settings/Data/DataSettings.vue', import.meta.url), 'utf8')
 const importSource = source.slice(source.indexOf('async function importPlaylists()'), source.indexOf('async function exportPlaylists()'))
-const takeoutSource = source.slice(source.indexOf('async function importTakeoutPlaylist('), source.indexOf('async function normalizeImportedPlaylistThumbnail('))
+const takeoutSource = source.slice(source.indexOf('async function importExternalPlaylist('), source.indexOf('async function normalizeImportedPlaylistThumbnail('))
 
 for (const [preference, existing] of [[undefined, true], [false, true], [true, false]]) {
   test(`playlist import retains preference ${preference} with an existing playlist ${existing}`, async () => {
@@ -16,6 +16,8 @@ for (const [preference, existing] of [[undefined, true], [false, true], [true, f
     const toasts = []
     const writes = []
     const run = vm.runInNewContext(importSource + '\nimportPlaylists', {
+      isInvidiousPlaylistsExport: () => false,
+      isLibreTubePlaylistsExport: () => false,
       ...playlistPreferences,
       allPlaylists: { value: existing ? [current] : [] },
       pickFilesWithPicker: async () => [{ name: 'playlist.db', text: async () => JSON.stringify(imported) }],
@@ -51,7 +53,7 @@ for (const addVideosToTop of [false, true]) {
       videos: [{ videoId: 'existing', timeAdded: 1, playlistItemId: 'first' }, { videoId: 'existing', timeAdded: 1, playlistItemId: 'duplicate' }],
     }
     let saved
-    const run = vm.runInNewContext(takeoutSource + '\nimportTakeoutPlaylist', {
+    const run = vm.runInNewContext(takeoutSource + '\nimportExternalPlaylist', {
       allPlaylists: { value: [current] },
       deepCopy: structuredClone,
       processToBeAddedPlaylistVideo: () => {},
@@ -72,6 +74,8 @@ test('playlist import applies each picked database file to the previous file\'s 
     text: async () => JSON.stringify({ _id: 'custom', playlistName: 'My playlist', videos: [{ videoId, title: videoId, lengthSeconds: 60, timeAdded: 1 }] }),
   })
   const run = vm.runInNewContext(importSource + '\nimportPlaylists', {
+    isInvidiousPlaylistsExport: () => false,
+    isLibreTubePlaylistsExport: () => false,
     ...playlistPreferences,
     allPlaylists: playlists,
     pickFilesWithPicker: async () => [file('first'), file('second')],
@@ -102,6 +106,8 @@ test('playlist import reports a malformed database file and continues with the n
   const toasts = []
   const writes = []
   const run = vm.runInNewContext(importSource + '\nimportPlaylists', {
+    isInvidiousPlaylistsExport: () => false,
+    isLibreTubePlaylistsExport: () => false,
     ...playlistPreferences,
     allPlaylists: { value: [] },
     pickFilesWithPicker: async () => [

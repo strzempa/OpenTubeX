@@ -112,8 +112,34 @@ Stats:
   Week by week: 週別
   Last 14 days: 過去14日間
   Last 8 weeks: 過去8週間
-  Daily chart aria: 過去14日間の日別視聴時間
   Weekly chart aria: 過去8週間の週別視聴時間
+  Period: 期間
+  Last 7 days: 過去7日間
+  Last 30 days: 過去30日間
+  Last 90 days: 過去90日間
+  Last 12 months: 過去12か月
+  All time: 全期間
+  Month by month: 月別
+  Week of: '{date}の週'
+  Period chart aria: '視聴時間のグラフ: {period}'
+  Unknown channel: 不明なチャンネル
+  Breakdown: チャンネルとグループ
+  In total: '合計{duration}'
+  Channels: チャンネル
+  Groups: グループ
+  Sort by: 並べ替え
+  Watch time: 視聴時間
+  Videos: 動画数
+  Completion rate: 視聴完了率
+  Video count: '{count}本の動画'
+  Channel count: '{count}チャンネル'
+  Completed share: '{percent}を最後まで視聴'
+  Average per video: '動画あたり{duration}'
+  No channel data: この期間には、チャンネルが判明している視聴時間はまだありません。チャンネルは今後視聴する動画から記録されます。
+  Show all: 'すべて表示（{count}）'
+  Show fewer: 表示を減らす
+  Group totals overlap: チャンネルは複数のグループに属することがあるため、グループの合計が総視聴時間を上回る場合があります。
+  Unattributed time: 'チャンネル不明: {duration}（チャンネルが記録される前の視聴時間など）。'
   No data: 動画を視聴すると、ここに視聴時間が表示されます。
   Estimate note: この更新より前の視聴時間は、保存された再生位置から推定されています。
   Adjust imported watch time: インポートした視聴時間を調整
@@ -152,6 +178,11 @@ Home Page:
   Familiar: "いつもの内容"
   Balanced: "バランス"
   Explore: "新しい内容を探す"
+  Hide saved videos: 保存済みの動画を非表示
+  Hide saved off: オフ
+  Hide saved favorites and Watch Later: お気に入りと後で見る
+  Hide saved all playlists: すべての再生リスト
+  Hide saved videos description: 保存済みの動画は引き続きおすすめに反映されます。
   Related to: "{title} に関連"
   More from: "{channel} の他の動画"
   Matches interest: "{topic} への興味に一致"
@@ -269,11 +300,11 @@ Subscriptions:
     Platform: プラットフォーム
     All Platforms: すべてのプラットフォーム
     Followed Channels: 他のプラットフォームでフォロー中のチャンネル
-    Description: Twitch、SoundCloud、PeerTube、Rumble、Odysee、media.ccc.de のチャンネルをフォローすると、その投稿が登録チャンネルの「プラットフォーム」タブに表示されます。チャンネルは検索で見つけるか、ページのアドレスで追加できます。メディアは yt-dlp で再生されます。
+    Description: Twitch、SoundCloud、PeerTube、Rumble、Odysee、Dailymotion、media.ccc.de のチャンネルをフォローすると、その投稿が登録チャンネルの「プラットフォーム」タブに表示されます。チャンネルは検索で見つけるか、ページのアドレスで追加できます。メディアは yt-dlp で再生されます。
     Platform Description: '{platform} のチャンネルをフォローすると、その投稿が登録チャンネルの「プラットフォーム」タブに表示されます。チャンネルは検索で見つけるか、ページのアドレスで追加できます。メディアは yt-dlp で再生されます。'
     Add Channel: チャンネルを追加
     Search Or Paste Channel: 検索するか、チャンネルのアドレスを貼り付け
-    Invalid Channel: Twitch、SoundCloud、PeerTube、Rumble、Odysee、media.ccc.de のチャンネルページのアドレスを入力してください。
+    Invalid Channel: Twitch、SoundCloud、PeerTube、Rumble、Odysee、Dailymotion、media.ccc.de のチャンネルページのアドレスを入力してください。
     Channel Not Found: このアドレスにチャンネルはありません。
     Channel Already Followed: このチャンネルは既にフォローしています。
     Channel Could Not Be Loaded: チャンネルを読み込めませんでした。
@@ -315,7 +346,7 @@ User Playlists:
   Removal threshold: "削除のしきい値"
   Removal threshold Tooltip: "選択した割合に達し、残り時間が2分以下になると削除されます。0%では再生開始時、100%では再生終了時に削除されます。"
   Repair Playlists: プレイリストを修復
-  Repair Description: YouTube TakeoutのZIPをインポートした後、欠けている動画情報を復元します。プレイリストの順序は変わりません。
+  Repair Description: プレイリストをインポートした後、欠けている動画情報を復元します。プレイリストの順序は変わりません。
   Remove Unavailable Videos: "利用できない動画を削除する"
   Remove Unavailable Videos Confirmation: "利用できない動画を削除しますか？ 見つかった数: {count}。確認できなかった数: {uncertain}。確認できなかった動画は保持されます。"
   Add Missing Videos: "コピー元の再生リストから不足している動画を追加"
@@ -484,6 +515,7 @@ Settings:
     All Settings: すべての設定
     Profile Selector Hint: プロフィールアイコンを右クリックしてプロフィールを切り替えることもできます
     Profile Selector Touch Hint: プロフィールアイコンを長押ししてプロフィールを切り替えることもできます
+    Profile Selector Remote Hint: プロフィールアイコンを長押ししてプロフィールを切り替えることもできます
   Categories:
     General Description: 言語、起動、タブ、翻訳
     Appearance: 外観
@@ -492,7 +524,7 @@ Settings:
     Layout: レイアウト
     Playback Description: プレーヤーの既定値、字幕、チャンネルごとの設定
     Subscriptions Description: フィードの更新、新着動画の通知、RSS フィード
-    Downloads Description: ダウンロード先フォルダー、テンプレート、自動ダウンロード
+    Downloads Description: ダウンロード先フォルダー、テンプレート、自動ダウンロード、サムネイル
     Focus: 集中
     Focus Description: 非表示のコンテンツ、視聴制限、リマインダー、保護者による制限
     Add-ons: アドオン
@@ -680,6 +712,14 @@ Settings:
       Tooltip: ページを開いたときにコメントを読み込み、スクロールに合わせてさらに読み込みます。
     Haptic Feedback: 触覚フィードバック
     Ignore System Haptics Setting: システムの触覚フィードバック設定を無視
+    Sections:
+      Startup and Tabs: 起動とタブ
+      Language and Region: 言語と地域
+      System: システム
+      Browsing: 閲覧
+    Content Language:
+      Content Language: コンテンツの言語
+      App Language: アプリの言語
   Context Menu Search Settings:
     Context Menu Search Settings: コンテキストメニュー検索
     Description: 選択したテキストを右クリックしたときに表示する検索エンジンを選択します。検索結果は既定のブラウザーで開きます。
@@ -1018,6 +1058,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: 再生速度を反映した時刻を表示
     Use YouTube-style Shorts: YouTube形式のショート動画を使用
     Loop Shorts: ショート動画をループ再生
+    Autoplay Next Short: 次のショート動画を自動再生
     Remember Volume: 音量を記憶
     Skip Silence: 無音部分をスキップ
     Show Skip Silence Toggle: 無音スキップの切り替えを表示
@@ -1158,6 +1199,8 @@ Settings:
     Automatic Downloads No Channels: 自動ダウンロードを設定する前にチャンネルを登録してください。
     No Matching Automatic Download Channels: 検索に一致するチャンネルはありません。
     Automatic Downloads Livestreams: ライブ配信
+    Automatic Downloads Save Thumbnails: サムネイルを保存
+    No Media Download: メディアをダウンロードしない
     Minimum Duration Seconds: 最短時間（秒）
     Maximum Duration Seconds: 最長時間（秒）
     Minimum File Size MB: 最小ファイルサイズ（MB）
@@ -1171,6 +1214,18 @@ Settings:
       Download Automatically Only: 次の場合のみ自動ダウンロード
       On Unmetered Networks: 従量制ではないネットワーク
       While Charging: 充電中
+  Thumbnail Saving:
+    Thumbnail Saving: サムネイル
+    Enable: サムネイルの保存を有効化
+    Folder: サムネイルの保存先
+    Folder Placeholder: 初回保存時に確認
+    Ask Where To Save Description: このデバイスでは、サムネイルを保存するたびに保存先を確認します。
+    File Name Label: ファイル名のパターン
+    File Name Tooltip: 以下の変数が使用可能です。%c チャンネル名 %v 動画のタイトル %i 動画ID %Y 年（4桁）%M 月（2桁）%D 日（2桁）%H 時間（2桁）%N 分（2桁）%S 秒（2桁）。日付は動画の公開日時です。不明な場合はサムネイルを保存した日時になります。
+    Automatic Saving Description: 新しい動画のサムネイルを自動で保存するには、「自動ダウンロードを管理」でチャンネルごとに「サムネイルを保存」をオンにします。自動保存にはサムネイルの保存先フォルダーが必要です。
+    Example:
+      Title: 動画のタイトル
+      Channel: チャンネル名
   External Software Settings:
     Create YouTube session: "YouTube セッションを作成"
     YouTube session hint: "必要に応じてログインし、セッションを保存してください。ダウンロード、再生、字幕のどれに使用するかは設定で選択できます。"
@@ -1324,6 +1379,7 @@ Settings:
     History Data: 保存済みの履歴
     Video Metadata Description: 対応動画の過去のタイトル、サムネイル、説明を保存します。削除した古い版は再作成できません。
     Video Metadata Effect: 保存済みのメタデータの版が完全に削除されます。現在の動画情報は再取得できます。
+    Removed Videos Effect: "登録チャンネルで見つかった削除済みの動画も、保持したものを含めて削除されます。"
     Watch History: 視聴履歴と統計
     Watch History Description: 視聴履歴には、視聴した動画と再生位置が記録されます。視聴統計には日ごとの合計視聴時間が保存されます。保持期間は視聴履歴にのみ適用されます。
     Clear Watch Statistics: 視聴統計を消去
@@ -1372,6 +1428,11 @@ Settings:
       Enable Twitch Page: Twitch ページを有効にする
       Notify When Live: フォロー中の Twitch チャンネルが配信を開始したら通知
       Auto Refresh Interval: 他のプラットフォームの自動更新間隔
+    Track Removed Videos: 消えた動画を追跡
+    Notify About Removed Videos: 消えた動画を通知
+    Keep Removed Videos For: 消えた動画の保持期間
+    Show Removed Videos: 消えた動画を表示
+    Check Older Videos: 古い動画を確認
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "検索とおすすめで視聴済みの動画を非表示"
     Hide Full Screen Video Title: 全ウィンドウ表示・全画面表示で動画タイトルを非表示
@@ -1407,6 +1468,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "就寝時間中と1日の上限に達した後は自動再生を停止"
     Hide Popularity Graph: "人気度グラフを非表示"
     AI Video Summaries: AI による動画概要
+    Video Card AI Summaries:
+      Video Card AI Summaries: "動画カードの AI 概要"
+      Context Menu: "コンテキストメニュー"
+      Hover: "ホバー時"
     Hide: 非表示
     Collapsed: 折りたたむ
     Expanded: 展開する
@@ -1424,6 +1489,8 @@ Settings:
     Sections:
       Digital Wellbeing: "デジタル ウェルビーイング"
       Visible While Paused: 全ウィンドウ表示・全画面表示で一時停止中に表示
+      Subscriptions and Channels: 登録チャンネルとチャンネル
+      Blocked Content: ブロックしたコンテンツ
     Hide Channel Avatars: チャンネルのアバターを非表示
     Shorten View Counts: 視聴回数、コメント数、コメントの高評価数を省略表示
     Hide Live Chat Replay: ライブチャットのリプレイを非表示
@@ -1435,9 +1502,43 @@ Settings:
     Show Video Title: 動画タイトルを表示
     Show Bottom Right Actions Dock: 右下の操作ドックを表示
     Paused Interface Hide Delay: 一時停止中のインターフェースを隠すまでの時間
+    Rows:
+      Video Lists: 動画リスト
+      Video Lists Description: フィード、検索結果、チャンネル ページ、次の動画
+      App Interface: アプリのインターフェース
+      Engagement: エンゲージメント
+      Comments and Chat: コメントとチャット
+      Recommendations: おすすめ
+      Player Extras: プレーヤーの追加機能
+    Chips:
+      Channel Avatars: チャンネルのアバター
+      Subscriber Counts: チャンネル登録者数
+      Live Streams: ライブ配信
+      Upcoming Premieres: 今後のプレミア公開
+      Playlist Stats: 再生リストの統計
+      Recommendation Details: おすすめの理由
+      Sharing Actions: 共有ボタン
+      Watched in Subscriptions: 登録チャンネルの視聴済み動画
+      Watched in Search and Recommendations: 検索とおすすめの視聴済み動画
+      Startup Splash: 起動画面
+      Header Sync Indicator: ヘッダーの同期インジケーター
+      Featured Channels: おすすめチャンネル
+      Likes and Dislikes: 高評価と低評価
+      Comment Likes: コメントの高評価
+      Popularity Graph: 人気度グラフ
+      Repeat Stats: リピート統計
+      Profile Pictures in Comments: コメント欄のプロフィール写真
+      Live Chat: ライブチャット
+      Live Chat Replay: ライブチャットのリプレイ
+      End-Screen Recommendations: 終了画面のおすすめ
+      End-Screen Annotations: 終了画面のアノテーション
+      Paid Promotion Badge: 有料プロモーションのバッジ
+      A-B Repeat: A-Bリピート
+      Full Screen Video Title: 全ウィンドウ表示・全画面表示での動画タイトル
   Data Settings:
     Backup separate profile data: "このバックアップには、独立した {count} 件のプロフィールのデータも含まれており、それぞれのプロフィールに復元されます。"
     Subscription cache file: "このファイルには登録チャンネルの動画のキャッシュだけが含まれ、チャンネル自体は含まれません。代わりに profiles.db または登録チャンネルのエクスポートを選択してください。"
+    Not a NewPipe backup: "このZIPファイルはNewPipeのバックアップではありません。"
     Settings could not be imported: "設定をインポートできませんでした"
     Some settings could not be imported: "一部の設定をインポートできませんでした（{total} 件中 {failed} 件が失敗）"
     Scheduled backups: "定期バックアップ"
@@ -1483,10 +1584,10 @@ Settings:
     Profile Directory: プロフィールディレクトリ
     Open Profile Directory: プロフィールディレクトリを開く
     Invalid JSON row, skipping item: '{row}行目のJSONが無効なため、この項目をスキップします'
-    Import subscriptions formats: '対応形式: OpenTubeX / FreeTube（.db）、YouTube Takeout（.csv、.json、.opml）、NewPipe（.json）、LibreTubeバックアップまたはFreeTubeエクスポート（.json）'
-    Import history formats: '対応形式: OpenTubeX / FreeTube（.db）、YouTube Takeout（.json）、LibreTubeバックアップ（.json）'
-    Import playlists formats: '対応形式: OpenTubeX / FreeTube（.db）、YouTube Takeout（.csv）'
-    Import search history formats: '対応形式: OpenTubeX / FreeTube（.db）、YouTube Takeout（.json）'
+    Import subscriptions formats: '対応形式: OpenTubeX / FreeTube（.db）、YouTube Takeout（.csv、.json、.opml）、NewPipe（.json）、NewPipeバックアップ（.zip）、LibreTubeバックアップまたはFreeTubeエクスポート（.json）'
+    Import history formats: '対応形式: OpenTubeX / FreeTube（.db）、YouTube Takeout（.json）、LibreTubeバックアップ（.json）、Invidious（.json）、NewPipeバックアップ（.zip）'
+    Import playlists formats: '対応形式: OpenTubeX / FreeTube（.db）、YouTube Takeout（.csv）、Invidious（.json）、NewPipeバックアップ（.zip）、LibreTube（.json）、Piped（.json）'
+    Import search history formats: '対応形式: OpenTubeX / FreeTube（.db）、YouTube Takeout（.json）、NewPipeバックアップ（.zip）、LibreTubeバックアップ（.json）'
     Channel playback speeds: "チャンネル別の再生速度"
     Import channel playback speeds: "チャンネル別再生速度のインポート"
     Channel playback speeds file: "チャンネル別再生速度ファイル"
@@ -1766,6 +1867,7 @@ Tutorial:
     Title: 設定とプロファイル
     Description: プロファイルメニューには、クイック設定、ダウンロード、その他すべての設定がまとめられています。右クリックするとプロファイルを切り替えられます。
     Touch Description: プロファイルメニューには、クイック設定、ダウンロード、その他すべての設定がまとめられています。長押しするとプロファイルを切り替えられます。
+    Remote Description: プロファイルメニューには、クイック設定、ダウンロード、その他すべての設定がまとめられています。長押しするとプロファイルを切り替えられます。
 About:
   Project: プロジェクト
   Community: コミュニティ
@@ -1848,6 +1950,7 @@ Channel:
     Correct: "正解"
     Incorrect: "不正解"
   Show refresh errors: "更新エラーを表示"
+  Track removed videos: 消えた動画を追跡
 Video:
   Play in Background: "バックグラウンドで再生"
   Info panel source: '出典: {source}'
@@ -1856,6 +1959,9 @@ Video:
   Mark As Fully Watched: 最後まで視聴済みにする
   AI-generated video summary: "AI 生成の動画概要"
   Quality and accuracy may vary: "品質と精度は異なる場合があります"
+  Show AI Summary: "AI 概要を表示"
+  No AI summary: "YouTube にはこの動画の AI 概要がありません"
+  Failed to load AI summary: "AI 概要を読み込めませんでした"
   Includes paid promotion: 有料プロモーションを含みます
   Age Restricted Badge: 年齢制限あり
   Music Video Badge: ミュージックビデオ
@@ -2215,6 +2321,7 @@ Video:
     Confirm Arguments Warning: "引数によってはプログラムを実行したりファイルを上書きしたりできます。自分で追加した場合のみ続行してください。"
     Run: "実行"
     LaunchCanceledTemplate: "{externalPlayer} を開きませんでした"
+  Save Thumbnail: サムネイルを保存
 Playlist:
   Playlist Already Preloaded: "プレイリストのすべての動画は先読み済みです"
   Playlist Preload Progress: "動画を先読み中: {requested} 本中 {completed} 本"
@@ -2228,6 +2335,8 @@ Playlist:
   Playlist Preload Pagination Failed: "再生リスト全体を読み込めなかったため、先読みを中止しました。"
   Add Playlist to Queue: "再生リストをキューに追加"
   Playlist Added to Queue: "再生リストをキューに追加しました"
+  Sort By:
+    Default: デフォルト
 Change Format:
   yt-dlp Error Template: "yt-dlpでストリームを取得できませんでした: {error}"
   Local Video File: ローカル動画ファイル
@@ -2327,6 +2436,7 @@ Context Menu:
   Selection Too Long: 選択範囲が検索には長すぎます（{count}文字超）
   Background Tab: バックグラウンドタブ
   Open in an Incognito Tab: シークレット タブで開く
+  Copy Links: "リンクをコピー"
 Tab Organizer:
   Tab History: "タブの履歴"
   Current Page: "現在のページ"
@@ -2383,6 +2493,7 @@ Tab Organizer:
   Close Tab: '{title}を閉じる'
   No Open Results: 検索に一致する開いているタブはありません。
   Recently Closed: 最近閉じたタブ
+  Recently Closed Hint: "長押しすると最近閉じたタブをすべて表示します"
   Clear: 消去
   No Closed Results: 検索に一致する最近閉じたタブはありません。
   Drag Tab: ドラッグしてグループに移動
@@ -2486,6 +2597,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: 動画と音声のストリームをサーバー経由で中継します。YouTube はリクエスト元のアドレスにのみストリームを提供するため、サーバーとインターネット接続を共有している場合を除き、オンのままにしてください。サムネイルは常に YouTube から直接読み込まれます。
     Notifications: ライブ配信、新しいアップロード、自動ダウンロードを OpenTubeX がどのように通知するかを選択します。「システムとアプリ内」では、OpenTubeX を使用中はアプリ内に、それ以外はシステム通知として表示され、ベルに保存されます。「オフ」では通知の設定項目も非表示になります。
     Ignore System Haptics Setting: Android の設定でタッチ操作時のフィードバックがオフでも、長押しやジェスチャーで振動します。
+    Content Language: YouTube が動画のタイトルと説明を翻訳する言語（翻訳がある場合）で、日付や回数の表示にも使われます。ローカル API のみに適用されます。
   Proxy Settings:
     IP Block Recovery Script Path: IPブロックを検出したときに実行するスクリプトファイルのパスです。OpenTubeXは処理の完了を待ってから動画を再読み込みします。フォールバックが有効な場合は、フォールバックにも失敗したときだけ実行します。
   Player Settings:
@@ -2502,6 +2614,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: 有効で再生速度が1倍以外の場合、通常の時刻表示の後に、再生速度を反映した時刻を括弧内に表示します。
     Use YouTube-style Shorts: 登録チャンネルとチャンネルのページでショート動画を縦長のグリッドに表示し、YouTube形式のショート動画プレーヤーを使用します。
     Loop Shorts: 有効にするとショート動画を自動的に最初から再生します。無効にすると最後で停止し、再生ボタンを表示します。
+    Autoplay Next Short: 有効にすると、ショート動画が終わったときにフィードの次のショート動画を再生します。最後のショート動画や、コメントなどのパネルを開いているショート動画では、代わりに「ショート動画をループ再生」の設定に従います。
     Enable Video Zoom: プレーヤーの設定メニューにズーム操作を表示し、キーボードショートカットとパン操作を有効にします。
     Enable Seek History: アプリを閉じるまで、各動画でどこからジャンプしたかを記憶します。プレーヤーの設定メニューにシーク履歴の一覧を表示し、キーボードショートカットを有効にします。
     Voice-over Translation: 翻訳を要求すると、動画ID、長さ、選択した言語を非公式のYandex吹き替え翻訳サービスへ送信します。既定では無効です。
@@ -2567,6 +2680,8 @@ Tooltips:
     Platforms Auto Refresh Interval: アプリを開いている間に OpenTubeX が他のプラットフォームでフォロー中のチャンネルを自動更新する間隔です。
     Enable Twitch Page: ナビゲーションとコマンドパレットから Twitch ページを開けるようにします。このページでは、人気のカテゴリーやライブ中のチャンネルを見たり、Twitch を検索したりできます。
     Twitch Notify When Live: フォロー中の Twitch チャンネルが配信を開始すると通知します。OpenTubeX は開いている間は数分ごとに確認し、閉じている間も登録チャンネルを更新する設定であれば確認します。
+    Track Removed Videos: 登録チャンネルの最新アップロードから動画が消えると、OpenTubeXはその動画を2回確認し、削除、非公開、限定公開になった場合や利用できなくなった場合に「消えた動画」に表示します。検出できるのは、以前フィードに表示されたことのある動画だけで、古い動画もときどき確認します。チャンネルごとに、その登録設定でオフにできます。メタデータの履歴が必要で、この設定と一緒にオンになります。メタデータの履歴には動画のタイトルとサムネイルが保存され、履歴を消去すると消えた動画も消去されます。
+    Check Older Videos: 追跡中のチャンネルの最新アップロードに含まれなくなった動画の一部と、一部のチャンネルの総視聴回数をOpenTubeXが確認する頻度です。チャンネルの視聴回数が減ると、そのチャンネルの動画が早めに確認されますが、動画が消えたかどうかは各動画の確認だけで判断します。
   Theme Settings:
     Toggle Playback With Tab Icon: 再生中または一時停止中の動画があるタブのアイコンをクリックすると、そのタブに切り替えずに一時停止または再開します。
     Only Show Important Notifications: 操作の確認や状態を伝えるだけのアプリ内通知を非表示にします（「元に戻す」が表示されるものも含みます）。エラー、警告、設定したリマインダー、およびアップデートの確認など判断を求める通知は引き続き表示されます。登録チャンネルの更新などのバックグラウンド処理の進捗は、通知ではなく全体の進捗バーに表示されます。システム通知には影響しません。
@@ -2602,9 +2717,9 @@ KeyboardShortcutPrompt:
   Reassign: 割り当て直す
   Sections:
     App:
-      Tabs: "アプリ:\_タブ"
-      Search and Page: "アプリ:\_検索とページ"
-      Window and View: "アプリ:\_ウィンドウと表示"
+      Tabs: "アプリ: タブ"
+      Search and Page: "アプリ: 検索とページ"
+      Window and View: "アプリ: ウィンドウと表示"
   New Tab: 新しいタブを作成
   Close Tab: 現在のタブを閉じる
   Reload Tab: 現在のタブを再読み込み
@@ -2659,9 +2774,9 @@ CommandPalette:
     One Tab: 先に別のタブを開いてください
     Active Tab: 現在のタブです
     Active Profile: 現在のプロフィールです
-    Download Finished: このダウンロードはすでに終了しています
     Video: 先に動画を開いてください
 Downloads:
+  Unsupported yt-dlp Option: 'この yt-dlp オプションは使用できません: {option}'
   Customize Download: 'カスタマイズ…'
   Download Started: '「{title}」のダウンロードを開始しました'
   Already Downloading: '「{title}」はすでにダウンロード中です'
@@ -2693,6 +2808,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: 失敗、キャンセル、スキップ、不明の項目を消去
   Clear From List: 一覧から消去
   Show in Folder: フォルダーで表示
+  Share: 共有
+  Open With: アプリで開く…
   Play Download: ダウンロードしたファイルを再生
   Retry Download: ダウンロードを再試行
   Pause Download: ダウンロードを一時停止
@@ -2963,6 +3080,9 @@ Subscription Groups:
   Delete Failed: グループを削除できませんでした。
   Group Icon: グループアイコン
   No Icon: アイコンなし
+  Show Channels in All: 「すべて」にチャンネルを表示
+  Show Channels in All Description: 無効にすると、このグループのみに属するチャンネルは「すべて」の登録チャンネルフィードから非表示になります。
+  All Hidden From All: 現在のプロファイルのすべてのチャンネルが「すべて」フィードから非表示になっています。
 Yattee Server:
   API Error (Click to copy): Yattee Server エラー（クリックしてコピー）
   Unsupported page: このページは Yattee サーバーでは利用できません。内部 API で読み込むには「{fallbackSetting}」をオンにしてください。
@@ -2974,6 +3094,7 @@ Yattee Server:
     Not configured: 「設定」→「詳細設定」で Yattee サーバーの URL を入力してください。
     HTTPS required: Android では、HTTPS を使用する Yattee サーバーの動画しか再生できません。
     Streams unavailable: この動画のストリームを Yattee サーバーから読み込めませんでした。「設定」→「詳細設定」の「接続テスト」でサーバーを確認してください。
+    Unreachable: Yattee サーバー ({instance}) に接続できませんでした。設定 → 詳細設定 で URL とサーバーが稼働しているか確認してください。
 Yattee Fallback Warning: このリクエストは設定した Yattee サーバーを経由せず、YouTube に直接接続するため、IP アドレスが公開されます。
 Update With Package Manager: '{packageManager} で更新:'
 Update Command Copied: '更新コマンドをコピーしました'
@@ -3084,3 +3205,37 @@ Incognito Tab: シークレット タブ
 Text Translation:
   Translating, please wait: 翻訳中です。しばらくお待ちください
   Translation failed: 翻訳に失敗しました
+Invidious:
+  Errors:
+    Not configured: Invidious インスタンスが設定されていません。設定 → 詳細設定 から選択してください。
+    Unreachable: Invidious インスタンス ({instance}) に接続できませんでした。停止しているか、接続がブロックされている可能性があります。設定 → 詳細設定 で別のインスタンスを試してください。
+    Unreachable Web: Invidious インスタンス ({instance}) に接続できませんでした。停止しているか、接続（VPN など）がブロックされているか、CORS ヘッダーが不足している可能性があります。設定 → 詳細設定 で別のインスタンスを試してください。
+    Server error: Invidious インスタンス ({instance}) がエラーを返しました (HTTP {status})。
+Thumbnail Saved: サムネイルを保存しました
+Thumbnail Save Failed: サムネイルを保存できませんでした。{error}
+Thumbnail File Not Found: 保存したサムネイルが見つかりませんでした。
+Automatic Thumbnail Save Failed: 「{title}」のサムネイルを保存できませんでした
+Removed Videos:
+  Removed Videos: 消えた動画
+  Description: 登録チャンネルの最新アップロードから消えた動画と、OpenTubeXが確認した結果です。保持した動画は保存期間が過ぎても残ります。
+  Tracking Off: 消えた動画の追跡はオフになっています。
+  Open Settings: 設定を開く
+  Empty: 消えた動画はまだ見つかっていません
+  Empty Filter Message: これらのフィルターに一致する消えた動画はありません。
+  Status Filter: 状態
+  All Statuses: すべての状態
+  Detected Filter: 検出日
+  Detected: "{date}に検出"
+  Last Seen: "{date}に最終確認"
+  Keep: 保持
+  Statuses:
+    Deleted: 削除済み
+    Private: 非公開
+    Unlisted: 限定公開
+    Unavailable: 利用できなくなりました
+    Unverified: 確認できませんでした
+  Notifications:
+    Deleted: "{channel}が動画を削除しました"
+    Private: "{channel}が動画を非公開にしました"
+    Unlisted: "{channel}が動画を限定公開にしました"
+    Unavailable: "{channel}の動画が利用できなくなりました"

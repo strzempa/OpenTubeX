@@ -1,4 +1,5 @@
-import { test, expect, sel, abortUnmockedRequest } from '../../helpers/app.mjs'
+import { test, expect, sel, abortUnmockedRequest, goTo } from '../../helpers/app.mjs'
+import { mockUnplayableWatchPage, watchHistoryEntry } from '../../helpers/watch.mjs'
 
 test.describe('Ctrl+Tab responsiveness', () => {
   test.use({ seed: { settings: { uiScale: 125, showTabPreviews: true, fetchSubscriptionsAutomatically: false } } })
@@ -183,6 +184,126 @@ test.describe('desktop tab switching at 125%', () => {
     }
   })
 })
+
+test.describe('switching back to a large page', () => {
+  test.use({ seed: { settings: { reducedMotion: 'on', showTabPreviews: false, fetchSubscriptionsAutomatically: false } } })
+
+  test('keeps the style and layout of background tabs', async ({ page }) => {
+    await page.route(/^https?:\/\//, abortUnmockedRequest)
+    const rowCount = 3000
+    const large = await page.evaluate(() => window.ftElectron.tabs.create({ route: '/history', makeActive: true }))
+    const content = page.locator(`.tabContent[data-tab-id="${large.id}"] > .routerView`)
+    await expect(content).toBeVisible()
+    // Stands in for a long list, such as several thousand subscribed channels.
+    await content.evaluate((element, rowCount) => {
+      const rows = document.createElement('div')
+      for (let index = 0; index < rowCount; index++) {
+        const row = document.createElement('div')
+        row.className = 'ft-card'
+        row.append(document.createElement('span'), `Row ${index}`)
+        rows.append(row)
+      }
+      element.append(rows)
+    }, rowCount)
+    const other = await page.evaluate(() => window.ftElectron.tabs.create({ route: '/stats', makeActive: true }))
+    await expect(page.locator(`.tabContent[data-tab-id="${other.id}"]`)).toHaveAttribute('aria-hidden', 'false')
+    await settlePageLayout(page)
+
+    const work = await traceStyleAndLayoutWork(page, async () => {
+      await page.locator(`.tab[data-tab-id="${large.id}"]`).click()
+      await expect(page.locator(`.tabContent[data-tab-id="${large.id}"]`)).toHaveAttribute('aria-hidden', 'false')
+      await settlePageLayout(page)
+    })
+    console.log('Switch back to a large page:', work)
+    // Restyling and laying out the whole page took the most time of a switch
+    // to a long list. The rows alone have twice as many elements as allowed.
+    expect(work.restyledElements).toBeLessThan(rowCount)
+    expect(work.laidOutObjects).toBeLessThan(rowCount)
+  })
+})
+
+test.describe('Watch over a large page', () => {
+  test.use({
+    seed: {
+      history: [{ ...watchHistoryEntry, title: 'Behind Watch test video' }],
+      settings: { reducedMotion: 'on', fetchSubscriptionsAutomatically: false }
+    }
+  })
+
+  test('keeps the style and layout of the page behind Watch', async ({ app, page }) => {
+    await mockUnplayableWatchPage(app, page)
+    const rowCount = 3000
+    await goTo(page, 'history')
+    const content = page.locator('.tabContent[aria-hidden="false"] > .routerView')
+    await expect(content.getByText('Behind Watch test video')).toBeVisible()
+    // Stands in for a long list, such as a long history.
+    await content.evaluate((element, rowCount) => {
+      const rows = document.createElement('div')
+      for (let index = 0; index < rowCount; index++) {
+        const row = document.createElement('div')
+        row.className = 'ft-card'
+        row.append(document.createElement('span'), `Row ${index}`)
+        rows.append(row)
+      }
+      element.append(rows)
+    }, rowCount)
+    const openWatch = async () => {
+      await content.getByText('Behind Watch test video').click()
+      await expect(page).toHaveURL(/#\/watch\//)
+      await expect(page.locator('.tabContent[aria-hidden="false"] .browsingBehindWatch')).toHaveCount(1)
+      await expect(page.locator('.errorMessage')).toBeVisible({ timeout: 30_000 })
+      await settlePageLayout(page)
+    }
+    const goBack = async () => {
+      await page.locator(sel.backButton).click()
+      await expect(page).toHaveURL(/#\/history$/)
+      await expect(page.locator('.browsingBehindWatch')).toHaveCount(0)
+      await settlePageLayout(page)
+    }
+    // The player's styles, which load with the first Watch page, define
+    // custom properties for the whole document, which restyles it once.
+    await openWatch()
+    await goBack()
+
+    const work = await traceStyleAndLayoutWork(page, async () => {
+      await openWatch()
+      await goBack()
+    })
+    console.log('Watch and back over a large page:', work)
+    // Hiding the page with inherited properties and inert, and pausing the
+    // animations of all its elements, restyled every row on the way to Watch
+    // and again on the way back.
+    expect(work.restyledElements).toBeLessThan(rowCount)
+    expect(work.laidOutObjects).toBeLessThan(rowCount)
+  })
+})
+
+/**
+ * Counts the elements the page restyles and the objects it lays out.
+ * @param {import('@playwright/test').Page} page
+ * @param {() => Promise<void>} action
+ */
+async function traceStyleAndLayoutWork(page, action) {
+  const session = await page.context().newCDPSession(page)
+  const events = []
+  session.on('Tracing.dataCollected', ({ value }) => events.push(...value))
+  await session.send('Tracing.start', { categories: 'devtools.timeline', transferMode: 'ReportEvents' })
+  try {
+    await action()
+  } finally {
+    const complete = new Promise(resolve => session.once('Tracing.tracingComplete', resolve))
+    await session.send('Tracing.end')
+    await complete
+    await session.detach()
+  }
+  let restyledElements = 0
+  let laidOutObjects = 0
+  for (const event of events) {
+    if (event.name === 'UpdateLayoutTree') restyledElements += event.args?.elementCount ?? 0
+    if (event.name === 'Layout') laidOutObjects += event.args?.beginData?.dirtyObjects ?? 0
+  }
+  return { restyledElements, laidOutObjects }
+}
 
 /** Wait for pending resize and mutation observer deliveries before sampling. */
 async function settlePageLayout(page) {

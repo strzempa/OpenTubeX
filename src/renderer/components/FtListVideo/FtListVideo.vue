@@ -31,6 +31,7 @@
       <FtIcon :icon="thumbnailSwipe.action.icon" />
     </div>
     <div
+      ref="card"
       class="ft-list-video ft-list-item"
       :class="{
         list: effectiveListTypeIsList,
@@ -576,6 +577,17 @@
       :thumbnail="thumbnail"
       @close="showDownloadPrompt = false"
     />
+    <FtVideoSummaryPrompt
+      v-if="showSummaryPrompt"
+      :video-id="id"
+      :title="displayTitle"
+      @close="showSummaryPrompt = false"
+    />
+    <FtVideoSummaryPopover
+      v-if="canShowAiSummary && videoCardAiSummaries.includes('hover')"
+      :target="card"
+      :video-id="id"
+    />
   </div>
 </template>
 
@@ -594,9 +606,12 @@ import { ytDlp } from '../../helpers/ytDlp'
 import { cardDownloadId, playDownloadedFile, refreshDownloadRecords } from '../../helpers/downloadPlayback'
 import { queueSwipeAction, findSwipeDownload, downloadSwipeAction } from '../../helpers/videoSwipeActions'
 import { supportsYtDlp } from '../../helpers/ytDlpCapabilities'
+import { saveThumbnailManually, supportsThumbnailSaving } from '../../helpers/thumbnailSaving'
 import { FtIcon } from '@opentubex/icons'
 import { computed, inject, onBeforeUnmount, onMounted, ref, toRef, useTemplateRef, watch } from 'vue'
 import WatchVideoDownloadPrompt from '../WatchVideoDownloadPrompt/lazyWatchVideoDownloadPrompt'
+import FtVideoSummaryPopover from '../FtVideoSummaryPopover/FtVideoSummaryPopover.vue'
+import FtVideoSummaryPrompt from '../FtVideoSummaryPrompt/FtVideoSummaryPrompt.vue'
 import { downloadMenuItem } from '../../helpers/templateDownloads'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
@@ -639,6 +654,7 @@ import { invidiousGetVideoInformation } from '../../helpers/api/invidious.js'
 import { requestWithFallback } from '../../helpers/api/fallback.js'
 import { isOnAiSlopList } from '../../helpers/aiSlopList.js'
 import { isHistoryEntryWatched } from '../../helpers/history.js'
+import { isOriginalTitleOutdated, noteOriginalTitleShown, reportOriginalTitle } from '../../helpers/originalFeedTitles.js'
 import { liveReminder, supportsLiveReminders } from '../../helpers/liveReminders'
 import { withThumbnail } from '../../helpers/notificationHistory'
 import { getUpcomingPremiereTimestamp } from '../../helpers/subscription-entries.js'
@@ -674,6 +690,10 @@ const props = defineProps({
   playlistType: {
     type: String,
     default: null
+  },
+  playlistSortOrder: {
+    type: String,
+    default: ''
   },
   playlistItemId: {
     type: String,
@@ -822,6 +842,15 @@ const isAiSlopWarned = computed(() => isOnAiSlopList(store.getters.getAiSlopWarn
 const isUpcoming = ref(false)
 const isStation = ref(false)
 const showDownloadPrompt = ref(false)
+const showSummaryPrompt = ref(false)
+const card = useTemplateRef('card')
+
+const videoCardAiSummaries = computed(() => store.getters.getVideoCardAiSummaries)
+
+// Only the local API returns YouTube's summaries. Invidious users never contact YouTube directly.
+const canShowAiSummary = computed(() => process.env.SUPPORTS_LOCAL_API &&
+  backendPreference.value === 'local' &&
+  !isUpcoming.value && !isLive.value && !isStation.value)
 const pendingSwipeRemoval = ref(null)
 const IS_CAPACITOR = !!process.env.IS_CAPACITOR
 const enableDownloads = computed(() => store.getters.getEnableDownloads)
@@ -1292,6 +1321,20 @@ const videoMenuOptions = computed(() => {
           label: t('Downloads.Download Video'),
           value: 'download',
           icon: ['fas', 'download']
+        }]
+      : []),
+    ...(supportsThumbnailSaving && store.getters.getEnableThumbnailSaving
+      ? [{
+          label: t('Video.Save Thumbnail'),
+          value: 'saveThumbnail',
+          icon: ['fas', 'file-image']
+        }]
+      : []),
+    ...(canShowAiSummary.value && videoCardAiSummaries.value.includes('menu')
+      ? [{
+          label: t('Video.Show AI Summary'),
+          value: 'showAiSummary',
+          icon: ['fas', 'robot']
         }]
       : [])
   ]
@@ -1991,6 +2034,18 @@ function handleOptionsClick(option) {
     case 'download':
       showDownloadPrompt.value = true
       break
+    case 'saveThumbnail':
+      saveThumbnailManually({
+        videoId: id.value,
+        // The title as shown, without distraction-free formatting
+        title: showDeArrowTitle.value && deArrowCache.value?.title ? deArrowCache.value.title : title.value,
+        channelName: channelName.value ?? undefined,
+        published: published.value
+      }, thumbnailPreference.value === 'hidden' ? null : thumbnail.value)
+      break
+    case 'showAiSummary':
+      showSummaryPrompt.value = true
+      break
   }
 }
 
@@ -2200,6 +2255,10 @@ const watchPageLinkQuery = computed(() => {
 
   if (playlistItemIdFinal.value) {
     query.playlistItemId = playlistItemIdFinal.value
+  }
+
+  if (props.playlistId && props.playlistSortOrder) {
+    query.playlistSortOrder = props.playlistSortOrder
   }
 
   if (linkDownloadId.value) {
@@ -2626,6 +2685,7 @@ function parseVideoData() {
   if (id.value !== props.data.videoId) {
     channelCollaborators.value = []
     showCollaboratorsPrompt.value = false
+    showSummaryPrompt.value = false
   }
   relativeTimeDataLoadedAt.value = Date.now()
   relativeTimeClockAtLoad.value = relativeTimeNow.value
@@ -2640,21 +2700,34 @@ function parseVideoData() {
 
   if (store.getters.getAvoidTranslation === 'entire_app' && id.value) {
     const videoId = id.value
-    const applyOriginalText = (info) => {
+    const feedTitle = props.data.title
+    const applyOriginalText = (info, { current = true } = {}) => {
       if (info === null || id.value !== videoId) return
       title.value = info.title
+      if (current && typeof feedTitle === 'string') {
+        noteOriginalTitleShown(info, feedTitle)
+        if (store.getters.getEnableVideoMetadataCache && !isIncognitoTab.value) {
+          reportOriginalTitle(videoId, feedTitle, info.title, info.fetchedAt)
+        }
+      }
       // YouTube translates channel names too. oEmbed only names the uploader,
       // so collaboration bylines keep every channel.
+      // The parsers know a single channel by its ID, even when its translated name joins words with "and"
       if (info.author && channelName.value !== null && channelCollaborators.value.length === 0 &&
-        !isCollaborativeVideoAuthor(channelName.value)) {
+        !(props.data.hasCollaborators ?? isCollaborativeVideoAuthor(channelName.value))) {
         channelName.value = info.author
       }
     }
     const cachedInfo = getCachedOembedInfo(videoId)
-    if (cachedInfo !== null) {
+    if (cachedInfo !== null && (typeof feedTitle !== 'string' || !isOriginalTitleOutdated(cachedInfo, feedTitle))) {
       applyOriginalText(cachedInfo)
     } else {
-      getOembedInfo(videoId).then(applyOriginalText)
+      // A cached original may predate a rename, so it is looked up again.
+      getOembedInfo(videoId, { refresh: cachedInfo !== null }).then(info => {
+        // If that fails, it is still closer to the creator's title than the translation.
+        if (info === null) applyOriginalText(cachedInfo, { current: false })
+        else applyOriginalText(info)
+      })
     }
   }
   // Collaboration videos have no authorId; the first collaborator is the main author
@@ -2766,7 +2839,12 @@ function removeFromHistory() {
 }
 
 function openAddToPlaylistPrompt() {
-  store.dispatch('showAddToPlaylistPromptForManyVideos', { videos: [addToPlaylistVideoData.value] })
+  // The video's own sheet stays below the watch page player on phones
+  if (phoneLayout.value) {
+    mobilePlaylistPickerOpen.value = true
+  } else {
+    store.dispatch('showAddToPlaylistPromptForManyVideos', { videos: [addToPlaylistVideoData.value] })
+  }
 }
 
 defineExpose({ openAddToPlaylistPrompt })

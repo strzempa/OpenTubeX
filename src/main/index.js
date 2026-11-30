@@ -70,6 +70,7 @@ import { DEFAULT_SEARCH_ENGINES_SETTING } from '../searchEngines'
 import { LiveReminderManager } from './LiveReminderManager'
 import { requestVoiceOverTranslation } from './voiceOverTranslation'
 import { setupVideoMetadataCacheIpc } from './videoMetadataCache'
+import { setupRemovedVideosIpc } from './removedVideos'
 import { shouldAdvanceDockMediaSequence } from './dockMediaSession'
 import { setupStorageIpc } from './storage'
 import {
@@ -102,6 +103,9 @@ import { settingSyncMessage, writeSynced } from './datastoreSync'
 import { getWindowButtonLayout, onWindowButtonLayoutChanged } from './windowButtonLayout'
 import { watchTrayColorScheme } from './trayColorScheme'
 import { createAppIconManager } from './appIcon'
+import { createLinuxDesktopEntry } from './linuxDesktopEntry'
+import { createPictureInPictureIcon } from './pictureInPictureIcon'
+import { findX11PictureInPictureWindow, setX11WindowIcon } from './x11Windows'
 import { readStartupColorScheme, systemPrefersDark } from './startupColorScheme'
 import { setDiagnosticLogging, setupDiagnosticLogIpc } from './diagnosticLog'
 import { getMainTranslator, resetMainTranslator } from './mainTranslator'
@@ -113,11 +117,12 @@ import { truncateSelectionForLabel } from '../renderer/helpers/selectionLabel'
 import { setupIpBlockRecoveryIpc } from './ipBlockRecovery'
 import { isSubscriptionAutoRefreshInProgress, setupSubscriptionAutoRefreshIpc } from './subscriptionAutoRefresh'
 import { setupCastIpc } from './castIpc'
-import { createUrlOpener, getDirectOpenUrl } from './openUrl'
+import { createAppRouteUrl, createUrlOpener, getDirectOpenUrl } from './openUrl'
 import { handleTrusted, isTrustedSender, onTrusted, sendToAppWindows } from './ipc'
 import { setupPlayerCacheIpc } from './playerCacheIpc'
 import { setupPowerSaveBlockerIpc } from './powerSaveBlockerIpc'
 import { setupScreenshotFolderIpc } from './screenshotFolderIpc'
+import { saveClosedAppThumbnails, setupThumbnailSavingIpc } from './thumbnailSavingIpc'
 import { setupBackupIpc } from './backupIpc'
 import { setupLibraryNotices } from './libraryNotices'
 import { setupLiveReminderIpc } from './liveReminderIpc'
@@ -880,7 +885,8 @@ function runApp() {
     isWatched: videoId => baseHandlers.history._includesInAnyScope(videoId)
   })
   const backgroundSubscriptions = createSubscriptionBackgroundService(userDataPath, {
-    onUploads: value => uploadNotifier.observe(value).catch(() => {})
+    onUploads: value => uploadNotifier.observe(value).catch(() => {}),
+    onThumbnails: (found, configuration) => saveClosedAppThumbnails(found, configuration).catch(error => console.error(error))
   })
   // Builds archives in a worker from read-only database snapshots, so neither
   // this process nor the renderer stalls on large libraries.
@@ -974,8 +980,52 @@ function runApp() {
       ? path.join(__dirname, '../../_icons/iconColor.png')
       : path.join(__dirname, '../_icons/iconColor.png'),
     executablePath: process.env.PORTABLE_EXECUTABLE_FILE || process.execPath,
+    // Electron sets this to package.json's desktopName.
+    desktopEntry: process.platform === 'linux' && process.env.CHROME_DESKTOP
+      ? createLinuxDesktopEntry({ desktopName: process.env.CHROME_DESKTOP, executablePath: process.execPath })
+      : null,
   })
   app.whenReady().then(() => appIcon.restore())
+  const getAppWindowHandles = () => BrowserWindow.getAllWindows().map(window => window.getNativeWindowHandle())
+  let pictureInPictureIcon = null
+  try {
+    if (process.platform === 'win32') {
+      const native = loadWindowsShare(__dirname, process.env.NODE_ENV === 'development')
+      pictureInPictureIcon = createPictureInPictureIcon({
+        findWindow: () => native.findPictureInPictureWindow(getAppWindowHandles()),
+        setIcon: handle => {
+          if (!native.setWindowIcon(handle, appIcon.getIcoPath() ?? process.execPath)) {
+            throw new Error('Windows did not accept the icon')
+          }
+        }
+      })
+    } else if (process.platform === 'linux' && !isWaylandPlatform) {
+      // Wayland offers no way to set another client's icon. Taskbars show the
+      // desktop entry's icon there, which follows the app icon.
+      pictureInPictureIcon = createPictureInPictureIcon({
+        findWindow: () => findX11PictureInPictureWindow(getAppWindowHandles().map(handle => handle.readUInt32LE(0))),
+        setIcon: handle => setX11WindowIcon(handle, appIcon.getImage())
+      })
+    }
+  } catch (error) {
+    console.error('Failed to load the Picture-in-Picture window icon integration', error)
+  }
+  if (pictureInPictureIcon !== null) {
+    const { shown, hidden, refresh } = pictureInPictureIcon
+    const watchedSenders = new WeakSet()
+    onTrusted(IpcChannels.PICTURE_IN_PICTURE_SHOWN, event => {
+      const sender = event.sender
+      // A crashed or closed page never reports that its window hid.
+      if (!watchedSenders.has(sender)) {
+        watchedSenders.add(sender)
+        sender.once('destroyed', () => hidden(sender))
+        sender.on('render-process-gone', () => hidden(sender))
+      }
+      shown(sender)
+    })
+    onTrusted(IpcChannels.PICTURE_IN_PICTURE_HIDDEN, event => hidden(event.sender))
+    appIcon.onChange(refresh)
+  }
   handleTrusted(IpcChannels.SET_APP_ICON, async (event, dataUrl) => {
     if (!TabManager.getFromWebContents(event.sender)) return
     await appIcon.set(dataUrl)
@@ -2675,6 +2725,12 @@ function runApp() {
   setupLiveReminderIpc(liveReminderManager)
 
   setupVideoMetadataCacheIpc({ getConfiguredApiServerUrl })
+  setupRemovedVideosIpc({
+    show: showUrlNotification,
+    getTranslator: getMainTranslator,
+    // System notifications open the page instead of the video, which may be gone
+    getAppUrl: (path, query) => createAppRouteUrl(ROOT_APP_URL, path, query)
+  })
 
   setupStorageIpc()
 
@@ -2785,6 +2841,7 @@ function runApp() {
   setupBackupIpc({ createBackupArchive, updateSettingFromMain, checkScheduledBackup })
 
   setupScreenshotFolderIpc()
+  setupThumbnailSavingIpc()
 
   setupIpBlockRecoveryIpc({ updateSettingFromMain })
 

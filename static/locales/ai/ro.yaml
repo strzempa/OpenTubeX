@@ -112,8 +112,34 @@ Stats:
   Week by week: Pe săptămâni
   Last 14 days: Ultimele 14 zile
   Last 8 weeks: Ultimele 8 săptămâni
-  Daily chart aria: Durata zilnică de vizionare din ultimele 14 zile
   Weekly chart aria: Durata săptămânală de vizionare din ultimele 8 săptămâni
+  Period: Perioadă
+  Last 7 days: Ultimele 7 zile
+  Last 30 days: Ultimele 30 de zile
+  Last 90 days: Ultimele 90 de zile
+  Last 12 months: Ultimele 12 luni
+  All time: Toată perioada
+  Month by month: Pe luni
+  Week of: 'Săptămâna din {date}'
+  Period chart aria: 'Grafic cu durata de vizionare: {period}'
+  Unknown channel: Canal necunoscut
+  Breakdown: Canale și grupuri
+  In total: '{duration} în total'
+  Channels: Canale
+  Groups: Grupuri
+  Sort by: Sortează după
+  Watch time: Durată de vizionare
+  Videos: Videoclipuri
+  Completion rate: Rată de finalizare
+  Video count: '{count} videoclip | {count} videoclipuri | {count} de videoclipuri'
+  Channel count: '{count} canal | {count} canale | {count} de canale'
+  Completed share: '{percent} vizionate integral'
+  Average per video: '{duration} per videoclip'
+  No channel data: Încă nu există durată de vizionare cu un canal cunoscut în această perioadă. Canalele sunt înregistrate pentru videoclipurile pe care le vizionați de acum înainte.
+  Show all: 'Afișează tot ({count})'
+  Show fewer: Afișează mai puține
+  Group totals overlap: Canalele pot aparține mai multor grupuri, așa că totalurile grupurilor pot depăși împreună durata totală de vizionare.
+  Unattributed time: 'Fără un canal cunoscut: {duration}, de exemplu timpul vizionat înainte ca canalele să fie înregistrate.'
   No data: Durata de vizionare va apărea aici pe măsură ce vizionați videoclipuri.
   Estimate note: Durata de vizionare anterioară acestei actualizări este estimată pe baza progresului de redare salvat.
   Adjust imported watch time: Ajustează durata de vizionare importată
@@ -152,6 +178,11 @@ Home Page:
   Familiar: "Familiar"
   Balanced: "Echilibrat"
   Explore: "Explorează"
+  Hide saved videos: Ascunde videoclipurile salvate
+  Hide saved off: Dezactivat
+  Hide saved favorites and Watch Later: Favorite și Vizionează mai târziu
+  Hide saved all playlists: Toate listele de redare
+  Hide saved videos description: Videoclipurile salvate influențează în continuare recomandările tale.
   Related to: "Legat de {title}"
   More from: "Mai multe de la {channel}"
   Matches interest: "Corespunde interesului tău pentru {topic}"
@@ -269,11 +300,11 @@ Subscriptions:
     Platform: Platformă
     All Platforms: Toate platformele
     Followed Channels: Canale urmărite pe alte platforme
-    Description: Urmărește canale de pe Twitch, SoundCloud, PeerTube, Rumble, Odysee și media.ccc.de pentru a vedea ce încarcă în fila Platforme a abonamentelor tale. Găsește canale prin căutare sau adaugă-le după adresa paginii lor. Conținutul lor este redat cu yt-dlp.
+    Description: Urmărește canale de pe Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion și media.ccc.de pentru a vedea ce încarcă în fila Platforme a abonamentelor tale. Găsește canale prin căutare sau adaugă-le după adresa paginii lor. Conținutul lor este redat cu yt-dlp.
     Platform Description: Urmărește canale de pe {platform} pentru a vedea ce încarcă în fila Platforme a abonamentelor tale. Găsește canale prin căutare sau adaugă-le după adresa paginii lor. Conținutul lor este redat cu yt-dlp.
     Add Channel: Adaugă canal
     Search Or Paste Channel: Căutați sau lipiți adresa unui canal
-    Invalid Channel: Introdu adresa paginii unui canal de pe Twitch, SoundCloud, PeerTube, Rumble, Odysee sau media.ccc.de.
+    Invalid Channel: Introdu adresa paginii unui canal de pe Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion sau media.ccc.de.
     Channel Not Found: Nu există niciun canal la această adresă.
     Channel Already Followed: Urmărești deja acest canal.
     Channel Could Not Be Loaded: Canalul nu a putut fi încărcat.
@@ -319,7 +350,7 @@ User Playlists:
   Removal threshold: "Prag de eliminare"
   Removal threshold Tooltip: "Videoclipurile sunt eliminate după atingerea procentului selectat și când au rămas cel mult 2 minute. La 0%, sunt eliminate când începe redarea. La 100%, sunt eliminate la încheierea redării."
   Repair Playlists: Repară listele de redare
-  Repair Description: Restabilește detaliile video lipsă după importarea unui ZIP YouTube Takeout. Ordinea listelor de redare rămâne neschimbată.
+  Repair Description: Restabilește detaliile video lipsă după importarea listelor de redare. Ordinea listelor de redare rămâne neschimbată.
   Remove Unavailable Videos: "Eliminați videoclipurile indisponibile"
   Remove Unavailable Videos Confirmation: "Eliminați videoclipurile indisponibile? Găsite: {count}. Nu s-a putut verifica: {uncertain}. Videoclipurile neverificate vor fi păstrate."
   Add Missing Videos: "Adaugă videoclipurile lipsă din lista de redare sursă"
@@ -484,6 +515,7 @@ Settings:
     All Settings: Toate setările
     Profile Selector Hint: Puteți schimba profilul și făcând clic dreapta pe pictograma profilului
     Profile Selector Touch Hint: Puteți schimba profilul și apăsând lung pe pictograma profilului
+    Profile Selector Remote Hint: Puteți schimba profilul și apăsând lung pe pictograma profilului
   Categories:
     General Description: Limbă, pornire, file și traducere
     Appearance: Aspect
@@ -492,7 +524,7 @@ Settings:
     Layout: Aranjament
     Playback Description: Setări implicite ale playerului, subtitrări și setări pentru fiecare canal
     Subscriptions Description: Reîmprospătarea fluxurilor, notificări despre videoclipuri noi și fluxuri RSS
-    Downloads Description: Dosar de descărcare, șabloane și descărcări automate
+    Downloads Description: Dosar de descărcare, șabloane, descărcări automate și miniaturi
     Focus: Concentrare
     Focus Description: Conținut ascuns, limite de vizionare, mementouri și control parental
     Add-ons: Suplimente
@@ -680,6 +712,14 @@ Settings:
       Tooltip: Încarcă comentariile la deschiderea paginii și încarcă mai multe pe măsură ce derulezi.
     Haptic Feedback: Feedback haptic
     Ignore System Haptics Setting: Ignoră setarea haptică a sistemului
+    Sections:
+      Startup and Tabs: Pornire și file
+      Language and Region: Limbă și regiune
+      System: Sistem
+      Browsing: Navigare
+    Content Language:
+      Content Language: Limba conținutului
+      App Language: Limba aplicației
   Context Menu Search Settings:
     Context Menu Search Settings: Căutare din meniul contextual
     Description: Alegeți motoarele de căutare care apar când faceți clic dreapta pe textul selectat. Căutările se deschid în browserul implicit.
@@ -1020,6 +1060,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Afișează marcajul temporal ajustat la viteza de redare
     Use YouTube-style Shorts: Folosește videoclipuri Shorts în stil YouTube
     Loop Shorts: Redă videoclipurile Shorts în buclă
+    Autoplay Next Short: Redă automat următorul videoclip Shorts
     Remember Volume: Reține volumul
     Skip Silence: Omite liniștea
     Show Skip Silence Toggle: Afișează comutatorul pentru omiterea liniștii
@@ -1160,6 +1201,8 @@ Settings:
     Automatic Downloads No Channels: Abonați-vă la un canal înainte de a configura descărcările automate.
     No Matching Automatic Download Channels: Niciun canal nu corespunde căutării.
     Automatic Downloads Livestreams: Transmisiuni în direct
+    Automatic Downloads Save Thumbnails: Salvează miniaturile
+    No Media Download: Nu descărca conținut media
     Minimum Duration Seconds: Durată minimă (secunde)
     Maximum Duration Seconds: Durată maximă (secunde)
     Minimum File Size MB: Dimensiune minimă a fișierului (MB)
@@ -1173,6 +1216,18 @@ Settings:
       Download Automatically Only: Descarcă automat doar
       On Unmetered Networks: În rețele necontorizate
       While Charging: În timpul încărcării
+  Thumbnail Saving:
+    Thumbnail Saving: Miniaturi
+    Enable: Activează salvarea miniaturilor
+    Folder: Dosar pentru miniaturi
+    Folder Placeholder: Se cere la prima salvare
+    Ask Where To Save Description: Acest dispozitiv întreabă unde să salveze fiecare miniatură.
+    File Name Label: Tiparul denumirii fișierelor
+    File Name Tooltip: Puteți utiliza variabilele de mai jos. %c Numele canalului. %v Titlul videoclipului. %i ID-ul videoclipului. %Y Anul 4 cifre. %M Luna 2 cifre. %D Ziua 2 cifre. %H Ora 2 cifre. %N Minutul 2 cifre. %S Secunda 2 cifre. Data este cea a publicării videoclipului sau, dacă nu este cunoscută, cea a salvării miniaturii.
+    Automatic Saving Description: Pentru a salva automat miniaturile videoclipurilor noi, activați „Salvează miniaturile” pentru canalele lor în „Gestionează descărcările automate”. Salvarea automată necesită un dosar pentru miniaturi.
+    Example:
+      Title: Titlul videoclipului
+      Channel: Numele canalului
   External Software Settings:
     Create YouTube session: "Creează o sesiune YouTube"
     YouTube session hint: "Autentifică-te dacă este necesar și salvează sesiunea. Alege în setări dacă să o folosești pentru descărcări, redare sau subtitrări."
@@ -1326,6 +1381,7 @@ Settings:
     History Data: Istorice stocate
     Video Metadata Description: Stochează titluri, miniaturi și descrieri anterioare pentru videoclipurile acceptate. Versiunile vechi nu pot fi recreate după ștergere.
     Video Metadata Effect: Versiunile salvate ale metadatelor vor fi șterse definitiv. Detaliile actuale ale videoclipului pot fi preluate din nou.
+    Removed Videos Effect: "Vor fi șterse și videoclipurile eliminate găsite în abonamentele tale, inclusiv cele pe care le-ai păstrat."
     Watch History: Istoric și statistici de vizionare
     Watch History Description: Istoricul vizionărilor înregistrează videoclipurile vizionate și progresul. Statisticile de vizionare stochează totalurile zilnice. Perioada de păstrare se aplică numai istoricului vizionărilor.
     Clear Watch Statistics: Șterge statisticile de vizionare
@@ -1374,6 +1430,11 @@ Settings:
       Enable Twitch Page: Activează pagina Twitch
       Notify When Live: Notifică atunci când canalele Twitch urmărite intră live
       Auto Refresh Interval: Interval de reîmprospătare automată a altor platforme
+    Track Removed Videos: Urmărește videoclipurile eliminate
+    Notify About Removed Videos: Notifică despre videoclipurile eliminate
+    Keep Removed Videos For: Păstrează videoclipurile eliminate timp de
+    Show Removed Videos: Afișează videoclipurile eliminate
+    Check Older Videos: Verifică videoclipurile mai vechi
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Ascunde videoclipurile vizionate în căutare și recomandări"
     Hide Full Screen Video Title: Ascunde titlul videoclipului în fereastră completă / pe ecran complet
@@ -1409,6 +1470,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "Oprește redarea automată la ora de culcare și după limita zilnică"
     Hide Popularity Graph: "Ascunde graficul de popularitate"
     AI Video Summaries: Rezumate video generate de IA
+    Video Card AI Summaries:
+      Video Card AI Summaries: "Rezumate IA pe cardurile videoclipurilor"
+      Context Menu: "Meniu contextual"
+      Hover: "La trecerea cursorului"
     Hide: Ascunde
     Collapsed: Restrânse
     Expanded: Extinse
@@ -1426,6 +1491,8 @@ Settings:
     Sections:
       Digital Wellbeing: "Bunăstare digitală"
       Visible While Paused: Vizibile în pauză în fereastră completă / pe ecran complet
+      Subscriptions and Channels: Abonamente și canale
+      Blocked Content: Conținut blocat
     Hide Channel Avatars: Ascunde avatarurile canalelor
     Shorten View Counts: Abreviază numărul de vizionări, comentarii și aprecieri ale comentariilor
     Hide Live Chat Replay: Ascunde reluarea chatului în direct
@@ -1440,9 +1507,43 @@ Settings:
     Add: Adaugă
     Remove: Elimină
     Hide Channel Shows: Ascunde fila „Emisiuni” a canalului
+    Rows:
+      Video Lists: Liste de videoclipuri
+      Video Lists Description: Fluxuri, rezultate de căutare, pagini de canale și În continuare
+      App Interface: Interfața aplicației
+      Engagement: Interacțiune
+      Comments and Chat: Comentarii și chat
+      Recommendations: Recomandări
+      Player Extras: Funcții suplimentare ale playerului
+    Chips:
+      Channel Avatars: Avatarurile canalelor
+      Subscriber Counts: Număr de abonați
+      Live Streams: Stream-uri live
+      Upcoming Premieres: Premiere viitoare
+      Playlist Stats: Statisticile listei de redare
+      Recommendation Details: Motivele recomandărilor
+      Sharing Actions: Butoane de sharing
+      Watched in Subscriptions: Videoclipuri vizionate în abonamente
+      Watched in Search and Recommendations: Videoclipuri vizionate în căutare și recomandări
+      Startup Splash: Ecran de pornire
+      Header Sync Indicator: Indicator de sincronizare din antet
+      Featured Channels: Canale recomandate
+      Likes and Dislikes: Like-uri și dislike-uri
+      Comment Likes: Aprecierile comentariilor
+      Popularity Graph: Grafic de popularitate
+      Repeat Stats: Statistici de repetare
+      Profile Pictures in Comments: Imagini de profil în comentarii
+      Live Chat: Chat live
+      Live Chat Replay: Reluarea chatului în direct
+      End-Screen Recommendations: Recomandări de pe ecranul de final
+      End-Screen Annotations: Adnotări de pe ecranul final
+      Paid Promotion Badge: Insigna de promovare plătită
+      A-B Repeat: Repetare A-B
+      Full Screen Video Title: Titlul videoclipului în fereastră completă și pe ecran complet
   Data Settings:
     Backup separate profile data: "Această copie de rezervă conține și datele unui profil separat ({count}), care sunt restaurate în acel profil. | Această copie de rezervă conține și datele a {count} profiluri separate, care sunt restaurate în acele profiluri. | Această copie de rezervă conține și datele a {count} de profiluri separate, care sunt restaurate în acele profiluri."
     Subscription cache file: "Acest fișier stochează în cache doar videoclipurile din abonamentele tale, nu și canalele. Alege în schimb profiles.db sau un export al abonamentelor."
+    Not a NewPipe backup: "Acest fișier ZIP nu este o copie de rezervă NewPipe."
     Settings could not be imported: "Setările nu au putut fi importate"
     Some settings could not be imported: "Nu toate setările au putut fi importate (eșuate: {failed} din {total})"
     Scheduled backups: "Copii de siguranță programate"
@@ -1495,10 +1596,10 @@ Settings:
     Setting object has insufficient data, skipping item: Obiectul de setare nu conține suficiente date, elementul este omis
     Unknown setting key: 'Cheie de setare necunoscută: {key}'
     Non-transferable setting key: 'Cheie de setare netransferabilă: {key}'
-    Import subscriptions formats: 'Formate acceptate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), copie de rezervă LibreTube sau export FreeTube (.json)'
-    Import history formats: 'Formate acceptate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), copie de rezervă LibreTube (.json)'
-    Import playlists formats: 'Formate acceptate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Formate acceptate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Formate acceptate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), copie de rezervă NewPipe (.zip), copie de rezervă LibreTube sau export FreeTube (.json)'
+    Import history formats: 'Formate acceptate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), copie de rezervă LibreTube (.json), Invidious (.json), copie de rezervă NewPipe (.zip)'
+    Import playlists formats: 'Formate acceptate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), copie de rezervă NewPipe (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Formate acceptate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), copie de rezervă NewPipe (.zip), copie de rezervă LibreTube (.json)'
     Channel playback speeds: "Viteze de redare ale canalelor"
     Import channel playback speeds: "Importă vitezele de redare ale canalelor"
     Channel playback speeds file: "Fișier cu vitezele de redare ale canalelor"
@@ -1789,6 +1890,7 @@ Tutorial:
     Title: Setări și profiluri
     Description: Meniul profilului conține setările rapide, descărcările și toate celelalte setări. Faceți clic dreapta pe el pentru a schimba profilul.
     Touch Description: Meniul profilului conține setările rapide, descărcările și toate celelalte setări. Atingeți lung meniul pentru a schimba profilul.
+    Remote Description: Meniul profilului conține setările rapide, descărcările și toate celelalte setări. Apăsați lung pe meniu pentru a schimba profilul.
 About:
   Project: Proiect
   Community: Comunitate
@@ -1883,6 +1985,7 @@ Channel:
     Shows: Emisiuni
     This channel does not currently have any shows: Acest canal nu are momentan emisiuni
   Show refresh errors: "Afișează erorile de reîmprospătare"
+  Track removed videos: Urmărește videoclipurile eliminate
 Video:
   Play in Background: "Redă în fundal"
   Info panel source: 'Sursă: {source}'
@@ -1891,6 +1994,9 @@ Video:
   Mark As Fully Watched: Marchează ca vizionat integral
   AI-generated video summary: "Rezumat video generat de IA"
   Quality and accuracy may vary: "Calitatea și precizia pot varia"
+  Show AI Summary: "Afișează rezumatul IA"
+  No AI summary: "YouTube nu are un rezumat IA pentru acest videoclip"
+  Failed to load AI summary: "Nu s-a putut încărca rezumatul IA"
   Includes paid promotion: Include promovare plătită
   Age Restricted Badge: Restricționat în funcție de vârstă
   Music Video Badge: Videoclip muzical
@@ -2264,6 +2370,7 @@ Video:
     Confirm Arguments Warning: "Unele argumente pot rula programe sau suprascrie fișiere. Continuă doar dacă le-ai adăugat tu."
     Run: "Rulează"
     LaunchCanceledTemplate: "{externalPlayer} nu a fost deschis"
+  Save Thumbnail: Salvează miniatura
 Playlist:
   Playlist Already Preloaded: "Toate videoclipurile din lista de redare sunt deja preîncărcate"
   Playlist Preload Progress: "Se preîncarcă videoclipurile: {completed} din {requested}"
@@ -2278,6 +2385,8 @@ Playlist:
   Unavailable videos are hidden: Videoclipurile indisponibile sunt ascunse
   Add Playlist to Queue: "Adaugă lista de redare în coadă"
   Playlist Added to Queue: "Lista de redare a fost adăugată în coadă"
+  Sort By:
+    Default: Implicit
 Change Format:
   yt-dlp Error Template: "yt-dlp nu a putut furniza fluxurile: {error}"
   Local Video File: Fișier video local
@@ -2378,6 +2487,7 @@ Context Menu:
   Selection Too Long: Selecția este prea lungă pentru căutare (> {count} caractere)
   Background Tab: Filă în fundal
   Open in an Incognito Tab: Deschide într-o filă incognito
+  Copy Links: "Copiază linkurile"
 Tab Organizer:
   Tab History: "Istoricul filei"
   Current Page: "Pagina curentă"
@@ -2434,6 +2544,7 @@ Tab Organizer:
   Close Tab: Închide {title}
   No Open Results: Nicio filă deschisă nu corespunde căutării.
   Recently Closed: Închise recent
+  Recently Closed Hint: "Atingeți lung pentru a vedea toate filele închise recent"
   Clear: Șterge
   No Closed Results: Nicio filă închisă recent nu corespunde căutării.
   Drag Tab: Trageți pentru a muta într-un grup
@@ -2541,6 +2652,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: Transmite fluxurile video și audio prin server. Lăsați opțiunea activată, cu excepția cazului în care serverul folosește aceeași conexiune la internet ca dvs., deoarece YouTube livrează fluxurile doar adresei care le-a solicitat. Miniaturile se încarcă întotdeauna direct de pe YouTube.
     Notifications: Alege cum te anunță OpenTubeX despre transmisiunile live, încărcările noi și descărcările automate. Cu Sistem și în aplicație, notificările apar în OpenTubeX cât timp îl folosești, iar altfel ca notificări de sistem, iar clopoțelul le păstrează. Dezactivate ascunde și opțiunile de notificare.
     Ignore System Haptics Setting: Vibrează la apăsări lungi și gesturi chiar și când feedbackul la atingere este dezactivat în setările Android.
+    Content Language: Limba în care YouTube traduce titlurile și descrierile videoclipurilor, dacă au o traducere, și pe care o folosește pentru date și numere. Se aplică doar API-ului local.
   Proxy Settings:
     IP Block Recovery Script Path: Calea fișierului script care se rulează când este detectată blocarea IP-ului. OpenTubeX așteaptă finalizarea acestuia, apoi reîncarcă videoclipul. Dacă este activată sursa de rezervă, scriptul rulează numai când și aceasta eșuează.
   Player Settings:
@@ -2557,6 +2669,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Când opțiunea este activată și viteza de redare diferă de 1x, playerul afișează între paranteze marcajele temporale ajustate la viteza de redare, după afișajul temporal normal.
     Use YouTube-style Shorts: Afișează videoclipurile Shorts într-o grilă portret pe paginile de abonamente și canale și folosește playerul Shorts în stil YouTube.
     Loop Shorts: Când opțiunea este activată, videoclipurile Shorts repornesc automat. Când este dezactivată, acestea se opresc la sfârșit și afișează un buton de reluare.
+    Autoplay Next Short: Când este activat, următorul videoclip Shorts din flux este redat când se termină unul. Ultimul videoclip Shorts, precum și un videoclip Shorts cu comentariile sau alt panou deschis, urmează în schimb opțiunea Redă videoclipurile Shorts în buclă.
     Enable Video Zoom: Afișează comanda Zoom în meniul de setări al playerului și activează comenzile rapide de la tastatură și comenzile de panoramare.
     Enable Seek History: Reține de unde ai sărit în fiecare videoclip până la închiderea aplicației. Afișează lista istoricului salturilor în meniul de setări al playerului și activează comenzile rapide de la tastatură ale acestuia.
     Voice-over Translation: Trimite ID-ul videoclipului, durata și limba selectată serviciului neoficial Yandex de traducere vocală atunci când solicitați o traducere. Opțiunea este dezactivată implicit.
@@ -2622,6 +2735,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Cât de des reîmprospătează OpenTubeX automat canalele pe care le urmărești pe alte platforme cât timp aplicația este deschisă.
     Enable Twitch Page: Îți permite să deschizi pagina Twitch din navigare și din paleta de comenzi. Acolo poți răsfoi categoriile populare și canalele live și poți căuta pe Twitch.
     Twitch Notify When Live: Te anunță când unul dintre canalele Twitch pe care le urmărești începe o transmisiune. OpenTubeX verifică la fiecare câteva minute cât timp este deschis, și de asemenea cât timp este închis, dacă atunci actualizează abonamentele.
+    Track Removed Videos: Când un videoclip dispare din cele mai recente încărcări ale unui canal la care ești abonat, OpenTubeX îl verifică de două ori și îl afișează la Videoclipuri eliminate dacă a fost șters, făcut privat sau nelistat ori nu mai este disponibil. Poate observa doar videoclipurile pe care fluxurile le-au afișat anterior, iar pe cele mai vechi le verifică din când în când. Îl poți dezactiva pentru un canal din setările de abonament ale acestuia. Necesită istoricul metadatelor, care se activează odată cu această opțiune. Acesta păstrează titlurile și miniaturile lor, iar golirea lui elimină și videoclipurile eliminate.
+    Check Older Videos: Cât de des verifică OpenTubeX o parte dintre videoclipurile care nu mai sunt printre cele mai recente încărcări ale canalelor urmărite, precum și numărul total de vizualizări al unor canale. Când numărul de vizualizări al unui canal scade, videoclipurile lui sunt verificate mai devreme, dar doar verificarea fiecărui videoclip decide dacă a fost eliminat.
   Theme Settings:
     Toggle Playback With Tab Icon: Un clic pe pictograma unei file cu un videoclip redat sau pus pe pauză îl pune pe pauză sau îl reia fără a comuta la acea filă.
     Only Show Important Notifications: Ascunde notificările din aplicație care doar confirmă o acțiune sau raportează o stare, inclusiv cele care oferă Anulare. Erorile, avertismentele, mementourile pe care le-ați configurat și notificările care cer o decizie, precum solicitările de actualizare, apar în continuare. Progresul operațiunilor din fundal, precum reîmprospătarea abonamentelor, este afișat în bara de progres globală în loc de o notificare. Notificările sistemului nu sunt afectate.
@@ -2661,9 +2776,9 @@ KeyboardShortcutPrompt:
   Reassign: Reatribuie
   Sections:
     App:
-      Tabs: "Aplicație:\_File"
-      Search and Page: "Aplicație:\_Căutare și pagină"
-      Window and View: "Aplicație:\_Fereastră și vizualizare"
+      Tabs: "Aplicație: File"
+      Search and Page: "Aplicație: Căutare și pagină"
+      Window and View: "Aplicație: Fereastră și vizualizare"
   New Tab: Creează o filă nouă
   Close Tab: Închide fila curentă
   Reload Tab: Reîncarcă fila curentă
@@ -2718,9 +2833,9 @@ CommandPalette:
     One Tab: Deschideți mai întâi altă filă
     Active Tab: Aceasta este fila activă
     Active Profile: Acesta este profilul activ
-    Download Finished: Această descărcare nu mai rulează
     Video: Deschideți mai întâi un videoclip
 Downloads:
+  Unsupported yt-dlp Option: 'Această opțiune yt-dlp nu este permisă: {option}'
   Customize Download: 'Personalizează…'
   Download Started: 'A început descărcarea „{title}”'
   Already Downloading: '„{title}” se descarcă deja'
@@ -2752,6 +2867,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Șterge descărcările eșuate, anulate, omise și lipsă
   Clear From List: Elimină din listă
   Show in Folder: Afișează în folder
+  Share: Partajează
+  Open With: Deschide cu…
   Play Download: Redă descărcarea
   Retry Download: Reîncearcă descărcarea
   Pause Download: Întrerupe descărcarea
@@ -3021,6 +3138,9 @@ Subscription Groups:
   Delete Failed: Grupul nu a putut fi șters.
   Group Icon: Pictograma grupului
   No Icon: Fără pictogramă
+  Show Channels in All: Afișează canalele în Toate
+  Show Channels in All Description: Când este dezactivată, canalele care aparțin doar acestui grup sunt ascunse din fluxul de abonamente Toate.
+  All Hidden From All: Toate canalele din profilul curent sunt ascunse din fluxul Toate.
 Yattee Server:
   API Error (Click to copy): Eroare server Yattee (Faceți clic pentru a copia)
   Unsupported page: Această pagină nu este disponibilă cu serverul Yattee. Activați „{fallbackSetting}” pentru a o încărca prin API-ul local.
@@ -3032,6 +3152,7 @@ Yattee Server:
     Not configured: Introduceți URL-ul serverului dvs. Yattee în Setări → Avansat.
     HTTPS required: Android poate reda videoclipuri doar de pe servere Yattee care folosesc HTTPS.
     Streams unavailable: Fluxurile acestui videoclip nu au putut fi încărcate de pe serverul Yattee. Folosiți „Testați conexiunea” în Setări → Avansat pentru a verifica serverul.
+    Unreachable: Nu s-a putut contacta serverul Yattee ({instance}). Verifică URL-ul și dacă serverul rulează în Setări → Avansat.
 Yattee Fallback Warning: Această cerere ocolește serverul Yattee configurat și se conectează direct la YouTube, expunându-vă adresa IP.
 Update With Package Manager: 'Actualizează cu {packageManager}:'
 Update Command Copied: 'Comanda de actualizare a fost copiată'
@@ -3142,3 +3263,37 @@ Incognito Tab: Filă incognito
 Text Translation:
   Translating, please wait: Se traduce, așteptați
   Translation failed: Traducerea a eșuat
+Invidious:
+  Errors:
+    Not configured: Nu este configurată nicio instanță Invidious. Selectează una în Setări → Avansat.
+    Unreachable: Nu s-a putut contacta instanța Invidious ({instance}). Este posibil să fie oprită sau să îți blocheze conexiunea. Încearcă o altă instanță în Setări → Avansat.
+    Unreachable Web: Nu s-a putut contacta instanța Invidious ({instance}). Este posibil să fie oprită, să îți blocheze conexiunea (de exemplu un VPN) sau să îi lipsească anteturile CORS. Încearcă o altă instanță în Setări → Avansat.
+    Server error: Instanța Invidious ({instance}) a returnat o eroare (HTTP {status}).
+Thumbnail Saved: Miniatura a fost salvată
+Thumbnail Save Failed: Miniatura nu a putut fi salvată. {error}
+Thumbnail File Not Found: Miniatura salvată nu a putut fi găsită.
+Automatic Thumbnail Save Failed: Miniatura pentru „{title}” nu a putut fi salvată
+Removed Videos:
+  Removed Videos: Videoclipuri eliminate
+  Description: Videoclipuri care au dispărut din cele mai recente încărcări ale abonamentelor tale, împreună cu ce a găsit OpenTubeX când le-a verificat. Videoclipurile pe care le păstrezi rămân și după perioada de păstrare.
+  Tracking Off: Urmărirea videoclipurilor eliminate este dezactivată.
+  Open Settings: Deschide setările
+  Empty: Nu s-au găsit încă videoclipuri eliminate
+  Empty Filter Message: Niciun videoclip eliminat nu corespunde acestor filtre.
+  Status Filter: Stare
+  All Statuses: Toate stările
+  Detected Filter: Detectat
+  Detected: Detectat pe {date}
+  Last Seen: Văzut ultima dată pe {date}
+  Keep: Păstrează
+  Statuses:
+    Deleted: Șters
+    Private: Privat
+    Unlisted: Nelistat
+    Unavailable: Nu mai este disponibil
+    Unverified: Nu s-a putut verifica
+  Notifications:
+    Deleted: "{channel} a șters un videoclip"
+    Private: "{channel} a făcut privat un videoclip"
+    Unlisted: "{channel} a făcut nelistat un videoclip"
+    Unavailable: Un videoclip de la {channel} nu mai este disponibil

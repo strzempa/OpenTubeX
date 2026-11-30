@@ -49,7 +49,7 @@
           @change="updateContinuePlaybackWhenScreenIsLocked"
         />
         <FtToggleSwitch
-          v-if="IS_CAPACITOR && !IS_IOS"
+          v-if="IS_CAPACITOR"
           :label="t('Settings.Player Settings.Switch to Audio in Background')"
           :compact="true"
           :default-value="store.getters.getSwitchToAudioInBackground"
@@ -331,7 +331,7 @@
         <FtButton
           data-settings-subpage="quick-playback-speed"
           :label="t('Settings.Player Settings.Customize Quick Playback Speed Bar')"
-          :icon="['fas', 'sliders-h']"
+          :icon="['fas', 'sliders']"
           :disabled="!useQuickPlaybackSpeedBar"
           @click="showQuickPlaybackSpeedBarManager = true"
         />
@@ -379,7 +379,7 @@
           v-if="!IS_IOS"
           :label="t('Settings.Player Settings.Skip Silence')"
           :description="t('Settings.Player Settings.Player Controls.Skip Silence Description')"
-          :icon="['fas', 'step-forward']"
+          :icon="['fas', 'forward-step']"
           :compact="true"
           :default-value="showSkipSilenceButton"
           setting-key="showSkipSilenceButton"
@@ -686,6 +686,7 @@
         @change="updateDefaultViewingMode"
       />
     </FtFlexBox>
+    <PlayerInterfaceSettings />
     <h4 class="groupTitle">
       {{ t('Settings.Player Settings.Sections.Shorts') }}
     </h4>
@@ -709,6 +710,15 @@
           setting-key="loopShorts"
           :tooltip="t('Tooltips.Player Settings.Loop Shorts')"
           @change="updateLoopShorts"
+        />
+        <FtToggleSwitch
+          :label="t('Settings.Player Settings.Autoplay Next Short')"
+          :compact="true"
+          :disabled="!useCustomShortsPlayer"
+          :default-value="autoplayNextShort"
+          setting-key="autoplayNextShort"
+          :tooltip="t('Tooltips.Player Settings.Autoplay Next Short')"
+          @change="updateAutoplayNextShort"
         />
       </div>
     </div>
@@ -862,7 +872,7 @@
             />
             <FtButton
               :label="t('Settings.Player Settings.Reset Quick Playback Speed Bar')"
-              :icon="['fas', 'undo']"
+              :icon="['fas', 'arrow-rotate-left']"
               :disabled="!hasModifiedQuickPlaybackSpeedBarOptions"
               @click="resetQuickPlaybackSpeedBarOptions"
             />
@@ -910,7 +920,7 @@
                   <FtIconButton
                     class="quickPlaybackSpeedIconButton"
                     :title="t('Settings.Player Settings.Edit Playback Speed Name')"
-                    :icon="['fas', 'edit']"
+                    :icon="['fas', 'pen-to-square']"
                     theme="base-no-default"
                     @click="editingQuickPlaybackSpeedNameId = option.id"
                   />
@@ -931,7 +941,7 @@
                   <FtIconButton
                     class="quickPlaybackSpeedIconButton"
                     :title="t('Settings.Player Settings.Use Automatic Playback Speed Name')"
-                    :icon="['fas', 'undo']"
+                    :icon="['fas', 'arrow-rotate-left']"
                     theme="base-no-default"
                     @click="resetQuickPlaybackSpeedName(option.id)"
                   />
@@ -976,6 +986,7 @@ import { useI18n } from 'vue-i18n'
 import FtSettingsSection from '../../FtSettingsSection/FtSettingsSection.vue'
 import FtSelect from '../../FtSelect/FtSelect.vue'
 import FtToggleSwitch from '../../FtToggleSwitch/FtToggleSwitch.vue'
+import PlayerInterfaceSettings from './PlayerInterfaceSettings.vue'
 import FtCheckboxList from '../../FtCheckboxList/FtCheckboxList.vue'
 import FtSlider from '../../FtSlider/FtSlider.vue'
 import FtSliderGrid from '../../FtSliderGrid/FtSliderGrid.vue'
@@ -1220,6 +1231,16 @@ const loopShorts = computed(() => store.getters.getLoopShorts)
  */
 function updateLoopShorts(value) {
   store.dispatch('updateLoopShorts', value)
+}
+
+/** @type {import('vue').ComputedRef<boolean>} */
+const autoplayNextShort = computed(() => store.getters.getAutoplayNextShort)
+
+/**
+ * @param {boolean} value
+ */
+function updateAutoplayNextShort(value) {
+  store.dispatch('updateAutoplayNextShort', value)
 }
 
 /** @type {import('vue').ComputedRef<boolean>} */

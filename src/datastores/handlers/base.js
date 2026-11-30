@@ -9,7 +9,7 @@ import { migrateStoredSettings } from '../settingsMigrations'
 import { getSecretCipher } from '../secretCipher'
 import { decodeSettings, encodeSetting, migrateSecretSettings } from '../secretSettings'
 import { MAIN_PROFILE_ID, PlaylistVideoAddResult } from '../../constants'
-import { hasReachedWatchedThreshold, mergeUndatedHistoryRecord, mergeTakeoutHistoryRecord, migrateLegacyHistoryRecord, newestUniqueHistoryRecords } from '../../history'
+import { capHistoryDescription, hasReachedWatchedThreshold, mergeUndatedHistoryRecord, mergeTakeoutHistoryRecord, migrateLegacyHistoryRecord, newestUniqueHistoryRecords } from '../../history'
 import { mergeSearchHistoryEntries, resolveSearchHistoryEntry, sortSearchHistoryByLastUpdatedAt } from '../../search-history'
 import { createRecommendationStore } from '../recommendations'
 import { createIdQuery } from '../idQuery'
@@ -18,6 +18,7 @@ import { applySeenMarkChanges, hasSeenMarkChanges, indexSeenMarks, latestSeenMar
 import { isOlderCollaborationCheck, keepStoredSubscriptionCollaborations, preserveSubscriptionSeenEntries, subscriptionFeedField } from '../../subscriptionFeedState'
 import { SEEN_POST_MARKS } from '../../subscriptionSeenPosts'
 import { RSS_FEED_SEEN_ITEM_MARKS, createRssFeedSeenMarks } from '../../renderer/helpers/rssFeedSeenItems'
+import { addChannelWatchTime, normalizeChannelWatchTimes, normalizeWatchTimeSource } from '../../renderer/helpers/watchStatsChannels'
 import { mergeBackupHistoryRecord, mergeBackupPlaylist, mergeBackupProfile, mergeImportedProfile, mergeBackupWatchStatsAdjustment, mergeBackupWatchStatsRecord, validateBackupWatchStats, withProfileSeparation } from '../../renderer/helpers/unifiedBackup'
 import { processToBeAddedPlaylistVideo } from '../../renderer/helpers/playlists'
 import { DEFAULT_PROFILE_ICON } from '../../renderer/helpers/profileIcons'
@@ -396,6 +397,7 @@ class History {
               for (const key of ['title', 'author', 'authorId', 'description', 'published', 'lengthSeconds', 'isLive', 'liveNow', 'isUpcoming', 'pendingDurationRepair']) {
                 if (patch[key] !== undefined) fields[key] = patch[key]
               }
+              if (fields.description !== undefined) fields.description = capHistoryDescription(fields.description)
               return Object.keys(fields).length === 0 ? [] : [{ query: { videoId: patch.videoId }, update: { $set: fields } }]
             })
         let failedCount = 0
@@ -729,12 +731,29 @@ class WatchStats {
     for (const doc of docs) await this.db.watchStats.updateAsync({ _id: doc._id }, doc, { upsert: true })
   }
 
-  static addWatchTime(date, seconds) {
-    return this.runWrite(() => this.db.watchStats.updateAsync(
-      { date },
-      { $inc: { seconds }, $set: { date } },
-      { upsert: true }
-    ))
+  /**
+   * @param {string} date
+   * @param {number} seconds zero only marks the source's video as completed
+   * @param {unknown} [source] the channel and video that were playing
+   */
+  static addWatchTime(date, seconds, source = null) {
+    const attribution = normalizeWatchTimeSource(source)
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(seconds) || seconds < 0) {
+      return Promise.reject(new Error('watch stats: invalid watch time'))
+    }
+    if (!attribution) {
+      return seconds > 0
+        ? this.runWrite(() => this.db.watchStats.updateAsync({ date }, { $inc: { seconds }, $set: { date } }, { upsert: true }))
+        : Promise.resolve()
+    }
+    // Writes run one at a time, so the channels read here stay current.
+    return this.runWrite(async () => {
+      const record = await this.db.watchStats.findOneAsync({ date })
+      // Completing a video does not start a day without watch time.
+      if (!record && seconds === 0) return
+      const channels = addChannelWatchTime(normalizeChannelWatchTimes(record?.channels), seconds, attribution)
+      await this.db.watchStats.updateAsync({ date }, { $inc: { seconds }, $set: { date, channels } }, { upsert: true })
+    })
   }
 
   static addHistoricalWatchTime(date, secondsByChannel) {
@@ -1632,9 +1651,11 @@ class SubscriptionCache {
    * stored timestamp is newer than the fetched one stays as it is. Video feeds
    * can also store when their collaborations were last checked.
    * @param {{ channelId: string, field: string, entries: object[], timestamp: Date | string, collaborationsCheckedAt?: number | null }[]} updates
+   * @param {(replacement: { channelId: string, field: string, previous: object[] | undefined, previousTimestamp: unknown, entries: object[] }) => void} [onReplaced]
+   *   called for each feed the write replaced, once it is stored
    * @returns {Promise<boolean[]>} whether each update was applied
    */
-  static updateFeeds(updates) {
+  static updateFeeds(updates, onReplaced) {
     for (const { field } of updates) {
       if (!this.FEED_FIELDS.has(field)) throw new Error(`Unknown subscription feed: ${field}`)
     }
@@ -1643,6 +1664,7 @@ class SubscriptionCache {
       const documents = await this._loadDocuments(channelIds)
       const changed = new Set()
       const applied = []
+      const replacements = []
       for (const update of updates) {
         const { channelId, field, timestamp, collaborationsCheckedAt } = update
         const current = documents.get(channelId)
@@ -1657,6 +1679,7 @@ class SubscriptionCache {
         if (field === 'videos' && collaborationsCheckedAt === undefined) {
           update.entries = keepStoredSubscriptionCollaborations(update.entries, current?.videos)
         }
+        replacements.push({ channelId, field, previous: current?.[field], previousTimestamp: current?.[timestampField], entries: update.entries })
         documents.set(channelId, {
           ...current,
           _id: channelId,
@@ -1668,6 +1691,7 @@ class SubscriptionCache {
         applied.push(true)
       }
       await this._replaceDocuments([...changed].map(channelId => documents.get(channelId)))
+      if (onReplaced) replacements.forEach(onReplaced)
       return applied
     })
   }

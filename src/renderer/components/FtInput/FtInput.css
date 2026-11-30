@@ -481,6 +481,10 @@
   cursor: pointer;
 }
 
+.inputAction:disabled {
+  cursor: not-allowed;
+}
+
 .search ::-webkit-calendar-picker-indicator {
   display: none;
 }
@@ -549,7 +553,7 @@
 
 .numberStep:disabled {
   opacity: 0.38;
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .numberStep:not(:disabled):hover {
@@ -815,4 +819,13 @@
 .inputHighlight {
   background: none;
   color: var(--link-color);
+}
+
+/* The textarea draws the selection background, and the highlights its text. */
+.hasHighlights .ft-input:not(.inputHighlights)::selection {
+  color: transparent;
+}
+
+.inputHighlights .inputSelected {
+  color: var(--selection-text-color);
 }

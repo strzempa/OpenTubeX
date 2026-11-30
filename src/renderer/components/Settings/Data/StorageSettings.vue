@@ -234,7 +234,7 @@
 
     <FtSettingsSection
       :title="t('Settings.Storage Settings.History Data')"
-      :icon="['fas', 'history']"
+      :icon="['fas', 'clock-rotate-left']"
     >
       <FtDataScopeNotice storage />
       <StorageItem
@@ -643,7 +643,11 @@ const cleanupPrompt = computed(() => {
     },
     'video-metadata': {
       label: t('Settings.Privacy Settings.Are you sure you want to clear the video metadata cache?'),
-      extraLabels: [t('Settings.Storage Settings.Video Metadata Effect')],
+      extraLabels: [
+        t('Settings.Storage Settings.Video Metadata Effect'),
+        // Removed videos live in the same database, including the kept ones, even with tracking off
+        ...(USING_ELECTRON ? [t('Settings.Storage Settings.Removed Videos Effect')] : [])
+      ],
       confirm: t('Yes, Delete')
     },
     'watch-history': {

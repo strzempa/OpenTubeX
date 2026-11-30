@@ -49,7 +49,7 @@ export const MAX_LOCAL_PLAYLIST_VIDEOS = 500
 // `filepath`, which move or write the download anywhere, compatibility
 // options can turn off yt-dlp's file extension safety checks, and trimming
 // file names can cut a checked folder name down to `..`.
-const DENIED_CUSTOM_ARGS = [
+export const DENIED_CUSTOM_ARGS = [
   '--alias',
   '--batch-file',
   '--cache-dir',
@@ -60,6 +60,7 @@ const DENIED_CUSTOM_ARGS = [
   '--download-archive',
   '--downloader',
   '--downloader-args',
+  '--enable-file-urls',
   '--exec',
   '--exec-before-download',
   '--external-downloader',
@@ -88,11 +89,11 @@ const DENIED_CUSTOM_ARGS = [
   '--write-pages'
 ]
 // Exact options win over abbreviations, so these prefixes of denied options are safe.
-const ALLOWED_PREFIXES = ['--netrc', '--print']
+export const ALLOWED_PREFIXES = ['--netrc', '--print']
 // -U/--update, -a/--batch-file, -P/--paths and -o/--output
-const DENIED_SHORT_ARGS = 'UaPo'
+export const DENIED_SHORT_ARGS = 'UaPo'
 // Short options that take a value consume the rest of a combined argument such as `-fbest`.
-const SHORT_ARGS_WITH_VALUES = '2INOPRSafoprtu'
+export const SHORT_ARGS_WITH_VALUES = '2INOPRSafoprtu'
 /**
  * yt-dlp accepts unambiguous prefixes of long options, so `--exec-befor` runs `--exec-before-download`,
  * and combined short options, so `-xo` is `-x -o`.
@@ -187,6 +188,38 @@ export function splitDownloadArguments(payload, args, count) {
  */
 export const LOCAL_PLAYLIST_INDEX_METADATA = 'original_url:[?&]index=(?P<opentubex_playlist_index>[0-9]+)(?:&|$)'
 const TIME_REGEX = /^(?:\d+:)?[0-5]?\d:[0-5]\d(?:\.\d+)?$/
+/**
+ * Parses a download section timestamp (`MM:SS` or `HH:MM:SS`, with optional
+ * fractional seconds) into seconds, or returns null when invalid.
+ * @param {unknown} value
+ * @returns {number | null}
+ */
+export function parseDownloadTimestamp(value) {
+  if (typeof value !== 'string' || !TIME_REGEX.test(value)) return null
+  return value.split(':').reduce((total, segment) => total * 60 + Number(segment), 0)
+}
+/**
+ * Expected duration in seconds of the downloaded media for FFmpeg progress
+ * reporting, accounting for any `--download-sections` time range.
+ * @param {{ mode?: string, startTime?: string, endTime?: string } | null | undefined} payload
+ * @param {number | null | undefined} videoDuration
+ * @returns {number | null}
+ */
+export function expectedDownloadDuration(payload, videoDuration) {
+  const duration = typeof videoDuration === 'number' && Number.isFinite(videoDuration) && videoDuration > 0
+    ? videoDuration
+    : null
+  if (!payload || payload.mode === 'subtitles') return duration
+  const start = parseDownloadTimestamp(payload.startTime)
+  const end = parseDownloadTimestamp(payload.endTime)
+  if (start === null && end === null) return duration
+  const effectiveStart = start ?? 0
+  const effectiveEnd = end === null
+    ? duration
+    : duration === null ? end : Math.min(end, duration)
+  if (effectiveEnd === null || effectiveEnd <= effectiveStart) return null
+  return effectiveEnd - effectiveStart
+}
 export const AUTOMATIC_NUMBER_LIMITS = Object.freeze({
   minDurationSeconds: 31_536_000,
   maxDurationSeconds: 31_536_000,
@@ -444,7 +477,7 @@ export function buildYtDlpDownloadArguments(payload, globalArguments = '') {
   args.push(
     '--no-simulate',
     '--print', `video:__OPENTUBEX_PREPARING__:%(id)s\t${position}\t%(title)j`,
-    '--print', 'video:__OPENTUBEX_LIVE__:%(is_live)s',
+    '--print', 'video:__OPENTUBEX_LIVE__:%(is_live)s\t%(duration|)s',
     '--progress-template', 'download:__OPENTUBEX_DOWNLOAD__:%(progress.status)s\t%(progress._percent_str)s\t%(progress._speed_str)s\t%(progress._eta_str)s',
     '--progress-template', 'postprocess:__OPENTUBEX_PROCESSING__'
   )

@@ -140,6 +140,11 @@ Home Page:
   Familiar: "Vertraut"
   Balanced: "Ausgewogen"
   Explore: "Neues entdecken"
+  Hide saved videos: "Gespeicherte Videos ausblenden"
+  Hide saved off: "Aus"
+  Hide saved favorites and Watch Later: "Favoriten und Später ansehen"
+  Hide saved all playlists: "Alle Playlists"
+  Hide saved videos description: "Gespeicherte Videos fließen weiterhin in deine Empfehlungen ein."
   Related to: "Ähnlich wie {title}"
   More from: "Mehr von {channel}"
   Matches interest: "Passend zu deinem Interesse an {topic}"
@@ -187,7 +192,7 @@ Subscriptions:
   Never show {type} from this channel in feeds again: Nie wieder {type} von diesem Kanal in Feeds anzeigen
     # On Subscriptions Page
   Subscriptions: Abos
-  'Your Subscription list is currently empty. Start adding subscriptions to see them here.': Deine Aboliste ist derzeit leer. Wenn du deine Abos importieren möchtest, wähle in den Einstellungen unter dem Bereich „Daten“ „Abos importieren“. Alternativ kannst du nach einem Kanal suchen und diesen abonnieren.
+  'Your Subscription list is currently empty. Start adding subscriptions to see them here.': Deine Aboliste ist derzeit leer. Wenn du deine Abos importieren möchtest, wähle in den Einstellungen unter „Daten“ neben „Abos“ „Importieren“. Alternativ kannst du nach einem Kanal suchen und diesen abonnieren.
   This profile has a large number of subscriptions. Forcing RSS to avoid rate limiting: Dieses Profil hat eine große Anzahl von Abos.  RSS zur Vermeidung von Geschwindigkeitsbeschränkungen erzwingen
   Load More Videos: Weitere Videos laden
   Disabled Automatic Fetching: Du hast den automatischen Abruf von Abos deaktiviert. Aktualisiere die Abos, um sie hier zu sehen.
@@ -271,11 +276,11 @@ Subscriptions:
     Platform: Plattform
     All Platforms: Alle Plattformen
     Followed Channels: Gefolgte Kanäle auf anderen Plattformen
-    Description: Folge Kanälen auf Twitch, SoundCloud, PeerTube, Rumble, Odysee und media.ccc.de, um ihre Uploads im Plattformen-Tab deiner Abos zu sehen. Finde Kanäle über die Suche oder füge sie über die Adresse ihrer Seite hinzu. Ihre Medien werden mit yt-dlp abgespielt.
+    Description: Folge Kanälen auf Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion und media.ccc.de, um ihre Uploads im Plattformen-Tab deiner Abos zu sehen. Finde Kanäle über die Suche oder füge sie über die Adresse ihrer Seite hinzu. Ihre Medien werden mit yt-dlp abgespielt.
     Platform Description: Folge Kanälen auf {platform}, um ihre Uploads im Plattformen-Tab deiner Abos zu sehen. Finde Kanäle über die Suche oder füge sie über die Adresse ihrer Seite hinzu. Ihre Medien werden mit yt-dlp abgespielt.
     Add Channel: Kanal hinzufügen
     Search Or Paste Channel: Suchen oder Kanaladresse einfügen
-    Invalid Channel: Gib die Adresse einer Kanalseite auf Twitch, SoundCloud, PeerTube, Rumble, Odysee oder media.ccc.de ein.
+    Invalid Channel: Gib die Adresse einer Kanalseite auf Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion oder media.ccc.de ein.
     Channel Not Found: Unter dieser Adresse gibt es keinen Kanal.
     Channel Already Followed: Du folgst diesem Kanal bereits.
     Channel Could Not Be Loaded: Der Kanal konnte nicht geladen werden.
@@ -310,7 +315,7 @@ User Playlists:
   Removal threshold: "Schwelle zum Entfernen"
   Removal threshold Tooltip: "Videos werden entfernt, sobald der ausgewählte Prozentsatz erreicht ist und höchstens 2 Minuten verbleiben. Bei 0 % werden sie zu Beginn der Wiedergabe und bei 100 % am Ende entfernt."
   Repair Playlists: Playlists reparieren
-  Repair Description: Stelle fehlende Videodaten nach dem Import einer YouTube-Takeout-ZIP-Datei wieder her. Die Reihenfolge der Playlists bleibt unverändert.
+  Repair Description: Stelle fehlende Videodaten nach dem Import von Playlists wieder her. Die Reihenfolge der Playlists bleibt unverändert.
   Add Missing Videos: "Fehlende Videos aus der Quellplaylist hinzufügen"
   Source Playlist: "Quellplaylist"
   Your Playlists: Deine Playlists
@@ -433,6 +438,30 @@ User Playlists:
   YouTube Invalid Characters: "YouTube erlaubt {characters} nicht in Playlist-Namen und -Beschreibungen."
   Restore Default Thumbnail: "Standard-Vorschaubild wiederherstellen"
   This playlist is private or does not exist.: Diese Wiedergabeliste ist privat oder existiert nicht.
+Removed Videos:
+  Removed Videos: Entfernte Videos
+  Description: Videos, die aus den neuesten Uploads deiner Abos verschwunden sind, mit dem, was OpenTubeX bei ihrer Prüfung festgestellt hat. Videos, die du behältst, bleiben über die Aufbewahrungsdauer hinaus erhalten.
+  Tracking Off: Das Verfolgen entfernter Videos ist ausgeschaltet.
+  Open Settings: Einstellungen öffnen
+  Empty: Noch keine entfernten Videos gefunden
+  Empty Filter Message: Keine entfernten Videos entsprechen diesen Filtern.
+  Status Filter: Status
+  All Statuses: Alle Status
+  Detected Filter: Erkannt
+  Detected: 'Erkannt am {date}'
+  Last Seen: 'Zuletzt gesehen am {date}'
+  Keep: Behalten
+  Statuses:
+    Deleted: Gelöscht
+    Private: Privat
+    Unlisted: Nicht gelistet
+    Unavailable: Nicht mehr verfügbar
+    Unverified: Konnte nicht geprüft werden
+  Notifications:
+    Deleted: '{channel} hat ein Video gelöscht'
+    Private: '{channel} hat ein Video privat gestellt'
+    Unlisted: '{channel} hat ein Video auf nicht gelistet gestellt'
+    Unavailable: 'Ein Video von {channel} ist nicht mehr verfügbar'
 History:
   From Date: 'Von'
   To Date: 'Bis'
@@ -577,7 +606,7 @@ Settings:
     Layout: Layout
     Playback Description: Player-Standards, Untertitel und Einstellungen pro Kanal
     Subscriptions Description: Feed-Aktualisierung, Benachrichtigungen zu neuen Videos und RSS-Feeds
-    Downloads Description: Download-Ordner, Vorlagen und automatische Downloads
+    Downloads Description: Download-Ordner, Vorlagen, automatische Downloads und Vorschaubilder
     Focus: Fokus
     Focus Description: Ausgeblendete Inhalte, Wiedergabelimits, Erinnerungen und Kindersicherung
     Add-ons: Erweiterungen
@@ -591,6 +620,11 @@ Settings:
     Advanced Description: Backends, Pufferung, externe Tools, Proxy und Diagnose
     Alternative providers: Video- und Metadatenanbieter
   General Settings:
+    Sections:
+      Startup and Tabs: Start und Tabs
+      Language and Region: Sprache und Region
+      System: System
+      Browsing: Stöbern
     Stop Watching: "Nicht mehr beobachten"
     No Watched Comments: "Es werden keine Kommentare beobachtet. Beobachte einen Kommentar mit der Glocke daneben."
     Your Comment: "Dein Kommentar"
@@ -756,6 +790,9 @@ Settings:
       At the end: Am Ende
       After current tab: Nach dem aktuellen Tab
       After current tab in opened order: Nach dem aktuellen Tab, in geöffneter Reihenfolge
+    Content Language:
+      Content Language: Inhaltssprache
+      App Language: App-Sprache
     Avoid translation:
       Avoid translation: Originaltext beibehalten
       Disabled: Deaktiviert
@@ -1364,6 +1401,7 @@ Settings:
     Automatically Open Chapters: Kapitel automatisch öffnen
     Use YouTube-style Shorts: Shorts im YouTube-Stil verwenden
     Loop Shorts: Shorts wiederholen
+    Autoplay Next Short: Nächsten Short automatisch abspielen
     Enable Video Zoom: Videozoom aktivieren
     Enable Seek History: Sprungverlauf aktivieren
     Show Seek Bar Filmstrip: Filmstreifen der Zeitleiste anzeigen
@@ -1423,6 +1461,11 @@ Settings:
     RSS Feeds Auto Refresh Interval: Automatisches Aktualisierungsintervall für RSS-Feeds
     Refresh Subscriptions While App Is Closed: Abos bei geschlossener App aktualisieren
     Notify About New Uploads: Über neue Uploads benachrichtigen
+    Track Removed Videos: Entfernte Videos verfolgen
+    Notify About Removed Videos: Über entfernte Videos benachrichtigen
+    Keep Removed Videos For: Entfernte Videos behalten für
+    Check Older Videos: Ältere Videos prüfen
+    Show Removed Videos: Entfernte Videos anzeigen
     Refresh These Feeds Together: Diese Feeds gemeinsam aktualisieren
     Faster Subscription Refresh: Schnellere Abo-Aktualisierung
     Show Collaborations From Other Channels: Collabs anderer Kanäle anzeigen
@@ -1535,6 +1578,7 @@ Settings:
     History Data: Gespeicherte Verläufe
     Video Metadata Description: Speichert frühere Titel, Vorschaubilder und Beschreibungen unterstützter Videos. Alte Versionen können nach dem Löschen nicht wiederhergestellt werden.
     Video Metadata Effect: Gespeicherte Metadatenversionen werden dauerhaft gelöscht. Aktuelle Videodetails können weiterhin erneut abgerufen werden.
+    Removed Videos Effect: In deinen Abos gefundene entfernte Videos werden ebenfalls gelöscht, auch die behaltenen.
     Watch History: Wiedergabeverlauf und -statistiken
     Watch History Description: Im Wiedergabeverlauf werden angesehene Videos und der Fortschritt gespeichert. Wiedergabestatistiken enthalten die täglichen Wiedergabezeiten. Die Aufbewahrungsdauer gilt nur für den Wiedergabeverlauf.
     Clear Watch Statistics: Wiedergabestatistiken löschen
@@ -1617,6 +1661,7 @@ Settings:
     Invalid JSON row, skipping item: Ungültiges JSON in Zeile {row}, Eintrag wird übersprungen
     Invalid subscriptions file: Ungültige Abo-Datei
     Subscription cache file: Diese Datei speichert nur die Videos deiner Abos zwischen, nicht die Kanäle. Wähle stattdessen profiles.db oder einen Abo-Export.
+    Not a NewPipe backup: Diese ZIP-Datei ist kein NewPipe-Backup.
     All subscriptions and profiles have been successfully imported: Alle Abos und Profile wurden erfolgreich importiert
     All subscriptions have been successfully imported: Alle Abos wurden erfolgreich importiert
     Profile object has insufficient data, skipping item: Profilobjekt hat unzureichende Daten, Element wird übersprungen
@@ -1658,11 +1703,11 @@ Settings:
     All settings have been successfully exported: Alle Einstellungen wurden erfolgreich exportiert
     Unknown setting key: 'Unbekannter Einstellungsschlüssel: {key}'
     Non-transferable setting key: 'Nicht übertragbarer Einstellungsschlüssel: {key}'
-    Import subscriptions formats: 'Unterstützte Formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), LibreTube backup oder FreeTube export (.json)'
+    Import subscriptions formats: 'Unterstützte Formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), NewPipe backup (.zip), LibreTube backup oder FreeTube export (.json)'
     Import subscription groups hint: 'Um Kanäle in Gruppen einzusortieren, füge in einer .csv-Datei nach dem Kanaltitel eine Spalte mit durch Semikolons getrennten Gruppennamen hinzu, oder importiere eine .opml-Datei mit Ordnern. Fehlende Gruppen werden erstellt.'
-    Import history formats: 'Unterstützte Formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), LibreTube backup (.json)'
-    Import playlists formats: 'Unterstützte Formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Unterstützte Formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import history formats: 'Unterstützte Formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), LibreTube backup (.json), Invidious (.json), NewPipe backup (.zip)'
+    Import playlists formats: 'Unterstützte Formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), NewPipe backup (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Unterstützte Formate: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), NewPipe backup (.zip), LibreTube backup (.json)'
     Channel playback speeds: Kanal-Wiedergabegeschwindigkeiten
     Import channel playback speeds: Kanal-Wiedergabegeschwindigkeiten importieren
     Channel playback speeds file: Datei mit Kanal-Wiedergabegeschwindigkeiten
@@ -1698,6 +1743,10 @@ Settings:
       Silence Upload Notifications at Bedtime: "Upload-Benachrichtigungen zur Schlafenszeit stummschalten"
       Stop Autoplay at Bedtime and After the Daily Limit: "Automatische Wiedergabe zur Schlafenszeit und nach dem Tageslimit beenden"
     AI Video Summaries: KI-Videozusammenfassungen
+    Video Card AI Summaries:
+      Video Card AI Summaries: KI-Zusammenfassungen auf Videokarten
+      Context Menu: Kontextmenü
+      Hover: Beim Darüberfahren
     Hide: Ausblenden
     Collapsed: Eingeklappt
     Expanded: Ausgeklappt
@@ -1750,6 +1799,41 @@ Settings:
       Watch Page: Während dem Anschauen
       Subscriptions Page: Abos
       Visible While Paused: Bei pausierter Wiedergabe im Vollfenster/Vollbild sichtbar
+      Subscriptions and Channels: Abos und Kanäle
+      Blocked Content: Blockierte Inhalte
+    Rows:
+      Video Lists: Videolisten
+      Video Lists Description: Feeds, Suchergebnisse, Kanalseiten und „Nächster Titel“
+      App Interface: App-Oberfläche
+      Engagement: Interaktionen
+      Comments and Chat: Kommentare und Chat
+      Recommendations: Empfehlungen
+      Player Extras: Player-Extras
+    Chips:
+      Channel Avatars: Kanalavatare
+      Subscriber Counts: Abozahlen
+      Live Streams: Livestreams
+      Upcoming Premieres: Anstehende Premieren
+      Playlist Stats: Playlist-Statistiken
+      Recommendation Details: Empfehlungsgründe
+      Sharing Actions: Aktionen zum Teilen
+      Watched in Subscriptions: Angesehene Videos in Abos
+      Watched in Search and Recommendations: Angesehene Videos in Suche und Empfehlungen
+      Startup Splash: Startbildschirm
+      Header Sync Indicator: Synchronisierungsanzeige
+      Featured Channels: Hervorgehobene Kanäle
+      Likes and Dislikes: Likes und Dislikes
+      Comment Likes: Likes bei Kommentaren
+      Popularity Graph: Beliebtheitsdiagramm
+      Repeat Stats: Wiederholungsstatistik
+      Profile Pictures in Comments: Profilbilder in Kommentaren
+      Live Chat: Live-Chat
+      Live Chat Replay: Livechat-Wiederholung
+      End-Screen Recommendations: Empfehlungen im Abspann
+      End-Screen Annotations: Anmerkungen im Abspann
+      Paid Promotion Badge: Hinweis auf bezahlte Werbung
+      A-B Repeat: A-B-Wiederholung
+      Full Screen Video Title: Videotitel im Vollfenster/Vollbild
     Hide Channel Podcasts: 'Tab „Podcasts“ im Kanal ausblenden'
     Hide Subscriptions Videos: Videos aus Abos ausblenden
     Hide Subscriptions Shorts: Shorts aus Abos ausblenden
@@ -1881,6 +1965,8 @@ Settings:
     Automatic Downloads No Channels: Abonniere einen Kanal, bevor du automatische Downloads einrichtest.
     No Matching Automatic Download Channels: Keine Kanäle entsprechen deiner Suche.
     Automatic Downloads Livestreams: Livestreams
+    Automatic Downloads Save Thumbnails: Vorschaubilder speichern
+    No Media Download: Keine Medien herunterladen
     Automatic Downloads Require Charging: Nur beim Laden
     Automatic Download Conditions:
       Download Automatically Only: Automatisch nur herunterladen
@@ -1896,6 +1982,22 @@ Settings:
     Title Filter Hint: >-
       Trenne mehrere Titelbegriffe durch Kommas. Ein Video muss mindestens einen eingeschlossenen und keinen
       ausgeschlossenen Begriff enthalten.
+  Thumbnail Saving:
+    Thumbnail Saving: Vorschaubilder
+    Enable: Speichern von Vorschaubildern aktivieren
+    Folder: Ordner für Vorschaubilder
+    Folder Placeholder: Wird beim ersten Speichern abgefragt
+    Ask Where To Save Description: Dieses Gerät fragt bei jedem Vorschaubild, wo es gespeichert werden soll.
+    File Name Label: Dateinamensmuster
+    File Name Tooltip: Du kannst die folgenden Variablen verwenden. %c Kanalname. %v Videotitel. %i Video-ID. %Y Jahr
+      4-stellig. %M Monat 2-stellig. %D Tag 2-stellig. %H Stunde 2-stellig. %N Minute 2-stellig. %S Sekunde 2-stellig.
+      Das Datum ist die Veröffentlichung des Videos oder, falls diese unbekannt ist, der Zeitpunkt des Speicherns.
+    Automatic Saving Description: Um die Vorschaubilder neuer Uploads automatisch zu speichern, aktiviere unter
+      Automatische Downloads verwalten „Vorschaubilder speichern“ für deren Kanäle. Dafür wird ein Ordner für
+      Vorschaubilder benötigt.
+    Example:
+      Title: Videotitel
+      Channel: Kanalname
   External Software Settings:
     Create YouTube session: "YouTube-Sitzung erstellen"
     YouTube session hint: "Melde dich bei Bedarf an und speichere die Sitzung. Wähle in den Einstellungen, ob sie für Downloads, Wiedergabe oder Untertitel verwendet wird."
@@ -2037,6 +2139,7 @@ Settings:
     All Settings: Alle Einstellungen
     Profile Selector Hint: Du kannst auch mit der rechten Maustaste auf das Profilsymbol klicken, um das Profil zu wechseln
     Profile Selector Touch Hint: Du kannst auch lange auf das Profilsymbol tippen, um das Profil zu wechseln
+    Profile Selector Remote Hint: Du kannst auch das Profilsymbol gedrückt halten, um das Profil zu wechseln
   Highlight Changed Settings: Von den Standardwerten abweichende Einstellungen hervorheben
   Highlight Changed Settings Label: Geändert
   Reset Setting to Default: Diese Einstellung auf den Standardwert zurücksetzen
@@ -2354,6 +2457,7 @@ Channel:
   Notify about new uploads: Über neue Uploads benachrichtigen
   Show members-only videos: Videos nur für Mitglieder anzeigen
   Show refresh errors: Aktualisierungsfehler anzeigen
+  Track removed videos: Entfernte Videos verfolgen
   Upload Notifications On: "Du wirst über neue Uploads von {channelName} benachrichtigt, wenn deine Abos aktualisiert werden"
   Upload Notifications Off: "Du wirst nicht mehr über neue Uploads von {channelName} benachrichtigt"
   Upload Notifications Disabled In Settings: "Benachrichtigungen für {channelName} sind aktiviert, aber Benachrichtigungen über neue Uploads sind in deinen Einstellungen deaktiviert"
@@ -2435,6 +2539,9 @@ Video:
   Mark As Fully Watched: Als vollständig angesehen markieren
   AI-generated video summary: "KI-generierte Videozusammenfassung"
   Quality and accuracy may vary: "Qualität und Genauigkeit können variieren"
+  Show AI Summary: KI-Zusammenfassung anzeigen
+  No AI summary: YouTube hat keine KI-Zusammenfassung für dieses Video
+  Failed to load AI summary: KI-Zusammenfassung konnte nicht geladen werden
   Age Restricted Badge: Altersbeschränkt
   Music Video Badge: Musikvideo
   External Media:
@@ -2481,6 +2588,7 @@ Video:
     No Results: Kein Transkriptabschnitt entspricht deiner Suche.
   Open in YouTube: In YouTube öffnen
   Copy YouTube Link: YouTube-Link kopieren
+  Save Thumbnail: Vorschaubild speichern
   Open YouTube Embedded Player: Eingebetteten YouTube-Player öffnen
   Copy YouTube Embedded Player Link: Link zum eingebetteten YouTube-Video kopieren
   Open in Invidious: In Invidious öffnen
@@ -2961,6 +3069,7 @@ Playlist:
     AuthorDescending: Autor (Z–A)
     VideoTitleAscending: Titel (A–Z)
     Custom: Benutzerdefiniert
+    Default: Standard
     VideoDurationAscending: Dauer (kürzeste)
     VideoDurationDescending: Dauer (längste)
     PublishedNewest: Veröffentlichungsdatum (neueste)
@@ -3085,9 +3194,16 @@ Up Next: Nächster Titel
 # Toast Messages
 Local API Error (Click to copy): Lokaler API-Fehler (Zum Kopieren anklicken)
 Invidious API Error (Click to copy): Invidious-API-Fehler (Zum Kopieren anklicken)
+Invidious:
+  Errors:
+    Not configured: "Es ist keine Invidious-Instanz konfiguriert. Wähle eine unter Einstellungen → Erweitert aus."
+    Unreachable: "Die Invidious-Instanz ({instance}) ist nicht erreichbar. Sie ist möglicherweise offline oder blockiert deine Verbindung. Probiere eine andere Instanz unter Einstellungen → Erweitert."
+    Unreachable Web: "Die Invidious-Instanz ({instance}) ist nicht erreichbar. Sie ist möglicherweise offline, blockiert deine Verbindung (z. B. ein VPN) oder sendet keine CORS-Header. Probiere eine andere Instanz unter Einstellungen → Erweitert."
+    Server error: "Die Invidious-Instanz ({instance}) hat einen Fehler zurückgegeben (HTTP {status})."
 Yattee Server:
   API Error (Click to copy): "Yattee-Server-Fehler (Zum Kopieren anklicken)"
   Errors:
+    Unreachable: "Der Yattee-Server ({instance}) ist nicht erreichbar. Prüfe die URL und ob der Server läuft unter Einstellungen → Erweitert."
     Invalid credentials: "Der Yattee-Server hat den Benutzernamen oder das Passwort abgelehnt. Prüfe sie unter Einstellungen → Erweitert."
     Rate limited: "Der Yattee-Server blockiert Anmeldungen nach zu vielen Fehlversuchen. Versuche es später erneut."
     Streams not relayed: "Der Yattee-Server hat die Streams dieses Videos nicht weitergeleitet. Solange Videos über den Server geleitet werden, verbindet sich OpenTubeX nicht direkt mit YouTube."
@@ -3246,6 +3362,7 @@ Tooltips:
     Open Deep Links In New Window: URLs, die an OpenTubeX übergeben werden, z. B. durch Redirect-Browser-Erweiterungen oder Befehlszeilenargumente, werden in einem neuen Fenster geöffnet.
     Close Window With Last Tab: Wenn deaktiviert, öffnet das Schließen des letzten Tabs stattdessen einen neuen Tab, sodass das Fenster geöffnet bleibt, bis du es schließt.
     Remember Tab Navigation History: Der Vor- und Zurück-Navigationsverlauf jedes Tabs wird gespeichert und beim Neustart von OpenTubeX wiederhergestellt.
+    Content Language: Die Sprache, in die YouTube Videotitel und -beschreibungen übersetzt, sofern es eine Übersetzung gibt, und in der es Datumsangaben und Zahlen anzeigt. Gilt nur für die lokale API.
     Avoid translation: |
       YouTubes automatische Übersetzung von Videotiteln, -beschreibungen und -kapiteln deaktivieren.
       „Komplette Anwendung“ zeigt auch Kanalnamen und -beschreibungen in ihrer Originalsprache.
@@ -3275,6 +3392,8 @@ Tooltips:
     Twitch Notify When Live: Benachrichtigt dich, wenn einer deiner gefolgten Twitch-Kanäle einen Stream startet. OpenTubeX prüft alle paar Minuten, während es geöffnet ist, und auch, während es geschlossen ist, sofern es dann Abos aktualisiert.
     Refresh Subscriptions While App Is Closed: "Aktualisiert Feeds mit deinen gewählten Einstellungen. Auf dem Desktop bleibt OpenTubeX bis zum Beenden im Infobereich aktiv. Android bestimmt, wann Aktualisierungen im Hintergrund ausgeführt werden."
     Notify About New Uploads: "Zeigt auf diesem Gerät Systembenachrichtigungen für Kanäle, deren Benachrichtigungen du in ihren Abo-Einstellungen aktiviert hast. OpenTubeX sucht beim Aktualisieren der Abos nach neuen Inhalten, wähle daher ein automatisches Aktualisierungsintervall. Um auch bei geschlossener App benachrichtigt zu werden, aktiviere zusätzlich die Aktualisierung bei geschlossener App."
+    Track Removed Videos: "Verschwindet ein Video aus den neuesten Uploads eines abonnierten Kanals, prüft OpenTubeX es zweimal und führt es unter Entfernte Videos auf, wenn es gelöscht, privat gestellt, nicht gelistet oder nicht mehr verfügbar ist. Es kann nur Videos bemerken, die die Feeds zuvor aufgeführt haben, und prüft die älteren von Zeit zu Zeit. In den Abo-Einstellungen eines Kanals kannst du es für ihn ausschalten. Benötigt den Metadatenverlauf, der damit eingeschaltet wird. Er speichert ihre Titel und Vorschaubilder, und wenn du ihn löschst, werden auch die entfernten Videos gelöscht."
+    Check Older Videos: "Wie oft OpenTubeX einige der Videos prüft, die nicht mehr zu den neuesten Uploads verfolgter Kanäle gehören, und die Gesamtaufrufe einiger Kanäle. Sinken die Aufrufe eines Kanals, werden seine Videos früher geprüft, aber erst die Prüfung jedes einzelnen Videos entscheidet, ob es entfernt wurde."
     Refresh These Feeds Together: Wenn du einen der ausgewählten Feeds aktualisierst, werden die anderen ausgewählten Feeds direkt danach aktualisiert. Automatische Aktualisierungen folgen weiterhin dem Intervall des jeweiligen Feeds.
     Faster Subscription Refresh: Prüft zuerst den RSS-Feed jedes Kanals und lädt Videos, Shorts und Livestreams nur von Kanälen mit neuen Uploads. Automatische Aktualisierungen überspringen außerdem Kanäle, die in den letzten 10 Minuten geladen wurden. Bei Kanälen ohne neue Uploads werden Aufrufzahlen, entfernte Videos und geänderte Titel nur alle paar Stunden aktualisiert, und neue Uploads können später erscheinen, wenn der RSS-Feed hinterherhinkt. Mit der Invidious-API nicht verfügbar.
     Show Collaborations From Other Channels: Zeigt auch Videos, die abonnierte Kanäle zusammen mit einem anderen Kanal gemacht haben, der sie hochgeladen hat. YouTube listet diese nur auf der Startseite eines Kanals, daher prüft eine Video-Aktualisierung höchstens einige Kanäle, und neue Collabs können einen Tag oder länger brauchen, bis sie erscheinen. Nur die neuesten dort gezeigten Collabs werden gefunden, manche Kanäle zeigen keine, und ihre Veröffentlichungsdaten sind ungefähr. Mit der Invidious-API nicht verfügbar.
@@ -3298,6 +3417,9 @@ Tooltips:
     Loop Shorts: >-
       Wenn aktiviert, beginnen Shorts automatisch von vorn. Wenn deaktiviert, enden sie und zeigen eine Schaltfläche zur
       erneuten Wiedergabe.
+    Autoplay Next Short: >-
+      Wenn aktiviert, wird nach dem Ende eines Shorts der nächste Short im Feed abgespielt. Für den letzten Short und Shorts
+      mit geöffneten Kommentaren oder einem anderen Bereich gilt stattdessen „Shorts wiederholen“.
     Enable Video Zoom: >-
       Zeigt die Zoomsteuerung im Einstellungsmenü des Players an und aktiviert die zugehörigen Tastenkürzel und
       Schwenksteuerungen.
@@ -3425,6 +3547,10 @@ Are you sure you want to open this link?: Bist du sicher, dass du diesen Link ö
 External link opening has been disabled in Settings → Privacy: Das Öffnen externer Links wurde unter Einstellungen → Datenschutz deaktiviert
 Screenshot Success: Screenshot wurde gespeichert
 Screenshot Error: Screenshot fehlgeschlagen. {error}
+Thumbnail Saved: Vorschaubild gespeichert
+Thumbnail Save Failed: Das Vorschaubild konnte nicht gespeichert werden. {error}
+Thumbnail File Not Found: Das gespeicherte Vorschaubild wurde nicht gefunden.
+Automatic Thumbnail Save Failed: Das Vorschaubild von „{title}“ konnte nicht gespeichert werden
 New Window: Neues Fenster
 Channels:
   Load More Channels: "Weitere Kanäle laden"
@@ -3449,6 +3575,9 @@ Subscription Groups:
   Delete Failed: Die Gruppe konnte nicht gelöscht werden.
   Group Icon: Gruppensymbol
   No Icon: Kein Symbol
+  Show Channels in All: Kanäle unter „Alle“ anzeigen
+  Show Channels in All Description: Wenn deaktiviert, werden Kanäle, die nur in dieser Gruppe sind, im Abo-Feed „Alle“ ausgeblendet.
+  All Hidden From All: Alle Kanäle aus dem aktuellen Profil sind im Feed „Alle“ ausgeblendet.
 Clipboard:
   Copy failed: Kopieren in die Zwischenablage fehlgeschlagen
   Cannot access clipboard without a secure connection: Zugriff auf die Zwischenablage ist ohne sichere Verbindung nicht möglich
@@ -3691,6 +3820,7 @@ Context Menu:
   Other Tabs: Andere Tabs
   Copy YouTube Link: YouTube-Link kopieren
   Copy YouTube Links: YouTube-Links kopieren
+  Copy Links: Links kopieren
   Pin Tab: Tab anheften
   Pin Tabs: Tabs anheften
   Unpin Tab: Tab lösen
@@ -3775,6 +3905,7 @@ Tab Organizer:
   Close Tab: '{title} schließen'
   No Open Results: Keine offenen Tabs entsprechen der Suche.
   Recently Closed: Kürzlich geschlossen
+  Recently Closed Hint: "Gedrückt halten, um alle kürzlich geschlossenen Tabs anzuzeigen"
   Clear: Leeren
   No Closed Results: Keine kürzlich geschlossenen Tabs entsprechen der Suche.
   Drag Tab: Ziehen, um den Tab in eine Gruppe zu verschieben
@@ -3810,8 +3941,34 @@ Stats:
   Week by week: Woche für Woche
   Last 14 days: Letzte 14 Tage
   Last 8 weeks: Letzte 8 Wochen
-  Daily chart aria: Tägliche Wiedergabezeit der letzten 14 Tage
   Weekly chart aria: Wöchentliche Wiedergabezeit der letzten 8 Wochen
+  Period: Zeitraum
+  Last 7 days: Letzte 7 Tage
+  Last 30 days: Letzte 30 Tage
+  Last 90 days: Letzte 90 Tage
+  Last 12 months: Letzte 12 Monate
+  All time: Gesamter Zeitraum
+  Month by month: Monat für Monat
+  Week of: Woche vom {date}
+  Period chart aria: 'Diagramm der Wiedergabezeit: {period}'
+  Unknown channel: Unbekannter Kanal
+  Breakdown: Kanäle und Gruppen
+  In total: '{duration} insgesamt'
+  Channels: Kanäle
+  Groups: Gruppen
+  Sort by: Sortieren nach
+  Watch time: Wiedergabezeit
+  Videos: Videos
+  Completion rate: Abschlussrate
+  Video count: '{count} Video | {count} Videos'
+  Channel count: '{count} Kanal | {count} Kanäle'
+  Completed share: '{percent} abgeschlossen'
+  Average per video: '{duration} pro Video'
+  No channel data: In diesem Zeitraum gibt es noch keine Wiedergabezeit mit bekanntem Kanal. Kanäle werden ab jetzt für die Videos aufgezeichnet, die du dir ansiehst.
+  Show all: Alle anzeigen ({count})
+  Show fewer: Weniger anzeigen
+  Group totals overlap: Kanäle können zu mehreren Gruppen gehören, daher können die Gruppensummen zusammen mehr als die gesamte Wiedergabezeit ergeben.
+  Unattributed time: 'Ohne bekannten Kanal: {duration}, etwa Zeit, die vor der Aufzeichnung der Kanäle geschaut wurde.'
   No data: Die Wiedergabezeit wird hier angezeigt, wenn du dir Videos ansiehst.
   Estimate note: Die Wiedergabezeit vor diesem Update wird anhand deines gespeicherten Wiedergabefortschritts geschätzt.
   Adjust imported watch time: Importierte Wiedergabezeit anpassen
@@ -3860,9 +4017,9 @@ CommandPalette:
     One Tab: Öffne zuerst einen weiteren Tab
     Active Tab: Dies ist der aktive Tab
     Active Profile: Dies ist das aktive Profil
-    Download Finished: Dieser Download läuft nicht mehr
     Video: Öffne zuerst ein Video
 Downloads:
+  Unsupported yt-dlp Option: 'Diese yt-dlp-Option ist nicht erlaubt: {option}'
   File Name Template Invalid: 'Verwende einen relativen Pfad im Download-Ordner ohne „..“, „~“, „$“, „%“ oder ein Präfix wie „thumbnail:“.'
   Add Download: Download hinzufügen
   Search Completed: Abgeschlossene Downloads nach Titel oder Kanal durchsuchen
@@ -3931,6 +4088,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Fehlgeschlagene, abgebrochene, übersprungene und fehlende Einträge entfernen
   Clear From List: Aus der Liste entfernen
   Show in Folder: Im Ordner anzeigen
+  Share: Teilen
+  Open With: Öffnen mit…
   Play Download: Download wiedergeben
   Retry Download: Download erneut versuchen
   Pause Download: Download pausieren
@@ -4057,6 +4216,7 @@ Tutorial:
     Title: Einstellungen und Profile
     Description: In deinem Profilmenü findest du Schnelleinstellungen, Downloads und alle weiteren Einstellungen. Mit einem Rechtsklick darauf wechselst du das Profil.
     Touch Description: In deinem Profilmenü findest du Schnelleinstellungen, Downloads und alle weiteren Einstellungen. Tippe lange darauf, um das Profil zu wechseln.
+    Remote Description: In deinem Profilmenü findest du Schnelleinstellungen, Downloads und alle weiteren Einstellungen. Halte es gedrückt, um das Profil zu wechseln.
 The playlist is at the beginning. Enable loop to continue playing: Die Wiedergabeliste ist am Anfang. Aktiviere die Wiederholung, um die Wiedergabe fortzusetzen
 Theme Discovery:
   Discover Themes: "Themes entdecken"

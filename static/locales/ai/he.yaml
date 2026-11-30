@@ -112,8 +112,34 @@ Stats:
   Week by week: לפי שבועות
   Last 14 days: 14 הימים האחרונים
   Last 8 weeks: 8 השבועות האחרונים
-  Daily chart aria: זמן הצפייה היומי ב־14 הימים האחרונים
   Weekly chart aria: זמן הצפייה השבועי ב־8 השבועות האחרונים
+  Period: תקופה
+  Last 7 days: 7 הימים האחרונים
+  Last 30 days: 30 הימים האחרונים
+  Last 90 days: 90 הימים האחרונים
+  Last 12 months: 12 החודשים האחרונים
+  All time: כל הזמן
+  Month by month: לפי חודשים
+  Week of: 'השבוע של {date}'
+  Period chart aria: 'תרשים זמן צפייה: {period}'
+  Unknown channel: ערוץ לא ידוע
+  Breakdown: ערוצים וקבוצות
+  In total: '{duration} בסך הכול'
+  Channels: ערוצים
+  Groups: קבוצות
+  Sort by: מיון לפי
+  Watch time: זמן צפייה
+  Videos: סרטונים
+  Completion rate: שיעור השלמה
+  Video count: '{count} סרטון | {count} סרטונים | {count} סרטונים'
+  Channel count: '{count} ערוץ | {count} ערוצים | {count} ערוצים'
+  Completed share: '{percent} נצפו עד הסוף'
+  Average per video: '{duration} לסרטון'
+  No channel data: עדיין אין זמן צפייה עם ערוץ ידוע בתקופה זו. ערוצים נרשמים עבור סרטונים שנצפים מעכשיו והלאה.
+  Show all: 'הצגת הכול ({count})'
+  Show fewer: הצגת פחות
+  Group totals overlap: ערוצים יכולים להשתייך לכמה קבוצות, ולכן סכומי הקבוצות עשויים לעלות על זמן הצפייה הכולל.
+  Unattributed time: 'ללא ערוץ ידוע: {duration}, למשל זמן שנצפה לפני שהחלו לתעד ערוצים.'
   No data: זמן הצפייה יופיע כאן לאחר צפייה בסרטונים.
   Estimate note: זמן הצפייה מלפני העדכון נאמד לפי התקדמות הצפייה השמורה.
   Adjust imported watch time: התאמת זמן הצפייה שיובא
@@ -152,6 +178,11 @@ Home Page:
   Familiar: "מוכר"
   Balanced: "מאוזן"
   Explore: "חקירה"
+  Hide saved videos: הסתרת סרטונים שמורים
+  Hide saved off: כבוי
+  Hide saved favorites and Watch Later: מועדפים ולצפייה בהמשך
+  Hide saved all playlists: כל רשימות הנגינה
+  Hide saved videos description: סרטונים שמורים עדיין משפיעים על ההמלצות שלך.
   Related to: "קשור ל־{title}"
   More from: "עוד מאת {channel}"
   Matches interest: "תואם לעניין שלך בנושא {topic}"
@@ -271,11 +302,11 @@ Subscriptions:
     Platform: פלטפורמה
     All Platforms: כל הפלטפורמות
     Followed Channels: ערוצים במעקב בפלטפורמות אחרות
-    Description: אפשר לעקוב אחר ערוצים ב־Twitch, ב־SoundCloud, ב־PeerTube, ב־Rumble, ב־Odysee וב־media.ccc.de כדי לראות את ההעלאות שלהם בלשונית פלטפורמות שבמינויים. אפשר למצוא ערוצים בחיפוש, או להוסיף אותם לפי כתובת הדף שלהם. המדיה שלהם מתנגנת באמצעות yt-dlp.
+    Description: אפשר לעקוב אחר ערוצים ב־Twitch, ב־SoundCloud, ב־PeerTube, ב־Rumble, ב־Odysee, ב־Dailymotion וב־media.ccc.de כדי לראות את ההעלאות שלהם בלשונית פלטפורמות שבמינויים. אפשר למצוא ערוצים בחיפוש, או להוסיף אותם לפי כתובת הדף שלהם. המדיה שלהם מתנגנת באמצעות yt-dlp.
     Platform Description: אפשר לעקוב אחר ערוצים ב־{platform} כדי לראות את ההעלאות שלהם בלשונית פלטפורמות שבמינויים. אפשר למצוא ערוצים בחיפוש, או להוסיף אותם לפי כתובת הדף שלהם. המדיה שלהם מתנגנת באמצעות yt-dlp.
     Add Channel: הוספת ערוץ
     Search Or Paste Channel: חפשו או הדביקו כתובת של ערוץ
-    Invalid Channel: יש להזין כתובת של דף ערוץ ב־Twitch, ב־SoundCloud, ב־PeerTube, ב־Rumble, ב־Odysee או ב־media.ccc.de.
+    Invalid Channel: יש להזין כתובת של דף ערוץ ב־Twitch, ב־SoundCloud, ב־PeerTube, ב־Rumble, ב־Odysee, ב־Dailymotion או ב־media.ccc.de.
     Channel Not Found: אין ערוץ בכתובת הזאת.
     Channel Already Followed: כבר עוקבים אחר הערוץ הזה.
     Channel Could Not Be Loaded: לא ניתן היה לטעון את הערוץ.
@@ -318,7 +349,7 @@ User Playlists:
   Removal threshold: "סף הסרה"
   Removal threshold Tooltip: "סרטונים יוסרו לאחר הגעה לאחוז שנבחר וכשלא נותרו יותר מ-2 דקות. ב-0% הם יוסרו בתחילת ההפעלה. ב-100% הם יוסרו בסופה."
   Repair Playlists: תיקון רשימות השמעה
-  Repair Description: שחזור פרטי סרטונים חסרים לאחר ייבוא ZIP של YouTube Takeout. סדר רשימות ההשמעה נשאר ללא שינוי.
+  Repair Description: שחזור פרטי סרטונים חסרים לאחר ייבוא רשימות השמעה. סדר רשימות ההשמעה נשאר ללא שינוי.
   Remove Unavailable Videos: "הסר סרטונים לא זמינים"
   Remove Unavailable Videos Confirmation: "להסיר סרטונים לא זמינים? נמצאו: {count}. לא ניתן לבדוק: {uncertain}. סרטונים שלא נבדקו יישמרו."
   Add Missing Videos: "הוספת סרטונים חסרים מרשימת ההשמעה המקורית"
@@ -489,6 +520,7 @@ Settings:
     All Settings: כל ההגדרות
     Profile Selector Hint: אפשר גם ללחוץ לחיצה ימנית על סמל הפרופיל כדי לעבור בין פרופילים
     Profile Selector Touch Hint: אפשר גם ללחוץ לחיצה ארוכה על סמל הפרופיל כדי לעבור בין פרופילים
+    Profile Selector Remote Hint: אפשר גם ללחוץ לחיצה ארוכה על סמל הפרופיל כדי לעבור בין פרופילים
   Categories:
     General Description: שפה, הפעלה, לשוניות ותרגום
     Appearance: מראה
@@ -497,7 +529,7 @@ Settings:
     Layout: פריסה
     Playback Description: ברירות מחדל של הנגן, כתוביות והגדרות לכל ערוץ
     Subscriptions Description: רענון העדכונים, התראות על סרטונים חדשים והזנות RSS
-    Downloads Description: תיקיית הורדות, תבניות והורדות אוטומטיות
+    Downloads Description: תיקיית הורדות, תבניות, הורדות אוטומטיות ותמונות ממוזערות
     Focus: מיקוד
     Focus Description: תוכן מוסתר, מגבלות צפייה, תזכורות ובקרת הורים
     Add-ons: תוספים
@@ -685,6 +717,14 @@ Settings:
       Tooltip: טעינת תגובות בעת פתיחת הדף וטעינת תגובות נוספות בזמן הגלילה.
     Haptic Feedback: משוב רטט
     Ignore System Haptics Setting: התעלמות מהגדרת המשוב הרטט של המערכת
+    Sections:
+      Startup and Tabs: הפעלה וכרטיסיות
+      Language and Region: שפה ואזור
+      System: מערכת
+      Browsing: גלישה
+    Content Language:
+      Content Language: שפת התוכן
+      App Language: שפת האפליקציה
   Context Menu Search Settings:
     Context Menu Search Settings: חיפוש מתפריט ההקשר
     Description: יש לבחור אילו מנועי חיפוש יופיעו בלחיצה ימנית על טקסט מסומן. החיפושים ייפתחו בדפדפן ברירת המחדל.
@@ -1029,6 +1069,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: הצגת הזמן המותאם למהירות ההפעלה
     Use YouTube-style Shorts: שימוש בסרטוני Shorts בסגנון YouTube
     Loop Shorts: הפעלה חוזרת של סרטוני Shorts
+    Autoplay Next Short: הפעלה אוטומטית של סרטון ה־Shorts הבא
     Remember Volume: זכירת עוצמת הקול
     Skip Silence: דילוג על קטעים שקטים
     Show Skip Silence Toggle: הצגת מתג לדילוג על קטעים שקטים
@@ -1173,6 +1214,8 @@ Settings:
     Automatic Downloads No Channels: הירשמו לערוץ לפני הגדרת הורדות אוטומטיות.
     No Matching Automatic Download Channels: אין ערוצים שתואמים לחיפוש.
     Automatic Downloads Livestreams: שידורים חיים
+    Automatic Downloads Save Thumbnails: שמירת תמונות ממוזערות
+    No Media Download: בלי להוריד מדיה
     Minimum Duration Seconds: משך מינימלי (שניות)
     Maximum Duration Seconds: משך מרבי (שניות)
     Minimum File Size MB: גודל קובץ מינימלי (MB)
@@ -1186,6 +1229,18 @@ Settings:
       Download Automatically Only: הורדה אוטומטית רק
       On Unmetered Networks: ברשתות ללא הגבלת נתונים
       While Charging: בזמן טעינה
+  Thumbnail Saving:
+    Thumbnail Saving: תמונות ממוזערות
+    Enable: הפעלת שמירת תמונות ממוזערות
+    Folder: תיקיית תמונות ממוזערות
+    Folder Placeholder: תוצג שאלה בשמירה הראשונה
+    Ask Where To Save Description: המכשיר הזה שואל היכן לשמור כל תמונה ממוזערת.
+    File Name Label: תבנית שם קובץ
+    File Name Tooltip: אפשר להשתמש במשתנים להלן. ‎%c שם הערוץ. ‎%v כותרת הסרטון. ‎%i מזהה הסרטון. ‎%Y שנה ב־4 ספרות. ‎%M חודש ב־2 ספרות. ‎%D יום ב־2 ספרות. ‎%H שעה ב־2 ספרות. ‎%N דקה ב־2 ספרות. ‎%S שניות ב־2 ספרות. התאריך הוא מועד פרסום הסרטון, או מועד שמירת התמונה הממוזערת אם הוא לא ידוע.
+    Automatic Saving Description: כדי לשמור אוטומטית את התמונות הממוזערות של סרטונים חדשים, יש להפעיל את „שמירת תמונות ממוזערות” עבור הערוצים שלהם תחת „ניהול הורדות אוטומטיות”. שמירה אוטומטית דורשת תיקיית תמונות ממוזערות.
+    Example:
+      Title: כותרת הסרטון
+      Channel: שם הערוץ
   External Software Settings:
     Create YouTube session: "יצירת הפעלת YouTube"
     YouTube session hint: "יש להתחבר במידת הצורך ולשמור את ההפעלה. בהגדרות אפשר לבחור אם להשתמש בה להורדות, לניגון או לכתוביות."
@@ -1339,6 +1394,7 @@ Settings:
     History Data: היסטוריות שמורות
     Video Metadata Description: שומר כותרות, תמונות ממוזערות ותיאורים קודמים של סרטונים נתמכים. לא ניתן ליצור מחדש גרסאות ישנות לאחר מחיקתן.
     Video Metadata Effect: גרסאות מטא-נתונים שמורות יימחקו לצמיתות. עדיין ניתן לקבל שוב את פרטי הסרטון הנוכחיים.
+    Removed Videos Effect: "גם סרטונים שהוסרו ונמצאו במינויים שלך יימחקו, כולל אלה ששמרת."
     Watch History: היסטוריית צפייה וסטטיסטיקות
     Watch History Description: היסטוריית הצפייה מתעדת סרטונים שנצפו ואת ההתקדמות בהם. סטטיסטיקות הצפייה שומרות את סיכומי הצפייה היומיים. תקופת השמירה חלה רק על היסטוריית הצפייה.
     Clear Watch Statistics: ניקוי סטטיסטיקות הצפייה
@@ -1387,6 +1443,11 @@ Settings:
       Enable Twitch Page: הפעלת דף Twitch
       Notify When Live: להודיע כשערוצי Twitch במעקב מתחילים שידור חי
       Auto Refresh Interval: מרווח ריענון אוטומטי של פלטפורמות אחרות
+    Track Removed Videos: מעקב אחר סרטונים שהוסרו
+    Notify About Removed Videos: התראה על סרטונים שהוסרו
+    Keep Removed Videos For: משך שמירת סרטונים שהוסרו
+    Show Removed Videos: הצגת סרטונים שהוסרו
+    Check Older Videos: בדיקת סרטונים ישנים יותר
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "הסתרת סרטונים שנצפו בחיפוש ובהמלצות"
     Hide Full Screen Video Title: הסתרת כותרת הסרטון בחלון מלא או במסך מלא
@@ -1422,6 +1483,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "עצירת הניגון האוטומטי בשעת השינה ואחרי המגבלה היומית"
     Hide Popularity Graph: "הסתרת גרף הפופולריות"
     AI Video Summaries: סיכומי סרטונים מבינה מלאכותית
+    Video Card AI Summaries:
+      Video Card AI Summaries: "סיכומי בינה מלאכותית בכרטיסי סרטונים"
+      Context Menu: "תפריט הקשר"
+      Hover: "ריחוף"
     Hide: הסתרה
     Collapsed: מכווצים
     Expanded: מורחבים
@@ -1439,6 +1504,8 @@ Settings:
     Sections:
       Digital Wellbeing: "רווחה דיגיטלית"
       Visible While Paused: מוצג בזמן השהיה בחלון מלא או במסך מלא
+      Subscriptions and Channels: מינויים וערוצים
+      Blocked Content: תוכן חסום
     Hide Channel Avatars: הסתרת תמונות ערוצים
     Shorten View Counts: קיצור מספרי צפיות, תגובות ולייקים לתגובות
     Hide Live Chat Replay: הסתרת ההפעלה החוזרת של הצ'אט החי
@@ -1453,9 +1520,43 @@ Settings:
     Add: הוספה
     Remove: הסרה
     Hide Channel Shows: הסתר את לשונית "תוכניות" של הערוץ
+    Rows:
+      Video Lists: רשימות סרטונים
+      Video Lists Description: עדכונים, תוצאות חיפוש, עמודי ערוצים והסרטון הבא
+      App Interface: ממשק היישום
+      Engagement: מעורבות
+      Comments and Chat: תגובות וצ׳אט
+      Recommendations: המלצות
+      Player Extras: תוספות לנגן
+    Chips:
+      Channel Avatars: תמונות ערוצים
+      Subscriber Counts: מספרי מנויים
+      Live Streams: תזרימים חיים
+      Upcoming Premieres: בכורות קרובות
+      Playlist Stats: נתונים סטטיסטיים של הפלייליסט
+      Recommendation Details: סיבות ההמלצות
+      Sharing Actions: פעולות שיתוף
+      Watched in Subscriptions: סרטונים שנצפו במינויים
+      Watched in Search and Recommendations: סרטונים שנצפו בחיפוש ובהמלצות
+      Startup Splash: מסך הפתיחה
+      Header Sync Indicator: מחוון הסנכרון בכותרת
+      Featured Channels: ערוצים מומלצים
+      Likes and Dislikes: לייקים ודיסלייקים
+      Comment Likes: לייקים על תגובות
+      Popularity Graph: גרף הפופולריות
+      Repeat Stats: נתוני חזרה
+      Profile Pictures in Comments: תמונות פרופיל בתגובות
+      Live Chat: צ׳אט חי
+      Live Chat Replay: הפעלה חוזרת של הצ׳אט החי
+      End-Screen Recommendations: המלצות במסך הסיום
+      End-Screen Annotations: הערות במסך הסיום
+      Paid Promotion Badge: תגית קידום ממומן
+      A-B Repeat: חזרה A-B
+      Full Screen Video Title: כותרת הסרטון בחלון מלא ובמסך מלא
   Data Settings:
     Backup separate profile data: "הגיבוי הזה כולל גם את הנתונים של פרופיל נפרד אחד ({count}), והם ישוחזרו לאותו פרופיל. | הגיבוי הזה כולל גם את הנתונים של שני פרופילים נפרדים ({count}), והם ישוחזרו לאותם פרופילים. | הגיבוי הזה כולל גם את הנתונים של {count} פרופילים נפרדים, והם ישוחזרו לאותם פרופילים."
     Subscription cache file: "קובץ זה שומר במטמון רק את הסרטונים מהמינויים שלך, לא את הערוצים. יש לבחור במקום זאת profiles.db או ייצוא של המינויים."
+    Not a NewPipe backup: "קובץ ה־ZIP הזה אינו גיבוי של NewPipe."
     Settings could not be imported: "לא ניתן היה לייבא את ההגדרות"
     Some settings could not be imported: "לא ניתן היה לייבא את כל ההגדרות ({failed} מתוך {total} נכשלו)"
     Scheduled backups: "גיבויים מתוזמנים"
@@ -1510,10 +1611,10 @@ Settings:
     Setting object has insufficient data, skipping item: אין מספיק נתונים באובייקט ההגדרה, הפריט ידולג
     Unknown setting key: 'מפתח הגדרה לא מוכר: {key}'
     Non-transferable setting key: 'מפתח הגדרה שאינו ניתן להעברה: {key}'
-    Import subscriptions formats: 'תבניות נתמכות: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), גיבוי LibreTube או ייצוא FreeTube (.json)'
-    Import history formats: 'תבניות נתמכות: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), גיבוי LibreTube (.json)'
-    Import playlists formats: 'תבניות נתמכות: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'תבניות נתמכות: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'תבניות נתמכות: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), גיבוי NewPipe (.zip), גיבוי LibreTube או ייצוא FreeTube (.json)'
+    Import history formats: 'תבניות נתמכות: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), גיבוי LibreTube (.json), Invidious (.json), גיבוי NewPipe (.zip)'
+    Import playlists formats: 'תבניות נתמכות: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), גיבוי NewPipe (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'תבניות נתמכות: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), גיבוי NewPipe (.zip), גיבוי LibreTube (.json)'
     Channel playback speeds: "מהירויות הפעלה של ערוצים"
     Import channel playback speeds: "ייבוא מהירויות הפעלה של ערוצים"
     Channel playback speeds file: "קובץ מהירויות הפעלה של ערוצים"
@@ -1802,6 +1903,7 @@ Tutorial:
     Title: הגדרות ופרופילים
     Description: תפריט הפרופיל כולל הגדרות מהירות, הורדות וכל שאר ההגדרות. לחצו עליו לחיצה ימנית כדי להחליף פרופיל.
     Touch Description: תפריט הפרופיל כולל הגדרות מהירות, הורדות וכל שאר ההגדרות. לחצו עליו לחיצה ארוכה כדי להחליף פרופיל.
+    Remote Description: תפריט הפרופיל כולל הגדרות מהירות, הורדות וכל שאר ההגדרות. לחצו עליו לחיצה ארוכה כדי להחליף פרופיל.
 About:
   Project: הפרויקט
   Community: קהילה
@@ -1893,6 +1995,7 @@ Channel:
     Shows: תוכניות
     This channel does not currently have any shows: ערוץ זה אינו כולל כרגע תוכניות
   Show refresh errors: "הצגת שגיאות רענון"
+  Track removed videos: מעקב אחר סרטונים שהוסרו
 Video:
   Play in Background: "הפעלה ברקע"
   Info panel source: 'מקור: {source}'
@@ -1901,6 +2004,9 @@ Video:
   Mark As Fully Watched: סימון כנצפה במלואו
   AI-generated video summary: "סיכום סרטון שנוצר באמצעות בינה מלאכותית"
   Quality and accuracy may vary: "האיכות והדיוק עשויים להשתנות"
+  Show AI Summary: "הצגת סיכום בינה מלאכותית"
+  No AI summary: "ל-YouTube אין סיכום בינה מלאכותית לסרטון הזה"
+  Failed to load AI summary: "טעינת סיכום הבינה המלאכותית נכשלה"
   Includes paid promotion: כולל תוכן שיווקי בתשלום
   Age Restricted Badge: מוגבל לפי גיל
   Music Video Badge: קליפ מוזיקלי
@@ -2272,6 +2378,7 @@ Video:
     Confirm Arguments Warning: "ארגומנטים מסוימים יכולים להריץ תוכניות או לדרוס קבצים. יש להמשיך רק אם הוספת אותם בעצמך."
     Run: "הפעלה"
     LaunchCanceledTemplate: "{externalPlayer} לא נפתח"
+  Save Thumbnail: שמירת תמונה ממוזערת
 Playlist:
   Playlist Already Preloaded: "כל סרטוני הפלייליסט כבר נטענו מראש"
   Playlist Preload Progress: "טוען סרטונים מראש: {completed} מתוך {requested}"
@@ -2286,6 +2393,8 @@ Playlist:
   Unavailable videos are hidden: סרטונים לא זמינים מוסתרים
   Add Playlist to Queue: "הוספת רשימת הנגינה לתור"
   Playlist Added to Queue: "רשימת הנגינה נוספה לתור"
+  Sort By:
+    Default: ברירת מחדל
 Change Format:
   yt-dlp Error Template: "yt-dlp לא הצליח לספק את הזרמים: {error}"
   Local Video File: קובץ וידאו מקומי
@@ -2385,6 +2494,7 @@ Context Menu:
   Selection Too Long: הטקסט שנבחר ארוך מדי לחיפוש (מעל {count} תווים)
   Background Tab: לשונית ברקע
   Open in an Incognito Tab: פתיחה בכרטיסיית גלישה בסתר
+  Copy Links: "העתקת הקישורים"
 Tab Organizer:
   Tab History: "היסטוריית הלשונית"
   Current Page: "העמוד הנוכחי"
@@ -2441,6 +2551,7 @@ Tab Organizer:
   Close Tab: סגירת {title}
   No Open Results: אין כרטיסיות פתוחות שתואמות לחיפוש.
   Recently Closed: נסגרו לאחרונה
+  Recently Closed Hint: "יש לגעת ולהחזיק כדי לראות את כל הכרטיסיות שנסגרו לאחרונה"
   Clear: ניקוי
   No Closed Results: אין כרטיסיות שנסגרו לאחרונה ותואמות לחיפוש.
   Drag Tab: יש לגרור כדי להעביר לקבוצה
@@ -2545,6 +2656,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: מעביר את סטרימי הווידאו והשמע דרך השרת. מומלץ להשאיר אפשרות זו פעילה, אלא אם השרת חולק את חיבור האינטרנט שלך, כי YouTube מגיש סטרימים רק לכתובת שביקשה אותם. תמונות ממוזערות נטענות תמיד ישירות מ־YouTube.
     Notifications: בחירה איך OpenTubeX יודיע לך על שידורים חיים, העלאות חדשות והורדות אוטומטיות. באפשרות מערכת ובתוך האפליקציה, ההתראות מופיעות בתוך OpenTubeX בזמן השימוש בו, ואחרת כהתראות מערכת, והפעמון שומר אותן. כבויות מסתיר גם את אפשרויות ההתראות.
     Ignore System Haptics Setting: רטט בלחיצה ארוכה ובמחוות גם כאשר משוב המגע כבוי בהגדרות Android.
+    Content Language: השפה שאליה YouTube מתרגם כותרות ותיאורים של סרטונים, אם יש להם תרגום, ושבה הוא מציג תאריכים ומספרים. חל רק על ה-API המקומי.
   Proxy Settings:
     IP Block Recovery Script Path: נתיב לקובץ סקריפט שיופעל כשמזוהה חסימה של כתובת IP. OpenTubeX ממתין לסיום הסקריפט ואז טוען מחדש את הסרטון. אם החלופה מופעלת, הסקריפט יופעל רק אם גם החלופה נכשלת.
   Player Settings:
@@ -2561,6 +2673,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: כשהאפשרות מופעלת ומהירות ההפעלה שונה מ-1x, הנגן מציג בסוגריים חותמות זמן המותאמות למהירות ההפעלה, אחרי חותמת הזמן הרגילה.
     Use YouTube-style Shorts: הצגת Shorts ברשת אנכית בדפי המינויים והערוצים ושימוש בנגן Shorts בסגנון YouTube.
     Loop Shorts: כשהאפשרות מופעלת, סרטוני Shorts מתחילים מחדש אוטומטית. כשהיא מושבתת, הם נעצרים בסוף ומציגים כפתור להפעלה חוזרת.
+    Autoplay Next Short: כשהאפשרות מופעלת, סרטון ה־Shorts הבא בפיד מתנגן כשסרטון מסתיים. סרטון ה־Shorts האחרון, וסרטון Shorts שהתגובות או חלונית אחרת פתוחות בו, פועלים במקום זאת לפי ההגדרה הפעלה חוזרת של סרטוני Shorts.
     Enable Video Zoom: הצגת פקד התקריב בתפריט ההגדרות של הנגן והפעלת קיצורי המקלדת ופקדי ההזזה שלו.
     Enable Seek History: זוכר מאיפה קפצת בכל סרטון עד לסגירת האפליקציה. מציג את רשימת היסטוריית הקפיצות בתפריט ההגדרות של הנגן ומפעיל את קיצורי המקלדת שלה.
     Voice-over Translation: שליחת מזהה הסרטון, משך הסרטון והשפה שנבחרה לשירות התרגום הקולי הלא רשמי של Yandex בעת בקשת תרגום. האפשרות מושבתת כברירת מחדל.
@@ -2626,6 +2739,8 @@ Tooltips:
     Platforms Auto Refresh Interval: באיזו תדירות OpenTubeX מרענן אוטומטית את הערוצים שבמעקב בפלטפורמות אחרות כשהיישום פתוח.
     Enable Twitch Page: מאפשר לפתוח את דף Twitch מהניווט ומלוח הפקודות. שם אפשר לעיין בקטגוריות פופולריות ובערוצים בשידור חי ולחפש ב-Twitch.
     Twitch Notify When Live: מודיע כשאחד מערוצי ה־Twitch שבמעקב מתחיל לשדר. OpenTubeX בודק כל כמה דקות כל עוד הוא פתוח, וגם כשהוא סגור אם הוא מרענן אז את המינויים.
+    Track Removed Videos: כשסרטון נעלם מההעלאות האחרונות של ערוץ שנרשמת אליו, OpenTubeX בודק אותו פעמיים ומציג אותו תחת סרטונים שהוסרו אם הוא נמחק, הפך לפרטי, הפך ללא מופיע או כבר לא זמין. הוא יכול להבחין רק בסרטונים שהפידים הציגו קודם, ובודק את הישנים יותר מדי פעם. אפשר לכבות זאת לערוץ בהגדרות המינוי שלו. דורש את היסטוריית המטא-נתונים, שמופעלת יחד איתו. היא שומרת את הכותרות והתמונות הממוזערות שלהם, וניקוי שלה מנקה גם את הסרטונים שהוסרו.
+    Check Older Videos: באיזו תדירות OpenTubeX בודק חלק מהסרטונים שכבר אינם נמנים עם ההעלאות האחרונות של ערוצים במעקב, ואת סך הצפיות של חלק מהערוצים. כשמספר הצפיות של ערוץ יורד, הסרטונים שלו נבדקים מוקדם יותר, אבל רק הבדיקה של כל סרטון קובעת אם הוא הוסר.
   Theme Settings:
     Toggle Playback With Tab Icon: לחיצה על הסמל של כרטיסייה עם סרטון שמתנגן או מושהה משהה אותו או ממשיכה אותו בלי לעבור לכרטיסייה זו.
     Only Show Important Notifications: מסתיר התראות בתוך היישום שרק מאשרות פעולה או מדווחות על מצב, כולל כאלה שמציעות הסגה. שגיאות, אזהרות, תזכורות שהגדרת והתראות שמבקשות ממך להחליט, כמו הצעות לעדכון, ממשיכות להופיע. התקדמות פעולות ברקע, כמו רענון המינויים, מוצגת בסרגל ההתקדמות הכללי במקום כהתראה. התראות המערכת אינן מושפעות.
@@ -2665,9 +2780,9 @@ KeyboardShortcutPrompt:
   Reassign: הקצאה מחדש
   Sections:
     App:
-      Tabs: "יישום:\_לשוניות"
-      Search and Page: "יישום:\_חיפוש ודף"
-      Window and View: "יישום:\_חלון ותצוגה"
+      Tabs: "יישום: לשוניות"
+      Search and Page: "יישום: חיפוש ודף"
+      Window and View: "יישום: חלון ותצוגה"
   New Tab: יצירת לשונית חדשה
   Close Tab: סגירת הלשונית הנוכחית
   Reload Tab: טעינת הלשונית הנוכחית מחדש
@@ -2722,9 +2837,9 @@ CommandPalette:
     One Tab: יש לפתוח תחילה לשונית נוספת
     Active Tab: זו הלשונית הפעילה
     Active Profile: זה הפרופיל הפעיל
-    Download Finished: ההורדה הזו כבר לא פעילה
     Video: יש לפתוח תחילה סרטון
 Downloads:
+  Unsupported yt-dlp Option: 'אפשרות yt-dlp זו אינה מותרת: {option}'
   Customize Download: 'התאמה אישית…'
   Download Started: 'ההורדה של "{title}" התחילה'
   Already Downloading: '"{title}" כבר בהורדה'
@@ -2756,6 +2871,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: ניקוי הורדות שנכשלו, בוטלו, דולגו או חסרות
   Clear From List: הסרה מהרשימה
   Show in Folder: הצגה בתיקייה
+  Share: שיתוף
+  Open With: פתיחה באמצעות…
   Play Download: הפעלת הקובץ
   Retry Download: ניסיון הורדה נוסף
   Pause Download: השהיית ההורדה
@@ -3027,6 +3144,9 @@ Subscription Groups:
   Delete Failed: לא ניתן למחוק את הקבוצה.
   Group Icon: סמל הקבוצה
   No Icon: ללא סמל
+  Show Channels in All: הצגת ערוצים בלשונית הכול
+  Show Channels in All Description: כאשר האפשרות מושבתת, ערוצים שנמצאים רק בקבוצה זו מוסתרים מפיד המינויים הכול.
+  All Hidden From All: כל הערוצים בפרופיל הנוכחי מוסתרים מפיד הכול.
 Yattee Server:
   API Error (Click to copy): בעיה בשרת Yattee (יש ללחוץ להעתקה)
   Unsupported page: עמוד זה אינו זמין עם שרת Yattee. יש להפעיל את „{fallbackSetting}” כדי לטעון אותו באמצעות ה־API המקומי.
@@ -3038,6 +3158,7 @@ Yattee Server:
     Not configured: יש להזין את כתובת שרת Yattee שלך בהגדרות → מתקדם.
     HTTPS required: Android יכול להפעיל רק סרטונים משרתי Yattee שמשתמשים ב־HTTPS.
     Streams unavailable: לא ניתן לטעון את הזרמים של הסרטון הזה משרת Yattee. יש להשתמש ב„בדיקת החיבור” בהגדרות → מתקדם כדי לבדוק את השרת.
+    Unreachable: לא ניתן להתחבר לשרת Yattee ({instance}). בדקו את הכתובת והאם השרת פועל בהגדרות ← מתקדם.
 Yattee Fallback Warning: בקשה זו עוקפת את שרת Yattee שהגדרת ומתחברת ישירות ל־YouTube, תוך חשיפת כתובת ה־IP שלך.
 Update With Package Manager: 'עדכון באמצעות {packageManager}:'
 Update Command Copied: 'פקודת העדכון הועתקה'
@@ -3148,3 +3269,37 @@ Incognito Tab: כרטיסיית גלישה בסתר
 Text Translation:
   Translating, please wait: מתבצע תרגום, נא להמתין
   Translation failed: התרגום נכשל
+Invidious:
+  Errors:
+    Not configured: לא הוגדר שרת Invidious. בחרו אחד בהגדרות ← מתקדם.
+    Unreachable: לא ניתן להתחבר לשרת Invidious ({instance}). ייתכן שהוא לא פעיל או חוסם את החיבור שלך. נסו שרת אחר בהגדרות ← מתקדם.
+    Unreachable Web: לא ניתן להתחבר לשרת Invidious ({instance}). ייתכן שהוא לא פעיל, חוסם את החיבור שלך (כגון VPN) או חסרות לו כותרות CORS. נסו שרת אחר בהגדרות ← מתקדם.
+    Server error: שרת Invidious ({instance}) החזיר שגיאה (HTTP {status}).
+Thumbnail Saved: התמונה הממוזערת נשמרה
+Thumbnail Save Failed: לא ניתן לשמור את התמונה הממוזערת. {error}
+Thumbnail File Not Found: לא ניתן למצוא את התמונה הממוזערת שנשמרה.
+Automatic Thumbnail Save Failed: לא ניתן לשמור את התמונה הממוזערת של „{title}”
+Removed Videos:
+  Removed Videos: סרטונים שהוסרו
+  Description: סרטונים שנעלמו מההעלאות האחרונות של המינויים שלך, יחד עם מה ש-OpenTubeX מצא כשבדק אותם. סרטונים שבחרת לשמור נשארים גם אחרי תקופת השמירה.
+  Tracking Off: המעקב אחר סרטונים שהוסרו כבוי.
+  Open Settings: פתיחת ההגדרות
+  Empty: עדיין לא נמצאו סרטונים שהוסרו
+  Empty Filter Message: אין סרטונים שהוסרו שתואמים למסננים האלה.
+  Status Filter: מצב
+  All Statuses: כל המצבים
+  Detected Filter: מועד זיהוי
+  Detected: "זוהה: {date}"
+  Last Seen: "נראה לאחרונה: {date}"
+  Keep: שמירה
+  Statuses:
+    Deleted: נמחק
+    Private: פרטי
+    Unlisted: לא מופיע
+    Unavailable: כבר לא זמין
+    Unverified: לא ניתן לאמת
+  Notifications:
+    Deleted: הערוץ {channel} מחק סרטון
+    Private: הערוץ {channel} הפך סרטון לפרטי
+    Unlisted: הערוץ {channel} הסתיר סרטון מהרשימות
+    Unavailable: סרטון מהערוץ {channel} כבר לא זמין

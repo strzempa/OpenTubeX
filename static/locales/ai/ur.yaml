@@ -147,8 +147,34 @@ Stats:
   Week by week: ہفتہ بہ ہفتہ
   Last 14 days: پچھلے 14 دن
   Last 8 weeks: پچھلے 8 ہفتے
-  Daily chart aria: پچھلے 14 دنوں کا روزانہ دیکھنے کا وقت
   Weekly chart aria: پچھلے 8 ہفتوں کا ہفتہ وار دیکھنے کا وقت
+  Period: مدت
+  Last 7 days: پچھلے 7 دن
+  Last 30 days: پچھلے 30 دن
+  Last 90 days: پچھلے 90 دن
+  Last 12 months: پچھلے 12 مہینے
+  All time: تمام وقت
+  Month by month: مہینہ بہ مہینہ
+  Week of: '{date} کا ہفتہ'
+  Period chart aria: 'دیکھنے کے وقت کا چارٹ: {period}'
+  Unknown channel: نامعلوم چینل
+  Breakdown: چینلز اور گروپس
+  In total: 'کل {duration}'
+  Channels: چینلز
+  Groups: گروپس
+  Sort by: ترتیب بلحاظ
+  Watch time: دیکھنے کا وقت
+  Videos: ویڈیوز
+  Completion rate: مکمل دیکھنے کی شرح
+  Video count: '{count} ویڈیو | {count} ویڈیوز'
+  Channel count: '{count} چینل | {count} چینلز'
+  Completed share: '{percent} مکمل دیکھی گئیں'
+  Average per video: 'فی ویڈیو {duration}'
+  No channel data: اس مدت میں ابھی تک کسی معلوم چینل کے ساتھ دیکھنے کا وقت نہیں ہے۔ اب سے آپ جو ویڈیوز دیکھیں گے ان کے چینلز ریکارڈ کیے جائیں گے۔
+  Show all: 'سب دکھائیں ({count})'
+  Show fewer: کم دکھائیں
+  Group totals overlap: چینلز کئی گروپس میں شامل ہو سکتے ہیں، اس لیے گروپس کا مجموعی وقت کل دیکھنے کے وقت سے زیادہ ہو سکتا ہے۔
+  Unattributed time: 'کسی معلوم چینل کے بغیر: {duration}، جیسے چینلز ریکارڈ ہونے سے پہلے دیکھا گیا وقت۔'
   No data: ویڈیوز دیکھنے کے ساتھ ساتھ دیکھنے کا وقت یہاں ظاہر ہوگا۔
   Estimate note: اس اپ ڈیٹ سے پہلے کا دیکھنے کا وقت آپ کی محفوظ شدہ پلے بیک پیش رفت سے اندازاً لگایا گیا ہے۔
   Adjust imported watch time: امپورٹ شدہ دیکھنے کا وقت ایڈجسٹ کریں
@@ -187,6 +213,11 @@ Home Page:
   Familiar: مانوس
   Balanced: متوازن
   Explore: دریافت کریں
+  Hide saved videos: محفوظ کردہ ویڈیوز چھپائیں
+  Hide saved off: بند
+  Hide saved favorites and Watch Later: پسندیدہ اور بعد میں دیکھیں
+  Hide saved all playlists: تمام پلے لسٹس
+  Hide saved videos description: محفوظ کردہ ویڈیوز اب بھی آپ کی تجاویز پر اثر انداز ہوتی ہیں۔
   Related to: '{title} سے متعلق'
   More from: '{channel} کی مزید ویڈیوز'
   Matches interest: '{topic} میں آپ کی دلچسپی سے مطابقت رکھتی ہے'
@@ -306,11 +337,11 @@ Subscriptions:
     Platform: پلیٹ فارم
     All Platforms: تمام پلیٹ فارمز
     Followed Channels: دیگر پلیٹ فارمز پر فالو کیے گئے چینلز
-    Description: Twitch، SoundCloud، PeerTube، Rumble، Odysee اور media.ccc.de پر چینلز کو فالو کریں تاکہ ان کے اپ لوڈز اپنی سبسکرپشنز کے پلیٹ فارمز ٹیب میں دیکھ سکیں۔ تلاش کے ذریعے چینلز ڈھونڈیں، یا ان کے صفحے کے پتے سے انہیں شامل کریں۔ ان کا میڈیا yt-dlp کے ساتھ چلتا ہے۔
+    Description: Twitch، SoundCloud، PeerTube، Rumble، Odysee، Dailymotion اور media.ccc.de پر چینلز کو فالو کریں تاکہ ان کے اپ لوڈز اپنی سبسکرپشنز کے پلیٹ فارمز ٹیب میں دیکھ سکیں۔ تلاش کے ذریعے چینلز ڈھونڈیں، یا ان کے صفحے کے پتے سے انہیں شامل کریں۔ ان کا میڈیا yt-dlp کے ساتھ چلتا ہے۔
     Platform Description: '{platform} پر چینلز کو فالو کریں تاکہ ان کے اپ لوڈز اپنی سبسکرپشنز کے پلیٹ فارمز ٹیب میں دیکھ سکیں۔ تلاش کے ذریعے چینلز ڈھونڈیں، یا ان کے صفحے کے پتے سے انہیں شامل کریں۔ ان کا میڈیا yt-dlp کے ساتھ چلتا ہے۔'
     Add Channel: چینل شامل کریں
     Search Or Paste Channel: تلاش کریں یا کسی چینل کا پتا چسپاں کریں
-    Invalid Channel: Twitch، SoundCloud، PeerTube، Rumble، Odysee یا media.ccc.de پر کسی چینل صفحے کا پتا درج کریں۔
+    Invalid Channel: Twitch، SoundCloud، PeerTube، Rumble، Odysee، Dailymotion یا media.ccc.de پر کسی چینل صفحے کا پتا درج کریں۔
     Channel Not Found: اس پتے پر کوئی چینل نہیں ہے۔
     Channel Already Followed: آپ پہلے ہی اس چینل کو فالو کر رہے ہیں۔
     Channel Could Not Be Loaded: چینل لوڈ نہیں ہو سکا۔
@@ -340,6 +371,9 @@ Subscription Groups:
   Delete Failed: گروپ حذف نہیں ہو سکا۔
   Group Icon: گروپ آئیکن
   No Icon: کوئی آئیکن نہیں
+  Show Channels in All: '"تمام" میں چینلز دکھائیں'
+  Show Channels in All Description: 'غیر فعال ہونے پر، صرف اس گروپ میں شامل چینلز "تمام" سبسکرپشن فیڈ سے پوشیدہ رہتے ہیں۔'
+  All Hidden From All: 'موجودہ پروفائل کے تمام چینلز "تمام" فیڈ سے پوشیدہ ہیں۔'
 Trending:
   Music: موسیقی
   Load Error: ٹرینڈنگ لوڈ نہیں ہو سکی۔
@@ -361,7 +395,7 @@ User Playlists:
   Removal threshold: "ہٹانے کی حد"
   Removal threshold Tooltip: "ویڈیوز منتخب فیصد تک پہنچنے اور 2 منٹ سے زیادہ باقی نہ رہنے کے بعد ہٹا دی جاتی ہیں۔ 0% پر وہ پلے بیک شروع ہوتے ہی ہٹا دی جاتی ہیں۔ 100% پر وہ پلے بیک ختم ہونے پر ہٹا دی جاتی ہیں۔"
   Repair Playlists: پلے لسٹس کی مرمت کریں
-  Repair Description: YouTube Takeout ZIP امپورٹ کرنے کے بعد ویڈیوز کی گمشدہ تفصیلات بحال کریں۔ پلے لسٹ کی ترتیب تبدیل نہیں ہوتی۔
+  Repair Description: پلے لسٹس امپورٹ کرنے کے بعد ویڈیوز کی گمشدہ تفصیلات بحال کریں۔ پلے لسٹ کی ترتیب تبدیل نہیں ہوتی۔
   Add Missing Videos: سورس پلے لسٹ سے گمشدہ ویڈیوز شامل کریں
   Source Playlist: سورس پلے لسٹ
   Load More Playlists: مزید پلے لسٹس لوڈ کریں
@@ -537,6 +571,7 @@ Settings:
     All Settings: تمام سیٹنگز
     Profile Selector Hint: پروفائل تبدیل کرنے کے لیے آپ پروفائل آئیکن پر رائٹ کلک بھی کر سکتے ہیں
     Profile Selector Touch Hint: پروفائل تبدیل کرنے کے لیے آپ پروفائل آئیکن کو دبا کر بھی رکھ سکتے ہیں
+    Profile Selector Remote Hint: پروفائل تبدیل کرنے کے لیے آپ پروفائل آئیکن کو دبا کر بھی رکھ سکتے ہیں
   Categories:
     General Description: زبان، آغاز، ٹیبز اور ترجمہ
     Appearance: ظاہری شکل
@@ -545,7 +580,7 @@ Settings:
     Layout: لے آؤٹ
     Playback Description: پلیئر کی ڈیفالٹ سیٹنگز، کیپشنز اور ہر چینل کی سیٹنگز
     Subscriptions Description: فیڈ ریفریش، نئی ویڈیوز کی اطلاعات اور RSS فیڈز
-    Downloads Description: ڈاؤن لوڈ فولڈر، ٹیمپلیٹس اور خودکار ڈاؤن لوڈز
+    Downloads Description: ڈاؤن لوڈ فولڈر، ٹیمپلیٹس، خودکار ڈاؤن لوڈز اور تھمب نیلز
     Focus: توجہ
     Focus Description: پوشیدہ مواد، دیکھنے کی حدیں، یاد دہانیاں اور والدین کا کنٹرول
     Add-ons: ایڈ آنز
@@ -733,6 +768,14 @@ Settings:
       Tooltip: صفحہ کھلنے پر تبصرے لوڈ کریں اور اسکرول کرتے ہوئے مزید تبصرے لوڈ کریں۔
     Haptic Feedback: ہیپٹک فیڈبیک
     Ignore System Haptics Setting: سسٹم کی ہیپٹک ترتیب نظر انداز کریں
+    Sections:
+      Startup and Tabs: آغاز اور ٹیبز
+      Language and Region: زبان اور خطہ
+      System: سسٹم
+      Browsing: براؤزنگ
+    Content Language:
+      Content Language: مواد کی زبان
+      App Language: ایپ کی زبان
   Context Menu Search Settings:
     Context Menu Search Settings: کانٹیکسٹ مینو تلاش
     Description: منتخب کریں کہ منتخب متن پر رائٹ کلک کرنے پر کون سے سرچ انجن ظاہر ہوں۔ تلاشیں آپ کے ڈیفالٹ براؤزر میں کھلتی ہیں۔
@@ -1058,6 +1101,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: پلے بیک ریٹ کے مطابق ٹائم اسٹیمپ دکھائیں
     Use YouTube-style Shorts: YouTube طرز کے شارٹس استعمال کریں
     Loop Shorts: شارٹس لوپ کریں
+    Autoplay Next Short: اگلا شارٹ خودکار چلائیں
     Upcoming Videos to Preload: پہلے سے لوڈ کرنے کے لیے آنے والی ویڈیوز
     Concurrent Preloads: بیک وقت پری لوڈز
     Remember Volume: والیوم یاد رکھیں
@@ -1221,6 +1265,8 @@ Settings:
     Automatic Downloads No Channels: خودکار ڈاؤن لوڈز ترتیب دینے سے پہلے کسی چینل کو سبسکرائب کریں۔
     No Matching Automatic Download Channels: کوئی چینل آپ کی تلاش سے مماثل نہیں۔
     Automatic Downloads Livestreams: لائیو اسٹریمز
+    Automatic Downloads Save Thumbnails: تھمب نیلز محفوظ کریں
+    No Media Download: میڈیا ڈاؤن لوڈ نہ کریں
     Automatic Downloads Require Charging: صرف چارجنگ کے دوران
     Automatic Download Conditions:
       Download Automatically Only: صرف ان صورتوں میں خودکار ڈاؤن لوڈ کریں
@@ -1234,6 +1280,18 @@ Settings:
     Title Includes: عنوان میں شامل ہو
     Title Excludes: عنوان میں شامل نہ ہو
     Title Filter Hint: عنوان کی متعدد اصطلاحات کو کوما سے الگ کریں۔ ویڈیو کو کم از کم ایک شامل اصطلاح سے مماثل ہونا چاہیے اور کسی خارج اصطلاح سے نہیں۔
+  Thumbnail Saving:
+    Thumbnail Saving: تھمب نیلز
+    Enable: تھمب نیل محفوظ کرنا فعال کریں
+    Folder: تھمب نیل فولڈر
+    Folder Placeholder: پہلی بار محفوظ کرنے پر پوچھا جائے گا
+    Ask Where To Save Description: یہ ڈیوائس ہر تھمب نیل کے لیے پوچھتی ہے کہ اسے کہاں محفوظ کیا جائے۔
+    File Name Label: فائل کا نام رکھنے کا انداز
+    File Name Tooltip: آپ ذیل میں متغیرات استعمال کر سکتے ہیں۔ %c چینل کا نام۔ %v ویڈیو کا عنوان۔ %i ویڈیو ID۔ %Y سال کے 4 ہندسے۔ %M مہینہ 2 ہندسے۔ %D دن کے 2 ہندسے۔ %H گھنٹے 2 ہندسے۔ %N منٹ 2 ہندسے۔ %S سیکنڈ 2 ہندسے۔ تاریخ وہ وقت ہے جب ویڈیو شائع ہوئی، یا اگر یہ معلوم نہ ہو تو جب تھمب نیل محفوظ کیا گیا۔
+    Automatic Saving Description: نئی اپ لوڈز کے تھمب نیلز خودکار طور پر محفوظ کرنے کے لیے، ”خودکار ڈاؤن لوڈز کا انتظام کریں“ میں ان کے چینلز کے لیے ”تھمب نیلز محفوظ کریں“ آن کریں۔ خودکار محفوظ کرنے کے لیے تھمب نیل فولڈر درکار ہے۔
+    Example:
+      Title: ویڈیو کا عنوان
+      Channel: چینل کا نام
   External Software Settings:
     Create YouTube session: YouTube سیشن بنائیں
     YouTube session hint: ضرورت ہو تو سائن ان کریں، پھر محفوظ کریں۔ سیٹنگز میں منتخب کریں کہ یہ سیشن ڈاؤن لوڈز، پلے بیک یا سب ٹائٹلز کے لیے استعمال ہو یا نہیں۔
@@ -1387,6 +1445,7 @@ Settings:
     History Data: محفوظ شدہ ہسٹریز
     Video Metadata Description: معاون ویڈیوز کے پرانے عنوانات، تھمب نیلز اور تفصیلات محفوظ کرتا ہے۔ حذف کرنے کے بعد پرانی ترامیم دوبارہ نہیں بنائی جا سکتیں۔
     Video Metadata Effect: محفوظ شدہ میٹا ڈیٹا ترامیم مستقل طور پر حذف ہو جائیں گی۔ ویڈیو کی موجودہ تفصیلات پھر بھی دوبارہ حاصل کی جا سکتی ہیں۔
+    Removed Videos Effect: "آپ کی سبسکرپشنز میں ملنے والی ہٹائی گئی ویڈیوز بھی حذف کر دی جائیں گی، بشمول وہ جو آپ نے رکھی تھیں۔"
     Watch History: دیکھنے کی ہسٹری اور اعداد و شمار
     Watch History Description: دیکھنے کی ہسٹری دیکھی گئی ویڈیوز اور پیش رفت ریکارڈ کرتی ہے۔ دیکھنے کے اعداد و شمار روزانہ دیکھنے کے مجموعے محفوظ کرتے ہیں۔ برقرار رکھنے کی مدت صرف دیکھنے کی ہسٹری پر لاگو ہوتی ہے۔
     Clear Watch Statistics: دیکھنے کے اعداد و شمار صاف کریں
@@ -1435,6 +1494,11 @@ Settings:
       Enable Twitch Page: Twitch صفحہ فعال کریں
       Notify When Live: فالو کیے گئے Twitch چینلز کے لائیو ہونے پر مطلع کریں
       Auto Refresh Interval: دیگر پلیٹ فارمز کی خودکار ریفریش کا وقفہ
+    Track Removed Videos: ہٹائی گئی ویڈیوز ٹریک کریں
+    Notify About Removed Videos: ہٹائی گئی ویڈیوز کی اطلاع دیں
+    Keep Removed Videos For: ہٹائی گئی ویڈیوز کتنی دیر رکھیں
+    Show Removed Videos: ہٹائی گئی ویڈیوز دکھائیں
+    Check Older Videos: پرانی ویڈیوز چیک کریں
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "تلاش اور تجاویز میں دیکھی گئی ویڈیوز چھپائیں"
     Hide Full Screen Video Title: پوری ونڈو / فل اسکرین میں ویڈیو کا عنوان چھپائیں
@@ -1469,6 +1533,10 @@ Settings:
       Silence Upload Notifications at Bedtime: سونے کے وقت اپ لوڈ کی اطلاعات خاموش کریں
       Stop Autoplay at Bedtime and After the Daily Limit: سونے کے وقت اور روزانہ حد کے بعد آٹو پلے روکیں
     AI Video Summaries: AI ویڈیو خلاصے
+    Video Card AI Summaries:
+      Video Card AI Summaries: "ویڈیو کارڈز پر AI خلاصے"
+      Context Menu: "کانٹیکسٹ مینو"
+      Hover: "ماؤس لے جانے پر"
     Hide: چھپائیں
     Collapsed: سمٹے ہوئے
     Expanded: پھیلے ہوئے
@@ -1486,6 +1554,8 @@ Settings:
     Sections:
       Digital Wellbeing: ڈیجیٹل ویل بیئنگ
       Visible While Paused: پوری ونڈو / فل اسکرین میں رکنے پر نظر آنے والے
+      Subscriptions and Channels: سبسکرپشنز اور چینلز
+      Blocked Content: بلاک شدہ مواد
     Hide Channel Avatars: چینل اوتار چھپائیں
     Shorten View Counts: ویوز، کمنٹس اور کمنٹ لائکس کی تعداد مختصر کریں
     Hide Live Chat Replay: لائیو چیٹ ری پلے چھپائیں
@@ -1501,9 +1571,43 @@ Settings:
     Add: شامل کریں
     Remove: ہٹائیں
     Hide Channel Shows: چینل کا ”شوز“ ٹیب چھپائیں
+    Rows:
+      Video Lists: ویڈیو فہرستیں
+      Video Lists Description: فیڈز، تلاش کے نتائج، چینل کے صفحات اور اگلا
+      App Interface: ایپ انٹرفیس
+      Engagement: مشغولیت
+      Comments and Chat: کمنٹس اور چیٹ
+      Recommendations: تجاویز
+      Player Extras: پلیئر کی اضافی خصوصیات
+    Chips:
+      Channel Avatars: چینل اوتار
+      Subscriber Counts: سبسکرائبرز کی تعداد
+      Live Streams: لائیو اسٹریمز
+      Upcoming Premieres: آنے والے پریمیئرز
+      Playlist Stats: پلے لسٹ کے اعداد و شمار
+      Recommendation Details: سفارشات کی وجوہات
+      Sharing Actions: شیئرنگ ایکشنز
+      Watched in Subscriptions: سبسکرپشنز میں دیکھی گئی ویڈیوز
+      Watched in Search and Recommendations: تلاش اور تجاویز میں دیکھی گئی ویڈیوز
+      Startup Splash: آغاز کی اسپلیش اسکرین
+      Header Sync Indicator: ہیڈر کا سنک اشارہ
+      Featured Channels: فیچرڈ چینلز
+      Likes and Dislikes: لائکس اور ڈسلائکس
+      Comment Likes: کمنٹس کے لائکس
+      Popularity Graph: مقبولیت کا گراف
+      Repeat Stats: دہرانے کے اعداد و شمار
+      Profile Pictures in Comments: کمنٹس میں پروفائل تصویریں
+      Live Chat: لائیو چیٹ
+      Live Chat Replay: لائیو چیٹ ری پلے
+      End-Screen Recommendations: اختتامی اسکرین کی تجاویز
+      End-Screen Annotations: اختتامی اسکرین کی تشریحات
+      Paid Promotion Badge: معاوضہ شدہ تشہیر کا بیج
+      A-B Repeat: A-B ریپیٹ
+      Full Screen Video Title: پوری ونڈو اور فل اسکرین میں ویڈیو کا عنوان
   Data Settings:
     Backup separate profile data: "اس بیک اپ میں {count} الگ پروفائل کا ڈیٹا بھی شامل ہے، جو اسی پروفائل میں بحال کیا جائے گا۔ | اس بیک اپ میں {count} الگ پروفائلز کا ڈیٹا بھی شامل ہے، جو انہی پروفائلز میں بحال کیا جائے گا۔"
     Subscription cache file: "یہ فائل صرف آپ کی سبسکرپشنز کی ویڈیوز کو کیش کرتی ہے، چینلز کو نہیں۔ اس کے بجائے profiles.db یا سبسکرپشنز کی ایکسپورٹ منتخب کریں۔"
+    Not a NewPipe backup: "یہ ZIP فائل NewPipe بیک اپ نہیں ہے۔"
     Settings could not be imported: "ترتیبات درآمد نہیں کی جا سکیں"
     Some settings could not be imported: "تمام ترتیبات درآمد نہیں کی جا سکیں ({total} میں سے {failed} ناکام)"
     Scheduled backups: شیڈول شدہ بیک اپس
@@ -1558,10 +1662,10 @@ Settings:
     Setting object has insufficient data, skipping item: سیٹنگ آبجیکٹ میں ناکافی ڈیٹا ہے، آئٹم چھوڑا جا رہا ہے
     Unknown setting key: 'نامعلوم سیٹنگ کلید: {key}'
     Non-transferable setting key: 'ناقابل منتقلی سیٹنگ کلید: {key}'
-    Import subscriptions formats: 'معاون فارمیٹس: OpenTubeX / FreeTube (.db)، YouTube Takeout (.csv، .json، .opml)، NewPipe (.json)، LibreTube بیک اپ یا FreeTube ایکسپورٹ (.json)'
-    Import history formats: 'معاون فارمیٹس: OpenTubeX / FreeTube (.db)، YouTube Takeout (.json)، LibreTube بیک اپ (.json)'
-    Import playlists formats: 'معاون فارمیٹس: OpenTubeX / FreeTube (.db)، YouTube Takeout (.csv)'
-    Import search history formats: 'معاون فارمیٹس: OpenTubeX / FreeTube (.db)، YouTube Takeout (.json)'
+    Import subscriptions formats: 'معاون فارمیٹس: OpenTubeX / FreeTube (.db)، YouTube Takeout (.csv، .json، .opml)، NewPipe (.json)، NewPipe بیک اپ (.zip)، LibreTube بیک اپ یا FreeTube ایکسپورٹ (.json)'
+    Import history formats: 'معاون فارمیٹس: OpenTubeX / FreeTube (.db)، YouTube Takeout (.json)، LibreTube بیک اپ (.json)، Invidious (.json)، NewPipe بیک اپ (.zip)'
+    Import playlists formats: 'معاون فارمیٹس: OpenTubeX / FreeTube (.db)، YouTube Takeout (.csv)، Invidious (.json)، NewPipe بیک اپ (.zip)، LibreTube (.json)، Piped (.json)'
+    Import search history formats: 'معاون فارمیٹس: OpenTubeX / FreeTube (.db)، YouTube Takeout (.json)، NewPipe بیک اپ (.zip)، LibreTube بیک اپ (.json)'
     Channel playback speeds: چینل پلے بیک اسپیڈز
     Import channel playback speeds: چینل پلے بیک اسپیڈز امپورٹ کریں
     Channel playback speeds file: چینل پلے بیک اسپیڈز فائل
@@ -1854,6 +1958,7 @@ Tutorial:
     Title: سیٹنگز اور پروفائلز
     Description: آپ کے پروفائل مینو میں فوری سیٹنگز، ڈاؤن لوڈز اور باقی تمام سیٹنگز موجود ہیں۔ پروفائل تبدیل کرنے کے لیے اس پر رائٹ کلک کریں۔
     Touch Description: آپ کے پروفائل مینو میں فوری سیٹنگز، ڈاؤن لوڈز اور باقی تمام سیٹنگز موجود ہیں۔ پروفائل تبدیل کرنے کے لیے اسے ٹیپ کر کے دبائے رکھیں۔
+    Remote Description: آپ کے پروفائل مینو میں فوری سیٹنگز، ڈاؤن لوڈز اور باقی تمام سیٹنگز موجود ہیں۔ پروفائل تبدیل کرنے کے لیے اسے دبائے رکھیں۔
 About:
   Project: پروجیکٹ
   Community: کمیونٹی
@@ -1948,11 +2053,15 @@ Channel:
     Shows: شوز
     This channel does not currently have any shows: اس چینل پر فی الحال کوئی شوز نہیں ہیں
   Show refresh errors: "ریفریش کی خرابیاں دکھائیں"
+  Track removed videos: ہٹائی گئی ویڈیوز ٹریک کریں
 Video:
   Play in Background: "پس منظر میں چلائیں"
   Mark As Fully Watched: مکمل دیکھی گئی نشان زد کریں
   AI-generated video summary: AI سے تیار کردہ ویڈیو کا خلاصہ
   Quality and accuracy may vary: معیار اور درستگی مختلف ہو سکتی ہے
+  Show AI Summary: "AI خلاصہ دکھائیں"
+  No AI summary: "YouTube کے پاس اس ویڈیو کا کوئی AI خلاصہ نہیں ہے"
+  Failed to load AI summary: "AI خلاصہ لوڈ نہیں ہو سکا"
   Includes paid promotion: معاوضہ شدہ تشہیر شامل ہے
   Age Restricted Badge: عمر کی پابندی
   Music Video Badge: میوزک ویڈیو
@@ -2334,6 +2443,7 @@ Video:
     Confirm Arguments Warning: "کچھ دلائل پروگرام چلا سکتے ہیں یا فائلیں اوور رائٹ کر سکتے ہیں۔ صرف اسی صورت میں جاری رکھیں جب آپ نے انہیں خود شامل کیا ہو۔"
     Run: "چلائیں"
     LaunchCanceledTemplate: "{externalPlayer} نہیں کھولا گیا"
+  Save Thumbnail: تھمب نیل محفوظ کریں
 Playlist:
   Close Playlist: پلے لسٹ بند کریں
   Add Playlist to Queue: پلے لسٹ قطار میں شامل کریں
@@ -2348,6 +2458,8 @@ Playlist:
   Playlist Preload Partial: '{requested} میں سے {preloaded} ویڈیوز پہلے سے لوڈ ہو گئیں۔ {failed} پہلے سے لوڈ نہیں ہو سکیں۔'
   Playlist Preload Pagination Failed: پوری پلے لسٹ لوڈ نہیں ہو سکی، اس لیے پہلے سے لوڈ کرنا منسوخ کر دیا گیا۔
   Unavailable videos are hidden: غیر دستیاب ویڈیوز پوشیدہ ہیں
+  Sort By:
+    Default: ڈیفالٹ
 Change Format:
   yt-dlp Error Template: 'yt-dlp اسٹریمز فراہم نہیں کر سکا: {error}'
   Local Video File: لوکل ویڈیو فائل
@@ -2447,6 +2559,7 @@ Context Menu:
   Selection Too Long: انتخاب تلاش کے لیے بہت طویل ہے (> {count} حروف)
   Background Tab: پس منظر ٹیب
   Open in an Incognito Tab: پوشیدگی ٹیب میں کھولیں
+  Copy Links: "لنکس کاپی کریں"
 Tab Organizer:
   Tab History: ٹیب ہسٹری
   Current Page: موجودہ صفحہ
@@ -2503,6 +2616,7 @@ Tab Organizer:
   Close Tab: '{title} بند کریں'
   No Open Results: کوئی کھلا ٹیب اس تلاش سے مماثل نہیں۔
   Recently Closed: حال ہی میں بند کیے گئے
+  Recently Closed Hint: "حال ہی میں بند کیے گئے تمام ٹیبز دیکھنے کے لیے دبا کر رکھیں"
   Clear: صاف کریں
   No Closed Results: حال ہی میں بند کیا گیا کوئی ٹیب اس تلاش سے مماثل نہیں۔
   Drag Tab: گروپ میں منتقل کرنے کے لیے گھسیٹیں
@@ -2607,6 +2721,7 @@ Tooltips:
     Remember Tab Navigation History: ہر ٹیب کی پیچھے اور آگے کی نیویگیشن ہسٹری محفوظ ہوتی ہے اور OpenTubeX دوبارہ شروع ہونے پر بحال ہو جاتی ہے۔
     Notifications: منتخب کریں کہ OpenTubeX آپ کو لائیو اسٹریمز، نئے اپ لوڈز اور خودکار ڈاؤن لوڈز کی اطلاع کیسے دے۔ سسٹم اور ایپ میں کے ساتھ، اطلاعات OpenTubeX استعمال کرتے وقت اس کے اندر اور بصورت دیگر سسٹم اطلاعات کے طور پر ظاہر ہوتی ہیں، اور گھنٹی انہیں محفوظ رکھتی ہے۔ بند اطلاعات کے اختیارات کو بھی چھپا دیتا ہے۔
     Ignore System Haptics Setting: Android کی ترتیبات میں ٹچ فیڈبیک بند ہونے پر بھی لمبے دباؤ اور اشاروں پر وائبریٹ کریں۔
+    Content Language: وہ زبان جس میں YouTube ویڈیو کے عنوانات اور تفصیلات کا ترجمہ کرتا ہے، اگر ترجمہ موجود ہو، اور جسے تاریخوں اور گنتیوں کے لیے استعمال کرتا ہے۔ صرف مقامی API پر لاگو ہوتا ہے۔
   Proxy Settings:
     IP Block Recovery Script Path: IP بلاک کا پتہ چلنے پر چلانے کے لیے اسکرپٹ فائل کا راستہ۔ OpenTubeX اس کے مکمل ہونے کا انتظار کرتا ہے، پھر ویڈیو دوبارہ لوڈ کرتا ہے۔ اگر فال بیک فعال ہو تو یہ صرف فال بیک کے بھی ناکام ہونے پر چلتا ہے۔
   Player Settings:
@@ -2618,6 +2733,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: فعال ہونے پر اور پلے بیک اسپیڈ 1x سے مختلف ہونے پر، پلیئر عام ٹائم اسٹیمپ کے بعد قوسین میں پلے بیک ریٹ کے مطابق ٹائم اسٹیمپس دکھاتا ہے۔
     Use YouTube-style Shorts: سبسکرپشن اور چینل صفحات پر شارٹس کو عمودی گرڈ میں دکھاتا ہے اور YouTube طرز کا شارٹس پلیئر استعمال کرتا ہے۔
     Loop Shorts: فعال ہونے پر شارٹس خود بخود دوبارہ شروع ہوتے ہیں۔ غیر فعال ہونے پر شارٹس آخر میں رک جاتے ہیں اور دوبارہ چلانے کا بٹن دکھاتے ہیں۔
+    Autoplay Next Short: فعال ہونے پر، ایک شارٹ ختم ہونے پر فیڈ کا اگلا شارٹ چلتا ہے۔ آخری شارٹ، اور وہ شارٹ جس کے تبصرے یا کوئی اور پینل کھلا ہو، اس کے بجائے شارٹس لوپ کریں کی ترتیب پر عمل کرتے ہیں۔
     Enable Video Zoom: پلیئر کے سیٹنگز مینو میں زوم کنٹرول دکھاتا ہے اور اس کے کی بورڈ شارٹ کٹس اور پیننگ کنٹرولز فعال کرتا ہے۔
     Enable Seek History: ایپ بند ہونے تک ہر ویڈیو میں یاد رکھتا ہے کہ آپ کہاں سے آگے پیچھے گئے۔ پلیئر کے سیٹنگز مینو میں سیک ہسٹری کی فہرست دکھاتا ہے اور اس کے کی بورڈ شارٹ کٹس فعال کرتا ہے۔
     Pause on Stream Recovery: جب ویڈیو اسٹریم ناکام ہو اور پلیئر اسے دوبارہ لوڈ کرے یا کسی دوسرے فارمیٹ یا انجن پر منتقل ہو، تو پلے بیک روکیں اور ایرر کو پلیئر کے اوپر اس وقت تک رکھیں جب تک آپ اسے بند نہ کریں۔ غیر فعال ہونے پر پلے بیک جاری رہتا ہے اور ایرر مختصر طور پر نوٹیفکیشن کے طور پر ظاہر ہوتا ہے۔
@@ -2688,6 +2804,8 @@ Tooltips:
     Platforms Auto Refresh Interval: ایپ کھلی ہونے کے دوران OpenTubeX دیگر پلیٹ فارمز پر آپ کے فالو کیے گئے چینلز کو کتنی بار خودکار طور پر ریفریش کرتا ہے۔
     Enable Twitch Page: آپ کو نیویگیشن اور کمانڈ پیلیٹ سے Twitch صفحہ کھولنے دیتا ہے۔ وہاں آپ مقبول زمروں اور لائیو چینلز کو براؤز کر سکتے ہیں اور Twitch میں تلاش کر سکتے ہیں۔
     Twitch Notify When Live: جب آپ کے فالو کیے گئے Twitch چینلز میں سے کوئی اسٹریمنگ شروع کرے تو آپ کو مطلع کرتا ہے۔ OpenTubeX کھلا ہونے کے دوران ہر چند منٹ بعد چیک کرتا ہے، اور بند ہونے کے دوران بھی اگر اس وقت سبسکرپشنز ریفریش کرتا ہو۔
+    Track Removed Videos: جب کسی سبسکرائب شدہ چینل کی تازہ ترین اپ لوڈز سے کوئی ویڈیو غائب ہو جاتی ہے تو OpenTubeX اسے دو بار چیک کرتا ہے اور اگر وہ حذف، نجی یا ان لسٹڈ کر دی گئی ہو یا اب دستیاب نہ ہو تو اسے ہٹائی گئی ویڈیوز میں درج کرتا ہے۔ یہ صرف وہی ویڈیوز نوٹ کر سکتا ہے جو فیڈز میں پہلے درج تھیں، اور پرانی ویڈیوز کو وقتاً فوقتاً چیک کرتا ہے۔ آپ کسی چینل کے لیے اسے اس کی سبسکرپشن سیٹنگز میں بند کر سکتے ہیں۔ اس کے لیے میٹا ڈیٹا ہسٹری ضروری ہے، جو اس کے ساتھ آن ہو جاتی ہے۔ یہ ان کے عنوانات اور تھمب نیلز محفوظ رکھتی ہے، اور اسے صاف کرنے سے ہٹائی گئی ویڈیوز بھی صاف ہو جاتی ہیں۔
+    Check Older Videos: OpenTubeX کتنی بار ان میں سے کچھ ویڈیوز چیک کرتا ہے جو اب ٹریک کیے گئے چینلز کی تازہ ترین اپ لوڈز میں شامل نہیں ہیں، اور کچھ چینلز کے کل ویوز۔ جب کسی چینل کے ویوز کم ہوتے ہیں تو اس کی ویڈیوز جلد چیک کی جاتی ہیں، لیکن ویڈیو ہٹائی گئی ہے یا نہیں، اس کا فیصلہ صرف ہر ویڈیو کی چیک کرتی ہے۔
   Theme Settings:
     Toggle Playback With Tab Icon: چلتی یا رکی ہوئی ویڈیو والے ٹیب کے آئیکن پر کلک کرنے سے وہ اس ٹیب پر جائے بغیر رک جاتی ہے یا دوبارہ چلنے لگتی ہے۔
     Only Show Important Notifications: ایپ کے اندر وہ اطلاعات چھپاتا ہے جو صرف کسی کارروائی کی تصدیق کرتی ہیں یا کسی حالت کی اطلاع دیتی ہیں، بشمول وہ جو پہلے جیسا کریں پیش کرتی ہیں۔ غلطیاں، انتباہات، آپ کی ترتیب دی ہوئی یاد دہانیاں، اور ایسی اطلاعات جو آپ سے فیصلہ مانگتی ہیں، جیسے اپ ڈیٹ کی درخواستیں، بدستور ظاہر ہوتی ہیں۔ پس منظر کے کاموں کی پیش رفت، جیسے سبسکرپشنز کو تازہ کرنا، اطلاع کے بجائے عمومی پیش رفت بار میں دکھائی جاتی ہے۔ سسٹم کی اطلاعات متاثر نہیں ہوتیں۔
@@ -2716,6 +2834,7 @@ Yattee Server:
     Not configured: سیٹنگز → ایڈوانسڈ میں اپنے Yattee سرور کا URL درج کریں۔
     HTTPS required: Android صرف HTTPS استعمال کرنے والے Yattee سرورز سے ویڈیوز چلا سکتا ہے۔
     Streams unavailable: Yattee سرور سے اس ویڈیو کی اسٹریمز لوڈ نہیں ہو سکیں۔ سرور چیک کرنے کے لیے سیٹنگز → ایڈوانسڈ میں کنکشن ٹیسٹ کریں استعمال کریں۔
+    Unreachable: Yattee سرور ({instance}) تک رسائی ممکن نہیں ہوئی۔ ترتیبات ← جدید میں URL اور سرور کے فعال ہونے کی جانچ کریں۔
   Unsupported page: یہ صفحہ Yattee سرور کے ساتھ دستیاب نہیں ہے۔ اسے لوکل API سے لوڈ کرنے کے لیے “{fallbackSetting}” آن کریں۔
   Posts unavailable: Yattee سرورز پوسٹس فراہم نہیں کرتے۔ انہیں لوکل API سے لوڈ کرنے کے لیے “{fallbackSetting}” آن کریں۔
 The playlist is at the beginning. Enable loop to continue playing: پلے لسٹ شروع میں ہے۔ چلانا جاری رکھنے کے لیے لوپ فعال کریں
@@ -2737,9 +2856,9 @@ KeyboardShortcutPrompt:
   Reassign: دوبارہ تفویض کریں
   Sections:
     App:
-      Tabs: "ایپ:\_ٹیبز"
-      Search and Page: "ایپ:\_تلاش اور صفحہ"
-      Window and View: "ایپ:\_ونڈو اور منظر"
+      Tabs: "ایپ: ٹیبز"
+      Search and Page: "ایپ: تلاش اور صفحہ"
+      Window and View: "ایپ: ونڈو اور منظر"
   New Tab: نیا ٹیب بنائیں
   Close Tab: موجودہ ٹیب بند کریں
   Reload Tab: موجودہ ٹیب دوبارہ لوڈ کریں
@@ -2795,9 +2914,9 @@ CommandPalette:
     One Tab: پہلے کوئی اور ٹیب کھولیں
     Active Tab: یہ فعال ٹیب ہے
     Active Profile: یہ فعال پروفائل ہے
-    Download Finished: یہ ڈاؤن لوڈ اب نہیں چل رہا
     Video: پہلے کوئی ویڈیو کھولیں
 Downloads:
+  Unsupported yt-dlp Option: 'yt-dlp کا یہ آپشن قابل اجازت نہیں ہے: {option}'
   Customize Download: 'حسب ضرورت بنائیں…'
   Download Started: '"{title}" کی ڈاؤن لوڈ شروع ہو گئی'
   Already Downloading: '"{title}" پہلے ہی ڈاؤن لوڈ ہو رہا ہے'
@@ -2829,6 +2948,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: ناکام، منسوخ شدہ، چھوڑے گئے اور گمشدہ صاف کریں
   Clear From List: فہرست سے صاف کریں
   Show in Folder: فولڈر میں دکھائیں
+  Share: شیئر کریں
+  Open With: اس کے ساتھ کھولیں…
   Play Download: ڈاؤن لوڈ چلائیں
   Retry Download: ڈاؤن لوڈ دوبارہ آزمائیں
   Pause Download: ڈاؤن لوڈ روکیں
@@ -3155,3 +3276,37 @@ Incognito Tab: پوشیدگی ٹیب
 Text Translation:
   Translating, please wait: ترجمہ ہو رہا ہے، براہ کرم انتظار کریں
   Translation failed: ترجمہ ناکام ہو گیا
+Invidious:
+  Errors:
+    Not configured: کوئی Invidious انسٹینس ترتیب نہیں دیا گیا ہے۔ ترتیبات ← جدید میں سے ایک منتخب کریں۔
+    Unreachable: Invidious انسٹینس ({instance}) تک رسائی ممکن نہیں ہوئی۔ ہو سکتا ہے یہ بند ہو یا آپ کے کنکشن کو بلاک کر رہا ہو۔ ترتیبات ← جدید میں کوئی دوسرا انسٹینس آزمائیں۔
+    Unreachable Web: Invidious انسٹینس ({instance}) تک رسائی ممکن نہیں ہوئی۔ ہو سکتا ہے یہ بند ہو، آپ کے کنکشن (مثلاً VPN) کو بلاک کر رہا ہو، یا CORS ہیڈرز غائب ہوں۔ ترتیبات ← جدید میں کوئی دوسرا انسٹینس آزمائیں۔
+    Server error: Invidious انسٹینس ({instance}) نے ایک خرابی واپس کی (HTTP {status})۔
+Thumbnail Saved: تھمب نیل محفوظ ہو گیا
+Thumbnail Save Failed: تھمب نیل محفوظ نہیں ہو سکا۔ {error}
+Thumbnail File Not Found: محفوظ کیا گیا تھمب نیل نہیں مل سکا۔
+Automatic Thumbnail Save Failed: ”{title}“ کا تھمب نیل محفوظ نہیں ہو سکا
+Removed Videos:
+  Removed Videos: ہٹائی گئی ویڈیوز
+  Description: وہ ویڈیوز جو آپ کی سبسکرپشنز کی تازہ ترین اپ لوڈز سے غائب ہو گئیں، اور انہیں چیک کرنے پر OpenTubeX کو جو ملا۔ جو ویڈیوز آپ رکھتے ہیں وہ برقرار رکھنے کی مدت کے بعد بھی موجود رہتی ہیں۔
+  Tracking Off: ہٹائی گئی ویڈیوز کی ٹریکنگ بند ہے۔
+  Open Settings: سیٹنگز کھولیں
+  Empty: ابھی تک کوئی ہٹائی گئی ویڈیو نہیں ملی
+  Empty Filter Message: ان فلٹرز سے کوئی ہٹائی گئی ویڈیو مماثل نہیں ہے۔
+  Status Filter: اسٹیٹس
+  All Statuses: تمام اسٹیٹس
+  Detected Filter: دریافت ہوئی
+  Detected: "{date} کو دریافت ہوئی"
+  Last Seen: آخری بار {date} کو دیکھی گئی
+  Keep: رکھیں
+  Statuses:
+    Deleted: حذف شدہ
+    Private: نجی
+    Unlisted: ان لسٹڈ
+    Unavailable: اب دستیاب نہیں
+    Unverified: تصدیق نہیں ہو سکی
+  Notifications:
+    Deleted: "{channel} نے ایک ویڈیو حذف کر دی"
+    Private: "{channel} نے ایک ویڈیو نجی کر دی"
+    Unlisted: "{channel} نے ایک ویڈیو ان لسٹڈ کر دی"
+    Unavailable: "{channel} کی ایک ویڈیو اب دستیاب نہیں ہے"

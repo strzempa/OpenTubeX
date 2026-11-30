@@ -112,8 +112,34 @@ Stats:
   Week by week: 每周
   Last 14 days: 最近 14 天
   Last 8 weeks: 最近 8 周
-  Daily chart aria: 最近 14 天的每日观看时长
   Weekly chart aria: 最近 8 周的每周观看时长
+  Period: 时间段
+  Last 7 days: 最近 7 天
+  Last 30 days: 最近 30 天
+  Last 90 days: 最近 90 天
+  Last 12 months: 最近 12 个月
+  All time: 全部时间
+  Month by month: 每月
+  Week of: '{date} 当周'
+  Period chart aria: '观看时长图表：{period}'
+  Unknown channel: 未知频道
+  Breakdown: 频道和分组
+  In total: '共 {duration}'
+  Channels: 频道
+  Groups: 分组
+  Sort by: 排序方式
+  Watch time: 观看时长
+  Videos: 视频数
+  Completion rate: 完播率
+  Video count: '{count} 个视频'
+  Channel count: '{count} 个频道'
+  Completed share: '{percent} 已看完'
+  Average per video: '每个视频 {duration}'
+  No channel data: 此时间段内还没有已知频道的观看时长。从现在起，你观看的视频都会记录频道。
+  Show all: '显示全部（{count}）'
+  Show fewer: 收起
+  Group totals overlap: 一个频道可以属于多个分组，因此各分组时长相加可能超过总观看时长。
+  Unattributed time: '没有已知频道：{duration}，例如开始记录频道之前的观看时长。'
   No data: 观看视频后，观看时长将显示在此处。
   Estimate note: 本次更新前的观看时长根据已保存的播放进度估算。
   Adjust imported watch time: 调整导入的观看时长
@@ -152,6 +178,11 @@ Home Page:
   Familiar: "熟悉内容"
   Balanced: "均衡"
   Explore: "探索"
+  Hide saved videos: 隐藏已保存的视频
+  Hide saved off: 关闭
+  Hide saved favorites and Watch Later: 收藏和稍后观看
+  Hide saved all playlists: 所有播放列表
+  Hide saved videos description: 已保存的视频仍会影响你的推荐。
   Related to: "与 {title} 相关"
   More from: "来自 {channel} 的更多内容"
   Matches interest: "符合你对 {topic} 的兴趣"
@@ -269,11 +300,11 @@ Subscriptions:
     Platform: 平台
     All Platforms: 所有平台
     Followed Channels: 在其他平台上关注的频道
-    Description: 关注 Twitch、SoundCloud、PeerTube、Rumble、Odysee 和 media.ccc.de 上的频道，即可在订阅的“平台”标签页中查看其上传内容。可通过搜索查找频道，也可通过频道页面的地址添加。其媒体使用 yt-dlp 播放。
+    Description: 关注 Twitch、SoundCloud、PeerTube、Rumble、Odysee、Dailymotion 和 media.ccc.de 上的频道，即可在订阅的“平台”标签页中查看其上传内容。可通过搜索查找频道，也可通过频道页面的地址添加。其媒体使用 yt-dlp 播放。
     Platform Description: 关注 {platform} 上的频道，即可在订阅的“平台”标签页中查看其上传内容。可通过搜索查找频道，也可通过频道页面的地址添加。其媒体使用 yt-dlp 播放。
     Add Channel: 添加频道
     Search Or Paste Channel: 搜索或粘贴频道地址
-    Invalid Channel: 请输入 Twitch、SoundCloud、PeerTube、Rumble、Odysee 或 media.ccc.de 上频道页面的地址。
+    Invalid Channel: 请输入 Twitch、SoundCloud、PeerTube、Rumble、Odysee、Dailymotion 或 media.ccc.de 上频道页面的地址。
     Channel Not Found: 此地址没有频道。
     Channel Already Followed: 你已关注此频道。
     Channel Could Not Be Loaded: 无法加载该频道。
@@ -319,7 +350,7 @@ User Playlists:
   Removal threshold: "移除阈值"
   Removal threshold Tooltip: "播放进度达到所选百分比且剩余时长不超过 2 分钟后，视频会被移除。设为 0% 时，开始播放即会移除；设为 100% 时，播放结束才会移除。"
   Repair Playlists: 修复播放列表
-  Repair Description: 导入 YouTube Takeout ZIP 后恢复缺失的视频信息。播放列表顺序保持不变。
+  Repair Description: 导入播放列表后恢复缺失的视频信息。播放列表顺序保持不变。
   Remove Unavailable Videos: "删除不可用的视频"
   Remove Unavailable Videos Confirmation: "删除不可用的视频？找到：{count}。无法检查：{uncertain}。未检查的视频将被保留。"
   Add Missing Videos: "从来源播放列表添加缺少的视频"
@@ -484,6 +515,7 @@ Settings:
     All Settings: 所有设置
     Profile Selector Hint: 也可以右键单击配置文件图标来切换配置文件
     Profile Selector Touch Hint: 也可以长按配置文件图标来切换配置文件
+    Profile Selector Remote Hint: 也可以长按配置文件图标来切换配置文件
   Categories:
     General Description: 语言、启动、标签页和翻译
     Appearance: 外观
@@ -492,7 +524,7 @@ Settings:
     Layout: 布局
     Playback Description: 播放器默认设置、字幕和按频道设置
     Subscriptions Description: 订阅源刷新、新视频通知和 RSS 订阅源
-    Downloads Description: 下载文件夹、模板和自动下载
+    Downloads Description: 下载文件夹、模板、自动下载和缩略图
     Focus: 专注
     Focus Description: 隐藏的内容、观看限制、提醒和家长控制
     Add-ons: 扩展功能
@@ -680,6 +712,14 @@ Settings:
       Tooltip: 打开页面时加载评论，并在滚动时加载更多评论。
     Haptic Feedback: 触感反馈
     Ignore System Haptics Setting: 忽略系统触感设置
+    Sections:
+      Startup and Tabs: 启动和标签页
+      Language and Region: 语言和地区
+      System: 系统
+      Browsing: 浏览
+    Content Language:
+      Content Language: 内容语言
+      App Language: 应用语言
   Context Menu Search Settings:
     Context Menu Search Settings: 右键菜单搜索
     Description: 选择右键单击所选文本时显示的搜索引擎。搜索结果会在默认浏览器中打开。
@@ -1018,6 +1058,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: 显示按播放速度调整后的时间戳
     Use YouTube-style Shorts: 使用 YouTube 风格的短视频
     Loop Shorts: 循环播放短视频
+    Autoplay Next Short: 自动播放下一个短视频
     Remember Volume: 记住音量
     Skip Silence: 跳过静音片段
     Show Skip Silence Toggle: 显示“跳过静音片段”开关
@@ -1158,6 +1199,8 @@ Settings:
     Automatic Downloads No Channels: 请先订阅频道，再配置自动下载。
     No Matching Automatic Download Channels: 没有与搜索条件匹配的频道。
     Automatic Downloads Livestreams: 直播
+    Automatic Downloads Save Thumbnails: 保存缩略图
+    No Media Download: 不下载媒体
     Minimum Duration Seconds: 最短时长（秒）
     Maximum Duration Seconds: 最长时长（秒）
     Minimum File Size MB: 最小文件大小（MB）
@@ -1171,6 +1214,18 @@ Settings:
       Download Automatically Only: 仅在以下情况自动下载
       On Unmetered Networks: 不按流量计费的网络
       While Charging: 充电时
+  Thumbnail Saving:
+    Thumbnail Saving: 缩略图
+    Enable: 启用缩略图保存
+    Folder: 缩略图文件夹
+    Folder Placeholder: 首次保存时询问
+    Ask Where To Save Description: 此设备会在每次保存缩略图时询问保存位置。
+    File Name Label: 文件名模式
+    File Name Tooltip: 你可以使用下面的变量。 %c 频道名称。 %v 视频标题。 %i 视频 ID。 %Y 年份 4 位数。 %M 月份 2 位数。 %D 天 2 位数。 %H 小时 2 位数。 %N 分钟 2 位数。 %S 秒 2 位数。日期为视频的发布时间；如果未知，则为缩略图的保存时间。
+    Automatic Saving Description: 要自动保存新上传视频的缩略图，请在“管理自动下载”中为相应频道开启“保存缩略图”。自动保存需要设置缩略图文件夹。
+    Example:
+      Title: 视频标题
+      Channel: 频道名称
   External Software Settings:
     Create YouTube session: "创建 YouTube 会话"
     YouTube session hint: "如有需要，请登录并保存会话。在设置中选择是否将其用于下载、播放或字幕。"
@@ -1324,6 +1379,7 @@ Settings:
     History Data: 已存储的历史记录
     Video Metadata Description: 存储受支持视频的旧标题、缩略图和说明。删除后无法重新创建旧版本。
     Video Metadata Effect: 已保存的元数据版本将被永久删除，仍可重新获取当前视频详情。
+    Removed Videos Effect: "在你的订阅中发现的已移除视频也会被删除，包括你保留的视频。"
     Watch History: 观看历史记录和统计数据
     Watch History Description: 观看历史记录会记录看过的视频和播放进度，观看统计会存储每天的观看总时长。保留期限仅适用于观看历史记录。
     Clear Watch Statistics: 清除观看统计
@@ -1372,6 +1428,11 @@ Settings:
       Enable Twitch Page: 启用 Twitch 页面
       Notify When Live: 关注的 Twitch 频道开播时通知
       Auto Refresh Interval: 其他平台自动刷新间隔
+    Track Removed Videos: 跟踪已移除的视频
+    Notify About Removed Videos: 已移除视频通知
+    Keep Removed Videos For: 已移除视频保留时长
+    Show Removed Videos: 显示已移除的视频
+    Check Older Videos: 检查较早的视频
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "在搜索和推荐中隐藏已观看的视频"
     Hide Full Screen Video Title: 在全窗口或全屏时隐藏视频标题
@@ -1407,6 +1468,10 @@ Settings:
       Stop Autoplay at Bedtime and After the Daily Limit: "在就寝时间内和达到每日限额后停止自动播放"
     Hide Popularity Graph: "隐藏热度图"
     AI Video Summaries: AI 视频摘要
+    Video Card AI Summaries:
+      Video Card AI Summaries: "视频卡片上的 AI 摘要"
+      Context Menu: "右键菜单"
+      Hover: "悬停时"
     Hide: 隐藏
     Collapsed: 折叠
     Expanded: 展开
@@ -1424,6 +1489,8 @@ Settings:
     Sections:
       Digital Wellbeing: "数字健康"
       Visible While Paused: 全窗口或全屏暂停时显示
+      Subscriptions and Channels: 订阅和频道
+      Blocked Content: 已屏蔽的内容
     Hide Channel Avatars: 隐藏频道头像
     Shorten View Counts: 简写观看次数、评论数和评论点赞数
     Hide Live Chat Replay: 隐藏直播聊天回放
@@ -1435,9 +1502,43 @@ Settings:
     Show Video Title: 显示视频标题
     Show Bottom Right Actions Dock: 显示右下角操作栏
     Paused Interface Hide Delay: 暂停界面隐藏延迟
+    Rows:
+      Video Lists: 视频列表
+      Video Lists Description: 订阅源、搜索结果、频道页和接下来播放
+      App Interface: 应用界面
+      Engagement: 互动
+      Comments and Chat: 评论和聊天
+      Recommendations: 推荐
+      Player Extras: 播放器附加功能
+    Chips:
+      Channel Avatars: 频道头像
+      Subscriber Counts: 订阅者人数
+      Live Streams: 直播
+      Upcoming Premieres: 即将到来的首映
+      Playlist Stats: 播放列表统计信息
+      Recommendation Details: 推荐原因
+      Sharing Actions: 分享操作
+      Watched in Subscriptions: 订阅中已观看的视频
+      Watched in Search and Recommendations: 搜索和推荐中已观看的视频
+      Startup Splash: 启动画面
+      Header Sync Indicator: 标题栏同步指示器
+      Featured Channels: 精选频道
+      Likes and Dislikes: 喜欢与不喜欢
+      Comment Likes: 评论点赞
+      Popularity Graph: 热度图
+      Repeat Stats: 循环统计
+      Profile Pictures in Comments: 评论中的个人资料图片
+      Live Chat: 在线聊天
+      Live Chat Replay: 直播聊天回放
+      End-Screen Recommendations: 片尾画面推荐内容
+      End-Screen Annotations: 片尾画面注释
+      Paid Promotion Badge: 付费推广徽章
+      A-B Repeat: A-B 循环
+      Full Screen Video Title: 全窗口和全屏时的视频标题
   Data Settings:
     Backup separate profile data: "此备份还包含 {count} 个独立个人资料的数据，这些数据将恢复到对应的个人资料中。"
     Subscription cache file: "此文件只缓存了你订阅中的视频，不包含频道本身。请改为选择 profiles.db 或订阅导出文件。"
+    Not a NewPipe backup: "此 ZIP 文件不是 NewPipe 备份。"
     Settings could not be imported: "无法导入设置"
     Some settings could not be imported: "部分设置无法导入（{total} 项中有 {failed} 项失败）"
     Scheduled backups: "定时备份"
@@ -1483,10 +1584,10 @@ Settings:
     Profile Directory: 配置文件文件夹
     Open Profile Directory: 打开配置文件文件夹
     Invalid JSON row, skipping item: 第 {row} 行的 JSON 无效，已跳过该项目
-    Import subscriptions formats: '支持的格式：OpenTubeX / FreeTube (.db)、YouTube Takeout (.csv, .json, .opml)、NewPipe (.json)、LibreTube 备份或 FreeTube 导出文件 (.json)'
-    Import history formats: '支持的格式：OpenTubeX / FreeTube (.db)、YouTube Takeout (.json)、LibreTube 备份 (.json)'
-    Import playlists formats: '支持的格式：OpenTubeX / FreeTube (.db)、YouTube Takeout (.csv)'
-    Import search history formats: '支持的格式：OpenTubeX / FreeTube (.db)、YouTube Takeout (.json)'
+    Import subscriptions formats: '支持的格式：OpenTubeX / FreeTube (.db)、YouTube Takeout (.csv, .json, .opml)、NewPipe (.json)、NewPipe 备份 (.zip)、LibreTube 备份或 FreeTube 导出文件 (.json)'
+    Import history formats: '支持的格式：OpenTubeX / FreeTube (.db)、YouTube Takeout (.json)、LibreTube 备份 (.json)、Invidious (.json)、NewPipe 备份 (.zip)'
+    Import playlists formats: '支持的格式：OpenTubeX / FreeTube (.db)、YouTube Takeout (.csv)、Invidious (.json)、NewPipe 备份 (.zip)、LibreTube (.json)、Piped (.json)'
+    Import search history formats: '支持的格式：OpenTubeX / FreeTube (.db)、YouTube Takeout (.json)、NewPipe 备份 (.zip)、LibreTube 备份 (.json)'
     Channel playback speeds: "频道播放速度"
     Import channel playback speeds: "导入频道播放速度"
     Channel playback speeds file: "频道播放速度文件"
@@ -1766,6 +1867,7 @@ Tutorial:
     Title: 设置与个人资料
     Description: 个人资料菜单包含快速设置、下载以及所有其他设置。右键单击即可切换个人资料。
     Touch Description: 个人资料菜单包含快速设置、下载以及所有其他设置。长按即可切换个人资料。
+    Remote Description: 个人资料菜单包含快速设置、下载以及所有其他设置。长按即可切换个人资料。
 About:
   Project: 项目
   Community: 社区
@@ -1848,6 +1950,7 @@ Channel:
     Correct: "正确"
     Incorrect: "错误"
   Show refresh errors: "显示刷新错误"
+  Track removed videos: 跟踪已移除的视频
 Video:
   Play in Background: "后台播放"
   Info panel source: '来源：{source}'
@@ -1856,6 +1959,9 @@ Video:
   Mark As Fully Watched: 标记为已完整观看
   AI-generated video summary: "AI 生成的视频摘要"
   Quality and accuracy may vary: "质量和准确性可能有所不同"
+  Show AI Summary: "显示 AI 摘要"
+  No AI summary: "YouTube 没有此视频的 AI 摘要"
+  Failed to load AI summary: "无法加载 AI 摘要"
   Includes paid promotion: 包含付费宣传内容
   Age Restricted Badge: 年龄限制
   Music Video Badge: 音乐视频
@@ -2215,6 +2321,7 @@ Video:
     Confirm Arguments Warning: "某些参数可以运行程序或覆盖文件。仅当这些参数是你自己添加的时才继续。"
     Run: "运行"
     LaunchCanceledTemplate: "未打开 {externalPlayer}"
+  Save Thumbnail: 保存缩略图
 Playlist:
   Playlist Already Preloaded: "播放列表中的所有视频均已预加载"
   Playlist Preload Progress: "正在预加载视频：{completed}/{requested}"
@@ -2228,6 +2335,8 @@ Playlist:
   Playlist Preload Pagination Failed: "无法加载完整播放列表，已取消预加载。"
   Add Playlist to Queue: "将播放列表添加到队列"
   Playlist Added to Queue: "播放列表已添加到队列"
+  Sort By:
+    Default: 默认
 Change Format:
   yt-dlp Error Template: "yt-dlp 无法提供流：{error}"
   Local Video File: 本地视频文件
@@ -2327,6 +2436,7 @@ Context Menu:
   Selection Too Long: 所选内容过长，无法搜索（超过 {count} 个字符）
   Background Tab: 后台标签页
   Open in an Incognito Tab: 在无痕标签页中打开
+  Copy Links: "复制链接"
 Tab Organizer:
   Tab History: "标签页历史记录"
   Current Page: "当前页面"
@@ -2383,6 +2493,7 @@ Tab Organizer:
   Close Tab: 关闭 {title}
   No Open Results: 没有与此搜索匹配的打开标签页。
   Recently Closed: 最近关闭
+  Recently Closed Hint: "长按可查看所有最近关闭的标签页"
   Clear: 清除
   No Closed Results: 没有与此搜索匹配的最近关闭标签页。
   Drag Tab: 拖动以移至组
@@ -2486,6 +2597,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: 通过服务器中转视频和音频流。除非服务器与你使用同一个互联网连接，否则请保持开启，因为 YouTube 只向请求流的地址提供流。缩略图始终直接从 YouTube 加载。
     Notifications: 选择 OpenTubeX 如何通知你直播、新上传内容和自动下载。选择“系统和应用内”时，使用 OpenTubeX 期间通知显示在应用内，其他时候显示为系统通知，并保存在铃铛中。“关闭”还会隐藏通知选项。
     Ignore System Haptics Setting: 即使在 Android 设置中关闭了触摸反馈，长按和手势时也会振动。
+    Content Language: YouTube 将视频标题和说明翻译成的语言（如有翻译），也用于日期和数量。仅适用于本地 API。
   Proxy Settings:
     IP Block Recovery Script Path: 检测到 IP 被封锁时要运行的脚本文件路径。OpenTubeX 会等待脚本运行完毕，然后重新加载视频。如果启用了备用方案，则仅在备用方案也失败时运行脚本。
   Player Settings:
@@ -2502,6 +2614,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: 启用后，如果播放速度不是 1x，播放器会在正常时间戳后用括号显示按播放速度调整后的时间戳。
     Use YouTube-style Shorts: 在订阅和频道页面上以纵向网格显示 Shorts，并使用 YouTube 风格的 Shorts 播放器。
     Loop Shorts: 启用后，Shorts 会自动重新播放。禁用后，Shorts 会在播放结束时停止，并显示重播按钮。
+    Autoplay Next Short: 启用后，一个短视频结束时会播放信息流中的下一个短视频。最后一个短视频，以及打开了评论或其他面板的短视频，则改为遵循“循环播放短视频”设置。
     Enable Video Zoom: 在播放器的设置菜单中显示缩放控件，并启用其键盘快捷键和平移控件。
     Enable Seek History: 在应用关闭前记住你在每个视频中从哪里跳转。在播放器设置菜单中显示跳转历史列表，并启用其键盘快捷键。
     Voice-over Translation: 请求翻译时，将视频 ID、时长和所选语言发送到非官方 Yandex 配音翻译服务。默认禁用。
@@ -2567,6 +2680,8 @@ Tooltips:
     Platforms Auto Refresh Interval: 应用打开时 OpenTubeX 自动刷新你在其他平台上关注的频道的频率。
     Enable Twitch Page: 允许你从导航和命令面板打开 Twitch 页面。你可以在该页面浏览热门分类和直播频道，并搜索 Twitch。
     Twitch Notify When Live: 你关注的某个 Twitch 频道开播时通知你。OpenTubeX 打开时每隔几分钟检查一次；关闭时如果仍会刷新订阅，也会检查。
+    Track Removed Videos: 当某个视频从已订阅频道的最新上传中消失时，OpenTubeX 会检查两次；如果该视频已被删除、设为私密、设为不公开列出或已不可用，就会将其列入“已移除的视频”。它只能发现之前在订阅源中出现过的视频，并会不时检查较早的视频。你可以在频道的订阅设置中为该频道关闭此功能。需要元数据历史记录，开启此选项时会一并开启。元数据历史记录会保留视频的标题和缩略图，清除它也会清除已移除的视频。
+    Check Older Videos: OpenTubeX 检查部分已不在所跟踪频道最新上传之列的视频以及部分频道总观看次数的频率。当某个频道的观看次数下降时，会更早检查其视频，但视频是否已被移除只由对每个视频的检查来决定。
   Theme Settings:
     Toggle Playback With Tab Icon: 点击正在播放或已暂停视频的标签页图标，即可暂停或继续播放，而无需切换到该标签页。
     Only Show Important Notifications: 隐藏仅用于确认操作或报告状态的应用内通知，包括提供撤销的通知。错误、警告、你设置的提醒以及需要你做出决定的通知（如更新提示）仍会显示。后台操作（如刷新订阅）的进度会显示在全局进度条中，而不是通知中。系统通知不受影响。
@@ -2602,9 +2717,9 @@ KeyboardShortcutPrompt:
   Reassign: 重新分配
   Sections:
     App:
-      Tabs: "应用：\_标签页"
-      Search and Page: "应用：\_搜索与页面"
-      Window and View: "应用：\_窗口与视图"
+      Tabs: "应用： 标签页"
+      Search and Page: "应用： 搜索与页面"
+      Window and View: "应用： 窗口与视图"
   New Tab: 新建标签页
   Close Tab: 关闭当前标签页
   Reload Tab: 重新加载当前标签页
@@ -2659,9 +2774,9 @@ CommandPalette:
     One Tab: 请先打开另一个标签页
     Active Tab: 这是当前活动标签页
     Active Profile: 这是当前活动配置文件
-    Download Finished: 此下载已停止运行
     Video: 请先打开一个视频
 Downloads:
+  Unsupported yt-dlp Option: '不允许使用此 yt-dlp 选项：{option}'
   Customize Download: '自定义…'
   Download Started: '已开始下载“{title}”'
   Already Downloading: '“{title}”已在下载中'
@@ -2693,6 +2808,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: 清除失败、已取消、已跳过和缺失的项目
   Clear From List: 从列表中清除
   Show in Folder: 在文件夹中显示
+  Share: 分享
+  Open With: 打开方式…
   Play Download: 播放已下载内容
   Retry Download: 重试下载
   Pause Download: 暂停下载
@@ -2963,6 +3080,9 @@ Subscription Groups:
   Delete Failed: 无法删除分组。
   Group Icon: 分组图标
   No Icon: 无图标
+  Show Channels in All: 在“全部”中显示频道
+  Show Channels in All Description: 禁用后，仅属于此分组的频道将不会显示在“全部”订阅动态中。
+  All Hidden From All: 当前配置文件中的所有频道均已从“全部”动态中隐藏。
 Yattee Server:
   API Error (Click to copy): Yattee 服务器错误（点击复制）
   Unsupported page: 使用 Yattee 服务器时无法打开此页面。开启“{fallbackSetting}”即可通过本地 API 加载。
@@ -2974,6 +3094,7 @@ Yattee Server:
     Not configured: 请在“设置”→“高级”中输入你的 Yattee 服务器 URL。
     HTTPS required: Android 只能播放来自使用 HTTPS 的 Yattee 服务器的视频。
     Streams unavailable: 无法从 Yattee 服务器加载此视频的流。请使用“设置”→“高级”中的“测试连接”检查服务器。
+    Unreachable: 无法连接到 Yattee 服务器（{instance}）。请在“设置 → 高级”中检查 URL 以及服务器是否正在运行。
 Yattee Fallback Warning: 此请求绕过了你配置的 Yattee 服务器，直接连接到 YouTube，从而暴露你的 IP 地址。
 Update With Package Manager: '使用 {packageManager} 更新：'
 Update Command Copied: '已复制更新命令'
@@ -3084,3 +3205,37 @@ Incognito Tab: 无痕标签页
 Text Translation:
   Translating, please wait: 正在翻译，请稍候
   Translation failed: 翻译失败
+Invidious:
+  Errors:
+    Not configured: 未配置 Invidious 实例。请在“设置 → 高级”中选择一个实例。
+    Unreachable: 无法连接到 Invidious 实例（{instance}）。该实例可能已离线或屏蔽了你的连接。请在“设置 → 高级”中尝试其他实例。
+    Unreachable Web: 无法连接到 Invidious 实例（{instance}）。该实例可能已离线、屏蔽了你的连接（例如 VPN）或缺少 CORS 响应头。请在“设置 → 高级”中尝试其他实例。
+    Server error: Invidious 实例（{instance}）返回了错误（HTTP {status}）。
+Thumbnail Saved: 已保存缩略图
+Thumbnail Save Failed: 无法保存缩略图。{error}
+Thumbnail File Not Found: 找不到已保存的缩略图。
+Automatic Thumbnail Save Failed: 无法保存“{title}”的缩略图
+Removed Videos:
+  Removed Videos: 已移除的视频
+  Description: 从你订阅频道的最新上传中消失的视频，以及 OpenTubeX 检查它们时的结果。你保留的视频在保留期过后仍会保留。
+  Tracking Off: 已关闭跟踪已移除的视频。
+  Open Settings: 打开设置
+  Empty: 尚未发现已移除的视频
+  Empty Filter Message: 没有符合这些筛选条件的已移除视频。
+  Status Filter: 状态
+  All Statuses: 所有状态
+  Detected Filter: 发现时间
+  Detected: 发现于 {date}
+  Last Seen: 最后一次看到于 {date}
+  Keep: 保留
+  Statuses:
+    Deleted: 已删除
+    Private: 私密
+    Unlisted: 不公开列出
+    Unavailable: 已不可用
+    Unverified: 无法验证
+  Notifications:
+    Deleted: "{channel} 删除了一个视频"
+    Private: "{channel} 将一个视频设为私密"
+    Unlisted: "{channel} 将一个视频设为不公开列出"
+    Unavailable: "{channel} 的一个视频已不可用"

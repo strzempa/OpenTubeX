@@ -2,10 +2,41 @@
 // overscan region; measured fractional heights keep the scroll range stable.
 export const WINDOWED_LIST_OVERSCAN_PX = 800
 
+// Rows of a background tab keep their layout without rendering it. Measuring
+// them would lay out the hidden tab, and against the presented tab's scroll
+// position, so they keep their state until the tab shows again.
+function isRendered(element) {
+  return element.checkVisibility?.() ?? true
+}
+
+// Gestures and transitions that move or shrink the page without scrolling it,
+// such as the phone tab organizer's morph or a tab swipe, take rows out of the
+// viewport for a moment. Rows keep their state until the page is in place.
+let holds = 0
+const windows = new Set()
+
+/**
+ * Keeps every windowed row as it is, without mounting or evicting it, until
+ * released. Rows whose position changed meanwhile are observed anew then.
+ * @returns {() => void} release
+ */
+export function holdWindowedLists() {
+  holds++
+  let held = true
+  return () => {
+    if (!held) return
+    held = false
+    holds--
+    if (holds === 0) for (const list of windows) list.catchUp()
+  }
+}
+
 export function createListWindow({ IntersectionObserver: Intersection, ResizeObserver: Resize, requestAnimationFrame: frame, cancelAnimationFrame: cancel } = globalThis, { nested = false, viewport = globalThis } = {}) {
   const items = new Map()
   const releases = new Set()
   const widthRemeasures = new Set()
+  // Rows whose intersection changed or that waited to evict while held
+  const heldItems = new Set()
   let releaseFrame = null
   let remeasureFrame = null
   function scheduleRemeasure(item) {
@@ -15,13 +46,17 @@ export function createListWindow({ IntersectionObserver: Intersection, ResizeObs
   }
   function remeasureWidths() {
     remeasureFrame = null
+    // Remounting rows would rebuild them while the page moves. They wait in
+    // the queue until the last hold is released.
+    if (holds > 0) return
     // Rebuilding every distant card in one frame stalls large desktop feeds.
     let count = 0
     let rowTop
     for (const item of widthRemeasures) {
       // A hidden row measures nothing and would keep its stale height, so it
-      // waits until the resize observer reports its box again.
-      if (item.hidden) continue
+      // waits until the resize observer reports its box again, or until its
+      // tab shows again. A suspended row waits until its list resumes.
+      if (item.hidden || item.suspended || !isRendered(item.element)) continue
       // A grid cell stretches to the stale shells beside it, so every cell of
       // a grid row is remounted in the same frame.
       const top = item.element.offsetTop
@@ -69,7 +104,7 @@ export function createListWindow({ IntersectionObserver: Intersection, ResizeObs
     viewportCheck = frame(() => {
       viewportCheck = null
       const restyled = [...items.values()].some(item => item.isMounted() && item.height > 0 &&
-        Math.abs(item.element.getBoundingClientRect().height - item.height) > 0.5)
+        isRendered(item.element) && Math.abs(item.element.getBoundingClientRect().height - item.height) > 0.5)
       if (!restyled) return
       for (const item of items.values()) {
         if (!item.near && !item.isMounted() && item.height > 0) scheduleRemeasure(item)
@@ -84,15 +119,30 @@ export function createListWindow({ IntersectionObserver: Intersection, ResizeObs
     for (const entry of entries) {
       const item = items.get(entry.target)
       if (!item) continue
+      // Hiding its tab leaves a row where it was. Showing the tab again
+      // restores the scroll position that brings the same rows near.
+      if (!entry.isIntersecting && !isRendered(entry.target)) continue
+      if (holds > 0 && !item.suspended) {
+        heldItems.add(item)
+        continue
+      }
       item.near = entry.isIntersecting
-      if (item.near) item.mount()
-      else item.release()
+      if (item.suspended) continue
+      if (item.near) {
+        item.mount()
+        continue
+      }
+      // A row that resumed or a list that was refreshed while suspended can
+      // still wait for its remeasure.
+      if (widthRemeasures.has(item)) scheduleRemeasure(item)
+      item.release()
     }
   }, nested ? { rootMargin: margin, scrollMargin: margin } : { rootMargin: margin })
   const resize = new Resize(entries => {
     for (const entry of entries) {
       const item = items.get(entry.target)
-      if (!item) continue
+      // A suspended row observes its box anew when it resumes.
+      if (!item || item.suspended) continue
       const wasHidden = item.hidden
       item.hidden = entry.contentRect.width <= 0
       if (item.hidden) continue
@@ -109,8 +159,8 @@ export function createListWindow({ IntersectionObserver: Intersection, ResizeObs
     }
   })
 
-  return {
-    observe(element, { mount, unmount, isMounted, isProtected }) {
+  const listWindow = {
+    observe(element, { mount, unmount, isMounted, isProtected, suspended = false }) {
       let retry = null
       let retryDelay = 1000
       const item = {
@@ -119,6 +169,9 @@ export function createListWindow({ IntersectionObserver: Intersection, ResizeObs
         hidden: false,
         width: null,
         height: 0,
+        // A suspended row keeps its content and size, such as in a page kept
+        // hidden behind Watch, which owns the window's scroll position.
+        suspended,
         isMounted,
         mount() {
           widthRemeasures.delete(item)
@@ -129,11 +182,15 @@ export function createListWindow({ IntersectionObserver: Intersection, ResizeObs
           mount()
         },
         release() {
-          if (!item.near && isMounted()) scheduleRelease(item)
+          if (!item.suspended && !item.near && isMounted()) scheduleRelease(item)
         },
         canEvict() {
-          if (item.near || !items.has(element)) return false
-          if (!isProtected()) return true
+          if (item.suspended || item.near || !items.has(element)) return false
+          if (holds > 0) {
+            heldItems.add(item)
+            return false
+          }
+          if (isRendered(element) && !isProtected()) return true
           clearTimeout(retry)
           retry = setTimeout(() => item.release(), retryDelay)
           retryDelay = Math.min(retryDelay * 2, 30_000)
@@ -148,14 +205,33 @@ export function createListWindow({ IntersectionObserver: Intersection, ResizeObs
         dispose() {
           widthRemeasures.delete(item)
           releases.delete(item)
+          heldItems.delete(item)
           clearTimeout(retry)
           intersection.unobserve(element)
           resize.unobserve(element)
           items.delete(element)
         },
         refresh() {
+          if (item.suspended) {
+            if (!isMounted()) widthRemeasures.add(item)
+            return
+          }
           item.mount()
           item.release()
+        },
+        suspend() {
+          item.suspended = true
+        },
+        resume() {
+          if (!item.suspended) return
+          item.suspended = false
+          // Whether the row is near and how wide it is are stale. Observing it
+          // anew reports them for the page's own layout and scroll position,
+          // and the width compares with the one before the row was suspended.
+          intersection.unobserve(element)
+          intersection.observe(element)
+          resize.unobserve(element)
+          resize.observe(element)
         },
       }
       items.set(element, item)
@@ -165,17 +241,36 @@ export function createListWindow({ IntersectionObserver: Intersection, ResizeObs
         refresh: () => item.refresh(),
         // Mounts a row held back meanwhile, unless it has scrolled away again.
         mountIfNear: () => {
-          if (item.near && !item.isMounted()) item.mount()
+          if (!item.suspended && item.near && !item.isMounted()) item.mount()
         },
         // Restyled content changes the height a shell keeps. Distant shells
         // are remounted through the bounded queue to measure it again.
         remeasure: () => {
           if (!item.near && !item.isMounted() && item.height > 0) scheduleRemeasure(item)
         },
+        // Holds the row as it is, without mounting, evicting or remeasuring it,
+        // until it resumes and catches up with its position and width.
+        suspend: () => item.suspend(),
+        resume: () => item.resume(),
         dispose: () => item.dispose(),
         // The last height the resize observer or an eviction measured, or 0.
         measuredHeight: () => item.height,
       }
+    },
+    // Observing the rows anew reports where the page has left them.
+    catchUp() {
+      if (widthRemeasures.size > 0 && remeasureFrame === null) remeasureFrame = frame(remeasureWidths)
+      const held = [...heldItems]
+      heldItems.clear()
+      for (const item of held) {
+        if (item.suspended) continue
+        intersection.unobserve(item.element)
+        intersection.observe(item.element)
+      }
+    },
+    // A tab shown again reports no resize for rows that kept their size.
+    resumeRemeasures() {
+      if (widthRemeasures.size > 0 && remeasureFrame === null) remeasureFrame = frame(remeasureWidths)
     },
     disconnect() {
       cancel(releaseFrame)
@@ -188,16 +283,26 @@ export function createListWindow({ IntersectionObserver: Intersection, ResizeObs
       for (const item of items.values()) item.dispose()
       releases.clear()
       widthRemeasures.clear()
+      heldItems.clear()
+      windows.delete(listWindow)
       intersection.disconnect()
       resize.disconnect()
     },
   }
+  windows.add(listWindow)
+  return listWindow
 }
 
 let sharedWindow
 export function observeWindowedListItem(element, options) {
   sharedWindow ??= createListWindow()
   return sharedWindow.observe(element, options)
+}
+
+/** Remeasures the rows that waited while their tab was in the background. */
+export function resumeWindowedListRemeasures() {
+  sharedWindow?.resumeRemeasures()
+  nestedWindow?.resumeRemeasures()
 }
 
 // Rows inside their own scroller, such as the watch-page playlist, need the
@@ -208,14 +313,30 @@ export function observeNestedWindowedListItem(element, options) {
   return nestedWindow.observe(element, options)
 }
 
-// A page that mounts again, such as on Back, would start rows it has not
-// rendered yet at their minimum height and restore its scroll offset into a
-// shorter list. Rows keep the height they last had so the offset lands on the
-// same content. Least recently measured heights go first.
+// A page that mounts again, such as on Back, restores its scroll offset in its
+// first frame. Its rows and grids keep the height and width they last had, so
+// the offset lands on the same content. Least recently measured values go first.
 const MAX_REMEMBERED_HEIGHTS = 5000
+const MAX_REMEMBERED_GRID_WIDTHS = 200
 const rememberedHeights = new Map()
+const rememberedGridWidths = new Map()
 
 /**
+ * @param {Map<string, number>} values
+ * @param {number} max
+ * @param {string} key
+ * @param {number} value
+ */
+function remember(values, max, key, value) {
+  values.delete(key)
+  values.set(key, value)
+  if (values.size > max) {
+    values.delete(values.keys().next().value)
+  }
+}
+
+/**
+ * Rows that a page has not rendered yet would start at their minimum height.
  * @param {string} key
  * @returns {number}
  */
@@ -228,9 +349,23 @@ export function getRememberedListItemHeight(key) {
  * @param {number} height
  */
 export function rememberListItemHeight(key, height) {
-  rememberedHeights.delete(key)
-  rememberedHeights.set(key, height)
-  if (rememberedHeights.size > MAX_REMEMBERED_HEIGHTS) {
-    rememberedHeights.delete(rememberedHeights.keys().next().value)
-  }
+  remember(rememberedHeights, MAX_REMEMBERED_HEIGHTS, key, height)
+}
+
+/**
+ * A grid that has not been measured yet would lay out its cards in the default
+ * columns, which fit a different number of cards per row.
+ * @param {string} key
+ * @returns {number}
+ */
+export function getRememberedGridWidth(key) {
+  return rememberedGridWidths.get(key) ?? 0
+}
+
+/**
+ * @param {string} key
+ * @param {number} width
+ */
+export function rememberGridWidth(key, width) {
+  remember(rememberedGridWidths, MAX_REMEMBERED_GRID_WIDTHS, key, width)
 }

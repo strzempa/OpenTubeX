@@ -220,7 +220,7 @@ Search Filters:
   Fetching results. Please wait: Fetching results. Please wait
   Fetch more results: Fetch more results
   There are no more results for this search: There are no more results for this search
-  Clear Filters: Clear Filters
+  Clear Filters: Reset filters
 # Sidebar
 Stats:
   Left of daily limit: "{duration} left of your {limit} daily limit"
@@ -253,8 +253,34 @@ Stats:
   Week by week: Week by week
   Last 14 days: Last 14 days
   Last 8 weeks: Last 8 weeks
-  Daily chart aria: Daily watch time for the last 14 days
   Weekly chart aria: Weekly watch time for the last 8 weeks
+  Period: Period
+  Last 7 days: Last 7 days
+  Last 30 days: Last 30 days
+  Last 90 days: Last 90 days
+  Last 12 months: Last 12 months
+  All time: All time
+  Month by month: Month by month
+  Week of: Week of {date}
+  Period chart aria: 'Watch time chart: {period}'
+  Unknown channel: Unknown channel
+  Breakdown: Channels and groups
+  In total: '{duration} in total'
+  Channels: Channels
+  Groups: Groups
+  Sort by: Sort by
+  Watch time: Watch time
+  Videos: Videos
+  Completion rate: Completion rate
+  Video count: '{count} video | {count} videos'
+  Channel count: '{count} channel | {count} channels'
+  Completed share: '{percent} completed'
+  Average per video: '{duration} per video'
+  No channel data: No watch time with a known channel in this period yet. Channels are recorded for videos you watch from now on.
+  Show all: Show all ({count})
+  Show fewer: Show fewer
+  Group totals overlap: Channels can belong to several groups, so group totals can add up to more than the total watch time.
+  Unattributed time: 'Without a known channel: {duration}, such as time watched before channels were recorded.'
   No data: Watch time will appear here as you watch videos.
   Estimate note: Watch time from before this update is estimated from your saved playback progress.
   Adjust imported watch time: Adjust imported watch time
@@ -294,6 +320,11 @@ Home Page:
   Familiar: "Familiar"
   Balanced: "Balanced"
   Explore: "Explore"
+  Hide saved videos: "Hide saved videos"
+  Hide saved off: "Off"
+  Hide saved favorites and Watch Later: "Favorites and Watch Later"
+  Hide saved all playlists: "All playlists"
+  Hide saved videos description: "Saved videos still shape your recommendations."
   Related to: "Related to {title}"
   More from: "More from {channel}"
   Matches interest: "Matches your interest in {topic}"
@@ -342,7 +373,7 @@ Subscriptions:
     # On Subscriptions Page
   Subscriptions: Subscriptions
   'This profile has a large number of subscriptions. Forcing RSS to avoid rate limiting': This profile has a large number of subscriptions.  Forcing RSS to avoid rate limiting
-  'Your Subscription list is currently empty. Start adding subscriptions to see them here.': Your Subscription list is currently empty. To import subscriptions, open Settings → Data and select Import Subscriptions. You can also search for a channel and subscribe to it.
+  'Your Subscription list is currently empty. Start adding subscriptions to see them here.': Your Subscription list is currently empty. To import subscriptions, open Settings → Data and select Import next to Subscriptions. You can also search for a channel and subscribe to it.
   Disabled Automatic Fetching: You have disabled automatic subscription fetching. Refresh subscriptions to see them here.
   Empty Channels: Your subscribed channels currently do not have any videos.
   Empty Posts: Your subscribed channels currently do not have any posts.
@@ -425,11 +456,11 @@ Subscriptions:
     Platform: Platform
     All Platforms: All platforms
     Followed Channels: Followed channels on other platforms
-    Description: Follow channels on Twitch, SoundCloud, PeerTube, Rumble, Odysee and media.ccc.de to see their uploads in the Platforms tab of your subscriptions. Find channels with the search, or add them by the address of their page. Their media plays with yt-dlp.
+    Description: Follow channels on Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion and media.ccc.de to see their uploads in the Platforms tab of your subscriptions. Find channels with the search, or add them by the address of their page. Their media plays with yt-dlp.
     Platform Description: Follow channels on {platform} to see their uploads in the Platforms tab of your subscriptions. Find channels with the search, or add them by the address of their page. Their media plays with yt-dlp.
     Add Channel: Add Channel
     Search Or Paste Channel: Search or paste a channel address
-    Invalid Channel: Enter the address of a channel page on Twitch, SoundCloud, PeerTube, Rumble, Odysee or media.ccc.de.
+    Invalid Channel: Enter the address of a channel page on Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion or media.ccc.de.
     Channel Not Found: There is no channel at this address.
     Channel Already Followed: You already follow this channel.
     Channel Could Not Be Loaded: The channel could not be loaded.
@@ -466,6 +497,9 @@ Subscription Groups:
   Delete Failed: The group could not be deleted.
   Group Icon: Group icon
   No Icon: No icon
+  Show Channels in All: Show channels in All
+  Show Channels in All Description: When disabled, channels only in this group are hidden from the All subscription feed.
+  All Hidden From All: All channels in the current profile are hidden from the All feed.
 Trending:
   Trending: Trending
   Gaming: Gaming
@@ -495,7 +529,7 @@ User Playlists:
   Removal threshold: "Removal threshold"
   Removal threshold Tooltip: "Videos are removed after reaching the selected percentage and having no more than 2 minutes remaining. At 0%, they are removed when playback begins. At 100%, they are removed when playback ends."
   Repair Playlists: Repair Playlists
-  Repair Description: Restore missing video details after importing a YouTube Takeout ZIP. Playlist order stays unchanged.
+  Repair Description: Restore missing video details after importing playlists. Playlist order stays unchanged.
   Add Missing Videos: "Add missing videos from source playlist"
   Source Playlist: "Source playlist"
   Your Playlists: Your Playlists
@@ -637,6 +671,30 @@ User Playlists:
   Playlist Thumbnail: "Playlist thumbnail"
   YouTube Invalid Characters: "YouTube does not allow {characters} in playlist names and descriptions."
   Restore Default Thumbnail: "Restore default thumbnail"
+Removed Videos:
+  Removed Videos: Removed Videos
+  Description: Videos that disappeared from the latest uploads of your subscriptions, with what OpenTubeX found when it checked them. Videos you keep stay after the retention period.
+  Tracking Off: Tracking removed videos is turned off.
+  Open Settings: Open Settings
+  Empty: No removed videos found yet
+  Empty Filter Message: No removed videos match these filters.
+  Status Filter: Status
+  All Statuses: All statuses
+  Detected Filter: Detected
+  Detected: 'Detected {date}'
+  Last Seen: 'Last seen {date}'
+  Keep: Keep
+  Statuses:
+    Deleted: Deleted
+    Private: Private
+    Unlisted: Unlisted
+    Unavailable: No longer available
+    Unverified: Could not verify
+  Notifications:
+    Deleted: '{channel} deleted a video'
+    Private: '{channel} made a video private'
+    Unlisted: '{channel} unlisted a video'
+    Unavailable: 'A video from {channel} is no longer available'
 History:
   From Date: 'From'
   To Date: 'To'
@@ -782,6 +840,7 @@ Settings:
     All Settings: All settings
     Profile Selector Hint: You can also right-click the profile icon to switch profiles
     Profile Selector Touch Hint: You can also tap and hold the profile icon to switch profiles
+    Profile Selector Remote Hint: You can also press and hold the profile icon to switch profiles
   Categories:
     General Description: Language, startup, tabs, and translation
     Appearance: Appearance
@@ -790,7 +849,7 @@ Settings:
     Layout: Layout
     Playback Description: Player defaults, captions, and per-channel settings
     Subscriptions Description: Feed refresh, upload notifications, and RSS feeds
-    Downloads Description: Download folder, templates, and automatic downloads
+    Downloads Description: Download folder, templates, automatic downloads, and thumbnails
     Focus: Focus
     Focus Description: Hidden content, watch limits, reminders, and parental controls
     Add-ons: Add-ons
@@ -825,6 +884,11 @@ Settings:
   The app needs to restart for changes to take effect. Restart and apply change?: The
     app needs to restart for changes to take effect. Restart and apply change?
   General Settings:
+    Sections:
+      Startup and Tabs: Startup and Tabs
+      Language and Region: Language and Region
+      System: System
+      Browsing: Browsing
     Stop Watching: "Stop watching"
     No Watched Comments: "No comments are being watched. Watch a comment with the bell button next to it."
     Your Comment: "Your comment"
@@ -947,6 +1011,9 @@ Settings:
       Choose Language: Choose a language
       Description: Text in the app language is already excluded. Add any other languages you can read.
       Remove Language: Translate {language} text again
+    Content Language:
+      Content Language: Content Language
+      App Language: App Language
     Avoid translation:
       Avoid translation: Prefer untranslated video text
       Disabled: Disabled
@@ -1503,6 +1570,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Show Playback Rate Adjusted Timestamp
     Use YouTube-style Shorts: Use YouTube-style Shorts
     Loop Shorts: Loop Shorts
+    Autoplay Next Short: Autoplay Next Short
     Next Video Interval: Autoplay Countdown Timer
     Autoplay Interruption Timer: Autoplay Interruption Timer
     Upcoming Videos to Preload: Upcoming Videos to Preload
@@ -1688,6 +1756,8 @@ Settings:
     Automatic Downloads No Channels: Subscribe to a channel before configuring automatic downloads.
     No Matching Automatic Download Channels: No channels match your search.
     Automatic Downloads Livestreams: Livestreams
+    Automatic Downloads Save Thumbnails: Save thumbnails
+    No Media Download: Don't download media
     Automatic Downloads Require Charging: Only while charging
     Automatic Download Conditions:
       Download Automatically Only: Download Automatically Only
@@ -1701,6 +1771,21 @@ Settings:
     Title Includes: Title includes
     Title Excludes: Title excludes
     Title Filter Hint: Separate multiple title terms with commas. A video must match at least one included term and no excluded terms.
+  Thumbnail Saving:
+    Thumbnail Saving: Thumbnails
+    Enable: Enable Thumbnail Saving
+    Folder: Thumbnail Folder
+    Folder Placeholder: Asks on first save
+    Ask Where To Save Description: This device asks where to save each thumbnail.
+    File Name Label: Filename Pattern
+    File Name Tooltip: You can use variables below. %c Channel name. %v Video title. %i Video ID. %Y Year 4 digits.
+      %M Month 2 digits. %D Day 2 digits. %H Hour 2 digits. %N Minute 2 digits. %S Second 2 digits. The date is
+      when the video was published, or when the thumbnail was saved if that is unknown.
+    Automatic Saving Description: To save the thumbnails of new uploads automatically, turn on Save thumbnails for
+      their channels under Manage Automatic Downloads. Automatic saving needs a thumbnail folder.
+    Example:
+      Title: Video title
+      Channel: Channel name
   External Software Settings:
     Create YouTube session: "Create YouTube session"
     YouTube session hint: "Sign in if needed, then save. Choose in settings whether to use this session for downloads, playback or subtitles."
@@ -1881,6 +1966,7 @@ Settings:
     History Data: Stored histories
     Video Metadata Description: Stores past titles, thumbnails, and descriptions for supported videos. Old revisions cannot be recreated after deletion.
     Video Metadata Effect: Saved metadata revisions will be deleted permanently. Current video details can still be fetched again.
+    Removed Videos Effect: Removed videos found in your subscriptions will be deleted too, including the ones you kept.
     Watch History: Watch history and statistics
     Watch History Description: Watch history records viewed videos and progress. Watch statistics store daily viewing totals. Retention only applies to watch history.
     Clear Watch Statistics: Clear watch statistics
@@ -1928,6 +2014,11 @@ Settings:
     RSS Feeds Auto Refresh Interval: RSS Feeds Auto Refresh Interval
     Refresh Subscriptions While App Is Closed: Refresh Subscriptions While App Is Closed
     Notify About New Uploads: Notify About New Uploads
+    Track Removed Videos: Track Removed Videos
+    Notify About Removed Videos: Notify About Removed Videos
+    Keep Removed Videos For: Keep Removed Videos For
+    Check Older Videos: Check Older Videos
+    Show Removed Videos: Show Removed Videos
     Refresh These Feeds Together: Refresh These Feeds Together
     Faster Subscription Refresh: Faster Subscription Refresh
     Show Collaborations From Other Channels: Show Collaborations From Other Channels
@@ -1961,6 +2052,10 @@ Settings:
       Silence Upload Notifications at Bedtime: "Silence Upload Notifications at Bedtime"
       Stop Autoplay at Bedtime and After the Daily Limit: "Stop Autoplay at Bedtime and After the Daily Limit"
     AI Video Summaries: AI video summaries
+    Video Card AI Summaries:
+      Video Card AI Summaries: AI summaries on video cards
+      Context Menu: Context menu
+      Hover: Hover
     Hide: Hide
     Collapsed: Collapsed
     Expanded: Expanded
@@ -1982,6 +2077,42 @@ Settings:
       Watch Page: Watch Page
       General: General
       Visible While Paused: Visible While Paused in Full Window / Full Screen
+      Subscriptions and Channels: Subscriptions and Channels
+      Blocked Content: Blocked Content
+    Rows:
+      Video Lists: Video Lists
+      Video Lists Description: Feeds, search results, channel pages, and Up Next
+      App Interface: App Interface
+      Engagement: Engagement
+      Comments and Chat: Comments and Chat
+      Recommendations: Recommendations
+      Player Extras: Player Extras
+    # Short names of what each Hide switch hides, shown on its chip
+    Chips:
+      Channel Avatars: Channel Avatars
+      Subscriber Counts: Subscriber Counts
+      Live Streams: Live Streams
+      Upcoming Premieres: Upcoming Premieres
+      Playlist Stats: Playlist Stats
+      Recommendation Details: Recommendation Reasons
+      Sharing Actions: Sharing Actions
+      Watched in Subscriptions: Watched Videos in Subscriptions
+      Watched in Search and Recommendations: Watched Videos in Search and Recommendations
+      Startup Splash: Startup Splash
+      Header Sync Indicator: Header Sync Indicator
+      Featured Channels: Featured Channels
+      Likes and Dislikes: Likes and Dislikes
+      Comment Likes: Comment Likes
+      Popularity Graph: Popularity Graph
+      Repeat Stats: Repeat Stats
+      Profile Pictures in Comments: Profile Pictures in Comments
+      Live Chat: Live Chat
+      Live Chat Replay: Live Chat Replay
+      End-Screen Recommendations: End-Screen Recommendations
+      End-Screen Annotations: End-Screen Annotations
+      Paid Promotion Badge: Paid Promotion Badge
+      A-B Repeat: A-B Repeat
+      Full Screen Video Title: Video Title in Full Window and Full Screen
     Hide Video Views: Hide Video Views
     Hide Channel Avatars: Hide Channel Avatars
     Shorten View Counts: Shorten View, Comment and Comment Like Counts
@@ -1997,7 +2128,7 @@ Settings:
     Hide Active Subscriptions: Hide Active Subscriptions
     Hide Comments: Hide Comments
     Hide Profile Pictures in Comments: Hide Profile Pictures in Comments
-    Display Titles Without Excessive Capitalisation: Display Titles Without Excessive Capitalisation And Punctuation
+    Display Titles Without Excessive Capitalisation: Display Titles Without Excessive Capitalization And Punctuation
     Hide Live Streams: Hide Live Streams
     Hide Upcoming Premieres: Hide Upcoming Premieres
     Hide Sharing Actions: Hide Sharing Actions
@@ -2121,6 +2252,7 @@ Settings:
       successfully imported
     Invalid subscriptions file: Invalid subscriptions file
     Subscription cache file: This file only caches the videos from your subscriptions, not the channels. Choose profiles.db or a subscriptions export instead.
+    Not a NewPipe backup: This ZIP file is not a NewPipe backup.
     Invalid history file: Invalid history file
     Invalid JSON row, skipping item: 'Invalid JSON at row {row}, skipping item'
     Subscriptions have been successfully exported: Subscriptions have been successfully
@@ -2152,11 +2284,11 @@ Settings:
     Unknown setting key: 'Unknown setting key: {key}'
     Non-transferable setting key: 'Non-transferable setting key: {key}'
     How do I import my subscriptions?: How do I import my subscriptions?
-    Import subscriptions formats: 'Supported formats: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), LibreTube backup or FreeTube export (.json)'
+    Import subscriptions formats: 'Supported formats: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), NewPipe backup (.zip), LibreTube backup or FreeTube export (.json)'
     Import subscription groups hint: 'To sort channels into groups, add a column after the channel title in a .csv file with group names separated by semicolons, or import an .opml file with folders. Missing groups are created.'
-    Import history formats: 'Supported formats: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), LibreTube backup (.json)'
-    Import playlists formats: 'Supported formats: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Supported formats: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import history formats: 'Supported formats: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), LibreTube backup (.json), Invidious (.json), NewPipe backup (.zip)'
+    Import playlists formats: 'Supported formats: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), NewPipe backup (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Supported formats: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), NewPipe backup (.zip), LibreTube backup (.json)'
     Channel playback speeds: Channel playback speeds
     Import channel playback speeds: Import channel playback speeds
     Channel playback speeds file: Channel playback speeds file
@@ -2481,6 +2613,7 @@ Tutorial:
     Title: Settings and profiles
     Description: Your profile menu holds quick settings, downloads, and all other settings. Right-click it to switch profiles.
     Touch Description: Your profile menu holds quick settings, downloads, and all other settings. Tap and hold it to switch profiles.
+    Remote Description: Your profile menu holds quick settings, downloads, and all other settings. Press and hold it to switch profiles.
 About:
   #On About page
   About: About
@@ -2623,6 +2756,7 @@ Channel:
   Notify about new uploads: Notify about new uploads
   Show members-only videos: Show members-only videos
   Show refresh errors: Show refresh errors
+  Track removed videos: Track removed videos
   Upload Notifications On: "You'll be notified about new uploads from {channelName} when your subscriptions refresh"
   Upload Notifications Off: "You won't be notified about new uploads from {channelName}"
   Upload Notifications Disabled In Settings: "Notifications for {channelName} are on, but upload notifications are turned off in your settings"
@@ -2708,6 +2842,9 @@ Video:
   Mark As Fully Watched: Mark As Fully Watched
   AI-generated video summary: "AI-generated video summary"
   Quality and accuracy may vary: "Quality and accuracy may vary"
+  Show AI Summary: Show AI Summary
+  No AI summary: YouTube has no AI summary for this video
+  Failed to load AI summary: Failed to load the AI summary
   Includes paid promotion: Includes paid promotion
   Age Restricted Badge: Age restricted
   Music Video Badge: Music video
@@ -2823,6 +2960,7 @@ Video:
   Failed to load collaborators: Failed to load collaborators
   Open in YouTube: Open in YouTube
   Copy YouTube Link: Copy YouTube Link
+  Save Thumbnail: Save Thumbnail
   Open YouTube Embedded Player: Open YouTube Embedded Player
   Copy YouTube Embedded Player Link: Copy YouTube Embedded Player Link
   Open in Invidious: Open in Invidious
@@ -3238,6 +3376,7 @@ Playlist:
     VideoDurationAscending: Duration (Shortest)
     VideoDurationDescending: Duration (Longest)
     Custom: Custom
+    Default: Default
 
 # On Video Watch Page
 #* Published
@@ -3347,6 +3486,7 @@ Context Menu:
   Other Tabs: Other Tabs
   Copy YouTube Link: Copy YouTube Link
   Copy YouTube Links: Copy YouTube Links
+  Copy Links: Copy Links
   Pin Tab: Pin Tab
   Pin Tabs: Pin Tabs
   Unpin Tab: Unpin Tab
@@ -3431,6 +3571,7 @@ Tab Organizer:
   Close Tab: Close {title}
   No Open Results: No open tabs match this search.
   Recently Closed: Recently Closed
+  Recently Closed Hint: "Touch and hold to see all recently closed tabs"
   Clear: Clear
   No Closed Results: No recently closed tabs match this search.
   Drag Tab: Drag to move to a group
@@ -3548,6 +3689,7 @@ Tooltips:
     Built-in Streams: |
       Automatic plays most videos through YouTube's visionOS client, which starts faster and supports automatic quality. Live streams and videos it can't play use SABR.
       SABR only always uses YouTube's web client, which starts slower and has no automatic quality.
+    Content Language: The language that YouTube translates video titles and descriptions into, if they have a translation, and uses for dates and counts. Only applies to the local API.
     Avoid translation: |
       Disable YouTube's autotranslation of video titles, descriptions and chapters.
       Entire App also shows channel names and descriptions in their original language.
@@ -3609,6 +3751,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: When enabled and playback speed differs from 1x, the player shows playback-rate-adjusted timestamps in parentheses after the normal timestamp display.
     Use YouTube-style Shorts: Displays Shorts in a portrait grid on subscription and channel pages and uses the YouTube-style Shorts player.
     Loop Shorts: When enabled, Shorts restart automatically. When disabled, Shorts stop at the end and show a replay button.
+    Autoplay Next Short: When enabled, the next Short in the feed plays when one ends. The last Short, and a Short with comments or another panel open, follow Loop Shorts instead.
     Enable Video Zoom: Shows the Zoom control in the player's settings menu and enables its keyboard shortcuts and panning controls.
     Double-Tap With Two Fingers to Skip Chapters: Double-tap the right side of the video with two fingers to skip to the next chapter, or the left side to return to the start of the current chapter. In the first 3 seconds of a chapter, the left side goes to the previous chapter instead, so repeating it steps back through the chapters.
     Enable Seek History: Remembers where you jumped from in each video until the app closes. Shows the Seek history list in the player's settings menu and enables its keyboard shortcuts.
@@ -3704,6 +3847,8 @@ Tooltips:
     Twitch Notify When Live: Notifies you when one of your followed Twitch channels starts streaming. OpenTubeX checks every few minutes while it is open, and also while it is closed if it refreshes subscriptions then.
     Refresh Subscriptions While App Is Closed: "Refreshes feeds using your selected settings. On desktop, OpenTubeX stays in the system tray until you quit. Android controls when background refreshes run."
     Notify About New Uploads: "Shows system notifications on this device for channels whose notifications you turned on in their subscription settings. OpenTubeX checks for new content when subscriptions refresh, so choose an auto refresh interval. To be notified while the app is closed, also enable refreshing while the app is closed."
+    Track Removed Videos: "When a video disappears from the latest uploads of a subscribed channel, OpenTubeX checks it twice and lists it under Removed Videos if it was deleted, made private, unlisted, or is no longer available. It can only notice videos that the feeds listed before, and checks the older ones from time to time. You can turn it off for a channel in its subscription settings. Requires the metadata history, which turns on with it. It keeps their titles and thumbnails, and clearing it also clears the removed videos."
+    Check Older Videos: "How often OpenTubeX checks some of the videos that are no longer among the latest uploads of tracked channels, and the total view counts of some channels. When a channel's view count drops, its videos are checked sooner, but only the check of each video decides whether it was removed."
     Refresh These Feeds Together: When you refresh one of the checked feeds, the other checked feeds refresh right after it. Automatic refreshes still follow each feed's own interval.
     Faster Subscription Refresh: Checks each channel's RSS feed first and only loads the videos, Shorts and live streams of channels with new uploads. Automatic refreshes also skip channels loaded in the last 10 minutes. For channels without new uploads, view counts, removed videos and changed titles only update every few hours, and new uploads may appear later when the RSS feed lags behind. Not available with the Invidious API.
     Show Collaborations From Other Channels: Also shows videos that channels you subscribe to made together with another channel that uploaded them. YouTube only lists these on a channel's Home tab, so a video refresh checks at most a few channels, and new ones can take a day or more to appear. Only the latest collaborations shown there are found, some channels don't show any, and their publication dates are approximate. Not available with the Invidious API.
@@ -3733,9 +3878,16 @@ Tooltips:
 # Toast Messages
 Local API Error (Click to copy): Local API Error (Click to copy)
 Invidious API Error (Click to copy): Invidious API Error (Click to copy)
+Invidious:
+  Errors:
+    Not configured: "No Invidious instance is configured. Select one in Settings → Advanced."
+    Unreachable: "Could not reach the Invidious instance ({instance}). It may be down or blocking your connection. Try another instance in Settings → Advanced."
+    Unreachable Web: "Could not reach the Invidious instance ({instance}). It may be down, blocking your connection (such as a VPN), or missing CORS headers. Try another instance in Settings → Advanced."
+    Server error: "The Invidious instance ({instance}) returned an error (HTTP {status})."
 Yattee Server:
   API Error (Click to copy): "Yattee Server Error (Click to copy)"
   Errors:
+    Unreachable: "Could not reach the Yattee server ({instance}). Check the URL and whether the server is running in Settings → Advanced."
     Invalid credentials: "The Yattee server rejected the username or password. Check them in Settings → Advanced."
     Rate limited: "The Yattee server is blocking sign-ins after too many failed attempts. Try again later."
     Streams not relayed: "The Yattee server did not relay the streams of this video. While videos are proxied through the server, OpenTubeX does not connect to YouTube directly."
@@ -3772,6 +3924,10 @@ External link opening has been disabled in Settings → Privacy: External link o
 Screenshot Success: Saved screenshot
 Screenshot Clipboard Success: Saved screenshot to clipboard
 Screenshot Error: Screenshot failed. {error}
+Thumbnail Saved: Saved thumbnail
+Thumbnail Save Failed: Could not save the thumbnail. {error}
+Thumbnail File Not Found: The saved thumbnail could not be found.
+Automatic Thumbnail Save Failed: 'Could not save the thumbnail of "{title}"'
 Screenshot Clipboard Error: Screenshot copy to clipboard failed
 Channel Hidden: '{channel} added to channel filter'
 Channel Unhidden: '{channel} removed from channel filter'
@@ -3935,9 +4091,9 @@ CommandPalette:
     One Tab: Open another tab first
     Active Tab: This is the active tab
     Active Profile: This is the active profile
-    Download Finished: This download is no longer running
     Video: Open a video first
 Downloads:
+  Unsupported yt-dlp Option: 'This yt-dlp option is not allowed: {option}'
   File Name Template Invalid: 'Use a relative path inside the download folder without "..", "~", "$", "%", or a prefix such as "thumbnail:".'
   Add Download: Add download
   Search Completed: Search completed downloads by title or channel
@@ -3967,6 +4123,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Clear failed, canceled, skipped, and missing
   Clear From List: Clear From List
   Show in Folder: Show in Folder
+  Share: Share
+  Open With: Open With…
   Play Download: Play download
   Retry Download: Retry download
   Pause Download: Pause download

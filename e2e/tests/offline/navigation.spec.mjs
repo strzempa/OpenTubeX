@@ -239,6 +239,20 @@ test.describe('compact navigation labels', () => {
     await goTo(page, 'history')
     await page.evaluate(() => window.$store.commit('setHideLabelsSideBar', true))
     await expect(nav.locator('.navLabel:visible')).toHaveCount(0)
+    // Hiding desktop side bar labels must not hide bottom navigation bar labels.
+    await page.evaluate(() => window.$store.commit('setNavigationBarLabels', 'all'))
+    await expect(primary.locator('.navLabel:visible')).toHaveCount(4)
+    await expect(more.locator('.navLabel')).toBeVisible()
+    await page.evaluate(() => window.$store.commit('setNavigationBarLabels', 'active'))
+    await expect(nav.locator('.navLabel:visible')).toHaveCount(1)
+    await expect(nav.locator('.inner > .navOption.router-link-active .navLabel')).toBeVisible()
+    await expect(more.locator('.navLabel')).toBeHidden()
+    await more.click()
+    await page.locator('.moreOptionContainer a[href="#/subscribedchannels"]').click()
+    await expect(nav.locator('.navLabel:visible')).toHaveCount(1)
+    await expect(more.locator('.navLabel')).toBeVisible()
+    await setWindowSize(app, page, { width: 1200, height: 800 })
+    await expect(nav.locator('.navLabel:visible')).toHaveCount(0)
   })
 
   test('updates safe-area, progress and overflow insets when label modes change', { tag: '@scale' }, async ({ app, page }) => {
@@ -253,7 +267,7 @@ test.describe('compact navigation labels', () => {
       document.querySelector('.app').classList.add('capacitorPhoneLayout')
       const content = document.createElement('div')
       content.style.height = '3000px'
-      document.querySelector('.tabContent:not([inert]) > .routerView').append(content)
+      document.querySelector('.tabContent[aria-hidden="false"] > .routerView').append(content)
     })
     await expect(page.locator('.progressBar')).toBeVisible()
     await expect.poll(() => page.evaluate(() => document.scrollingElement.scrollHeight)).toBeGreaterThan(3000)
@@ -275,7 +289,7 @@ test.describe('compact navigation labels', () => {
         await expect.poll(() => page.evaluate(() => document.scrollingElement.scrollHeight)).toBeLessThan(previousHeight)
         await expect.poll(() => page.evaluate(() => Math.abs(window.scrollY - (document.scrollingElement.scrollHeight - document.scrollingElement.clientHeight)))).toBeLessThanOrEqual(1)
       }
-      await expect(page.locator('.tabContent:not([inert]) > .routerView')).toHaveCSS('padding-bottom', `${height + 24 + 10}px`)
+      await expect(page.locator('.tabContent[aria-hidden="false"] > .routerView')).toHaveCSS('padding-bottom', `${height + 24 + 10}px`)
       await expect.poll(() => page.evaluate(() => {
         const nav = document.querySelector('.sideNav').getBoundingClientRect()
         const progress = document.querySelector('.progressBar').getBoundingClientRect()

@@ -148,6 +148,11 @@ public class AppIconTest {
             assertEquals(chosen, AppIconPlugin.current(context));
             evaluate(scenario, "window.iconTestStillRunning = true");
             InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_HOME);
+            long stopDeadline = SystemClock.uptimeMillis() + 5000;
+            while (scenario.getState().isAtLeast(Lifecycle.State.STARTED) && SystemClock.uptimeMillis() < stopDeadline) {
+                Thread.sleep(100);
+            }
+            assertEquals("Home stops the app before relaunching it", Lifecycle.State.CREATED, scenario.getState());
             context.startActivity(context.getPackageManager().getLaunchIntentForPackage(context.getPackageName()));
             long resumeDeadline = SystemClock.uptimeMillis() + 5000;
             while (scenario.getState() != Lifecycle.State.RESUMED && SystemClock.uptimeMillis() < resumeDeadline) {
@@ -273,6 +278,11 @@ public class AppIconTest {
                     .setPackage(context.getPackageName());
                 assertEquals(1, manager.queryIntentActivities(launcher, 0).size());
                 assertEquals(alias.name, manager.getLaunchIntentForPackage(context.getPackageName()).getComponent().getClassName());
+                // Android TV and Google TV list the app once, with the selected preset.
+                Intent tvLauncher = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
+                    .setPackage(context.getPackageName());
+                assertEquals(1, manager.queryIntentActivities(tvLauncher, 0).size());
+                assertEquals(alias.name, manager.getLeanbackLaunchIntentForPackage(context.getPackageName()).getComponent().getClassName());
                 assertNotEquals(PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                     manager.getComponentEnabledSetting(new ComponentName(context, MainActivity.class)));
                 Intent link = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/watch?v=test"))

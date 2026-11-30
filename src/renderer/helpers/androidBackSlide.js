@@ -1,5 +1,7 @@
 import { applyAnimationSpeed } from './animationSpeed'
+import { getFixedBackgroundContainment } from './fixedBackground'
 import { isReducedMotionEnabled } from './reducedMotion'
+import { holdWindowedLists } from './windowedList'
 
 /** How far toward the swipe edge the view behind starts, as a share of the width. */
 const PARALLAX = 0.25
@@ -46,7 +48,7 @@ export function getAndroidBackSlide(edge, width) {
  * @typedef {{
  *   target: AndroidBackSlideTarget, drag: number, slide: ReturnType<typeof getAndroidBackSlide>,
  *   layers: SlideLayer[], styles: { element: HTMLElement, name: string, value: string, priority: string }[],
- *   revealed: boolean
+ *   revealed: boolean, releaseWindowedLists: () => void
  * }} SlideState
  */
 
@@ -70,6 +72,7 @@ export function createAndroidBackSlidePreview({ getTarget, back, isAvailable }) 
     const current = state
     if (!current) return
     state = null
+    current.releaseWindowedLists()
     current.layers.forEach(layer => layer.animation.cancel())
     // Later styles can override earlier ones on the same element, so undo them in reverse.
     for (const { element, name, value, priority } of current.styles.toReversed()) {
@@ -132,15 +135,20 @@ export function createAndroidBackSlidePreview({ getTarget, back, isAvailable }) 
       // Without this hint, Chromium paints the view again on every move.
       // Changing the hint repaints the view, so keep one that it already has.
       if (!getComputedStyle(element).willChange.split(',').some(hint => hint.trim() === 'transform')) {
+        // The hint would also move the view's card fields, see
+        // getFixedBackgroundContainment. Measure them before it changes styles.
+        const fields = getFixedBackgroundContainment(element)
         setStyle(element, 'will-change', 'transform')
+        for (const field of fields) setStyle(field.element, field.name, field.value)
       }
       if (!target.covered) setStyle(element, 'box-shadow', slide.shadow)
       for (const [name, value] of Object.entries(target.styles ?? {})) setStyle(element, name, value)
       // A view moved aside must not widen its area.
       if (area) setStyle(area, 'overflow-x', 'clip')
 
+      // Rows that the sliding views move out of the viewport keep their content.
       /** @type {SlideState} */
-      const current = { target, drag: 0, slide, layers: [], styles, revealed: false }
+      const current = { target, drag: 0, slide, layers: [], styles, revealed: false, releaseWindowedLists: holdWindowedLists() }
       state = current
       addLayer(current, element, slide.current)
       target.reveal?.(true).then(rendered => {

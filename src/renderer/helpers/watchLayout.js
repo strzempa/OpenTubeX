@@ -1,6 +1,8 @@
 import { nextTick } from 'vue'
 import { applyAnimationSpeed } from './animationSpeed'
+import { getFixedBackgroundInset } from './fixedBackground'
 import { isReducedMotionEnabled } from './reducedMotion'
+import { isRendered } from './rendered'
 
 // Shared by the watch and external media pages, which use the same layout
 // (scss-partials/_watch-layout.scss).
@@ -90,21 +92,9 @@ export function createWatchLayoutAnimator() {
    * that box, so this runs again on scroll.
    */
   function placeFixedBackgrounds() {
-    const { clientWidth: viewportWidth, clientHeight: viewportHeight } = document.documentElement
     // Read every area before writing, so one area's write doesn't force a
     // layout for the next area's read.
-    const insets = [...insetElements].map(element => {
-      const rect = element.getBoundingClientRect()
-      const { m41: translateX, m42: translateY } = new DOMMatrixReadOnly(getComputedStyle(element).transform)
-      const left = rect.left - translateX + element.clientLeft
-      const top = rect.top - translateY + element.clientTop
-      return [element, [
-        -top,
-        left + element.clientWidth - viewportWidth,
-        top + element.clientHeight - viewportHeight,
-        -left
-      ].map(value => `${value}px`).join(' ')]
-    })
+    const insets = [...insetElements].map(element => [element, getFixedBackgroundInset(element)])
     insets.forEach(([element, inset]) => element.style.setProperty('--fixed-background-inset', inset))
   }
 
@@ -139,7 +129,9 @@ export function createWatchLayoutAnimator() {
    */
   async function animate(layout, applyChange) {
     const elements = ANIMATED_AREAS.flatMap(selector => layout?.querySelector(selector) ?? [])
-    const reducedMotion = isReducedMotionEnabled()
+    // A background tab keeps its layout without rendering it, so measuring
+    // it would lay out the hidden tab for animations nobody sees.
+    const reducedMotion = isReducedMotionEnabled() || (layout != null && !isRendered(layout))
     // Measure before cancelling, so an interrupted animation continues from
     // where the areas are drawn instead of jumping to their final positions.
     const previousRects = reducedMotion ? [] : elements.map(element => element.getBoundingClientRect())
@@ -309,12 +301,21 @@ export function createWatchLayoutAnimator() {
 
     // Every transform here applies around its element's top left corner. A
     // child's offset from its anchoring edge keeps it there.
-    // Text in one half of the card stays at that half's edge, like a like
-    // count at the end. Text across the middle, like a comment, stays at
-    // the inline start.
+    // Items in a centered row stay centered in it together. Otherwise, text in
+    // one half of the card stays at that half's edge, like a like count at the
+    // end, and text across the middle, like a comment, stays at the inline
+    // start.
     const middle = (to.left + to.right) / 2
-    const children = counterScaledContent(card).map(child => {
+    const children = counterScaledContent(card).map(({ child, centeredIn, centerY }) => {
       const rect = child.getBoundingClientRect()
+      if (centeredIn) {
+        const container = centeredIn.getBoundingClientRect()
+        return {
+          child,
+          x: rect.left - (container.left + container.right) / 2,
+          y: rect.top - (centerY ? (container.top + container.bottom) / 2 : to.top),
+        }
+      }
       const content = textExtent(child) ?? rect
       const atRight = content.left >= middle || (content.right > middle && rtl)
       return { child, x: rect.left - (atRight ? to.right : to.left), y: rect.top - to.top }
@@ -382,16 +383,28 @@ export function createWatchLayoutAnimator() {
    * stay whole, so a group of buttons can't come apart.
    * @param {HTMLElement} element
    * @param {number} [depth]
-   * @returns {HTMLElement[]}
+   * @param {HTMLElement | null} [centeredIn]
+   * @param {boolean} [centerY]
+   * @returns {{ child: HTMLElement, centeredIn: HTMLElement | null, centerY: boolean }[]}
    */
-  function counterScaledContent(element, depth = 0) {
+  function counterScaledContent(element, depth = 0, centeredIn = null, centerY = false) {
     return [...element.children].flatMap(child => {
       if (!(child instanceof HTMLElement) || child.classList.contains('fixedBackgroundLayer')) { return [] }
       const style = getComputedStyle(child)
       const flex = style.display === 'flex' && child.children.length > 1
       const split = (flex || (style.display === 'grid' && child.children.length > 1)) && depth === 0
       const stack = flex && style.flexDirection.startsWith('column') && depth < COUNTER_SCALE_DEPTH
-      return split || stack ? counterScaledContent(child, depth + 1) : [child]
+      if (!split && !stack) { return [{ child, centeredIn, centerY }] }
+      const column = flex && style.flexDirection.startsWith('column')
+      const horizontal = column ? style.alignItems : style.justifyContent
+      const vertical = column ? style.justifyContent : style.alignItems
+      const centersChildren = !centeredIn && horizontal.split(' ').includes('center')
+      return counterScaledContent(
+        child,
+        depth + 1,
+        centersChildren ? child : centeredIn,
+        centersChildren ? vertical.split(' ').includes('center') : centerY,
+      )
     })
   }
 

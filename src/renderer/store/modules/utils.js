@@ -7,7 +7,7 @@ import { CUSTOM_THEMES_SYNC_KEY } from '../../../customTheme.js'
 import { trackSettingWrite } from './settings'
 import {
   CHANNEL_HANDLE_REGEX,
-  createWebURL,
+  createStaticDataURL,
   getVideoParamsFromUrl,
   replaceFilenameForbiddenChars,
   searchFiltersMatch,
@@ -17,6 +17,7 @@ import {
   loadLegacyVideoAvatarCache,
 } from '../../helpers/channelThumbnailStorage'
 import { getSettingsWindowIconButton, morphUtilityWindow } from '../../helpers/utilityWindowMorph'
+import { startsOnTelevision } from '../../helpers/television'
 import { getSearchFilterTabId } from '../../../search-history'
 import { isYouTubeHostname } from '../../../youTubeHostname.js'
 import {
@@ -118,6 +119,8 @@ const EMPTY_TRENDING_CACHE = Object.freeze({ gaming: null, music: null, sports: 
 const state = {
   isSideNavOpen: false,
   outlinesHidden: true,
+  // Android TV and Google TV, whose remotes move focus with the arrow keys.
+  television: startsOnTelevision,
   sessionSearchHistory: [],
   popularCache: null,
   trendingCache: {
@@ -189,6 +192,10 @@ const getters = {
 
   getOutlinesHidden(state) {
     return state.outlinesHidden
+  },
+
+  getTelevision(state) {
+    return state.television
   },
 
   getSessionSearchHistory(state) {
@@ -571,7 +578,7 @@ const actions = {
   async getRegionData ({ commit }, locale) {
     const localePathExists = process.env.GEOLOCATION_NAMES.includes(locale)
 
-    const url = createWebURL(`/static/geolocations/${localePathExists ? locale : 'en-US'}.json`)
+    const url = createStaticDataURL(`/static/geolocations/${localePathExists ? locale : 'en-US'}.json`)
 
     const countries = await (await fetch(url)).json()
 
@@ -882,7 +889,7 @@ const actions = {
   },
 
   async getExternalPlayerCmdArgumentsData ({ commit }) {
-    const url = createWebURL('/static/external-player-map.json')
+    const url = createStaticDataURL('/static/external-player-map.json')
     const externalPlayerMap = await (await fetch(url)).json()
     // Sort external players alphabetically & case-insensitive, keep default entry at the top
     const playerNone = externalPlayerMap.shift()
@@ -926,6 +933,10 @@ const mutations = {
 
   setOutlinesHidden(state, value) {
     state.outlinesHidden = value
+  },
+
+  setTelevision(state, value) {
+    state.television = value
   },
 
   addProgressOperation (state, operation) {

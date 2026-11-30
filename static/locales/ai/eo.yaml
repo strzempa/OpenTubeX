@@ -138,8 +138,34 @@ Stats:
   Week by week: Semajnon post semajno
   Last 14 days: Lastaj 14 tagoj
   Last 8 weeks: Lastaj 8 semajnoj
-  Daily chart aria: Ĉiutaga spekttempo dum la lastaj 14 tagoj
   Weekly chart aria: Ĉiusemajna spekttempo dum la lastaj 8 semajnoj
+  Period: Periodo
+  Last 7 days: Lastaj 7 tagoj
+  Last 30 days: Lastaj 30 tagoj
+  Last 90 days: Lastaj 90 tagoj
+  Last 12 months: Lastaj 12 monatoj
+  All time: Tuta tempo
+  Month by month: Monaton post monato
+  Week of: 'Semajno de {date}'
+  Period chart aria: 'Diagramo de spekttempo: {period}'
+  Unknown channel: Nekonata kanalo
+  Breakdown: Kanaloj kaj grupoj
+  In total: '{duration} entute'
+  Channels: Kanaloj
+  Groups: Grupoj
+  Sort by: Ordigi laŭ
+  Watch time: Spekttempo
+  Videos: Videaĵoj
+  Completion rate: Kompletiga procento
+  Video count: '{count} videaĵo | {count} videaĵoj'
+  Channel count: '{count} kanalo | {count} kanaloj'
+  Completed share: '{percent} finspektitaj'
+  Average per video: '{duration} po videaĵo'
+  No channel data: Ankoraŭ neniu spekttempo kun konata kanalo en ĉi tiu periodo. Kanaloj estas registrataj por videaĵoj, kiujn vi spektos de nun.
+  Show all: 'Montri ĉiujn ({count})'
+  Show fewer: Montri malpli
+  Group totals overlap: Kanaloj povas aparteni al pluraj grupoj, do la sumoj de grupoj povas superi la tutan spekttempon.
+  Unattributed time: 'Sen konata kanalo: {duration}, ekzemple tempo spektita antaŭ ol kanaloj estis registrataj.'
   No data: La spekttempo aperos ĉi tie dum vi spektas videaĵojn.
   Estimate note: La spekttempo de antaŭ ĉi tiu ĝisdatigo estas taksita laŭ via konservita spektoprogreso.
   Adjust imported watch time: Alĝustigi enportitan spekttempon
@@ -178,6 +204,11 @@ Home Page:
   Familiar: Konata
   Balanced: Ekvilibra
   Explore: Esplori
+  Hide saved videos: Kaŝi konservitajn videojn
+  Hide saved off: Malŝaltita
+  Hide saved favorites and Watch Later: Plej ŝatataj kaj Spekti poste
+  Hide saved all playlists: Ĉiuj ludlistoj
+  Hide saved videos description: Konservitaj videoj ankoraŭ influas viajn rekomendojn.
   Related to: Rilata al {title}
   More from: Pli de {channel}
   Matches interest: Kongruas kun via intereso pri {topic}
@@ -295,11 +326,11 @@ Subscriptions:
     Platform: Platformo
     All Platforms: Ĉiuj platformoj
     Followed Channels: Sekvataj kanaloj en aliaj platformoj
-    Description: Sekvu kanalojn en Twitch, SoundCloud, PeerTube, Rumble, Odysee kaj media.ccc.de por vidi iliajn alŝutaĵojn en la langeto Platformoj de viaj abonoj. Trovu kanalojn per la serĉo, aŭ aldonu ilin per la adreso de ilia paĝo. Iliaj aŭdvidaĵoj ludiĝas per yt-dlp.
+    Description: Sekvu kanalojn en Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion kaj media.ccc.de por vidi iliajn alŝutaĵojn en la langeto Platformoj de viaj abonoj. Trovu kanalojn per la serĉo, aŭ aldonu ilin per la adreso de ilia paĝo. Iliaj aŭdvidaĵoj ludiĝas per yt-dlp.
     Platform Description: Sekvu kanalojn en {platform} por vidi iliajn alŝutaĵojn en la langeto Platformoj de viaj abonoj. Trovu kanalojn per la serĉo, aŭ aldonu ilin per la adreso de ilia paĝo. Iliaj aŭdvidaĵoj ludiĝas per yt-dlp.
     Add Channel: Aldoni kanalon
     Search Or Paste Channel: Serĉu aŭ algluu adreson de kanalo
-    Invalid Channel: Enigu la adreson de kanala paĝo en Twitch, SoundCloud, PeerTube, Rumble, Odysee aŭ media.ccc.de.
+    Invalid Channel: Enigu la adreson de kanala paĝo en Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion aŭ media.ccc.de.
     Channel Not Found: Ne estas kanalo ĉe ĉi tiu adreso.
     Channel Already Followed: Vi jam sekvas ĉi tiun kanalon.
     Channel Could Not Be Loaded: Ne eblis ŝargi la kanalon.
@@ -329,6 +360,9 @@ Subscription Groups:
   Delete Failed: Ne eblis forigi la grupon.
   Group Icon: Grupa piktogramo
   No Icon: Neniu piktogramo
+  Show Channels in All: Montri kanalojn en Ĉiuj
+  Show Channels in All Description: Kiam malŝaltita, kanaloj nur en ĉi tiu grupo estas kaŝitaj de la abona fluo Ĉiuj.
+  All Hidden From All: Ĉiuj kanaloj en la nuna profilo estas kaŝitaj de la fluo Ĉiuj.
 Trending:
   Music: Muziko
   Load Error: Ne eblis ŝargi tendencojn.
@@ -350,7 +384,7 @@ User Playlists:
   Removal threshold: "Sojlo de forigo"
   Removal threshold Tooltip: "Videoj estas forigitaj post atingo de la elektita procento kaj kiam restas ne pli ol 2 minutoj. Je 0%, ili estas forigitaj kiam la ludado komenciĝas. Je 100%, ili estas forigitaj kiam la ludado finiĝas."
   Repair Playlists: Ripari ludlistojn
-  Repair Description: Restarigi mankantajn detalojn de videaĵoj post enporto de ZIP-dosiero de YouTube Takeout. La ordo de la ludlisto restas senŝanĝa.
+  Repair Description: Restarigi mankantajn detalojn de videaĵoj post enporto de ludlistoj. La ordo de la ludlisto restas senŝanĝa.
   Add Missing Videos: Aldoni mankantajn videaĵojn el la fonta ludlisto
   Source Playlist: Fonta ludlisto
   Load More Playlists: Ŝargi pli da ludlistoj
@@ -523,6 +557,7 @@ Settings:
     All Settings: Ĉiuj agordoj
     Profile Selector Hint: Vi ankaŭ povas dekstre alklaki la profilan piktogramon por ŝanĝi profilon
     Profile Selector Touch Hint: Vi ankaŭ povas longe tuŝi la profilan piktogramon por ŝanĝi profilon
+    Profile Selector Remote Hint: Vi ankaŭ povas premi kaj teni la profilan piktogramon por ŝanĝi profilon
   Categories:
     General Description: Lingvo, startigo, langetoj kaj tradukado
     Appearance: Aspekto
@@ -531,7 +566,7 @@ Settings:
     Layout: Aranĝo
     Playback Description: Defaŭltaj agordoj de la ludilo, apudskribo kaj agordoj por ĉiu kanalo
     Subscriptions Description: Aktualigo de fluoj, sciigoj pri novaj videaĵoj kaj RSS-fluoj
-    Downloads Description: Elŝuta dosierujo, ŝablonoj kaj aŭtomataj elŝutoj
+    Downloads Description: Elŝuta dosierujo, ŝablonoj, aŭtomataj elŝutoj kaj bildetoj
     Focus: Fokuso
     Focus Description: Kaŝita enhavo, spektolimoj, memorigiloj kaj gepatra kontrolo
     Add-ons: Aldonaĵoj
@@ -719,6 +754,14 @@ Settings:
       Tooltip: Ŝargi komentojn kiam la paĝo malfermiĝas kaj ŝargi pliajn dum vi rulumas.
     Haptic Feedback: Haptika reago
     Ignore System Haptics Setting: Ignori la sisteman agordon pri haptiko
+    Sections:
+      Startup and Tabs: Startigo kaj langetoj
+      Language and Region: Lingvo kaj regiono
+      System: Sistemo
+      Browsing: Foliumado
+    Content Language:
+      Content Language: Lingvo de enhavo
+      App Language: Lingvo de la aplikaĵo
   Context Menu Search Settings:
     Context Menu Search Settings: Serĉo per kunteksta menuo
     Description: Elektu, kiuj serĉiloj aperas kiam vi dekstre alklakas elektitan tekston. Serĉoj malfermiĝas en via defaŭlta retumilo.
@@ -1040,6 +1083,7 @@ Settings:
     Show Playback Rate Adjusted Timestamp: Montri tempindikon alĝustigitan laŭ ludrapido
     Use YouTube-style Shorts: Uzi videaĵetojn laŭ stilo de YouTube
     Loop Shorts: Ripeti videaĵetojn
+    Autoplay Next Short: Aŭtomate ludi la sekvan videaĵeton
     Upcoming Videos to Preload: Venontaj videaĵoj antaŭŝargotaj
     Concurrent Preloads: Samtempaj antaŭŝargoj
     Remember Volume: Memori laŭtecon
@@ -1197,6 +1241,8 @@ Settings:
     Automatic Downloads No Channels: Abonu kanalon antaŭ ol agordi aŭtomatajn elŝutojn.
     No Matching Automatic Download Channels: Neniu kanalo kongruas kun via serĉo.
     Automatic Downloads Livestreams: Tujelsendoj
+    Automatic Downloads Save Thumbnails: Konservi bildetojn
+    No Media Download: Ne elŝuti aŭdvidaĵojn
     Automatic Downloads Require Charging: Nur dum ŝargado
     Automatic Download Conditions:
       Download Automatically Only: Aŭtomate elŝuti nur
@@ -1210,6 +1256,18 @@ Settings:
     Title Includes: Titolo enhavas
     Title Excludes: Titolo ne enhavas
     Title Filter Hint: Apartigu plurajn titolajn terminojn per komoj. Videaĵo devas kongrui kun almenaŭ unu inkluzivita termino kaj kun neniu ekskluzivita termino.
+  Thumbnail Saving:
+    Thumbnail Saving: Bildetoj
+    Enable: Ebligi konservadon de bildetoj
+    Folder: Dosierujo de bildetoj
+    Folder Placeholder: Demandas je la unua konservo
+    Ask Where To Save Description: Ĉi tiu aparato demandas, kie konservi ĉiun bildeton.
+    File Name Label: Dosiernoma ŝablono
+    File Name Tooltip: La jenaj variabloj uzeblas. %c Nomo de kanalo. %v Titolo de videaĵo. %i Identigilo de videaĵo. %Y Jaro (4 ciferoj). %M Monato (2 ciferoj). %D Tago (2 ciferoj). %H Horo (2 ciferoj). %N Minuto (2 ciferoj). %S Sekundo (2 ciferoj). La dato estas kiam la videaĵo estis publikigita, aŭ kiam la bildeto estis konservita, se tio estas nekonata.
+    Automatic Saving Description: Por aŭtomate konservi la bildetojn de novaj alŝutoj, ŝaltu Konservi bildetojn por iliaj kanaloj en Administri aŭtomatajn elŝutojn. Aŭtomata konservado bezonas dosierujon de bildetoj.
+    Example:
+      Title: Titolo de videaĵo
+      Channel: Nomo de kanalo
   External Software Settings:
     Create YouTube session: Krei YouTube-seancon
     YouTube session hint: Ensalutu se necese, poste konservu. Elektu en la agordoj ĉu uzi ĉi tiun seancon por elŝutoj, ludado aŭ subtekstoj.
@@ -1363,6 +1421,7 @@ Settings:
     History Data: Konservitaj historioj
     Video Metadata Description: Konservas pasintajn titolojn, bildetojn kaj priskribojn por subtenataj videaĵoj. Malnovaj revizioj ne povas esti rekreitaj post forigo.
     Video Metadata Effect: Konservitaj revizioj de metadatumoj estos definitive forigitaj. Aktualaj detaloj de videaĵoj ankoraŭ povas esti revenigitaj.
+    Removed Videos Effect: "Forigitaj videoj trovitaj en viaj abonoj ankaŭ estos forigitaj, inkluzive de tiuj, kiujn vi konservis."
     Watch History: Spekthistorio kaj statistikoj
     Watch History Description: La spekthistorio registras spektitajn videaĵojn kaj progreson. Spektaj statistikoj konservas ĉiutagajn spektajn sumojn. La konservado-limo validas nur por la spekthistorio.
     Clear Watch Statistics: Viŝi spektajn statistikojn
@@ -1411,6 +1470,11 @@ Settings:
       Enable Twitch Page: Ŝalti la Twitch-paĝon
       Notify When Live: Sciigi kiam sekvataj Twitch-kanaloj komencas rektan elsendon
       Auto Refresh Interval: Intervalo de aŭtomata aktualigo de aliaj platformoj
+    Track Removed Videos: Spuri forigitajn videaĵojn
+    Notify About Removed Videos: Sciigi pri forigitaj videaĵoj
+    Keep Removed Videos For: Konservi forigitajn videaĵojn dum
+    Show Removed Videos: Montri forigitajn videaĵojn
+    Check Older Videos: Kontroli pli malnovajn videaĵojn
   Distraction Free Settings:
     Hide Watched in Search and Recommendations: "Kaŝi spektitajn videaĵojn en serĉo kaj rekomendoj"
     Hide Full Screen Video Title: Kaŝi titolon de videaĵo en plena fenestro / plena ekrano
@@ -1445,6 +1509,10 @@ Settings:
       Silence Upload Notifications at Bedtime: Silentigi sciigojn pri alŝutoj dum dormotempo
       Stop Autoplay at Bedtime and After the Daily Limit: Haltigi aŭtomatan ludadon dum dormotempo kaj post la ĉiutaga limo
     AI Video Summaries: AI-resumoj de videaĵoj
+    Video Card AI Summaries:
+      Video Card AI Summaries: "AI-resumoj sur videaĵaj kartoj"
+      Context Menu: "Kunteksta menuo"
+      Hover: "Dum ŝvebo"
     Hide: Kaŝi
     Collapsed: Falditaj
     Expanded: Malfalditaj
@@ -1462,6 +1530,8 @@ Settings:
     Sections:
       Digital Wellbeing: Cifereca bonfarto
       Visible While Paused: Videbla dum paŭzo en plena fenestro / plena ekrano
+      Subscriptions and Channels: Abonoj kaj kanaloj
+      Blocked Content: Blokita enhavo
     Hide Channel Avatars: Kaŝi kanalajn avatarojn
     Shorten View Counts: Mallongigi nombrojn de rigardoj, komentoj kaj ŝatoj de komentoj
     Hide Live Chat Replay: Kaŝi reludon de tujelsenda babilejo
@@ -1474,9 +1544,43 @@ Settings:
     Show Video Title: Montri titolon de videaĵo
     Show Bottom Right Actions Dock: Montri agobreton malsupre dekstre
     Paused Interface Hide Delay: Prokrasto de kaŝo de la interfaco dum paŭzo
+    Rows:
+      Video Lists: Videaĵlistoj
+      Video Lists Description: Fluoj, serĉrezultoj, kanalopaĝoj kaj Sekve
+      App Interface: Interfaco de la aplikaĵo
+      Engagement: Interagado
+      Comments and Chat: Komentoj kaj babilejo
+      Recommendations: Rekomendoj
+      Player Extras: Ludilaj aldonaĵoj
+    Chips:
+      Channel Avatars: Kanalaj avataroj
+      Subscriber Counts: Nombroj de abonantoj
+      Live Streams: Tujelsendoj
+      Upcoming Premieres: Venontaj premieroj
+      Playlist Stats: Statistikoj de ludlisto
+      Recommendation Details: Kialoj de rekomendoj
+      Sharing Actions: Kunhavigaj agoj
+      Watched in Subscriptions: Spektitaj videaĵoj en abonoj
+      Watched in Search and Recommendations: Spektitaj videaĵoj en serĉo kaj rekomendoj
+      Startup Splash: Starta ekrano
+      Header Sync Indicator: Sinkroniga indikilo en la kapo
+      Featured Channels: Rekomenditaj kanaloj
+      Likes and Dislikes: Ŝatoj kaj malŝatoj
+      Comment Likes: Ŝatoj de komentoj
+      Popularity Graph: Populareca grafikaĵo
+      Repeat Stats: Ripetaj statistikoj
+      Profile Pictures in Comments: Avataroj en komentoj
+      Live Chat: Tujelsenda babilejo
+      Live Chat Replay: Reludo de tujelsenda babilejo
+      End-Screen Recommendations: Finekranaj rekomendoj
+      End-Screen Annotations: Finekranaj komentaroj
+      Paid Promotion Badge: Insigno de pagita reklamo
+      A-B Repeat: A-B-ripeto
+      Full Screen Video Title: Titolo de videaĵo en plena fenestro kaj plena ekrano
   Data Settings:
     Backup separate profile data: "Ĉi tiu savkopio enhavas ankaŭ la datumojn de {count} aparta profilo, kiuj restariĝos en tiu profilo. | Ĉi tiu savkopio enhavas ankaŭ la datumojn de {count} apartaj profiloj, kiuj restariĝos en tiuj profiloj."
     Subscription cache file: "Ĉi tiu dosiero nur kaŝmemoras la videojn de viaj abonoj, ne la kanalojn. Elektu anstataŭe profiles.db aŭ eksporton de abonoj."
+    Not a NewPipe backup: "Ĉi tiu ZIP-dosiero ne estas savkopio de NewPipe."
     Settings could not be imported: "Ne eblis importi la agordojn"
     Some settings could not be imported: "Ne eblis importi ĉiujn agordojn ({failed} el {total} malsukcesis)"
     Scheduled backups: Planitaj savkopioj
@@ -1522,10 +1626,10 @@ Settings:
     Profile Directory: Profila dosierujo
     Open Profile Directory: Malfermi profilan dosierujon
     Invalid JSON row, skipping item: Nevalida JSON en vico {row}, elemento estos saltita
-    Import subscriptions formats: 'Subtenataj formoj: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), savkopio de LibreTube aŭ elporto de FreeTube (.json)'
-    Import history formats: 'Subtenataj formoj: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), savkopio de LibreTube (.json)'
-    Import playlists formats: 'Subtenataj formoj: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv)'
-    Import search history formats: 'Subtenataj formoj: OpenTubeX / FreeTube (.db), YouTube Takeout (.json)'
+    Import subscriptions formats: 'Subtenataj formoj: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), savkopio de NewPipe (.zip), savkopio de LibreTube aŭ elporto de FreeTube (.json)'
+    Import history formats: 'Subtenataj formoj: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), savkopio de LibreTube (.json), Invidious (.json), savkopio de NewPipe (.zip)'
+    Import playlists formats: 'Subtenataj formoj: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv), Invidious (.json), savkopio de NewPipe (.zip), LibreTube (.json), Piped (.json)'
+    Import search history formats: 'Subtenataj formoj: OpenTubeX / FreeTube (.db), YouTube Takeout (.json), savkopio de NewPipe (.zip), savkopio de LibreTube (.json)'
     Channel playback speeds: Kanalaj ludrapidoj
     Import channel playback speeds: Enporti kanalajn ludrapidojn
     Channel playback speeds file: Dosiero de kanalaj ludrapidoj
@@ -1811,6 +1915,7 @@ Tutorial:
     Title: Agordoj kaj profiloj
     Description: Via profila menuo enhavas rapidajn agordojn, elŝutojn kaj ĉiujn aliajn agordojn. Dekstre alklaku ĝin por ŝanĝi profilon.
     Touch Description: Via profila menuo enhavas rapidajn agordojn, elŝutojn kaj ĉiujn aliajn agordojn. Tuŝu kaj tenu ĝin por ŝanĝi profilon.
+    Remote Description: Via profila menuo enhavas rapidajn agordojn, elŝutojn kaj ĉiujn aliajn agordojn. Premu kaj tenu ĝin por ŝanĝi profilon.
 About:
   Project: Projekto
   Community: Komunumo
@@ -1893,11 +1998,15 @@ Channel:
     Correct: "Ĝuste"
     Incorrect: "Malĝuste"
   Show refresh errors: "Montri erarojn de aktualigo"
+  Track removed videos: Spuri forigitajn videaĵojn
 Video:
   Play in Background: "Ludi fone"
   Mark As Fully Watched: Marki kiel tute spektita
   AI-generated video summary: Resumo de videaĵo generita de AI
   Quality and accuracy may vary: Kvalito kaj precizeco povas varii
+  Show AI Summary: "Montri AI-resumon"
+  No AI summary: "YouTube ne havas AI-resumon por ĉi tiu videaĵo"
+  Failed to load AI summary: "Malsukcesis ŝargi la AI-resumon"
   Includes paid promotion: Enhavas pagitan reklamon
   Age Restricted Badge: Aĝolimigita
   Music Video Badge: Muzikvideaĵo
@@ -2270,6 +2379,7 @@ Video:
     Confirm Arguments Warning: "Kelkaj argumentoj povas lanĉi programojn aŭ anstataŭigi dosierojn. Daŭrigu nur se vi mem aldonis ilin."
     Run: "Lanĉi"
     LaunchCanceledTemplate: "{externalPlayer} ne estis malfermita"
+  Save Thumbnail: Konservi bildeton
 Playlist:
   Close Playlist: Fermi ludliston
   Add Playlist to Queue: Aldoni ludliston al la vico
@@ -2283,6 +2393,8 @@ Playlist:
   Playlist Preload Complete: 'Antaŭŝargitaj videaĵoj: {count}.'
   Playlist Preload Partial: Antaŭŝargis {preloaded} el {requested} videaĵoj. {failed} ne povis esti antaŭŝargitaj.
   Playlist Preload Pagination Failed: La tuta ludlisto ne povis esti ŝargita, do la antaŭŝargado estis nuligita.
+  Sort By:
+    Default: Defaŭlta
 Change Format:
   yt-dlp Error Template: 'yt-dlp ne povis provizi la fluojn: {error}'
   Local Video File: Loka videodosiero
@@ -2382,6 +2494,7 @@ Context Menu:
   Selection Too Long: La elekto estas tro longa por serĉi (> {count} signoj)
   Background Tab: Fona langeto
   Open in an Incognito Tab: Malfermi en inkognita langeto
+  Copy Links: "Kopii ligilojn"
 Tab Organizer:
   Tab History: Langeta historio
   Current Page: Aktuala paĝo
@@ -2438,6 +2551,7 @@ Tab Organizer:
   Close Tab: Fermi {title}
   No Open Results: Neniu malfermita langeto kongruas kun ĉi tiu serĉo.
   Recently Closed: Lastatempe fermitaj
+  Recently Closed Hint: "Tuŝu kaj tenu por vidi ĉiujn lastatempe fermitajn langetojn"
   Clear: Viŝi
   No Closed Results: Neniu lastatempe fermita langeto kongruas kun ĉi tiu serĉo.
   Drag Tab: Trenu por movi al grupo
@@ -2541,6 +2655,7 @@ Tooltips:
     Remember Tab Navigation History: La reena kaj antaŭena navigada historio de ĉiu langeto estas konservata kaj restarigata kiam OpenTubeX restartas.
     Notifications: Elektu kiel OpenTubeX sciigas vin pri rektaj elsendoj, novaj alŝutoj kaj aŭtomataj elŝutoj. Kun Sistemo kaj en la aplikaĵo, sciigoj aperas en OpenTubeX dum vi uzas ĝin kaj alie kiel sistemaj sciigoj, kaj la sonorilo konservas ilin. Malŝaltitaj ankaŭ kaŝas la sciigajn agordojn.
     Ignore System Haptics Setting: Vibri ĉe longaj premoj kaj gestoj, eĉ kiam tuŝa reago estas malŝaltita en la agordoj de Android.
+    Content Language: La lingvo, en kiun YouTube tradukas titolojn kaj priskribojn de videoj, se ili havas tradukon, kaj kiun ĝi uzas por datoj kaj nombroj. Validas nur por la loka API.
   Proxy Settings:
     IP Block Recovery Script Path: Vojo al skriptodosiero rulota kiam IP-bloko estas detektita. OpenTubeX atendas ĝis ĝi finiĝas, poste reŝargas la videaĵon. Se retropaŝo estas ŝaltita, ĝi ruliĝas nur kiam ankaŭ la retropaŝo malsukcesas.
   Player Settings:
@@ -2552,6 +2667,7 @@ Tooltips:
     Show Playback Rate Adjusted Timestamp: Kiam ŝaltita kaj la ludrapido malsamas ol 1x, la ludilo montras tempindikojn alĝustigitajn laŭ ludrapido inter krampoj post la normala tempindiko.
     Use YouTube-style Shorts: Montras videaĵetojn en vertikala krado sur abonaj kaj kanalaj paĝoj kaj uzas ludilon de videaĵetoj laŭ stilo de YouTube.
     Loop Shorts: Kiam ŝaltita, videaĵetoj rekomenciĝas aŭtomate. Kiam malŝaltita, videaĵetoj haltas ĉe la fino kaj montras butonon por reludi.
+    Autoplay Next Short: Kiam ŝaltita, la sekva videaĵeto en la fluo ludiĝas kiam unu finiĝas. La lasta videaĵeto, kaj videaĵeto kun malfermitaj komentoj aŭ alia panelo, anstataŭe sekvas Ripeti videaĵetojn.
     Enable Video Zoom: Montras la zoman regilon en la agorda menuo de la ludilo kaj ŝaltas ĝiajn fulmoklavojn kaj panoramajn regilojn.
     Enable Seek History: Memoras de kie vi saltis en ĉiu videaĵo ĝis la aplikaĵo fermiĝas. Montras la liston de historio de saltoj en la agorda menuo de la ludilo kaj ŝaltas ĝiajn fulmoklavojn.
     Pause on Stream Recovery: Kiam la videofluo malsukcesas kaj la ludilo reŝargas ĝin aŭ ŝanĝas al alia formo aŭ motoro, paŭzigi la ludadon kaj teni la eraron supre de la ludilo ĝis vi fermas ĝin. Kiam malŝaltita, la ludado daŭras kaj la eraro aperas mallonge kiel sciigo.
@@ -2622,6 +2738,8 @@ Tooltips:
     Platforms Auto Refresh Interval: Kiom ofte OpenTubeX aŭtomate aktualigas la kanalojn, kiujn vi sekvas en aliaj platformoj, dum la aplikaĵo estas malfermita.
     Enable Twitch Page: Ebligas al vi malfermi la Twitch-paĝon el la navigado kaj la komanda paletro. Tie vi povas foliumi popularajn kategoriojn kaj rektajn kanalojn kaj serĉi en Twitch.
     Twitch Notify When Live: Sciigas vin kiam unu el viaj sekvataj Twitch-kanaloj komencas elsendi. OpenTubeX kontrolas ĉiujn kelkajn minutojn dum ĝi estas malfermita, kaj ankaŭ dum ĝi estas fermita, se ĝi tiam aktualigas abonojn.
+    Track Removed Videos: Kiam videaĵo malaperas el la plej novaj alŝutoj de abonita kanalo, OpenTubeX kontrolas ĝin dufoje kaj listigas ĝin sub Forigitaj videaĵoj, se ĝi estis forviŝita, privatigita, nelistigita aŭ ne plu disponeblas. Ĝi povas rimarki nur videaĵojn, kiujn la fluoj antaŭe listigis, kaj de tempo al tempo kontrolas la pli malnovajn. Vi povas malŝalti ĝin por kanalo en ĝiaj abonaj agordoj. Postulas la historion de metadatumoj, kiu ŝaltiĝas kune. La historio konservas iliajn titolojn kaj bildetojn, kaj vakigi ĝin ankaŭ vakigas la forigitajn videaĵojn.
+    Check Older Videos: Kiom ofte OpenTubeX kontrolas kelkajn el la videaĵoj, kiuj ne plu estas inter la plej novaj alŝutoj de spurataj kanaloj, kaj la tutan nombron de spektoj de kelkaj kanaloj. Kiam la nombro de spektoj de kanalo malpliiĝas, ĝiaj videaĵoj estas kontrolataj pli frue, sed nur la kontrolo de ĉiu videaĵo decidas, ĉu ĝi estis forigita.
   Theme Settings:
     Toggle Playback With Tab Icon: Alklako sur la piktogramo de langeto kun ludata aŭ paŭzigita video paŭzigas aŭ daŭrigas ĝin sen ŝanĝi al tiu langeto.
     Only Show Important Notifications: Kaŝas sciigojn en la aplikaĵo, kiuj nur konfirmas agon aŭ raportas staton, inkluzive de tiuj, kiuj proponas Malfari. Eraroj, avertoj, memorigoj, kiujn vi agordis, kaj sciigoj, kiuj petas decidon, ekzemple ĝisdatigaj invitoj, ankoraŭ aperas. Fona progreso, ekzemple aktualigo de abonoj, montriĝas en la ĝenerala progresbreto anstataŭ kiel sciigo. Sistemaj sciigoj ne estas tuŝitaj.
@@ -2648,6 +2766,7 @@ Yattee Server:
     Not configured: Enigu la URL de via Yattee-servilo en Agordoj → Altnivela.
     HTTPS required: Android povas ludi videaĵojn nur de Yattee-serviloj, kiuj uzas HTTPS.
     Streams unavailable: Ne eblis ŝargi la fluojn de ĉi tiu videaĵo el la Yattee-servilo. Uzu "Kontroli konekton" en Agordoj → Altnivela por kontroli la servilon.
+    Unreachable: Ne eblis atingi la Yattee-servilon ({instance}). Kontrolu la URL-on kaj ĉu la servilo funkcias en Agordoj → Altnivelaj.
   Unsupported page: Ĉi tiu paĝo ne disponeblas kun la Yattee-servilo. Ŝaltu “{fallbackSetting}” por ŝargi ĝin per la loka API.
   Posts unavailable: Yattee-serviloj ne provizas afiŝojn. Ŝaltu “{fallbackSetting}” por ŝargi ilin per la loka API.
 The playlist is at the beginning. Enable loop to continue playing: La ludlisto estas ĉe la komenco. Ŝaltu la ripetadon por daŭrigi la ludadon
@@ -2667,9 +2786,9 @@ KeyboardShortcutPrompt:
   Reassign: Reasigni
   Sections:
     App:
-      Tabs: "Aplikaĵo:\_Langetoj"
-      Search and Page: "Aplikaĵo:\_Serĉo kaj paĝo"
-      Window and View: "Aplikaĵo:\_Fenestro kaj vido"
+      Tabs: "Aplikaĵo: Langetoj"
+      Search and Page: "Aplikaĵo: Serĉo kaj paĝo"
+      Window and View: "Aplikaĵo: Fenestro kaj vido"
   New Tab: Krei novan langeton
   Close Tab: Fermi la aktualan langeton
   Reload Tab: Reŝargi la aktualan langeton
@@ -2725,9 +2844,9 @@ CommandPalette:
     One Tab: Unue malfermu alian langeton
     Active Tab: Ĉi tiu estas la aktiva langeto
     Active Profile: Ĉi tiu estas la aktiva profilo
-    Download Finished: Ĉi tiu elŝuto ne plu ruliĝas
     Video: Unue malfermu videaĵon
 Downloads:
+  Unsupported yt-dlp Option: 'Ĉi tiu yt-dlp-opcio ne estas permesata: {option}'
   Customize Download: 'Agordi…'
   Download Started: 'Komencis elŝuti «{title}»'
   Already Downloading: '«{title}» jam elŝutiĝas'
@@ -2759,6 +2878,8 @@ Downloads:
   Clear Failed Canceled Skipped And Missing: Viŝi malsukcesintajn, nuligitajn, saltitajn kaj mankantajn
   Clear From List: Viŝi el la listo
   Show in Folder: Montri en dosierujo
+  Share: Kunhavigi
+  Open With: Malfermi per…
   Play Download: Ludi elŝuton
   Retry Download: Reprovi elŝuton
   Pause Download: Paŭzigi elŝuton
@@ -3085,3 +3206,37 @@ Incognito Tab: Inkognita langeto
 Text Translation:
   Translating, please wait: Tradukado, bonvolu atendi
   Translation failed: Traduko malsukcesis
+Invidious:
+  Errors:
+    Not configured: Neniu Invidious-instanco estas agordita. Elektu unu en Agordoj → Altnivelaj.
+    Unreachable: Ne eblis atingi la Invidious-instancon ({instance}). Ĝi eble ne funkcias aŭ blokas vian konekton. Provu alian instancon en Agordoj → Altnivelaj.
+    Unreachable Web: Ne eblis atingi la Invidious-instancon ({instance}). Ĝi eble ne funkcias, blokas vian konekton (ekzemple VPN), aŭ mankas CORS-kaplinioj. Provu alian instancon en Agordoj → Altnivelaj.
+    Server error: La Invidious-instanco ({instance}) redonis eraron (HTTP {status}).
+Thumbnail Saved: Bildeto konservita
+Thumbnail Save Failed: Ne eblis konservi la bildeton. {error}
+Thumbnail File Not Found: Ne eblis trovi la konservitan bildeton.
+Automatic Thumbnail Save Failed: Ne eblis konservi la bildeton de "{title}"
+Removed Videos:
+  Removed Videos: Forigitaj videaĵoj
+  Description: Videaĵoj, kiuj malaperis el la plej novaj alŝutoj de viaj abonoj, kun tio, kion OpenTubeX trovis kiam ĝi kontrolis ilin. Videaĵoj, kiujn vi konservas, restas post la konserva periodo.
+  Tracking Off: Spurado de forigitaj videaĵoj estas malŝaltita.
+  Open Settings: Malfermi agordojn
+  Empty: Ankoraŭ neniuj forigitaj videaĵoj troviĝis
+  Empty Filter Message: Neniuj forigitaj videaĵoj kongruas kun ĉi tiuj filtriloj.
+  Status Filter: Stato
+  All Statuses: Ĉiuj statoj
+  Detected Filter: Detektita
+  Detected: Detektita {date}
+  Last Seen: Laste vidita {date}
+  Keep: Konservi
+  Statuses:
+    Deleted: Forviŝita
+    Private: Privata
+    Unlisted: Nelistigita
+    Unavailable: Ne plu disponebla
+    Unverified: Ne kontroleblis
+  Notifications:
+    Deleted: "{channel} forviŝis videaĵon"
+    Private: "{channel} privatigis videaĵon"
+    Unlisted: "{channel} nelistigis videaĵon"
+    Unavailable: Videaĵo de {channel} ne plu disponeblas

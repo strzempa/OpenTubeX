@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 
-import { test, expect, goTo, goToSettingsSection, latestSettings, openNewWindowFromTabBar, openThemeGallery, setWindowSize, readDatastore, waitForAppReady } from '../../helpers/app.mjs'
+import { test, expect, goTo, goToSettingsSection, latestSettings, openNewWindowFromTabBar, openThemeGallery, setWindowSize, readDatastore, waitForAppReady, defaultThemeClass } from '../../helpers/app.mjs'
 import { expectImagesLoaded } from '../../helpers/visual-fixtures.mjs'
 import { DEFAULT_CUSTOM_THEME } from '../../../src/customTheme.js'
 
@@ -476,7 +476,7 @@ test.describe('profile with its own settings', () => {
     await expect(hideLiveChat.locator('.profileSettingIndicator')).toHaveCount(0)
 
     // Changes while it is active only apply to it.
-    await hideLiveChat.locator('label.switch-label').click()
+    await hideLiveChat.getByRole('checkbox').click()
     await expect(hideLiveChat.locator('.profileSettingIndicator')).toBeVisible()
     await expect.poll(saved).toEqual([false, false, { hideComments: true, hideLiveChat: true }])
 
@@ -541,9 +541,12 @@ test.describe('profile with its own settings', () => {
     await expect.poll(ownSettings).toBeNull()
     await expect.poll(() => page.evaluate(() => window.$store.getters.getHideComments)).toBe(false)
 
-    // Turning them back on in the same editor saves again.
+    // Turning them back on in the same editor saves again. The previous save's
+    // toast slides in over the button's center, and a click checks its target
+    // only when the mouse goes down, so a mouseup on the arriving toast would
+    // swallow it. Enter activates the button wherever the toast is.
     await keepSettingsSeparate.click()
-    await page.getByRole('button', { name: 'Update Profile' }).click()
+    await page.getByRole('button', { name: 'Update Profile' }).press('Enter')
     await expect.poll(ownSettings).toEqual({})
   })
 })
@@ -582,7 +585,7 @@ test.describe('default profile setting', () => {
 test.describe('profile manager presentation', () => {
   test.use({
     seed: {
-      settings: { baseTheme: 'system', systemDarkTheme: 'dark', systemLightTheme: 'light', currentLocale: 'en-US' },
+      settings: { baseTheme: 'system', currentLocale: 'en-US' },
       profiles: [mainProfile, {
         ...secondProfile,
         subscriptions: [
@@ -675,7 +678,7 @@ test.describe('profile manager presentation', () => {
       if (width === 1200 && uiScale === 100) {
         for (const theme of ['dark', 'light']) {
           await page.emulateMedia({ colorScheme: theme })
-          await expect(page.locator('body')).toHaveClass(new RegExp(`\\b${theme}\\b`))
+          await expect(page.locator('body')).toHaveClass(defaultThemeClass(theme))
           await expectImagesLoaded(page.locator('.profileSettingsContent img:visible'))
           // Scroll-linked scrollbar handles never finish
           await page.locator('.profileSettingsContent').evaluate(element => Promise.all(

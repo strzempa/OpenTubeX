@@ -109,7 +109,7 @@
         input-type="search"
         :value="searchQuery"
         :label="t('Video.Transcript.Search')"
-        :icon="['fas', 'search']"
+        :icon="['fas', 'magnifying-glass']"
         :placeholder="t('Form Inputs.Search Text Hint')"
         :show-action-button="false"
         @input="searchQuery = $event"
@@ -192,6 +192,7 @@ import {
   showToast,
   writeFileWithPicker
 } from '../../helpers/utils'
+import { isRendered } from '../../helpers/rendered'
 
 const phonePanelHeader = inject('phonePanelHeader', null)
 const props = defineProps({
@@ -204,7 +205,7 @@ const props = defineProps({
     default: () => []
   },
   currentTime: {
-    type: Number,
+    type: [Number, Function],
     default: 0
   },
   preferredCaptionIndex: {
@@ -275,7 +276,8 @@ const segmentChunks = computed(() => {
   return { generation: ++segmentChunksGeneration, chunks }
 })
 const activeSegmentIndex = computed(() => {
-  return findActiveTranscriptSegmentIndex(segments.value, props.currentTime)
+  const time = typeof props.currentTime === 'function' ? props.currentTime() : props.currentTime
+  return findActiveTranscriptSegmentIndex(segments.value, time)
 })
 // Rows read the active index of their chunk instead of the shared one, so a
 // new active segment only rerenders the chunks it leaves and enters. The
@@ -413,7 +415,9 @@ watch(activeSegmentIndex, async (index) => {
   await nextTick()
   const list = segmentList.value
   const activeSegment = list?.querySelector(`[data-segment-index="${index}"]`)
-  if (!list || !activeSegment) {
+  // A background tab keeps its layout without rendering it, and measuring it
+  // would lay out the hidden tab. The next segment aligns once it shows.
+  if (!list || !activeSegment || !isRendered(list)) {
     return
   }
 
@@ -455,6 +459,7 @@ function updateTranscriptFadeState() {
     transcriptFadeBottom.value = false
     return
   }
+  if (!isRendered(list)) return
 
   transcriptFadeTop.value = list.scrollTop > 1
   transcriptFadeBottom.value = list.scrollTop + list.clientHeight < list.scrollHeight - 1
@@ -500,7 +505,7 @@ async function saveTranscript() {
     )
 
     if (saved) {
-      showToast({ message: t('Video.Transcript.Saved'), icon: ['fas', 'save'] })
+      showToast({ message: t('Video.Transcript.Saved'), icon: ['fas', 'floppy-disk'] })
     }
   } catch (error) {
     console.error('Unable to save transcript', error)

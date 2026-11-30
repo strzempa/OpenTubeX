@@ -2,8 +2,12 @@ import { nextTick } from 'vue'
 
 import { applyAnimationSpeed } from './animationSpeed'
 import { isReducedMotionEnabled } from './reducedMotion'
+import { isRendered } from './rendered'
 
 export const VIDEO_MORPH_NAME = 'video-morph'
+// Long enough to load a route's code from disk while the app is busy, and
+// short enough that a stalled request does not hold the navigation back.
+const MORPH_DESTINATION_LOAD_TIMEOUT_MS = 500
 
 /** @type {HTMLElement | null} */
 let morphSourceElement = null
@@ -45,13 +49,14 @@ export function requestWatchPageViewTransition(linkElement, { isShort, allowVisi
 
   const thumbnail = findThumbnail(linkElement)
 
-  // Players in hidden background tabs don't count because display: none
-  // elements aren't captured, nor do the transparent neighbor tabs kept laid
-  // out for page swipes, which TabContent excludes from the shared name.
+  // Players in background tabs don't count because the contents they hide
+  // aren't captured, nor do the transparent neighbor tabs kept laid out for
+  // page swipes, which TabContent excludes from the shared name. Checking
+  // visibility first keeps from laying out a background tab.
   // Recommendations explicitly allow a visible player: its name is assigned
   // only after the old thumbnail snapshot.
   const hasVisiblePlayer = !allowVisiblePlayer && Array.from(document.querySelectorAll('.videoPlayer'))
-    .some((el) => el.offsetParent !== null && !el.closest('.pageSwipePrewarm'))
+    .some((el) => isRendered(el) && el.offsetParent !== null && !el.closest('.pageSwipePrewarm'))
 
   if (thumbnail instanceof HTMLElement && !hasVisiblePlayer) {
     morphSourceElement = thumbnail
@@ -129,17 +134,42 @@ function waitForNewTabTarget(tabId) {
 }
 
 /**
+ * Waits for the code of a morph's destination before the morph starts. Its new
+ * snapshot is the destination's first render, which for a route that is still
+ * loading, such as on the first tap since launch, is its loading placeholder
+ * instead of the player. A route that loads slowly or fails is left to show it.
+ *
+ * @param {() => Promise<unknown>} load
+ */
+export async function loadMorphDestination(load) {
+  let timeout
+  try {
+    await Promise.race([
+      load(),
+      new Promise(resolve => { timeout = setTimeout(resolve, MORPH_DESTINATION_LOAD_TIMEOUT_MS) })
+    ])
+  } catch {
+    // The navigation loads and reports the route itself.
+  } finally {
+    clearTimeout(timeout)
+  }
+}
+
+/**
  * Wrap navigations that were requested via {@linkcode requestWatchPageViewTransition}
  * in a View Transition. All other navigations are left untouched.
  *
  * @param {import('vue-router').Router} router
+ * @param {{ preloadRoute?: (route: import('vue-router').RouteLocationNormalized) => Promise<unknown> }} [options]
  */
-export function installViewTransitions(router) {
+export function installViewTransitions(router, { preloadRoute = () => Promise.resolve() } = {}) {
   if (typeof document === 'undefined' || typeof document.startViewTransition !== 'function') {
     return
   }
 
-  router.beforeResolve(() => {
+  let navigations = 0
+  router.beforeEach(() => { navigations++ })
+  router.beforeResolve(async (to) => {
     // Ignore stale requests from clicks whose navigation was cancelled
     if (navigationRequestedAt === 0 || Date.now() - navigationRequestedAt > 1000) {
       cleanupMorphSource()
@@ -152,6 +182,13 @@ export function installViewTransitions(router) {
     const shortMorph = shortMorphRequested
     shortMorphRequested = false
 
+    const navigation = navigations
+    await loadMorphDestination(() => preloadRoute(to))
+    // A newer navigation replaces this one, which must not wrap that one in its morph
+    if (navigation !== navigations) {
+      if (source) source.style.viewTransitionName = ''
+      return
+    }
     return new Promise((resolve) => {
       const transition = document.startViewTransition(() => {
         // The old snapshot has been captured, so the thumbnail can give its

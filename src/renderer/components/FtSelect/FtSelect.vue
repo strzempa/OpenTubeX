@@ -3,12 +3,12 @@
     ref="selectRoot"
     class="select"
     :data-setting-key="settingKey || undefined"
-    :class="{ containsTooltip: tooltip !== '', open: dropdownShown, outlined: variant === 'outlined', contentSized: sizeToContent }"
+    :class="{ containsTooltip: tooltip !== '', open: dropdownShown, outlined: variant === 'outlined', contentSized: sizeToContent || inSettingsRow, labelHidden: hideLabel }"
     @focusout="handleFocusOut"
   >
     <select
       :id="`${id}-native`"
-      :aria-describedby="describeById"
+      :aria-describedby="describedBy"
       aria-hidden="true"
       class="nativeSelect"
       v-bind="multiple ? null : { value }"
@@ -40,7 +40,7 @@
       :class="{ disabled, withOptionVisuals: hasOptionVisuals }"
       :aria-labelledby="`${id}-label`"
       :aria-controls="`${id}-listbox`"
-      :aria-describedby="[`${id}-value`, describeById].filter(Boolean).join(' ')"
+      :aria-describedby="[`${id}-value`, describedBy].filter(Boolean).join(' ')"
       :aria-expanded="dropdownShown"
       :aria-activedescendant="dropdownShown && !searchPanel ? `${id}-option-${activeIndex}` : null"
       :disabled="disabled"
@@ -99,7 +99,10 @@
       class="selectOutline"
       role="presentation"
     >
-      <legend class="selectLegend">
+      <legend
+        v-if="!hideLabel"
+        class="selectLegend"
+      >
         <label
           :id="`${id}-label`"
           class="select-label"
@@ -122,6 +125,11 @@
         </label>
       </legend>
     </fieldset>
+    <span
+      v-if="hideLabel"
+      :id="`${id}-label`"
+      class="selectHiddenLabel"
+    >{{ placeholder }}</span>
     <span
       class="selectIndicators"
     >
@@ -323,7 +331,7 @@
 
 <script setup>
 import { FtIcon } from '@opentubex/icons'
-import { computed, nextTick, onBeforeUnmount, ref, shallowRef, useId, useTemplateRef, watch, watchEffect } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, ref, shallowRef, useId, useTemplateRef, watch, watchEffect } from 'vue'
 import { useSettingsOverlay } from '../../composables/useSettingsOverlay'
 
 import FtMobileSheet from '../FtMobileSheet/FtMobileSheet.vue'
@@ -334,10 +342,14 @@ import { PHONE_LAYOUT_QUERY, usePhoneLayout } from '../../composables/usePhoneLa
 import FtTooltip from '../FtTooltip/FtTooltip.vue'
 import FtPerformanceImpact from '../FtPerformanceImpact/FtPerformanceImpact.vue'
 import FtSyncedSettingIndicator from '../FtSyncedSettingIndicator/FtSyncedSettingIndicator.vue'
+import { SETTINGS_ROW_DESCRIPTION_ID } from '../FtSettingsRow/settingsRowContext'
 import { DEFAULT_SETTINGS } from '../../store/modules/settings'
+import store from '../../store/index'
+import { isComposingKey } from '../../helpers/imeComposition'
 import { clampOverlayScrollTop } from '../../helpers/overlayScrollbars'
 import { listenForOutsidePress } from '../../helpers/outsidePress'
 import { getAnchoredPosition } from '../../helpers/anchoredPosition'
+import { getFullscreenLayer } from '../../helpers/fullscreenLayer'
 import { useAnchoredViewportBounds } from '../../composables/useAnchoredViewportBounds'
 
 const props = defineProps({
@@ -347,6 +359,12 @@ const props = defineProps({
     validator: value => ['filled', 'outlined'].includes(value)
   },
   sizeToContent: {
+    type: Boolean,
+    default: false
+  },
+  // Keeps the label for assistive technology only, for a select whose name
+  // is shown beside it, such as the title of a settings row
+  hideLabel: {
     type: Boolean,
     default: false
   },
@@ -470,6 +488,11 @@ const props = defineProps({
 const emit = defineEmits(['change', 'open', 'preview', 'reset'])
 
 const id = useId()
+// A select in a settings row is also described by the row's description.
+const rowDescriptionId = inject(SETTINGS_ROW_DESCRIPTION_ID, null)
+// The selects of a settings row list share the width of their longest option.
+const inSettingsRow = rowDescriptionId !== null
+const describedBy = computed(() => [props.describeById, rowDescriptionId?.value].filter(Boolean).join(' ') || null)
 const dropdownAnchor = `--select-${id}`
 const selectRoot = useTemplateRef('selectRoot')
 const selectButton = useTemplateRef('selectButton')
@@ -577,7 +600,7 @@ const settingsOverlayActive = useSettingsOverlay(() => {
 })
 const activeIndex = ref(0)
 const dropdownStyle = ref({ zIndex: props.dropdownZIndex })
-const dropdownTarget = shallowRef(document.fullscreenElement ?? document.body)
+const dropdownTarget = shallowRef(getFullscreenLayer() ?? document.body)
 const dropdownPlacement = ref('below')
 let typeahead = ''
 let typeaheadTimer = null
@@ -597,19 +620,20 @@ const selectedName = computed(() => selectedIndices.value.map(index => props.sel
 /**
  * Content-sized selects take the width of their default option, so choosing
  * another one never resizes them. Their other options get room up to a capped
- * width, and only longer values truncate. Multi-selects and selects without a
- * listed default reserve their longest option instead.
+ * width, and only longer values truncate. Multi-selects, selects without a
+ * listed default and selects in settings rows reserve their longest option
+ * instead.
  */
 const allSizerNames = computed(() => [...props.selectNames, props.emptyLabel].filter(Boolean).join('\n'))
 const defaultSizerIndex = computed(() => {
-  if (!props.sizeToContent || props.multiple || !props.settingKey || !Object.hasOwn(DEFAULT_SETTINGS, props.settingKey)) {
+  if (!props.sizeToContent || inSettingsRow || props.multiple || !props.settingKey || !Object.hasOwn(DEFAULT_SETTINGS, props.settingKey)) {
     return -1
   }
   const defaultValue = String(DEFAULT_SETTINGS[props.settingKey])
   return props.selectValues.findIndex(value => String(value) === defaultValue)
 })
 const sizerNames = computed(() => {
-  if (!props.sizeToContent) return null
+  if (!props.sizeToContent && !inSettingsRow) return null
   return defaultSizerIndex.value === -1 ? allSizerNames.value : props.selectNames[defaultSizerIndex.value]
 })
 const cappedSizerNames = computed(() => defaultSizerIndex.value === -1 ? null : allSizerNames.value)
@@ -713,7 +737,7 @@ function openDropdown() {
   // Mobile sheets must keep focus inside their subscription popup. Desktop lists
   // stay outside it so blurred card backgrounds cannot offset or clip them.
   const popupTarget = phoneLayout.value ? selectRoot.value?.closest('.profileDropdown') : null
-  dropdownTarget.value = popupTarget ?? selectRoot.value?.closest('.prompt, .tutorialCard, .tabOrganizerBackdrop') ?? document.fullscreenElement ?? document.body
+  dropdownTarget.value = popupTarget ?? selectRoot.value?.closest('.prompt, .tutorialCard, .tabOrganizerBackdrop') ?? getFullscreenLayer() ?? document.body
   dropdownShown.value = true
 
   nextTick(async () => {
@@ -808,7 +832,7 @@ function snapToDevicePixels(value) {
 }
 
 function getTopChromeBottom() {
-  if (document.fullscreenElement !== null) {
+  if (getFullscreenLayer() !== null) {
     return 0
   }
 
@@ -871,6 +895,8 @@ function handleButtonKeydown(event) {
   }
 
   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    // A TV remote's D-pad moves past a closed select, which Enter opens.
+    if (!dropdownShown.value && store.getters.getTelevision) return
     event.preventDefault()
     const offset = event.key === 'ArrowDown' ? 1 : -1
     if (dropdownShown.value) {
@@ -1076,7 +1102,7 @@ function handleDropdownMouseDown(event) {
  * @param {KeyboardEvent} event
  */
 function handleSearchKeydown(event) {
-  if (!searchPanel.value || event.isComposing) return
+  if (!searchPanel.value || isComposingKey(event)) return
 
   if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && event.altKey) {
     event.preventDefault()
