@@ -44,7 +44,8 @@ test('iOS preparation gives nightly its own Release identity and restores stable
     const widgets = project.match(/E1D6E7000000000000000043 \/\* Release \*\/ = \{[\s\S]*?name = Release;/)[0]
     assert.ok(widgets.includes(`APP_BUNDLE_IDENTIFIER = ${id};`), 'the widget extension must stay inside the app identifier')
     assert.ok(widgets.includes(`APP_URL_SCHEME = ${id.endsWith('.nightly') ? 'opentubex-nightly' : 'opentubex'};`))
-    assert.ok(debug.includes('PRODUCT_BUNDLE_IDENTIFIER = org.opentubex.app.dev;'))
+    // The dev identifier comes from Signing.xcconfig, which a Git-ignored Local.xcconfig can override
+    assert.ok(debug.includes('PRODUCT_BUNDLE_IDENTIFIER = "$(OPENTUBEX_DEV_BUNDLE_IDENTIFIER)";'))
     assert.ok(debug.includes('APP_DISPLAY_NAME = "OpenTubeX Dev";'))
     assert.ok(release.includes(`MARKETING_VERSION = ${version.split('-')[0]};`))
     assert.deepEqual(JSON.parse(await readFile(configPath, 'utf8')), { appId: id, appName: name, plugins: { Share: {} } })
