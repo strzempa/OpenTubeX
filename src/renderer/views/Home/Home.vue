@@ -6,15 +6,12 @@
   >
     <FtCard class="homeIntro">
       <div class="homeHeading">
-        <h1 class="pageTitle">
-          <FtIcon
-            :icon="['fas', 'house']"
-            class="headingIcon"
-          />
+        <!-- The page needs its title for screen readers and the window title, but shows only the button -->
+        <h1 class="visuallyHidden">
           {{ t('Home Page.Home') }}
         </h1>
-        <p>{{ t('Home Page.Description') }}</p>
         <FtButton
+          size="extra-small"
           :label="customizing ? t('Home Page.Done') : t('Home Page.Customize')"
           :icon="customizing ? ['fas', 'check'] : ['fas', 'sliders']"
           :background-color="customizing ? 'var(--primary-color)' : 'var(--secondary-card-bg-color)'"
