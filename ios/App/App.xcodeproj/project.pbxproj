@@ -187,6 +187,7 @@ E1D6E7000000000000000020 /* OpenTubeXWidgets */ = {isa = PBXGroup; children = (E
 			isa = PBXNativeTarget;
 			buildConfigurationList = 504EC3161FED79650016851F /* Build configuration list for PBXNativeTarget "App" */;
 			buildPhases = (
+				B0C0DE000000000000000020 /* Build Web App */,
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
@@ -333,6 +334,18 @@ E1D6E7000000000000000032 /* Resources */ = {isa = PBXResourcesBuildPhase; buildA
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		B0C0DE000000000000000020 /* Build Web App */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Build Web App";
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "bash \"$PROJECT_DIR/../../_scripts/buildIosWeb.sh\"\n";
+		};
 		B0C0DE000000000000000007 /* Install Python */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
