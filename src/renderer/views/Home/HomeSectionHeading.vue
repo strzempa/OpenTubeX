@@ -6,7 +6,7 @@
         color="var(--primary-color)"
         aria-hidden="true"
       />
-      {{ title }}
+      <span class="sectionTitleText">{{ title }}</span>
     </h2>
     <button
       v-if="viewAllButton"

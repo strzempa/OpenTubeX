@@ -121,11 +121,26 @@
   white-space: nowrap;
 }
 
+/* One compact line; a title that doesn't fit ends with an ellipsis */
 .sectionHeading :deep(h2) {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  min-inline-size: 0;
+  margin-block: 0;
+  font-size: 1.15rem;
+  white-space: nowrap;
 }
+
+.sectionHeading :deep(.sectionTitleText) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sectionHeading :deep(h2 svg) {
+  flex-shrink: 0;
+}
+
 
 .sectionCustomizer > p,
 .emptyState p {
@@ -139,6 +154,8 @@
 
 .sectionHeading :deep(.viewAllLink) {
   display: inline-flex;
+  flex-shrink: 0;
+  white-space: nowrap;
   align-items: center;
   gap: 6px;
   border: 0;
