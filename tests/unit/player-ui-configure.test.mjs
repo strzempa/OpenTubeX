@@ -23,10 +23,10 @@ function sliceWatcher(startMarker) {
 }
 
 const configureSource = slice('function getBigButtons(', 'function closeChaptersOverlay() {')
-const uiConfigWatcherSource = sliceWatcher('watch(uiConfig, ')
+const uiConfigWatcherSource = sliceWatcher('watch(phoneMenuLayout, ')
 const loadedWatcherSource = sliceWatcher('watch(hasLoaded, (loaded) => {')
 
-function setupPlayer({ theatrePossible = true, useSponsorBlock = true } = {}) {
+function setupPlayer({ theatrePossible = true, useSponsorBlock = true, mobile = false } = {}) {
   const configureCalls = []
   const props = reactive({
     chapters: [],
@@ -55,11 +55,11 @@ function setupPlayer({ theatrePossible = true, useSponsorBlock = true } = {}) {
       const index = array.indexOf(element)
       if (index !== -1) array.splice(index, 1)
     },
-    isCapacitorMobilePlayer: () => false,
+    isCapacitorMobilePlayer: () => mobile,
     DEFAULT_CONTROL_BAR_BUTTONS,
     getControlBarButtonDefinitions,
     getRemovedControlBarButtons,
-    store: { getters: { getControlBarButtons: DEFAULT_CONTROL_BAR_BUTTONS, getHiddenPlayerMenuControls: [], getPlayerMenuControls: getDefaultPlayerMenuControls(false) } },
+    store: { getters: { getControlBarButtons: DEFAULT_CONTROL_BAR_BUTTONS, getHiddenPlayerMenuControls: [], getPlayerMenuControls: getDefaultPlayerMenuControls(mobile) } },
     isLive: ref(false),
     onlyUseOverFlowMenu: ref(false),
     displayVideoPlayButton: ref(true),
@@ -178,4 +178,16 @@ test('a real configuration change after load still rebuilds once', async () => {
   await nextTick()
   assert.equal(configureCalls.length, 2)
   assert.deepEqual([...configureCalls[1].bigButtons], [])
+})
+
+test('phones keep the quality and the speed in the menu and the rest under More', async () => {
+  const { context, configureCalls } = setupPlayer({ mobile: true })
+  context.onlyUseOverFlowMenu.value = true
+  await load(context)
+  const config = configureCalls.at(-1)
+  assert.deepEqual([...config.overflowMenuButtons], ['quality', 'playback_rate', 'ft_more'])
+  const moreButtons = vm.runInContext('phoneMenuLayout.value.moreButtons', context)
+  assert.ok(moreButtons.includes('captions'))
+  assert.ok(moreButtons.includes('ft_sleep_timer'))
+  assert.ok(!moreButtons.includes('quality') && !moreButtons.includes('playback_rate'))
 })

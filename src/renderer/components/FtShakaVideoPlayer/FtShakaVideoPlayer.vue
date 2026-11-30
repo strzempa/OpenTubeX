@@ -2288,6 +2288,7 @@ import { SponsorBlockHighlightButton } from './player-components/SponsorBlockHig
 import { SponsorBlockOpenMenuButton } from './player-components/SponsorBlockOpenMenuButton'
 import { SponsorBlockStartButton } from './player-components/SponsorBlockStartButton'
 import { StatsButton } from './player-components/StatsButton'
+import { createMoreSettingsGroup } from './player-components/MoreSettingsGroup'
 import { TheatreModeButton } from './player-components/TheatreModeButton'
 import { AutoplayToggle } from './player-components/AutoplayToggle'
 import { SkipButton } from './player-components/SkipButton'
@@ -3069,7 +3070,7 @@ let screenWakeBinding = null
 // Set when a UI reconfigure is requested while the player is not loaded, so
 // it can be flushed once loading finishes (see configureUI).
 let pendingUiReconfigure = false
-// Serialized uiConfig last passed to ui.configure. Every configure rebuilds
+// Serialized phone menu layout last passed to ui.configure. Every configure rebuilds
 // all controls, so unchanged configurations are not applied again.
 let appliedUiConfigKey = ''
 
@@ -5619,6 +5620,29 @@ const uiConfig = computed(() => {
 })
 
 /**
+ * Phones show the quality and the speed in the player menu, and the rest
+ * under More, so the menu stays short.
+ */
+const phoneMenuLayout = computed(() => {
+  const config = uiConfig.value
+  if (!onlyUseOverFlowMenu.value || props.shortsPlayer || !isCapacitorMobilePlayer()) {
+    return { config, moreButtons: [] }
+  }
+  const primary = new Set(['quality', 'ft_legacy_quality', 'playback_rate'])
+  const moreButtons = config.overflowMenuButtons.filter(name => !primary.has(name))
+  if (moreButtons.length === 0) {
+    return { config, moreButtons }
+  }
+  return {
+    config: {
+      ...config,
+      overflowMenuButtons: [...config.overflowMenuButtons.filter(name => primary.has(name)), 'ft_more'],
+    },
+    moreButtons,
+  }
+})
+
+/**
  * For the first call we want to set initial values for options that may change later,
  * as well as setting the options that we won't change again.
  *
@@ -5667,7 +5691,7 @@ function applyUIConfiguration(firstTime) {
 
   // This rebuild applies any reconfigure deferred while unloaded.
   pendingUiReconfigure = false
-  appliedUiConfigKey = JSON.stringify(uiConfig.value)
+  appliedUiConfigKey = JSON.stringify(phoneMenuLayout.value)
 
   const reopenPhoneOptions = !firstTime && !!container.value?.querySelector('.phonePlayerOptions[open]')
 
@@ -5734,11 +5758,11 @@ function applyUIConfiguration(firstTime) {
 
     // Combine the config objects so we only need to do one configure call
     // as shaka-player recreates the UI when you call configure
-    Object.assign(firstTimeConfig, uiConfig.value)
+    Object.assign(firstTimeConfig, phoneMenuLayout.value.config)
 
     ui.configure(firstTimeConfig)
   } else {
-    ui.configure(uiConfig.value)
+    ui.configure(phoneMenuLayout.value.config)
   }
 
   if (reopenPhoneOptions) {
@@ -6809,7 +6833,7 @@ function releaseOverflowMenuHeight() {
   }
 }
 
-watch(uiConfig, (newValue) => {
+watch(phoneMenuLayout, (newValue) => {
   if (ui && JSON.stringify(newValue) !== appliedUiConfigKey) {
     configureUI()
   }
@@ -10561,6 +10585,17 @@ function registerStatsButton() {
   registerOwnElement(shakaContextMenu, 'ft_stats', new StatsButtonFactory())
 }
 
+function registerMoreSettingsGroup() {
+  /** @implements {shaka.extern.IUIElement.Factory} */
+  class MoreSettingsGroupFactory {
+    create(rootElement, controls) {
+      return createMoreSettingsGroup(() => phoneMenuLayout.value.moreButtons, events, rootElement, controls)
+    }
+  }
+
+  registerOwnElement(shakaOverflowMenu, 'ft_more', new MoreSettingsGroupFactory())
+}
+
 function registerAmbientModeButton() {
   /**
    * @implements {shaka.extern.IUIElement.Factory}
@@ -12822,6 +12857,7 @@ onMounted(async () => {
   registerLegacyQualitySelection()
   registerContextMenuButtons()
   registerStatsButton()
+  registerMoreSettingsGroup()
   registerSponsorBlockSubmissionButtons()
   registerSponsorBlockHighlightButton()
   registerSkipButtons()

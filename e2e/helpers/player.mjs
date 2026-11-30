@@ -274,7 +274,20 @@ export async function waitForPlaybackOrSkip(test, page) {
  * @param {import('@playwright/test').Locator} player
  */
 export async function openCaptionLanguages(player) {
-  await player.locator('.shaka-overflow-menu > .shaka-caption-button').click()
+  await openPhoneMoreMenu(player)
+  await player.locator('.shaka-overflow-menu > .shaka-caption-button, .ft-more-settings-menu > .shaka-caption-button').click()
+  await settleMenuZoom(player)
+}
+
+/**
+ * Opens More, where phones keep the entries other than the quality and the
+ * speed, when the open player menu has it.
+ * @param {import('@playwright/test').Locator | import('@playwright/test').Page} player
+ */
+export async function openPhoneMoreMenu(player) {
+  const more = player.locator('.shaka-overflow-menu > .ft-more-settings-button:not(.shaka-hidden)')
+  if (await more.count() === 0) return
+  await more.click()
   await settleMenuZoom(player)
 }
 

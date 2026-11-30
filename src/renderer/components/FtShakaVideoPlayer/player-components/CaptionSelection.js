@@ -338,6 +338,19 @@ export class CaptionSelection extends shaka.ui.TextSelection {
     }
   }
 
+  /** @override */
+  updateLocalizedStrings() {
+    super.updateLocalizedStrings()
+    // Shaka names the entry Language inside a group, which suits a group of
+    // caption settings. The More group of phones holds other settings too.
+    if (this.parent.classList.contains('ft-more-settings-menu')) {
+      const label = this.localization.resolve('CAPTIONS')
+      this.button.ariaLabel = label
+      this.nameSpan.textContent = label
+      this.backSpan.textContent = label
+    }
+  }
+
   /** @private */
   updateLocalisedStrings_() {
     this.optionsButton_.textContent = i18n.global.t('Video.Player.Caption Appearance.Options')

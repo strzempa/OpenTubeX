@@ -38,7 +38,7 @@
           class="previewOverflowGrid"
         >
           <span
-            v-for="item in overflowItems"
+            v-for="item in menuItems"
             :key="item.id"
             class="previewOverflowItem"
             :class="{ submenu: SUBMENU_CONTROLS.has(item.id), toggle: TOGGLE_CONTROLS.has(item.id) }"
@@ -302,8 +302,11 @@ const audioTrackLanguage = computed(() => {
   }
 })
 
+// The entries that phones keep in the player menu rather than under More.
+const PHONE_MENU_CONTROLS = new Set(['quality', 'playbackRate'])
+
 // The entries that open a submenu, which the list layout marks with a chevron.
-const SUBMENU_CONTROLS = new Set(['audioTracks', 'captions', 'playbackRate', 'quality', 'sleepTimer', 'seekHistory', 'videoZoom', 'rotateVideo', 'volumeBoost'])
+const SUBMENU_CONTROLS = new Set(['more', 'audioTracks', 'captions', 'playbackRate', 'quality', 'sleepTimer', 'seekHistory', 'videoZoom', 'rotateVideo', 'volumeBoost'])
 
 // The entries that turn something on or off, which the list layout shows as a
 // switch. Android's picture-in-picture entry has no state.
@@ -358,6 +361,14 @@ const overflowItems = computed(() => {
     .map(id => ({ ...items[id], id }))
 })
 
+// Like the player, phones show the quality and the speed, and the rest under More.
+const menuItems = computed(() => {
+  if (!IS_CAPACITOR || !compact.value) return overflowItems.value
+  const primary = overflowItems.value.filter(({ id }) => PHONE_MENU_CONTROLS.has(id))
+  if (primary.length === overflowItems.value.length) return primary
+  return [...primary, { id: 'more', icon: ['fas', 'ellipsis'], label: t('More'), value: '' }]
+})
+
 // The phone layout scrolls the tiles. Fewer tiles or a smaller player can leave
 // the offset past the new end, which the scrolling element doesn't clamp itself.
 const overflowGrid = useTemplateRef('overflowGrid')
@@ -371,7 +382,7 @@ watch(overflowGrid, grid => {
   overflowGridObserver = grid ? new ResizeObserver(clampOverflowGrid) : null
   overflowGridObserver?.observe(grid)
 })
-watch(overflowItems, clampOverflowGrid, { flush: 'post' })
+watch(menuItems, clampOverflowGrid, { flush: 'post' })
 onBeforeUnmount(() => overflowGridObserver?.disconnect())
 </script>
 

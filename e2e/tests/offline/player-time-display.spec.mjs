@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 
 import { test, expect } from '../../helpers/app.mjs'
-import { findWatchComponent, openMockedVideo, openCaptionLanguages, openPlayerOptions } from '../../helpers/player.mjs'
+import { findWatchComponent, openMockedVideo, openCaptionLanguages, openPhoneMoreMenu, openPlayerOptions } from '../../helpers/player.mjs'
 import { mockPlayableWatchPage } from '../../helpers/watch.mjs'
 
 // The path Shaka draws for its replay icon
@@ -156,12 +156,19 @@ test('portrait mobile controls keep captions and PiP in settings when the row is
     await expect.poll(() => panel.locator('.shaka-spacer').evaluate(element => element.getBoundingClientRect().width)).toBeLessThan(1)
     await openPlayerOptions(player)
     const menu = player.locator('.shaka-overflow-menu')
-    await expect(menu.getByRole('button', { name: 'Captions' })).toBeVisible()
-    await expect(menu.locator('.shaka-pip-button')).toBeVisible()
+    // Phones keep the quality and the speed in the menu, and the rest under More.
+    await expect(menu.locator(':scope > :is(.shaka-resolution-button, .legacy-quality-button)')).toBeVisible()
+    await expect(menu.locator(':scope > .shaka-playbackrate-button')).toBeVisible()
+    await expect(menu.locator(':scope > .shaka-caption-button')).toHaveCount(0)
+    await openPhoneMoreMenu(player)
+    const more = player.locator('.ft-more-settings-menu')
+    await expect(more.getByRole('button', { name: 'Captions' })).toBeVisible()
+    await expect(more.locator('.shaka-pip-button')).toBeVisible()
     await openCaptionLanguages(player)
     await expect(player.locator('.shaka-text-languages')).toBeVisible()
-    await expect(menu.locator('.shaka-pip-button')).toBeHidden()
+    await expect(more.locator('.shaka-pip-button')).toBeHidden()
     await player.locator('.shaka-text-languages .shaka-back-to-overflow-button').click()
+    await expect(more.locator('.shaka-pip-button')).toBeVisible()
     await panel.locator('.shaka-overflow-menu-button').click()
 
     const rateBar = panel.locator('.ft-quick-playback-rate-bar')
