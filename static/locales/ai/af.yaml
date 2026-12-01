@@ -416,6 +416,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Verwyder video's sodra hulle die drempelpersentasie vir gekyk bereik wat in die privaatheidsinstellings gestel is."
   Removal threshold: "Verwyderingsdrempel"
   Removal threshold Tooltip: "Video's word verwyder nadat die gekose persentasie bereik is en daar nie meer as 2 minute oor is nie. By 0% word hulle verwyder wanneer afspeel begin. By 100% word hulle verwyder wanneer afspeel eindig."
+  Play audio only: "Speel slegs oudio"
+  Play audio only Tooltip: "Speel die video's van hierdie snitlys met oudioformate, wat data bespaar. Jy kan tydens kyk na videoformate oorskakel."
   Repair Playlists: Herstel afspeellyste
   Repair Description: Herstel ontbrekende videobesonderhede nadat afspeellyste ingevoer is. Die volgorde van die afspeellys bly onveranderd.
   Add Missing Videos: Voeg ontbrekende video’s van die bronafspeellys by
@@ -633,6 +635,7 @@ Settings:
     Sync Now: "Sinkroniseer nou"
     Synced: "Met YouTube gesinkroniseer"
     Sync Failed: "Kon nie met YouTube sinkroniseer nie: {error}"
+    Play With Account: "Speel versperde video’s outomaties met hierdie rekening"
   Tab Unloading:
     Automatically unload tabs: Ontlaai oortjies outomaties
     Memory threshold: Geheuedrempel
@@ -701,6 +704,8 @@ Settings:
     Advanced: Gevorderd
     Advanced Description: Agterente, buffering, eksterne gereedskap, instaanbediener en diagnostiek
     Alternative providers: Video- en metadataverskaffers
+    Providers: Verskaffers
+    System: Stelsel
   Highlight Changed Settings: Merk instellings uit wat van die verstek verander is
   Reset Setting to Default: Stel hierdie instelling terug na die verstek
   Performance Impact:
@@ -826,19 +831,25 @@ Settings:
       Enable Post Translations: Aktiveer plasingvertalings
       Never Translate: Moet nooit teks vertaal in
       Choose Language: Kies ’n taal
-      Description: Teks in die toeptaal word reeds uitgesluit. Voeg enige ander tale by wat u kan lees.
+      Description: Teks in die toeptaal word reeds uitgesluit. Voeg enige ander tale by wat u kan lees. Onvertaalde videoteks en outomatiese oorklankings gebruik ook hierdie lys.
       Remove Language: Vertaal {language}-teks weer
     Avoid translation:
       Avoid translation: Verkies onvertaalde videoteks
       Disabled: Gedeaktiveer
       Watch Only: Slegs video-koppelvlak
       Entire App: Hele toep
+      Untranslated Languages: Onvertaalde tale
+      All Languages: Alle tale
+      Readable Languages: Tale wat u lees
     Preferred API Backend:
       Yattee Server: Yattee-bediener
       Local API Extension Required: Die webtoep kan die plaaslike API slegs met die OpenTubeX Local API-blaaieruitbreiding gebruik.
       Install Local API Extension: Installeer die uitbreiding
     Video View Type:
       Full Width: Volle breedte
+      Per-Page View Types: Aansigtipes per bladsy
+      Global Setting: Gebruik globale instelling ({viewType})
+      For Page: Video-aansigtipe vir {page}
     Playlist View Type:
       Playlist View Type: Afspeellys-aansigtipe
     Grid Columns:
@@ -904,6 +915,7 @@ Settings:
     Invalid Engine: Voer ’n naam en ’n geldige HTTP- of HTTPS-soek-URL in wat %s bevat.
     Engine Limit: U kan tot {count} pasgemaakte soekenjins byvoeg.
   Theme Settings:
+    TV Layout: TV-uitleg
     Toggle Playback With Tab Icon: Speel en pouseer met die oortjie-ikoon
     Show New Tab Button Next to Tabs: Wys die Nuwe-oortjie-knoppie langs die oortjies
     Theme and Colors: "Tema en kleure"
@@ -1130,14 +1142,10 @@ Settings:
       Shorts: Kortvideo’s
       Screenshots: Skermkiekies
       Timestamp Notes: Tydstempelnotas
+      Volume: Volume
+      Seeking: Spoel
     Lights Off: Ligte af
     Mirror Video: "Spieël video"
-    Show Lights Off Toggle: Wys Ligte af-wisselaar
-    Show Volume Boost Toggle: Wys volumeversterking-wisselaar
-    Show Mono Audio Toggle: Wys mono-oudio-wisselaar
-    Show Mirror Video Toggle: "Wys video-spieëlwisselaar"
-    Show Rotate Video Menu: "Wys Draai video-kieslys"
-    Show Music Mode Toggle: Wys musiekmodus-wisselaar
     Swipe Gestures:
       Fullscreen Brightness: Volle helderheid in volskerm
       Left: Swiep aan linkerkant
@@ -1224,12 +1232,10 @@ Settings:
     Mono Audio: Mono-oudio
     Normalize Loudness: 'Normaliseer luidheid'
     Skip Silence: Slaan stilte oor
-    Show Skip Silence Toggle: Wys Slaan stilte oor-wisselaar
     Enable DLNA Casting: Aktiveer DLNA-uitsaai
     Enable Skip Silence by Default: Aktiveer Slaan stilte oor by verstek
     Enable Video Zoom: Aktiveer videozoem
     Enable Seek History: Aktiveer spoelgeskiedenis
-    Show Seek Bar Filmstrip: "Wys soekbalk-filmstrook"
     Pause on Stream Recovery: Pouseer by stroomherstel
     Continue Playback When Screen Is Locked: Speel voort wanneer die skerm gesluit is
     Switch to Audio in Background: 'Skakel in die agtergrond oor na klankformate'
@@ -1328,6 +1334,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Slim-TV’s en mediaspelers op u netwerk
       Cast To: Saai uit na
+      Hide Video Description: Maak die video swart terwyl dit aanhou speel
+    Auto Select Dubs: Speel video's in tale wat u nie lees nie met oorklanking
   Channel Settings:
     Channel Settings: Kanaalinstellings
     Channel Settings Description: Onthou die instellings wat u tydens kyk kies vir elke kanaal afsonderlik, sodat hulle weer toegepas word die volgende keer dat u een van sy video’s kyk.
@@ -1558,7 +1566,7 @@ Settings:
     Tab Image Cache Effect: Oortjieprente kan kortliks verdwyn en sal weer geskep word soos hul oortjies gebruik word.
     Playback Caches: Afspeelkasse
     Playback Caches Description: Stoor yt-dlp-stroom-URL’s tussen toepsessies, asook YouTube-spelerlêers. Die URL-kas geld slegs vir strome wat met yt-dlp opgehaal is.
-    Playback URL Cache Entry Size: Limiet van yt-dlp-stroom-URL-kas
+    Playback URL Cache Entry Size: Grootte van yt-dlp-stroom-URL-kas per video
     Playback URL Cache Entry Size Tooltip: Stel die maksimum grootte van elke gekaste yt-dlp-stroominskrywing. Stel dit op 0 MB om blywende kasgebruik vir yt-dlp-strome te deaktiveer.
     Clear Playback Caches: Wis afspeelkasse
     Clear Playback Caches Confirmation: Wis die yt-dlp- en spelerkasse?
@@ -2019,6 +2027,7 @@ Settings:
       Excluded Channels: Uitgeslote kanale
       Tooltip: Voer ’n kanaal-ID in om te verhoed dat SponsorBlock-segmente in video’s van daardie kanaal oorgeslaan word. Die ID moet presies ooreenstem en is hooflettersensitief.
     Always Show DeArrow Badge: Wys DeArrow-kenteken altyd
+    Segment Categories: Segmentkategorieë
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Aktiveer Return YouTube Dislike
@@ -2063,6 +2072,20 @@ Settings:
     Hint: "Verander die volgorde van die oortjies op die Intekeninge-bladsy. Versteekte oortjies behou hul plek vir wanneer jy hulle weer wys."
     Hidden: "(versteek)"
   Profile Setting: "Word net deur {profile} gebruik. Kies om eerder die gedeelde waarde te gebruik."
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch-rekening
+    Unofficial App Warning: OpenTubeX is nie ’n amptelike Twitch-toep nie. Wanneer u aanmeld, word wat u hier doen aan u Twitch-rekening gekoppel, en Twitch kan rekeninge wat nie-amptelike toeps gebruik, beperk.
+    Sign In Explanation: "OpenTubeX meld aan soos Twitch se TV-toepassing: u keur dit op Twitch se webwerf goed, en OpenTubeX sien nooit u wagwoord nie. Die aanmelding bly op hierdie toestel en word nie gesinkroniseer of gerugsteun nie. Wanneer u aangemeld is, kan u klets, die kanale wat u volg sinkroniseer, en uitsendings en video’s kyk in kwaliteite wat Twitch net aan aangemelde kykers bied, soos 1440p, waar hierdie toestel dit kan speel."
+    Sign In Instructions: Maak die aanmeldbladsy oop, meld by Twitch aan en voer die kode hieronder in.
+    Sign In: Meld aan
+    Sign Out: Meld af
+    Signed In As: By Twitch aangemeld as {name}
+    Signed Out: Van Twitch afgemeld
+    Revoke Failed: Van Twitch afgemeld, maar Twitch het nie bevestig dat die aanmelding beëindig is nie. U kan dit onder Verbindings in u Twitch-instellings ontkoppel.
+    Signed out by Twitch: Twitch het die aanmelding beëindig. Meld weer in Instellings aan om u rekening verder te gebruik.
+    Sync Follows: Sinkroniseer gevolgde kanale met Twitch
+    Synced: Met Twitch gesinkroniseer
+    Sync Failed: "Kon nie met Twitch sinkroniseer nie: {error}"
 Tutorial:
   Skip: Slaan oor
   Next: Volgende
@@ -2191,6 +2214,7 @@ Channel:
   Show refresh errors: "Wys herlaaifoute"
   Track removed videos: Spoor verwyderde video’s na
 Video:
+  Live videos cannot be marked as watched: 'Regstreekse uitsendings en komende video''s kan eers as gekyk gemerk word wanneer hulle verby is'
   Play in Background: "Speel in die agtergrond"
   Mark As Fully Watched: Merk as volledig gekyk
   AI-generated video summary: KI-gegenereerde video-opsomming
@@ -2318,6 +2342,11 @@ Video:
   Close Live Chat Replay: Sluit herspeel van regstreekse klets
   Live Chat Settings: Instellings vir regstreekse klets
   Show Live Chat Timestamps: Wys tydstempels
+  Chat Emotes:
+    Twitch: Twitch-emotes
+    BetterTTV: BetterTTV-emotes
+    FrankerFaceZ: FrankerFaceZ-emotes
+    SevenTV: 7TV-emotes
   Chat Filter: Kletsfilter
   Top Chat: Topklets
   All Messages: Alle boodskappe
@@ -2570,6 +2599,7 @@ Video:
       Copy as Markdown: Kopieer as Markdown
       Copied: Nota as Markdown gekopieer
       Obsidian Failed: Kon nie Obsidian oopmaak nie
+    Hide Video: Versteek video
   Watch:
     'Remaining preroll-ad time: {remindingTimeSeconds}s': 'Oorblywende tyd van voorafadvertensie: {remindingTimeSeconds}s'
     'Remaining SABR backoff time: {remindingTimeSeconds}s': 'Oorblywende SABR-wagtyd: {remindingTimeSeconds}s'
@@ -2585,6 +2615,8 @@ Video:
     Run: "Laat loop"
     LaunchCanceledTemplate: "{externalPlayer} is nie oopgemaak nie"
   Save Thumbnail: Bewaar duimnael
+  IP block account hint: OpenTubeX kan hierdie video’s ook met u YouTube-rekening speel. Meld aan onder Instellings > Rekeninge en sinkronisering.
+  Retry With YouTube Account: Probeer weer met YouTube-rekening
 Playlist:
   Close Playlist: Sluit afspeellys
   Add Playlist to Queue: Voeg afspeellys by tou
@@ -2822,6 +2854,7 @@ Tooltips:
     Add to YouTube Watch History: "Video’s wat u speel, word by u YouTube-kykgeskiedenis gevoeg, sodat YouTube se aanbevelings daaruit leer. Niks word bygevoeg terwyl die geskiedenis op YouTube onderbreek is nie."
     YouTube Watch History: "Of YouTube die video’s wat u met hierdie kanaal kyk, op elke toestel stoor. As u dit afskakel, word die kykgeskiedenis op YouTube onderbreek."
     Rate Videos: "Wys knoppies om van video's en plasings te hou of nie te hou nie. Om jou gradering te wys, word elke video wat jy oopmaak met jou rekening op YouTube opgesoek, sodat YouTube leer watter video's jy oopmaak, selfs wanneer hulle nie by jou kykgeskiedenis gevoeg word nie. Graderings van plasings word nie opgesoek nie, so net dié wat jy hier gee, word gewys."
+    Play With Account: "Wanneer YouTube weier om ’n video sonder aanmelding te speel, byvoorbeeld weens ’n IP-versperring, ’n “ek is nie ’n robot nie”-kontrole of ’n ouderdomsbeperking, versoek OpenTubeX dit dadelik weer met jou rekening, in plaas daarvan om aan te bied om dit daarmee weer te probeer. YouTube kom dan te wete watter van hierdie video’s jy speel, selfs wanneer hulle nie by jou kykgeskiedenis gevoeg word nie."
   General Settings:
     Invidious Instance Credentials: 'Slegs nodig as die instansie ''n gebruikersnaam en wagwoord vra. Hulle word slegs op hierdie toestel gestoor en slegs na hierdie instansie gestuur.'
     Reply Notifications: "OpenTubeX kyk die kommentaar wat jy volg na vir nuwe antwoorde. Dit laat jou ook weet wanneer ’n skepper een van jou kommentare ’n hartjie gee. ’n Kommentaar bly gevolg totdat 30 dae verbygaan sonder nuwe antwoorde, hartjies of dat jy dit oopmaak. Tot 50 kommentare bly gevolg, so as jy meer volg, hou jy op om dié te volg wat die langste onaktief was. Volg enige kommentaar met die klokknoppie langsaan."
@@ -2862,6 +2895,7 @@ Tooltips:
     Notifications: Kies hoe OpenTubeX jou van regstreekse uitsendings, nuwe oplaaie en outomatiese aflaaie in kennis stel. Met Stelsel en in die app verskyn kennisgewings in OpenTubeX terwyl jy dit gebruik, andersins as stelselkennisgewings, en die klok hou hulle. Af versteek ook die kennisgewingopsies.
     Ignore System Haptics Setting: Vibreer by lang drukke en gebare, selfs wanneer aanraakterugvoer in Android se instellings af is.
     Content Language: Die taal waarin YouTube videotitels en -beskrywings vertaal, as daar 'n vertaling is, en wat dit vir datums en tellings gebruik. Geld slegs vir die plaaslike API.
+    Untranslated Languages: „Tale wat u lees” behou YouTube se vertalings van videotitels, -beskrywings en -hoofstukke, en van kanaalbeskrywings, in ander tale. U lees die toeptaal, die inhoudtaal en die tale wat onder „Vertaling” bygevoeg is. ’n Video se taal kom uit sy oudio wanneer YouTube dit noem, anders word dit uit die teks bespeur. Kanaalname behou altyd hul oorspronklike teks.
   Proxy Settings:
     IP Block Recovery Script Path: Pad na skriplêer wat uitgevoer word wanneer ’n IP-blokkering bespeur word. OpenTubeX wag totdat dit klaar is en herlaai dan die video. As terugval geaktiveer is, loop dit slegs wanneer terugval ook misluk.
   Player Settings:
@@ -2898,6 +2932,7 @@ Tooltips:
     Enable Timestamp Notes: "Voeg 'n spelerknoppie en die N-kortpad by wat die video laat wag en 'n notas oopmaak wat na die huidige oomblik skakel. Notas kan as Markdown gekopieer word of, op die rekenaar, by Obsidian gevoeg word."
     Obsidian Vault: Naam van die Obsidian-kluis vir tydstempelnotas. Wanneer dit gestel is, kan notas by Obsidian gevoeg word. Die notas van elke video word versamel in 'n nota wat na die video vernoem is, in die kluis se vouer vir nuwe notas.
     Double-Tap With Two Fingers to Skip Chapters: "Dubbeltik met twee vingers aan die regterkant van die video om na die volgende hoofstuk te spring, of aan die linkerkant om na die begin van die huidige hoofstuk terug te keer. In die eerste 3 sekondes van 'n hoofstuk gaan die linkerkant eerder na die vorige hoofstuk, sodat elke herhaling nog een hoofstuk verder terug gaan."
+    Auto Select Dubs: Wanneer ’n video se oorspronklike oudio in ’n taal is wat u nie lees nie, word sy oorklanking in ’n taal wat u wel lees gespeel, indien dit een het. U lees die toeptaal, die inhoudtaal en die tale wat onder „Vertaling” bygevoeg is. U kan steeds ’n ander oudiosnit in die speler kies.
   Download Settings:
     Download Folder: Video’s word in hierdie vouer gestoor. Laat leeg om u stelsel se Aflaaie-vouer te gebruik.
     Global Additional yt-dlp Arguments: Bykomende opdragreëlargumente wat vir elke aflaai aan yt-dlp deurgegee word, byvoorbeeld --cookies-from-browser firefox.
@@ -2947,6 +2982,7 @@ Tooltips:
     Track Removed Videos: Wanneer ’n video uit die nuutste oplaaie van ’n kanaal waarop u ingeteken is verdwyn, gaan OpenTubeX dit twee keer na en lys dit onder Verwyderde video’s as dit geskrap, privaat gemaak of ongelys gemaak is, of nie meer beskikbaar is nie. Dit kan net video’s opmerk wat voorheen in die voere verskyn het, en gaan die ouer video’s van tyd tot tyd na. U kan dit vir ’n kanaal in sy intekeninstellings afskakel. Vereis die metadatageskiedenis, wat saam daarmee aangeskakel word. Dit hou hul titels en duimnaels, en as u dit uitvee, word die verwyderde video’s ook uitgevee.
     Check Older Videos: Hoe gereeld OpenTubeX sommige van die video’s nagaan wat nie meer onder die nuutste oplaaie van nagespoorde kanale is nie, en die totale kyktellings van sommige kanale. Wanneer ’n kanaal se kyktelling daal, word sy video’s gouer nagegaan, maar slegs die nagaan van elke video besluit of dit verwyder is.
   Theme Settings:
+    TV Layout: Wys groot rye video's waardeur 'n afstandbeheer beweeg, maak bladsye oop vanaf 'n balk aan die kant en speel video's op die hele skerm. Android TV en Google TV begin met dit aan.
     Toggle Playback With Tab Icon: Om op die ikoon van ’n oortjie met ’n video wat speel of gepouseer is te klik, pouseer of hervat dit sonder om na daardie oortjie oor te skakel.
     Only Show Important Notifications: Versteek kennisgewings in die app wat slegs 'n aksie bevestig of 'n status meld, insluitend dié wat Ontdoen bied. Foute, waarskuwings, herinneringe wat jy opgestel het en kennisgewings wat vir 'n besluit vra, soos bywerkingsversoeke, verskyn steeds. Agtergrondvordering, soos die verfris van intekeninge, word in die globale vorderingsbalk gewys in plaas van as 'n kennisgewing. Stelselkennisgewings word nie geraak nie.
     Thumbnail Size: Skaal videoduimnaels in roosters en lyste. Roosters met ’n vaste aantal kolomme of die aansigtipe Volle breedte vul eerder elke ry, dus verander dit daar slegs lysduimnaels en kortvideo’s. Vensters van foongrootte beperk roosterduimnaels tot 100%.
@@ -2965,6 +3001,8 @@ Tooltips:
     Disable Hardware Acceleration: Deaktiveer GPU-hardewareversnelling. Kan grafiese probleme oplos, maar sal waarskynlik swakker presteer.
   SponsorBlock Settings:
     Always Show DeArrow Badge: Hou die DeArrow-knoppie sigbaar op video's waarvan die titel of duimnael deur DeArrow vervang is, in plaas van net wanneer die muis daaroor beweeg.
+  Twitch Account Settings:
+    Sync Follows: Kanale wat u op Twitch volg, word ook hier gevolg, en kanale wat u daar ontvolg, word ook hier ontvolg. As u ’n Twitch-kanaal hier volg of ontvolg, gebeur dieselfde op Twitch. Die eerste sinkronisering voeg slegs kanale by.
 Yattee Server:
   API Error (Click to copy): Yattee-bedienerfout (klik om te kopieer)
   Errors:
@@ -3018,11 +3056,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: Wis A-B-herhaling
   Video Zoom In: Zoem in op die video
   Video Zoom Out: Zoem uit van die video
+  Rotate Video Clockwise: Draai die video kloksgewys
+  Rotate Video Counterclockwise: Draai die video antikloksgewys
   Tab Switcher: Oortjiewisselaar
   Undo Seek: Ontdoen die laaste spoel
   Redo Seek: Doen ’n ontdane spoel oor
   New Incognito Tab: Skep ’n nuwe incognito-oortjie
   Shortcuts Label: Kortpaaie
+  Refresh Subscriptions: Herlaai die intekeningvoer
 CommandPalette:
   Title: Opdragpalet
   Open: Maak opdragpalet oop
@@ -3327,6 +3368,7 @@ Digital Wellbeing:
   Time for bed: Dis slaaptyd
   Bedtime started at: U slaaptyd het om {time} begin.
   Remind Me in 10 Minutes: Herinner my oor 10 minute
+  Skip Tonight: "Slaan vanaand oor"
 Notification Center:
   Notifications: "Kennisgewings"
   Notifications With Unread: "Kennisgewings ({count} ongelees)"
@@ -3450,3 +3492,16 @@ Removed Videos:
     Private: "{channel} het ’n video privaat gemaak"
     Unlisted: "{channel} het ’n video ongelys gemaak"
     Unavailable: ’n Video van {channel} is nie meer beskikbaar nie
+Twitch Account:
+  Message Unconfirmed: "Twitch het die boodskap nie bevestig nie, dus is dit dalk nie gestuur nie."
+  Send a Message: Stuur ’n boodskap as {name}
+  Send: Stuur
+  Follow Failed: "Kon nie {name} op Twitch volg nie: {error}"
+  Unfollow Failed: "Kon nie {name} op Twitch ontvolg nie: {error}"
+  Follows Synced: "Gevolgde kanale vanaf Twitch gesinkroniseer: {added} bygevoeg, {removed} verwyder"
+Emote Picker:
+  Emotes: Emotes
+  Search Emotes: Soek emotes
+  No Emotes Found: Geen emotes gevind nie
+  Subscriber Emote: "{name}, vir vlak {tier}-intekenaars"
+  Follower Emote: "{name}, vir volgers"

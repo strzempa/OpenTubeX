@@ -345,6 +345,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Fjarlægir myndskeið um leið og þau ná prósentumörkum fyrir áhorf sem stillt eru í persónuverndarstillingum."
   Removal threshold: "Mörk fyrir fjarlægingu"
   Removal threshold Tooltip: "Myndskeið eru fjarlægð þegar valinni prósentu er náð og ekki meira en 2 mínútur eru eftir. Við 0% eru þau fjarlægð þegar spilun hefst. Við 100% eru þau fjarlægð þegar spilun lýkur."
+  Play audio only: "Spila aðeins hljóð"
+  Play audio only Tooltip: "Spilar myndskeið þessa spilunarlista á hljóðsniðum, sem sparar gögn. Þú getur skipt yfir á myndsnið meðan þú horfir."
   Repair Playlists: Lagfæra spilunarlista
   Repair Description: Endurheimtu upplýsingar sem vantar um myndskeið eftir innflutning spilunarlista. Röð spilunarlista helst óbreytt.
   Remove Unavailable Videos: "Fjarlægðu ótiltæk myndbönd"
@@ -465,6 +467,7 @@ Settings:
     Sync Now: "Samstilla núna"
     Synced: "Samstillt við YouTube"
     Sync Failed: "Ekki tókst að samstilla við YouTube: {error}"
+    Play With Account: "Spila útilokuð myndskeið sjálfkrafa með þessum reikningi"
   Diagnostics:
     Diagnostics: Greining
     Description: Á meðan greiningarannáll er virkur geymir OpenTubeX nýleg annálaskilaboð í minni svo þú getir hengt þau við villutilkynningar. Það vistar þau aldrei né sendir að eigin frumkvæði og ef slökkt er á annálnum er þeim eytt. Skýrslur sleppa vafrakökum, tókum, IP-tölum og URL-færibreytum, en þær geta innihaldið auðkenni myndskeiða sem þú spilaðir, svo farðu yfir skýrslu áður en þú deilir henni.
@@ -537,6 +540,8 @@ Settings:
     Advanced: Ítarlegt
     Advanced Description: Bakendar, biðminni, ytri verkfæri, milliþjónn og greining
     Alternative providers: Veitur myndbanda og lýsigagna
+    Providers: Veitur
+    System: Kerfi
   Highlight Changed Settings: Auðkenna stillingar sem víkja frá sjálfgefnum gildum
   Reset Setting to Default: Endurstilla á sjálfgefið gildi
   Performance Impact:
@@ -652,13 +657,16 @@ Settings:
       Enable Post Translations: Virkja þýðingar færslna
       Never Translate: Aldrei þýða texta á
       Choose Language: Veldu tungumál
-      Description: Texti á tungumáli forritsins er þegar undanskilinn. Bættu við öðrum tungumálum sem þú getur lesið.
+      Description: Texti á tungumáli forritsins er þegar undanskilinn. Bættu við öðrum tungumálum sem þú getur lesið. Óþýddur myndbandstexti og sjálfvirk talsetning nota einnig þennan lista.
       Remove Language: Þýða texta á {language} aftur
     Avoid translation:
       Avoid translation: Kjósa óþýddan myndbandstexta
       Disabled: Óvirkt
       Watch Only: Aðeins myndbandsviðmót
       Entire App: Allt forritið
+      Untranslated Languages: Óþýdd tungumál
+      All Languages: Öll tungumál
+      Readable Languages: Tungumál sem þú lest
     Playlist View Type:
       Playlist View Type: Útlit spilunarlista
     Show Thumbnail Previews: Sýna forskoðun smámynda
@@ -675,6 +683,9 @@ Settings:
       Tablet: 'Spjaldtölva'
     Video View Type:
       Full Width: Full breidd
+      Per-Page View Types: Skoðunartegundir eftir síðu
+      Global Setting: Nota almenna stillingu ({viewType})
+      For Page: Tegund myndskeiðsskoðunar fyrir {page}
     Grid Columns:
       Grid Columns: Dálkar hnitanets
       Playlist Grid Columns: Dálkar hnitanets spilunarlista
@@ -735,6 +746,7 @@ Settings:
     Invalid Engine: Sláðu inn heiti og gilda HTTP- eða HTTPS-leitarslóð sem inniheldur %s.
     Engine Limit: Þú getur bætt við allt að {count} sérsniðnum leitarvélum.
   Theme Settings:
+    TV Layout: Sjónvarpsuppsetning
     Toggle Playback With Tab Icon: Spila og gera hlé með flipatákninu
     Show New Tab Button Next to Tabs: Sýna hnappinn fyrir nýjan flipa við hlið flipanna
     Theme and Colors: "Þema og litir"
@@ -950,9 +962,6 @@ Settings:
     Minimum Pause Before Rewinding: "Lágmarkshlé áður en spólað er til baka"
     Mono Audio: 'Einóma hljóð'
     Normalize Loudness: 'Jafna hljóðstyrk'
-    Show Mono Audio Toggle: 'Sýna rofa fyrir einóma hljóð'
-    Show Mirror Video Toggle: "Sýna rofa til að spegla myndskeið"
-    Show Rotate Video Menu: "Sýna valmyndina Snúa myndskeiði"
     Pause on Stream Recovery: "Gera hlé við endurheimt streymis"
     Buffering:
       Buffering: Biðminni
@@ -976,13 +985,10 @@ Settings:
       Quality Limit on Metered Networks: "Gæðamörk á mældum netum"
       No Limit: "Engin mörk"
       Tooltip: "Á farsímagögnum og öðrum mældum netum byrja myndskeið í þessum gæðum eða lægri. Þú getur samt valið meiri gæði í spilaranum."
-    Show Music Mode Toggle: "Sýna rofa fyrir tónlistarham"
     Enable DLNA Casting: "Virkja DLNA-streymi"
     Skip Unavailable Playlist Videos: "Sleppa óaðgengilegum myndskeiðum í spilunarlistum"
     Lights Off: Slökkva ljósin
     Mirror Video: "Spegla myndskeið"
-    Show Lights Off Toggle: Sýna rofa til að slökkva ljósin
-    Show Volume Boost Toggle: "Sýna rofa fyrir hljóðstyrksaukningu"
     Swipe Gestures:
       Fullscreen Brightness: Hámarksbirta í skjáfylli
       Left: Strjúka vinstra megin
@@ -1063,11 +1069,9 @@ Settings:
     Autoplay Next Short: Spila næsta Shorts-myndband sjálfkrafa
     Remember Volume: Muna hljóðstyrk
     Skip Silence: Sleppa þögn
-    Show Skip Silence Toggle: Sýna rofa fyrir að sleppa þögn
     Enable Skip Silence by Default: Sleppa þögn sjálfgefið
     Enable Video Zoom: Virkja aðdrátt í myndbandi
     Enable Seek History: Virkja stökkferil
-    Show Seek Bar Filmstrip: "Sýna myndræmu leitarstiku"
     Voice-over Translation:
       Title: Talsetningarþýðing
       Attribution: (með tækni frá Yandex)
@@ -1114,6 +1118,8 @@ Settings:
       Shorts: Shorts
       Screenshots: Skjámyndir
       Timestamp Notes: Tímamerktar glósur
+      Volume: Hljóðstyrkur
+      Seeking: Spólun
     Enable FCast: "Virkja FCast"
     Screenshot:
       Legacy Formats: "Eldri snið"
@@ -1148,6 +1154,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Snjallsjónvörp og margmiðlunarspilarar á netinu þínu
       Cast To: Streyma í
+      Hide Video Description: Gerir myndskeiðið svart á meðan það heldur áfram að spilast
+    Auto Select Dubs: Spila myndbönd á tungumálum sem þú lest ekki með talsetningu
   Channel Settings:
     Channel Settings: Rásarstillingar
     Channel Settings Description: Muna stillingarnar sem þú velur við áhorf fyrir hverja rás, svo þær verði notaðar aftur næst þegar þú horfir á myndband frá henni.
@@ -1372,7 +1380,7 @@ Settings:
     Tab Image Cache Effect: Myndir flipa kunna að hverfa um stund og verða endurgerðar þegar fliparnir eru notaðir.
     Playback Caches: Spilunarskyndiminni
     Playback Caches Description: Geymir vefslóðir yt-dlp-strauma milli forritsseta ásamt skrám YouTube-spilarans. Vefslóðaskyndiminnið á aðeins við um strauma sem eru sóttir með yt-dlp.
-    Playback URL Cache Entry Size: Stærðartakmörk vefslóðafærslna yt-dlp-strauma
+    Playback URL Cache Entry Size: Skyndiminnisstærð vefslóða yt-dlp-strauma fyrir hvert myndskeið
     Playback URL Cache Entry Size Tooltip: Stillir hámarksstærð hverrar færslu yt-dlp-straums í skyndiminni. Stilltu á 0 MB til að slökkva á varanlegri skyndivistun yt-dlp-strauma.
     Clear Playback Caches: Hreinsa spilunarskyndiminni
     Clear Playback Caches Confirmation: Hreinsa skyndiminni yt-dlp og spilarans?
@@ -1810,6 +1818,7 @@ Settings:
     Custom Color: Sérsniðinn litur
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Sýna alltaf DeArrow-merki
+    Segment Categories: Flokkar búta
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Virkja Return YouTube Dislike
@@ -1844,6 +1853,20 @@ Settings:
     Hint: "Breyttu röð flipanna á síðunni Áskriftir. Faldir flipar halda sæti sínu þar til þú birtir þá aftur."
     Hidden: "(falið)"
   Profile Setting: "Aðeins notað af {profile}. Veldu til að nota sameiginlega gildið í staðinn."
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch-reikningur
+    Unofficial App Warning: OpenTubeX er ekki opinbert Twitch-forrit. Þegar þú skráir þig inn tengist það sem þú gerir hér Twitch-reikningnum þínum og Twitch getur takmarkað reikninga sem nota óopinber forrit.
+    Sign In Explanation: "OpenTubeX skráir sig inn eins og sjónvarpsforrit Twitch: þú samþykkir innskráninguna á vefsvæði Twitch og OpenTubeX sér aldrei lykilorðið þitt. Innskráningin helst á þessu tæki og er hvorki samstillt né afrituð. Eftir innskráningu geturðu spjallað, samstillt rásirnar sem þú fylgir og horft á útsendingar og myndskeið í gæðum sem Twitch býður aðeins innskráðum áhorfendum, eins og 1440p, þar sem þetta tæki getur spilað þau."
+    Sign In Instructions: Opnaðu innskráningarsíðuna, skráðu þig inn á Twitch og sláðu inn kóðann hér fyrir neðan.
+    Sign In: Skrá inn
+    Sign Out: Skrá út
+    Signed In As: Innskráning á Twitch sem {name}
+    Signed Out: Skráð út af Twitch
+    Revoke Failed: Útskráning af Twitch tókst, en Twitch staðfesti ekki að innskráningunni væri lokið. Þú getur aftengt hana undir Tengingar í Twitch-stillingunum þínum.
+    Signed out by Twitch: Twitch batt enda á innskráninguna. Skráðu þig aftur inn í stillingum til að halda áfram að nota reikninginn þinn.
+    Sync Follows: Samstilla rásir sem þú fylgir við Twitch
+    Synced: Samstillt við Twitch
+    Sync Failed: "Ekki tókst að samstilla við Twitch: {error}"
 Tutorial:
   Skip: Sleppa
   Next: Næsta
@@ -1958,6 +1981,7 @@ Channel:
   Show refresh errors: "Sýna villur við uppfærslu"
   Track removed videos: Vakta fjarlægð myndskeið
 Video:
+  Live videos cannot be marked as watched: 'Ekki er hægt að merkja beinar útsendingar og væntanleg myndskeið sem skoðuð fyrr en þeim lýkur'
   Play in Background: "Spila í bakgrunni"
   Info panel source: 'Heimild: {source}'
   External DRM Protected: "Ekki er hægt að spila DRM-varin myndskeið í OpenTubeX, þar sem þau krefjast notkunar lokaðs séreignarhugbúnaðar."
@@ -2052,6 +2076,11 @@ Video:
   Close Live Chat Replay: Loka endurspilun beins spjalls
   Live Chat Settings: Stillingar beins spjalls
   Show Live Chat Timestamps: Sýna tímamerki
+  Chat Emotes:
+    Twitch: Twitch-tjáknmyndir
+    BetterTTV: BetterTTV-tjáknmyndir
+    FrankerFaceZ: FrankerFaceZ-tjáknmyndir
+    SevenTV: 7TV-tjáknmyndir
   Chat Filter: Spjallsía
   Top Chat: Helstu skilaboð
   All Messages: Öll skilaboð
@@ -2302,6 +2331,7 @@ Video:
       Copy as Markdown: Afrita sem Markdown
       Copied: Glósa afrituð sem Markdown
       Obsidian Failed: Ekki tókst að opna Obsidian
+    Hide Video: Fela myndskeið
   External Media:
     Open Local Network Link: "Opna {url}? Þessi tengill vísar á þessa tölvu eða staðarnetið þitt."
     Dislikes: "Neikvætt atkvæði | Neikvæð atkvæði"
@@ -2338,6 +2368,8 @@ Video:
     Run: "Keyra"
     LaunchCanceledTemplate: "{externalPlayer} var ekki opnað"
   Save Thumbnail: Vista smámynd
+  IP block account hint: OpenTubeX getur líka spilað þessi myndskeið með YouTube-reikningnum þínum. Skráðu þig inn undir Stillingar > Reikningar og samstilling.
+  Retry With YouTube Account: Reyna aftur með YouTube-reikningi
 Playlist:
   Playlist Already Preloaded: "Öll myndskeið spilunarlistans eru þegar forhlaðin"
   Playlist Preload Progress: "Forhleðsla myndskeiða: {completed} af {requested}"
@@ -2574,6 +2606,7 @@ Tooltips:
     Rate Videos: "Sýnir hnappa til að líka við og líka ekki við myndskeið og færslur. Til að sýna einkunnina þína er hvert myndskeið sem þú opnar flett upp á YouTube með reikningnum þínum, svo YouTube veit hvaða myndskeið þú opnar, jafnvel þegar þeim er ekki bætt við áhorfsferilinn þinn. Einkunnum færslna er ekki flett upp, svo aðeins þær sem þú gefur hér birtast."
     Sync Subscriptions: "Rásum sem þú gerist áskrifandi að á YouTube er bætt við „Allar rásir“, og rásir sem þú segir upp áskrift að þar eru fjarlægðar úr öllum notkunarsniðum. Að gerast áskrifandi eða segja upp áskrift hér í „Allar rásir“ gerir það sama á YouTube."
     Sync Playlists: "YouTube-spilunarlistarnir þínir, „Horfa síðar“ og „Myndskeið sem mér líkar“ birtast í „Spilunarlistarnir þínir“, og breytingar sem þú gerir á þeim hér eru einnig gerðar á YouTube. Þeir eru ekki samstilltir við önnur tæki þín og eru ekki teknir með þegar þú flytur út alla spilunarlista eða tekur afrit af gögnunum þínum. Þegar þú slekkur á þessu eða skráir þig út geturðu haldið þeim á þessu tæki sem venjulegum spilunarlistum. Þeir verða áfram á YouTube hvort sem er."
+    Play With Account: "Þegar YouTube neitar að spila myndskeið án innskráningar, til dæmis vegna útilokunar á IP-vistfangi, „ég er ekki vélmenni“-prófunar eða aldurstakmarkana, biður OpenTubeX strax aftur um það með reikningnum þínum í stað þess að bjóða upp á að reyna aftur með honum. YouTube fær þá að vita hvaða myndskeið af þessum þú spilar, jafnvel þegar þeim er ekki bætt við áhorfsferilinn þinn."
   General Settings:
     Invidious Instance Credentials: 'Aðeins nauðsynlegt ef tilvikið biður um notandanafn og lykilorð. Þau eru aðeins vistuð á þessu tæki og aðeins send til þessa tilviks.'
     Reply Notifications: "OpenTubeX athugar hvort ný svör berist við athugasemdunum sem þú vaktar. Það lætur þig líka vita þegar höfundur gefur einni af athugasemdunum þínum hjarta. Athugasemd helst vöktuð þar til 30 dagar líða án nýrra svara, hjarta eða þess að þú opnir hana. Allt að 50 athugasemdir haldast vöktaðar, þannig að ef þú vaktar fleiri hættir vöktun á þeim sem hafa verið óvirkar lengst. Vaktaðu hvaða athugasemd sem er með bjölluhnappnum við hliðina á henni."
@@ -2614,6 +2647,7 @@ Tooltips:
     Notifications: Veldu hvernig OpenTubeX lætur þig vita af beinum útsendingum, nýjum myndskeiðum og sjálfvirkum niðurhölum. Með Kerfi og í forritinu birtast tilkynningar í OpenTubeX á meðan þú notar það og annars sem kerfistilkynningar, og bjallan geymir þær. Slökkt felur einnig tilkynningavalkostina.
     Ignore System Haptics Setting: Titra við langt ýtt og bendingar jafnvel þegar slökkt er á snertisvörun í stillingum Android.
     Content Language: Tungumálið sem YouTube þýðir titla og lýsingar myndskeiða á, ef þýðing er til, og notar fyrir dagsetningar og fjölda. Gildir aðeins um staðbundna API-ið.
+    Untranslated Languages: „Tungumál sem þú lest“ heldur þýðingum YouTube á titlum, lýsingum og köflum myndbanda, og á lýsingum rása, á öðrum tungumálum. Þú lest tungumál forritsins, tungumál efnis og tungumálin sem bætt var við undir „Þýðing“. Tungumál myndbands er fengið úr hljóði þess þegar YouTube tilgreinir það, annars er það greint út frá textanum. Heiti rása halda alltaf upprunalegum texta sínum.
   Proxy Settings:
     IP Block Recovery Script Path: Slóð að skriftuskrá sem keyra skal þegar vart verður við að IP-tölu hafi verið lokað. OpenTubeX bíður eftir að keyrslu ljúki og endurhleður síðan myndbandinu. Ef varaleið er virk er skriftan aðeins keyrð þegar varaleiðin bregst einnig.
   Player Settings:
@@ -2650,6 +2684,7 @@ Tooltips:
     Enable Timestamp Notes: "Bætir við hnappi í spilarann og flýtilyklinum N sem gera hlé á myndskeiðinu og opna glósu sem tengir á núverandi augnablik. Hægt er að afrita glósur sem Markdown eða, á tölvu, bæta þeim við Obsidian."
     Obsidian Vault: Heiti Obsidian-hvelfingarinnar fyrir tímamerktar glósur. Þegar það er stillt er hægt að bæta glósum við Obsidian. Glósur hvers myndskeiðs eru teknar saman í glósu sem nefnd er eftir myndskeiðinu, í möppu hvelfingarinnar fyrir nýjar glósur.
     Double-Tap With Two Fingers to Skip Chapters: "Tvísmelltu með tveimur fingrum hægra megin á myndskeiðinu til að hoppa í næsta kafla, eða vinstra megin til að fara aftur í upphaf núverandi kafla. Fyrstu 3 sekúndur kafla fer vinstri hliðin í staðinn í fyrri kafla, svo með því að endurtaka það ferðu aftur á bak í gegnum kaflana."
+    Auto Select Dubs: Þegar upprunalegt hljóð myndbands er á tungumáli sem þú lest ekki er talsetning þess spiluð á tungumáli sem þú lest, ef hún er til. Þú lest tungumál forritsins, tungumál efnis og tungumálin sem bætt var við undir „Þýðing“. Þú getur samt valið aðra hljóðrás í spilaranum.
   Download Settings:
     Download Folder: Myndbönd vistast í þessa möppu. Skildu reitinn eftir auðan til að nota niðurhalsmöppu kerfisins.
     Global Additional yt-dlp Arguments: Viðbótarviðföng skipanalínu sem eru send til yt-dlp við hvert niðurhal, til dæmis --cookies-from-browser firefox.
@@ -2699,6 +2734,7 @@ Tooltips:
     Track Removed Videos: Þegar myndskeið hverfur úr nýjustu upphleðslum rásar sem þú ert áskrifandi að kannar OpenTubeX það tvisvar og birtir það undir Fjarlægð myndskeið ef því var eytt, það gert að einkamyndskeiði eða óskráð, eða ef það er ekki lengur tiltækt. Það getur aðeins tekið eftir myndskeiðum sem áskriftastraumarnir sýndu áður og athugar þau eldri öðru hverju. Þú getur slökkt á því fyrir rás í áskriftarstillingum hennar. Krefst lýsigagnaferilsins, sem kveikist um leið. Hann geymir titla og smámyndir þeirra, og ef hann er hreinsaður hreinsast fjarlægðu myndskeiðin einnig.
     Check Older Videos: Hversu oft OpenTubeX athugar sum þeirra myndskeiða sem eru ekki lengur meðal nýjustu upphleðslna vaktaðra rása, og heildaráhorf sumra rása. Þegar áhorfum rásar fækkar eru myndskeið hennar athuguð fyrr, en aðeins athugun hvers myndskeiðs sker úr um hvort það var fjarlægt.
   Theme Settings:
+    TV Layout: Sýnir stórar raðir myndskeiða sem þú ferð um með fjarstýringu, opnar síður af stiku til hliðar og spilar myndskeið á öllum skjánum. Android TV og Google TV byrja með þetta virkt.
     Toggle Playback With Tab Icon: Ef smellt er á tákn flipa með myndskeiði í spilun eða í hléi er gert hlé á því eða það haldið áfram án þess að skipta yfir á þann flipa.
     Only Show Important Notifications: Felur tilkynningar í forritinu sem aðeins staðfesta aðgerð eða greina frá stöðu, þar á meðal þær sem bjóða upp á Afturkalla. Villur, viðvaranir, áminningar sem þú hefur sett upp og tilkynningar sem biðja um ákvörðun, eins og uppfærslubeiðnir, birtast áfram. Framvinda bakgrunnsaðgerða, eins og uppfærsla áskrifta, birtist á almennu framvindustikunni í stað tilkynningar. Kerfistilkynningar verða ekki fyrir áhrifum.
     Visible Search Suggestions: "Stillir hversu margar færslur úr leitarferli og tillögur leitarstikan sýnir áður en fletta þarf listanum. Listinn nær aldrei út fyrir neðri brún gluggans."
@@ -2715,6 +2751,8 @@ Tooltips:
     Click Scrollbar Track to Scroll: "Smellur á skrunstiku utan við sleða hennar flettir um það bil einni síðu í átt að smellinum. Meðan þetta er virkt grípur sýnileg skrunstika smelli sem ætlaðir eru atriðum undir henni. Skrunstika flipastikunnar virkar alltaf svona."
   SponsorBlock Settings:
     Always Show DeArrow Badge: Halda DeArrow-hnappnum sýnilegum á myndskeiðum þar sem DeArrow hefur skipt út titli eða smámynd, í stað þess að sýna hann aðeins þegar bendill er yfir.
+  Twitch Account Settings:
+    Sync Follows: Rásum sem þú fylgir á Twitch er líka fylgt hér, og þegar þú hættir að fylgja rás þar er líka hætt að fylgja henni hér. Ef þú fylgir Twitch-rás hér eða hættir að fylgja henni gerist það sama á Twitch. Fyrsta samstillingin bætir aðeins við rásum.
 The playlist is at the beginning. Enable loop to continue playing: Þú ert við upphaf spilunarlistans. Kveiktu á endurtekningu til að halda spilun áfram
 External link opening has been disabled in Settings → Privacy: Slökkt hefur verið á opnun ytri tengla undir Stillingar → Persónuvernd
 KeyboardShortcutPrompt:
@@ -2754,11 +2792,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: Hreinsa A-B-endurtekningu
   Video Zoom In: Auka aðdrátt á myndbandi
   Video Zoom Out: Minnka aðdrátt á myndbandi
+  Rotate Video Clockwise: Snúa myndskeiðinu réttsælis
+  Rotate Video Counterclockwise: Snúa myndskeiðinu rangsælis
   Tab Switcher: Flipaskiptir
   Undo Seek: Afturkalla síðasta stökk
   Redo Seek: Endurtaka afturkallað stökk
   New Incognito Tab: Stofna nýjan huliðsflipa
   Shortcuts Label: Flýtileiðir
+  Refresh Subscriptions: Endurnýja áskriftastrauminn
 CommandPalette:
   Title: Skipanaspjald
   Open: Opna skipanaspjald
@@ -3132,6 +3173,7 @@ Digital Wellbeing:
   Time for bed: "Kominn háttatími"
   Bedtime started at: "Háttatíminn þinn hófst kl. {time}."
   Remind Me in 10 Minutes: "Minna mig á eftir 10 mínútur"
+  Skip Tonight: "Sleppa í kvöld"
 Notification Center:
   Notifications: "Tilkynningar"
   Notifications With Unread: "Tilkynningar (ólesnar: {count})"
@@ -3255,3 +3297,16 @@ Removed Videos:
     Private: "{channel} gerði myndskeið að einkamyndskeiði"
     Unlisted: "{channel} gerði myndskeið óskráð"
     Unavailable: Myndskeið frá {channel} er ekki lengur tiltækt
+Twitch Account:
+  Message Unconfirmed: "Twitch staðfesti ekki skilaboðin, svo þau hafa hugsanlega ekki verið send."
+  Send a Message: Senda skilaboð sem {name}
+  Send: Senda
+  Follow Failed: "Ekki tókst að fylgja {name} á Twitch: {error}"
+  Unfollow Failed: "Ekki tókst að hætta að fylgja {name} á Twitch: {error}"
+  Follows Synced: "Rásir sem þú fylgir samstilltar frá Twitch: {added} bætt við, {removed} fjarlægðar"
+Emote Picker:
+  Emotes: Tjáknmyndir
+  Search Emotes: Leita í tjáknmyndum
+  No Emotes Found: Engar tjáknmyndir fundust
+  Subscriber Emote: "{name}, fyrir áskrifendur á stigi {tier}"
+  Follower Emote: "{name}, fyrir fylgjendur"

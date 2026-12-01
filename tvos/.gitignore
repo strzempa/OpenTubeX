@@ -1,3 +1,6 @@
-xcuserdata/
-# Your signing team, read by Signing.xcconfig. Copy Local.xcconfig.example to create it.
+# Written by _scripts/prepareTvos.mjs
+Generated/
+Generated.xcconfig
+# Your signing team, read by Signing.xcconfig (OpenTubeXTV) and OpenTubeX.xcconfig (OpenTubeX). Copy Local.xcconfig.example to create it.
 Local.xcconfig
+xcuserdata/

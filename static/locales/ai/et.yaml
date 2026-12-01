@@ -345,6 +345,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Eemaldab videod kohe, kui need jõuavad privaatsusseadetes määratud vaadatuks märkimise lävendini."
   Removal threshold: "Eemaldamise lävend"
   Removal threshold Tooltip: "Video eemaldatakse, kui valitud protsent videost on vaadatud ja lõpuni on jäänud kuni 2 minutit. Väärtuse 0% korral eemaldatakse video esitamise alguses. Väärtuse 100% korral eemaldatakse see esitamise lõpus."
+  Play audio only: "Esita ainult heli"
+  Play audio only Tooltip: "Esitab selle esitusloendi videod helivormingutes, mis säästab andmemahtu. Vaatamise ajal saad lülituda videovormingutele."
   Repair Playlists: Paranda esitusloendeid
   Repair Description: Taasta puuduvad videoandmed pärast esitusloendite importimist. Esitusloendite järjekord ei muutu.
   Remove Unavailable Videos: "Eemalda kättesaamatud videod"
@@ -465,6 +467,7 @@ Settings:
     Sync Now: "Sünkrooni kohe"
     Synced: "YouTube'iga sünkroonitud"
     Sync Failed: "YouTube'iga sünkroonimine nurjus: {error}"
+    Play With Account: "Esita blokeeritud videod automaatselt selle kontoga"
   Diagnostics:
     Diagnostics: Diagnostika
     Description: Kui diagnostikalogi on sisse lülitatud, hoiab OpenTubeX viimaseid logisõnumeid mälus, et saaksid need veateadetele lisada. See ei salvesta ega saada neid kunagi ise ning logi väljalülitamine kustutab need. Aruanded jätavad välja küpsised, märgid, IP-aadressid ja URL-i parameetrid, kuid võivad sisaldada esitatud videote ID-sid, seega kontrolli aruannet enne jagamist.
@@ -537,6 +540,8 @@ Settings:
     Advanced: Täpsemad seaded
     Advanced Description: Taustateenused, puhverdamine, välised tööriistad, puhverserver ja diagnostika
     Alternative providers: Video- ja metaandmete pakkujad
+    Providers: Teenusepakkujad
+    System: Süsteem
   Highlight Changed Settings: Tõsta esile vaikeseadetest erinevad seaded
   Reset Setting to Default: Lähtesta see seade vaikeväärtusele
   Performance Impact:
@@ -652,13 +657,16 @@ Settings:
       Enable Post Translations: Luba postituste tõlkimine
       Never Translate: Ära tõlgi teksti järgmises keeles
       Choose Language: Vali keel
-      Description: Rakenduse keeles tekst on juba välja jäetud. Lisage muud keeled, mida oskate lugeda.
+      Description: Rakenduse keeles tekst on juba välja jäetud. Lisage muud keeled, mida oskate lugeda. Seda loendit kasutavad ka tõlkimata videotekst ja automaatsed dublaažid.
       Remove Language: Tõlgi jälle {language} keeles teksti
     Avoid translation:
       Avoid translation: Eelista tõlkimata videoteksti
       Disabled: Väljas
       Watch Only: Ainult video kasutajaliideses
       Entire App: Kogu rakenduses
+      Untranslated Languages: Tõlkimata keeled
+      All Languages: Kõik keeled
+      Readable Languages: Keeled, mida loete
     Playlist View Type:
       Playlist View Type: Esitusloendi vaate tüüp
     Show Thumbnail Previews: Kuva pisipiltide eelvaated
@@ -675,6 +683,9 @@ Settings:
       Tablet: 'Tahvelarvuti'
     Video View Type:
       Full Width: Täislaius
+      Per-Page View Types: Vaated lehtede kaupa
+      Global Setting: Kasuta üldist seadistust ({viewType})
+      For Page: Videote vaade lehel {page}
     Grid Columns:
       Grid Columns: Ruudustiku veerud
       Playlist Grid Columns: Esitusloendite ruudustiku veerud
@@ -735,6 +746,7 @@ Settings:
     Invalid Engine: Sisestage nimi ja sobiv HTTP- või HTTPS-otsingu URL, mis sisaldab %s.
     Engine Limit: Saate lisada kuni {count} kohandatud otsingumootorit.
   Theme Settings:
+    TV Layout: Teleri paigutus
     Toggle Playback With Tab Icon: Esita ja peata vahekaardi ikooniga
     Show New Tab Button Next to Tabs: Kuva uue vahekaardi nupp vahekaartide kõrval
     Theme and Colors: "Kujundus ja värvid"
@@ -950,9 +962,6 @@ Settings:
     Minimum Pause Before Rewinding: "Minimaalne paus enne tagasikerimist"
     Mono Audio: 'Monoheli'
     Normalize Loudness: 'Normaliseeri helitugevus'
-    Show Mono Audio Toggle: 'Näita monoheli lülitit'
-    Show Mirror Video Toggle: "Näita video peegeldamise lülitit"
-    Show Rotate Video Menu: "Näita menüüd Pööra videot"
     Pause on Stream Recovery: "Peata voo taastamisel"
     Buffering:
       Buffering: Puhverdamine
@@ -976,13 +985,10 @@ Settings:
       Quality Limit on Metered Networks: "Kvaliteedi piirang mahupiiranguga võrkudes"
       No Limit: "Piirang puudub"
       Tooltip: "Mobiilse andmeside ja teiste mahupiiranguga võrkude korral algavad videod selles või madalamas kvaliteedis. Pleieris saab siiski valida kõrgema kvaliteedi."
-    Show Music Mode Toggle: "Kuva muusikarežiimi lüliti"
     Enable DLNA Casting: "Luba DLNA edastamine"
     Skip Unavailable Playlist Videos: "Jäta esitusloendis kättesaamatud videod vahele"
     Lights Off: Tuled välja
     Mirror Video: "Peegelda videot"
-    Show Lights Off Toggle: Näita tulede väljalülitamise lülitit
-    Show Volume Boost Toggle: "Kuva helitugevuse võimenduse lüliti"
     Swipe Gestures:
       Fullscreen Brightness: Täisheledus täisekraanil
       Left: Vasakul küljel pühkimine
@@ -1061,11 +1067,9 @@ Settings:
     Autoplay Next Short: Esita järgmine Shorts-video automaatselt
     Remember Volume: Jäta helitugevus meelde
     Skip Silence: Jäta vaikus vahele
-    Show Skip Silence Toggle: Kuva vaikuse vahelejätmise lüliti
     Enable Skip Silence by Default: Luba vaikuse vahelejätmine vaikimisi
     Enable Video Zoom: Luba video suurendamine
     Enable Seek History: Luba kerimisajalugu
-    Show Seek Bar Filmstrip: "Näita kerimisriba kaadririba"
     Voice-over Translation:
       Title: Pealelugemisega tõlge
       Attribution: (Yandexi toel)
@@ -1112,6 +1116,8 @@ Settings:
       Shorts: Shorts
       Screenshots: Ekraanipildid
       Timestamp Notes: Ajatempliga märkmed
+      Volume: Helitugevus
+      Seeking: Kerimine
     Enable FCast: "Luba FCast"
     Screenshot:
       Legacy Formats: "Vanemad vormingud"
@@ -1146,6 +1152,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Nutitelerid ja meediamängijad sinu võrgus
       Cast To: Edasta seadmesse
+      Hide Video Description: Muudab video mustaks, kuni see edasi mängib
+    Auto Select Dubs: Esita videod, mille keelt te ei loe, dubleeritult
   Channel Settings:
     Channel Settings: Kanali seaded
     Channel Settings Description: Jäta iga kanali jaoks eraldi meelde vaatamise ajal valitud seaded, et need rakenduksid uuesti, kui vaatad järgmisel korral selle kanali videot.
@@ -1370,7 +1378,7 @@ Settings:
     Tab Image Cache Effect: Vahekaartide pildid võivad korraks kaduda ja need luuakse vahekaartide kasutamisel uuesti.
     Playback Caches: Esituse vahemälud
     Playback Caches Description: Salvestab rakenduse seansside vahel yt-dlp voogude URL-id ja YouTube'i mängija failid. URL-i vahemälu kehtib ainult yt-dlp abil hangitud voogudele.
-    Playback URL Cache Entry Size: yt-dlp voo URL-i vahemälu piirang
+    Playback URL Cache Entry Size: yt-dlp voo URL-ide vahemälu suurus video kohta
     Playback URL Cache Entry Size Tooltip: Määrab iga vahemällu salvestatud yt-dlp voo kirje suurima mahu. yt-dlp voogude püsiva vahemälu keelamiseks määrake väärtuseks 0 MB.
     Clear Playback Caches: Tühjenda esituse vahemälud
     Clear Playback Caches Confirmation: Kas tühjendada yt-dlp ja mängija vahemälud?
@@ -1804,6 +1812,7 @@ Settings:
     Custom Color: Kohandatud värv
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Näita DeArrow märki alati
+    Segment Categories: Segmendikategooriad
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Luba Return YouTube Dislike
@@ -1838,6 +1847,20 @@ Settings:
     Hint: "Muuda vahekaartide järjekorda lehel Tellimused. Peidetud vahekaardid säilitavad oma koha, kui need uuesti kuvad."
     Hidden: "(peidetud)"
   Profile Setting: "Kasutab ainult {profile}. Vali, et kasutada selle asemel ühist väärtust."
+  Twitch Account Settings:
+    Twitch Account Settings: Twitchi konto
+    Unofficial App Warning: OpenTubeX ei ole Twitchi ametlik rakendus. Sisselogimisel seotakse see, mida siin teed, sinu Twitchi kontoga, ja Twitch võib mitteametlikke rakendusi kasutavaid kontosid piirata.
+    Sign In Explanation: "OpenTubeX logib sisse nagu Twitchi teleri rakendus: kinnitad selle Twitchi veebisaidil ja OpenTubeX ei näe kunagi sinu parooli. Sisselogimine jääb sellesse seadmesse ning seda ei sünkroonita ega varundata. Sisselogituna saad vestelda, oma jälgitavaid kanaleid sünkroonida ning vaadata ülekandeid ja videoid kvaliteetides, mida Twitch pakub ainult sisselogitud vaatajatele, näiteks 1440p, kui see seade neid esitada suudab."
+    Sign In Instructions: Ava sisselogimisleht, logi Twitchi sisse ja sisesta allolev kood.
+    Sign In: Logi sisse
+    Sign Out: Logi välja
+    Signed In As: Logitud Twitchi sisse kasutajana {name}
+    Signed Out: Twitchist välja logitud
+    Revoke Failed: Logisid Twitchist välja, kuid Twitch ei kinnitanud, et sisselogimine lõppes. Saad selle lahti ühendada oma Twitchi seadete jaotises „Ühendused“.
+    Signed out by Twitch: Twitch lõpetas sisselogimise. Konto kasutamise jätkamiseks logi seadistustes uuesti sisse.
+    Sync Follows: Sünkrooni jälgitavad kanalid Twitchiga
+    Synced: Twitchiga sünkroonitud
+    Sync Failed: "Twitchiga sünkroonimine nurjus: {error}"
 Tutorial:
   Skip: Jäta vahele
   Next: Edasi
@@ -1952,6 +1975,7 @@ Channel:
   Show refresh errors: "Kuva värskendamise vead"
   Track removed videos: Jälgi eemaldatud videoid
 Video:
+  Live videos cannot be marked as watched: 'Otseülekandeid ja tulevasi videoid saab vaadatuks märkida alles pärast nende lõppu'
   Play in Background: "Esita taustal"
   Info panel source: 'Allikas: {source}'
   External DRM Protected: "DRMiga kaitstud videoid ei saa OpenTubeXis esitada, kuna nende jaoks on vaja omanduslikke suletud lähtekoodiga komponente."
@@ -2045,6 +2069,11 @@ Video:
   Close Live Chat Replay: Sulge otsevestluse kordus
   Live Chat Settings: Otsevestluse seaded
   Show Live Chat Timestamps: Näita ajatempleid
+  Chat Emotes:
+    Twitch: Twitch emotikonid
+    BetterTTV: BetterTTV emotikonid
+    FrankerFaceZ: FrankerFaceZ emotikonid
+    SevenTV: 7TV emotikonid
   Chat Filter: Vestluse filter
   Top Chat: Populaarseimad sõnumid
   All Messages: Kõik sõnumid
@@ -2288,6 +2317,7 @@ Video:
       Copy as Markdown: Kopeeri Markdownina
       Copied: Märge kopeeriti Markdownina
       Obsidian Failed: Obsidiani avamine ebaõnnestus
+    Hide Video: Peida video
   External Media:
     Open Local Network Link: "Kas avada {url}? See link viitab sellele arvutile või sinu kohtvõrku."
     Dislikes: "Ei meeldi | Ei meeldi"
@@ -2324,6 +2354,8 @@ Video:
     Run: "Käivita"
     LaunchCanceledTemplate: "{externalPlayer} ei avatud"
   Save Thumbnail: Salvesta pisipilt
+  IP block account hint: OpenTubeX saab neid videoid esitada ka sinu YouTube'i kontoga. Logi sisse jaotises Seadistused > Kontod ja sünkroonimine.
+  Retry With YouTube Account: Proovi uuesti YouTube'i kontoga
 Playlist:
   Playlist Already Preloaded: "Kõik esitusloendi videod on juba eellaaditud"
   Playlist Preload Progress: "Videote eellaadimine: {completed}/{requested}"
@@ -2561,6 +2593,7 @@ Tooltips:
     Add to YouTube Watch History: "Sinu esitatud videod lisatakse sinu YouTube'i vaatamiste ajalukku, nii et YouTube'i soovitused õpivad neist. Kui ajalugu on YouTube'is peatatud, ei lisata midagi."
     YouTube Watch History: "Kas YouTube salvestab videod, mida sa selle kanaliga vaatad, kõigis seadmetes. Selle väljalülitamine peatab YouTube'is vaatamiste ajaloo."
     Rate Videos: "Näitab videotel ja postitustel meeldimise ja mittemeeldimise nuppe. Sinu hinnangu näitamiseks otsitakse iga avatud video sinu kontoga YouTube'ist üles, nii et YouTube saab teada, milliseid videoid sa avad, isegi kui neid sinu vaatamisajalukku ei lisata. Postituste hinnanguid ei otsita, seega näidatakse ainult neid, mille sa siin annad."
+    Play With Account: "Kui YouTube keeldub videot ilma sisselogimiseta esitamast, näiteks IP-blokeeringu, „ma ei ole robot“ kontrolli või vanusepiirangu tõttu, küsib OpenTubeX seda kohe uuesti sinu kontoga, selle asemel et pakkuda sellega uuesti proovimist. Siis saab YouTube teada, milliseid neist videotest sa esitad, isegi kui neid sinu vaatamisajalukku ei lisata."
   General Settings:
     Invidious Instance Credentials: 'Vajalik ainult siis, kui instants küsib kasutajanime ja parooli. Need salvestatakse ainult selles seadmes ja saadetakse ainult sellele instantsile.'
     Reply Notifications: "OpenTubeX kontrollib sinu jälgitavaid kommentaare uute vastuste suhtes. Samuti annab see teada, kui autor annab mõnele sinu kommentaarile südame. Kommentaari jälgitakse seni, kuni möödub 30 päeva ilma uute vastuste, südamete või sinu avamiseta. Korraga saab jälgida kuni 50 kommentaari, nii et uute jälgimisel lõpetatakse kõige kauem tegevuseta olnud kommentaaride jälgimine. Jälgi mis tahes kommentaari selle kõrval oleva kellanupuga."
@@ -2601,6 +2634,7 @@ Tooltips:
     Notifications: Vali, kuidas OpenTubeX sind otseülekannetest, uutest üleslaadimistest ja automaatsetest allalaadimistest teavitab. Valikuga Süsteem ja rakenduses ilmuvad teavitused OpenTubeXis selle kasutamise ajal, muidu süsteemiteavitustena, ja kell hoiab neid alles. Väljas peidab ka teavituste valikud.
     Ignore System Haptics Setting: Vibreeri pikkadel vajutustel ja žestidel isegi siis, kui puutetagasiside on Androidi seadetes välja lülitatud.
     Content Language: Keel, millesse YouTube tõlgib videote pealkirjad ja kirjeldused, kui neil on tõlge, ning mida see kasutab kuupäevade ja arvude jaoks. Kehtib ainult kohaliku API puhul.
+    Untranslated Languages: Valik „Keeled, mida loete“ säilitab YouTube'i tõlked muukeelsete videote pealkirjadele, kirjeldustele ja peatükkidele ning muukeelsete kanalite kirjeldustele. Te loete rakenduse keelt, sisu keelt ja jaotises „Tõlkimine“ lisatud keeli. Video keel võetakse selle helist, kui YouTube selle nimetab, muidu tuvastatakse see tekstist. Kanalite nimed säilitavad alati oma algse teksti.
   Proxy Settings:
     IP Block Recovery Script Path: Skriptifaili asukoht, mida kasutatakse IP-blokeeringu tuvastamisel. OpenTubeX ootab skripti lõppemist ja laadib seejärel video uuesti. Kui varumeetod on lubatud, käivitatakse skript ainult siis, kui ka varumeetod nurjub.
   Player Settings:
@@ -2637,6 +2671,7 @@ Tooltips:
     Enable Timestamp Notes: "Lisab mängijasse nupu ja otsetee N, mis peatavad video ja avavad märkme, mis viitab praegusele hetkele. Märkmeid saab kopeerida Markdownina või arvutis lisada Obsidiani."
     Obsidian Vault: Ajatempliga märkmete jaoks kasutatava Obsidiani hoidla nimi. Kui see on määratud, saab märkmeid Obsidiani lisada. Iga video märkmed kogutakse video järgi nimetatud märkmesse hoidla uute märkmete kaustas.
     Double-Tap With Two Fingers to Skip Chapters: "Järgmisele peatükile liikumiseks topeltpuuduta kahe sõrmega video paremat poolt või praeguse peatüki algusesse naasmiseks vasakut poolt. Peatüki esimese 3 sekundi jooksul viib vasak pool hoopis eelmisele peatükile, nii et kordamisel liigud peatükkide kaupa tagasi."
+    Auto Select Dubs: Kui video originaalheli on keeles, mida te ei loe, esitatakse selle dublaaž keeles, mida loete, kui see on olemas. Te loete rakenduse keelt, sisu keelt ja jaotises „Tõlkimine“ lisatud keeli. Mängijas saate endiselt valida muu heliriba.
   Download Settings:
     Download Folder: Videod salvestatakse sellesse kausta. Süsteemi allalaadimiste kausta kasutamiseks jäta väli tühjaks.
     Global Additional yt-dlp Arguments: Täiendavad käsureaargumendid, mis edastatakse iga allalaadimise puhul yt-dlp-le, näiteks --cookies-from-browser firefox.
@@ -2686,6 +2721,7 @@ Tooltips:
     Track Removed Videos: Kui video kaob tellitud kanali viimaste üleslaadimiste hulgast, kontrollib OpenTubeX seda kaks korda ja lisab selle eemaldatud videote hulka, kui see on kustutatud, muudetud privaatseks või registriväliseks või pole enam saadaval. See märkab ainult videoid, mis olid varem voogudes, ja kontrollib vanemaid aeg-ajalt. Kanali jaoks saad selle välja lülitada kanali tellimuse seadetes. Vajab metaandmete ajalugu, mis lülitub sisse koos sellega. Ajalugu säilitab videote pealkirjad ja pisipildid ning selle tühjendamine kustutab ka eemaldatud videod.
     Check Older Videos: Kui sageli OpenTubeX kontrollib osa videoid, mis pole enam jälgitavate kanalite viimaste üleslaadimiste hulgas, ja mõne kanali vaatamiste koguarvu. Kui kanali vaatamiste arv langeb, kontrollitakse selle videoid varem, kuid ainult iga video enda kontroll otsustab, kas see eemaldati.
   Theme Settings:
+    TV Layout: Näitab suuri videoridu, milles liigud puldiga, avab lehti küljeribalt ja esitab videoid kogu ekraanil. Android TV ja Google TV alustavad selle sisselülitatuna.
     Toggle Playback With Tab Icon: Klõps esitatava või peatatud videoga vahekaardi ikoonil peatab või jätkab video, ilma et vahekaardile lülitutaks.
     Only Show Important Notifications: Peidab rakendusesisesed teavitused, mis ainult kinnitavad toimingut või teatavad olekust, sealhulgas need, mis pakuvad valikut Võta tagasi. Vead, hoiatused, teie seadistatud meeldetuletused ja otsust nõudvad teavitused, nagu värskendusviibad, kuvatakse endiselt. Taustatoimingute edenemine, näiteks tellimuste värskendamine, kuvatakse teavituse asemel üldisel edenemisribal. Süsteemiteavitusi see ei mõjuta.
     Visible Search Suggestions: "Määrab, mitu otsinguajaloo kirjet ja soovitust otsinguriba näitab, enne kui selle loendit tuleb kerida. Loend ei ulatu kunagi akna alumisest servast kaugemale."
@@ -2702,6 +2738,8 @@ Tooltips:
     Click Scrollbar Track to Scroll: "Kerimisribal väljaspool selle pidet klõpsamine kerib umbes ühe lehekülje klõpsu suunas. Kui see on sees, püüab nähtav kerimisriba kinni klõpsud, mis on mõeldud selle all olevatele elementidele. Vahekaardiriba kerimisriba töötab alati nii."
   SponsorBlock Settings:
     Always Show DeArrow Badge: Hoia DeArrow nupp nähtaval videotel, mille pealkirja või pisipildi on DeArrow asendanud, mitte ainult kursorit peale viies.
+  Twitch Account Settings:
+    Sync Follows: Kanaleid, mida Twitchis jälgid, jälgitakse ka siin, ja kui lõpetad seal mõne kanali jälgimise, lõpetatakse see ka siin. Kui hakkad siin Twitchi kanalit jälgima või lõpetad selle jälgimise, juhtub sama ka Twitchis. Esimene sünkroonimine ainult lisab kanaleid.
 The playlist is at the beginning. Enable loop to continue playing: Esitusloend on alguses. Esitamise jätkamiseks luba kordus
 External link opening has been disabled in Settings → Privacy: Väliste linkide avamine on jaotises Seaded → Privaatsus keelatud
 KeyboardShortcutPrompt:
@@ -2741,11 +2779,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: Tühjenda A-B-kordus
   Video Zoom In: Suurenda videot
   Video Zoom Out: Vähenda videot
+  Rotate Video Clockwise: Pööra videot päripäeva
+  Rotate Video Counterclockwise: Pööra videot vastupäeva
   Tab Switcher: Vahelehtede vahetaja
   Undo Seek: Võta viimane kerimine tagasi
   Redo Seek: Tee tagasi võetud kerimine uuesti
   New Incognito Tab: Loo uus inkognito vahekaart
   Shortcuts Label: Otseteed
+  Refresh Subscriptions: Värskenda tellimuste voogu
 CommandPalette:
   Title: Käsupalett
   Open: Ava käsupalett
@@ -3119,6 +3160,7 @@ Digital Wellbeing:
   Time for bed: "On aeg magama minna"
   Bedtime started at: "Sinu magamaminekuaeg algas kell {time}."
   Remind Me in 10 Minutes: "Tuleta meelde 10 minuti pärast"
+  Skip Tonight: "Jäta täna õhtul vahele"
 Notification Center:
   Notifications: "Teavitused"
   Notifications With Unread: "Teavitused ({count} lugemata)"
@@ -3242,3 +3284,16 @@ Removed Videos:
     Private: "{channel} muutis video privaatseks"
     Unlisted: "{channel} muutis video registriväliseks"
     Unavailable: Kanali {channel} video pole enam saadaval
+Twitch Account:
+  Message Unconfirmed: "Twitch ei kinnitanud sõnumit, seega ei pruugi see olla saadetud."
+  Send a Message: Saada sõnum kasutajana {name}
+  Send: Saada
+  Follow Failed: "Kanali {name} jälgimine Twitchis nurjus: {error}"
+  Unfollow Failed: "Kanali {name} jälgimise lõpetamine Twitchis nurjus: {error}"
+  Follows Synced: "Jälgitavad kanalid Twitchist sünkroonitud: {added} lisatud, {removed} eemaldatud"
+Emote Picker:
+  Emotes: Emotikonid
+  Search Emotes: Otsi emotikone
+  No Emotes Found: Emotikone ei leitud
+  Subscriber Emote: "{name}, {tier}. taseme tellijatele"
+  Follower Emote: "{name}, jälgijatele"

@@ -349,6 +349,8 @@ User Playlists:
   Use global watched threshold Tooltip: "影片達到隱私設定中設定的已觀看百分比門檻後即會移除。"
   Removal threshold: "移除門檻"
   Removal threshold Tooltip: "影片播放到所選百分比且剩餘時間不超過 2 分鐘時，會被移除。設為 0% 時，影片會在開始播放時移除；設為 100% 時，則會在播放結束時移除。"
+  Play audio only: "僅播放音訊"
+  Play audio only Tooltip: "以音訊格式播放此播放清單中的影片，可節省數據用量。觀看時可以切換為影片格式。"
   Repair Playlists: 修復播放清單
   Repair Description: 匯入播放清單後還原缺少的影片資訊。播放清單順序保持不變。
   Remove Unavailable Videos: "刪除不可用的影片"
@@ -465,6 +467,7 @@ Settings:
     Sync Now: "立即同步"
     Synced: "已與 YouTube 同步"
     Sync Failed: "無法與 YouTube 同步：{error}"
+    Play With Account: "自動使用此帳戶播放被封鎖的影片"
   Diagnostics:
     Diagnostics: 診斷
     Description: 啟用診斷記錄後，OpenTubeX 會在記憶體中保留最近的記錄訊息，方便你將其附加到錯誤回報中。它絕不會自行儲存或傳送這些訊息，關閉記錄會將其刪除。報告不包含 Cookie、權杖、IP 位址和 URL 參數，但可能包含你播放過的影片 ID，因此分享前請檢查報告。
@@ -537,6 +540,8 @@ Settings:
     Advanced: 進階
     Advanced Description: 後端、緩衝、外部工具、Proxy 與診斷
     Alternative providers: 影片與中繼資料提供者
+    Providers: 提供者
+    System: 系統
   Highlight Changed Settings: 標示與預設值不同的設定
   Reset Setting to Default: 將此設定重設為預設值
   Performance Impact:
@@ -652,13 +657,16 @@ Settings:
       Enable Post Translations: 啟用貼文翻譯
       Never Translate: 一律不翻譯以下語言的文字
       Choose Language: 選擇語言
-      Description: 系統已排除使用應用程式語言的文字。請加入其他您看得懂的語言。
+      Description: 系統已排除使用應用程式語言的文字。請加入其他您看得懂的語言。未翻譯的影片文字與自動配音也會使用這份清單。
       Remove Language: 恢復翻譯 {language} 的文字
     Avoid translation:
       Avoid translation: 優先顯示未翻譯的影片文字
       Disabled: 停用
       Watch Only: 僅影片介面
       Entire App: 整個應用程式
+      Untranslated Languages: 不翻譯的語言
+      All Languages: 所有語言
+      Readable Languages: 您看得懂的語言
     Playlist View Type:
       Playlist View Type: 播放清單檢視類型
     Show Thumbnail Previews: 顯示縮圖預覽
@@ -675,6 +683,9 @@ Settings:
       Tablet: '平板電腦'
     Video View Type:
       Full Width: 全寬
+      Per-Page View Types: 依頁面設定檢視類別
+      Global Setting: 使用全域設定（{viewType}）
+      For Page: "{page}的影片觀看類別"
     Grid Columns:
       Grid Columns: 網格欄數
       Playlist Grid Columns: 播放清單網格欄數
@@ -735,6 +746,7 @@ Settings:
     Invalid Engine: 請輸入名稱，以及包含 %s 的有效 HTTP 或 HTTPS 搜尋 URL。
     Engine Limit: 最多可新增 {count} 個自訂搜尋引擎。
   Theme Settings:
+    TV Layout: 電視版面配置
     Toggle Playback With Tab Icon: 使用分頁圖示播放與暫停
     Show New Tab Button Next to Tabs: 在分頁旁顯示新分頁按鈕
     Theme and Colors: "主題和顏色"
@@ -950,9 +962,6 @@ Settings:
     Minimum Pause Before Rewinding: "倒轉前的最短暫停時間"
     Mono Audio: '單聲道音訊'
     Normalize Loudness: '響度正規化'
-    Show Mono Audio Toggle: '顯示單聲道音訊開關'
-    Show Mirror Video Toggle: "顯示鏡像影片開關"
-    Show Rotate Video Menu: "顯示「旋轉影片」選單"
     Pause on Stream Recovery: "串流復原時暫停"
     Buffering:
       Buffering: 緩衝
@@ -976,13 +985,10 @@ Settings:
       Quality Limit on Metered Networks: "計量付費網路的畫質上限"
       No Limit: "無上限"
       Tooltip: "使用行動數據和其他計量付費網路時，影片會以此畫質或更低的畫質開始播放。您仍可在播放器中選擇更高的畫質。"
-    Show Music Mode Toggle: "顯示音樂模式開關"
     Enable DLNA Casting: "啟用 DLNA 投放"
     Skip Unavailable Playlist Videos: "略過播放清單中無法播放的影片"
     Lights Off: 關燈
     Mirror Video: "鏡像影片"
-    Show Lights Off Toggle: 顯示關燈開關
-    Show Volume Boost Toggle: "顯示音量增強切換"
     Swipe Gestures:
       Fullscreen Brightness: 全螢幕時使用最高亮度
       Left: 左側滑動
@@ -1061,11 +1067,9 @@ Settings:
     Autoplay Next Short: 自動播放下一部 Shorts
     Remember Volume: 記住音量
     Skip Silence: 跳過靜音片段
-    Show Skip Silence Toggle: 顯示「跳過靜音片段」切換開關
     Enable Skip Silence by Default: 預設啟用跳過靜音片段
     Enable Video Zoom: 啟用影片縮放
     Enable Seek History: 啟用跳轉紀錄
-    Show Seek Bar Filmstrip: "顯示進度列影格條"
     Voice-over Translation:
       Title: 配音翻譯
       Attribution: （由 Yandex 提供技術支援）
@@ -1112,6 +1116,8 @@ Settings:
       Shorts: Shorts
       Screenshots: 螢幕截圖
       Timestamp Notes: 時間戳記筆記
+      Volume: 音量
+      Seeking: 跳轉
     Enable FCast: "啟用 FCast"
     Screenshot:
       Legacy Formats: "傳統格式"
@@ -1146,6 +1152,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: 網路上的智慧電視與媒體播放器
       Cast To: 投放到
+      Hide Video Description: 在影片繼續播放時將畫面變黑
+    Auto Select Dubs: 以配音播放您看不懂的語言的影片
   Channel Settings:
     Channel Settings: 頻道設定
     Channel Settings Description: 為各頻道分別記住觀看時選擇的設定，下次觀看該頻道的影片時便會再次套用。
@@ -1370,7 +1378,7 @@ Settings:
     Tab Image Cache Effect: 分頁圖片可能會短暫消失，並在使用相應分頁時重新建立。
     Playback Caches: 播放快取
     Playback Caches Description: 在不同應用程式工作階段之間儲存 yt-dlp 串流 URL，以及 YouTube 播放器檔案。URL 快取僅適用於透過 yt-dlp 擷取的串流。
-    Playback URL Cache Entry Size: yt-dlp 串流 URL 快取上限
+    Playback URL Cache Entry Size: 每部影片的 yt-dlp 串流 URL 快取大小
     Playback URL Cache Entry Size Tooltip: 設定每筆 yt-dlp 串流快取項目的大小上限。設為 0 MB 可停用 yt-dlp 串流的保留快取。
     Clear Playback Caches: 清除播放快取
     Clear Playback Caches Confirmation: 要清除 yt-dlp 和播放器快取嗎？
@@ -1804,6 +1812,7 @@ Settings:
     Custom Color: 自訂色彩
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: 一律顯示 DeArrow 標記
+    Segment Categories: 片段類別
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: 啟用 Return YouTube Dislike
@@ -1838,6 +1847,20 @@ Settings:
     Hint: "變更「訂閱」頁面上分頁的順序。隱藏的分頁會保留其位置，以便再次顯示。"
     Hidden: "（已隱藏）"
   Profile Setting: "僅 {profile} 使用。選取以改用共用值。"
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch 帳戶
+    Unofficial App Warning: OpenTubeX 不是 Twitch 官方應用程式。登入後，您在這裡的操作會與您的 Twitch 帳戶連結，Twitch 可能會限制使用非官方應用程式的帳戶。
+    Sign In Explanation: OpenTubeX 會像 Twitch 的電視應用程式一樣登入：您在 Twitch 網站上核准登入，OpenTubeX 永遠不會看到您的密碼。登入資訊只會保留在這部裝置上，不會同步或備份。登入後，您可以聊天、同步追隨的頻道，並在此裝置能夠播放的情況下，以 Twitch 僅向已登入觀眾提供的畫質（例如 1440p）觀看直播和影片。
+    Sign In Instructions: 開啟登入頁面，登入 Twitch，然後輸入下方的代碼。
+    Sign In: 登入
+    Sign Out: 登出
+    Signed In As: 已用 {name} 的身分登入 Twitch
+    Signed Out: 已登出 Twitch
+    Revoke Failed: 已登出 Twitch，但 Twitch 未確認登入已結束。您可以在 Twitch 設定的「連結」中解除連結。
+    Signed out by Twitch: Twitch 已結束登入。請在設定中重新登入，以繼續使用您的帳戶。
+    Sync Follows: 與 Twitch 同步追隨的頻道
+    Synced: 已與 Twitch 同步
+    Sync Failed: 無法與 Twitch 同步：{error}
 Tutorial:
   Skip: 略過
   Next: 下一步
@@ -1952,6 +1975,7 @@ Channel:
   Show refresh errors: "顯示重新整理錯誤"
   Track removed videos: 追蹤已移除的影片
 Video:
+  Live videos cannot be marked as watched: '直播和即將推出的影片要等結束後才能標示為已觀看'
   Play in Background: "背景播放"
   Info panel source: '來源：{source}'
   External DRM Protected: "受 DRM 保護的影片無法在 OpenTubeX 上播放，因為它們需要專屬的封閉原始碼元件。"
@@ -2046,6 +2070,11 @@ Video:
   Close Live Chat Replay: 關閉即時聊天重播
   Live Chat Settings: 即時聊天設定
   Show Live Chat Timestamps: 顯示時間戳記
+  Chat Emotes:
+    Twitch: Twitch 表情符號
+    BetterTTV: BetterTTV 表情符號
+    FrankerFaceZ: FrankerFaceZ 表情符號
+    SevenTV: 7TV 表情符號
   Chat Filter: 聊天篩選器
   Top Chat: 熱門聊天訊息
   All Messages: 所有訊息
@@ -2289,6 +2318,7 @@ Video:
       Copy as Markdown: 複製為 Markdown
       Copied: 已將筆記複製為 Markdown
       Obsidian Failed: 無法開啟 Obsidian
+    Hide Video: 隱藏影片
   External Media:
     Open Local Network Link: "要開啟 {url} 嗎？此連結指向這台電腦或你的區域網路。"
     Dislikes: "倒讚"
@@ -2325,6 +2355,8 @@ Video:
     Run: "執行"
     LaunchCanceledTemplate: "未開啟 {externalPlayer}"
   Save Thumbnail: 儲存縮圖
+  IP block account hint: OpenTubeX 也可以使用您的 YouTube 帳戶播放這些影片。請在 設定 > 帳戶與同步 中登入。
+  Retry With YouTube Account: 使用 YouTube 帳戶重試
 Playlist:
   Playlist Already Preloaded: "播放清單中的所有影片均已預載"
   Playlist Preload Progress: "正在預載影片：{completed}/{requested}"
@@ -2561,6 +2593,7 @@ Tooltips:
     Add to YouTube Watch History: "您播放的影片會加入您的 YouTube 觀看紀錄，讓 YouTube 的推薦內容從中學習。在 YouTube 上暫停觀看紀錄時，不會加入任何內容。"
     YouTube Watch History: "YouTube 是否在所有裝置上儲存您使用此頻道觀看的影片。關閉此選項會暫停 YouTube 上的觀看紀錄。"
     Rate Videos: "在影片和貼文上顯示喜歡和不喜歡按鈕。為了顯示你的評價，你開啟的每部影片都會用你的帳戶在 YouTube 上查詢，因此即使影片沒有加入觀看記錄，YouTube 也會知道你開啟了哪些影片。貼文的評價不會被查詢，因此只會顯示你在這裡做出的評價。"
+    Play With Account: "當 YouTube 拒絕在未登入的情況下播放影片時（例如因為 IP 封鎖、「我不是機器人」驗證或年齡限制），OpenTubeX 會立即使用你的帳戶重新請求該影片，而不是提供使用該帳戶重試的選項。如此一來，即使這些影片沒有加入你的觀看紀錄，YouTube 仍會得知你播放了其中哪些影片。"
   General Settings:
     Invidious Instance Credentials: '僅在執行個體要求使用者名稱和密碼時需要。它們只會儲存在此裝置上，並且只會傳送到此執行個體。'
     Reply Notifications: "OpenTubeX 會檢查你追蹤的留言是否有新回覆。創作者為你的留言加上愛心時，也會通知你。留言會持續被追蹤，直到 30 天內沒有新回覆、新愛心，你也沒有開啟過它。最多可同時追蹤 50 則留言，追蹤更多時，會取消追蹤最久沒有動靜的留言。使用留言旁的鈴鐺按鈕即可追蹤任何留言。"
@@ -2601,6 +2634,7 @@ Tooltips:
     Notifications: 選擇 OpenTubeX 如何通知你直播、新上傳內容和自動下載。選擇「系統和應用程式內」時，使用 OpenTubeX 期間通知會顯示在應用程式內，其他時候則顯示為系統通知，並保存在鈴鐺中。「關閉」也會隱藏通知選項。
     Ignore System Haptics Setting: 即使在 Android 設定中關閉了觸控回饋，長按和手勢時仍會震動。
     Content Language: YouTube 將影片標題和說明翻譯成的語言（若有翻譯），也用於日期和數量。僅適用於本機 API。
+    Untranslated Languages: 「您看得懂的語言」會對其他語言的影片標題、說明與章節，以及頻道說明保留 YouTube 的翻譯。您看得懂的語言包括應用程式語言、內容語言，以及在「翻譯」中加入的語言。YouTube 標明音訊語言時，影片語言取自音訊，否則依文字偵測。頻道名稱一律保留原文。
   Proxy Settings:
     IP Block Recovery Script Path: 偵測到 IP 封鎖時要執行的指令碼檔案路徑。OpenTubeX 會等候指令碼執行完畢，再重新載入影片。若已啟用備援功能，則僅在備援也失敗時執行。
   Player Settings:
@@ -2637,6 +2671,7 @@ Tooltips:
     Enable Timestamp Notes: "新增播放器按鈕與 N 快速鍵，可暫停影片並開啟一則連結至目前時間點的筆記。筆記可複製為 Markdown，或在桌面版中新增至 Obsidian。"
     Obsidian Vault: 用於時間戳記筆記的 Obsidian 儲存庫名稱。設定後即可將筆記新增至 Obsidian。每部影片的筆記會彙整在以該影片命名的筆記中，位於儲存庫的新筆記資料夾內。
     Double-Tap With Two Fingers to Skip Chapters: "用雙指輕觸影片右側兩下可跳到下一個章節，輕觸左側兩下可回到目前章節的開頭。在章節開始後的3秒內，左側會改為跳到上一個章節，因此重複操作即可逐章倒退。"
+    Auto Select Dubs: 當影片的原始音訊使用您看不懂的語言時，若有配音，會播放您看得懂的語言的配音。您看得懂的語言包括應用程式語言、內容語言，以及在「翻譯」中加入的語言。您仍可在播放器中選擇其他音訊軌。
   Download Settings:
     Download Folder: 影片會儲存至此資料夾。留白可使用系統的「下載」資料夾。
     Global Additional yt-dlp Arguments: 每次下載時傳遞給 yt-dlp 的額外命令列引數，例如 --cookies-from-browser firefox。
@@ -2686,6 +2721,7 @@ Tooltips:
     Track Removed Videos: 當某部影片從已訂閱頻道的最新上傳中消失時，OpenTubeX 會檢查兩次；如果該影片已被刪除、設為私人、設為未公開或已無法觀看，就會將其列入「已移除的影片」。它只能發現先前在訂閱內容中出現過的影片，並會不時檢查較舊的影片。你可以在頻道的訂閱設定中為該頻道關閉此功能。需要中繼資料歷程，開啟此選項時會一併開啟。中繼資料歷程會保留影片的標題和縮圖，清除它也會清除已移除的影片。
     Check Older Videos: OpenTubeX 檢查部分已不在所追蹤頻道最新上傳之列的影片，以及部分頻道總觀看次數的頻率。當某個頻道的觀看次數下降時，會更早檢查其影片，但影片是否已被移除只由對每部影片的檢查來決定。
   Theme Settings:
+    TV Layout: 顯示可用遙控器瀏覽的大型影片列，從側邊欄開啟頁面，並以全螢幕播放影片。Android TV 和 Google TV 預設開啟。
     Toggle Playback With Tab Icon: 點選正在播放或已暫停影片的分頁圖示，即可暫停或繼續播放，無需切換至該分頁。
     Only Show Important Notifications: 隱藏僅用於確認操作或回報狀態的應用程式內通知，包括提供復原的通知。錯誤、警告、你設定的提醒，以及需要你做出決定的通知（例如更新提示）仍會顯示。背景作業（例如重新整理訂閱）的進度會顯示在全域進度列中，而不是通知中。系統通知不受影響。
     Visible Search Suggestions: "設定搜尋列在清單需要捲動之前顯示的搜尋紀錄和建議數量。清單絕不會超出視窗底部。"
@@ -2702,6 +2738,8 @@ Tooltips:
     Click Scrollbar Track to Scroll: "點擊捲軸滑桿以外的位置，會朝點擊方向捲動約一頁。啟用此選項時，可見的捲軸會攔截原本針對其下方項目的點擊。分頁列的捲軸一律以這種方式運作。"
   SponsorBlock Settings:
     Always Show DeArrow Badge: 在標題或縮圖已被 DeArrow 取代的影片上一律顯示 DeArrow 按鈕，而非僅在滑鼠游標停留時顯示。
+  Twitch Account Settings:
+    Sync Follows: 您在 Twitch 上追隨的頻道也會在這裡追隨，在 Twitch 上取消追隨的頻道也會在這裡取消追隨。在這裡追隨或取消追隨 Twitch 頻道，也會在 Twitch 上進行相同操作。首次同步只會新增頻道。
 The playlist is at the beginning. Enable loop to continue playing: 播放清單已在開頭。啟用循環播放即可繼續播放
 External link opening has been disabled in Settings → Privacy: 已在「設定」→「隱私權」中停用開啟外部連結
 KeyboardShortcutPrompt:
@@ -2741,11 +2779,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: 清除 A-B 循環
   Video Zoom In: 放大影片
   Video Zoom Out: 縮小影片
+  Rotate Video Clockwise: 順時針旋轉影片
+  Rotate Video Counterclockwise: 逆時針旋轉影片
   Tab Switcher: 分頁切換器
   Undo Seek: 復原上一次跳轉
   Redo Seek: 重做已復原的跳轉
   New Incognito Tab: 建立新的無痕分頁
   Shortcuts Label: 快捷鍵
+  Refresh Subscriptions: 重新整理訂閱內容
 CommandPalette:
   Title: 命令選擇區
   Open: 開啟命令選擇區
@@ -3119,6 +3160,7 @@ Digital Wellbeing:
   Time for bed: "該睡覺了"
   Bedtime started at: "你的就寢時間已於 {time} 開始。"
   Remind Me in 10 Minutes: "10 分鐘後提醒我"
+  Skip Tonight: "今晚略過"
 Notification Center:
   Notifications: "通知"
   Notifications With Unread: "通知（{count} 則未讀）"
@@ -3242,3 +3284,16 @@ Removed Videos:
     Private: "{channel} 將一部影片設為私人"
     Unlisted: "{channel} 將一部影片設為未公開"
     Unavailable: "{channel} 的一部影片已無法觀看"
+Twitch Account:
+  Message Unconfirmed: "Twitch 未確認這則訊息，因此可能沒有送出。"
+  Send a Message: 以 {name} 的身分傳送訊息
+  Send: 傳送
+  Follow Failed: 無法在 Twitch 上追隨 {name}：{error}
+  Unfollow Failed: 無法在 Twitch 上取消追隨 {name}：{error}
+  Follows Synced: 已從 Twitch 同步追隨的頻道：新增 {added} 個，移除 {removed} 個
+Emote Picker:
+  Emotes: 表情符號
+  Search Emotes: 搜尋表情符號
+  No Emotes Found: 找不到表情符號
+  Subscriber Emote: "{name}，{tier} 級訂閱者專用"
+  Follower Emote: "{name}，追隨者專用"

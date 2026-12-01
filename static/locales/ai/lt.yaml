@@ -382,6 +382,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Šalina vaizdo įrašus, kai tik jie pasiekia privatumo nustatymuose nustatytą peržiūrėjimo procento slenkstį."
   Removal threshold: "Šalinimo slenkstis"
   Removal threshold Tooltip: "Vaizdo įrašai pašalinami pasiekus pasirinktą procentą ir likus ne daugiau kaip 2 minutėms. Pasirinkus 0 %, jie pašalinami pradėjus atkūrimą. Pasirinkus 100 %, jie pašalinami atkūrimui pasibaigus."
+  Play audio only: "Leisti tik garsą"
+  Play audio only Tooltip: "Leidžia šio grojaraščio vaizdo įrašus garso formatais, todėl taupomi duomenys. Žiūrėdami galite perjungti į vaizdo formatus."
   Repair Playlists: Taisyti grojaraščius
   Repair Description: Atkurkite trūkstamus vaizdo įrašų duomenis importavę grojaraščius. Grojaraščių tvarka nesikeičia.
   Remove Unavailable Videos: "Pašalinti nepasiekiamus vaizdo įrašus"
@@ -582,6 +584,7 @@ Settings:
     Sync Now: "Sinchronizuoti dabar"
     Synced: "Sinchronizuota su YouTube"
     Sync Failed: "Nepavyko sinchronizuoti su YouTube: {error}"
+    Play With Account: "Automatiškai leisti užblokuotus vaizdo įrašus su šia paskyra"
   Diagnostics:
     Diagnostics: Diagnostika
     Description: Kol diagnostikos žurnalas įjungtas, OpenTubeX laiko naujausius žurnalo pranešimus atmintyje, kad galėtumėte juos pridėti prie pranešimų apie klaidas. Jis niekada jų neišsaugo ir nesiunčia pats, o išjungus žurnalą jie ištrinami. Ataskaitose nėra slapukų, prieigos raktų, IP adresų ir URL parametrų, tačiau jose gali būti jūsų paleistų vaizdo įrašų ID, todėl prieš dalindamiesi ataskaita ją peržiūrėkite.
@@ -650,6 +653,8 @@ Settings:
     Advanced: Išplėstiniai
     Advanced Description: Vidinės sistemos, buferizavimas, išoriniai įrankiai, tarpinis serveris ir diagnostika
     Alternative providers: Vaizdo įrašų ir metaduomenų teikėjai
+    Providers: Teikėjai
+    System: Sistema
   Highlight Changed Settings: Paryškinti nuo numatytųjų pakeistus nustatymus
   Reset Setting to Default: Atkurti numatytąją šio nustatymo reikšmę
   Performance Impact:
@@ -771,13 +776,16 @@ Settings:
       Enable Post Translations: Įjungti įrašų vertimą
       Never Translate: Niekada neversti teksto šiomis kalbomis
       Choose Language: Pasirinkti kalbą
-      Description: Tekstas programos kalba jau neverčiamas. Pridėkite kitas kalbas, kurias suprantate.
+      Description: Tekstas programos kalba jau neverčiamas. Pridėkite kitas kalbas, kurias suprantate. Šį sąrašą taip pat naudoja neverstas vaizdo įrašų tekstas ir automatinis įgarsinimas.
       Remove Language: Vėl versti tekstą {language} kalba
     Avoid translation:
       Avoid translation: Teikti pirmenybę neverstam vaizdo įrašo tekstui
       Disabled: Išjungta
       Watch Only: Tik vaizdo įrašo sąsajoje
       Entire App: Visoje programoje
+      Untranslated Languages: Neverčiamos kalbos
+      All Languages: Visos kalbos
+      Readable Languages: Kalbos, kurias suprantate
     Playlist View Type:
       Playlist View Type: Grojaraščio rodinys
     Thumbnail Preference:
@@ -797,6 +805,9 @@ Settings:
       Tablet: 'Planšetinis kompiuteris'
     Video View Type:
       Full Width: Visas plotis
+      Per-Page View Types: Atvaizdavimo tipai pagal puslapį
+      Global Setting: Naudoti bendrąjį nustatymą ({viewType})
+      For Page: "Vaizdo įrašų atvaizdavimo tipas: {page}"
     Grid Columns:
       Grid Columns: Tinklelio stulpeliai
       Playlist Grid Columns: Grojaraščių tinklelio stulpeliai
@@ -855,6 +866,7 @@ Settings:
     Invalid Engine: Įveskite pavadinimą ir tinkamą HTTP arba HTTPS paieškos URL su %s.
     Engine Limit: Galite pridėti iki {count} pasirinktinių paieškos sistemų.
   Theme Settings:
+    TV Layout: TV išdėstymas
     Toggle Playback With Tab Icon: Leisti ir pristabdyti kortelės piktograma
     Show New Tab Button Next to Tabs: Rodyti naujos kortelės mygtuką šalia kortelių
     Theme and Colors: "Tema ir spalvos"
@@ -1133,9 +1145,6 @@ Settings:
     Minimum Pause Before Rewinding: "Mažiausia pauzė prieš atsukant"
     Mono Audio: 'Mono garsas'
     Normalize Loudness: 'Normalizuoti garsumą'
-    Show Mono Audio Toggle: 'Rodyti mono garso jungiklį'
-    Show Mirror Video Toggle: "Rodyti veidrodinio vaizdo jungiklį"
-    Show Rotate Video Menu: "Rodyti meniu „Pasukti vaizdo įrašą“"
     Default Media Format:
       Default Media Format: 'Numatytasis medijos formatas'
     Pause on Stream Recovery: "Pristabdyti atkuriant srautą"
@@ -1161,13 +1170,10 @@ Settings:
       Quality Limit on Metered Networks: "Kokybės riba matuojamuose tinkluose"
       No Limit: "Be ribos"
       Tooltip: "Naudojant mobiliuosius duomenis ir kitus matuojamus tinklus, vaizdo įrašai pradedami šia arba žemesne kokybe. Grotuve vis tiek galite pasirinkti aukštesnę kokybę."
-    Show Music Mode Toggle: "Rodyti muzikos režimo jungiklį"
     Enable DLNA Casting: "Įjungti DLNA transliavimą"
     Skip Unavailable Playlist Videos: "Praleisti nepasiekiamus vaizdo įrašus grojaraščiuose"
     Lights Off: Išjungti šviesas
     Mirror Video: "Veidrodinis vaizdo įrašas"
-    Show Lights Off Toggle: Rodyti šviesų išjungimo jungiklį
-    Show Volume Boost Toggle: "Rodyti garsumo stiprinimo jungiklį"
     Swipe Gestures:
       Fullscreen Brightness: Didžiausias ryškumas visame ekrane
       Left: Braukimas kairėje
@@ -1256,11 +1262,9 @@ Settings:
     Autoplay Interruption Timer: Automatinio atkūrimo pertraukimo laikmatis
     Remember Volume: Įsiminti garsumą
     Skip Silence: Praleisti tylą
-    Show Skip Silence Toggle: Rodyti tylos praleidimo jungiklį
     Enable Skip Silence by Default: Įjungti tylos praleidimą pagal numatytuosius nustatymus
     Enable Video Zoom: Leisti didinti vaizdo įrašą
     Enable Seek History: Įjungti peršokimų istoriją
-    Show Seek Bar Filmstrip: "Rodyti persukimo juostos kadrų juostą"
     Voice-over Translation:
       Title: Vertimas balsu
       Attribution: (teikia Yandex)
@@ -1314,6 +1318,8 @@ Settings:
       Shorts: Shorts
       Screenshots: Ekrano kopijos
       Timestamp Notes: Laiko žymų pastabos
+      Volume: Garsumas
+      Seeking: Persukimas
     Enable FCast: "Įjungti FCast"
     Ask Before Preloading Large Playlists: "Klausti prieš iš anksto įkeliant didelius grojaraščius"
     Timestamp Notes:
@@ -1345,6 +1351,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Išmanieji televizoriai ir medijos leistuvai jūsų tinkle
       Cast To: Transliuoti į
+      Hide Video Description: Pajuodina vaizdo įrašą, kol jis toliau leidžiamas
+    Auto Select Dubs: Leisti įgarsintus vaizdo įrašus kalbomis, kurių nesuprantate
   Channel Settings:
     Channel Settings: Kanalo nustatymai
     Channel Settings Description: Atskirai įsiminti kiekvienam kanalui žiūrint pasirinktus nustatymus, kad jie vėl būtų pritaikyti kitą kartą žiūrint vieną iš jo vaizdo įrašų.
@@ -1584,7 +1592,7 @@ Settings:
     Tab Image Cache Effect: Skirtukų vaizdai gali trumpam dingti ir bus atkurti naudojant atitinkamus skirtukus.
     Playback Caches: Atkūrimo podėliai
     Playback Caches Description: Tarp programos seansų jame saugomi yt-dlp srauto URL ir YouTube leistuvo failai. URL podėlis taikomas tik per yt-dlp gautiems srautams.
-    Playback URL Cache Entry Size: yt-dlp srauto URL podėlio riba
+    Playback URL Cache Entry Size: yt-dlp srauto URL podėlio dydis vienam vaizdo įrašui
     Playback URL Cache Entry Size Tooltip: Nustatomas didžiausias kiekvieno podėlyje laikomo yt-dlp srauto įrašo dydis. Nustatykite 0 MB, kad išjungtumėte nuolatinį yt-dlp srautų kaupimą podėlyje.
     Clear Playback Caches: Išvalyti atkūrimo podėlius
     Clear Playback Caches Confirmation: Išvalyti yt-dlp ir leistuvo podėlius?
@@ -2067,6 +2075,7 @@ Settings:
     Custom Color: Pasirinktinė spalva
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Visada rodyti DeArrow ženklelį
+    Segment Categories: Segmentų kategorijos
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Įjungti „Return YouTube Dislike“
@@ -2115,6 +2124,20 @@ Settings:
     Hint: "Pakeiskite kortelių tvarką Prenumeratų puslapyje. Paslėptos kortelės išlaiko savo vietą, kai vėl jas parodysite."
     Hidden: "(paslėpta)"
   Profile Setting: "Naudoja tik {profile}. Pasirinkite, kad būtų naudojama bendra reikšmė."
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch paskyra
+    Unofficial App Warning: OpenTubeX nėra oficiali Twitch programa. Prisijungus tai, ką čia darote, susiejama su jūsų Twitch paskyra, o Twitch gali apriboti paskyras, kurios naudoja neoficialias programas.
+    Sign In Explanation: "OpenTubeX prisijungia kaip Twitch TV programėlė: prisijungimą patvirtinate Twitch svetainėje, o OpenTubeX niekada nemato jūsų slaptažodžio. Prisijungimas lieka šiame įrenginyje ir nėra sinchronizuojamas ar įtraukiamas į atsargines kopijas. Prisijungę galite rašyti pokalbyje, sinchronizuoti sekamus kanalus ir žiūrėti transliacijas bei vaizdo įrašus kokybėmis, kurias Twitch siūlo tik prisijungusiems žiūrovams, pavyzdžiui, 1440p, jei šis įrenginys gali jas atkurti."
+    Sign In Instructions: Atidarykite prisijungimo puslapį, prisijunkite prie Twitch ir įveskite žemiau esantį kodą.
+    Sign In: Prisijungti
+    Sign Out: Atsijungti
+    Signed In As: Prisijungta prie Twitch kaip {name}
+    Signed Out: Atsijungta nuo Twitch
+    Revoke Failed: Atsijungta nuo Twitch, bet Twitch nepatvirtino, kad prisijungimas baigtas. Jį galite atjungti Twitch nustatymų skiltyje „Ryšiai“.
+    Signed out by Twitch: Twitch nutraukė prisijungimą. Prisijunkite iš naujo nustatymuose, kad galėtumėte toliau naudoti savo paskyrą.
+    Sync Follows: Sinchronizuoti sekamus kanalus su Twitch
+    Synced: Sinchronizuota su Twitch
+    Sync Failed: "Nepavyko sinchronizuoti su Twitch: {error}"
 Tutorial:
   Skip: Praleisti
   Next: Toliau
@@ -2281,6 +2304,7 @@ Channel:
   Show refresh errors: "Rodyti atnaujinimo klaidas"
   Track removed videos: Stebėti pašalintus vaizdo įrašus
 Video:
+  Live videos cannot be marked as watched: 'Tiesiogines transliacijas ir būsimus vaizdo įrašus galima pažymėti kaip peržiūrėtus tik jiems pasibaigus'
   Play in Background: "Leisti fone"
   Info panel source: 'Šaltinis: {source}'
   External DRM Protected: "DRM apsaugotų vaizdo įrašų negalima leisti naudojant OpenTubeX, nes jiems reikia nuosavybinių uždarojo kodo komponentų."
@@ -2391,6 +2415,11 @@ Video:
   Close Live Chat Replay: Uždaryti tiesioginio pokalbio pakartojimą
   Live Chat Settings: Tiesioginio pokalbio nustatymai
   Show Live Chat Timestamps: Rodyti laiko žymas
+  Chat Emotes:
+    Twitch: Twitch jaustukai
+    BetterTTV: BetterTTV jaustukai
+    FrankerFaceZ: FrankerFaceZ jaustukai
+    SevenTV: 7TV jaustukai
   Chat Filter: Pokalbio filtras
   Top Chat: Populiariausi pokalbiai
   All Messages: Visi pranešimai
@@ -2676,6 +2705,7 @@ Video:
       Copy as Markdown: Kopijuoti kaip Markdown
       Copied: Pastaba nukopijuota kaip Markdown
       Obsidian Failed: Nepavyko atidaryti Obsidian
+    Hide Video: Slėpti vaizdo įrašą
   Watch:
     'Remaining preroll-ad time: {remindingTimeSeconds}s': 'Reklamos prieš vaizdo įrašą likęs laikas: {remindingTimeSeconds} s'
     'Remaining SABR backoff time: {remindingTimeSeconds}s': 'Likęs SABR delsos laikas: {remindingTimeSeconds} s'
@@ -2719,6 +2749,8 @@ Video:
     Run: "Paleisti"
     LaunchCanceledTemplate: "{externalPlayer} neatidarytas"
   Save Thumbnail: Išsaugoti miniatiūrą
+  IP block account hint: OpenTubeX taip pat gali leisti šiuos vaizdo įrašus su jūsų YouTube paskyra. Prisijunkite skiltyje Nustatymai > Paskyros ir sinchronizavimas.
+  Retry With YouTube Account: Bandyti dar kartą naudojant YouTube paskyrą
 Playlist:
   Playlist Already Preloaded: "Visi grojaraščio vaizdo įrašai jau įkelti iš anksto"
   Playlist Preload Progress: "Vaizdo įrašų išankstinis įkėlimas: {completed} iš {requested}"
@@ -2980,6 +3012,7 @@ Tooltips:
     Rate Videos: "Rodo vaizdo įrašuose ir įrašuose mygtukus „Patinka“ ir „Nepatinka“. Kad būtų parodytas jūsų įvertinimas, kiekvienas atidarytas vaizdo įrašas patikrinamas „YouTube“ naudojant jūsų paskyrą, todėl „YouTube“ sužino, kokius vaizdo įrašus atidarote, net jei jie nepridedami prie žiūrėjimo istorijos. Įrašų įvertinimai netikrinami, todėl rodomi tik čia suteikti įvertinimai."
     Sync Subscriptions: "Kanalai, kuriuos užsiprenumeruojate YouTube, įtraukiami į „Visi kanalai“, o kanalai, kurių prenumeratą ten atšaukiate, pašalinami iš visų profilių. Užsiprenumeravus ar atšaukus prenumeratą čia, „Visi kanalai“, tas pats atliekama ir YouTube."
     Sync Playlists: "Jūsų YouTube grojaraščiai, „Žiūrėti vėliau“ ir „Patikę vaizdo įrašai“ rodomi skiltyje „Tavo grojaraščiai“, o čia juose atlikti pakeitimai atliekami ir YouTube. Jie nesinchronizuojami su kitais jūsų įrenginiais ir neįtraukiami, kai eksportuojate visus grojaraščius ar kuriate atsarginę duomenų kopiją. Tai išjungę arba atsijungę, galite juos palikti šiame įrenginyje kaip įprastus grojaraščius. Bet kuriuo atveju jie lieka YouTube."
+    Play With Account: "Kai YouTube atsisako paleisti vaizdo įrašą neprisijungus, pavyzdžiui, dėl IP blokavimo, patikros „Aš ne robotas“ ar amžiaus apribojimo, OpenTubeX iškart jo užklausia dar kartą su jūsų paskyra, užuot pasiūlęs bandyti dar kartą su ja. Tada YouTube sužino, kuriuos iš šių vaizdo įrašų leidžiate, net jei jie nepridedami prie jūsų žiūrėjimo istorijos."
   General Settings:
     Invidious Instance Credentials: 'Reikia tik tada, jei egzempliorius prašo naudotojo vardo ir slaptažodžio. Jie saugomi tik šiame įrenginyje ir siunčiami tik šiam egzemplioriui.'
     Reply Notifications: "OpenTubeX tikrina, ar į jūsų stebimus komentarus yra naujų atsakymų. Taip pat praneša, kai autorius uždeda širdelę kuriam nors iš jūsų komentarų. Komentaras lieka stebimas, kol praeina 30 dienų be naujų atsakymų, širdelių ar jūsų atidarymo. Vienu metu galima stebėti iki 50 komentarų, todėl pradėjus stebėti daugiau, nustojama stebėti tuos, kurie ilgiausiai buvo neaktyvūs. Stebėkite bet kurį komentarą naudodami šalia jo esantį varpelio mygtuką."
@@ -3021,6 +3054,7 @@ Tooltips:
     Notifications: Pasirinkite, kaip OpenTubeX praneš apie tiesiogines transliacijas, naujus įkėlimus ir automatinius atsisiuntimus. Pasirinkus Sistemos ir programoje, pranešimai rodomi OpenTubeX, kol juo naudojatės, kitu atveju – kaip sistemos pranešimai, o varpelis juos išsaugo. Išjungta taip pat paslepia pranešimų parinktis.
     Ignore System Haptics Setting: Vibruoti ilgai paspaudus ir atliekant gestus, net kai lietimo atsakas išjungtas Android nustatymuose.
     Content Language: Kalba, į kurią „YouTube“ verčia vaizdo įrašų pavadinimus ir aprašus, jei yra vertimas, ir kurią naudoja datoms bei skaičiams. Taikoma tik vietinei API.
+    Untranslated Languages: „Kalbos, kurias suprantate“ palieka YouTube vertimus kitomis kalbomis esančių vaizdo įrašų pavadinimams, aprašams ir skyriams bei kanalų aprašams. Suprantate programos kalbą, turinio kalbą ir kalbas, pridėtas skiltyje „Vertimas“. Vaizdo įrašo kalba imama iš garso, kai YouTube ją nurodo, kitaip ji nustatoma iš teksto. Kanalų pavadinimai visada rodomi originaliu tekstu.
   Proxy Settings:
     IP Block Recovery Script Path: Scenarijaus failo, paleidžiamo aptikus IP blokavimą, kelias. OpenTubeX laukia, kol jis bus baigtas, tada iš naujo įkelia vaizdo įrašą. Jei įjungtas atsarginis būdas, scenarijus paleidžiamas tik tada, kai nepavyksta ir atsarginis būdas.
   Player Settings:
@@ -3058,6 +3092,7 @@ Tooltips:
     Enable Timestamp Notes: "Prideda grotuvo mygtuką ir spartųjį klavišą N, kurie pristabdo vaizdo įrašą ir atveria pastabą su nuoroda į dabartinę akimirką. Pastabas galima nukopijuoti kaip Markdown arba kompiuteryje pridėti prie Obsidian."
     Obsidian Vault: Obsidian saugyklos, skirtos laiko žymų pastaboms, pavadinimas. Jį nustačius, pastabas galima pridėti į Obsidian. Kiekvieno vaizdo įrašo pastabos renkamos pagal vaizdo įrašą pavadintoje pastaboje, saugyklos naujų pastabų aplanke.
     Double-Tap With Two Fingers to Skip Chapters: "Dukart bakstelėkite dviem pirštais dešinę vaizdo įrašo pusę, kad pereitumėte į kitą skyrių, arba kairę pusę, kad grįžtumėte į dabartinio skyriaus pradžią. Per pirmąsias 3 skyriaus sekundes kairė pusė vietoj to perkelia į ankstesnį skyrių, todėl kartodami grįžtate atgal per skyrius."
+    Auto Select Dubs: Kai vaizdo įrašo originalus garsas yra kalba, kurios nesuprantate, leidžiamas jo įgarsinimas jums suprantama kalba, jei toks yra. Suprantate programos kalbą, turinio kalbą ir kalbas, pridėtas skiltyje „Vertimas“. Leistuve vis tiek galite pasirinkti kitą garso takelį.
   External Player Settings:
     Ignore Default Arguments: Išoriniam leistuvui nesiųsti jokių numatytųjų argumentų, išskyrus vaizdo įrašo URL (pvz., atkūrimo greitį, grojaraščio URL ir kt.). Pasirinktiniai argumentai vis tiek bus perduoti.
   Download Settings:
@@ -3113,6 +3148,7 @@ Tooltips:
     Track Removed Videos: Kai vaizdo įrašas dingsta iš prenumeruojamo kanalo naujausių įkėlimų, OpenTubeX jį patikrina du kartus ir įtraukia į sąrašą Pašalinti vaizdo įrašai, jei jis buvo ištrintas, padarytas privačiu ar neviešu arba nebepasiekiamas. Galima pastebėti tik tuos vaizdo įrašus, kuriuos sklaidos kanalai rodė anksčiau, o senesni retkarčiais patikrinami. Kanalui tai galite išjungti jo prenumeratos nustatymuose. Reikalinga metaduomenų istorija, kuri įjungiama kartu. Joje saugomi jų pavadinimai ir miniatiūros, o ją išvalius išvalomi ir pašalinti vaizdo įrašai.
     Check Older Videos: Kaip dažnai OpenTubeX tikrina dalį vaizdo įrašų, kurie nebėra tarp naujausių stebimų kanalų įkėlimų, ir kai kurių kanalų bendrą peržiūrų skaičių. Kai kanalo peržiūrų skaičius sumažėja, jo vaizdo įrašai patikrinami anksčiau, tačiau ar vaizdo įrašas pašalintas, nusprendžia tik kiekvieno vaizdo įrašo patikra.
   Theme Settings:
+    TV Layout: Rodo dideles vaizdo įrašų eilutes, per kurias judate nuotolinio valdymo pultu, atveria puslapius iš šoninės juostos ir leidžia vaizdo įrašus visame ekrane. Android TV ir Google TV pradeda su šia parinktimi įjungta.
     Toggle Playback With Tab Icon: Spustelėjus kortelės su leidžiamu ar pristabdytu vaizdo įrašu piktogramą, jis pristabdomas arba tęsiamas neperjungiant į tą kortelę.
     Only Show Important Notifications: Paslepia programos pranešimus, kurie tik patvirtina veiksmą arba praneša būseną, įskaitant tuos, kuriuose siūloma Anuliuoti. Klaidos, įspėjimai, jūsų nustatyti priminimai ir pranešimai, prašantys priimti sprendimą, pavyzdžiui, raginimai atnaujinti, vis tiek rodomi. Foninių operacijų, pavyzdžiui, prenumeratų atnaujinimo, eiga rodoma bendrojoje eigos juostoje, o ne pranešime. Sistemos pranešimams tai neturi įtakos.
     Visible Search Suggestions: "Nustato, kiek paieškos istorijos įrašų ir pasiūlymų paieškos juosta rodo, kol jos sąrašą reikia slinkti. Sąrašas niekada nesiekia toliau už lango apačią."
@@ -3133,6 +3169,8 @@ Tooltips:
     Always Show DeArrow Badge: Palikti DeArrow mygtuką matomą prie vaizdo įrašų, kurių pavadinimą ar miniatiūrą pakeitė DeArrow, užuot rodžius tik užvedus žymiklį.
   Experimental Settings:
     Disable Hardware Acceleration: Išjungia GPU aparatinį spartinimą. Gali išspręsti grafikos problemas, bet tikriausiai sumažins našumą.
+  Twitch Account Settings:
+    Sync Follows: Kanalai, kuriuos sekate Twitch, sekami ir čia, o kanalai, kurių ten nebesekate, nebesekami ir čia. Čia pradėjus sekti Twitch kanalą arba jo nebesekant, tas pats padaroma ir Twitch. Pirmasis sinchronizavimas tik prideda kanalus.
 Autoplay Interruption Timer: Automatinis atkūrimas atšauktas dėl {autoplayInterruptionIntervalHours} val. neveiklumo
 The playlist is at the beginning. Enable loop to continue playing: Pasiekta grojaraščio pradžia. Įjunkite kartojimą, kad atkūrimas būtų tęsiamas
 Age Restricted:
@@ -3230,6 +3268,8 @@ KeyboardShortcutPrompt:
   Take Screenshot: Padaryti ekrano kopiją
   Video Zoom In: Priartinti vaizdo įrašą
   Video Zoom Out: Atitolinti vaizdo įrašą
+  Rotate Video Clockwise: Pasukti vaizdo įrašą pagal laikrodžio rodyklę
+  Rotate Video Counterclockwise: Pasukti vaizdo įrašą prieš laikrodžio rodyklę
   Minimize Window: Sumažinti langą
   Close Window: Uždaryti langą
   Reset Zoom: Atkurti pradinį priartinimo lygį / sąsajos mastelį
@@ -3253,6 +3293,7 @@ KeyboardShortcutPrompt:
   Redo Seek: Pakartoti atšauktą peršokimą
   New Incognito Tab: Sukurti naują inkognito kortelę
   Shortcuts Label: Spartieji klavišai
+  Refresh Subscriptions: Atnaujinti prenumeratų srautą
 CommandPalette:
   Title: Komandų paletė
   Open: Atverti komandų paletę
@@ -3618,6 +3659,7 @@ Digital Wellbeing:
   Time for bed: "Laikas eiti miegoti"
   Bedtime started at: "Jūsų miego laikas prasidėjo {time}."
   Remind Me in 10 Minutes: "Priminti po 10 minučių"
+  Skip Tonight: "Praleisti šįvakar"
 Notification Center:
   Notifications: "Pranešimai"
   Notifications With Unread: "Pranešimai (neperskaityti: {count})"
@@ -3741,3 +3783,16 @@ Removed Videos:
     Private: "{channel} padarė vaizdo įrašą privatų"
     Unlisted: "{channel} padarė vaizdo įrašą neviešą"
     Unavailable: Vaizdo įrašas iš {channel} nebepasiekiamas
+Twitch Account:
+  Message Unconfirmed: "Twitch nepatvirtino žinutės, todėl ji galėjo būti neišsiųsta."
+  Send a Message: Siųsti žinutę kaip {name}
+  Send: Siųsti
+  Follow Failed: "Nepavyko pradėti sekti {name} Twitch: {error}"
+  Unfollow Failed: "Nepavyko nustoti sekti {name} Twitch: {error}"
+  Follows Synced: "Sekami kanalai sinchronizuoti iš Twitch: pridėta {added}, pašalinta {removed}"
+Emote Picker:
+  Emotes: Jaustukai
+  Search Emotes: Ieškoti jaustukų
+  No Emotes Found: Jaustukų nerasta
+  Subscriber Emote: "{name}, {tier} lygio prenumeratoriams"
+  Follower Emote: "{name}, sekėjams"

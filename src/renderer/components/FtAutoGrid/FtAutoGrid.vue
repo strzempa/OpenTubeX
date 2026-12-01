@@ -30,11 +30,12 @@ import { useRoute } from 'vue-router'
 
 import store from '../../store/index'
 
-import { getThumbnailGridSizes, getThumbnailGridStyles, getThumbnailListSizes, PHONE_THUMBNAIL_VIEWPORT_WIDTH } from '../../constants/thumbnailSize'
+import { getThumbnailGridSizes, getThumbnailGridStyles, getThumbnailListSizes, PHONE_THUMBNAIL_VIEWPORT_WIDTH, TV_GRID_ITEM_SIZE } from '../../constants/thumbnailSize'
 import { getUiDensityScale } from '../../constants/uiDensity'
 import { thumbnailSizesKey } from '../../helpers/videoThumbnail.js'
 import { tabPresentedKey } from '../../tabs/TabContext'
-import { GRID_COLUMNS_SETTINGS, getGridColumns, setThumbnailGridVisible, thumbnailSizeSettingKey, VIEW_TYPE_SETTINGS } from '../../composables/useThumbnailSizeSlider'
+import { GRID_COLUMNS_SETTINGS, getGridColumns, setThumbnailGridVisible, thumbnailSizeSettingKey } from '../../composables/useThumbnailSizeSlider'
+import { useViewType } from '../../composables/useListType'
 import { applyAnimationSpeed, getAnimationSpeedMultiplier } from '../../helpers/animationSpeed'
 import { usePhoneLayout } from '../../composables/usePhoneLayout'
 import { getLastScrollY, getViewportWidth } from '../../helpers/viewport'
@@ -80,6 +81,7 @@ const MOVE_TRANSITION_MAX_ITEMS = 50
 const gridElement = useTemplateRef('gridElement')
 provide(tileKeyboardShortcutsKey, true)
 const thumbnailSizeSetting = inject(thumbnailSizeSettingKey, 'thumbnailSize')
+const viewType = useViewType(thumbnailSizeSetting)
 const isTabPresented = inject(tabPresentedKey, null)
 const getCardSizes = styles => getThumbnailGridSizes(Number.parseFloat(styles['--thumbnail-grid-size']))
 const animationSpeedMultiplier = computed(() => getAnimationSpeedMultiplier(store.getters.getAnimationSpeed))
@@ -184,7 +186,7 @@ function getMoveClass() {
   return suppressed ? 'feed-move-suppressed' : undefined
 }
 
-const fullWidth = computed(() => store.state.settings[VIEW_TYPE_SETTINGS[thumbnailSizeSetting]] === 'fullWidth')
+const fullWidth = computed(() => viewType.value === 'fullWidth')
 
 function getGridStyles() {
   return getThumbnailGridStyles(
@@ -192,8 +194,9 @@ function getGridStyles() {
     gridWidth,
     getViewportWidth(),
     gridWidth,
-    getGridColumns(thumbnailSizeSetting),
-    getUiDensityScale(store.state.settings.uiDensity)
+    getGridColumns(thumbnailSizeSetting, viewType.value),
+    getUiDensityScale(store.state.settings.uiDensity),
+    store.state.settings.tvLayout ? TV_GRID_ITEM_SIZE : undefined
   )
 }
 
@@ -219,9 +222,10 @@ function applyThumbnailSizeStyles() {
 
 watch(() => [
   store.state.settings[thumbnailSizeSetting],
-  store.state.settings[VIEW_TYPE_SETTINGS[thumbnailSizeSetting]],
+  viewType.value,
   store.state.settings[GRID_COLUMNS_SETTINGS[thumbnailSizeSetting]],
-  store.state.settings.uiDensity
+  store.state.settings.uiDensity,
+  store.state.settings.tvLayout
 ], applyThumbnailSizeStyles)
 
 // Items that fill an empty grid all fade in at once, so the grid fades in
@@ -315,6 +319,8 @@ function captureLeavingItemLayout(element) {
  * @param {KeyboardEvent} event
  */
 function moveTileFocus(event) {
+  // The TV layout moves by what lies in the direction, so left reaches its rail instead of the previous row.
+  if (store.getters.getTvLayout) return
   const grid = gridElement.value?.$el
   if (!(grid instanceof Element) || !(event.target instanceof Element)) return
   const direction = getTileDirection(event, getComputedStyle(grid).direction === 'rtl')

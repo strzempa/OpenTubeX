@@ -77,6 +77,7 @@
         autoQualityUnavailable: !autoQualitySupported,
         classicPlayerControls: !useFrostedGlassPlayerUi,
         fullWindow: fullWindowEnabled || androidFullscreenHostActive,
+        tvUpNextShown: showTvUpNext && $slots['tv-up-next'] !== undefined,
         shortsPlayer,
         shortsPaused: shortsPaused && hasLoaded,
         sixteenByNine: (audioPlayerMode || (!shortsPlayer && !videoLayoutReady)) &&
@@ -111,6 +112,7 @@
         mobileFullscreenSwiping,
         mobileFullscreenSwipeSettling,
         touchControlsLocked,
+        videoHidden,
         presentationModeChanging,
         videoZoomPannable: videoZoomPanReady,
         videoZoomPanning,
@@ -118,6 +120,7 @@
         videoZoomTouchEnabled: videoZoomPossible,
         vrMode: useVrMode,
         playerPaused: playerPaused && hasLoaded,
+        liveEdge: atLiveEdge,
         bufferingSpinnerShown,
         autoplayPending: autoplayLoading,
         endedScreenShown: showEndedScreen && endedRecommendations.length > 0,
@@ -631,6 +634,18 @@
           </div>
         </div>
       </Transition>
+      <!-- The TV layout shows what plays next below the controls. -->
+      <div
+        v-if="showTvUpNext && $slots['tv-up-next']"
+        class="tvUpNext shaka-no-propagation"
+        :class="{ tvUpNextVisible: playerControlsShown || tvUpNextFocused || tvOverlayRequested }"
+        @click.stop
+        @dblclick.stop
+        @focusin="tvUpNextFocused = true"
+        @focusout="handleTvUpNextFocusOut"
+      >
+        <slot name="tv-up-next" />
+      </div>
       <div
         v-if="visibleFullscreenActions.length > 0"
         ref="fullscreenActionsElement"
@@ -805,9 +820,9 @@
         class="vrCanvas"
       />
       <FtVideoAnnotations
-        v-if="!hideAnnotations && !showEndedScreen"
+        v-if="!hideAnnotations"
         :active="isActiveTab"
-        :annotations="activeAnnotations"
+        :annotations="shownAnnotations"
         :video-aspect-ratio="annotationVideoAspectRatio"
         :video-fit="annotationVideoFit"
       />
@@ -862,7 +877,7 @@
             @pointerdown.capture="handleFullscreenDockReorderPointerDown($event, 'chapters')"
             @pointerdown.stop
             @wheel.stop
-            @keydown.esc.stop.prevent="closeChaptersOverlay"
+            @keydown.esc.stop="closeOnEscape($event, closeChaptersOverlay)"
           >
             <button
               v-if="fullscreenDockCanResize('chapters')"
@@ -936,7 +951,7 @@
           @pointerdown.capture="handleFullscreenDockReorderPointerDown($event, 'metadata')"
           @pointerdown.stop
           @wheel.stop
-          @keydown.esc.stop.prevent="closeFullscreenMetadata"
+          @keydown.esc.stop="closeOnEscape($event, closeFullscreenMetadata)"
         >
           <button
             v-if="fullscreenDockCanResize('metadata')"
@@ -991,7 +1006,7 @@
           @pointerdown.capture="handleFullscreenDockReorderPointerDown($event, 'transcript')"
           @pointerdown.stop
           @wheel.stop
-          @keydown.esc.stop.prevent="closeFullscreenTranscript"
+          @keydown.esc.stop="closeOnEscape($event, closeFullscreenTranscript)"
         >
           <button
             v-if="fullscreenDockCanResize('transcript')"
@@ -1027,7 +1042,7 @@
           @pointerdown.capture="handleFullscreenDockReorderPointerDown($event, 'sponsorBlock')"
           @pointerdown.stop
           @wheel.stop
-          @keydown.esc.stop.prevent="closeFullscreenSponsorBlock"
+          @keydown.esc.stop="closeOnEscape($event, closeFullscreenSponsorBlock)"
         >
           <button
             v-if="fullscreenDockCanResize('sponsorBlock')"
@@ -1063,7 +1078,7 @@
           @pointerdown.capture="handleFullscreenDockReorderPointerDown($event, 'liveChat')"
           @pointerdown.stop
           @wheel.stop
-          @keydown.esc.stop.prevent="closeFullscreenLiveChat"
+          @keydown.esc.stop="closeOnEscape($event, closeFullscreenLiveChat)"
         >
           <button
             v-if="fullscreenDockCanResize('liveChat')"
@@ -1099,7 +1114,7 @@
           @pointerdown.capture="handleFullscreenDockReorderPointerDown($event, 'comments')"
           @pointerdown.stop
           @wheel.stop
-          @keydown.esc.stop.prevent="closeFullscreenComments"
+          @keydown.esc.stop="closeOnEscape($event, closeFullscreenComments)"
         >
           <button
             v-if="fullscreenDockCanResize('comments')"
@@ -1131,7 +1146,7 @@
           @pointerdown.capture="handleFullscreenDockReorderPointerDown($event, 'playlist')"
           @pointerdown.stop
           @wheel.stop
-          @keydown.esc.stop.prevent="closeFullscreenPlaylist"
+          @keydown.esc.stop="closeOnEscape($event, closeFullscreenPlaylist)"
         >
           <button
             v-if="fullscreenDockCanResize('playlist')"
@@ -1167,7 +1182,7 @@
           @pointerdown.capture="handleFullscreenDockReorderPointerDown($event, 'queue')"
           @pointerdown.stop
           @wheel.stop
-          @keydown.esc.stop.prevent="closeFullscreenQueue"
+          @keydown.esc.stop="closeOnEscape($event, closeFullscreenQueue)"
         >
           <button
             v-if="fullscreenDockCanResize('queue')"
@@ -1203,7 +1218,7 @@
           @pointerdown.capture="handleFullscreenDockReorderPointerDown($event, 'recommendations')"
           @pointerdown.stop
           @wheel.stop
-          @keydown.esc.stop.prevent="closeFullscreenRecommendations"
+          @keydown.esc.stop="closeOnEscape($event, closeFullscreenRecommendations)"
         >
           <button
             v-if="fullscreenDockCanResize('recommendations')"
@@ -2198,6 +2213,7 @@
 </template>
 
 <script setup>
+import { isComposingKey } from '../../helpers/imeComposition'
 import { setupPhoneOptionsMenu } from '../../helpers/player/phoneOptionsMenu'
 import { CONTROL_BAR_MENUS, setupSubmenuScrolling } from '../../helpers/player/submenuScrolling'
 import { setupMenuTransitions } from '../../helpers/player/menuTransitions'
@@ -2280,7 +2296,7 @@ import { ScreenshotButton } from './player-components/ScreenshotButton'
 import { TimestampNoteButton } from './player-components/TimestampNoteButton'
 import { SkipSilenceButton } from './player-components/SkipSilenceButton'
 import { LevelSelection } from './player-components/LevelSelection'
-import { VideoRotationSelection } from './player-components/VideoRotationSelection'
+import { ROTATION_LABELS, VideoRotationSelection } from './player-components/VideoRotationSelection'
 import { VoiceOverTranslationButton } from './player-components/VoiceOverTranslationButton'
 import { supportsVoiceOverTranslation } from '../../helpers/voiceOverTranslation'
 import { SleepTimer } from './player-components/SleepTimer'
@@ -2315,8 +2331,6 @@ import { createLocalCaption, LOCAL_CAPTION_FILE_TYPES, normalizeLocalCaptionText
 import {
   addKeyboardShortcutToActionTitle,
   formatDurationAsTimestamp,
-  getCachedOembedTitle,
-  getOembedTitle,
   getVideoThumbnailUrl,
   pickFileWithPicker,
   showToast,
@@ -2336,7 +2350,7 @@ import {
 import { getFullscreenAspectRatio, isLandscapeLocked, lockCurrentOrientation, setFullscreenOrientation, setLandscapeOrientation, shouldRotateFullscreenToLandscape } from '../../helpers/capacitorUi'
 import { isReducedMotionEnabled } from '../../helpers/reducedMotion'
 import { isRendered as isElementRendered } from '../../helpers/rendered'
-import { stopKeyExceptRemoteNavigation } from '../../helpers/gamepadNavigation'
+import { GAMEPAD_ACTION_EVENT, stopKeyExceptRemoteNavigation } from '../../helpers/gamepadNavigation'
 import {
   enterAndroidPictureInPicture,
   observeAndroidDisplayRotation,
@@ -2355,6 +2369,7 @@ import { MANIFEST_TYPE_SABR } from '../../helpers/player/SabrManifestParser'
 import { preferOriginalHlsAudio } from '../../helpers/player/hlsAudioTracks'
 import { ignoreLoneHlsVideoDefaults } from '../../helpers/player/hlsVideoRenditions'
 import { getDefaultAudioVariants } from '../../helpers/player/defaultAudioTrack'
+import { getCachedPreferredVideoTitle, getPreferredVideoTitle, getReadableLanguagesFromSettings } from '../../helpers/original-text'
 import { MUSIC_MEDIA_TYPE } from '../../helpers/player/musicMediaType'
 import { resolveSegmentPrefetchLimit } from '../../helpers/player/segmentPrefetch'
 import { getBufferingConfig } from '../../helpers/player/buffering'
@@ -2373,7 +2388,7 @@ import { findLegacyFormatForQuality } from '../../helpers/player/legacyFormats'
 import { waitForYtDlpFormatAvailability } from '../../helpers/player/ytDlpFormatAvailability'
 import { getDashQualityFromDimensions } from '../../helpers/player/videoQuality'
 import { DEFAULT_VIDEO_ZOOM, formatVideoZoom, VIDEO_ZOOM_LEVELS, VIDEO_ZOOM_STEP } from '../../helpers/player/videoZoom'
-import { getVideoRotationFit } from '../../helpers/player/videoRotation'
+import { getVideoRotationFit, turnVideoRotation } from '../../helpers/player/videoRotation'
 import { DEFAULT_VOLUME_BOOST, sanitizeVolumeBoost, VOLUME_BOOST_LEVELS, VOLUME_BOOST_STEP } from '../../helpers/player/volumeBoost'
 import { getActiveAudioLoudnessDb, getLoudnessNormalizationGain } from '../../helpers/player/loudnessNormalization'
 import { shouldStartPaidPromotionTimer } from '../../helpers/player/paidPromotion'
@@ -2403,7 +2418,7 @@ import { createDockedPanelMemory, DOCKED_PANEL_CLOSE_ORDER, DOCKED_PANEL_RESTORE
 import { NORMAL_PLAYBACK_RATE, getPlaybackRatePresets, normalizePlaybackRate, usePlaybackRate } from './opentubex/usePlaybackRate'
 import { useAutoPictureInPicture } from './opentubex/useAutoPictureInPicture'
 import { FULLSCREEN_DOCK_HEADER_SELECTOR, useFullscreenDocks } from './opentubex/useFullscreenDocks'
-import { createMobilePlayerAdjustments } from '../../helpers/mobilePlayerAdjustments'
+import { createMobilePlayerAdjustments, SYSTEM_BRIGHTNESS } from '../../helpers/mobilePlayerAdjustments'
 import {
   isCapacitorMobilePlayer,
   useMobileFullscreenGestures,
@@ -2822,6 +2837,7 @@ const props = defineProps({
 
 const emit = defineEmits([
   'error',
+  'tv-back',
   'loaded',
   'ended',
   'play',
@@ -2943,6 +2959,10 @@ const mediaTabId = tabId ?? 'web'
 // A tab can hold a retained mini player next to another player.
 const mediaSessionSource = `player-${useId()}`
 const lightsOff = computed(() => store.getters.getTabLightsOff(mediaTabId))
+const showHideVideoToggle = computed(() => store.getters.getShowHideVideoToggle)
+const hideVideo = computed(() => store.getters.getTabHideVideo(mediaTabId))
+// VR players draw the video on a canvas of their own and offer no toggle.
+const videoHidden = computed(() => showHideVideoToggle.value && hideVideo.value && !useVrMode.value)
 const musicMode = computed(() => store.getters.getTabMusicMode(mediaTabId))
 const showMusicModeToggle = computed(() => store.getters.getShowMusicModeToggle)
 const showLightsOffToggle = computed(() => store.getters.getShowLightsOffToggle)
@@ -2974,12 +2994,12 @@ watch(
 
     let active = true
     onCleanup(() => { active = false })
-    for (const { videoId } of recommendations) {
-      const cachedTitle = getCachedOembedTitle(videoId)
+    for (const { videoId, title: translatedTitle } of recommendations) {
+      const cachedTitle = getCachedPreferredVideoTitle(videoId, translatedTitle)
       if (cachedTitle !== null) {
         originalEndedTitles.value[videoId] = cachedTitle
       } else {
-        getOembedTitle(videoId).then(title => {
+        getPreferredVideoTitle(videoId, translatedTitle).then(title => {
           if (active && title) originalEndedTitles.value[videoId] = title
         })
       }
@@ -3136,6 +3156,20 @@ const pausedInterfaceRevealed = ref(false)
 const shakaControlsShown = ref(false)
 const isSubMenuOpened = ref(false)
 const actionDockFocused = ref(false)
+const tvUpNextFocused = ref(false)
+// Back shows the controls and the row of what plays next until the video is used again.
+const tvOverlayRequested = ref(false)
+
+/**
+ * A menu that holding the center opens on an item moves the focus out of the
+ * player, and returns it to the item, which must still show then.
+ * @param {FocusEvent} event
+ */
+function handleTvUpNextFocusOut(event) {
+  const next = event.relatedTarget
+  tvUpNextFocused.value = !(next instanceof Node && container.value?.contains(next)) ||
+  /** @type {HTMLElement} */ (event.currentTarget).contains(next)
+}
 const fullscreenActionsElement = useTemplateRef('fullscreenActionsElement')
 const fullscreenActionsContent = useTemplateRef('fullscreenActionsContent')
 const fullscreenActionsBlockSize = ref(50)
@@ -3250,6 +3284,9 @@ function revealPausedInterface() {
 
   pausedInterfaceRevealTimeout = window.setTimeout(() => {
     pausedInterfaceRevealTimeout = null
+    // A control with a visible focus keeps the interface until the focus
+    // leaves, see releaseControlsKeptForNavigation().
+    if (controlsKeptForNavigation) return
     pausedInterfaceRevealed.value = false
   }, pausedInterfaceHideDelay.value * 1000)
 }
@@ -3501,6 +3538,11 @@ function updateActiveAnnotations() {
 }
 
 watch(() => props.annotations, updateActiveAnnotations, { immediate: true })
+// End cards are placed on the video picture, which the end screen and
+// audio-only playback cover. The overlay stays mounted to keep the viewer's
+// Hide choice.
+const shownAnnotations = computed(() =>
+  showEndedScreen.value || audioPlayerMode.value ? NO_ANNOTATIONS : activeAnnotations.value)
 const annotationVideoAspectRatio = ref(null)
 
 const hasMultipleAudioTracks = ref(false)
@@ -3593,6 +3635,9 @@ const onlyUseOverFlowMenu = ref(false)
 const activeLegacyFormat = shallowRef(null)
 
 const fullWindowEnabled = ref(false)
+// Slots aren't reactive, so the template checks for the row's content itself.
+const showTvUpNext = computed(() => store.getters.getTvLayout && fullWindowEnabled.value && !props.shortsPlayer &&
+  !fullscreenDockOpen.value)
 const portraitLayout = usePhoneLayout('(orientation: portrait)')
 const portraitFullscreenDocks = computed(() => portraitLayout.value && (isFullscreen.value || fullWindowEnabled.value))
 const fullscreenDockTitles = computed(() => ({
@@ -4205,7 +4250,14 @@ const savedChannelVolume = computed(() => {
   return typeof value === 'number' && Number.isFinite(value) ? Math.min(Math.max(value, 0), 1) : null
 })
 
-let applyingInitialVolume = false
+/**
+ * The volume applyInitialVolume set. Browsers fire volumechange
+ * asynchronously, so its events arrive after it returns and must not be
+ * saved as the user's choice, which would replace the remembered volume
+ * with the channel volume.
+ * @type {{ volume: number, muted: boolean } | null}
+ */
+let initialVolumeState = null
 
 watch(defaultPlaybackRate, (newValue) => {
   if (video.value) {
@@ -4770,6 +4822,31 @@ function skipSponsorBlockSegments(currentTime) {
 
 // #region player config
 
+/**
+ * Whether playback is at the live edge, where Shaka shows "Live" in the time
+ * display and cancels speeds above normal, so speed controls are hidden there.
+ */
+const atLiveEdge = ref(false)
+
+/** Follows the time display, which shows "Live" less than a second behind the edge. */
+function updateAtLiveEdge() {
+  const controls = ui?.getControls()
+  const player = controls?.getPlayer()
+  if (!player) {
+    atLiveEdge.value = false
+    return
+  }
+  const { start, end } = player.seekRange()
+  const reachedLiveEdge = !Number.isFinite(end - start) ||
+    (player.isDynamic() && !controls.isSeeking() && end - controls.getDisplayTime() < 1)
+  // The speed menu stays open after its button hides, so close it when playback catches up.
+  // Shaka shows one settings menu at a time, so this leaves no other menu closed.
+  if (reachedLiveEdge && !atLiveEdge.value && container.value?.querySelector('.shaka-playback-rates:not(.shaka-hidden)')) {
+    controls.hideSettingsMenus()
+  }
+  atLiveEdge.value = reachedLiveEdge
+}
+
 const seekingIsPossible = computed(() => {
   if (props.isLive && props.isLiveDvrEnabled === false) {
     return false
@@ -4987,6 +5064,11 @@ const rotateVideoPossible = computed(() => {
   return store.getters.getShowRotateVideoMenu && !audioOnlyMedia.value && !useVrMode.value && !props.shortsPlayer
 })
 const videoRotation = computed(() => rotateVideoPossible.value ? store.getters.getTabVideoRotation(mediaTabId, mediaKey.value) : 0)
+
+/** @param {number} value */
+function setVideoRotation(value) {
+  store.commit('setTabVideoRotation', { tabId: mediaTabId, videoId: mediaKey.value, value })
+}
 const videoRotationFit = computed(() => getVideoRotationFit(
   videoRotation.value,
   { width: videoElementLayoutWidth.value, height: videoElementLayoutHeight.value },
@@ -5481,6 +5563,7 @@ const uiConfig = computed(() => {
     screenshot: 'ft_screenshot',
     timestampNote: 'ft_timestamp_note',
     autoplay: 'ft_autoplay_toggle',
+    hideVideo: 'ft_hide_video',
     captions: 'ft_caption_toggle',
     menu: 'overflow_menu',
     pictureInPicture: pictureInPictureElement,
@@ -5615,6 +5698,11 @@ const uiConfig = computed(() => {
 
   if (audioOnlyMedia.value || useVrMode.value) {
     removeFromArrayIfExists(uiConfig.overflowMenuButtons, 'ft_ambient_mode')
+  }
+
+  if (!showHideVideoToggle.value || useVrMode.value) {
+    removeFromArrayIfExists(uiConfig.controlPanelElements, 'ft_hide_video')
+    removeFromArrayIfExists(uiConfig.overflowMenuButtons, 'ft_hide_video')
   }
 
   if (!audioPlayerMode.value) {
@@ -6025,6 +6113,8 @@ function isPlayerSurfaceTarget(target) {
 }
 
 const mobileAdjustments = createMobilePlayerAdjustments({
+  // iOS sets the device brightness, which has no override to hand back.
+  systemBrightness: !process.env.IS_IOS,
   getPlaybackRateOptions: () => ({ maximum: maxVideoPlaybackRate.value, step: videoPlaybackRateInterval.value }),
   async read(action) {
     if (action === 'speed') {
@@ -6053,6 +6143,10 @@ const mobileAdjustments = createMobilePlayerAdjustments({
     // applyPlaybackRate already shows the multiplier OSD. Like it, the
     // brightness and volume OSDs show only their icon and value.
     if (action === 'speed') return
+    if (value === SYSTEM_BRIGHTNESS) {
+      showValueChange(t('Global.Auto'), 'sun', { revealControls: false })
+      return
+    }
     showValueChange(`${Math.round(value * 100)}%`, action === 'brightness' ? 'sun' : 'volume-high', { revealControls: false, level: value })
   },
   onError(error) {
@@ -6113,9 +6207,8 @@ const {
     if (!canSeek()) return 0
     const multiplier = seekIntervalMultiplyByPlaybackRate.value ? getCurrentPlaybackRate() : 1
     const distance = seconds * multiplier
-    const startTime = video.value.currentTime
     seekBySeconds(distance, true, false, false)
-    return video.value.currentTime - startTime
+    return distance
   },
   isTwoFingerTapEnabled: mobileChapterTapsEnabled,
   onTwoFingerDoubleTap: direction => {
@@ -7871,8 +7964,14 @@ function updateVolume() {
     .forEach(segment => {
       segment.unskipped = !video_.muted
     })
-  if (applyingInitialVolume || sponsorBlockVolumeChange) {
+  if (sponsorBlockVolumeChange) {
     return
+  }
+  if (initialVolumeState !== null) {
+    if (video_.volume === initialVolumeState.volume && video_.muted === initialVolumeState.muted) {
+      return
+    }
+    initialVolumeState = null
   }
 
   if (isCapacitorMobilePlayer()) return
@@ -7901,12 +8000,9 @@ function updateVolume() {
  * @param {HTMLVideoElement} videoElement
  */
 function applyInitialVolume(videoElement) {
-  applyingInitialVolume = true
-
   if (isCapacitorMobilePlayer()) {
     videoElement.volume = 1
     videoElement.muted = false
-    applyingInitialVolume = false
     emit('volume-updated', 1)
     return
   }
@@ -7930,7 +8026,7 @@ function applyInitialVolume(videoElement) {
     videoElement.muted = defaultVolume.value === 0
   }
 
-  applyingInitialVolume = false
+  initialVolumeState = { volume: videoElement.volume, muted: videoElement.muted }
   emit('volume-updated', videoElement.muted ? 0 : videoElement.volume)
 }
 
@@ -8477,6 +8573,7 @@ const ambientModeVisible = computed(() => {
   return isActiveTab.value &&
     ambientMode.value &&
     !audioOnlyMedia.value &&
+    !videoHidden.value &&
     props.vrProjection !== 'EQUIRECTANGULAR' &&
     props.vrProjection !== 'VR180' &&
     !scrollMiniPlayerActive.value &&
@@ -8487,6 +8584,7 @@ const ambientModeVisible = computed(() => {
 const musicVisualizerActive = computed(() => {
   return musicVisualizerEnabled.value &&
     isActiveTab.value &&
+    !videoHidden.value &&
     !scrollMiniPlayerActive.value &&
     !scrollMiniPlayerAnimating.value &&
     !scrollMiniPlayerDragStyle.value &&
@@ -8954,6 +9052,31 @@ function getActiveVariantQuality() {
 }
 
 /**
+ * The languages the user reads, when dubs replace original audio in other languages.
+ * @returns {string[] | null}
+ */
+function getAutoDubLanguages() {
+  return store.getters.getAutoSelectDubs ? getReadableLanguagesFromSettings() : null
+}
+
+/**
+ * Automatic quality starts with the main audio, so switch it to a dub in a
+ * readable language when the original audio is in none.
+ */
+function selectReadableDubAudioTrack() {
+  const dubLanguages = getAutoDubLanguages()
+  if (!dubLanguages || !hasMultipleAudioTracks.value) return
+
+  const variants = getDefaultAudioVariants(player.getVariantTracks(), dubLanguages)
+  if (variants.length === 0 || variants.some(variant => variant.active)) return
+
+  const { language, label } = variants[0]
+  const track = [...deduplicateAudioTracks(player.getAudioTracks()).values()]
+    .find(audioTrack => audioTrack.language === language && audioTrack.label === label)
+  if (track) player.selectAudioTrack(track)
+}
+
+/**
  * @param {number} quality
  * @param {number | undefined} audioBandwidth
  * @param {string | undefined} label
@@ -8966,7 +9089,7 @@ function setDashQuality(quality, audioBandwidth, label, keepActiveQuality = fals
   if (label) {
     variants = variants.filter(variant => variant.label === label)
   } else if (hasMultipleAudioTracks.value) {
-    variants = getDefaultAudioVariants(variants)
+    variants = getDefaultAudioVariants(variants, getAutoDubLanguages())
   }
 
   // In the codecs that automatic quality would play, so the preferred codec
@@ -9013,7 +9136,9 @@ function setDashQuality(quality, audioBandwidth, label, keepActiveQuality = fals
 
   if (keepActiveQuality) {
     const active = player.getVariantTracks().find(track => track.active)
-    if (active && getDashQualityFromDimensions(active.width, active.height) ===
+    // Playback starts with the main audio, which a readable dub may replace
+    if (active && active.language === chosenVariant.language && active.label === chosenVariant.label &&
+      getDashQualityFromDimensions(active.width, active.height) ===
       getDashQualityFromDimensions(chosenVariant.width, chosenVariant.height)) return
   }
 
@@ -9857,6 +9982,51 @@ function handlePlayerMouseMove(event) {
 function handlePlayerFocusIn(event) {
   handleScrollMiniPlayerEnter(event)
   if (!fullscreenDockFocusLost && !isFullscreenDockTarget(event.target)) revealPausedInterface()
+  keepControlsShownForNavigation(event.target)
+}
+
+// Whether a visible focus in the controls holds them, see keepControlsShownForNavigation().
+let controlsKeptForNavigation = false
+
+/**
+ * Shaka keeps its controls shown while the keyboard moves the focus among
+ * them, but it sees no keys from gamepads. Their focus is visible, though.
+ * @param {EventTarget | null} target
+ */
+function keepControlsShownForNavigation(target) {
+  const controlsContainer = container.value?.querySelector('.shaka-controls-container')
+  if (!(target instanceof Element) || !controlsContainer?.contains(target) || !target.matches(':focus-visible')) {
+    return
+  }
+  // Shaka already started it for a focus from the keyboard, such as with Tab,
+  // which a gamepad seek then has to keep too.
+  if (!controlsContainer.classList.contains('shaka-keyboard-navigation')) {
+    // Shows the controls and restarts their timer, which then sees the navigation.
+    showOverlayControls()
+    controlsContainer.classList.add('shaka-keyboard-navigation')
+  }
+  controlsKeptForNavigation = true
+}
+
+/** @param {FocusEvent} event */
+function releaseControlsKeptForNavigation(event) {
+  const controlsContainer = container.value?.querySelector('.shaka-controls-container')
+  if (!controlsKeptForNavigation || controlsContainer == null ||
+    (event.relatedTarget instanceof Node && controlsContainer.contains(event.relatedTarget))) {
+    return
+  }
+  controlsKeptForNavigation = false
+  if (controlsContainer.classList.contains('shaka-keyboard-navigation') && !tvOverlayRequested.value) {
+    // Lets them fade like after the pointer leaves.
+    controlsContainer.classList.remove('shaka-keyboard-navigation')
+    showOverlayControls()
+  }
+  // The paused interface's timeout passed while the focus held it, so it
+  // starts again, or the interface hides when nothing reveals it anymore.
+  if (pausedInterfaceRevealed.value && pausedInterfaceRevealTimeout === null) {
+    pausedInterfaceRevealed.value = false
+    revealPausedInterface()
+  }
 }
 
 // Closing a dock hides its focused element, so Shaka and FtMobileSheet move the
@@ -9867,6 +10037,7 @@ let fullscreenDockFocusLost = false
 /** @param {FocusEvent} event */
 function handlePlayerFocusOut(event) {
   handleScrollMiniPlayerLeave(event)
+  releaseControlsKeptForNavigation(event)
   if (event.relatedTarget === null && isFullscreenDockTarget(event.target)) fullscreenDockFocusLost = true
 }
 
@@ -10028,6 +10199,18 @@ function setFullscreenLiveChat(shouldOpen) {
     open,
     target: fullscreenLiveChatTarget.value
   })
+}
+
+/**
+ * Escape closes a dock or overlay, unless it cancels text that an input method
+ * composes in one of its fields.
+ * @param {KeyboardEvent} event
+ * @param {() => void} close
+ */
+function closeOnEscape(event, close) {
+  if (isComposingKey(event)) return
+  event.preventDefault()
+  close()
 }
 
 function closeFullscreenLiveChat() {
@@ -10271,7 +10454,23 @@ watch(() => props.title, title => {
   }
 })
 
+// Shaka keeps its controls shown during keyboard navigation, which the
+// overlay that Back shows in the TV layout relies on until the video is used again.
+watch(tvOverlayRequested, requested => {
+  const controlsContainer = container.value?.querySelector('.shaka-controls-container')
+  if (controlsContainer == null) return
+  if (requested) {
+    showOverlayControls()
+    controlsContainer.classList.add('shaka-keyboard-navigation')
+  } else if (!controlsKeptForNavigation && controlsContainer.classList.contains('shaka-keyboard-navigation')) {
+    // Lets them fade like after the pointer leaves.
+    controlsContainer.classList.remove('shaka-keyboard-navigation')
+    showOverlayControls()
+  }
+})
+
 watch(fullWindowEnabled, enabled => {
+  if (!enabled) tvOverlayRequested.value = false
   if (!enabled && androidRotationFullscreen) exitAndroidRotationFullscreen()
   if (!enabled && !isNativeFullscreenActive()) {
     rememberAndCloseDockedPanels()
@@ -10833,6 +11032,33 @@ function registerMonoAudioButton() {
   })
 }
 
+function updateHideVideo(value) {
+  store.commit('setTabHideVideo', { tabId: mediaTabId, value })
+}
+
+function registerHideVideoButton() {
+  const factory = {
+    create(rootElement, controls) {
+      return new BooleanSettingButton({
+        value: hideVideo,
+        updateValue: updateHideVideo,
+        events,
+        className: 'hide-video-button',
+        // Like the caption toggle, the icon shows whether the video is visible.
+        mappedIcon: 'video',
+        activeMappedIcon: 'video-slash',
+        getLabel: () => {
+          const label = t('Video.Player.Hide Video')
+          const shortcut = KeyboardShortcuts.VIDEO_PLAYER.GENERAL.TOGGLE_HIDE_VIDEO
+          return shortcut ? addKeyboardShortcutToActionTitle(label, shortcut) : label
+        },
+      }, rootElement, controls)
+    }
+  }
+  registerOwnElement(shakaControls, 'ft_hide_video', factory)
+  registerOwnElement(shakaOverflowMenu, 'ft_hide_video', factory)
+}
+
 function registerLightsOffButton() {
   registerOwnElement(shakaOverflowMenu, 'ft_lights_off', {
     create(rootElement, controls) {
@@ -10868,7 +11094,7 @@ function registerRotateVideoSelection() {
     create(rootElement, controls) {
       return new VideoRotationSelection({
         value: videoRotation,
-        updateValue: value => store.commit('setTabVideoRotation', { tabId: mediaTabId, videoId: mediaKey.value, value }),
+        updateValue: setVideoRotation,
         events,
       }, rootElement, controls)
     }
@@ -11501,6 +11727,7 @@ function seekBySeconds(seconds, canSeekResult = false, showPopUp = false, reveal
 
   const currentTime = video_.currentTime
   const newTime = currentTime + seconds
+  if (showPopUp && accumulatedSeekSeconds === 0) accumulatedSeekOrigin = currentTime
 
   if (newTime < seekRange.start) {
     rememberSeekPosition(seekRange.start, true)
@@ -11517,7 +11744,11 @@ function seekBySeconds(seconds, canSeekResult = false, showPopUp = false, reveal
     video_.currentTime = newTime
   }
   if (showPopUp) {
-    const totalSeconds = accumulatedSeekSeconds + seconds
+    // Measure from where the accumulated seek started. Each seek continues from
+    // the current position, so near the start or end of the video, adding up
+    // the requested seconds would count seconds that were never skipped.
+    const target = Math.min(Math.max(accumulatedSeekOrigin + accumulatedSeekSeconds + seconds, seekRange.start), seekRange.end)
+    const totalSeconds = target - accumulatedSeekOrigin
     const popUpLayout = totalSeconds > 0
       ? { icon: 'arrow-right', invertContentOrder: true }
       : { icon: 'arrow-left', invertContentOrder: false }
@@ -11746,36 +11977,14 @@ function handleTemporaryPlaybackRateVisibilityChange() {
  * @returns {boolean} true when the player's shortcuts must not handle the key
  */
 function handleTelevisionRemoteKey(event) {
-  const seekBar = container.value?.querySelector('.shaka-seek-bar')
-  const onVideo = event.target === container.value
-  const onSeekBar = seekBar != null && event.target === seekBar
   switch (event.key) {
     case 'ArrowLeft':
     case 'ArrowRight':
-      return !onVideo && !onSeekBar
+      return !isVideoOrSeekBar(event.target)
     case 'ArrowUp':
-      if (onSeekBar) {
-        event.preventDefault()
-        container.value.focus({ focusVisible: true })
-      }
-      return true
     case 'ArrowDown':
-      if (onVideo) {
-        showOverlayControls()
-        if (seekBar != null && isElementRendered(seekBar)) {
-          event.preventDefault()
-          const focusSeekBar = () => {
-            if (document.activeElement === container.value && !seekBar.disabled) {
-              seekBar.focus({ focusVisible: true })
-            }
-          }
-          // Shaka enables the seek bar in a task after it shows the controls.
-          if (seekBar.disabled) {
-            setTimeout(focusSeekBar)
-          } else {
-            focusSeekBar()
-          }
-        }
+      if (moveFocusBetweenVideoAndSeekBar(event.target, event.key === 'ArrowUp' ? 'up' : 'down')) {
+        event.preventDefault()
       }
       return true
     default:
@@ -11784,11 +11993,115 @@ function handleTelevisionRemoteKey(event) {
 }
 
 /**
+ * Gamepads send no keys, so gamepadNavigation.js asks the focused element
+ * first. Like a TV remote's D-pad, they play and seek from the video, and move
+ * between it and its seek bar with up and down.
+ * @param {CustomEvent<{ action: 'up' | 'down' | 'left' | 'right' | 'primary' }>} event
+ */
+function handleGamepadAction(event) {
+  // Only a focus in this player sends these, which includes its mini player
+  // over another tab.
+  if (!ui || !player) return
+  const { action } = event.detail
+  // Like the keys, playing or seeking from the video puts away what Back showed.
+  if (['primary', 'left', 'right'].includes(action) && event.target === container.value) {
+    tvOverlayRequested.value = false
+  }
+  switch (action) {
+    case 'primary':
+      if (event.target === container.value) {
+        event.preventDefault()
+        video.value.paused ? video.value.play() : video.value.pause()
+      }
+      break
+    case 'left':
+    case 'right':
+      if (isVideoOrSeekBar(event.target)) {
+        event.preventDefault()
+        seekBySkipInterval(action === 'left' ? -1 : 1)
+      }
+      break
+    case 'up':
+    case 'down':
+      if (moveFocusBetweenVideoAndSeekBar(event.target, action)) {
+        event.preventDefault()
+      }
+      break
+  }
+}
+
+/** @param {EventTarget | null} target */
+function isVideoOrSeekBar(target) {
+  return target === container.value || (target instanceof Element && target.matches('.shaka-seek-bar') && container.value?.contains(target))
+}
+
+/**
+ * Down from the video shows its controls and focuses the seek bar, and up from
+ * the seek bar returns to the video.
+ * @param {EventTarget | null} target
+ * @param {'up' | 'down'} direction
+ * @returns {boolean} whether the focus moves
+ */
+function moveFocusBetweenVideoAndSeekBar(target, direction) {
+  const seekBar = container.value?.querySelector('.shaka-seek-bar')
+  if (direction === 'up') {
+    // In the TV layout, up from the video reaches the actions beside it, such
+    // as the comments, which show with the controls.
+    if (target === container.value && store.getters.getTvLayout && fullWindowEnabled.value) {
+      showOverlayControls()
+      // The actions become visible a few frames after the controls show.
+      const focusAction = (frames) => {
+        const action = fullscreenActionsElement.value?.querySelector('button:not(:disabled)')
+        if (document.activeElement !== container.value || !(action instanceof HTMLElement)) return
+        action.focus({ focusVisible: true })
+        if (document.activeElement !== action && frames > 0) requestAnimationFrame(() => focusAction(frames - 1))
+      }
+      focusAction(10)
+      return true
+    }
+    if (seekBar == null || target !== seekBar) return false
+    container.value.focus({ focusVisible: true })
+    return true
+  }
+
+  if (target !== container.value) return false
+  showOverlayControls()
+  if (seekBar == null || !isElementRendered(seekBar)) return false
+  const focusSeekBar = () => {
+    if (document.activeElement === container.value && !seekBar.disabled) {
+      seekBar.focus({ focusVisible: true })
+    }
+  }
+  // Shaka enables the seek bar in a task after it shows the controls.
+  if (seekBar.disabled) {
+    setTimeout(focusSeekBar)
+  } else {
+    focusSeekBar()
+  }
+  return true
+}
+
+/** @param {-1 | 1} direction */
+function seekBySkipInterval(direction) {
+  const multiplier = seekIntervalMultiplyByPlaybackRate.value ? getCurrentPlaybackRate() : 1
+  seekBySeconds(direction * defaultSkipInterval.value * multiplier, false, true)
+}
+
+/**
  * @param {KeyboardEvent} event
  */
 async function keyboardShortcutHandler(event) {
   // destroyPlayer() releases ui before the player finishes destroying.
-  if (!ui || !player || !isActiveTab.value) {
+  if (!ui || !player) {
+    return
+  }
+  // Playing, pausing or seeking from the video puts the controls that Back showed away again.
+  if (tvOverlayRequested.value && event.target === container.value && !['Escape', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+    tvOverlayRequested.value = false
+  }
+  // A TV remote's D-pad still plays and seeks the mini player that follows to
+  // another tab once it focuses that player.
+  if (!isActiveTab.value && !(store.getters.getTelevision && event.target instanceof Element && container.value?.contains(event.target))) {
     return
   }
 
@@ -11875,6 +12188,25 @@ async function keyboardShortcutHandler(event) {
         ui.getControls().hideContextMenus()
         break
       }
+      // The TV layout plays only in full window, where Back first shows the
+      // controls and what plays next, then leaves the video.
+      if (fullWindowEnabled.value && store.getters.getTvLayout && !props.shortsPlayer) {
+        event.preventDefault()
+        // Panels beside the video, such as the comments, close first.
+        if (fullscreenDockOpen.value) {
+          for (const panel of DOCKED_PANEL_RESTORE_ORDER) dockedPanels[panel]?.set(false)
+          container.value?.focus({ focusVisible: true })
+          break
+        }
+        if (tvOverlayRequested.value || tvUpNextFocused.value) {
+          emit('tv-back')
+        } else {
+          tvOverlayRequested.value = true
+          showOverlayControls()
+          if (!container.value?.contains(document.activeElement)) container.value?.focus({ focusVisible: true })
+        }
+        break
+      }
       // Exit full window
       if (fullWindowEnabled.value) {
         event.preventDefault()
@@ -11928,6 +12260,15 @@ async function keyboardShortcutHandler(event) {
       const messageIcon = isMuted ? 'volume-xmark' : 'volume-high'
       const message = isMuted ? '0%' : `${Math.round(video_.volume * 100)}%`
       showValueChange(message, messageIcon, { level: isMuted ? 0 : video_.volume })
+      blurTooltipButtons()
+      break
+    }
+    case matches(KeyboardShortcuts.VIDEO_PLAYER.GENERAL.TOGGLE_HIDE_VIDEO): {
+      if (!showHideVideoToggle.value || useVrMode.value) break
+      event.preventDefault()
+      const hidden = !hideVideo.value
+      updateHideVideo(hidden)
+      showValueChange(ui.getControls().getLocalization().resolve(hidden ? 'ON' : 'OFF'), hidden ? 'video-slash' : 'video')
       blurTooltipButtons()
       break
     }
@@ -12061,20 +12402,14 @@ async function keyboardShortcutHandler(event) {
         showOverlayControls()
       }
       break
-    case matches(KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.SMALL_REWIND): {
+    case matches(KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.SMALL_REWIND):
       event.preventDefault()
-      // Rewind by the time-skip interval (in seconds)
-      const smallRewindMultiplier = seekIntervalMultiplyByPlaybackRate.value ? getCurrentPlaybackRate() : 1
-      seekBySeconds(-defaultSkipInterval.value * smallRewindMultiplier, false, true)
+      seekBySkipInterval(-1)
       break
-    }
-    case matches(KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.SMALL_FAST_FORWARD): {
+    case matches(KeyboardShortcuts.VIDEO_PLAYER.PLAYBACK.SMALL_FAST_FORWARD):
       event.preventDefault()
-      // Fast-Forward by the time-skip interval (in seconds)
-      const smallFastForwardMultiplier = seekIntervalMultiplyByPlaybackRate.value ? getCurrentPlaybackRate() : 1
-      seekBySeconds(defaultSkipInterval.value * smallFastForwardMultiplier, false, true)
+      seekBySkipInterval(1)
       break
-    }
     case matches(KeyboardShortcuts.VIDEO_PLAYER.GENERAL.PICTURE_IN_PICTURE):
       // Toggle picture in picture
       if (!audioOnlyMedia.value) {
@@ -12174,6 +12509,16 @@ async function keyboardShortcutHandler(event) {
       if (videoZoomPossible.value) {
         event.preventDefault()
         changeVideoZoom(matches(KeyboardShortcuts.VIDEO_PLAYER.GENERAL.VIDEO_ZOOM_IN) ? 1 : -1)
+      }
+      blurTooltipButtons()
+      break
+    case matches(KeyboardShortcuts.VIDEO_PLAYER.GENERAL.ROTATE_VIDEO_CLOCKWISE):
+    case matches(KeyboardShortcuts.VIDEO_PLAYER.GENERAL.ROTATE_VIDEO_COUNTERCLOCKWISE):
+      if (rotateVideoPossible.value) {
+        event.preventDefault()
+        const quarterTurns = matches(KeyboardShortcuts.VIDEO_PLAYER.GENERAL.ROTATE_VIDEO_CLOCKWISE) ? 1 : -1
+        setVideoRotation(turnVideoRotation(videoRotation.value, quarterTurns))
+        showValueChange(ROTATION_LABELS[videoRotation.value](), 'rotate-right')
       }
       blurTooltipButtons()
       break
@@ -13034,6 +13379,7 @@ onMounted(async () => {
   registerVolumeBoostSelection()
   registerMonoAudioButton()
   registerLightsOffButton()
+  registerHideVideoButton()
   registerMirrorVideoButton()
   registerRotateVideoSelection()
   registerSkipSilenceButton()
@@ -13088,6 +13434,7 @@ onMounted(async () => {
 
   controls.addEventListener('uiupdated', addUICustomizations)
   controls.addEventListener('timeandseekrangeupdated', () => {
+    updateAtLiveEdge()
     if (scrollMiniPlayerActive.value || scrollMiniPlayerAnimating.value || scrollMiniPlayerDragStyle.value) {
       updateMobileMiniBarProgress()
     }
@@ -13104,6 +13451,7 @@ onMounted(async () => {
   // Not a template listener: it only swallows the click that shaka-player
   // would otherwise read as play/pause at the end of a pan.
   container.value?.addEventListener('click', handleVideoZoomClickCapture, true)
+  container.value?.addEventListener(GAMEPAD_ACTION_EVENT, handleGamepadAction)
   // Release the hold before mobile gestures consume pointerup on window.
   window.addEventListener('pointerup', handleTemporaryPlaybackRatePointerUp, true)
   window.addEventListener('keydown', clearFullscreenDockFocusLost, { capture: true, passive: true })
@@ -13327,12 +13675,14 @@ async function performFirstLoad(isCurrentLoad = () => true, startTime = props.st
         // Otherwise playback already started in the chosen quality, see chooseStartVariant.
         if (!preferAutoQuality.value) {
           setDashQuality(preferredVideoQuality.value, undefined, undefined, true)
+        } else {
+          selectReadableDubAudioTrack()
         }
       } else {
         let variants = player.getVariantTracks()
 
         if (hasMultipleAudioTracks.value) {
-          variants = getDefaultAudioVariants(variants)
+          variants = getDefaultAudioVariants(variants, getAutoDubLanguages())
         }
 
         if (variants.length > 0) {
@@ -13858,6 +14208,8 @@ watch(
                 break
               }
             }
+          } else {
+            selectReadableDubAudioTrack()
           }
         } else {
           if (dimension) {
@@ -13868,7 +14220,7 @@ watch(
             if (label) {
               variants = variants.filter(variant => variant.label === label)
             } else if (variants.length > 1) {
-              variants = getDefaultAudioVariants(variants)
+              variants = getDefaultAudioVariants(variants, getAutoDubLanguages())
             }
 
             let chosenVariant
@@ -13988,6 +14340,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', handleVideoZoomModifierKey)
   document.removeEventListener('keyup', handleVideoZoomModifierKey)
   container.value?.removeEventListener('click', handleVideoZoomClickCapture, true)
+  container.value?.removeEventListener(GAMEPAD_ACTION_EVENT, handleGamepadAction)
   window.removeEventListener('pointerup', handleTemporaryPlaybackRatePointerUp, true)
   window.removeEventListener('keydown', clearFullscreenDockFocusLost, true)
   window.removeEventListener('pointerdown', clearFullscreenDockFocusLost, true)
@@ -14512,6 +14865,8 @@ const invertValueChangeContentOrder = ref(false)
 const valueChangeLevel = ref(null)
 let valueChangeTimeout = null
 let accumulatedSeekSeconds = 0
+// The playback position where the accumulated seek started.
+let accumulatedSeekOrigin = 0
 
 // Gestures with live feedback take over the OSD while they run.
 const valueChangeOsd = computed(() => {
@@ -14541,7 +14896,15 @@ function setShowUiOnPaused(value) {
 
 function showOverlayControls() {
   // Fullscreen can end after a playback-engine fallback released the UI.
-  ui?.getControls()?.showUI()
+  const controls = ui?.getControls()
+  if (!controls) return
+  controls.showUI()
+  // showUI() acts like a pointer move, which ends Shaka's keyboard navigation.
+  // A gamepad seek from the seek bar shows its result this way, while the
+  // focus stays in the controls, see keepControlsShownForNavigation().
+  if (controlsKeptForNavigation) {
+    controls.getControlsContainer().classList.add('shaka-keyboard-navigation')
+  }
 }
 
 /**
@@ -14642,6 +15005,7 @@ if (process.env.IS_IOS) {
 <style scoped src="./opentubex/classicPlayerControls.css" />
 <style scoped src="./opentubex/portraitFullscreenDocks.css" />
 <style scoped src="./opentubex/touchControlsLock.css" />
+<style scoped src="./opentubex/tvUpNext.css" />
 <style>
 /* Unscoped: pseudo-elements on range inputs do not work reliably with Vue scoped CSS. */
 .ftVideoPlayer.scrollMiniPlayer .scrollMiniVolumeBar {

@@ -172,19 +172,25 @@ test.describe('settings', () => {
     expect(borderRadius).toBeCloseTo(4 * uiRoundness)
     await expect(page.locator('.section.settingsSearchTarget')).toHaveCount(0)
 
-    // Player Controls switches show short labels, so their full label finds them by setting.
-    await search.fill('Show Mirror Video Toggle')
-    await page.getByRole('button', { name: 'Show Mirror Video Toggle', exact: true }).click()
+    // Player Controls switches are found by the name of the control they add,
+    // including names from the player's own strings.
+    await search.fill('Mirror Video')
+    await page.getByRole('button', { name: 'Mirror Video', exact: true }).click()
     await expect(switchHighlight).toHaveAttribute('data-setting-key', 'showMirrorVideoToggle')
+    await search.fill('Rotate Video')
+    await page.getByRole('button', { name: 'Rotate Video', exact: true }).click()
+    await expect(switchHighlight).toHaveAttribute('data-setting-key', 'showRotateVideoMenu')
 
     // No full label contains this short one, so search lists it directly.
     await search.fill('Center Play Button')
     await page.getByRole('button', { name: 'Center Play Button', exact: true }).click()
     await expect(switchHighlight).toHaveAttribute('data-setting-key', 'displayVideoPlayButton')
 
+    // Search opens the tab of a tabbed category that has the setting.
     await search.fill('UI Scale')
     await page.getByRole('button', { name: 'UI Scale', exact: true }).click()
-    await expect(page.locator('.pure-material-slider.settingsSearchTarget')).toContainText('UI Scale')
+    await expect(page.locator('.settingsWindow [data-settings-tab="layout"]')).toHaveAttribute('aria-selected', 'true')
+    await expect(page.locator('.settingsRow.settingsSearchTarget')).toContainText('UI Scale')
     await expect(page.locator('.section.settingsSearchTarget')).toHaveCount(0)
 
     await search.fill('Region for Trending')

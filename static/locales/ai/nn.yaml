@@ -346,6 +346,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Fjernar videoar så snart dei når terskelen for sett prosentdel som er sett i personverninnstillingane."
   Removal threshold: "Terskel for fjerning"
   Removal threshold Tooltip: "Videoar blir fjerna når dei har nådd den valde prosentdelen og det står att høgst 2 minutt. Ved 0 % blir dei fjerna når avspelinga tek til. Ved 100 % blir dei fjerna når avspelinga er ferdig."
+  Play audio only: "Spel berre av lyd"
+  Play audio only Tooltip: "Spelar av videoane i denne spelelista med lydformat, noko som sparer data. Du kan byte til videoformat medan du ser."
   Repair Playlists: Reparer spelelister
   Repair Description: Gjenopprett manglande videodetaljar etter import av spelelister. Rekkjefølgja i spelelistene vert ikkje endra.
   Remove Unavailable Videos: "Fjern utilgjengelege videoar"
@@ -476,6 +478,7 @@ Settings:
     Sync Now: "Synkroniser no"
     Synced: "Synkronisert med YouTube"
     Sync Failed: "Klarte ikkje å synkronisere med YouTube: {error}"
+    Play With Account: "Spel av blokkerte videoar automatisk med denne kontoen"
   Diagnostics:
     Diagnostics: Diagnostikk
     Description: Medan diagnoseloggen er på, held OpenTubeX nylege loggmeldingar i minnet slik at du kan leggje dei ved feilrapportar. Det lagrar eller sender dei aldri av seg sjølv, og når du slår av loggen, vert dei sletta. Rapportar utelèt informasjonskapslar, token, IP-adresser og URL-parametrar, men dei kan innehalde ID-ar for videoar du har spelt av, så sjekk ein rapport før du deler han.
@@ -548,6 +551,8 @@ Settings:
     Advanced: Avansert
     Advanced Description: Bakgrunnstenester, bufring, eksterne verktøy, mellomtenar og diagnostikk
     Alternative providers: Tilbydarar av video og metadata
+    Providers: Leverandørar
+    System: System
   Highlight Changed Settings: Framhev innstillingar som er endra frå standardverdiane
   Reset Setting to Default: Still denne innstillinga tilbake til standardverdien
   Performance Impact:
@@ -669,13 +674,16 @@ Settings:
       Enable Post Translations: Slå på omsetjing av innlegg
       Never Translate: Omset aldri tekst på
       Choose Language: Vel eit språk
-      Description: Tekst på appspråket er allereie utelaten. Legg til andre språk du kan lese.
+      Description: Tekst på appspråket er allereie utelaten. Legg til andre språk du kan lese. Uomsett videotekst og automatisk dubbing brukar òg denne lista.
       Remove Language: Omset tekst på {language} igjen
     Avoid translation:
       Avoid translation: Føretrekk uomsett videotekst
       Disabled: Av
       Watch Only: Berre videogrensesnittet
       Entire App: Heile appen
+      Untranslated Languages: Uomsette språk
+      All Languages: Alle språk
+      Readable Languages: Språk du kan lese
     Playlist View Type:
       Playlist View Type: Visningstype for speleliste
     Thumbnail Preference:
@@ -695,6 +703,9 @@ Settings:
       Tablet: 'Nettbrett'
     Video View Type:
       Full Width: Full breidd
+      Per-Page View Types: Visingstypar per side
+      Global Setting: Bruk den globale innstillinga ({viewType})
+      For Page: Videovisingstype for {page}
     Grid Columns:
       Grid Columns: Rutenettkolonnar
       Playlist Grid Columns: Rutenettkolonnar for spelelister
@@ -753,6 +764,7 @@ Settings:
     Invalid Engine: Skriv inn eit namn og ei gyldig HTTP- eller HTTPS-søkjeadresse som inneheld %s.
     Engine Limit: Du kan leggje til opptil {count} eigne søkjemotorar.
   Theme Settings:
+    TV Layout: TV-oppsett
     Toggle Playback With Tab Icon: Spel av og set på pause med faneikonet
     Show New Tab Button Next to Tabs: Vis knappen for ny fane ved sida av fanene
     Theme and Colors: "Tema og fargar"
@@ -1031,9 +1043,6 @@ Settings:
     Minimum Pause Before Rewinding: "Minste pause før tilbakespoling"
     Mono Audio: 'Monolyd'
     Normalize Loudness: 'Normaliser lydstyrke'
-    Show Mono Audio Toggle: 'Vis brytar for monolyd'
-    Show Mirror Video Toggle: "Vis brytar for å spegelvende video"
-    Show Rotate Video Menu: "Vis menyen Roter video"
     Default Media Format:
       Default Media Format: 'Medieformat'
     Pause on Stream Recovery: "Set på pause ved gjenoppretting av straum"
@@ -1059,13 +1068,10 @@ Settings:
       Quality Limit on Metered Networks: "Kvalitetsgrense på nettverk med datamåling"
       No Limit: "Inga grense"
       Tooltip: "På mobildata og andre nettverk med datamåling startar videoar i denne kvaliteten eller lågare. Du kan framleis velje høgare kvalitet i avspelaren."
-    Show Music Mode Toggle: "Vis brytar for musikkmodus"
     Enable DLNA Casting: "Aktiver DLNA-kasting"
     Skip Unavailable Playlist Videos: "Hopp over utilgjengelege videoar i spelelister"
     Lights Off: Slå av lyset
     Mirror Video: "Spegelvend video"
-    Show Lights Off Toggle: Vis brytar for å slå av lyset
-    Show Volume Boost Toggle: "Vis brytar for volumforsterking"
     Swipe Gestures:
       Fullscreen Brightness: Full lysstyrke i fullskjerm
       Left: Sveip på venstre side
@@ -1154,11 +1160,9 @@ Settings:
     Autoplay Interruption Timer: Tidsur for avbrot i automatisk avspeling
     Remember Volume: Hugs lydstyrken
     Skip Silence: Hopp over stille parti
-    Show Skip Silence Toggle: Vis brytar for å hoppe over stille parti
     Enable Skip Silence by Default: Hopp over stille parti som standard
     Enable Video Zoom: Slå på videozoom
     Enable Seek History: Slå på hopphistorikk
-    Show Seek Bar Filmstrip: "Vis filmstripe for tidslinja"
     Voice-over Translation:
       Title: Taleomsetjing
       Attribution: (levert av Yandex)
@@ -1212,6 +1216,8 @@ Settings:
       Shorts: Shorts
       Screenshots: Skjermbilete
       Timestamp Notes: Tidsstempelnotat
+      Volume: Lydstyrke
+      Seeking: Spoling
     Enable FCast: "Aktiver FCast"
     Ask Before Preloading Large Playlists: "Spør før førehandslasting av store spelelister"
     Timestamp Notes:
@@ -1243,6 +1249,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Smart-TV-ar og mediespelarar på nettverket ditt
       Cast To: Kast til
+      Hide Video Description: Gjer videoen svart medan han held fram med å spele
+    Auto Select Dubs: Spel av videoar på språk du ikkje kan lese, med dubbing
   Channel Settings:
     Channel Settings: Kanalinnstillingar
     Channel Settings Description: Hugs innstillingane du vel medan du ser på kvar einskild kanal, slik at dei blir brukte att neste gong du ser ein av videoane til kanalen.
@@ -1483,7 +1491,7 @@ Settings:
     Tab Image Cache Effect: Fanebileta kan forsvinne ei kort stund og blir oppretta på nytt når fanene blir brukte.
     Playback Caches: Avspelingsmellomlager
     Playback Caches Description: Lagrar straum-URL-ar frå yt-dlp mellom appøkter, i tillegg til spelarfiler frå YouTube. URL-mellomlageret gjeld berre straumar som er henta med yt-dlp.
-    Playback URL Cache Entry Size: Grense for straum-URL-ar frå yt-dlp i mellomlageret
+    Playback URL Cache Entry Size: Storleik på mellomlageret for straum-URL-ar frå yt-dlp per video
     Playback URL Cache Entry Size Tooltip: Vel den største storleiken for kvar mellomlagra straumoppføring frå yt-dlp. Vel 0 MB for å slå av varig mellomlagring av straumar frå yt-dlp.
     Clear Playback Caches: Tøm avspelingsmellomlagera
     Clear Playback Caches Confirmation: Tømme mellomlagera for yt-dlp og spelaren?
@@ -1973,6 +1981,7 @@ Settings:
     Custom Color: Tilpassa farge
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Vis alltid DeArrow-merke
+    Segment Categories: Segmentkategoriar
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Slå på Return YouTube Dislike
@@ -2013,6 +2022,20 @@ Settings:
     Hint: "Endra rekkjefølgja på fanene på Abonnement-sida. Gøymde faner held på plassen sin til du viser dei att."
     Hidden: "(gøymd)"
   Profile Setting: "Berre brukt av {profile}. Vel for å bruke den delte verdien i staden."
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch-konto
+    Unofficial App Warning: OpenTubeX er ikkje ein offisiell Twitch-app. Når du loggar inn, blir det du gjer her, knytt til Twitch-kontoen din, og Twitch kan avgrense kontoar som brukar uoffisielle appar.
+    Sign In Explanation: "OpenTubeX loggar inn som TV-appen til Twitch: du godkjenner innlogginga på nettstaden til Twitch, og OpenTubeX ser aldri passordet ditt. Innlogginga blir verande på denne eininga og blir korkje synkronisert eller sikkerheitskopiert. Når du er logga inn, kan du chatte, synkronisere kanalane du følgjer, og sjå straumar og videoar i kvalitetar som Twitch berre tilbyr innlogga searar, til dømes 1440p, der denne eininga kan spele dei av."
+    Sign In Instructions: Opne innloggingssida, logg inn på Twitch og skriv inn koden nedanfor.
+    Sign In: Logg inn
+    Sign Out: Logg ut
+    Signed In As: Logga inn på Twitch som {name}
+    Signed Out: Logga ut av Twitch
+    Revoke Failed: Logga ut av Twitch, men Twitch stadfesta ikkje at innlogginga vart avslutta. Du kan kople ho frå under Tilkoplingar i Twitch-innstillingane dine.
+    Signed out by Twitch: Twitch avslutta innlogginga. Logg inn att i innstillingane for å halde fram med å bruke kontoen din.
+    Sync Follows: Synkroniser følgde kanalar med Twitch
+    Synced: Synkronisert med Twitch
+    Sync Failed: "Klarte ikkje å synkronisere med Twitch: {error}"
 Tutorial:
   Skip: Hopp over
   Next: Neste
@@ -2179,6 +2202,7 @@ Channel:
   Show refresh errors: "Vis oppdateringsfeil"
   Track removed videos: Spor fjerna videoar
 Video:
+  Live videos cannot be marked as watched: 'Direktesendingar og komande videoar kan ikkje merkjast som sett før dei er ferdige'
   Play in Background: "Spel av i bakgrunnen"
   Info panel source: 'Kjelde: {source}'
   External DRM Protected: "DRM-verna videoar kan ikkje spelast av i OpenTubeX fordi dei krev proprietære komponentar med lukka kjeldekode."
@@ -2288,6 +2312,11 @@ Video:
   Close Live Chat Replay: Lukk opptaket av direktepraten
   Live Chat Settings: Innstillingar for direkteprat
   Show Live Chat Timestamps: Vis tidsstempel
+  Chat Emotes:
+    Twitch: Twitch-emotes
+    BetterTTV: BetterTTV-emotes
+    FrankerFaceZ: FrankerFaceZ-emotes
+    SevenTV: 7TV-emotes
   Chat Filter: Pratfilter
   Top Chat: Utvalde meldingar
   All Messages: Alle meldingar
@@ -2566,6 +2595,7 @@ Video:
       Copy as Markdown: Kopier som Markdown
       Copied: Notatet vart kopiert som Markdown
       Obsidian Failed: Kunne ikkje opne Obsidian
+    Hide Video: Skjul video
   Watch:
     'Remaining preroll-ad time: {remindingTimeSeconds}s': 'Attverande tid for førehandsannonsen: {remindingTimeSeconds}s'
     'Remaining SABR backoff time: {remindingTimeSeconds}s': 'Attverande ventetid for SABR: {remindingTimeSeconds}s'
@@ -2609,6 +2639,8 @@ Video:
     Run: "Køyr"
     LaunchCanceledTemplate: "{externalPlayer} vart ikkje opna"
   Save Thumbnail: Lagre miniatyrbilete
+  IP block account hint: OpenTubeX kan òg spele av desse videoane med YouTube-kontoen din. Logg inn under Innstillingar > Kontoar og synkronisering.
+  Retry With YouTube Account: Prøv igjen med YouTube-konto
 Playlist:
   Playlist Already Preloaded: "Alle videoane i spelelista er allereie førehandslasta"
   Playlist Preload Progress: "Førehandslastar videoar: {completed} av {requested}"
@@ -2868,6 +2900,7 @@ Tooltips:
     Rate Videos: "Viser knappar for å like og mislike videoar og innlegg. For å vise vurderinga di blir kvar video du opnar, slått opp på YouTube med kontoen din, så YouTube får vite kva videoar du opnar, også når dei ikkje blir lagde til i sjåarloggen din. Vurderingar av innlegg blir ikkje slått opp, så berre dei du gjev her, blir viste."
     Sync Subscriptions: "Når du abonnerer på ein kanal på YouTube, blir han lagd til i «Alle kanalar», og når du avsluttar abonnementet der, blir han fjerna frå alle profilar. Å abonnere eller avslutte abonnementet her i «Alle kanalar» gjer det same på YouTube."
     Sync Playlists: "YouTube-spelelistene dine, «Sjå seinare» og «Lika videoar» blir viste i «Dine spelelistar», og endringar du gjer i dei her, blir òg gjorde på YouTube. Dei blir ikkje synkroniserte til dei andre einingane dine og blir ikkje tekne med når du eksporterer alle spelelistene eller tek sikkerheitskopi av dataa dine. Når du slår av dette eller loggar ut, kan du behalde dei på denne eininga som vanlege spelelister. Dei blir verande på YouTube uansett."
+    Play With Account: "Når YouTube nektar å spele av ein video utan innlogging, til dømes på grunn av ei IP-blokkering, ein «eg er ikkje ein robot»-sjekk eller ei aldersgrense, ber OpenTubeX straks om han på nytt med kontoen din, i staden for å tilby eit nytt forsøk med kontoen. YouTube får då vite kva for nokre av desse videoane du spelar av, også når dei ikkje blir lagde til i sjåarloggen din."
   General Settings:
     Invidious Instance Credentials: 'Berre naudsynt dersom instansen ber om brukarnamn og passord. Dei vert berre lagra på denne eininga og berre sende til denne instansen.'
     Reply Notifications: "OpenTubeX sjekkar kommentarane du overvakar for nye svar. OpenTubeX varslar deg òg når ein skapar gjev ein av kommentarane dine eit hjarte. Ein kommentar blir overvaka til det har gått 30 dagar utan nye svar, hjarte eller at du opnar han. Opptil 50 kommentarar blir overvaka, så om du overvakar fleire, sluttar OpenTubeX å overvake dei som har vore inaktive lengst. Overvak kva kommentar som helst med bjølleknappen ved sida av."
@@ -2909,6 +2942,7 @@ Tooltips:
     Notifications: Vel korleis OpenTubeX varslar deg om direktesendingar, nye opplastingar og automatiske nedlastingar. Med System og i appen blir varsel viste i OpenTubeX medan du brukar det, og elles som systemvarsel, og bjella tek vare på dei. Av gøymer òg varselvala.
     Ignore System Haptics Setting: Vibrer ved lange trykk og rørsler sjølv når berøringstilbakemelding er slått av i Android-innstillingane.
     Content Language: Språket YouTube omset videotitlar og -skildringar til, om dei har ei omsetjing, og brukar for datoar og tal. Gjeld berre det lokale API-et.
+    Untranslated Languages: «Språk du kan lese» held på YouTube-omsetjingane av videotitlar, skildringar og kapittel, og av kanalskildringar, på andre språk. Du kan lese appspråket, innhaldsspråket og språka som er lagde til under «Omsetjing». Språket i ein video vert henta frå lyden når YouTube oppgjev det, elles vert det kjent att ut frå teksten. Kanalnamn held alltid på originalteksten.
   Proxy Settings:
     IP Block Recovery Script Path: Filstien til skriptet som skal køyrast når ei IP-sperre vert oppdaga. OpenTubeX ventar til det er ferdig og lastar deretter inn videoen på nytt. Dersom reserveløysinga er slått på, køyrer skriptet berre når ho òg slår feil.
   Player Settings:
@@ -2945,6 +2979,7 @@ Tooltips:
     Enable Timestamp Notes: "Legg til ein avspelarknapp og snarvegen N som set videoen på pause og opnar eit notat som lenkjer til det noverande augeblinken. Notat kan kopierast som Markdown eller, på datamaskina, leggjast til i Obsidian."
     Obsidian Vault: Namnet på Obsidian-kvelven for tidsstempelnotat. Når det er sett, kan notat leggjast til i Obsidian. Notata for kvar video vert samla i eit notat kalla opp etter videoen, i mappa til kvelven for nye notat.
     Double-Tap With Two Fingers to Skip Chapters: "Dobbelttrykk med to fingrar på høgre side av videoen for å hoppe til neste kapittel, eller på venstre side for å gå tilbake til starten av gjeldande kapittel. I dei første 3 sekunda av eit kapittel går venstre side i staden til førre kapittel, så når du gjentek det, går du bakover gjennom kapitla."
+    Auto Select Dubs: Når originallyden i ein video er på eit språk du ikkje kan lese, vert dubbinga på eit språk du kan lese spela av, om ho finst. Du kan lese appspråket, innhaldsspråket og språka som er lagde til under «Omsetjing». Du kan framleis velje eit anna lydspor i spelaren.
   External Player Settings:
     Ignore Default Arguments: Ikkje send andre standardargument enn URL-en til videoen til den eksterne spelaren, til dømes avspelingsfart eller URL til spelelista. Eigne argument vert framleis sende vidare.
   Download Settings:
@@ -2999,6 +3034,7 @@ Tooltips:
     Track Removed Videos: Når ein video forsvinn frå dei nyaste opplastingane til ein kanal du abonnerer på, sjekkar OpenTubeX han to gonger og viser han under Fjerna videoar om han vart sletta, gjord privat eller ikkje oppført, eller ikkje lenger er tilgjengeleg. Det kan berre oppdage videoar som feedane viste tidlegare, og sjekkar dei eldre frå tid til anna. Du kan slå det av for ein kanal i abonnementsinnstillingane til kanalen. Krev metadatahistorikken, som blir slått på saman med denne. Han lagrar titlane og miniatyrbileta deira, og tømmer du han, blir òg dei fjerna videoane tømde.
     Check Older Videos: Kor ofte OpenTubeX sjekkar nokre av videoane som ikkje lenger er blant dei nyaste opplastingane til spora kanalar, og det totale talet på visingar for nokre kanalar. Når talet på visingar for ein kanal søkk, blir videoane til kanalen sjekka tidlegare, men berre sjekken av kvar video avgjer om han vart fjerna.
   Theme Settings:
+    TV Layout: Viser store rader med videoar som du flyttar deg gjennom med ein fjernkontroll, opnar sider frå ein stolpe på sida og spelar av videoar på heile skjermen. Android TV og Google TV startar med dette slått på.
     Toggle Playback With Tab Icon: Eit klikk på ikonet til ei fane med ein video som vert spelt av eller er sett på pause, set han på pause eller held fram utan å byte til fana.
     Only Show Important Notifications: Gøymer varsel i appen som berre stadfestar ei handling eller melder ein status, inkludert dei som tilbyr Angre. Feil, åtvaringar, påminningar du har sett opp, og varsel som ber deg ta eit val, som oppdateringsførespurnader, blir framleis viste. Framdrift for bakgrunnsoperasjonar, som oppdatering av abonnement, blir vist i den globale framdriftslinja i staden for som eit varsel. Systemvarsel blir ikkje påverka.
     Visible Search Suggestions: "Set kor mange oppføringar frå søkjeloggen og forslag søkjefeltet viser før lista må rullast. Lista går aldri forbi nedkanten av vindauget."
@@ -3019,6 +3055,8 @@ Tooltips:
     Always Show DeArrow Badge: Hald DeArrow-knappen synleg på videoar der tittelen eller miniatyrbiletet er bytt ut av DeArrow, i staden for berre når du held musepeikaren over.
   Experimental Settings:
     Disable Hardware Acceleration: Slår av GPU-maskinvareakselerasjon. Kan løyse grafikkproblem, men vil truleg redusere ytinga.
+  Twitch Account Settings:
+    Sync Follows: Kanalar du følgjer på Twitch, blir følgde her òg, og kanalar du sluttar å følgje der, sluttar du å følgje her òg. Følgjer du eller sluttar å følgje ein Twitch-kanal her, skjer det same på Twitch. Den første synkroniseringa legg berre til kanalar.
 Autoplay Interruption Timer: Automatisk avspeling vart avbroten etter {autoplayInterruptionIntervalHours} timar utan aktivitet
 The playlist is at the beginning. Enable loop to continue playing: Spelelista er på byrjinga. Slå på gjentaking for å spele vidare
 Age Restricted:
@@ -3115,6 +3153,8 @@ KeyboardShortcutPrompt:
   Take Screenshot: Ta skjermbilete
   Video Zoom In: Zoom inn på videoen
   Video Zoom Out: Zoom ut frå videoen
+  Rotate Video Clockwise: Roter videoen med klokka
+  Rotate Video Counterclockwise: Roter videoen mot klokka
   Minimize Window: Minimer vindauget
   Close Window: Lukk vindauget
   Reset Zoom: Tilbakestill zoomnivået / storleiken på brukargrensesnittet
@@ -3138,6 +3178,7 @@ KeyboardShortcutPrompt:
   Redo Seek: Gjer om eit angra hopp
   New Incognito Tab: Opprett ei ny inkognitofane
   Shortcuts Label: Snarvegar
+  Refresh Subscriptions: Oppdater abonnementsstraumen
 CommandPalette:
   Title: Kommandopalett
   Open: Opne kommandopaletten
@@ -3511,6 +3552,7 @@ Digital Wellbeing:
   Time for bed: "Det er leggjetid"
   Bedtime started at: "Leggjetida di starta kl. {time}."
   Remind Me in 10 Minutes: "Minn meg på det om 10 minutt"
+  Skip Tonight: "Hopp over i kveld"
 Notification Center:
   Notifications: "Varsel"
   Notifications With Unread: "Varsel (ulesne: {count})"
@@ -3634,3 +3676,16 @@ Removed Videos:
     Private: "{channel} gjorde ein video privat"
     Unlisted: "{channel} gjorde ein video ikkje oppført"
     Unavailable: Ein video frå {channel} er ikkje lenger tilgjengeleg
+Twitch Account:
+  Message Unconfirmed: "Twitch stadfesta ikkje meldinga, så ho er kanskje ikkje send."
+  Send a Message: Send ei melding som {name}
+  Send: Send
+  Follow Failed: "Klarte ikkje å følgje {name} på Twitch: {error}"
+  Unfollow Failed: "Klarte ikkje å slutte å følgje {name} på Twitch: {error}"
+  Follows Synced: "Følgde kanalar synkroniserte frå Twitch: {added} lagde til, {removed} fjerna"
+Emote Picker:
+  Emotes: Emotes
+  Search Emotes: Søk etter emotes
+  No Emotes Found: Fann ingen emotes
+  Subscriber Emote: "{name}, for abonnentar på nivå {tier}"
+  Follower Emote: "{name}, for fylgjarar"

@@ -362,6 +362,8 @@ User Playlists:
   Use global watched threshold Tooltip: "개인정보 설정에서 지정한 시청함 처리 기준 비율에 도달하는 즉시 동영상을 삭제합니다."
   Removal threshold: "삭제 기준"
   Removal threshold Tooltip: "선택한 비율에 도달하고 남은 시간이 2분 이하이면 동영상을 삭제합니다. 0%에서는 재생을 시작할 때, 100%에서는 재생이 끝날 때 삭제합니다."
+  Play audio only: "오디오만 재생"
+  Play audio only Tooltip: "이 재생목록의 동영상을 오디오 형식으로 재생해 데이터를 절약합니다. 시청 중에 동영상 형식으로 전환할 수 있습니다."
   Repair Playlists: 재생목록 복구
   Repair Description: 재생목록을 가져온 후 누락된 동영상 정보를 복원합니다. 재생목록 순서는 변경되지 않습니다.
   Remove Unavailable Videos: "사용할 수 없는 동영상 삭제"
@@ -557,6 +559,7 @@ Settings:
     Sync Now: "지금 동기화"
     Synced: "YouTube와 동기화했습니다"
     Sync Failed: "YouTube와 동기화할 수 없습니다: {error}"
+    Play With Account: "차단된 동영상을 이 계정으로 자동 재생"
   Diagnostics:
     Diagnostics: 진단
     Description: 진단 로그가 켜져 있는 동안 OpenTubeX는 최근 로그 메시지를 메모리에 보관하여 버그 보고서에 첨부할 수 있게 합니다. 스스로 저장하거나 전송하지 않으며, 로그를 끄면 삭제됩니다. 보고서에는 쿠키, 토큰, IP 주소, URL 매개변수가 포함되지 않지만 재생한 동영상의 ID가 포함될 수 있으므로 공유하기 전에 보고서를 확인하세요.
@@ -629,6 +632,8 @@ Settings:
     Advanced: 고급
     Advanced Description: 백엔드, 버퍼링, 외부 도구, 프록시 및 진단
     Alternative providers: 동영상 및 메타데이터 제공자
+    Providers: 제공자
+    System: 시스템
   Highlight Changed Settings: 기본값에서 변경된 설정 강조
   Reset Setting to Default: 이 설정을 기본값으로 초기화
   Performance Impact:
@@ -750,13 +755,16 @@ Settings:
       Enable Post Translations: 게시물 번역 활성화
       Never Translate: 다음 언어의 텍스트는 번역하지 않기
       Choose Language: 언어 선택
-      Description: 앱 언어로 작성된 텍스트는 이미 제외됩니다. 읽을 수 있는 다른 언어를 추가하세요.
+      Description: 앱 언어로 작성된 텍스트는 이미 제외됩니다. 읽을 수 있는 다른 언어를 추가하세요. 번역되지 않은 동영상 텍스트와 자동 더빙에도 이 목록이 사용됩니다.
       Remove Language: '{language} 텍스트 다시 번역'
     Avoid translation:
       Avoid translation: 번역되지 않은 동영상 텍스트 우선 사용
       Disabled: 사용 안 함
       Watch Only: 동영상 UI만
       Entire App: 앱 전체
+      Untranslated Languages: 번역하지 않을 언어
+      All Languages: 모든 언어
+      Readable Languages: 읽을 수 있는 언어
     Playlist View Type:
       Playlist View Type: 재생목록 보기 형식
     Thumbnail Preference:
@@ -776,6 +784,9 @@ Settings:
       Tablet: '태블릿'
     Video View Type:
       Full Width: 전체 너비
+      Per-Page View Types: 페이지별 보기 유형
+      Global Setting: 전역 설정 사용 ({viewType})
+      For Page: "{page} 동영상 보기 유형"
     Grid Columns:
       Grid Columns: 그리드 열 수
       Playlist Grid Columns: 재생목록 그리드 열 수
@@ -834,6 +845,7 @@ Settings:
     Invalid Engine: 이름과 %s을(를) 포함하는 올바른 HTTP 또는 HTTPS 검색 URL을 입력하세요.
     Engine Limit: 사용자 지정 검색 엔진은 최대 {count}개까지 추가할 수 있습니다.
   Theme Settings:
+    TV Layout: TV 레이아웃
     Toggle Playback With Tab Icon: 탭 아이콘으로 재생 및 일시정지
     Show New Tab Button Next to Tabs: 새 탭 버튼을 탭 옆에 표시
     Theme and Colors: "테마 및 색상"
@@ -1112,9 +1124,6 @@ Settings:
     Minimum Pause Before Rewinding: "되감기 전 최소 일시 정지 시간"
     Mono Audio: '모노 오디오'
     Normalize Loudness: '음량 평준화'
-    Show Mono Audio Toggle: '모노 오디오 토글 표시'
-    Show Mirror Video Toggle: "동영상 좌우 반전 토글 표시"
-    Show Rotate Video Menu: "동영상 회전 메뉴 표시"
     Default Media Format:
       Default Media Format: '기본 미디어 포맷'
     Pause on Stream Recovery: "스트림 복구 시 일시 정지"
@@ -1140,13 +1149,10 @@ Settings:
       Quality Limit on Metered Networks: "종량제 네트워크 화질 제한"
       No Limit: "제한 없음"
       Tooltip: "모바일 데이터 및 기타 종량제 네트워크에서는 동영상이 이 화질 이하로 시작됩니다. 플레이어에서 더 높은 화질을 선택할 수도 있습니다."
-    Show Music Mode Toggle: "음악 모드 전환 표시"
     Enable DLNA Casting: "DLNA 전송 활성화"
     Skip Unavailable Playlist Videos: "재생목록에서 볼 수 없는 동영상 건너뛰기"
     Lights Off: 조명 끄기
     Mirror Video: "동영상 좌우 반전"
-    Show Lights Off Toggle: 조명 끄기 토글 표시
-    Show Volume Boost Toggle: "볼륨 증폭 토글 표시"
     Swipe Gestures:
       Fullscreen Brightness: 전체 화면에서 최대 밝기 사용
       Left: 왼쪽 스와이프
@@ -1235,11 +1241,9 @@ Settings:
     Autoplay Interruption Timer: 자동 재생 중단 타이머
     Remember Volume: 음량 기억
     Skip Silence: 무음 구간 건너뛰기
-    Show Skip Silence Toggle: 무음 구간 건너뛰기 전환 버튼 표시
     Enable Skip Silence by Default: 무음 구간 건너뛰기를 기본으로 활성화
     Enable Video Zoom: 동영상 확대/축소 활성화
     Enable Seek History: 탐색 기록 활성화
-    Show Seek Bar Filmstrip: "탐색 바 필름 스트립 표시"
     Voice-over Translation:
       Title: 음성 번역
       Attribution: Yandex 제공
@@ -1293,6 +1297,8 @@ Settings:
       Shorts: Shorts
       Screenshots: 스크린샷
       Timestamp Notes: 타임스탬프 메모
+      Volume: 음량
+      Seeking: 탐색
     Enable FCast: "FCast 활성화"
     Ask Before Preloading Large Playlists: "큰 재생목록을 미리 불러오기 전에 묻기"
     Timestamp Notes:
@@ -1324,6 +1330,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: 네트워크의 스마트 TV 및 미디어 플레이어
       Cast To: 전송 대상
+      Hide Video Description: 재생을 계속하면서 동영상을 검게 가립니다
+    Auto Select Dubs: 읽을 수 없는 언어의 동영상을 더빙으로 재생
   Channel Settings:
     Channel Settings: 채널 설정
     Channel Settings Description: 채널마다 시청 중 선택한 설정을 기억하고, 다음에 해당 채널의 동영상을 시청할 때 다시 적용합니다.
@@ -1564,7 +1572,7 @@ Settings:
     Tab Image Cache Effect: 탭 이미지가 잠시 사라질 수 있으며 해당 탭을 사용하면 다시 생성됩니다.
     Playback Caches: 재생 캐시
     Playback Caches Description: 앱 세션 사이에 yt-dlp 스트림 URL과 YouTube 플레이어 파일을 저장합니다. URL 캐시는 yt-dlp로 가져온 스트림에만 적용됩니다.
-    Playback URL Cache Entry Size: yt-dlp 스트림 URL 캐시 제한
+    Playback URL Cache Entry Size: 동영상당 yt-dlp 스트림 URL 캐시 크기
     Playback URL Cache Entry Size Tooltip: 캐시된 각 yt-dlp 스트림 항목의 최대 크기를 설정합니다. yt-dlp 스트림의 영구 캐시를 비활성화하려면 0 MB로 설정하세요.
     Clear Playback Caches: 재생 캐시 지우기
     Clear Playback Caches Confirmation: yt-dlp 및 플레이어 캐시를 지우시겠습니까?
@@ -2054,6 +2062,7 @@ Settings:
     Custom Color: 사용자 지정 색상
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: DeArrow 배지 항상 표시
+    Segment Categories: 구간 카테고리
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Return YouTube Dislike 활성화
@@ -2094,6 +2103,20 @@ Settings:
     Hint: "구독 페이지의 탭 순서를 변경합니다. 숨긴 탭은 다시 표시할 때를 위해 위치가 유지됩니다."
     Hidden: "(숨김)"
   Profile Setting: "{profile}에서만 사용됩니다. 공유 값을 사용하려면 선택하세요."
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch 계정
+    Unofficial App Warning: OpenTubeX는 Twitch 공식 앱이 아닙니다. 로그인하면 여기서 하는 활동이 Twitch 계정에 연결되며, Twitch는 비공식 앱을 사용하는 계정을 제한할 수 있습니다.
+    Sign In Explanation: OpenTubeX는 Twitch의 TV 앱처럼 로그인합니다. Twitch 웹사이트에서 로그인을 승인하므로 OpenTubeX는 비밀번호를 볼 수 없습니다. 로그인 정보는 이 기기에만 저장되며 동기화되거나 백업되지 않습니다. 로그인하면 채팅하고, 팔로우한 채널을 동기화하고, Twitch가 로그인한 시청자에게만 제공하는 1440p 등의 화질로, 이 기기에서 재생할 수 있는 경우 방송과 동영상을 볼 수 있습니다.
+    Sign In Instructions: 로그인 페이지를 열고 Twitch에 로그인한 다음 아래 코드를 입력하세요.
+    Sign In: 로그인
+    Sign Out: 로그아웃
+    Signed In As: "{name}(으)로 Twitch에 로그인했습니다"
+    Signed Out: Twitch에서 로그아웃했습니다
+    Revoke Failed: Twitch에서 로그아웃했지만 Twitch에서 로그인 종료를 확인하지 않았습니다. Twitch 설정의 연결에서 연결을 해제할 수 있습니다.
+    Signed out by Twitch: Twitch에서 로그인을 종료했습니다. 계정을 계속 사용하려면 설정에서 다시 로그인하세요.
+    Sync Follows: Twitch와 팔로우한 채널 동기화
+    Synced: Twitch와 동기화했습니다
+    Sync Failed: "Twitch와 동기화할 수 없습니다: {error}"
 Tutorial:
   Skip: 건너뛰기
   Next: 다음
@@ -2259,6 +2282,7 @@ Channel:
   Show refresh errors: "새로 고침 오류 표시"
   Track removed videos: 사라진 동영상 추적
 Video:
+  Live videos cannot be marked as watched: '실시간 스트림과 예정된 동영상은 끝난 후에만 시청함으로 표시할 수 있습니다'
   Play in Background: "백그라운드에서 재생"
   Info panel source: '출처: {source}'
   External DRM Protected: "DRM 보호 동영상에는 독점 비공개 소스 구성 요소가 필요하므로 OpenTubeX에서 재생할 수 없습니다."
@@ -2368,6 +2392,11 @@ Video:
   Close Live Chat Replay: 실시간 채팅 다시보기 닫기
   Live Chat Settings: 실시간 채팅 설정
   Show Live Chat Timestamps: 시간 표시
+  Chat Emotes:
+    Twitch: Twitch 이모트
+    BetterTTV: BetterTTV 이모트
+    FrankerFaceZ: FrankerFaceZ 이모트
+    SevenTV: 7TV 이모트
   Chat Filter: 채팅 필터
   Top Chat: 주요 채팅
   All Messages: 모든 메시지
@@ -2642,6 +2671,7 @@ Video:
       Copy as Markdown: Markdown으로 복사
       Copied: 메모를 Markdown으로 복사했습니다
       Obsidian Failed: Obsidian을 열 수 없습니다
+    Hide Video: 동영상 숨기기
   Watch:
     'Remaining preroll-ad time: {remindingTimeSeconds}s': '프리롤 광고 남은 시간: {remindingTimeSeconds}초'
     'Remaining SABR backoff time: {remindingTimeSeconds}s': 'SABR 대기 남은 시간: {remindingTimeSeconds}초'
@@ -2685,6 +2715,8 @@ Video:
     Run: "실행"
     LaunchCanceledTemplate: "{externalPlayer}을(를) 열지 않았습니다"
   Save Thumbnail: 썸네일 저장
+  IP block account hint: OpenTubeX는 이러한 동영상을 YouTube 계정으로 재생할 수도 있습니다. 설정 > 계정 및 동기화에서 로그인하세요.
+  Retry With YouTube Account: YouTube 계정으로 다시 시도
 Playlist:
   Playlist Already Preloaded: "재생목록의 모든 동영상을 이미 미리 불러왔습니다"
   Playlist Preload Progress: "동영상 미리 불러오는 중: {requested}개 중 {completed}개"
@@ -2944,6 +2976,7 @@ Tooltips:
     Rate Videos: "동영상과 게시물에 좋아요 및 싫어요 버튼을 표시합니다. 평가를 표시하려면 여는 모든 동영상을 계정으로 YouTube에서 조회하므로, 시청 기록에 추가되지 않더라도 YouTube는 어떤 동영상을 열었는지 알게 됩니다. 게시물 평가는 조회하지 않으므로 여기서 한 평가만 표시됩니다."
     Sync Subscriptions: "YouTube에서 구독한 채널은 “모든 채널”에 추가되고, YouTube에서 구독 취소한 채널은 모든 프로필에서 삭제됩니다. 여기서 “모든 채널”의 채널을 구독하거나 구독 취소하면 YouTube에서도 똑같이 적용됩니다."
     Sync Playlists: "YouTube 재생 목록, “나중에 볼 동영상”, “좋아요 표시한 동영상”이 “나의 재생 목록”에 표시되며, 여기서 변경한 내용은 YouTube에도 반영됩니다. 다른 기기와 동기화되지 않으며 모든 재생 목록을 내보내거나 데이터를 백업할 때도 포함되지 않습니다. 이 옵션을 끄거나 로그아웃할 때 이 기기에 일반 재생 목록으로 유지할 수 있습니다. 어느 경우든 YouTube에는 그대로 남아 있습니다."
+    Play With Account: "IP 차단, “로봇이 아닙니다” 확인, 연령 제한 등의 이유로 YouTube가 로그인하지 않은 상태에서 동영상 재생을 거부하면 OpenTubeX가 계정으로 다시 시도하도록 제안하는 대신 바로 내 계정으로 다시 요청합니다. 그러면 시청 기록에 추가되지 않더라도 이러한 동영상 중 어떤 동영상을 재생하는지 YouTube가 알게 됩니다."
   General Settings:
     Invidious Instance Credentials: '인스턴스에서 사용자 이름과 비밀번호를 요구하는 경우에만 필요합니다. 이 기기에만 저장되며 이 인스턴스로만 전송됩니다.'
     Reply Notifications: "OpenTubeX는 확인 중인 댓글에 새 답글이 있는지 확인합니다. 크리에이터가 회원님의 댓글에 하트를 누르면 알려 드립니다. 새 답글이나 하트가 없고 회원님이 열어 보지도 않은 채 30일이 지나기 전까지는 댓글이 계속 확인 목록에 남아 있습니다. 댓글은 최대 50개까지 계속 확인 목록에 남으며, 더 많은 댓글을 추가하면 활동이 없었던 기간이 가장 긴 댓글부터 확인 목록에서 빠집니다. 댓글 옆의 종 버튼을 눌러 원하는 댓글을 확인 목록에 추가하세요."
@@ -2985,6 +3018,7 @@ Tooltips:
     Notifications: OpenTubeX가 실시간 스트리밍, 새 업로드, 자동 다운로드를 알리는 방식을 선택합니다. 시스템 및 앱 내를 선택하면 OpenTubeX를 사용하는 동안에는 앱 안에, 그 외에는 시스템 알림으로 표시되고 벨에 보관됩니다. 끔을 선택하면 알림 옵션도 숨겨집니다.
     Ignore System Haptics Setting: Android 설정에서 터치 피드백이 꺼져 있어도 길게 누르기와 제스처에 진동합니다.
     Content Language: YouTube가 동영상 제목과 설명을 번역하는 언어(번역이 있는 경우)이며 날짜와 수치에도 사용됩니다. 로컬 API에만 적용됩니다.
+    Untranslated Languages: "'읽을 수 있는 언어'를 선택하면 다른 언어로 된 동영상의 제목, 설명, 챕터와 채널 설명은 YouTube 번역을 유지합니다. 읽을 수 있는 언어는 앱 언어, 콘텐츠 언어, '번역'에서 추가한 언어입니다. 동영상 언어는 YouTube가 알려 주는 경우 오디오에서 가져오고, 그렇지 않으면 텍스트에서 감지합니다. 채널 이름은 항상 원래 텍스트를 유지합니다."
   Proxy Settings:
     IP Block Recovery Script Path: IP 차단이 감지될 때 실행할 스크립트 파일 경로입니다. OpenTubeX는 실행이 끝날 때까지 기다린 후 동영상을 다시 불러옵니다. 대체 사용이 활성화된 경우 대체 방식도 실패했을 때만 실행합니다.
   Player Settings:
@@ -3021,6 +3055,7 @@ Tooltips:
     Enable Timestamp Notes: "동영상을 일시 정지하고 현재 시점으로 연결되는 메모를 여는 플레이어 버튼과 N 단축키를 추가합니다. 메모는 Markdown으로 복사하거나 데스크톱에서 Obsidian에 추가할 수 있습니다."
     Obsidian Vault: 타임스탬프 메모에 사용할 Obsidian 보관함 이름입니다. 설정하면 메모를 Obsidian에 추가할 수 있습니다. 각 동영상의 메모는 보관함의 새 노트 폴더에 있는, 동영상 이름으로 된 노트에 모입니다.
     Double-Tap With Two Fingers to Skip Chapters: "동영상 오른쪽을 두 손가락으로 두 번 탭하면 다음 챕터로, 왼쪽을 두 번 탭하면 현재 챕터의 처음으로 이동합니다. 챕터 시작 후 3초 이내에는 왼쪽이 대신 이전 챕터로 이동하므로, 반복하면 챕터를 하나씩 거슬러 올라갈 수 있습니다."
+    Auto Select Dubs: 동영상의 원본 오디오가 읽을 수 없는 언어이면, 읽을 수 있는 언어로 된 더빙이 있는 경우 해당 더빙을 재생합니다. 읽을 수 있는 언어는 앱 언어, 콘텐츠 언어, '번역'에서 추가한 언어입니다. 플레이어에서 다른 오디오 트랙을 계속 선택할 수 있습니다.
   External Player Settings:
     Ignore Default Arguments: 동영상 URL 외의 기본 인수를 외부 플레이어에 보내지 않습니다. 예를 들어 재생 속도와 재생목록 URL이 해당됩니다. 사용자 지정 인수는 계속 전달됩니다.
   Download Settings:
@@ -3075,6 +3110,7 @@ Tooltips:
     Track Removed Videos: 구독한 채널의 최신 업로드에서 동영상이 사라지면 OpenTubeX가 두 번 확인한 후, 삭제되었거나 비공개 또는 일부 공개로 전환되었거나 더 이상 사용할 수 없는 경우 사라진 동영상에 표시합니다. 이전에 피드에 표시된 적이 있는 동영상만 감지할 수 있으며, 오래된 동영상도 때때로 확인합니다. 채널의 구독 설정에서 해당 채널에 대해 끌 수 있습니다. 메타데이터 기록이 필요하며, 이 설정과 함께 켜집니다. 메타데이터 기록에는 동영상의 제목과 썸네일이 보관되며, 기록을 지우면 사라진 동영상도 지워집니다.
     Check Older Videos: 추적 중인 채널의 최신 업로드에 더 이상 포함되지 않는 동영상 일부와 일부 채널의 총 조회수를 OpenTubeX가 확인하는 빈도입니다. 채널의 조회수가 줄어들면 해당 채널의 동영상을 더 일찍 확인하지만, 동영상이 사라졌는지는 각 동영상의 확인 결과로만 판단합니다.
   Theme Settings:
+    TV Layout: 리모컨으로 이동하는 큰 동영상 행을 보여 주고, 옆의 레일에서 페이지를 열며, 동영상을 전체 화면으로 재생합니다. Android TV와 Google TV에서는 처음부터 켜져 있습니다.
     Toggle Playback With Tab Icon: 재생 중이거나 일시정지된 동영상이 있는 탭의 아이콘을 클릭하면 해당 탭으로 전환하지 않고 일시정지하거나 다시 재생합니다.
     Only Show Important Notifications: 작업을 확인하거나 상태만 알려 주는 앱 내 알림을 숨기며, 실행취소를 제공하는 알림도 여기에 포함됩니다. 오류, 경고, 직접 설정한 알림, 그리고 업데이트 안내처럼 결정을 요청하는 알림은 계속 표시됩니다. 구독 새로 고침과 같은 백그라운드 작업의 진행 상황은 알림 대신 전역 진행 표시줄에 표시됩니다. 시스템 알림에는 영향을 주지 않습니다.
     Visible Search Suggestions: "검색창 목록이 스크롤되기 전에 표시할 검색 기록 항목과 추천 검색어의 수를 설정합니다. 목록은 창 아래쪽 가장자리를 넘어가지 않습니다."
@@ -3096,6 +3132,8 @@ Tooltips:
     UseDeArrowTitles: 동영상 제목을 DeArrow에서 사용자가 제출한 제목으로 바꿉니다.
     UseDeArrowThumbnails: 동영상 썸네일을 DeArrow의 썸네일로 바꿉니다.
     Always Show DeArrow Badge: DeArrow가 제목 또는 썸네일을 바꾼 동영상에서 마우스를 올렸을 때만이 아니라 항상 DeArrow 버튼을 표시합니다.
+  Twitch Account Settings:
+    Sync Follows: Twitch에서 팔로우한 채널은 여기서도 팔로우되며, Twitch에서 팔로우를 취소한 채널은 여기서도 팔로우가 취소됩니다. 여기서 Twitch 채널을 팔로우하거나 팔로우를 취소하면 Twitch에서도 똑같이 적용됩니다. 첫 동기화에서는 채널을 추가하기만 합니다.
 Autoplay Interruption Timer: '{autoplayInterruptionIntervalHours}시간 동안 활동이 없어 자동 재생을 취소했습니다'
 The playlist is at the beginning. Enable loop to continue playing: 재생목록의 시작입니다. 계속 재생하려면 반복을 활성화하세요
 Age Restricted:
@@ -3193,6 +3231,8 @@ KeyboardShortcutPrompt:
   Take Screenshot: 스크린샷 찍기
   Video Zoom In: 동영상 확대
   Video Zoom Out: 동영상 축소
+  Rotate Video Clockwise: 동영상을 시계 방향으로 회전
+  Rotate Video Counterclockwise: 동영상을 시계 반대 방향으로 회전
   Minimize Window: 창 최소화
   Close Window: 창 닫기
   Tab Switcher: 탭 전환기
@@ -3207,6 +3247,7 @@ KeyboardShortcutPrompt:
   Redo Seek: 실행 취소한 탐색 다시 실행
   New Incognito Tab: 새 시크릿 탭 만들기
   Shortcuts Label: 단축키
+  Refresh Subscriptions: 구독 피드 새로고침
 CommandPalette:
   Title: 명령 팔레트
   Open: 명령 팔레트 열기
@@ -3572,6 +3613,7 @@ Digital Wellbeing:
   Time for bed: "잠자리에 들 시간입니다"
   Bedtime started at: "취침 시간이 {time}에 시작되었습니다."
   Remind Me in 10 Minutes: "10분 후에 다시 알림"
+  Skip Tonight: "오늘 밤은 건너뛰기"
 Notification Center:
   Notifications: "알림"
   Notifications With Unread: "알림(읽지 않음 {count}개)"
@@ -3695,3 +3737,16 @@ Removed Videos:
     Private: "{channel}에서 동영상을 비공개로 전환했습니다"
     Unlisted: "{channel}에서 동영상을 일부 공개로 전환했습니다"
     Unavailable: "{channel}의 동영상을 더 이상 사용할 수 없습니다"
+Twitch Account:
+  Message Unconfirmed: "Twitch에서 메시지를 확인하지 않아 전송되지 않았을 수 있습니다."
+  Send a Message: "{name}(으)로 메시지 보내기"
+  Send: 보내기
+  Follow Failed: "Twitch에서 {name}을(를) 팔로우할 수 없습니다: {error}"
+  Unfollow Failed: "Twitch에서 {name} 팔로우를 취소할 수 없습니다: {error}"
+  Follows Synced: "Twitch에서 팔로우한 채널을 동기화했습니다: {added}개 추가, {removed}개 삭제"
+Emote Picker:
+  Emotes: 이모트
+  Search Emotes: 이모트 검색
+  No Emotes Found: 이모트를 찾을 수 없음
+  Subscriber Emote: "{name}, {tier}티어 구독자 전용"
+  Follower Emote: "{name}, 팔로워 전용"

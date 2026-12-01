@@ -349,6 +349,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Elimină videoclipurile imediat ce ating pragul procentual pentru vizionare setat în setările de confidențialitate."
   Removal threshold: "Prag de eliminare"
   Removal threshold Tooltip: "Videoclipurile sunt eliminate după atingerea procentului selectat și când au rămas cel mult 2 minute. La 0%, sunt eliminate când începe redarea. La 100%, sunt eliminate la încheierea redării."
+  Play audio only: "Redă doar audio"
+  Play audio only Tooltip: "Redă videoclipurile din această listă cu formate audio, ceea ce economisește date. Poți trece la formate video în timp ce vizionezi."
   Repair Playlists: Repară listele de redare
   Repair Description: Restabilește detaliile video lipsă după importarea listelor de redare. Ordinea listelor de redare rămâne neschimbată.
   Remove Unavailable Videos: "Eliminați videoclipurile indisponibile"
@@ -465,6 +467,7 @@ Settings:
     Sync Now: "Sincronizați acum"
     Synced: "Sincronizat cu YouTube"
     Sync Failed: "Sincronizarea cu YouTube nu a reușit: {error}"
+    Play With Account: "Redați automat videoclipurile blocate cu acest cont"
   Diagnostics:
     Diagnostics: Diagnosticare
     Description: Cât timp jurnalul de diagnosticare este activ, OpenTubeX păstrează în memorie mesajele recente din jurnal, ca să le poți atașa la rapoartele de erori. Nu le salvează și nu le trimite niciodată de la sine, iar dezactivarea jurnalului le șterge. Rapoartele omit cookie-urile, tokenurile, adresele IP și parametrii URL, dar pot include ID-urile videoclipurilor redate, așa că verifică un raport înainte de a-l distribui.
@@ -537,6 +540,8 @@ Settings:
     Advanced: Avansat
     Advanced Description: Backenduri, memorie tampon, instrumente externe, proxy și diagnosticare
     Alternative providers: Furnizori de videoclipuri și metadate
+    Providers: Furnizori
+    System: Sistem
   Highlight Changed Settings: Evidențiază setările diferite de valorile implicite
   Reset Setting to Default: Resetează această setare la valoarea implicită
   Performance Impact:
@@ -652,13 +657,16 @@ Settings:
       Enable Post Translations: Activează traducerea postărilor
       Never Translate: Nu traduce niciodată textul în
       Choose Language: Alegeți o limbă
-      Description: Textul în limba aplicației este deja exclus. Adăugați orice alte limbi pe care le puteți citi.
+      Description: Textul în limba aplicației este deja exclus. Adăugați orice alte limbi pe care le puteți citi. Textul netradus al videoclipurilor și dublajele automate folosesc și ele această listă.
       Remove Language: Tradu din nou textul în {language}
     Avoid translation:
       Avoid translation: Preferă textul netradus al videoclipurilor
       Disabled: Dezactivată
       Watch Only: Numai interfața videoclipului
       Entire App: Întreaga aplicație
+      Untranslated Languages: Limbi netraduse
+      All Languages: Toate limbile
+      Readable Languages: Limbi pe care le citiți
     Playlist View Type:
       Playlist View Type: Tipul vizualizării playlistului
     Show Thumbnail Previews: Afișează previzualizările miniaturilor
@@ -675,6 +683,9 @@ Settings:
       Tablet: 'Tabletă'
     Video View Type:
       Full Width: Lățime completă
+      Per-Page View Types: Tipuri de vizualizare pe pagină
+      Global Setting: Folosește setarea globală ({viewType})
+      For Page: Tip de vizualizare video pentru {page}
     Grid Columns:
       Grid Columns: Coloanele grilei
       Playlist Grid Columns: Coloanele grilei de playlisturi
@@ -735,6 +746,7 @@ Settings:
     Invalid Engine: Introduceți un nume și o adresă URL de căutare HTTP sau HTTPS validă, care conține %s.
     Engine Limit: Puteți adăuga până la {count} motoare de căutare personalizate.
   Theme Settings:
+    TV Layout: Aspect TV
     Toggle Playback With Tab Icon: Redare și pauză cu pictograma filei
     Show New Tab Button Next to Tabs: Afișează butonul de filă nouă lângă file
     Theme and Colors: "Temă și culori"
@@ -950,9 +962,6 @@ Settings:
     Minimum Pause Before Rewinding: "Pauză minimă înainte de derulare"
     Mono Audio: 'Audio mono'
     Normalize Loudness: 'Normalizează volumul'
-    Show Mono Audio Toggle: 'Afișează comutatorul audio mono'
-    Show Mirror Video Toggle: "Afișează comutatorul pentru oglindirea videoclipului"
-    Show Rotate Video Menu: "Afișează meniul Rotește videoclipul"
     Pause on Stream Recovery: "Pauză la recuperarea fluxului"
     Buffering:
       Buffering: Memorie tampon
@@ -976,13 +985,10 @@ Settings:
       Quality Limit on Metered Networks: "Limită de calitate în rețelele contorizate"
       No Limit: "Fără limită"
       Tooltip: "Pe datele mobile și în alte rețele contorizate, videoclipurile pornesc la această calitate sau la una mai mică. Puteți alege în continuare o calitate mai mare în player."
-    Show Music Mode Toggle: "Afișează comutatorul modului muzică"
     Enable DLNA Casting: "Activează transmiterea DLNA"
     Skip Unavailable Playlist Videos: "Omite videoclipurile indisponibile din listele de redare"
     Lights Off: Stinge luminile
     Mirror Video: "Oglindește videoclipul"
-    Show Lights Off Toggle: Afișează comutatorul pentru stingerea luminilor
-    Show Volume Boost Toggle: "Afișează comutatorul de amplificare a volumului"
     Swipe Gestures:
       Fullscreen Brightness: Luminozitate maximă pe ecran complet
       Left: Glisare pe partea stângă
@@ -1063,11 +1069,9 @@ Settings:
     Autoplay Next Short: Redă automat următorul videoclip Shorts
     Remember Volume: Reține volumul
     Skip Silence: Omite liniștea
-    Show Skip Silence Toggle: Afișează comutatorul pentru omiterea liniștii
     Enable Skip Silence by Default: Activează implicit omiterea liniștii
     Enable Video Zoom: Activează mărirea videoclipului
     Enable Seek History: Activează istoricul salturilor
-    Show Seek Bar Filmstrip: "Afișează banda de cadre a barei de derulare"
     Voice-over Translation:
       Title: Traducere vocală
       Attribution: (oferită de Yandex)
@@ -1114,6 +1118,8 @@ Settings:
       Shorts: Shorts
       Screenshots: Capturi de ecran
       Timestamp Notes: Note cu marcaj temporal
+      Volume: Volum
+      Seeking: Derulare
     Enable FCast: "Activează FCast"
     Screenshot:
       Legacy Formats: "Formate mai vechi"
@@ -1148,6 +1154,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Televizoare inteligente și playere media din rețeaua locală
       Cast To: Transmite către
+      Hide Video Description: Înnegrește videoclipul în timp ce acesta continuă să ruleze
+    Auto Select Dubs: Redă dublate videoclipurile în limbi pe care nu le citiți
   Channel Settings:
     Channel Settings: Setări pentru canale
     Channel Settings Description: Rețineți separat pentru fiecare canal setările alese în timpul vizionării, pentru a fi aplicate din nou când vizionați alt videoclip al canalului.
@@ -1372,7 +1380,7 @@ Settings:
     Tab Image Cache Effect: Imaginile filelor pot dispărea pentru scurt timp și vor fi recreate pe măsură ce filele sunt folosite.
     Playback Caches: Memorii cache pentru redare
     Playback Caches Description: Stochează adresele URL ale fluxurilor yt-dlp între sesiunile aplicației, împreună cu fișierele playerului YouTube. Memoria cache pentru adrese URL se aplică numai fluxurilor preluate cu yt-dlp.
-    Playback URL Cache Entry Size: Limita memoriei cache pentru adresele URL ale fluxurilor yt-dlp
+    Playback URL Cache Entry Size: Dimensiunea memoriei cache pentru adresele URL ale fluxurilor yt-dlp per videoclip
     Playback URL Cache Entry Size Tooltip: Stabilește dimensiunea maximă a fiecărei înregistrări de flux yt-dlp din memoria cache. Setați 0 MB pentru a dezactiva stocarea persistentă în cache a fluxurilor yt-dlp.
     Clear Playback Caches: Golește memoriile cache pentru redare
     Clear Playback Caches Confirmation: Goliți memoriile cache yt-dlp și ale playerului?
@@ -1822,6 +1830,7 @@ Settings:
     Custom Color: Culoare personalizată
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Afișează întotdeauna insigna DeArrow
+    Segment Categories: Categorii de segmente
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Activează Return YouTube Dislike
@@ -1861,6 +1870,20 @@ Settings:
     Hint: "Schimbați ordinea filelor de pe pagina Abonamente. Filele ascunse își păstrează locul pentru când le afișați din nou."
     Hidden: "(ascunsă)"
   Profile Setting: "Folosit doar de {profile}. Selectează pentru a folosi valoarea comună."
+  Twitch Account Settings:
+    Twitch Account Settings: Cont Twitch
+    Unofficial App Warning: OpenTubeX nu este o aplicație oficială Twitch. La conectare, ceea ce faceți aici este asociat contului dvs. Twitch, iar Twitch poate restricționa conturile care folosesc aplicații neoficiale.
+    Sign In Explanation: "OpenTubeX se conectează ca aplicația TV a Twitch: aprobați conectarea pe site-ul Twitch, iar OpenTubeX nu vă vede niciodată parola. Conectarea rămâne pe acest dispozitiv și nu este sincronizată sau inclusă în copiile de rezervă. După conectare, puteți scrie în chat, sincroniza canalele pe care le urmăriți și viziona transmisiuni și videoclipuri în calitățile pe care Twitch le oferă doar spectatorilor conectați, cum ar fi 1440p, unde acest dispozitiv le poate reda."
+    Sign In Instructions: Deschideți pagina de conectare, conectați-vă la Twitch și introduceți codul de mai jos.
+    Sign In: Conectați-vă
+    Sign Out: Deconectați-vă
+    Signed In As: V-ați conectat la Twitch ca {name}
+    Signed Out: V-ați deconectat de la Twitch
+    Revoke Failed: V-ați deconectat de la Twitch, dar Twitch nu a confirmat încheierea conectării. O puteți deconecta din secțiunea Conexiuni a setărilor Twitch.
+    Signed out by Twitch: Twitch a încheiat conectarea. Conectați-vă din nou din Setări pentru a continua să folosiți contul.
+    Sync Follows: Sincronizați canalele urmărite cu Twitch
+    Synced: Sincronizat cu Twitch
+    Sync Failed: "Sincronizarea cu Twitch nu a reușit: {error}"
 Tutorial:
   Skip: Omite
   Next: Înainte
@@ -1987,6 +2010,7 @@ Channel:
   Show refresh errors: "Afișează erorile de reîmprospătare"
   Track removed videos: Urmărește videoclipurile eliminate
 Video:
+  Live videos cannot be marked as watched: 'Transmisiunile live și videoclipurile viitoare pot fi marcate ca vizionate doar după ce se termină'
   Play in Background: "Redă în fundal"
   Info panel source: 'Sursă: {source}'
   External DRM Protected: "Videoclipurile protejate DRM nu pot fi redate în OpenTubeX, deoarece necesită componente proprietare, cu sursă închisă."
@@ -2086,6 +2110,11 @@ Video:
   Close Live Chat Replay: Închide reluarea chatului în direct
   Live Chat Settings: Setările chatului în direct
   Show Live Chat Timestamps: Afișează marcajele temporale
+  Chat Emotes:
+    Twitch: Emoticoane Twitch
+    BetterTTV: Emoticoane BetterTTV
+    FrankerFaceZ: Emoticoane FrankerFaceZ
+    SevenTV: Emoticoane 7TV
   Chat Filter: Filtru pentru chat
   Top Chat: Mesaje importante
   All Messages: Toate mesajele
@@ -2328,6 +2357,7 @@ Video:
       Copy as Markdown: Copiază ca Markdown
       Copied: Nota a fost copiată ca Markdown
       Obsidian Failed: Obsidian nu a putut fi deschis
+    Hide Video: Ascunde videoclipul
   Watch:
     'Remaining preroll-ad time: {remindingTimeSeconds}s': 'Timp rămas din reclama de început: {remindingTimeSeconds}s'
     'Remaining SABR backoff time: {remindingTimeSeconds}s': 'Timp rămas din așteptarea SABR: {remindingTimeSeconds}s'
@@ -2371,6 +2401,8 @@ Video:
     Run: "Rulează"
     LaunchCanceledTemplate: "{externalPlayer} nu a fost deschis"
   Save Thumbnail: Salvează miniatura
+  IP block account hint: OpenTubeX poate reda aceste videoclipuri și cu contul dvs. YouTube. Conectați-vă în Setări > Conturi și sincronizare.
+  Retry With YouTube Account: Reîncearcă folosind contul YouTube
 Playlist:
   Playlist Already Preloaded: "Toate videoclipurile din lista de redare sunt deja preîncărcate"
   Playlist Preload Progress: "Se preîncarcă videoclipurile: {completed} din {requested}"
@@ -2613,6 +2645,7 @@ Tooltips:
     Add to YouTube Watch History: "Videoclipurile pe care le redați sunt adăugate în istoricul vizionărilor YouTube, astfel încât recomandările YouTube să învețe din ele. Nu se adaugă nimic cât timp istoricul este întrerupt pe YouTube."
     YouTube Watch History: "Dacă YouTube salvează videoclipurile pe care le vizionați cu acest canal, pe toate dispozitivele. Dezactivarea acestei opțiuni întrerupe istoricul vizionărilor pe YouTube."
     Rate Videos: "Afișează butoanele de apreciere și neapreciere pe videoclipuri și postări. Pentru a-ți afișa evaluarea, fiecare videoclip pe care îl deschizi este căutat pe YouTube cu contul tău, așa că YouTube află ce videoclipuri deschizi, chiar și atunci când nu sunt adăugate în istoricul de vizionare. Evaluările postărilor nu sunt căutate, așa că apar doar cele pe care le dai aici."
+    Play With Account: "Când YouTube refuză să redea un videoclip fără conectare, de exemplu din cauza unei blocări IP, a unei verificări „nu sunt robot” sau a unei restricții de vârstă, OpenTubeX îl solicită imediat din nou folosind contul tău, în loc să ofere o nouă încercare cu acesta. Astfel, YouTube află care dintre aceste videoclipuri le redai, chiar și atunci când nu sunt adăugate în istoricul de vizionare."
   General Settings:
     Invidious Instance Credentials: 'Necesar doar dacă instanța cere un nume de utilizator și o parolă. Sunt salvate doar pe acest dispozitiv și trimise doar acestei instanțe.'
     Reply Notifications: "OpenTubeX verifică dacă există răspunsuri noi la comentariile pe care le urmărești. Te anunță și când un creator dă o inimă unuia dintre comentariile tale. Un comentariu rămâne urmărit până când trec 30 de zile fără răspunsuri noi, inimi sau fără să îl deschizi. Poți urmări cel mult 50 de comentarii simultan, așa că, dacă urmărești mai multe, nu vei mai urmări comentariile inactive de cel mai mult timp. Urmărește orice comentariu cu butonul clopoțel de lângă el."
@@ -2653,6 +2686,7 @@ Tooltips:
     Notifications: Alege cum te anunță OpenTubeX despre transmisiunile live, încărcările noi și descărcările automate. Cu Sistem și în aplicație, notificările apar în OpenTubeX cât timp îl folosești, iar altfel ca notificări de sistem, iar clopoțelul le păstrează. Dezactivate ascunde și opțiunile de notificare.
     Ignore System Haptics Setting: Vibrează la apăsări lungi și gesturi chiar și când feedbackul la atingere este dezactivat în setările Android.
     Content Language: Limba în care YouTube traduce titlurile și descrierile videoclipurilor, dacă au o traducere, și pe care o folosește pentru date și numere. Se aplică doar API-ului local.
+    Untranslated Languages: „Limbi pe care le citiți” păstrează traducerile YouTube ale titlurilor, descrierilor și capitolelor videoclipurilor, precum și ale descrierilor canalelor, în alte limbi. Citiți limba aplicației, limba conținutului și limbile adăugate la „Traducere”. Limba unui videoclip este preluată din sunet când YouTube o indică, altfel este detectată din text. Numele canalelor își păstrează întotdeauna textul original.
   Proxy Settings:
     IP Block Recovery Script Path: Calea fișierului script care se rulează când este detectată blocarea IP-ului. OpenTubeX așteaptă finalizarea acestuia, apoi reîncarcă videoclipul. Dacă este activată sursa de rezervă, scriptul rulează numai când și aceasta eșuează.
   Player Settings:
@@ -2689,6 +2723,7 @@ Tooltips:
     Enable Timestamp Notes: "Adaugă un buton în player și scurtătura N, care pun videoclipul pe pauză și deschid o notă cu link către momentul curent. Notele pot fi copiate ca Markdown sau, pe desktop, adăugate în Obsidian."
     Obsidian Vault: Numele seifului Obsidian pentru notele cu marcaj temporal. Când este setat, notele pot fi adăugate în Obsidian. Notele fiecărui videoclip sunt adunate într-o notă denumită după videoclip, în dosarul seifului pentru note noi.
     Double-Tap With Two Fingers to Skip Chapters: "Atingeți de două ori cu două degete partea dreaptă a videoclipului pentru a trece la capitolul următor sau partea stângă pentru a reveni la începutul capitolului curent. În primele 3 secunde ale unui capitol, partea stângă duce în schimb la capitolul anterior, astfel încât, repetând gestul, vă deplasați înapoi prin capitole."
+    Auto Select Dubs: Când sunetul original al unui videoclip este într-o limbă pe care nu o citiți, redă dublajul acestuia într-o limbă pe care o citiți, dacă există. Citiți limba aplicației, limba conținutului și limbile adăugate la „Traducere”. Puteți alege în continuare altă piesă audio în player.
   Download Settings:
     Download Folder: Videoclipurile sunt salvate în acest folder. Lăsați necompletat pentru a folosi folderul Descărcări al sistemului.
     Global Additional yt-dlp Arguments: Argumente suplimentare de linie de comandă transmise către yt-dlp pentru fiecare descărcare, de exemplu --cookies-from-browser firefox.
@@ -2738,6 +2773,7 @@ Tooltips:
     Track Removed Videos: Când un videoclip dispare din cele mai recente încărcări ale unui canal la care ești abonat, OpenTubeX îl verifică de două ori și îl afișează la Videoclipuri eliminate dacă a fost șters, făcut privat sau nelistat ori nu mai este disponibil. Poate observa doar videoclipurile pe care fluxurile le-au afișat anterior, iar pe cele mai vechi le verifică din când în când. Îl poți dezactiva pentru un canal din setările de abonament ale acestuia. Necesită istoricul metadatelor, care se activează odată cu această opțiune. Acesta păstrează titlurile și miniaturile lor, iar golirea lui elimină și videoclipurile eliminate.
     Check Older Videos: Cât de des verifică OpenTubeX o parte dintre videoclipurile care nu mai sunt printre cele mai recente încărcări ale canalelor urmărite, precum și numărul total de vizualizări al unor canale. Când numărul de vizualizări al unui canal scade, videoclipurile lui sunt verificate mai devreme, dar doar verificarea fiecărui videoclip decide dacă a fost eliminat.
   Theme Settings:
+    TV Layout: Afișează rânduri mari de videoclipuri prin care te deplasezi cu telecomanda, deschide pagini dintr-o bară laterală și redă videoclipurile pe tot ecranul. Android TV și Google TV pornesc cu această opțiune activată.
     Toggle Playback With Tab Icon: Un clic pe pictograma unei file cu un videoclip redat sau pus pe pauză îl pune pe pauză sau îl reia fără a comuta la acea filă.
     Only Show Important Notifications: Ascunde notificările din aplicație care doar confirmă o acțiune sau raportează o stare, inclusiv cele care oferă Anulare. Erorile, avertismentele, mementourile pe care le-ați configurat și notificările care cer o decizie, precum solicitările de actualizare, apar în continuare. Progresul operațiunilor din fundal, precum reîmprospătarea abonamentelor, este afișat în bara de progres globală în loc de o notificare. Notificările sistemului nu sunt afectate.
     Visible Search Suggestions: "Stabilește câte intrări din istoricul căutărilor și sugestii afișează bara de căutare înainte ca lista ei să fie derulată. Lista nu depășește niciodată marginea de jos a ferestrei."
@@ -2756,6 +2792,8 @@ Tooltips:
     Disable Hardware Acceleration: Dezactivează accelerarea hardware a GPU-ului. Poate rezolva problemele grafice, dar probabil va reduce performanța.
   SponsorBlock Settings:
     Always Show DeArrow Badge: Păstrează butonul DeArrow vizibil pe videoclipurile al căror titlu sau miniatură a fost înlocuit de DeArrow, în loc să apară doar la trecerea cursorului.
+  Twitch Account Settings:
+    Sync Follows: Canalele pe care le urmăriți pe Twitch sunt urmărite și aici, iar canalele pe care nu le mai urmăriți acolo nu mai sunt urmărite nici aici. Urmărirea sau anularea urmăririi unui canal Twitch aici face același lucru pe Twitch. Prima sincronizare doar adaugă canale.
 The playlist is at the beginning. Enable loop to continue playing: Playlistul este la început. Activați redarea în buclă pentru a continua
 External link opening has been disabled in Settings → Privacy: Deschiderea linkurilor externe a fost dezactivată în Setări → Confidențialitate
 Screenshot Clipboard Success: Captura de ecran a fost salvată în clipboard
@@ -2797,11 +2835,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: Șterge repetarea A-B
   Video Zoom In: Mărește videoclipul
   Video Zoom Out: Micșorează videoclipul
+  Rotate Video Clockwise: Rotește videoclipul în sensul acelor de ceasornic
+  Rotate Video Counterclockwise: Rotește videoclipul în sens invers acelor de ceasornic
   Tab Switcher: Comutator de file
   Undo Seek: Anulați ultimul salt
   Redo Seek: Refaceți un salt anulat
   New Incognito Tab: Creează o filă incognito nouă
   Shortcuts Label: Comenzi rapide
+  Refresh Subscriptions: Reîmprospătează fluxul de abonamente
 CommandPalette:
   Title: Paletă de comenzi
   Open: Deschide paleta de comenzi
@@ -3174,6 +3215,7 @@ Digital Wellbeing:
   Time for bed: "E timpul pentru culcare"
   Bedtime started at: "Ora de culcare a început la {time}."
   Remind Me in 10 Minutes: "Amintește-mi peste 10 minute"
+  Skip Tonight: "Omite în seara asta"
 Notification Center:
   Notifications: "Notificări"
   Notifications With Unread: "Notificări (necitite: {count})"
@@ -3297,3 +3339,16 @@ Removed Videos:
     Private: "{channel} a făcut privat un videoclip"
     Unlisted: "{channel} a făcut nelistat un videoclip"
     Unavailable: Un videoclip de la {channel} nu mai este disponibil
+Twitch Account:
+  Message Unconfirmed: "Twitch nu a confirmat mesajul, așa că este posibil să nu fi fost trimis."
+  Send a Message: Trimiteți un mesaj ca {name}
+  Send: Trimiteți
+  Follow Failed: "Urmărirea canalului {name} pe Twitch nu a reușit: {error}"
+  Unfollow Failed: "Anularea urmăririi canalului {name} pe Twitch nu a reușit: {error}"
+  Follows Synced: "Canale urmărite sincronizate de pe Twitch: {added} adăugate, {removed} eliminate"
+Emote Picker:
+  Emotes: Emoticoane
+  Search Emotes: Caută emoticoane
+  No Emotes Found: Nu s-au găsit emoticoane
+  Subscriber Emote: "{name}, pentru abonații de nivel {tier}"
+  Follower Emote: "{name}, pentru urmăritori"

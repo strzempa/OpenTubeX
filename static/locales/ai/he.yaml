@@ -348,6 +348,8 @@ User Playlists:
   Use global watched threshold Tooltip: "מסיר סרטונים ברגע שהם מגיעים לסף אחוזי הצפייה שהוגדר בהגדרות הפרטיות."
   Removal threshold: "סף הסרה"
   Removal threshold Tooltip: "סרטונים יוסרו לאחר הגעה לאחוז שנבחר וכשלא נותרו יותר מ-2 דקות. ב-0% הם יוסרו בתחילת ההפעלה. ב-100% הם יוסרו בסופה."
+  Play audio only: "השמעת שמע בלבד"
+  Play audio only Tooltip: "מנגן את הסרטונים של פלייליסט זה בתבניות שמע, מה שחוסך בנתונים. אפשר לעבור לתבניות וידאו במהלך הצפייה."
   Repair Playlists: תיקון רשימות השמעה
   Repair Description: שחזור פרטי סרטונים חסרים לאחר ייבוא רשימות השמעה. סדר רשימות ההשמעה נשאר ללא שינוי.
   Remove Unavailable Videos: "הסר סרטונים לא זמינים"
@@ -470,6 +472,7 @@ Settings:
     Sync Now: "סנכרון עכשיו"
     Synced: "הסנכרון עם YouTube הושלם"
     Sync Failed: "לא ניתן לסנכרן עם YouTube: {error}"
+    Play With Account: "הפעלה אוטומטית של סרטונים חסומים עם החשבון הזה"
   Diagnostics:
     Diagnostics: אבחון
     Description: כל עוד יומן האבחון פועל, OpenTubeX שומר הודעות יומן אחרונות בזיכרון כדי שתוכלו לצרף אותן לדיווחי באגים. הוא אף פעם לא שומר או שולח אותן מעצמו, וכיבוי היומן מוחק אותן. הדוחות אינם כוללים קובצי Cookie, אסימונים, כתובות IP ופרמטרים של כתובות URL, אך הם עשויים לכלול מזהים של סרטונים שניגנתם, לכן בדקו דוח לפני שתשתפו אותו.
@@ -542,6 +545,8 @@ Settings:
     Advanced: מתקדם
     Advanced Description: שירותי צד שרת, אגירה, כלים חיצוניים, מתווך ואבחון
     Alternative providers: ספקי סרטונים ומטא־נתונים
+    Providers: ספקים
+    System: מערכת
   Highlight Changed Settings: הדגשת הגדרות ששונו מברירת המחדל
   Reset Setting to Default: איפוס ההגדרה לברירת המחדל
   Performance Impact:
@@ -657,13 +662,16 @@ Settings:
       Enable Post Translations: הפעלת תרגום פוסטים
       Never Translate: לא לתרגם טקסט בשפה
       Choose Language: בחירת שפה
-      Description: טקסט בשפת היישום ממילא אינו מתורגם. אפשר להוסיף שפות אחרות שביכולתך לקרוא.
+      Description: טקסט בשפת היישום ממילא אינו מתורגם. אפשר להוסיף שפות אחרות שביכולתך לקרוא. גם טקסט סרטונים ללא תרגום ודיבוב אוטומטי משתמשים ברשימה הזו.
       Remove Language: תרגום חוזר של טקסט ב־{language}
     Avoid translation:
       Avoid translation: העדפת טקסט סרטון ללא תרגום
       Disabled: מושבת
       Watch Only: בממשק הסרטון בלבד
       Entire App: בכל היישום
+      Untranslated Languages: שפות ללא תרגום
+      All Languages: כל השפות
+      Readable Languages: שפות שביכולתך לקרוא
     Playlist View Type:
       Playlist View Type: סוג תצוגת רשימת ההשמעה
     Show Thumbnail Previews: הצגת תצוגה מקדימה בתמונות ממוזערות
@@ -680,6 +688,9 @@ Settings:
       Tablet: 'טאבלט'
     Video View Type:
       Full Width: רוחב מלא
+      Per-Page View Types: סוגי תצוגה לפי עמוד
+      Global Setting: שימוש בהגדרה הכללית ({viewType})
+      For Page: סוג תצוגת הסרטונים עבור {page}
     Grid Columns:
       Grid Columns: עמודות רשת
       Playlist Grid Columns: עמודות רשת של רשימות השמעה
@@ -740,6 +751,7 @@ Settings:
     Invalid Engine: יש להזין שם וכתובת URL תקינה לחיפוש מסוג HTTP או HTTPS שמכילה את %s.
     Engine Limit: אפשר להוסיף עד {count} מנועי חיפוש מותאמים אישית.
   Theme Settings:
+    TV Layout: פריסת טלוויזיה
     Toggle Playback With Tab Icon: הפעלה והשהיה באמצעות סמל הכרטיסייה
     Show New Tab Button Next to Tabs: הצגת כפתור כרטיסייה חדשה ליד הכרטיסיות
     Theme and Colors: "ערכת עיצוב וצבעים"
@@ -955,9 +967,6 @@ Settings:
     Minimum Pause Before Rewinding: "השהיה מינימלית לפני הרצה לאחור"
     Mono Audio: 'שמע מונו'
     Normalize Loudness: 'נרמול עוצמת קול'
-    Show Mono Audio Toggle: 'הצגת מתג שמע מונו'
-    Show Mirror Video Toggle: "הצגת מתג להיפוך הסרטון"
-    Show Rotate Video Menu: "הצגת תפריט סיבוב הסרטון"
     Default Media Format:
       Default Media Format: 'תצורת המדיה כברירת המחדל'
     Pause on Stream Recovery: "השהה בעת שחזור הזרם"
@@ -983,13 +992,10 @@ Settings:
       Quality Limit on Metered Networks: "איכות מרבית ברשתות עם הגבלת נתונים"
       No Limit: "ללא הגבלה"
       Tooltip: "בחבילת גלישה סלולרית וברשתות אחרות עם הגבלת נתונים, סרטונים מתחילים באיכות זו או נמוכה ממנה. עדיין אפשר לבחור איכות גבוהה יותר בנגן."
-    Show Music Mode Toggle: "הצגת מתג מצב מוזיקה"
     Enable DLNA Casting: "הפעלת שידור DLNA"
     Skip Unavailable Playlist Videos: "דילוג על סרטונים לא זמינים ברשימות השמעה"
     Lights Off: כיבוי אורות
     Mirror Video: "היפוך הסרטון"
-    Show Lights Off Toggle: הצגת מתג לכיבוי האורות
-    Show Volume Boost Toggle: "הצגת מתג הגברת עוצמת קול"
     Swipe Gestures:
       Fullscreen Brightness: בהירות מרבית במסך מלא
       Left: החלקה בצד שמאל
@@ -1072,11 +1078,9 @@ Settings:
     Autoplay Next Short: הפעלה אוטומטית של סרטון ה־Shorts הבא
     Remember Volume: זכירת עוצמת הקול
     Skip Silence: דילוג על קטעים שקטים
-    Show Skip Silence Toggle: הצגת מתג לדילוג על קטעים שקטים
     Enable Skip Silence by Default: הפעלת דילוג על קטעים שקטים כברירת מחדל
     Enable Video Zoom: הפעלת הגדלת וידאו
     Enable Seek History: הפעלת היסטוריית קפיצות
-    Show Seek Bar Filmstrip: "הצגת רצועת פריימים בסרגל ההתקדמות"
     Voice-over Translation:
       Title: תרגום קולי
       Attribution: (מופעל על ידי Yandex)
@@ -1130,6 +1134,8 @@ Settings:
       Shorts: Shorts
       Screenshots: צילומי מסך
       Timestamp Notes: הערות עם חותמת זמן
+      Volume: עוצמת קול
+      Seeking: דילוג
     Enable FCast: "הפעלת FCast"
     Ask Before Preloading Large Playlists: "לשאול לפני טעינה מראש של פלייליסטים גדולים"
     Timestamp Notes:
@@ -1161,6 +1167,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: טלוויזיות חכמות ונגני מדיה ברשת שלך
       Cast To: שידור אל
+      Hide Video Description: הופך את הסרטון לשחור בזמן שהוא ממשיך להתנגן
+    Auto Select Dubs: השמעה מדובבת של סרטונים בשפות שאין ביכולתך לקרוא
   Channel Settings:
     Channel Settings: הגדרות ערוץ
     Channel Settings Description: שמירת ההגדרות שנבחרו בזמן צפייה לכל ערוץ בנפרד, כדי שיוחלו שוב בצפייה הבאה באחד מסרטוניו.
@@ -1385,7 +1393,7 @@ Settings:
     Tab Image Cache Effect: תמונות הכרטיסיות עשויות להיעלם לזמן קצר וייווצרו מחדש במהלך השימוש בהן.
     Playback Caches: מטמוני הפעלה
     Playback Caches Description: שומר כתובות URL של זרמי yt-dlp בין הפעלות היישום, וגם קובצי נגן של YouTube. מטמון הכתובות חל רק על זרמים שהתקבלו באמצעות yt-dlp.
-    Playback URL Cache Entry Size: מגבלת מטמון כתובות זרמי yt-dlp
+    Playback URL Cache Entry Size: גודל מטמון כתובות זרמי yt-dlp לכל סרטון
     Playback URL Cache Entry Size Tooltip: מגדיר את הגודל המרבי של כל רשומת זרם yt-dlp במטמון. הגדירו 0 MB כדי להשבית שמירה קבועה במטמון של זרמי yt-dlp.
     Clear Playback Caches: ניקוי מטמוני ההפעלה
     Clear Playback Caches Confirmation: לנקות את מטמוני yt-dlp והנגן?
@@ -1835,6 +1843,7 @@ Settings:
     Custom Color: צבע מותאם אישית
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: הצגת תג DeArrow תמיד
+    Segment Categories: קטגוריות מקטעים
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: הפעלת Return YouTube Dislike
@@ -1874,6 +1883,20 @@ Settings:
     Hint: "שינוי סדר הלשוניות בדף המינויים. לשוניות מוסתרות שומרות על מקומן לכשתציגו אותן שוב."
     Hidden: "(מוסתרת)"
   Profile Setting: "בשימוש רק על ידי {profile}. יש לבחור כדי להשתמש בערך המשותף במקום."
+  Twitch Account Settings:
+    Twitch Account Settings: חשבון Twitch
+    Unofficial App Warning: OpenTubeX אינה אפליקציה רשמית של Twitch. הכניסה לחשבון מקשרת את מה שנעשה כאן לחשבון Twitch, ו־Twitch עלולה להגביל חשבונות שמשתמשים באפליקציות לא רשמיות.
+    Sign In Explanation: "OpenTubeX נכנס לחשבון כמו אפליקציית הטלוויזיה של Twitch: האישור מתבצע באתר של Twitch, ו־OpenTubeX אף פעם לא רואה את הסיסמה שלך. הכניסה נשמרת במכשיר הזה בלבד ואינה מסונכרנת או מגובה. לאחר הכניסה אפשר לכתוב בצ׳אט, לסנכרן את הערוצים שבמעקב ולצפות בשידורים ובסרטונים באיכויות ש־Twitch מציעה רק לצופים שמחוברים לחשבון, כמו 1440p, אם המכשיר הזה יכול להפעיל אותן."
+    Sign In Instructions: יש לפתוח את דף הכניסה, להיכנס ל־Twitch ולהזין את הקוד שלהלן.
+    Sign In: כניסה
+    Sign Out: יציאה
+    Signed In As: הכניסה ל־Twitch בוצעה בתור {name}
+    Signed Out: היציאה מ־Twitch בוצעה
+    Revoke Failed: היציאה מ־Twitch בוצעה, אך Twitch לא אישרה שהכניסה הסתיימה. אפשר לנתק אותה בחיבורים שבהגדרות Twitch.
+    Signed out by Twitch: Twitch סיימה את הכניסה לחשבון. יש להיכנס שוב בהגדרות כדי להמשיך להשתמש בחשבון.
+    Sync Follows: סנכרון ערוצים במעקב עם Twitch
+    Synced: הסנכרון עם Twitch הושלם
+    Sync Failed: "לא ניתן לסנכרן עם Twitch: {error}"
 Tutorial:
   Skip: דילוג
   Next: הבא
@@ -1997,6 +2020,7 @@ Channel:
   Show refresh errors: "הצגת שגיאות רענון"
   Track removed videos: מעקב אחר סרטונים שהוסרו
 Video:
+  Live videos cannot be marked as watched: 'אי אפשר לסמן שידורים חיים וסרטונים עתידיים כנצפו עד שהם מסתיימים'
   Play in Background: "הפעלה ברקע"
   Info panel source: 'מקור: {source}'
   External DRM Protected: "סרטונים המוגנים ב-DRM אינם יכולים להתנגן ב-OpenTubeX, מכיוון שהם דורשים רכיבים קנייניים בקוד סגור."
@@ -2096,6 +2120,11 @@ Video:
   Close Live Chat Replay: סגירת השידור החוזר של הצ׳אט החי
   Live Chat Settings: הגדרות הצ׳אט החי
   Show Live Chat Timestamps: הצגת חותמות זמן
+  Chat Emotes:
+    Twitch: אימוטים של Twitch
+    BetterTTV: אימוטים של BetterTTV
+    FrankerFaceZ: אימוטים של FrankerFaceZ
+    SevenTV: אימוטים של 7TV
   Chat Filter: סינון הצ׳אט
   Top Chat: צ׳אט מוביל
   All Messages: כל ההודעות
@@ -2339,6 +2368,7 @@ Video:
       Copy as Markdown: העתקה כ־Markdown
       Copied: ההערה הועתקה כ־Markdown
       Obsidian Failed: לא ניתן לפתוח את Obsidian
+    Hide Video: הסתרת הסרטון
   Station: תחנה
   Playlist:
     Unavailable videos are hidden: סרטון אחד שאינו זמין מוסתר | {count} סרטונים לא זמינים מוסתרים | {count} סרטונים לא זמינים מוסתרים
@@ -2379,6 +2409,8 @@ Video:
     Run: "הפעלה"
     LaunchCanceledTemplate: "{externalPlayer} לא נפתח"
   Save Thumbnail: שמירת תמונה ממוזערת
+  IP block account hint: OpenTubeX יכול גם להפעיל את הסרטונים האלה עם חשבון ה־YouTube שלך. יש להיכנס לחשבון תחת הגדרות > חשבונות וסנכרון.
+  Retry With YouTube Account: ניסיון חוזר עם חשבון YouTube
 Playlist:
   Playlist Already Preloaded: "כל סרטוני הפלייליסט כבר נטענו מראש"
   Playlist Preload Progress: "טוען סרטונים מראש: {completed} מתוך {requested}"
@@ -2617,6 +2649,7 @@ Tooltips:
     Rate Videos: "מציג כפתורי אהבתי ולא אהבתי בסרטונים ובפוסטים. כדי להציג את הדירוג שלך, כל סרטון שנפתח נבדק ב-YouTube עם החשבון שלך, כך ש-YouTube יודע אילו סרטונים פתחת, גם כשהם לא נוספים להיסטוריית הצפייה שלך. דירוגים של פוסטים לא נבדקים, ולכן מוצגים רק הדירוגים שנתת כאן."
     Sync Subscriptions: "ערוצים שנרשמת אליהם למינוי ב־YouTube נוספים אל „כל הערוצים”, וערוצים שביטלת את המינוי אליהם שם מוסרים מכל הפרופילים. הרשמה למינוי או ביטול מינוי כאן ב„כל הערוצים” עושים את אותו הדבר ב־YouTube."
     Sync Playlists: "רשימות הנגינה שלך ב־YouTube, „לצפייה בהמשך” ו„סרטונים שאהבתי” מופיעים ב„רשימות הנגינה שלך”, ושינויים שנעשים בהם כאן מתבצעים גם ב־YouTube. הם לא מסונכרנים למכשירים האחרים שלך ולא נכללים כשמייצאים את כל רשימות הנגינה או מגבים את הנתונים שלך. כשמכבים את האפשרות או יוצאים מהחשבון, אפשר לשמור אותם במכשיר הזה כרשימות נגינה רגילות. בכל מקרה, הם נשארים ב־YouTube."
+    Play With Account: "כאשר YouTube מסרב להפעיל סרטון ללא כניסה לחשבון, למשל בגלל חסימת IP, בדיקת „אני לא רובוט” או הגבלת גיל, OpenTubeX מבקש אותו שוב מיד עם החשבון שלך, במקום להציע ניסיון חוזר איתו. כך YouTube יודע אילו מהסרטונים האלה הופעלו, גם כשהם לא נוספים להיסטוריית הצפייה."
   General Settings:
     Invidious Instance Credentials: 'נחוץ רק אם המופע מבקש שם משתמש וסיסמה. הם נשמרים רק במכשיר הזה ונשלחים רק למופע הזה.'
     Reply Notifications: "OpenTubeX בודק אם יש תשובות חדשות לתגובות שאתה עוקב אחריהן. הוא גם מודיע לך כשיוצר נותן לב לאחת מהתגובות שלך. תגובה נשארת במעקב עד שחולפים 30 יום בלי תשובות חדשות, לבבות חדשים או פתיחה שלה על ידיך. עד 50 תגובות נשארות במעקב, ולכן מעקב אחר תגובות נוספות מפסיק את המעקב אחר אלה שלא הייתה בהן פעילות הכי הרבה זמן. עקוב אחר כל תגובה באמצעות כפתור הפעמון שלידה."
@@ -2657,6 +2690,7 @@ Tooltips:
     Notifications: בחירה איך OpenTubeX יודיע לך על שידורים חיים, העלאות חדשות והורדות אוטומטיות. באפשרות מערכת ובתוך האפליקציה, ההתראות מופיעות בתוך OpenTubeX בזמן השימוש בו, ואחרת כהתראות מערכת, והפעמון שומר אותן. כבויות מסתיר גם את אפשרויות ההתראות.
     Ignore System Haptics Setting: רטט בלחיצה ארוכה ובמחוות גם כאשר משוב המגע כבוי בהגדרות Android.
     Content Language: השפה שאליה YouTube מתרגם כותרות ותיאורים של סרטונים, אם יש להם תרגום, ושבה הוא מציג תאריכים ומספרים. חל רק על ה-API המקומי.
+    Untranslated Languages: „שפות שביכולתך לקרוא” שומרת על התרגומים של YouTube לכותרות, לתיאורים ולפרקים של סרטונים ולתיאורים של ערוצים בשפות אחרות. השפות שביכולתך לקרוא הן שפת היישום, שפת התוכן והשפות שנוספו תחת „תרגום”. שפת הסרטון נלקחת מהשמע שלו כש־YouTube מציין אותה, ואחרת היא מזוהה מהטקסט. שמות ערוצים תמיד נשארים בטקסט המקורי.
   Proxy Settings:
     IP Block Recovery Script Path: נתיב לקובץ סקריפט שיופעל כשמזוהה חסימה של כתובת IP. OpenTubeX ממתין לסיום הסקריפט ואז טוען מחדש את הסרטון. אם החלופה מופעלת, הסקריפט יופעל רק אם גם החלופה נכשלת.
   Player Settings:
@@ -2693,6 +2727,7 @@ Tooltips:
     Enable Timestamp Notes: "מוסיף לנגן כפתור ואת קיצור הדרך N, שמשהים את הסרטון ופותחים הערה עם קישור לרגע הנוכחי. ניתן להעתיק הערות כ־Markdown או, במחשב, להוסיף אותן ל־Obsidian."
     Obsidian Vault: שם כספת Obsidian עבור הערות עם חותמת זמן. כשהוא מוגדר, ניתן להוסיף הערות ל־Obsidian. ההערות של כל סרטון נאספות בהערה הנקראת על שם הסרטון, בתיקיית ההערות החדשות של הכספת.
     Double-Tap With Two Fingers to Skip Chapters: "הקישו פעמיים בשתי אצבעות על הצד הימני של הסרטון כדי לדלג לפרק הבא, או על הצד השמאלי כדי לחזור לתחילת הפרק הנוכחי. ב-3 השניות הראשונות של פרק, הצד השמאלי מעביר במקום זאת לפרק הקודם, כך שחזרה על הפעולה מחזירה אתכם אחורה פרק אחר פרק."
+    Auto Select Dubs: כשהשמע המקורי של סרטון הוא בשפה שאין ביכולתך לקרוא, יושמע הדיבוב שלו בשפה שביכולתך לקרוא, אם יש כזה. השפות שביכולתך לקרוא הן שפת היישום, שפת התוכן והשפות שנוספו תחת „תרגום”. עדיין אפשר לבחור מסלול שמע אחר בנגן.
   Download Settings:
     Download Folder: הסרטונים נשמרים בתיקייה זו. השאירו ריק כדי להשתמש בתיקיית ההורדות של המערכת.
     Global Additional yt-dlp Arguments: ארגומנטים נוספים לשורת הפקודה שיועברו אל yt-dlp בכל הורדה, לדוגמה --cookies-from-browser firefox.
@@ -2742,6 +2777,7 @@ Tooltips:
     Track Removed Videos: כשסרטון נעלם מההעלאות האחרונות של ערוץ שנרשמת אליו, OpenTubeX בודק אותו פעמיים ומציג אותו תחת סרטונים שהוסרו אם הוא נמחק, הפך לפרטי, הפך ללא מופיע או כבר לא זמין. הוא יכול להבחין רק בסרטונים שהפידים הציגו קודם, ובודק את הישנים יותר מדי פעם. אפשר לכבות זאת לערוץ בהגדרות המינוי שלו. דורש את היסטוריית המטא-נתונים, שמופעלת יחד איתו. היא שומרת את הכותרות והתמונות הממוזערות שלהם, וניקוי שלה מנקה גם את הסרטונים שהוסרו.
     Check Older Videos: באיזו תדירות OpenTubeX בודק חלק מהסרטונים שכבר אינם נמנים עם ההעלאות האחרונות של ערוצים במעקב, ואת סך הצפיות של חלק מהערוצים. כשמספר הצפיות של ערוץ יורד, הסרטונים שלו נבדקים מוקדם יותר, אבל רק הבדיקה של כל סרטון קובעת אם הוא הוסר.
   Theme Settings:
+    TV Layout: מציגה שורות גדולות של סרטונים שבהן נעים עם השלט, פותחת עמודים מסרגל בצד ומפעילה סרטונים על כל המסך. ב־Android TV וב־Google TV האפשרות פעילה מההתחלה.
     Toggle Playback With Tab Icon: לחיצה על הסמל של כרטיסייה עם סרטון שמתנגן או מושהה משהה אותו או ממשיכה אותו בלי לעבור לכרטיסייה זו.
     Only Show Important Notifications: מסתיר התראות בתוך היישום שרק מאשרות פעולה או מדווחות על מצב, כולל כאלה שמציעות הסגה. שגיאות, אזהרות, תזכורות שהגדרת והתראות שמבקשות ממך להחליט, כמו הצעות לעדכון, ממשיכות להופיע. התקדמות פעולות ברקע, כמו רענון המינויים, מוצגת בסרגל ההתקדמות הכללי במקום כהתראה. התראות המערכת אינן מושפעות.
     Visible Search Suggestions: "קובע כמה רשומות מהיסטוריית החיפוש והצעות סרגל החיפוש מציג לפני שיש לגלול את הרשימה שלו. הרשימה לעולם אינה חורגת מתחתית החלון."
@@ -2760,6 +2796,8 @@ Tooltips:
     Disable Hardware Acceleration: משבית את האצת החומרה של המעבד הגרפי. עשוי לפתור בעיות גרפיות, אך כנראה יפגע בביצועים.
   SponsorBlock Settings:
     Always Show DeArrow Badge: משאיר את לחצן DeArrow גלוי בסרטונים שהכותרת או התמונה הממוזערת שלהם הוחלפו על ידי DeArrow, במקום רק במעבר עכבר מעליהם.
+  Twitch Account Settings:
+    Sync Follows: ערוצים שבמעקב ב־Twitch נכנסים למעקב גם כאן, וערוצים שהמעקב אחריהם מופסק שם יוצאים מהמעקב גם כאן. מעקב אחר ערוץ Twitch כאן או הפסקת המעקב אחריו עושים את אותו הדבר ב־Twitch. הסנכרון הראשון רק מוסיף ערוצים.
 The playlist is at the beginning. Enable loop to continue playing: רשימת ההשמעה בתחילתה. הפעילו לולאה כדי להמשיך לנגן
 External link opening has been disabled in Settings → Privacy: פתיחת קישורים חיצוניים הושבתה בהגדרות → פרטיות
 Screenshot Clipboard Success: צילום המסך נשמר בלוח
@@ -2801,11 +2839,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: ניקוי חזרה A-B
   Video Zoom In: התקרבות בווידאו
   Video Zoom Out: התרחקות מהווידאו
+  Rotate Video Clockwise: סיבוב הסרטון בכיוון השעון
+  Rotate Video Counterclockwise: סיבוב הסרטון נגד כיוון השעון
   Tab Switcher: בורר לשוניות
   Undo Seek: ביטול הקפיצה האחרונה
   Redo Seek: ביצוע מחדש של קפיצה שבוטלה
   New Incognito Tab: יצירת כרטיסיית גלישה בסתר חדשה
   Shortcuts Label: קיצורים
+  Refresh Subscriptions: רענון פיד המינויים
 CommandPalette:
   Title: לוח הפקודות
   Open: פתיחת לוח הפקודות
@@ -3180,6 +3221,7 @@ Digital Wellbeing:
   Time for bed: "הגיע הזמן ללכת לישון"
   Bedtime started at: "שעת השינה התחילה ב־{time}."
   Remind Me in 10 Minutes: "להזכיר בעוד 10 דקות"
+  Skip Tonight: "דלג הלילה"
 Notification Center:
   Notifications: "התראות"
   Notifications With Unread: "התראות (שלא נקראו: {count})"
@@ -3303,3 +3345,16 @@ Removed Videos:
     Private: הערוץ {channel} הפך סרטון לפרטי
     Unlisted: הערוץ {channel} הסתיר סרטון מהרשימות
     Unavailable: סרטון מהערוץ {channel} כבר לא זמין
+Twitch Account:
+  Message Unconfirmed: "Twitch לא אישרה את ההודעה, ולכן ייתכן שהיא לא נשלחה."
+  Send a Message: שליחת הודעה בתור {name}
+  Send: שליחה
+  Follow Failed: "לא ניתן לעקוב אחר {name} ב־Twitch: {error}"
+  Unfollow Failed: "לא ניתן להפסיק לעקוב אחר {name} ב־Twitch: {error}"
+  Follows Synced: "הערוצים שבמעקב סונכרנו מ־Twitch: {added} נוספו, {removed} הוסרו"
+Emote Picker:
+  Emotes: אימוטים
+  Search Emotes: חיפוש אימוטים
+  No Emotes Found: לא נמצאו אימוטים
+  Subscriber Emote: "{name}, למנויים בדרגה {tier}"
+  Follower Emote: "{name}, לעוקבים"

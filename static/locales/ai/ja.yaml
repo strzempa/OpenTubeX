@@ -345,6 +345,8 @@ User Playlists:
   Use global watched threshold Tooltip: "プライバシー設定で指定した「視聴済みとする割合」に達した時点で動画を削除します。"
   Removal threshold: "削除のしきい値"
   Removal threshold Tooltip: "選択した割合に達し、残り時間が2分以下になると削除されます。0%では再生開始時、100%では再生終了時に削除されます。"
+  Play audio only: "音声のみで再生"
+  Play audio only Tooltip: "このプレイリストの動画を音声形式で再生し、データ通信量を節約します。視聴中に動画形式へ切り替えることもできます。"
   Repair Playlists: プレイリストを修復
   Repair Description: プレイリストをインポートした後、欠けている動画情報を復元します。プレイリストの順序は変わりません。
   Remove Unavailable Videos: "利用できない動画を削除する"
@@ -465,6 +467,7 @@ Settings:
     Sync Now: "今すぐ同期"
     Synced: "YouTube と同期しました"
     Sync Failed: "YouTube と同期できませんでした: {error}"
+    Play With Account: "ブロックされた動画をこのアカウントで自動的に再生する"
   Diagnostics:
     Diagnostics: 診断
     Description: 診断ログが有効な間、OpenTubeX は最近のログメッセージをメモリに保持し、バグ報告に添付できるようにします。自動で保存や送信をすることはなく、ログを無効にすると削除されます。レポートには Cookie、トークン、IP アドレス、URL パラメーターは含まれませんが、再生した動画の ID が含まれる場合があるため、共有する前にレポートを確認してください。
@@ -537,6 +540,8 @@ Settings:
     Advanced: 詳細設定
     Advanced Description: バックエンド、バッファリング、外部ツール、プロキシ、診断
     Alternative providers: 動画とメタデータのプロバイダー
+    Providers: プロバイダー
+    System: システム
   Highlight Changed Settings: 既定値から変更した設定を強調表示
   Reset Setting to Default: この設定を既定値に戻す
   Performance Impact:
@@ -652,13 +657,16 @@ Settings:
       Enable Post Translations: 投稿の翻訳を有効化
       Never Translate: 次の言語のテキストは翻訳しない
       Choose Language: 言語を選択
-      Description: アプリの表示言語のテキストはすでに除外されています。ほかに読める言語を追加してください。
+      Description: アプリの表示言語のテキストはすでに除外されています。ほかに読める言語を追加してください。動画の原文表示と自動吹き替えにもこのリストが使われます。
       Remove Language: '{language}のテキストを再び翻訳する'
     Avoid translation:
       Avoid translation: 動画の原文を優先
       Disabled: 無効
       Watch Only: 動画画面のみ
       Entire App: アプリ全体
+      Untranslated Languages: 原文を表示する言語
+      All Languages: すべての言語
+      Readable Languages: 読める言語
     Playlist View Type:
       Playlist View Type: プレイリストの表示形式
     Show Thumbnail Previews: サムネイルのプレビューを表示
@@ -675,6 +683,9 @@ Settings:
       Tablet: 'タブレット'
     Video View Type:
       Full Width: 全幅
+      Per-Page View Types: ページごとの表示方法
+      Global Setting: 全体の設定を使用 ({viewType})
+      For Page: "{page}の動画一覧の表示方法"
     Grid Columns:
       Grid Columns: グリッドの列数
       Playlist Grid Columns: 再生リストのグリッドの列数
@@ -735,6 +746,7 @@ Settings:
     Invalid Engine: 名前と、%sを含む有効なHTTPまたはHTTPSの検索URLを入力してください。
     Engine Limit: カスタム検索エンジンは{count}件まで追加できます。
   Theme Settings:
+    TV Layout: テレビ向けレイアウト
     Toggle Playback With Tab Icon: タブのアイコンで再生・一時停止
     Show New Tab Button Next to Tabs: 新しいタブボタンをタブの隣に表示
     Theme and Colors: "テーマと色"
@@ -950,9 +962,6 @@ Settings:
     Minimum Pause Before Rewinding: "巻き戻しまでの最小一時停止時間"
     Mono Audio: 'モノラル音声'
     Normalize Loudness: 'ラウドネスを正規化'
-    Show Mono Audio Toggle: 'モノラル音声の切り替えを表示'
-    Show Mirror Video Toggle: "動画の左右反転の切り替えを表示"
-    Show Rotate Video Menu: "「動画を回転」メニューを表示"
     Pause on Stream Recovery: "ストリーム復旧時に一時停止"
     Buffering:
       Buffering: バッファリング
@@ -976,13 +985,10 @@ Settings:
       Quality Limit on Metered Networks: "従量制ネットワークでの画質上限"
       No Limit: "上限なし"
       Tooltip: "モバイルデータやその他の従量制ネットワークでは、動画はこの画質以下で再生を開始します。プレーヤーでより高い画質を選ぶこともできます。"
-    Show Music Mode Toggle: "音楽モードの切り替えを表示"
     Enable DLNA Casting: "DLNAキャストを有効にする"
     Skip Unavailable Playlist Videos: "再生リスト内の視聴できない動画をスキップ"
     Lights Off: 照明を消す
     Mirror Video: "動画を左右反転"
-    Show Lights Off Toggle: 照明を消す切り替えを表示
-    Show Volume Boost Toggle: "音量ブーストの切り替えを表示"
     Swipe Gestures:
       Fullscreen Brightness: 全画面表示で明るさを最大にする
       Left: 左側のスワイプ
@@ -1061,11 +1067,9 @@ Settings:
     Autoplay Next Short: 次のショート動画を自動再生
     Remember Volume: 音量を記憶
     Skip Silence: 無音部分をスキップ
-    Show Skip Silence Toggle: 無音スキップの切り替えを表示
     Enable Skip Silence by Default: 無音スキップを既定で有効化
     Enable Video Zoom: 動画のズームを有効化
     Enable Seek History: シーク履歴を有効化
-    Show Seek Bar Filmstrip: "シークバーのフィルムストリップを表示"
     Voice-over Translation:
       Title: 吹き替え翻訳
       Attribution: （Yandex提供）
@@ -1112,6 +1116,8 @@ Settings:
       Shorts: ショート
       Screenshots: スクリーンショット
       Timestamp Notes: タイムスタンプメモ
+      Volume: 音量
+      Seeking: シーク
     Enable FCast: "FCastを有効にする"
     Screenshot:
       Legacy Formats: "従来の形式"
@@ -1146,6 +1152,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: ネットワーク上のスマートテレビやメディアプレーヤー
       Cast To: キャスト先
+      Hide Video Description: 再生を続けたまま動画を黒く表示します
+    Auto Select Dubs: 読めない言語の動画を吹き替えで再生
   Channel Settings:
     Channel Settings: チャンネル設定
     Channel Settings Description: 視聴中に選んだ設定をチャンネルごとに記憶し、次回そのチャンネルの動画を見るときに再度適用します。
@@ -1370,7 +1378,7 @@ Settings:
     Tab Image Cache Effect: タブ画像が一時的に消える場合があります。各タブを使用すると再作成されます。
     Playback Caches: 再生キャッシュ
     Playback Caches Description: yt-dlpのストリームURLとYouTubeプレーヤーファイルをアプリのセッションをまたいで保存します。URLキャッシュはyt-dlpで取得したストリームにのみ適用されます。
-    Playback URL Cache Entry Size: yt-dlpストリームURLのキャッシュ上限
+    Playback URL Cache Entry Size: 動画あたりのyt-dlpストリームURLキャッシュサイズ
     Playback URL Cache Entry Size Tooltip: キャッシュするyt-dlpストリーム1件あたりの最大サイズを設定します。0 MBにすると、yt-dlpストリームの永続キャッシュを無効にします。
     Clear Playback Caches: 再生キャッシュを消去
     Clear Playback Caches Confirmation: yt-dlpとプレーヤーのキャッシュを消去しますか？
@@ -1804,6 +1812,7 @@ Settings:
     Custom Color: カスタムカラー
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: DeArrow バッジを常に表示
+    Segment Categories: セグメントのカテゴリ
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Return YouTube Dislikeを有効化
@@ -1838,6 +1847,20 @@ Settings:
     Hint: "登録チャンネル ページのタブの順序を変更します。非表示のタブは、再表示したときのために位置が保持されます。"
     Hidden: "（非表示）"
   Profile Setting: "{profile} のみで使用されます。選択すると共有の値を使用します。"
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch アカウント
+    Unofficial App Warning: OpenTubeX は Twitch の公式アプリではありません。ログインすると、ここでの操作が Twitch アカウントに関連付けられます。Twitch は非公式アプリを使用するアカウントを制限する場合があります。
+    Sign In Explanation: OpenTubeX は Twitch のテレビアプリと同じ方法でログインします。Twitch のウェブサイトで承認するため、OpenTubeX がパスワードを見ることはありません。ログイン情報はこのデバイスにのみ保存され、同期やバックアップの対象にはなりません。ログインすると、チャットへの投稿、フォロー中のチャンネルの同期、Twitch がログイン済みの視聴者にのみ提供する画質（1440p など）で、このデバイスが再生できる場合に配信や動画を視聴できます。
+    Sign In Instructions: ログインページを開いて Twitch にログインし、下のコードを入力してください。
+    Sign In: ログイン
+    Sign Out: ログアウト
+    Signed In As: "{name} として Twitch にログインしました"
+    Signed Out: Twitch からログアウトしました
+    Revoke Failed: Twitch からログアウトしましたが、Twitch はログインの終了を確認しませんでした。Twitch の設定の「接続」から接続を解除できます。
+    Signed out by Twitch: Twitch によってログインが終了されました。アカウントを引き続き使用するには、設定から再度ログインしてください。
+    Sync Follows: フォロー中のチャンネルを Twitch と同期する
+    Synced: Twitch と同期しました
+    Sync Failed: "Twitch と同期できませんでした: {error}"
 Tutorial:
   Skip: スキップ
   Next: 次へ
@@ -1952,6 +1975,7 @@ Channel:
   Show refresh errors: "更新エラーを表示"
   Track removed videos: 消えた動画を追跡
 Video:
+  Live videos cannot be marked as watched: 'ライブ配信と公開予定の動画は、終了するまで視聴済みにできません'
   Play in Background: "バックグラウンドで再生"
   Info panel source: '出典: {source}'
   External DRM Protected: "DRMで保護された動画は、独自のクローズドソースコンポーネントが必要なため、OpenTubeXでは再生できません。"
@@ -2045,6 +2069,11 @@ Video:
   Close Live Chat Replay: ライブチャットのリプレイを閉じる
   Live Chat Settings: ライブチャットの設定
   Show Live Chat Timestamps: 時刻を表示
+  Chat Emotes:
+    Twitch: Twitch のエモート
+    BetterTTV: BetterTTV のエモート
+    FrankerFaceZ: FrankerFaceZ のエモート
+    SevenTV: 7TV のエモート
   Chat Filter: チャットフィルター
   Top Chat: 上位のチャット
   All Messages: すべてのメッセージ
@@ -2286,6 +2315,7 @@ Video:
       Copy as Markdown: Markdown としてコピー
       Copied: メモを Markdown としてコピーしました
       Obsidian Failed: Obsidian を開けませんでした
+    Hide Video: 動画を非表示
   External Media:
     Open Local Network Link: "{url} を開きますか？このリンクはこのコンピューターまたはローカルネットワークを指しています。"
     Dislikes: "低評価"
@@ -2322,6 +2352,8 @@ Video:
     Run: "実行"
     LaunchCanceledTemplate: "{externalPlayer} を開きませんでした"
   Save Thumbnail: サムネイルを保存
+  IP block account hint: OpenTubeX では、これらの動画を YouTube アカウントで再生することもできます。設定 > アカウントと同期 でログインしてください。
+  Retry With YouTube Account: YouTube アカウントで再試行
 Playlist:
   Playlist Already Preloaded: "プレイリストのすべての動画は先読み済みです"
   Playlist Preload Progress: "動画を先読み中: {requested} 本中 {completed} 本"
@@ -2558,6 +2590,7 @@ Tooltips:
     Rate Videos: "動画と投稿に高評価と低評価のボタンを表示します。評価を表示するため、開いた動画はすべてアカウントを使って YouTube で照会されます。そのため、再生履歴に追加されない場合でも、どの動画を開いたかが YouTube に伝わります。投稿の評価は照会されないため、ここで付けた評価だけが表示されます。"
     Sync Subscriptions: "YouTube で登録したチャンネルは「すべてのチャンネル」に追加され、YouTube で登録解除したチャンネルはすべてのプロファイルから削除されます。ここで「すべてのチャンネル」でチャンネル登録または登録解除すると、YouTube でも同じ操作が行われます。"
     Sync Playlists: "YouTube の再生リスト、「後で見る」、「高く評価した動画」が「あなたの再生リスト」に表示され、ここで加えた変更は YouTube にも反映されます。これらは他のデバイスに同期されず、すべての再生リストのエクスポートやデータのバックアップにも含まれません。この設定をオフにするかログアウトするときに、通常の再生リストとしてこのデバイスに残すことができます。どちらの場合も YouTube からは削除されません。"
+    Play With Account: "IP ブロック、「ロボットではありません」の確認、年齢制限などの理由で YouTube がログインなしでの動画の再生を拒否した場合、OpenTubeX はアカウントでの再試行を提案する代わりに、すぐにお使いのアカウントで再度リクエストします。その際、再生履歴に追加されない場合でも、これらの動画のうちどれを再生したかが YouTube に伝わります。"
   General Settings:
     Invidious Instance Credentials: 'インスタンスがユーザー名とパスワードを求める場合にのみ必要です。この端末にのみ保存され、このインスタンスにのみ送信されます。'
     Reply Notifications: "OpenTubeX は監視中のコメントに新しい返信がないか確認します。クリエイターがあなたのコメントにハートを付けたときにもお知らせします。新しい返信やハートがなく、ご自身も開かないまま 30 日が過ぎるまで、コメントは監視されたままになります。監視できるコメントは最大 50 件です。それを超えて監視すると、動きがない期間が最も長いコメントから監視が解除されます。コメントの横にあるベルボタンで、任意のコメントを監視できます。"
@@ -2598,6 +2631,7 @@ Tooltips:
     Notifications: ライブ配信、新しいアップロード、自動ダウンロードを OpenTubeX がどのように通知するかを選択します。「システムとアプリ内」では、OpenTubeX を使用中はアプリ内に、それ以外はシステム通知として表示され、ベルに保存されます。「オフ」では通知の設定項目も非表示になります。
     Ignore System Haptics Setting: Android の設定でタッチ操作時のフィードバックがオフでも、長押しやジェスチャーで振動します。
     Content Language: YouTube が動画のタイトルと説明を翻訳する言語（翻訳がある場合）で、日付や回数の表示にも使われます。ローカル API のみに適用されます。
+    Untranslated Languages: 「読める言語」では、ほかの言語の動画のタイトル、説明、チャプターとチャンネルの説明はYouTubeの翻訳のまま表示します。読める言語とは、アプリの表示言語、コンテンツの言語、「翻訳」で追加した言語です。動画の言語は、YouTubeが示している場合は音声から判断し、それ以外の場合はテキストから検出します。チャンネル名は常に元のテキストのままです。
   Proxy Settings:
     IP Block Recovery Script Path: IPブロックを検出したときに実行するスクリプトファイルのパスです。OpenTubeXは処理の完了を待ってから動画を再読み込みします。フォールバックが有効な場合は、フォールバックにも失敗したときだけ実行します。
   Player Settings:
@@ -2634,6 +2668,7 @@ Tooltips:
     Enable Timestamp Notes: "動画を一時停止し、現在の位置へのリンクを含むメモを開くプレーヤーボタンと N ショートカットを追加します。メモは Markdown としてコピーするか、デスクトップでは Obsidian に追加できます。"
     Obsidian Vault: タイムスタンプメモに使用する Obsidian の保管庫の名前。設定すると、メモを Obsidian に追加できます。各動画のメモは、保管庫の新規ノート用フォルダー内にある、動画名を付けたノートにまとめられます。
     Double-Tap With Two Fingers to Skip Chapters: "動画の右側を2本指でダブルタップすると次のチャプターへ、左側をダブルタップすると現在のチャプターの先頭へ移動します。チャプター開始から3秒以内は、左側で代わりに前のチャプターへ移動するため、繰り返すとチャプターを順にさかのぼれます。"
+    Auto Select Dubs: 動画の元の音声が読めない言語の場合、読める言語の吹き替えがあればそれを再生します。読める言語とは、アプリの表示言語、コンテンツの言語、「翻訳」で追加した言語です。プレーヤーでは引き続きほかのオーディオ トラックを選択できます。
   Download Settings:
     Download Folder: 動画をこのフォルダーに保存します。空欄にすると、システムのダウンロードフォルダーを使用します。
     Global Additional yt-dlp Arguments: 'すべてのダウンロードでyt-dlpに渡す追加のコマンドライン引数です。例: --cookies-from-browser firefox'
@@ -2683,6 +2718,7 @@ Tooltips:
     Track Removed Videos: 登録チャンネルの最新アップロードから動画が消えると、OpenTubeXはその動画を2回確認し、削除、非公開、限定公開になった場合や利用できなくなった場合に「消えた動画」に表示します。検出できるのは、以前フィードに表示されたことのある動画だけで、古い動画もときどき確認します。チャンネルごとに、その登録設定でオフにできます。メタデータの履歴が必要で、この設定と一緒にオンになります。メタデータの履歴には動画のタイトルとサムネイルが保存され、履歴を消去すると消えた動画も消去されます。
     Check Older Videos: 追跡中のチャンネルの最新アップロードに含まれなくなった動画の一部と、一部のチャンネルの総視聴回数をOpenTubeXが確認する頻度です。チャンネルの視聴回数が減ると、そのチャンネルの動画が早めに確認されますが、動画が消えたかどうかは各動画の確認だけで判断します。
   Theme Settings:
+    TV Layout: リモコンで移動できる大きな動画の列を表示し、横のレールからページを開き、動画を全画面で再生します。Android TV と Google TV では最初からオンです。
     Toggle Playback With Tab Icon: 再生中または一時停止中の動画があるタブのアイコンをクリックすると、そのタブに切り替えずに一時停止または再開します。
     Only Show Important Notifications: 操作の確認や状態を伝えるだけのアプリ内通知を非表示にします（「元に戻す」が表示されるものも含みます）。エラー、警告、設定したリマインダー、およびアップデートの確認など判断を求める通知は引き続き表示されます。登録チャンネルの更新などのバックグラウンド処理の進捗は、通知ではなく全体の進捗バーに表示されます。システム通知には影響しません。
     Visible Search Suggestions: "検索バーがスクロールなしで表示する検索履歴と候補の数を設定します。リストがウィンドウの下端を超えることはありません。"
@@ -2699,6 +2735,8 @@ Tooltips:
     Click Scrollbar Track to Scroll: "スクロールバーのつまみ以外の部分をクリックすると、クリックした方向へ約 1 ページ分スクロールします。この設定がオンの間は、表示中のスクロールバーがその下にある項目へのクリックを受け取ります。タブバーのスクロールバーは常にこのように動作します。"
   SponsorBlock Settings:
     Always Show DeArrow Badge: DeArrow によってタイトルまたはサムネイルが置き換えられた動画で、ホバー時だけでなく常に DeArrow ボタンを表示します。
+  Twitch Account Settings:
+    Sync Follows: Twitch でフォローしているチャンネルはここでもフォローされ、Twitch でフォローを解除したチャンネルはここでもフォローが解除されます。ここで Twitch チャンネルをフォローまたはフォロー解除すると、Twitch でも同じ操作が行われます。初回の同期ではチャンネルの追加のみを行います。
 The playlist is at the beginning. Enable loop to continue playing: プレイリストの先頭です。続けて再生するにはループを有効にしてください
 External link opening has been disabled in Settings → Privacy: 「設定」→「プライバシー」で外部リンクを開く機能が無効になっています
 KeyboardShortcutPrompt:
@@ -2738,11 +2776,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: A-Bリピートを消去
   Video Zoom In: 動画を拡大
   Video Zoom Out: 動画を縮小
+  Rotate Video Clockwise: 動画を時計回りに回転
+  Rotate Video Counterclockwise: 動画を反時計回りに回転
   Tab Switcher: タブ切り替え
   Undo Seek: 最後のシークを元に戻す
   Redo Seek: 元に戻したシークをやり直す
   New Incognito Tab: 新しいシークレット タブを作成
   Shortcuts Label: ショートカット
+  Refresh Subscriptions: 登録チャンネルのフィードを更新
 CommandPalette:
   Title: コマンドパレット
   Open: コマンドパレットを開く
@@ -3116,6 +3157,7 @@ Digital Wellbeing:
   Time for bed: "そろそろ寝る時間です"
   Bedtime started at: "就寝時間は{time}に始まりました。"
   Remind Me in 10 Minutes: "10分後にリマインド"
+  Skip Tonight: "今夜はスキップ"
 Notification Center:
   Notifications: "通知"
   Notifications With Unread: "通知（未読 {count} 件）"
@@ -3239,3 +3281,16 @@ Removed Videos:
     Private: "{channel}が動画を非公開にしました"
     Unlisted: "{channel}が動画を限定公開にしました"
     Unavailable: "{channel}の動画が利用できなくなりました"
+Twitch Account:
+  Message Unconfirmed: "Twitch がメッセージを確認しなかったため、送信されていない可能性があります。"
+  Send a Message: "{name} としてメッセージを送信"
+  Send: 送信
+  Follow Failed: "Twitch で {name} をフォローできませんでした: {error}"
+  Unfollow Failed: "Twitch で {name} のフォローを解除できませんでした: {error}"
+  Follows Synced: "Twitch からフォロー中のチャンネルを同期しました: {added} 件追加、{removed} 件削除"
+Emote Picker:
+  Emotes: エモート
+  Search Emotes: エモートを検索
+  No Emotes Found: エモートが見つかりません
+  Subscriber Emote: "{name}（ティア{tier}のサブスクライバー向け）"
+  Follower Emote: "{name}（フォロワー向け）"

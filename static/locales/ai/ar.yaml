@@ -348,6 +348,8 @@ User Playlists:
   Use global watched threshold Tooltip: "تتم إزالة مقاطع الفيديو بمجرد وصولها إلى عتبة النسبة المئوية المشاهدة المحددة في إعدادات الخصوصية."
   Removal threshold: "عتبة الإزالة"
   Removal threshold Tooltip: "تتم إزالة مقاطع الفيديو بعد الوصول إلى النسبة المئوية المحددة وعدم تبقّي أكثر من 2 دقيقة. عند 0%، تتم إزالتها عند بدء التشغيل. عند 100%، تتم إزالتها عند انتهاء التشغيل."
+  Play audio only: "تشغيل الصوت فقط"
+  Play audio only Tooltip: "يشغّل مقاطع فيديو قائمة التشغيل هذه بصيغ صوتية، مما يوفّر البيانات. يمكنك التبديل إلى صيغ الفيديو أثناء المشاهدة."
   Repair Playlists: إصلاح قوائم التشغيل
   Repair Description: استعد تفاصيل الفيديو المفقودة بعد استيراد قوائم التشغيل. يبقى ترتيب قوائم التشغيل دون تغيير.
   Remove Unavailable Videos: "إزالة مقاطع الفيديو غير المتاحة"
@@ -470,6 +472,7 @@ Settings:
     Sync Now: "المزامنة الآن"
     Synced: "تمت المزامنة مع YouTube"
     Sync Failed: "تعذّرت المزامنة مع YouTube: {error}"
+    Play With Account: "تشغيل الفيديوهات المحظورة تلقائيًا باستخدام هذا الحساب"
   Diagnostics:
     Diagnostics: التشخيص
     Description: أثناء تفعيل سجل التشخيص، يحتفظ OpenTubeX برسائل السجل الحديثة في الذاكرة حتى تتمكن من إرفاقها بتقارير الأخطاء. لا يحفظها أو يرسلها من تلقاء نفسه أبدًا، ويؤدي إيقاف السجل إلى حذفها. لا تتضمن التقارير ملفات تعريف الارتباط أو الرموز المميزة أو عناوين IP أو معلمات عناوين URL، لكنها قد تتضمن معرّفات الفيديوهات التي شغّلتها، لذا راجع التقرير قبل مشاركته.
@@ -542,6 +545,8 @@ Settings:
     Advanced: متقدم
     Advanced Description: الواجهات الخلفية والتخزين المؤقت والأدوات الخارجية والوكيل والتشخيص
     Alternative providers: موفري الفيديو والبيانات الوصفية
+    Providers: المزوّدون
+    System: النظام
   Highlight Changed Settings: تم تغيير إعدادات التمييز عن الإعدادات الافتراضية
   Reset Setting to Default: قم بإعادة ضبط هذا الإعداد إلى وضعه الافتراضي
   Performance Impact:
@@ -657,13 +662,16 @@ Settings:
       Enable Post Translations: تمكين ترجمات المنشورات
       Never Translate: لا تترجم النصوص مطلقًا
       Choose Language: اختر لغة
-      Description: النصوص بلغة التطبيق مستبعدة بالفعل. أضف أي لغات أخرى يمكنك قراءتها.
+      Description: النصوص بلغة التطبيق مستبعدة بالفعل. أضف أي لغات أخرى يمكنك قراءتها. يستخدم نص الفيديو غير المترجم والدبلجة التلقائية هذه القائمة أيضًا.
       Remove Language: السماح بترجمة النصوص باللغة {language} مرة أخرى
     Avoid translation:
       Avoid translation: تفضل نص الفيديو غير المترجم
       Disabled: معطّل
       Watch Only: واجهة مستخدم الفيديو فقط
       Entire App: التطبيق بأكمله
+      Untranslated Languages: اللغات غير المترجمة
+      All Languages: جميع اللغات
+      Readable Languages: اللغات التي تقرؤها
     Playlist View Type:
       Playlist View Type: نوع عرض قائمة التشغيل
     Show Thumbnail Previews: عرض معاينات الصور المصغرة
@@ -680,6 +688,9 @@ Settings:
       Tablet: 'جهاز لوحي'
     Video View Type:
       Full Width: عرض كامل
+      Per-Page View Types: أشكال العرض لكل صفحة
+      Global Setting: استخدام الإعداد العام ({viewType})
+      For Page: شكل عرض الفيديو في {page}
     Grid Columns:
       Grid Columns: أعمدة الشبكة
       Playlist Grid Columns: أعمدة شبكة قوائم التشغيل
@@ -740,6 +751,7 @@ Settings:
     Invalid Engine: أدخل اسمًا وعنوان URL صالحًا للبحث HTTP أو HTTPS يحتوي على %s.
     Engine Limit: يمكنك إضافة ما يصل إلى {count} محرك بحث مخصص.
   Theme Settings:
+    TV Layout: تخطيط التلفاز
     Toggle Playback With Tab Icon: التشغيل والإيقاف المؤقت بأيقونة علامة التبويب
     Show New Tab Button Next to Tabs: إظهار زر علامة التبويب الجديدة بجوار علامات التبويب
     Theme and Colors: "السِمة والألوان"
@@ -955,9 +967,6 @@ Settings:
     Minimum Pause Before Rewinding: "الحد الأدنى للإيقاف قبل الترجيع"
     Mono Audio: 'صوت أحادي'
     Normalize Loudness: 'توحيد مستوى الصوت'
-    Show Mono Audio Toggle: 'إظهار مفتاح الصوت الأحادي'
-    Show Mirror Video Toggle: "إظهار مفتاح عكس الفيديو"
-    Show Rotate Video Menu: "إظهار قائمة تدوير الفيديو"
     Default Media Format:
       Default Media Format: 'تنسيق الوسائط الافتراضي'
     Pause on Stream Recovery: "الإيقاف المؤقت عند استعادة البث"
@@ -983,13 +992,10 @@ Settings:
       Quality Limit on Metered Networks: "حد الجودة على الشبكات المحدودة"
       No Limit: "بلا حد"
       Tooltip: "على بيانات الجوال والشبكات المحدودة الأخرى، تبدأ الفيديوهات بهذه الجودة أو أقل. يمكنك مع ذلك اختيار جودة أعلى في المشغل."
-    Show Music Mode Toggle: "إظهار مفتاح وضع الموسيقى"
     Enable DLNA Casting: "تفعيل البث عبر DLNA"
     Skip Unavailable Playlist Videos: "تخطي الفيديوهات غير المتاحة في قوائم التشغيل"
     Lights Off: إطفاء الأنوار
     Mirror Video: "عكس الفيديو"
-    Show Lights Off Toggle: إظهار مفتاح إطفاء الأنوار
-    Show Volume Boost Toggle: "إظهار مفتاح تعزيز الصوت"
     Swipe Gestures:
       Fullscreen Brightness: أقصى سطوع في وضع ملء الشاشة
       Left: السحب على الجانب الأيسر
@@ -1072,11 +1078,9 @@ Settings:
     Autoplay Next Short: التشغيل التلقائي للفيديو القصير التالي
     Remember Volume: تذكر مستوى الصوت
     Skip Silence: تخطي الصمت
-    Show Skip Silence Toggle: إظهار تخطي تبديل الصمت
     Enable Skip Silence by Default: تمكين تخطي الصمت بشكل افتراضي
     Enable Video Zoom: تمكين تكبير الفيديو
     Enable Seek History: تمكين سجل التنقل
-    Show Seek Bar Filmstrip: "إظهار شريط إطارات شريط التقدم"
     Voice-over Translation:
       Title: الترجمة الصوتية
       Attribution: (مدعوم من ياندكس)
@@ -1123,6 +1127,8 @@ Settings:
       Shorts: Shorts
       Screenshots: لقطات الشاشة
       Timestamp Notes: ملاحظات الطوابع الزمنية
+      Volume: مستوى الصوت
+      Seeking: التقديم والإرجاع
     Enable FCast: "تفعيل FCast"
     Screenshot:
       Legacy Formats: "صيغ قديمة"
@@ -1157,6 +1163,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: أجهزة التلفاز الذكية ومشغلات الوسائط على شبكتك
       Cast To: البث إلى
+      Hide Video Description: يجعل الفيديو أسود مع استمرار تشغيله
+    Auto Select Dubs: دبلجة الفيديوهات الناطقة بلغات لا تقرؤها
   Channel Settings:
     Channel Settings: إعدادات القناة
     Channel Settings Description: تذكر الإعدادات التي تختارها أثناء المشاهدة لكل قناة على حدة، بحيث يتم تطبيقها مرة أخرى في المرة التالية التي تشاهد فيها أحد مقاطع الفيديو الخاصة بها.
@@ -1381,7 +1389,7 @@ Settings:
     Tab Image Cache Effect: قد تختفي صور علامات التبويب لفترة وجيزة وسيتم إعادة إنشائها عند استخدام علامات التبويب الخاصة بها.
     Playback Caches: ذاكرات التخزين المؤقت للتشغيل
     Playback Caches Description: يخزن عناوين URL لدفق yt-dlp بين جلسات التطبيق، بالإضافة إلى ملفات مشغل YouTube. تنطبق ذاكرة التخزين المؤقت لعنوان URL فقط على التدفقات التي تم جلبها باستخدام yt-dlp.
-    Playback URL Cache Entry Size: الحد الأقصى لذاكرة التخزين المؤقت لعنوان URL لدفق yt-dlp
+    Playback URL Cache Entry Size: حجم ذاكرة التخزين المؤقت لعناوين URL لدفق yt-dlp لكل فيديو
     Playback URL Cache Entry Size Tooltip: يضبط الحد الأقصى لحجم كل إدخال دفق yt-dlp مخبأ. اضبطه على 0 ميغابايت لتعطيل التخزين المؤقت المستمر لتدفقات yt-dlp.
     Clear Playback Caches: مسح ذاكرة التخزين المؤقت للتشغيل
     Clear Playback Caches Confirmation: هل تريد مسح yt-dlp وذاكرة التخزين المؤقت للمشغل؟
@@ -1831,6 +1839,7 @@ Settings:
     Custom Color: لون مخصص
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: إظهار شارة DeArrow دائمًا
+    Segment Categories: فئات المقاطع
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: إرجاع عدم الإعجاب على YouTube
     Enable Return YouTube Dislike: تمكين إرجاع عدم الإعجاب على YouTube
@@ -1870,6 +1879,20 @@ Settings:
     Hint: "غيّر ترتيب التبويبات في صفحة الاشتراكات. تحتفظ التبويبات المخفية بمكانها لحين إظهارها مجددًا."
     Hidden: "(مخفي)"
   Profile Setting: "يستخدمها {profile} فقط. اختر لاستخدام القيمة المشتركة بدلًا منها."
+  Twitch Account Settings:
+    Twitch Account Settings: حساب Twitch
+    Unofficial App Warning: OpenTubeX ليس تطبيقًا رسميًا من Twitch. يؤدي تسجيل الدخول إلى ربط ما تفعله هنا بحسابك على Twitch، وقد تقيّد Twitch الحسابات التي تستخدم تطبيقات غير رسمية.
+    Sign In Explanation: "يسجّل OpenTubeX الدخول كما يفعل تطبيق Twitch للتلفاز: توافق على ذلك في موقع Twitch، ولا يرى OpenTubeX كلمة مرورك أبدًا. يبقى تسجيل الدخول على هذا الجهاز ولا تتم مزامنته أو نسخه احتياطيًا. بعد تسجيل الدخول، يمكنك الدردشة ومزامنة القنوات التي تتابعها ومشاهدة البثوث والفيديوهات بالجودات التي لا تتيحها Twitch إلا للمشاهدين المسجّلين دخولهم، مثل 1440p، حيثما يستطيع هذا الجهاز تشغيلها."
+    Sign In Instructions: افتح صفحة تسجيل الدخول، وسجّل الدخول إلى Twitch، ثم أدخل الرمز أدناه.
+    Sign In: تسجيل الدخول
+    Sign Out: تسجيل الخروج
+    Signed In As: تم تسجيل الدخول إلى Twitch باسم {name}
+    Signed Out: تم تسجيل الخروج من Twitch
+    Revoke Failed: تم تسجيل الخروج من Twitch، لكن Twitch لم تؤكد إنهاء تسجيل الدخول. يمكنك فصله من قسم «الاتصالات» في إعدادات Twitch.
+    Signed out by Twitch: أنهت Twitch تسجيل الدخول. سجّل الدخول مجددًا من الإعدادات لمواصلة استخدام حسابك.
+    Sync Follows: مزامنة القنوات المتابَعة مع Twitch
+    Synced: تمت المزامنة مع Twitch
+    Sync Failed: "تعذّرت المزامنة مع Twitch: {error}"
 Tutorial:
   Skip: تخطي
   Next: التالي
@@ -1993,6 +2016,7 @@ Channel:
   Show refresh errors: "إظهار أخطاء التحديث"
   Track removed videos: تتبّع الفيديوهات المُزالة
 Video:
+  Live videos cannot be marked as watched: 'لا يمكن وضع علامة مشاهدة على البث المباشر والفيديوهات القادمة إلا بعد انتهائها'
   Play in Background: "تشغيل في الخلفية"
   Info panel source: 'المصدر: {source}'
   External DRM Protected: "لا يمكن تشغيل مقاطع الفيديو المحمية بنظام إدارة الحقوق الرقمية في OpenTubeX، لأنها تتطلب مكونات خاصة ومغلقة المصدر."
@@ -2092,6 +2116,11 @@ Video:
   Close Live Chat Replay: إغلاق إعادة تشغيل الدردشة المباشرة
   Live Chat Settings: إعدادات الدردشة المباشرة
   Show Live Chat Timestamps: إظهار الطوابع الزمنية
+  Chat Emotes:
+    Twitch: رموز Twitch التعبيرية
+    BetterTTV: رموز BetterTTV التعبيرية
+    FrankerFaceZ: رموز FrankerFaceZ التعبيرية
+    SevenTV: رموز 7TV التعبيرية
   Chat Filter: مرشح الدردشة
   Top Chat: أعلى الدردشة
   All Messages: جميع الرسائل
@@ -2333,6 +2362,7 @@ Video:
       Copy as Markdown: نسخ بصيغة Markdown
       Copied: نُسخت الملاحظة بصيغة Markdown
       Obsidian Failed: تعذّر فتح Obsidian
+    Hide Video: إخفاء الفيديو
   Station: محطة
   Playlist:
     Unavailable videos are hidden: تم إخفاء {count} من مقاطع الفيديو غير المتاحة | تم إخفاء فيديو واحد غير متاح | تم إخفاء {count} من مقاطع الفيديو غير المتاحة | تم إخفاء {count} من مقاطع الفيديو غير المتاحة | تم إخفاء {count} من مقاطع الفيديو غير المتاحة | تم إخفاء {count} من مقاطع الفيديو غير المتاحة
@@ -2373,6 +2403,8 @@ Video:
     Run: "تشغيل"
     LaunchCanceledTemplate: "لم يُفتح {externalPlayer}"
   Save Thumbnail: حفظ الصورة المصغرة
+  IP block account hint: يمكن لـ OpenTubeX أيضًا تشغيل هذه الفيديوهات باستخدام حسابك على YouTube. سجّل الدخول من الإعدادات > الحسابات والمزامنة.
+  Retry With YouTube Account: أعد المحاولة باستخدام حساب YouTube
 Playlist:
   Playlist Already Preloaded: "تم تحميل جميع فيديوهات قائمة التشغيل مسبقًا بالفعل"
   Playlist Preload Progress: "جارٍ تحميل الفيديوهات مسبقًا: {completed} من {requested}"
@@ -2611,6 +2643,7 @@ Tooltips:
     Add to YouTube Watch History: "تُضاف مقاطع الفيديو التي تشغّلها إلى سجلّ المشاهدات في YouTube، فتتعلّم منها اقتراحات YouTube. لا يُضاف أي شيء ما دام السجلّ متوقفًا مؤقتًا على YouTube."
     YouTube Watch History: "يحدّد ما إذا كان YouTube يحفظ الفيديوهات التي تشاهدها بهذه القناة، على جميع الأجهزة. يؤدي إيقاف هذا الخيار إلى إيقاف سجلّ المشاهدات على YouTube مؤقتًا."
     Rate Videos: "يعرض زرَّي الإعجاب وعدم الإعجاب في الفيديوهات والمنشورات. لعرض تقييمك، يُبحث عن كل فيديو تفتحه على YouTube باستخدام حسابك، فيعرف YouTube الفيديوهات التي تفتحها حتى إن لم تُضَف إلى سجل المشاهدة. لا يُبحث عن تقييمات المنشورات، لذا تظهر فقط التقييمات التي تضعها هنا."
+    Play With Account: "عندما يرفض YouTube تشغيل فيديو دون تسجيل الدخول، على سبيل المثال بسبب حظر عنوان IP أو التحقق من أنك «لست روبوتًا» أو قيود العمر، يطلبه OpenTubeX مرة أخرى فورًا باستخدام حسابك، بدلًا من أن يعرض إعادة المحاولة به. وبذلك يعرف YouTube أيّ هذه الفيديوهات تشغّلها، حتى عندما لا تُضاف إلى سجل المشاهدة."
   General Settings:
     Invidious Instance Credentials: 'مطلوبة فقط إذا طلب المثيل اسم مستخدم وكلمة مرور. تُحفظ على هذا الجهاز فقط ولا تُرسل إلا إلى هذا المثيل.'
     Reply Notifications: "يتحقق OpenTubeX من وجود ردود جديدة على التعليقات التي تتابعها. ويُعلمك أيضًا عندما يمنح صانع المحتوى أحد تعليقاتك قلبًا. يظل التعليق قيد المتابعة إلى أن تمر 30 يومًا دون ردود جديدة أو قلوب أو فتحك له. يمكن متابعة ما يصل إلى 50 تعليقًا في الوقت نفسه، لذا فإن متابعة المزيد توقف متابعة التعليقات التي مضى على خمولها أطول وقت. تابع أي تعليق باستخدام زر الجرس بجانبه."
@@ -2656,6 +2689,7 @@ Tooltips:
     Notifications: "اختر كيف يُعلمك OpenTubeX بالبث المباشر والفيديوهات الجديدة والتنزيلات التلقائية. مع خيار النظام وداخل التطبيق، تظهر الإشعارات داخل OpenTubeX أثناء استخدامه وكإشعارات نظام في غير ذلك، ويحتفظ بها الجرس. يُخفي خيار الإيقاف أيضًا خيارات الإشعارات."
     Ignore System Haptics Setting: الاهتزاز عند الضغط المطوّل والإيماءات حتى عند إيقاف ملاحظات اللمس في إعدادات Android.
     Content Language: اللغة التي يترجم YouTube إليها عناوين الفيديوهات وأوصافها، إن توفرت ترجمة، ويستخدمها للتواريخ والأعداد. تنطبق على واجهة API المحلية فقط.
+    Untranslated Languages: يُبقي خيار «اللغات التي تقرؤها» على ترجمات YouTube لعناوين الفيديوهات وأوصافها وفصولها، ولأوصاف القنوات، في اللغات الأخرى. تُعدّ لغة التطبيق ولغة المحتوى واللغات المضافة ضمن «الترجمة» لغاتٍ تقرؤها. تُؤخذ لغة الفيديو من صوته عندما يحددها YouTube، وإلا فتُكتشف من النص. تحتفظ أسماء القنوات دائمًا بنصها الأصلي.
   Proxy Settings:
     IP Block Recovery Script Path: مسار ملف البرنامج النصي الذي سيتم تشغيله عند اكتشاف حظر IP. ينتظر OpenTubeX انتهاء الفيديو، ثم يعيد تحميله. إذا تم تمكين الإجراء الاحتياطي، فسيتم تشغيله فقط عند فشل الإجراء الاحتياطي أيضًا.
   Player Settings:
@@ -2694,6 +2728,7 @@ Tooltips:
     Enable Timestamp Notes: "يضيف زرًا إلى المشغل واختصار N لإيقاف الفيديو مؤقتًا وفتح ملاحظة ترتبط باللحظة الحالية. يمكن نسخ الملاحظات بتنسيق Markdown أو إضافتها إلى Obsidian على سطح المكتب."
     Obsidian Vault: اسم خزنة Obsidian لملاحظات الطوابع الزمنية. عند تعيينه، يمكن إضافة الملاحظات إلى Obsidian. تُجمع ملاحظات كل فيديو في ملاحظة تحمل اسم الفيديو، داخل مجلد الملاحظات الجديدة في الخزنة.
     Double-Tap With Two Fingers to Skip Chapters: "انقر مرتين بإصبعين على الجانب الأيمن من الفيديو للانتقال إلى الفصل التالي، أو على الجانب الأيسر للعودة إلى بداية الفصل الحالي. خلال أول 3 ثوانٍ من الفصل، ينتقل الجانب الأيسر بدلاً من ذلك إلى الفصل السابق، لذا فإن تكرار ذلك يعيدك عبر الفصول واحدًا تلو الآخر."
+    Auto Select Dubs: عندما يكون الصوت الأصلي للفيديو بلغة لا تقرؤها، تُشغَّل دبلجته بلغة تقرؤها إن وُجدت. تُعدّ لغة التطبيق ولغة المحتوى واللغات المضافة ضمن «الترجمة» لغاتٍ تقرؤها. لا يزال بإمكانك اختيار مسار صوتي آخر في المشغّل.
   Download Settings:
     Download Folder: يتم حفظ مقاطع الفيديو في هذا المجلد. اتركه فارغًا لاستخدام مجلد التنزيلات الخاص بنظامك.
     Global Additional yt-dlp Arguments: يتم تمرير وسيطات سطر الأوامر الإضافية إلى yt-dlp لكل عملية تنزيل، على سبيل المثال --cookies-from-browser Firefox.
@@ -2743,6 +2778,7 @@ Tooltips:
     Track Removed Videos: عندما يختفي فيديو من أحدث التحميلات لقناة مشترك فيها، يتحقق منه OpenTubeX مرتين ويدرجه ضمن الفيديوهات المُزالة إذا كان قد حُذف أو جُعل خاصًا أو أُلغي إدراجه أو لم يعد متاحًا. لا يمكنه ملاحظة إلا الفيديوهات التي ظهرت سابقًا في الخلاصات، ويتحقق من الأقدم منها من حين لآخر. يمكنك إيقافه لقناة ما من إعدادات اشتراكها. يتطلب سجل البيانات الوصفية، الذي يُفعَّل معه. يحتفظ السجل بعناوينها وصورها المصغرة، ومسحه يمسح الفيديوهات المُزالة أيضًا.
     Check Older Videos: عدد مرات تحقق OpenTubeX من بعض الفيديوهات التي لم تعد ضمن أحدث تحميلات القنوات المتتبَّعة، ومن إجمالي عدد مشاهدات بعض القنوات. عندما ينخفض عدد مشاهدات قناة، يُتحقق من فيديوهاتها في وقت أقرب، لكن التحقق من كل فيديو وحده هو ما يحدد ما إذا كان قد أُزيل.
   Theme Settings:
+    TV Layout: يعرض صفوفًا كبيرة من الفيديوهات تتنقل بينها باستخدام جهاز التحكم عن بُعد، ويفتح الصفحات من شريط جانبي، ويشغّل الفيديوهات على كامل الشاشة. يبدأ Android TV وGoogle TV مع تفعيله.
     Toggle Playback With Tab Icon: يؤدي النقر على أيقونة علامة تبويب تحتوي على فيديو قيد التشغيل أو متوقف مؤقتًا إلى إيقافه مؤقتًا أو استئنافه دون الانتقال إلى علامة التبويب تلك.
     Only Show Important Notifications: يخفي الإشعارات داخل التطبيق التي تقتصر على تأكيد إجراء أو الإبلاغ عن حالة، بما فيها تلك التي توفر التراجع. تظل الأخطاء والتحذيرات والتذكيرات التي أعددتها والإشعارات التي تطلب منك اتخاذ قرار، مثل مطالبات التحديث، ظاهرة. يظهر تقدم العمليات في الخلفية، مثل تحديث الاشتراكات، في شريط التقدم العام بدلًا من إشعار. لا تتأثر إشعارات النظام.
     Visible Search Suggestions: "يحدد عدد إدخالات سجل البحث والاقتراحات التي يعرضها شريط البحث قبل أن تحتاج قائمته إلى التمرير. لا تمتد القائمة أبدًا إلى ما بعد أسفل النافذة."
@@ -2761,6 +2797,8 @@ Tooltips:
     Disable Hardware Acceleration: يعطّل تسريع الأجهزة بواسطة وحدة معالجة الرسومات. قد يحل مشاكل الرسومات، لكنه سيؤدي على الأرجح إلى انخفاض الأداء.
   SponsorBlock Settings:
     Always Show DeArrow Badge: إبقاء زر DeArrow ظاهرًا على مقاطع الفيديو التي استبدل DeArrow عنوانها أو صورتها المصغرة، بدلًا من إظهاره عند التمرير فوقها فقط.
+  Twitch Account Settings:
+    Sync Follows: القنوات التي تتابعها على Twitch تُتابَع هنا أيضًا، والقنوات التي تلغي متابعتها هناك تُلغى متابعتها هنا. ومتابعة قناة Twitch أو إلغاء متابعتها هنا يُطبَّق كذلك على Twitch. المزامنة الأولى تضيف القنوات فقط.
 The playlist is at the beginning. Enable loop to continue playing: قائمة التشغيل في البداية. تمكين الحلقة لمواصلة اللعب
 External link opening has been disabled in Settings → Privacy: تم تعطيل فتح الرابط الخارجي في الإعدادات → الخصوصية
 KeyboardShortcutPrompt:
@@ -2800,11 +2838,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: مسح تكرار A-B
   Video Zoom In: تكبير الفيديو
   Video Zoom Out: تصغير الفيديو
+  Rotate Video Clockwise: تدوير الفيديو باتجاه عقارب الساعة
+  Rotate Video Counterclockwise: تدوير الفيديو عكس اتجاه عقارب الساعة
   Tab Switcher: مبدل علامات التبويب
   Undo Seek: التراجع عن آخر انتقال
   Redo Seek: إعادة الانتقال الذي تم التراجع عنه
   New Incognito Tab: أنشئ علامة تبويب جديدة للتصفح المتخفي
   Shortcuts Label: الاختصارات
+  Refresh Subscriptions: تحديث موجز الاشتراكات
 CommandPalette:
   Title: لوحة الأوامر
   Open: افتح لوحة الأوامر
@@ -3179,6 +3220,7 @@ Digital Wellbeing:
   Time for bed: "حان وقت النوم"
   Bedtime started at: "بدأ وقت نومك في {time}."
   Remind Me in 10 Minutes: "ذكّرني بعد 10 دقائق"
+  Skip Tonight: "تخطَّ الليلة"
 Notification Center:
   Notifications: "الإشعارات"
   Notifications With Unread: "الإشعارات (غير المقروءة: {count})"
@@ -3302,3 +3344,16 @@ Removed Videos:
     Private: جعلت {channel} فيديو خاصًا
     Unlisted: ألغت {channel} إدراج فيديو
     Unavailable: لم يعد فيديو من {channel} متاحًا
+Twitch Account:
+  Message Unconfirmed: "لم يؤكد Twitch الرسالة، لذا ربما لم تُرسل."
+  Send a Message: إرسال رسالة باسم {name}
+  Send: إرسال
+  Follow Failed: "تعذّرت متابعة {name} على Twitch: {error}"
+  Unfollow Failed: "تعذّر إلغاء متابعة {name} على Twitch: {error}"
+  Follows Synced: "تمت مزامنة القنوات المتابَعة من Twitch: أُضيف {added} وأُزيل {removed}"
+Emote Picker:
+  Emotes: الرموز التعبيرية
+  Search Emotes: البحث في الرموز التعبيرية
+  No Emotes Found: لم يُعثر على رموز تعبيرية
+  Subscriber Emote: "{name}، لمشتركي المستوى {tier}"
+  Follower Emote: "{name}، للمتابعين"

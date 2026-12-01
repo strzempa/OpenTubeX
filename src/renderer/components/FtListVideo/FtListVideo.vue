@@ -635,7 +635,6 @@ import {
   formatViewCount,
   getCachedOembedInfo,
   getOembedInfo,
-  getOembedTitle,
   getRelativeTimeFromDate,
   getShortThumbnailUrl,
   getVideoThumbnailUrl,
@@ -649,6 +648,7 @@ import {
   deepCopy,
   debounce
 } from '../../helpers/utils.js'
+import { getPreferredVideoTitle, showsOriginalText } from '../../helpers/original-text.js'
 import { getLocalVideoChannels } from '../../helpers/api/local.js'
 import { invidiousGetVideoInformation } from '../../helpers/api/invidious.js'
 import { requestWithFallback } from '../../helpers/api/fallback.js'
@@ -666,7 +666,8 @@ import {
 } from '../../helpers/viewTransitions.js'
 import { setCollaboratorsLoading } from './collaboratorsLoading.js'
 import { useRelativeTimeClock } from '../../composables/useRelativeTimeClock.js'
-import { thumbnailSizeSettingKey, VIEW_TYPE_SETTINGS } from '../../composables/useThumbnailSizeSlider'
+import { thumbnailSizeSettingKey } from '../../composables/useThumbnailSizeSlider'
+import { useListType, useViewType } from '../../composables/useListType'
 import { useHideSubscriptionFeedType } from '../../composables/useHideSubscriptionFeedType'
 import { useResultChannelAvatar } from '../../composables/useResultChannelAvatar.js'
 import { formatDate, formatDateTime } from '../../helpers/dateFormat.js'
@@ -946,8 +947,7 @@ const watchProgress = computed(() => {
   return historyEntry.value.watchProgress
 })
 
-/** @type {import('vue').ComputedRef<'grid' | 'fullWidth' | 'list'>} */
-const listType = computed(() => store.getters.getListType)
+const listType = useListType()
 
 const effectiveListTypeIsList = computed(() => {
   return (listType.value === 'list' || props.forceListType === 'list') &&
@@ -955,6 +955,7 @@ const effectiveListTypeIsList = computed(() => {
 })
 
 const thumbnailSizeSetting = inject(thumbnailSizeSettingKey, 'thumbnailSize')
+const viewType = useViewType(thumbnailSizeSetting)
 const tileKeyboardShortcuts = inject(tileKeyboardShortcutsKey, false)
 const playInBackground = inject(playInBackgroundKey, null)
 // Videos listed on a Watch page would replace the video that the page plays.
@@ -962,7 +963,7 @@ const listedOnWatchPage = inject(watchNavigationKey, null) !== null
 // Full width grid cards form a single column, so moving them goes up and down.
 const verticalMoveControls = computed(() => {
   return effectiveListTypeIsList.value ||
-    store.state.settings[VIEW_TYPE_SETTINGS[thumbnailSizeSetting]] === 'fullWidth'
+    viewType.value === 'fullWidth'
 })
 
 /** @type {import('vue').ComputedRef<'' | 'start' | 'middle' | 'end' | 'hidden' | 'blur'>} */
@@ -1266,6 +1267,14 @@ const videoMenuOptions = computed(() => {
           icon: ['fas', 'headphones']
         }]
       : []),
+    // The TV layout's remote reaches only the item, not its DeArrow button.
+    ...(store.getters.getTvLayout && (deArrowChangedContent.value || deArrowTogglePinned.value)
+      ? [{
+          label: deArrowToggleTitle.value,
+          value: 'toggleDeArrow',
+          icon: ['fas', deArrowTogglePinned.value ? 'eye-slash' : 'eye']
+        }]
+      : []),
     {
       label: t('Video.Play Next'),
       value: 'playNext',
@@ -1480,7 +1489,7 @@ async function getLiveReminderPayload() {
   if (store.getters.getAvoidTranslation === 'entire_app' &&
     premiereTimestamp.value - Date.now() > LIVE_REMINDER_TITLE_TIMEOUT_MS) {
     const timeout = new Promise(resolve => setTimeout(resolve, LIVE_REMINDER_TITLE_TIMEOUT_MS, null))
-    videoTitle = await Promise.race([getOembedTitle(videoId), timeout]) ?? videoTitle
+    videoTitle = await Promise.race([getPreferredVideoTitle(videoId, props.data.title), timeout]) ?? videoTitle
   }
   return {
     videoId,
@@ -1956,6 +1965,9 @@ function handleOptionsClick(option) {
       break
     case 'playInBackground':
       playInBackground({ path: `/watch/${id.value}`, query: watchPageLinkQuery.value })
+      break
+    case 'toggleDeArrow':
+      toggleDeArrow()
       break
     case 'playNext':
       addToWatchQueue(true)
@@ -2703,7 +2715,15 @@ function parseVideoData() {
     const feedTitle = props.data.title
     const applyOriginalText = (info, { current = true } = {}) => {
       if (info === null || id.value !== videoId) return
-      title.value = info.title
+      const showsOriginalTitle = showsOriginalText(info.title, feedTitle)
+      if (showsOriginalTitle instanceof Promise) {
+        showsOriginalTitle.then((showsOriginal) => {
+          if (showsOriginal && id.value === videoId) title.value = info.title
+        })
+      } else if (showsOriginalTitle) {
+        title.value = info.title
+      }
+      // The metadata history keeps the original title, also when the card shows YouTube's translation
       if (current && typeof feedTitle === 'string') {
         noteOriginalTitleShown(info, feedTitle)
         if (store.getters.getEnableVideoMetadataCache && !isIncognitoTab.value) {

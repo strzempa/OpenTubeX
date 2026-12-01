@@ -189,6 +189,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Usuwa filmy, gdy tylko osiągną próg oznaczenia jako „obejrzany” ustawiony w ustawieniach prywatności."
   Removal threshold: "Próg usunięcia"
   Removal threshold Tooltip: "Filmy są usuwane po osiągnięciu wybranego procentu i gdy pozostały nie więcej niż 2 minuty. Przy wartości 0% są one usuwane w momencie rozpoczęcia odtwarzania. Przy wartości 100% są one usuwane po zakończeniu odtwarzania."
+  Play audio only: "Odtwarzaj tylko dźwięk"
+  Play audio only Tooltip: "Odtwarza filmy z tej playlisty w formatach audio, co oszczędza dane. Podczas oglądania możesz przełączyć się na formaty wideo."
   Repair Playlists: Napraw playlisty
   Repair Description: Przywróć brakujące dane filmów po zaimportowaniu playlist. Kolejność na playlistach pozostaje bez zmian.
   Remove Unavailable Videos: "Usuń niedostępne filmy"
@@ -262,6 +264,7 @@ Settings:
     Sync Now: "Zsynchronizuj teraz"
     Synced: "Zsynchronizowano z YouTube"
     Sync Failed: "Nie udało się zsynchronizować z YouTube: {error}"
+    Play With Account: "Automatycznie odtwarzaj zablokowane filmy za pomocą tego konta"
   Diagnostics:
     Diagnostics: Diagnostyka
     Description: Gdy dziennik diagnostyczny jest włączony, OpenTubeX przechowuje ostatnie komunikaty dziennika w pamięci, aby można je było dołączyć do zgłoszeń błędów. Nigdy nie zapisuje ani nie wysyła ich samodzielnie, a wyłączenie dziennika je usuwa. Raporty pomijają pliki cookie, tokeny, adresy IP i parametry adresów URL, ale mogą zawierać identyfikatory odtwarzanych filmów, więc sprawdź raport przed udostępnieniem.
@@ -327,6 +330,8 @@ Settings:
     Advanced: Zaawansowane
     Advanced Description: Backendy, buforowanie, narzędzia zewnętrzne, proxy i diagnostyka
     Alternative providers: Dostawcy filmów i metadanych
+    Providers: Dostawcy
+    System: System
   General Settings:
     Invidious Instance Username: 'Nazwa użytkownika instancji'
     Invidious Instance Password: 'Hasło instancji'
@@ -399,7 +404,7 @@ Settings:
       Enable Post Translations: Włącz tłumaczenie wpisów
       Never Translate: Nigdy nie tłumacz tekstu w języku
       Choose Language: Wybierz język
-      Description: Tekst w języku aplikacji jest już pomijany. Dodaj pozostałe języki, które rozumiesz.
+      Description: Tekst w języku aplikacji jest już pomijany. Dodaj pozostałe języki, które rozumiesz. Z tej listy korzystają też nieprzetłumaczony tekst filmów i automatyczny dubbing.
       Remove Language: Ponownie tłumacz tekst w języku {language}
     Playlist View Type:
       Playlist View Type: Sposób wyświetlania playlisty
@@ -413,6 +418,9 @@ Settings:
       Load landing page, keep other tabs unloaded: Wczytaj stronę startową, pozostaw inne karty niewczytane
     Video View Type:
       Full Width: Pełna szerokość
+      Per-Page View Types: Sposób prezentacji na stronach
+      Global Setting: Użyj ustawienia globalnego ({viewType})
+      For Page: "Sposób prezentacji filmów: {page}"
     Grid Columns:
       Grid Columns: Kolumny siatki
       Playlist Grid Columns: Kolumny siatki playlist
@@ -458,10 +466,15 @@ Settings:
     Content Language:
       Content Language: Język treści
       App Language: Język aplikacji
+    Avoid translation:
+      Untranslated Languages: Nietłumaczone języki
+      All Languages: Wszystkie języki
+      Readable Languages: Języki, które rozumiesz
   Context Menu Search Settings:
     Rename Engine: Zmień nazwę wyszukiwarki {engine}
     Edit Engine URL: Edytuj adres URL wyszukiwania wyszukiwarki {engine}
   Theme Settings:
+    TV Layout: Układ TV
     Toggle Playback With Tab Icon: Odtwarzaj i wstrzymuj ikoną karty
     Show New Tab Button Next to Tabs: Pokaż przycisk nowej karty obok kart
     Theme and Colors: "Motyw i kolory"
@@ -606,9 +619,6 @@ Settings:
     Minimum Pause Before Rewinding: "Minimalna pauza przed przewinięciem"
     Mono Audio: 'Dźwięk mono'
     Normalize Loudness: 'Normalizuj głośność'
-    Show Mono Audio Toggle: 'Pokaż przełącznik dźwięku mono'
-    Show Mirror Video Toggle: "Pokaż przełącznik odbicia lustrzanego wideo"
-    Show Rotate Video Menu: "Pokaż menu Obróć wideo"
     Pause on Stream Recovery: "Wstrzymaj przy odzyskiwaniu strumienia"
     Buffering:
       Buffering: Buforowanie
@@ -629,18 +639,14 @@ Settings:
       Buffer Before Playing: Bufor przed odtwarzaniem
       Buffer Before Playing Tooltip: 'Jaka część filmu musi zostać wczytana, zanim odtwarzanie się rozpocznie lub zostanie wznowione po zatrzymaniu. Domyślnie: {value}'
     Enable Seek History: Włącz historię przewijania
-    Show Seek Bar Filmstrip: "Pokazuj pasek klatek paska przewijania"
     Quality Limit on Metered Networks:
       Quality Limit on Metered Networks: "Limit jakości w sieciach z pomiarem użycia danych"
       No Limit: "Bez limitu"
       Tooltip: "W mobilnej transmisji danych i innych sieciach z pomiarem użycia danych filmy zaczynają się w tej lub niższej jakości. Nadal możesz wybrać wyższą jakość w odtwarzaczu."
-    Show Music Mode Toggle: "Pokaż przełącznik trybu muzyki"
     Enable DLNA Casting: "Włącz przesyłanie DLNA"
     Skip Unavailable Playlist Videos: "Pomijaj niedostępne filmy na playlistach"
     Lights Off: Zgaś światło
     Mirror Video: "Odbicie lustrzane wideo"
-    Show Lights Off Toggle: Pokaż przełącznik gaszenia światła
-    Show Volume Boost Toggle: "Pokaż przełącznik wzmocnienia głośności"
     Swipe Gestures:
       Fullscreen Brightness: Maksymalna jasność na pełnym ekranie
       Left: Przesunięcie po lewej stronie
@@ -680,6 +686,8 @@ Settings:
       Shorts: Shorts
       Screenshots: Zrzuty ekranu
       Timestamp Notes: Notatki ze znacznikami czasu
+      Volume: Głośność
+      Seeking: Przewijanie
     Enable FCast: "Włącz FCast"
     Caption Appearance:
       Default: Domyślnie
@@ -739,7 +747,9 @@ Settings:
       DLNA: DLNA
       DLNA Description: Smart TV i odtwarzacze multimediów w Twojej sieci
       Cast To: Przesyłaj do
+      Hide Video Description: Zaczernia wideo, które nadal jest odtwarzane
     Autoplay Next Short: Automatycznie odtwarzaj następny film short
+    Auto Select Dubs: Odtwarzaj z dubbingiem filmy w językach, których nie rozumiesz
   Channel Settings:
     Enable Channel Playback Settings: Włącz ustawienia odtwarzania dla kanałów
     Auto Save Changes: Automatycznie zapisuj zmiany
@@ -878,7 +888,7 @@ Settings:
     Tab Image Cache Effect: Obrazy kart mogą na chwilę zniknąć. Zostaną odtworzone podczas korzystania z kart.
     Playback Caches: Pamięci podręczne odtwarzania
     Playback Caches Description: Przechowuje między sesjami adresy URL strumieni z yt-dlp oraz pliki odtwarzacza YouTube. Pamięć adresów URL dotyczy tylko strumieni pobieranych za pomocą yt-dlp.
-    Playback URL Cache Entry Size: Limit pamięci adresów URL strumieni z yt-dlp
+    Playback URL Cache Entry Size: Rozmiar pamięci adresów URL strumieni z yt-dlp na film
     Playback URL Cache Entry Size Tooltip: Określa maksymalny rozmiar każdego zapisanego wpisu strumienia z yt-dlp. Ustaw 0 MB, aby wyłączyć zapisywanie strumieni z yt-dlp między sesjami.
     Clear Playback Caches: Wyczyść pamięci podręczne odtwarzania
     Clear Playback Caches Confirmation: Wyczyścić pamięci podręczne yt-dlp i odtwarzacza?
@@ -1242,6 +1252,7 @@ Settings:
     Custom Color: Własny kolor
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Zawsze pokazuj odznakę DeArrow
+    Segment Categories: Kategorie segmentów
   Password Dialog:
     Incorrect Password: Nieprawidłowe hasło
     Unlock: Odblokuj
@@ -1275,6 +1286,20 @@ Settings:
     Hint: "Zmień kolejność kart na stronie Subskrypcje. Ukryte karty zachowują swoje miejsce na wypadek ponownego ich wyświetlenia."
     Hidden: "(ukryta)"
   Profile Setting: "Używane tylko przez {profile}. Wybierz, aby użyć wspólnej wartości."
+  Twitch Account Settings:
+    Twitch Account Settings: Konto Twitch
+    Unofficial App Warning: OpenTubeX nie jest oficjalną aplikacją Twitcha. Po zalogowaniu to, co tu robisz, zostaje powiązane z twoim kontem Twitch, a Twitch może ograniczać konta korzystające z nieoficjalnych aplikacji.
+    Sign In Explanation: "OpenTubeX loguje się jak aplikacja Twitcha na telewizor: zatwierdzasz logowanie na stronie Twitcha, a OpenTubeX nigdy nie widzi twojego hasła. Logowanie pozostaje na tym urządzeniu i nie jest synchronizowane ani uwzględniane w kopiach zapasowych. Po zalogowaniu możesz pisać na czacie, synchronizować obserwowane kanały oraz oglądać transmisje i filmy w jakościach, które Twitch oferuje tylko zalogowanym widzom, np. 1440p, tam gdzie to urządzenie potrafi je odtworzyć."
+    Sign In Instructions: Otwórz stronę logowania, zaloguj się na Twitchu i wpisz poniższy kod.
+    Sign In: Zaloguj się
+    Sign Out: Wyloguj się
+    Signed In As: Zalogowano na Twitchu jako {name}
+    Signed Out: Wylogowano z Twitcha
+    Revoke Failed: Wylogowano z Twitcha, ale Twitch nie potwierdził zakończenia logowania. Możesz je odłączyć w sekcji „Połączenia” w ustawieniach Twitcha.
+    Signed out by Twitch: Twitch zakończył logowanie. Zaloguj się ponownie w Ustawieniach, aby dalej korzystać ze swojego konta.
+    Sync Follows: Synchronizuj obserwowane kanały z Twitchem
+    Synced: Zsynchronizowano z Twitchem
+    Sync Failed: "Nie udało się zsynchronizować z Twitchem: {error}"
 Tutorial:
   Skip: Pomiń
   Next: Dalej
@@ -1388,6 +1413,7 @@ Channel:
   Show refresh errors: "Pokazuj błędy odświeżania"
   Track removed videos: Śledź usunięte filmy
 Video:
+  Live videos cannot be marked as watched: 'Transmisje na żywo i nadchodzące filmy można oznaczyć jako obejrzane dopiero po ich zakończeniu'
   Play in Background: "Odtwarzaj w tle"
   Info panel source: 'Źródło: {source}'
   Remove Video from Queue: Usuń z kolejki
@@ -1442,6 +1468,11 @@ Video:
   Close Live Chat Replay: Zamknij powtórkę czatu na żywo
   Live Chat Settings: Ustawienia czatu na żywo
   Show Live Chat Timestamps: Pokazuj znaczniki czasu
+  Chat Emotes:
+    Twitch: Emotki Twitch
+    BetterTTV: Emotki BetterTTV
+    FrankerFaceZ: Emotki FrankerFaceZ
+    SevenTV: Emotki 7TV
   Chat Filter: Filtr czatu
   Top Chat: Najpopularniejsze wiadomości
   All Messages: Wszystkie wiadomości
@@ -1601,6 +1632,7 @@ Video:
       Copy as Markdown: Kopiuj jako Markdown
       Copied: Skopiowano notatkę jako Markdown
       Obsidian Failed: Nie można otworzyć Obsidiana
+    Hide Video: Ukryj wideo
   External Media:
     Open Local Network Link: "Otworzyć {url}? Ten link prowadzi do tego komputera lub Twojej sieci lokalnej."
     Dislikes: "Niepolubienie | Niepolubienia | Niepolubień"
@@ -1637,6 +1669,8 @@ Video:
     Run: "Uruchom"
     LaunchCanceledTemplate: "Nie otwarto {externalPlayer}"
   Save Thumbnail: Zapisz miniaturę
+  IP block account hint: OpenTubeX może też odtwarzać te filmy za pomocą Twojego konta YouTube. Zaloguj się w sekcji Ustawienia > Konta i synchronizacja.
+  Retry With YouTube Account: Spróbuj ponownie za pomocą konta YouTube
 Change Format:
   yt-dlp Error Template: "yt-dlp nie mógł dostarczyć strumieni: {error}"
   Local Video File: Lokalny plik filmu
@@ -1787,6 +1821,7 @@ Tooltips:
     Add to YouTube Watch History: "Odtwarzane filmy są dodawane do twojej historii oglądania na YouTube, więc rekomendacje YouTube uczą się na ich podstawie. Gdy historia jest wstrzymana na YouTube, nic nie jest dodawane."
     YouTube Watch History: "Czy YouTube zapisuje filmy, które oglądasz, korzystając z tego kanału, na wszystkich urządzeniach. Wyłączenie tej opcji wstrzymuje historię oglądania na YouTube."
     Rate Videos: "Pokazuje przy filmach i postach przyciski Podoba mi się i Nie podoba mi się. Aby pokazać Twoją ocenę, każdy otwarty film jest sprawdzany w YouTube przy użyciu Twojego konta, więc YouTube wie, które filmy otwierasz, nawet jeśli nie są dodawane do historii oglądania. Oceny postów nie są sprawdzane, więc widać tylko te, które wystawisz tutaj."
+    Play With Account: "Gdy YouTube odmawia odtworzenia filmu bez zalogowania, na przykład z powodu blokady adresu IP, weryfikacji „nie jestem robotem” lub ograniczenia wiekowego, OpenTubeX od razu ponownie żąda go za pomocą Twojego konta, zamiast proponować ponowną próbę z jego użyciem. YouTube dowiaduje się wtedy, które z tych filmów odtwarzasz, nawet jeśli nie są dodawane do Twojej historii oglądania."
   General Settings:
     Invidious Instance Credentials: 'Potrzebne tylko wtedy, gdy instancja wymaga nazwy użytkownika i hasła. Są przechowywane tylko na tym urządzeniu i wysyłane tylko do tej instancji.'
     Reply Notifications: "OpenTubeX sprawdza, czy pod obserwowanymi komentarzami pojawiły się nowe odpowiedzi. Powiadamia też, gdy twórca da serduszko jednemu z Twoich komentarzy. Komentarz pozostaje obserwowany, dopóki nie minie 30 dni bez nowych odpowiedzi, serduszek ani otwarcia go przez Ciebie. Obserwować można jednocześnie do 50 komentarzy, więc obserwowanie kolejnych kończy obserwowanie tych, które były nieaktywne najdłużej. Obserwuj dowolny komentarz za pomocą przycisku z dzwonkiem obok niego."
@@ -1815,6 +1850,7 @@ Tooltips:
     Notifications: Wybierz, jak OpenTubeX powiadamia o transmisjach na żywo, nowych filmach i automatycznych pobraniach. Przy opcji Systemowe i w aplikacji powiadomienia pojawiają się w OpenTubeX podczas korzystania z niego, a w przeciwnym razie jako powiadomienia systemowe, a dzwonek je przechowuje. Wyłączone ukrywa też opcje powiadomień.
     Ignore System Haptics Setting: Wibruj przy długim naciśnięciu i gestach, nawet gdy reakcja na dotyk jest wyłączona w ustawieniach Androida.
     Content Language: Język, na który YouTube tłumaczy tytuły i opisy filmów, jeśli mają tłumaczenie, i którego używa dla dat i liczb. Dotyczy tylko lokalnego API.
+    Untranslated Languages: „Języki, które rozumiesz” zachowuje tłumaczenia YouTube dla tytułów, opisów i rozdziałów filmów oraz opisów kanałów w innych językach. Rozumiesz język aplikacji, język treści oraz języki dodane w sekcji „Tłumaczenie”. Język filmu jest pobierany z jego dźwięku, gdy YouTube go podaje, a w przeciwnym razie wykrywany z tekstu. Nazwy kanałów zawsze zachowują oryginalny tekst.
   Player Settings:
     Hold to Speed Up: Przytrzymaj klawisz spacji lub lewy przycisk myszy nad odtwarzaczem, aby tymczasowo pomnożyć aktualną prędkość odtwarzania przez wybraną wartość.
     Rewind on Resume: "Cofa o tyle sekund po wznowieniu wstrzymanego filmu, aby można było ponownie zobaczyć ostatnie chwile. Ustaw 0, aby wyłączyć."
@@ -1843,6 +1879,7 @@ Tooltips:
     Enable Timestamp Notes: "Dodaje do odtwarzacza przycisk i skrót N, które wstrzymują film i otwierają notatkę z linkiem do bieżącego momentu. Notatki można skopiować jako Markdown lub na komputerze dodać do Obsidiana."
     Obsidian Vault: Nazwa sejfu Obsidiana dla notatek ze znacznikami czasu. Po jej ustawieniu notatki można dodawać do Obsidiana. Notatki z każdego filmu są zbierane w notatce nazwanej tak jak film, w folderze sejfu na nowe notatki.
     Double-Tap With Two Fingers to Skip Chapters: "Stuknij dwukrotnie dwoma palcami w prawą stronę filmu, aby przejść do następnego rozdziału, lub w lewą stronę, aby wrócić do początku bieżącego rozdziału. W ciągu pierwszych 3 sekund rozdziału lewa strona przenosi zamiast tego do poprzedniego rozdziału, więc powtarzając gest, cofasz się kolejno przez rozdziały."
+    Auto Select Dubs: Gdy oryginalny dźwięk filmu jest w języku, którego nie rozumiesz, odtwarza jego dubbing w języku, który rozumiesz, jeśli jest dostępny. Rozumiesz język aplikacji, język treści oraz języki dodane w sekcji „Tłumaczenie”. W odtwarzaczu nadal możesz wybrać inną ścieżkę audio.
   Download Settings:
     Global Additional yt-dlp Arguments: Dodatkowe argumenty wiersza poleceń przekazywane do yt-dlp przy każdym pobieraniu, na przykład --cookies-from-browser firefox.
     Concurrent Downloads: Maksymalna liczba zadań yt-dlp wykonywanych jednocześnie.
@@ -1882,6 +1919,7 @@ Tooltips:
     Track Removed Videos: Gdy film zniknie z najnowszych przesłanych filmów subskrybowanego kanału, OpenTubeX sprawdza go dwukrotnie i wyświetla w sekcji Usunięte filmy, jeśli został usunięty, ustawiony jako prywatny lub niepubliczny albo nie jest już dostępny. Wykrywa tylko filmy, które wcześniej pojawiły się w kanałach subskrypcji, a starsze sprawdza od czasu do czasu. Możesz to wyłączyć dla kanału w jego ustawieniach subskrypcji. Wymaga historii metadanych, która włącza się razem z tą opcją. Historia przechowuje ich tytuły i miniatury, a jej wyczyszczenie czyści również listę usuniętych filmów.
     Check Older Videos: Jak często OpenTubeX sprawdza część filmów, które nie należą już do najnowszych przesłanych filmów śledzonych kanałów, oraz łączną liczbę wyświetleń niektórych kanałów. Gdy liczba wyświetleń kanału spada, jego filmy są sprawdzane wcześniej, ale o tym, czy film został usunięty, decyduje tylko sprawdzenie każdego filmu.
   Theme Settings:
+    TV Layout: Pokazuje duże rzędy filmów, po których poruszasz się pilotem, otwiera strony z bocznego paska i odtwarza filmy na całym ekranie. Android TV i Google TV zaczynają z tą opcją włączoną.
     Toggle Playback With Tab Icon: Kliknięcie ikony karty z odtwarzanym lub wstrzymanym filmem wstrzymuje go lub wznawia bez przełączania na tę kartę.
     Only Show Important Notifications: Ukrywa powiadomienia w aplikacji, które jedynie potwierdzają działanie lub informują o stanie, w tym te oferujące Cofnij. Błędy, ostrzeżenia, ustawione przez Ciebie przypomnienia oraz powiadomienia wymagające decyzji, takie jak monity o aktualizację, nadal się wyświetlają. Postęp operacji w tle, takich jak odświeżanie subskrypcji, jest pokazywany na globalnym pasku postępu zamiast w powiadomieniu. Nie dotyczy to powiadomień systemowych.
     Visible Search Suggestions: "Określa, ile wpisów historii wyszukiwania i sugestii pokazuje pasek wyszukiwania, zanim jego lista zacznie się przewijać. Lista nigdy nie wychodzi poza dolną krawędź okna."
@@ -1897,6 +1935,8 @@ Tooltips:
     Click Scrollbar Track to Scroll: "Kliknięcie paska przewijania poza jego suwakiem przewija o mniej więcej jedną stronę w kierunku kliknięcia. Gdy ta opcja jest włączona, widoczny pasek przewijania przechwytuje kliknięcia przeznaczone dla elementów pod nim. Pasek przewijania paska kart zawsze działa w ten sposób."
   SponsorBlock Settings:
     Always Show DeArrow Badge: Przycisk DeArrow pozostaje widoczny na filmach, których tytuł lub miniaturkę zastąpił DeArrow, zamiast pojawiać się tylko po najechaniu kursorem.
+  Twitch Account Settings:
+    Sync Follows: Kanały, które obserwujesz na Twitchu, są obserwowane także tutaj, a kanały, których przestajesz tam obserwować, przestają być obserwowane tutaj. Obserwowanie kanału Twitch tutaj lub rezygnacja z niego działa tak samo na Twitchu. Pierwsza synchronizacja tylko dodaje kanały.
 The playlist is at the beginning. Enable loop to continue playing: Playlista jest na początku. Włącz zapętlanie, aby kontynuować odtwarzanie
 External link opening has been disabled in Settings → Privacy: Otwieranie zewnętrznych odnośników wyłączono w sekcji Ustawienia → Prywatność
 KeyboardShortcutPrompt:
@@ -1908,10 +1948,13 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: Wyczyść powtarzanie A-B
   Video Zoom In: Powiększ film
   Video Zoom Out: Pomniejsz film
+  Rotate Video Clockwise: Obróć film w prawo
+  Rotate Video Counterclockwise: Obróć film w lewo
   Undo Seek: Cofnij ostatnie przewinięcie
   Redo Seek: Ponów cofnięte przewinięcie
   New Incognito Tab: Utwórz nową kartę incognito
   Shortcuts Label: Skróty
+  Refresh Subscriptions: Odśwież kanał subskrypcji
 CommandPalette:
   Title: Paleta poleceń
   Open: Otwórz paletę poleceń
@@ -2365,6 +2408,7 @@ Digital Wellbeing:
   Time for bed: "Czas iść spać"
   Bedtime started at: "Twoja pora snu zaczęła się o {time}."
   Remind Me in 10 Minutes: "Przypomnij mi za 10 minut"
+  Skip Tonight: "Pomiń dziś wieczorem"
 Notification Center:
   Notifications: "Powiadomienia"
   Notifications With Unread: "Powiadomienia (nieprzeczytane: {count})"
@@ -2504,3 +2548,16 @@ Removed Videos:
     Private: Kanał {channel} ustawił film jako prywatny
     Unlisted: Kanał {channel} ustawił film jako niepubliczny
     Unavailable: Film z kanału {channel} nie jest już dostępny
+Twitch Account:
+  Message Unconfirmed: "Twitch nie potwierdził wiadomości, więc mogła nie zostać wysłana."
+  Send a Message: Wyślij wiadomość jako {name}
+  Send: Wyślij
+  Follow Failed: "Nie udało się obserwować kanału {name} na Twitchu: {error}"
+  Unfollow Failed: "Nie udało się przestać obserwować kanału {name} na Twitchu: {error}"
+  Follows Synced: "Zsynchronizowano obserwowane kanały z Twitcha: dodano {added}, usunięto {removed}"
+Emote Picker:
+  Emotes: Emotki
+  Search Emotes: Szukaj emotek
+  No Emotes Found: Nie znaleziono emotek
+  Subscriber Emote: "{name}, dla subskrybentów poziomu {tier}"
+  Follower Emote: "{name}, dla obserwujących"

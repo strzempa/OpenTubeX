@@ -344,6 +344,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Removes videos once they reach the watched percentage threshold set in the Privacy settings."
   Removal threshold: "Removal threshold"
   Removal threshold Tooltip: "Videos are removed after reaching the selected percentage and having no more than 2 minutes remaining. At 0%, they are removed when playback begins. At 100%, they are removed when playback ends."
+  Play audio only: "Play audio only"
+  Play audio only Tooltip: "Plays the videos of this playlist with audio formats, which saves data. You can switch to video formats while watching."
   Repair Playlists: Repair Playlists
   Repair Description: Restore missing video details after importing playlists. Playlist order stays unchanged.
   Remove Unavailable Videos: "Remove unavailable videos"
@@ -464,6 +466,7 @@ Settings:
     Sync Now: "Sync now"
     Synced: "Synced with YouTube"
     Sync Failed: "Could not sync with YouTube: {error}"
+    Play With Account: "Automatically play blocked videos with this account"
   Diagnostics:
     Diagnostics: Diagnostics
     Description: While diagnostic logging is on, OpenTubeX keeps recent log messages in memory so you can attach them to bug reports. It never saves or sends them on its own, and turning logging off deletes them. Reports leave out cookies, tokens, IP addresses and URL parameters, but they can include IDs of videos you played, so check a report before you share it.
@@ -536,6 +539,8 @@ Settings:
     Advanced: Advanced
     Advanced Description: Backends, buffering, external tools, proxy, and diagnostics
     Alternative providers: Video and metadata providers
+    Providers: Providers
+    System: System
   Performance Impact:
     Show Performance Impact: Show performance impact indicators
     Moderate: Moderate impact
@@ -644,13 +649,16 @@ Settings:
       Enable Post Translations: Enable post translations
       Never Translate: Never translate text in
       Choose Language: Choose a language
-      Description: Text in the app language is already excluded. Add any other languages you can read.
+      Description: Text in the app language is already excluded. Add any other languages you can read. Untranslated video text and automatic dubs use this list too.
       Remove Language: Translate {language} text again
     Avoid translation:
       Avoid translation: Prefer untranslated video text
       Disabled: Disabled
       Watch Only: Video UI Only
       Entire App: Entire App
+      Untranslated Languages: Untranslated languages
+      All Languages: All Languages
+      Readable Languages: Languages You Read
     Playlist View Type:
       Playlist View Type: Playlist View Type
     Show Thumbnail Previews: Show thumbnail previews
@@ -661,6 +669,9 @@ Settings:
       Tablet: 'Tablet'
     Video View Type:
       Full Width: Full Width
+      Per-Page View Types: Per-Page View Types
+      Global Setting: Use global setting ({viewType})
+      For Page: Video View Type for {page}
     Grid Columns:
       Grid Columns: Grid Columns
       Playlist Grid Columns: Playlist Grid Columns
@@ -718,6 +729,7 @@ Settings:
     Invalid Engine: Enter a name and a valid HTTP or HTTPS search URL containing %s.
     Engine Limit: You can add up to {count} custom search engines.
   Theme Settings:
+    TV Layout: TV layout
     Toggle Playback With Tab Icon: Play and Pause With the Tab Icon
     Show New Tab Button Next to Tabs: Show New Tab Button Next to Tabs
     Theme and Colors: "Theme and colours"
@@ -932,9 +944,6 @@ Settings:
     Minimum Pause Before Rewinding: "Minimum pause before rewinding"
     Mono Audio: 'Mono Audio'
     Normalize Loudness: 'Normalise Loudness'
-    Show Mono Audio Toggle: 'Show Mono Audio Toggle'
-    Show Mirror Video Toggle: "Show Mirror Video Toggle"
-    Show Rotate Video Menu: "Show Rotate Video Menu"
     Pause on Stream Recovery: "Pause on Stream Recovery"
     Buffering:
       Buffering: Buffering
@@ -958,13 +967,10 @@ Settings:
       Quality Limit on Metered Networks: "Quality limit on metered networks"
       No Limit: "No limit"
       Tooltip: "On mobile data and other metered networks, videos start at this quality or lower. You can still choose a higher quality in the player."
-    Show Music Mode Toggle: "Show Music Mode Toggle"
     Enable DLNA Casting: "Enable DLNA casting"
     Skip Unavailable Playlist Videos: "Skip Unavailable Playlist Videos"
     Lights Off: Lights Off
     Mirror Video: "Mirror Video"
-    Show Lights Off Toggle: Show Lights Off Toggle
-    Show Volume Boost Toggle: "Show Volume Boost Toggle"
     Swipe Gestures:
       Fullscreen Brightness: Full brightness in fullscreen
       Left: Left-side swipe
@@ -1043,11 +1049,9 @@ Settings:
     Autoplay Next Short: Autoplay Next Short
     Remember Volume: Remember Volume
     Skip Silence: Skip Silence
-    Show Skip Silence Toggle: Show Skip Silence Toggle
     Enable Skip Silence by Default: Enable Skip Silence by Default
     Enable Video Zoom: Enable Video Zoom
     Enable Seek History: Enable Seek History
-    Show Seek Bar Filmstrip: "Show seek bar filmstrip"
     Voice-over Translation:
       Title: Voice-over translation
       Attribution: "(powered by Yandex)"
@@ -1094,6 +1098,8 @@ Settings:
       Shorts: Shorts
       Screenshots: Screenshots
       Timestamp Notes: Timestamp Notes
+      Volume: Volume
+      Seeking: Seeking
     Enable FCast: "Enable FCast"
     Screenshot:
       Legacy Formats: "Legacy formats"
@@ -1128,6 +1134,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Smart TVs and media players on your network
       Cast To: Cast To
+      Hide Video Description: Blacks out the video while it keeps playing
+    Auto Select Dubs: Dub Videos in Languages You Don't Read
   Channel Settings:
     Channel Settings: Channel Settings
     Channel Settings Description: Remember the settings you pick while watching for each channel individually, so they are applied again the next time you watch one of its videos.
@@ -1352,7 +1360,7 @@ Settings:
     Tab Image Cache Effect: Tab images may disappear briefly and will be recreated as their tabs are used.
     Playback Caches: Playback caches
     Playback Caches Description: Stores yt-dlp stream URLs between app sessions, plus YouTube player files. The URL cache applies only to streams fetched with yt-dlp.
-    Playback URL Cache Entry Size: yt-dlp stream URL cache limit
+    Playback URL Cache Entry Size: yt-dlp stream URL cache size per video
     Playback URL Cache Entry Size Tooltip: Sets the maximum size of each cached yt-dlp stream entry. Set it to 0 MB to disable persistent caching for yt-dlp streams.
     Clear Playback Caches: Clear playback caches
     Clear Playback Caches Confirmation: Clear the yt-dlp and player caches?
@@ -1785,6 +1793,7 @@ Settings:
     Custom Color: Custom colour
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Always show DeArrow badge
+    Segment Categories: Segment categories
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Enable Return YouTube Dislike
@@ -1821,6 +1830,20 @@ Settings:
     Hint: "Change the order of the tabs on the Subscriptions page. Hidden tabs keep their place for when you show them again."
     Hidden: "(hidden)"
   Profile Setting: "Only used by {profile}. Select to use the shared value instead."
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch Account
+    Unofficial App Warning: OpenTubeX is not an official Twitch app. Signing in links what you do here to your Twitch account, and Twitch can restrict accounts that use unofficial apps.
+    Sign In Explanation: "OpenTubeX signs in like Twitch's TV app: you approve it on Twitch's website, and OpenTubeX never sees your password. The sign-in stays on this device and is not synced or backed up. Signed in, you can chat, sync the channels you follow, and watch streams and videos in qualities Twitch only offers signed-in viewers, such as 1440p, where this device can play them."
+    Sign In Instructions: Open the sign-in page, sign in to Twitch, and enter the code below.
+    Sign In: Sign in
+    Sign Out: Sign out
+    Signed In As: Signed in to Twitch as {name}
+    Signed Out: Signed out of Twitch
+    Revoke Failed: Signed out of Twitch, but Twitch did not confirm that the sign-in ended. You can disconnect it under Connections in your Twitch settings.
+    Signed out by Twitch: Twitch ended the sign-in. Sign in again in Settings to keep using your account.
+    Sync Follows: Sync followed channels with Twitch
+    Synced: Synced with Twitch
+    Sync Failed: "Could not sync with Twitch: {error}"
 Tutorial:
   Skip: Skip
   Next: Next
@@ -1943,6 +1966,7 @@ Channel:
   Show refresh errors: "Show refresh errors"
   Track removed videos: Track removed videos
 Video:
+  Live videos cannot be marked as watched: 'Live streams and upcoming videos can''t be marked as watched until they end'
   Play in Background: "Play in Background"
   Info panel source: 'Source: {source}'
   External DRM Protected: "DRM protected videos cannot be played in OpenTubeX, as they require proprietary, closed source components."
@@ -2032,6 +2056,11 @@ Video:
   Close Live Chat Replay: Close Live Chat Replay
   Live Chat Settings: Live chat settings
   Show Live Chat Timestamps: Show timestamps
+  Chat Emotes:
+    Twitch: Twitch emotes
+    BetterTTV: BetterTTV emotes
+    FrankerFaceZ: FrankerFaceZ emotes
+    SevenTV: 7TV emotes
   Chat Filter: Chat filter
   Top Chat: Top chat
   All Messages: All messages
@@ -2273,6 +2302,7 @@ Video:
       Copy as Markdown: Copy as Markdown
       Copied: Note copied as Markdown
       Obsidian Failed: Could not open Obsidian
+    Hide Video: Hide Video
   Station: Station
   Playlist:
     Unavailable videos are hidden: 1 unavailable video is hidden | {count} unavailable videos are hidden
@@ -2313,6 +2343,8 @@ Video:
     Run: "Run"
     LaunchCanceledTemplate: "Did not open {externalPlayer}"
   Save Thumbnail: Save thumbnail
+  IP block account hint: OpenTubeX can also play these videos with your YouTube account. Sign in under Settings > Accounts & Sync.
+  Retry With YouTube Account: Retry with YouTube account
 Playlist:
   Playlist Already Preloaded: "All playlist videos are already preloaded"
   Playlist Preload Progress: "Preloading videos: {completed} of {requested}"
@@ -2551,6 +2583,7 @@ Tooltips:
     Add to YouTube Watch History: "Videos you play are added to your YouTube watch history, so YouTube's recommendations learn from them. Nothing is added while the history is paused on YouTube."
     YouTube Watch History: "Whether YouTube saves the videos you watch with this channel, on every device. Turning this off pauses the watch history on YouTube."
     Rate Videos: "Shows like and dislike buttons on videos and posts. To show your rating, each video you open is looked up on YouTube with your account, so YouTube learns which videos you open, even when they are not added to your watch history. Ratings of posts are not looked up, so only the ones you make here show."
+    Play With Account: "When YouTube refuses to play a video without signing in, for example because of an IP block, a ‘not a bot’ check or an age restriction, OpenTubeX requests it again with your account straight away, instead of offering to retry with it. YouTube then learns which of these videos you play, even when they are not added to your watch history."
   General Settings:
     Invidious Instance Credentials: 'Only needed if the instance asks for a username and password. They are only stored on this device and only sent to this instance.'
     Reply Notifications: "OpenTubeX checks the comments you watch for new replies, and tells you when a creator hearts one of yours. A comment stays watched until 30 days pass without new replies, hearts, or you opening it. Up to 50 comments stay watched, so watching more stops watching the ones inactive the longest. Watch any comment with the bell button next to it."
@@ -2590,6 +2623,7 @@ Tooltips:
     Proxy Videos Through Yattee Server: Relays video and audio streams through the server. Leave this on unless the server shares your internet connection, because YouTube only serves streams to the address that requested them. Thumbnails always load directly from YouTube.
     Notifications: Choose how OpenTubeX notifies you about live streams, new uploads, and automatic downloads. With System and in-app, notifications appear inside OpenTubeX while you use it and as system notifications otherwise, and the bell keeps them. Off also hides the notification options.
     Ignore System Haptics Setting: Vibrate on long presses and gestures even when touch feedback is turned off in Android's settings.
+    Untranslated Languages: Languages You Read keeps YouTube's translations of video titles, descriptions and chapters, and of channel descriptions, in other languages. You read the app and content languages and the languages added under Translation. A video's language comes from its audio when YouTube names it, otherwise it is detected from the text. Channel names always keep their original text.
   Proxy Settings:
     IP Block Recovery Script Path: Script file path to run when an IP block is detected. OpenTubeX waits for it to finish, then reloads the video. If fallback is enabled, it runs only when fallback also fails.
   Player Settings:
@@ -2626,6 +2660,7 @@ Tooltips:
     Enable Timestamp Notes: "Adds a player button and the N shortcut that pause the video and open a note linking to the current moment. Notes can be copied as Markdown or, on desktop, added to Obsidian."
     Obsidian Vault: Name of the Obsidian vault for timestamp notes. When set, notes can be added to Obsidian. The notes of each video are collected in a note named after the video, in the vault's folder for new notes.
     Double-Tap With Two Fingers to Skip Chapters: "Double-tap the right side of the video with two fingers to skip to the next chapter, or the left side to return to the start of the current chapter. In the first 3 seconds of a chapter, the left side goes to the previous chapter instead, so repeating it steps back through the chapters."
+    Auto Select Dubs: When a video's original audio is in a language you don't read, play its dub in one you do, if it has one. You read the app and content languages and the languages added under Translation. You can still pick another audio track in the player.
   Download Settings:
     Download Folder: Videos are saved to this folder. Leave blank to use your system's Downloads folder.
     Global Additional yt-dlp Arguments: Additional command line arguments passed to yt-dlp for every download, for example --cookies-from-browser firefox.
@@ -2674,6 +2709,7 @@ Tooltips:
     Track Removed Videos: When a video disappears from the latest uploads of a subscribed channel, OpenTubeX checks it twice and lists it under Removed Videos if it was deleted, made private, unlisted, or is no longer available. It can only notice videos that the feeds listed before, and checks the older ones from time to time. You can turn it off for a channel in its subscription settings. Requires the metadata history, which turns on with it. It keeps their titles and thumbnails, and clearing it also clears the removed videos.
     Check Older Videos: How often OpenTubeX checks some of the videos that are no longer among the latest uploads of tracked channels, and the total view counts of some channels. When a channel's view count drops, its videos are checked sooner, but only the check of each video decides whether it was removed.
   Theme Settings:
+    TV Layout: Shows large rows of videos that a remote moves through, opens pages from a rail at the side, and plays videos on the whole screen. Android TV and Google TV start with it on.
     Toggle Playback With Tab Icon: Clicking the icon of a tab with a playing or paused video pauses or resumes it without switching to that tab.
     Only Show Important Notifications: Hides in-app notifications that only confirm an action or report a status, including ones that offer Undo. Errors, warnings, reminders you set up, and notifications that ask for a decision, such as update prompts, still appear. Background progress, such as subscription refreshes, shows in the global progress bar instead of a notification. System notifications are not affected.
     Visible Search Suggestions: "Sets how many search history entries and suggestions the search bar shows before its list scrolls. The list never extends past the bottom of the window."
@@ -2692,6 +2728,8 @@ Tooltips:
     Disable Hardware Acceleration: Disables GPU hardware acceleration. May fix graphical issues, but will probably perform worse.
   SponsorBlock Settings:
     Always Show DeArrow Badge: Keep the DeArrow button visible on videos whose title or thumbnail DeArrow replaced, instead of only on hover.
+  Twitch Account Settings:
+    Sync Follows: Channels you follow on Twitch are followed here too, and channels you unfollow there are unfollowed here. Following or unfollowing a Twitch channel here does the same on Twitch. The first sync only adds channels.
 The playlist is at the beginning. Enable loop to continue playing: The playlist is at the beginning. Enable loop to continue playing
 External link opening has been disabled in Settings → Privacy: External link opening has been disabled in Settings → Privacy
 KeyboardShortcutPrompt:
@@ -2731,11 +2769,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: Clear A-B repeat
   Video Zoom In: Zoom into the video
   Video Zoom Out: Zoom out of the video
+  Rotate Video Clockwise: Rotate the video clockwise
+  Rotate Video Counterclockwise: Rotate the video anticlockwise
   Tab Switcher: Tab switcher
   Undo Seek: Undo the last seek
   Redo Seek: Redo an undone seek
   New Incognito Tab: Create a new incognito tab
   Shortcuts Label: Shortcuts
+  Refresh Subscriptions: Refresh the subscriptions feed
 CommandPalette:
   Title: Command palette
   Open: Open command palette
@@ -3106,6 +3147,7 @@ Digital Wellbeing:
   Time for bed: "It's time for bed"
   Bedtime started at: "Your bedtime started at {time}."
   Remind Me in 10 Minutes: "Remind Me in 10 Minutes"
+  Skip Tonight: "Skip Tonight"
 Notification Center:
   Notifications: "Notifications"
   Notifications With Unread: "Notifications ({count} unread)"
@@ -3229,3 +3271,16 @@ Removed Videos:
     Private: "{channel} made a video private"
     Unlisted: "{channel} unlisted a video"
     Unavailable: A video from {channel} is no longer available
+Twitch Account:
+  Message Unconfirmed: "Twitch did not confirm your message, so it may not have been sent."
+  Send a Message: Send a message as {name}
+  Send: Send
+  Follow Failed: "Could not follow {name} on Twitch: {error}"
+  Unfollow Failed: "Could not unfollow {name} on Twitch: {error}"
+  Follows Synced: "Followed channels synced from Twitch: {added} added, {removed} removed"
+Emote Picker:
+  Emotes: Emotes
+  Search Emotes: Search emotes
+  No Emotes Found: No emotes found
+  Subscriber Emote: "{name}, for tier {tier} subscribers"
+  Follower Emote: "{name}, for followers"

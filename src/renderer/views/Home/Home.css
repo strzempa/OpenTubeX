@@ -143,6 +143,11 @@
 
 
 .sectionCustomizer > p,
+.emptyStateActions {
+  justify-content: center;
+  margin-block-start: 8px;
+}
+
 .emptyState p {
   color: var(--tertiary-text-color);
 }

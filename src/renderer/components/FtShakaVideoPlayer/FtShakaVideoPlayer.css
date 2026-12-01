@@ -162,6 +162,13 @@
   rotate: y 180deg;
 }
 
+/* Hide Video leaves the player black, keeping playback, captions and the
+   controls. The poster keeps its Picture-in-Picture message. */
+.ftVideoPlayer.videoHidden > :is(.player, .musicAudioSurface),
+.ftVideoPlayer.videoHidden > .countdownPoster :is(img, .retryImagePlaceholder) {
+  visibility: hidden;
+}
+
 /*
   Holding shift over a zoomed video turns the pointer into a handle for moving
   the visible part of the frame. shaka-player's controls cover the video, so
@@ -200,6 +207,14 @@
 .paidPromotionOverlay:hover,
 .paidPromotionOverlay:focus-visible {
   opacity: 1;
+}
+
+/* Gamepads and TV remotes play, pause and seek from the focused video, but
+   Shaka hides its container's focus. Fullscreen video only shows it with the
+   controls, which it moves to and from, instead of framing the whole video. */
+:global(:root:not(.hideOutlines) .ftVideoPlayer.shaka-video-container:focus-visible:is(:not(:fullscreen, .fullWindow), :has(> .shaka-controls-container[shown]))) {
+  outline: 3px solid var(--primary-color);
+  outline-offset: -3px;
 }
 
 .ftVideoPlayer.presentationModeChanging > .paidPromotionOverlay {

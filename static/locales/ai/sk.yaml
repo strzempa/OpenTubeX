@@ -349,6 +349,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Odstraňuje videá, hneď ako dosiahnu percentuálnu hranicu pozretia nastavenú v nastaveniach súkromia."
   Removal threshold: "Prah na odstránenie"
   Removal threshold Tooltip: "Videá sa odstránia po dosiahnutí vybraného percenta, ak do konca zostávajú najviac 2 minúty. Pri hodnote 0 % sa odstránia pri začatí prehrávania. Pri hodnote 100 % sa odstránia po skončení prehrávania."
+  Play audio only: "Prehrávať iba zvuk"
+  Play audio only Tooltip: "Prehráva videá z tohto playlistu vo zvukových formátoch, čo šetrí dáta. Počas sledovania môžete prepnúť na formáty videa."
   Repair Playlists: Opraviť playlisty
   Repair Description: Obnovte chýbajúce údaje o videách po importe playlistov. Poradie v playlistoch sa nezmení.
   Remove Unavailable Videos: "Odstráňte nedostupné videá"
@@ -465,6 +467,7 @@ Settings:
     Sync Now: "Synchronizovať teraz"
     Synced: "Synchronizované s YouTube"
     Sync Failed: "Synchronizácia s YouTube zlyhala: {error}"
+    Play With Account: "Automaticky prehrávať blokované videá s týmto účtom"
   Diagnostics:
     Diagnostics: Diagnostika
     Description: Kým je diagnostický denník zapnutý, OpenTubeX uchováva nedávne správy denníka v pamäti, aby ste ich mohli priložiť k hláseniam chýb. Nikdy ich sám neukladá ani neodosiela a vypnutím denníka sa vymažú. Hlásenia vynechávajú súbory cookie, tokeny, IP adresy a parametre URL, môžu však obsahovať ID prehratých videí, preto hlásenie pred zdieľaním skontrolujte.
@@ -537,6 +540,8 @@ Settings:
     Advanced: Rozšírené
     Advanced Description: Backendy, vyrovnávacia pamäť, externé nástroje, proxy a diagnostika
     Alternative providers: Poskytovatelia videí a metaúdajov
+    Providers: Poskytovatelia
+    System: Systém
   Highlight Changed Settings: Zvýrazniť nastavenia odlišné od predvolených
   Reset Setting to Default: Obnoviť predvolenú hodnotu tohto nastavenia
   Performance Impact:
@@ -652,13 +657,16 @@ Settings:
       Enable Post Translations: Zapnúť preklady príspevkov
       Never Translate: Nikdy neprekladať text v jazyku
       Choose Language: Vyberte jazyk
-      Description: Text v jazyku aplikácie je už vynechaný. Pridajte ďalšie jazyky, ktorým rozumiete.
+      Description: Text v jazyku aplikácie je už vynechaný. Pridajte ďalšie jazyky, ktorým rozumiete. Tento zoznam používa aj nepreložený text videí a automatický dabing.
       Remove Language: Znova prekladať text v jazyku {language}
     Avoid translation:
       Avoid translation: Uprednostniť nepreložený text videí
       Disabled: Vypnuté
       Watch Only: Len rozhranie videa
       Entire App: Celá aplikácia
+      Untranslated Languages: Nepreložené jazyky
+      All Languages: Všetky jazyky
+      Readable Languages: Jazyky, ktorým rozumiete
     Playlist View Type:
       Playlist View Type: Spôsob zobrazenia zoznamov videí
     Show Thumbnail Previews: Zobraziť náhľady miniatúr
@@ -675,6 +683,9 @@ Settings:
       Tablet: 'Tablet'
     Video View Type:
       Full Width: Celá šírka
+      Per-Page View Types: Typy zobrazenia podľa stránky
+      Global Setting: Použiť globálne nastavenie ({viewType})
+      For Page: Typ zobrazenia videa pre {page}
     Grid Columns:
       Grid Columns: Stĺpce mriežky
       Playlist Grid Columns: Stĺpce mriežky playlistov
@@ -735,6 +746,7 @@ Settings:
     Invalid Engine: Zadajte názov a platnú adresu URL vyhľadávania cez HTTP alebo HTTPS, ktorá obsahuje %s.
     Engine Limit: Môžete pridať najviac {count} vlastných vyhľadávačov.
   Theme Settings:
+    TV Layout: Rozloženie pre TV
     Toggle Playback With Tab Icon: Prehrávať a pozastavovať ikonou karty
     Show New Tab Button Next to Tabs: Zobraziť tlačidlo novej karty vedľa kariet
     Theme and Colors: "Téma a farby"
@@ -950,9 +962,6 @@ Settings:
     Minimum Pause Before Rewinding: "Minimálna pauza pred pretočením"
     Mono Audio: 'Mono zvuk'
     Normalize Loudness: 'Normalizovať hlasitosť'
-    Show Mono Audio Toggle: 'Zobraziť prepínač mono zvuku'
-    Show Mirror Video Toggle: "Zobraziť prepínač zrkadlenia videa"
-    Show Rotate Video Menu: "Zobraziť ponuku Otočiť video"
     Pause on Stream Recovery: "Pozastaviť pri obnove streamu"
     Buffering:
       Buffering: Vyrovnávacia pamäť
@@ -976,13 +985,10 @@ Settings:
       Quality Limit on Metered Networks: "Obmedzenie kvality v meraných sieťach"
       No Limit: "Bez obmedzenia"
       Tooltip: "Pri mobilných dátach a iných meraných sieťach sa videá spúšťajú v tejto alebo nižšej kvalite. V prehrávači môžete stále zvoliť vyššiu kvalitu."
-    Show Music Mode Toggle: "Zobraziť prepínač hudobného režimu"
     Enable DLNA Casting: "Povoliť vysielanie DLNA"
     Skip Unavailable Playlist Videos: "Preskakovať nedostupné videá v zoznamoch skladieb"
     Lights Off: Zhasnúť
     Mirror Video: "Zrkadliť video"
-    Show Lights Off Toggle: Zobraziť prepínač zhasnutia
-    Show Volume Boost Toggle: "Zobraziť prepínač zosilnenia hlasitosti"
     Swipe Gestures:
       Fullscreen Brightness: Maximálny jas na celej obrazovke
       Left: Potiahnutie na ľavej strane
@@ -1061,11 +1067,9 @@ Settings:
     Autoplay Next Short: Automaticky prehrať ďalšie krátke video
     Remember Volume: Zapamätať si hlasitosť
     Skip Silence: Preskakovať ticho
-    Show Skip Silence Toggle: Zobraziť prepínač preskakovania ticha
     Enable Skip Silence by Default: Predvolene zapnúť preskakovanie ticha
     Enable Video Zoom: Zapnúť priblíženie videa
     Enable Seek History: Zapnúť históriu posunov
-    Show Seek Bar Filmstrip: "Zobraziť filmový pás posúvača"
     Voice-over Translation:
       Title: Preklad hlasového komentára
       Attribution: (technológiu poskytuje Yandex)
@@ -1112,6 +1116,8 @@ Settings:
       Shorts: Shorts
       Screenshots: Snímky obrazovky
       Timestamp Notes: Poznámky s časovými pečiatkami
+      Volume: Hlasitosť
+      Seeking: Pretáčanie
     Enable FCast: "Povoliť FCast"
     Screenshot:
       Legacy Formats: "Staršie formáty"
@@ -1146,6 +1152,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Smart TV a prehrávače médií vo vašej sieti
       Cast To: Vysielať do
+      Hide Video Description: Začierni video, kým sa ďalej prehráva
+    Auto Select Dubs: Prehrávať dabing pri videách v jazykoch, ktorým nerozumiete
   Channel Settings:
     Channel Settings: Nastavenia kanálov
     Channel Settings Description: Nastavenia, ktoré vyberiete pri sledovaní, sa zapamätajú pre každý kanál samostatne a znova sa použijú pri ďalšom sledovaní jeho videa.
@@ -1370,7 +1378,7 @@ Settings:
     Tab Image Cache Effect: Obrázky kariet môžu nakrátko zmiznúť. Pri používaní kariet sa znova vytvoria.
     Playback Caches: Vyrovnávacie pamäte prehrávania
     Playback Caches Description: Medzi reláciami aplikácie uchováva adresy URL streamov získané cez yt-dlp a súbory prehrávača YouTube. Vyrovnávacia pamäť adries URL sa používa len pre streamy získané cez yt-dlp.
-    Playback URL Cache Entry Size: Limit vyrovnávacej pamäte adries URL streamov yt-dlp
+    Playback URL Cache Entry Size: Veľkosť vyrovnávacej pamäte adries URL streamov yt-dlp na video
     Playback URL Cache Entry Size Tooltip: Nastaví maximálnu veľkosť každej uloženej položky streamu yt-dlp. Hodnota 0 MB vypne trvalé ukladanie streamov yt-dlp do vyrovnávacej pamäte.
     Clear Playback Caches: Vymazať vyrovnávacie pamäte prehrávania
     Clear Playback Caches Confirmation: Vymazať vyrovnávacie pamäte yt-dlp a prehrávača?
@@ -1804,6 +1812,7 @@ Settings:
     Custom Color: Vlastná farba
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Vždy zobraziť štítok DeArrow
+    Segment Categories: Kategórie segmentov
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Zapnúť Return YouTube Dislike
@@ -1838,6 +1847,20 @@ Settings:
     Hint: "Zmeňte poradie kariet na stránke Odbery. Skryté karty si ponechajú svoje miesto pre prípad, že ich znova zobrazíte."
     Hidden: "(skryté)"
   Profile Setting: "Používa len {profile}. Vyberte na použitie zdieľanej hodnoty."
+  Twitch Account Settings:
+    Twitch Account Settings: Účet Twitch
+    Unofficial App Warning: OpenTubeX nie je oficiálna aplikácia Twitch. Prihlásením sa to, čo tu robíte, prepojí s vaším účtom Twitch a Twitch môže účty, ktoré používajú neoficiálne aplikácie, obmedziť.
+    Sign In Explanation: "OpenTubeX sa prihlasuje ako aplikácia Twitch pre televízory: prihlásenie schválite na webe Twitch a OpenTubeX nikdy neuvidí vaše heslo. Prihlásenie zostáva v tomto zariadení a nesynchronizuje sa ani nezálohuje. Po prihlásení môžete četovať, synchronizovať sledované kanály a pozerať streamy a videá v kvalitách, ktoré Twitch ponúka iba prihláseným divákom, napríklad 1440p, ak ich toto zariadenie dokáže prehrať."
+    Sign In Instructions: Otvorte prihlasovaciu stránku, prihláste sa do Twitchu a zadajte kód nižšie.
+    Sign In: Prihlásiť sa
+    Sign Out: Odhlásiť sa
+    Signed In As: Ste prihlásení do Twitchu ako {name}
+    Signed Out: Ste odhlásení z Twitchu
+    Revoke Failed: Odhlásenie z Twitchu prebehlo, ale Twitch nepotvrdil ukončenie prihlásenia. Môžete ho odpojiť v časti Pripojenia v nastaveniach Twitchu.
+    Signed out by Twitch: Twitch ukončil prihlásenie. Ak chcete účet ďalej používať, znova sa prihláste v Nastaveniach.
+    Sync Follows: Synchronizovať sledované kanály s Twitchom
+    Synced: Synchronizované s Twitchom
+    Sync Failed: "Synchronizácia s Twitchom zlyhala: {error}"
 Tutorial:
   Skip: Preskočiť
   Next: Ďalej
@@ -1952,6 +1975,7 @@ Channel:
   Show refresh errors: "Zobrazovať chyby obnovenia"
   Track removed videos: Sledovať odstránené videá
 Video:
+  Live videos cannot be marked as watched: 'Živé prenosy a nadchádzajúce videá možno označiť ako pozreté až po ich skončení'
   Play in Background: "Prehrať na pozadí"
   Info panel source: 'Zdroj: {source}'
   External DRM Protected: "Videá chránené DRM nemôžu byť prehrávané v OpenTubeX, pretože vyžadujú proprietárne, uzavreté zdrojové komponenty."
@@ -2045,6 +2069,11 @@ Video:
   Close Live Chat Replay: Zavrieť záznam živého četu
   Live Chat Settings: Nastavenia živého četu
   Show Live Chat Timestamps: Zobraziť časové údaje
+  Chat Emotes:
+    Twitch: Emoty Twitch
+    BetterTTV: Emoty BetterTTV
+    FrankerFaceZ: Emoty FrankerFaceZ
+    SevenTV: Emoty 7TV
   Chat Filter: Filter četu
   Top Chat: Hlavný čet
   All Messages: Všetky správy
@@ -2286,6 +2315,7 @@ Video:
       Copy as Markdown: Kopírovať ako Markdown
       Copied: Poznámka bola skopírovaná ako Markdown
       Obsidian Failed: Obsidian sa nepodarilo otvoriť
+    Hide Video: Skryť video
   External Media:
     Open Local Network Link: "Otvoriť {url}? Tento odkaz smeruje na tento počítač alebo do vašej miestnej siete."
     Dislikes: "Negatívne hodnotenie | Negatívne hodnotenia | Negatívnych hodnotení"
@@ -2322,6 +2352,8 @@ Video:
     Run: "Spustiť"
     LaunchCanceledTemplate: "{externalPlayer} sa neotvoril"
   Save Thumbnail: Uložiť miniatúru
+  IP block account hint: OpenTubeX môže tieto videá prehrávať aj s vaším účtom YouTube. Prihláste sa v sekcii Nastavenia > Účty a synchronizácia.
+  Retry With YouTube Account: Skúsiť znova s účtom YouTube
 Playlist:
   Playlist Already Preloaded: "Všetky videá v playliste sú už predbežne načítané"
   Playlist Preload Progress: "Predbežné načítavanie videí: {completed} z {requested}"
@@ -2558,6 +2590,7 @@ Tooltips:
     Add to YouTube Watch History: "Prehrávané videá sa pridávajú do vašej histórie pozerania na YouTube, aby sa z nich učili odporúčania YouTube. Keď je história na YouTube pozastavená, nič sa nepridáva."
     YouTube Watch History: "Či YouTube ukladá videá, ktoré pozeráte s týmto kanálom, na všetkých zariadeniach. Vypnutím tejto možnosti sa história pozerania na YouTube pozastaví."
     Rate Videos: "Zobrazuje pri videách a príspevkoch tlačidlá Páči sa mi a Nepáči sa mi. Aby sa zobrazilo vaše hodnotenie, každé otvorené video sa vyhľadá na YouTube s vaším účtom, takže YouTube zistí, ktoré videá otvárate, aj keď sa nepridajú do histórie pozerania. Hodnotenia príspevkov sa nevyhľadávajú, takže sa zobrazia len tie, ktoré zadáte tu."
+    Play With Account: "Keď YouTube odmietne prehrať video bez prihlásenia, napríklad pre blokovanie IP adresy, overenie „nie som robot“ alebo vekové obmedzenie, OpenTubeX si ho hneď vyžiada znova s vaším účtom namiesto toho, aby ponúkol opakovanie pokusu s ním. YouTube sa potom dozvie, ktoré z týchto videí prehrávate, aj keď sa nepridávajú do vašej histórie pozerania."
   General Settings:
     Invidious Instance Credentials: 'Potrebné len vtedy, keď inštancia vyžaduje používateľské meno a heslo. Ukladajú sa len v tomto zariadení a odosielajú sa len tejto inštancii.'
     Reply Notifications: "OpenTubeX kontroluje, či na komentáre, ktoré sledujete, pribudli nové odpovede. Upozorní vás aj vtedy, keď autor dá srdiečko niektorému z vašich komentárov. Komentár zostáva sledovaný, kým neuplynie 30 dní bez nových odpovedí, srdiečok alebo jeho otvorenia. Sledovať možno najviac 50 komentárov naraz, takže keď začnete sledovať ďalšie, prestanú sa sledovať tie, ktoré boli najdlhšie neaktívne. Ľubovoľný komentár môžete sledovať pomocou tlačidla so zvončekom vedľa neho."
@@ -2598,6 +2631,7 @@ Tooltips:
     Notifications: Vyberte, ako vás OpenTubeX upozorňuje na živé prenosy, nové videá a automatické sťahovania. Pri možnosti Systém a v aplikácii sa upozornenia zobrazujú v OpenTubeX, keď ho používate, inak ako systémové upozornenia, a zvonček ich uchováva. Vypnuté skryje aj možnosti upozornení.
     Ignore System Haptics Setting: Vibrovať pri dlhom stlačení a gestách, aj keď je v nastaveniach Androidu vypnutá odozva pri dotyku.
     Content Language: Jazyk, do ktorého YouTube prekladá názvy a popisy videí, ak majú preklad, a ktorý používa pre dátumy a počty. Platí len pre lokálne API.
+    Untranslated Languages: Možnosť „Jazyky, ktorým rozumiete“ ponechá preklady YouTube pre názvy, opisy a kapitoly videí a opisy kanálov v iných jazykoch. Rozumiete jazyku aplikácie, jazyku obsahu a jazykom pridaným v časti „Preklad“. Jazyk videa sa určuje podľa zvuku, ak ho YouTube uvádza, inak sa zisťuje z textu. Názvy kanálov si vždy ponechávajú pôvodný text.
   Proxy Settings:
     IP Block Recovery Script Path: Cesta k súboru skriptu, ktorý sa spustí po zistení zablokovania IP adresy. OpenTubeX počká na jeho dokončenie a potom znova načíta video. Ak je zapnutý záložný backend, skript sa spustí až po jeho zlyhaní.
   Player Settings:
@@ -2634,6 +2668,7 @@ Tooltips:
     Enable Timestamp Notes: "Pridá do prehrávača tlačidlo a skratku N, ktoré pozastavia video a otvoria poznámku s odkazom na aktuálny okamih. Poznámky možno skopírovať ako Markdown alebo ich na počítači pridať do Obsidianu."
     Obsidian Vault: Názov trezoru Obsidian pre poznámky s časovými pečiatkami. Ak je nastavený, poznámky možno pridávať do Obsidianu. Poznámky ku každému videu sa zhromažďujú v poznámke pomenovanej podľa videa, v priečinku trezoru pre nové poznámky.
     Double-Tap With Two Fingers to Skip Chapters: "Dvojitým ťuknutím dvoma prstami na pravú stranu videa prejdete na ďalšiu kapitolu, na ľavú stranu sa vrátite na začiatok aktuálnej kapitoly. Počas prvých 3 sekúnd kapitoly vás ľavá strana namiesto toho presunie na predchádzajúcu kapitolu, takže opakovaním postupne prechádzate kapitolami späť."
+    Auto Select Dubs: Ak je pôvodný zvuk videa v jazyku, ktorému nerozumiete, prehrá sa jeho dabing v jazyku, ktorému rozumiete, ak je k dispozícii. Rozumiete jazyku aplikácie, jazyku obsahu a jazykom pridaným v časti „Preklad“. V prehrávači si stále môžete vybrať inú zvukovú stopu.
   Download Settings:
     Download Folder: Videá sa ukladajú do tohto priečinka. Ak chcete použiť systémový priečinok Stiahnuté súbory, ponechajte pole prázdne.
     Global Additional yt-dlp Arguments: Dodatočné argumenty príkazového riadka odovzdané nástroju yt-dlp pri každom sťahovaní, napríklad --cookies-from-browser firefox.
@@ -2683,6 +2718,7 @@ Tooltips:
     Track Removed Videos: Keď video zmizne z najnovšieho obsahu odoberaného kanála, OpenTubeX ho dvakrát skontroluje a zobrazí v sekcii Odstránené videá, ak bolo odstránené, nastavené ako súkromné, zmenené na neuvedené alebo už nie je dostupné. Dokáže zaznamenať iba videá, ktoré už predtým boli v kanáloch obsahu, a staršie z času na čas skontroluje. Pre kanál to môžete vypnúť v jeho nastaveniach odberu. Vyžaduje históriu metaúdajov, ktorá sa zapne spolu s touto funkciou. Uchováva ich názvy a miniatúry a jej vymazanie vymaže aj odstránené videá.
     Check Older Videos: Ako často OpenTubeX kontroluje časť videí, ktoré už nepatria medzi najnovší obsah sledovaných kanálov, a celkový počet zhliadnutí niektorých kanálov. Keď počet zhliadnutí kanála klesne, jeho videá sa skontrolujú skôr, ale o tom, či bolo video odstránené, rozhoduje iba kontrola každého videa.
   Theme Settings:
+    TV Layout: Zobrazuje veľké rady videí, medzi ktorými sa pohybujete diaľkovým ovládačom, otvára stránky z bočnej lišty a prehráva videá na celej obrazovke. Na Android TV a Google TV je zapnuté od začiatku.
     Toggle Playback With Tab Icon: Kliknutím na ikonu karty s prehrávaným alebo pozastaveným videom ho pozastavíte alebo obnovíte bez prepnutia na túto kartu.
     Only Show Important Notifications: Skryje upozornenia v aplikácii, ktoré iba potvrdzujú akciu alebo hlásia stav, vrátane tých s možnosťou Vrátiť späť. Chyby, varovania, nastavené pripomienky a upozornenia vyžadujúce rozhodnutie, napríklad výzvy na aktualizáciu, sa zobrazujú aj naďalej. Priebeh operácií na pozadí, napríklad obnovovania odberov, sa namiesto upozornenia zobrazuje v globálnom ukazovateli priebehu. Systémové upozornenia nie sú ovplyvnené.
     Visible Search Suggestions: "Určuje, koľko položiek histórie vyhľadávania a návrhov zobrazí vyhľadávacie pole, kým sa jeho zoznam začne posúvať. Zoznam nikdy nepresiahne spodný okraj okna."
@@ -2699,6 +2735,8 @@ Tooltips:
     Click Scrollbar Track to Scroll: "Kliknutie na posúvač mimo jeho úchytu posunie obsah približne o jednu stránku smerom ku kliknutiu. Keď je táto možnosť zapnutá, viditeľný posúvač zachytáva kliknutia určené pre položky pod ním. Posúvač panela kariet takto funguje vždy."
   SponsorBlock Settings:
     Always Show DeArrow Badge: Ponechá tlačidlo DeArrow viditeľné na videách, ktorých názov alebo náhľad nahradil DeArrow, namiesto zobrazenia len pri prechode myšou.
+  Twitch Account Settings:
+    Sync Follows: Kanály, ktoré sledujete na Twitchi, sa sledujú aj tu, a kanály, ktoré tam prestanete sledovať, sa prestanú sledovať aj tu. Začatie alebo zrušenie sledovania kanála Twitch tu urobí to isté na Twitchi. Prvá synchronizácia kanály iba pridáva.
 The playlist is at the beginning. Enable loop to continue playing: Zoznam videí je na začiatku. Ak chcete pokračovať v prehrávaní, zapnite opakovanie
 External link opening has been disabled in Settings → Privacy: Otváranie externých odkazov bolo vypnuté v časti Nastavenia → Súkromie
 KeyboardShortcutPrompt:
@@ -2738,11 +2776,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: Vymazať opakovanie A-B
   Video Zoom In: Priblížiť video
   Video Zoom Out: Oddialiť video
+  Rotate Video Clockwise: Otočiť video v smere hodinových ručičiek
+  Rotate Video Counterclockwise: Otočiť video proti smeru hodinových ručičiek
   Tab Switcher: Prepínač kariet
   Undo Seek: Vrátiť späť posledný posun
   Redo Seek: Zopakovať vrátený posun
   New Incognito Tab: Vytvoriť novú kartu inkognito
   Shortcuts Label: Skratky
+  Refresh Subscriptions: Obnoviť kanál odberov
 CommandPalette:
   Title: Paleta príkazov
   Open: Otvoriť paletu príkazov
@@ -3116,6 +3157,7 @@ Digital Wellbeing:
   Time for bed: "Je čas ísť spať"
   Bedtime started at: "Váš čas spánku začal o {time}."
   Remind Me in 10 Minutes: "Pripomenúť o 10 minút"
+  Skip Tonight: "Dnes večer preskočiť"
 Notification Center:
   Notifications: "Upozornenia"
   Notifications With Unread: "Upozornenia (neprečítané: {count})"
@@ -3239,3 +3281,16 @@ Removed Videos:
     Private: "{channel} nastavil video ako súkromné"
     Unlisted: "{channel} zmenil video na neuvedené"
     Unavailable: Video z kanála {channel} už nie je dostupné
+Twitch Account:
+  Message Unconfirmed: "Twitch správu nepotvrdil, takže možno nebola odoslaná."
+  Send a Message: Poslať správu ako {name}
+  Send: Odoslať
+  Follow Failed: "Kanál {name} sa na Twitchi nepodarilo začať sledovať: {error}"
+  Unfollow Failed: "Kanál {name} sa na Twitchi nepodarilo prestať sledovať: {error}"
+  Follows Synced: "Sledované kanály synchronizované z Twitchu: pridané {added}, odstránené {removed}"
+Emote Picker:
+  Emotes: Emoty
+  Search Emotes: Hľadať emoty
+  No Emotes Found: Nenašli sa žiadne emoty
+  Subscriber Emote: "{name}, pre odberateľov úrovne {tier}"
+  Follower Emote: "{name}, pre sledujúcich"

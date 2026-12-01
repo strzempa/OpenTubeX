@@ -18,6 +18,7 @@ import { DEFAULT_SUBSCRIPTION_TABS } from './renderer/helpers/subscriptionTabs.j
 import { DEFAULT_CONTROL_BAR_BUTTONS } from './renderer/helpers/controlBarButtons.js'
 import { getDefaultPlayerMenuControls } from './renderer/helpers/playerMenuControls.js'
 import { DEFAULT_NAVIGATION_ITEMS } from './navigationItems.js'
+import { PAGE_LIST_TYPE_SETTINGS } from './pageListTypes.js'
 import { DEFAULT_YT_DLP_COOKIE_USES } from './ytDlpCookieUses.js'
 
 /** Preserve the landing-page default used before Home was introduced. */
@@ -58,6 +59,8 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     scrollSpeed: DEFAULT_SCROLL_SPEED,
     visibleSearchSuggestions: 10,
     avoidTranslation: 'disabled',
+    // 'all' | 'readable': only replace translations of text in the languages the user reads
+    avoidTranslationLanguages: 'all',
     backendFallback: false,
     diagnosticLogging: false,
     backendPreference: !supportsLocalApi ? 'invidious' : 'local',
@@ -68,6 +71,8 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     checkForUpdates: true,
     internetConnectivityChecks: true,
     capacitorLayoutMode: 'auto',
+    // Large focusable rows, a navigation rail and fullscreen playback for a TV and its remote
+    tvLayout: isTelevision,
     alwaysShowMobileSearchBar: false,
     commentTranslationIgnoredLanguages: [],
     confirmCloseApp: true,
@@ -180,6 +185,13 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     youTubeAccountVideoRatings: false,
     // Watches the comments posted with the account for replies.
     youTubeAccountReplyNotifications: true,
+    // Plays every video with the account that YouTube asks signed-out viewers to sign in for.
+    // Otherwise, the error offers it for one video.
+    youTubeAccountPlayback: false,
+    // The Twitch account signed in through the TV device-code flow, or null.
+    twitchAccount: null,
+    twitchAccountSyncFollows: false,
+    twitchAccountSyncState: null,
     ytDlpPlaybackAuthMode: 'none',
     ytDlpPlaybackCookiesPath: '',
     ytDlpPlaybackCookiesBrowser: '',
@@ -307,6 +319,11 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     pausedInterfaceHideDelay: 2.5,
     playingInterfaceHideDelay: 3,
     showLiveChatTimestamps: false,
+    // Each service learns the channel and the user's IP address, so all are opt-in.
+    showTwitchChatEmotes: false,
+    showBttvChatEmotes: false,
+    showFfzChatEmotes: false,
+    show7tvChatEmotes: false,
     liveChatFilter: 'TOP_CHAT',
     landingPage: DEFAULT_LANDING_PAGE,
     enableMobileTabs: true,
@@ -326,6 +343,8 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     // 0 sizes tabs to their titles.
     fixedTabWidth: 0,
     listType: 'grid',
+    // An empty view type follows listType.
+    ...Object.fromEntries(Object.values(PAGE_LIST_TYPE_SETTINGS).map(settingId => [settingId, ''])),
     playlistViewType: 'grid',
     // 0 derives the column count from the window width and thumbnail size.
     gridColumns: 0,
@@ -486,8 +505,11 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     enableVideoZoom: true,
     enableSeekHistory: false,
     showLightsOffToggle: false,
+    showHideVideoToggle: false,
     showVolumeBoostToggle: false,
     normalizeLoudness: true,
+    // Play a dub in a language the user reads when the original audio is in another language
+    autoSelectDubs: false,
     showMonoAudioToggle: false,
     showMirrorVideoToggle: false,
     showRotateVideoMenu: false,

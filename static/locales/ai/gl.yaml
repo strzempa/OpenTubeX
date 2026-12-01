@@ -348,6 +348,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Retira os vídeos en canto alcanzan o limiar de porcentaxe visto definido na configuración de privacidade."
   Removal threshold: "Limiar de retirada"
   Removal threshold Tooltip: "Os vídeos retíranse ao chegar á porcentaxe seleccionada e quedar como máximo 2 minutos. Co 0 %, retíranse ao comezar a reprodución. Co 100 %, retíranse ao rematar."
+  Play audio only: "Reproducir só o audio"
+  Play audio only Tooltip: "Reproduce os vídeos desta lista con formatos de audio, o que aforra datos. Podes cambiar a formatos de vídeo mentres miras."
   Repair Playlists: Reparar listas de reprodución
   Repair Description: Restaura os datos dos vídeos que faltan tras importar listas de reprodución. A orde dos vídeos nas listas de reprodución mantense.
   Remove Unavailable Videos: "Eliminar vídeos non dispoñibles"
@@ -470,6 +472,7 @@ Settings:
     Sync Now: "Sincronizar agora"
     Synced: "Sincronizado con YouTube"
     Sync Failed: "Non se puido sincronizar con YouTube: {error}"
+    Play With Account: "Reproducir automaticamente vídeos bloqueados con esta conta"
   Diagnostics:
     Diagnostics: Diagnóstico
     Description: Mentres o rexistro de diagnóstico está activado, OpenTubeX garda as mensaxes de rexistro recentes na memoria para que poidas achegalas aos informes de erros. Nunca as garda nin as envía pola súa conta, e desactivar o rexistro elimínaas. Os informes omiten cookies, tokens, enderezos IP e parámetros de URL, pero poden incluír os ID dos vídeos que reproduciches, así que revisa o informe antes de compartilo.
@@ -542,6 +545,8 @@ Settings:
     Advanced: Avanzado
     Advanced Description: Backends, búfer, ferramentas externas, proxy e diagnóstico
     Alternative providers: Provedores de vídeo e metadatos
+    Providers: Provedores
+    System: Sistema
   Highlight Changed Settings: Resaltar os axustes modificados respecto dos valores predeterminados
   Reset Setting to Default: Restablecer este axuste ao seu valor predeterminado
   Performance Impact:
@@ -657,13 +662,16 @@ Settings:
       Enable Post Translations: Activar a tradución das publicacións
       Never Translate: Non traducir nunca o texto en
       Choose Language: Escolle un idioma
-      Description: O texto no idioma da aplicación xa está excluído. Engade calquera outro idioma que saibas ler.
+      Description: O texto no idioma da aplicación xa está excluído. Engade calquera outro idioma que saibas ler. O texto dos vídeos sen traducir e as dobraxes automáticas tamén usan esta lista.
       Remove Language: Volver traducir o texto en {language}
     Avoid translation:
       Avoid translation: Preferir o texto do vídeo sen traducir
       Disabled: Desactivado
       Watch Only: Só a interface do vídeo
       Entire App: Toda a aplicación
+      Untranslated Languages: Idiomas sen traducir
+      All Languages: Todos os idiomas
+      Readable Languages: Idiomas que sabes ler
     Playlist View Type:
       Playlist View Type: Tipo de vista das listas de reprodución
     Show Thumbnail Previews: Amosar previsualizacións das miniaturas
@@ -680,6 +688,9 @@ Settings:
       Tablet: 'Tableta'
     Video View Type:
       Full Width: Ancho completo
+      Per-Page View Types: Disposición por páxina
+      Global Setting: Usar a configuración global ({viewType})
+      For Page: Disposición dos vídeos en {page}
     Grid Columns:
       Grid Columns: Columnas da grella
       Playlist Grid Columns: Columnas da grella das listas
@@ -740,6 +751,7 @@ Settings:
     Invalid Engine: Introduce un nome e unha URL de busca HTTP ou HTTPS válida que conteña %s.
     Engine Limit: Podes engadir ata {count} motores de busca personalizados.
   Theme Settings:
+    TV Layout: Deseño para TV
     Toggle Playback With Tab Icon: Reproducir e pausar coa icona da lapela
     Show New Tab Button Next to Tabs: Amosar o botón de nova lapela xunto ás lapelas
     Theme and Colors: "Tema e cores"
@@ -955,9 +967,6 @@ Settings:
     Minimum Pause Before Rewinding: "Pausa mínima antes de retroceder"
     Mono Audio: 'Audio mono'
     Normalize Loudness: 'Normalizar o volume'
-    Show Mono Audio Toggle: 'Amosar o interruptor de audio mono'
-    Show Mirror Video Toggle: "Amosar o interruptor para espellar o vídeo"
-    Show Rotate Video Menu: "Amosar o menú Rotar o vídeo"
     Default Media Format:
       Default Media Format: 'Formato multimedia predeterminado'
     Pause on Stream Recovery: "Pausar ao recuperar a emisión"
@@ -983,13 +992,10 @@ Settings:
       Quality Limit on Metered Networks: "Calidade máxima en redes con límite de datos"
       No Limit: "Sen límite"
       Tooltip: "Con datos móbiles e outras redes con límite de datos, os vídeos comezan con esta calidade ou unha inferior. Aínda podes escoller unha calidade máis alta no reprodutor."
-    Show Music Mode Toggle: "Mostrar o interruptor do modo de música"
     Enable DLNA Casting: "Activar a transmisión DLNA"
     Skip Unavailable Playlist Videos: "Omitir vídeos non dispoñibles nas listas de reprodución"
     Lights Off: Luces apagadas
     Mirror Video: "Espellar o vídeo"
-    Show Lights Off Toggle: Amosar o interruptor para apagar as luces
-    Show Volume Boost Toggle: "Amosar o interruptor de amplificación do volume"
     Swipe Gestures:
       Fullscreen Brightness: Brillo máximo en pantalla completa
       Left: Deslizar no lado esquerdo
@@ -1072,11 +1078,9 @@ Settings:
     Autoplay Next Short: Reproducir automaticamente o seguinte vídeo curto
     Remember Volume: Lembrar o volume
     Skip Silence: Saltar os silencios
-    Show Skip Silence Toggle: Amosar o botón para saltar os silencios
     Enable Skip Silence by Default: Activar de maneira predeterminada o salto de silencios
     Enable Video Zoom: Activar a ampliación do vídeo
     Enable Seek History: Activar o historial de saltos
-    Show Seek Bar Filmstrip: "Amosar a tira de fotogramas da barra de busca"
     Voice-over Translation:
       Title: Tradución de voz
       Attribution: (con tecnoloxía de Yandex)
@@ -1123,6 +1127,8 @@ Settings:
       Shorts: Shorts
       Screenshots: Capturas de pantalla
       Timestamp Notes: Notas con marca de tempo
+      Volume: Volume
+      Seeking: Avance e retroceso
     Enable FCast: "Activar FCast"
     Screenshot:
       Legacy Formats: "Formatos antigos"
@@ -1157,6 +1163,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Smart TV e reprodutores multimedia na túa rede
       Cast To: Transmitir a
+      Hide Video Description: Pon o vídeo en negro mentres segue reproducíndose
+    Auto Select Dubs: Reproducir dobrados os vídeos en idiomas que non sabes ler
   Channel Settings:
     Channel Settings: Configuración das canles
     Channel Settings Description: Lembrar por separado os axustes escollidos mentres ves vídeos de cada canle para aplicalos de novo a próxima vez que vexas un dos seus vídeos.
@@ -1381,7 +1389,7 @@ Settings:
     Tab Image Cache Effect: As imaxes das lapelas poden desaparecer brevemente e volverán crearse ao usar cada lapela.
     Playback Caches: Cachés de reprodución
     Playback Caches Description: Garda entre sesións as URL das emisións de yt-dlp, ademais dos ficheiros do reprodutor de YouTube. A caché de URL só se aplica ás emisións obtidas con yt-dlp.
-    Playback URL Cache Entry Size: Límite da caché de URL de emisións de yt-dlp
+    Playback URL Cache Entry Size: Tamaño da caché de URL de emisións de yt-dlp por vídeo
     Playback URL Cache Entry Size Tooltip: Establece o tamaño máximo de cada entrada de emisión de yt-dlp gardada na caché. Usa 0 MB para desactivar a caché persistente das emisións de yt-dlp.
     Clear Playback Caches: Baleirar as cachés de reprodución
     Clear Playback Caches Confirmation: Queres baleirar as cachés de yt-dlp e do reprodutor?
@@ -1831,6 +1839,7 @@ Settings:
     Custom Color: Cor personalizada
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Amosar sempre a insignia de DeArrow
+    Segment Categories: Categorías de segmentos
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Activar Return YouTube Dislike
@@ -1870,6 +1879,20 @@ Settings:
     Hint: "Cambia a orde das lapelas da páxina Subscricións. As lapelas ocultas conservan o seu lugar para cando as volvas mostrar."
     Hidden: "(oculta)"
   Profile Setting: "Só o usa {profile}. Selecciona para usar o valor compartido."
+  Twitch Account Settings:
+    Twitch Account Settings: Conta de Twitch
+    Unofficial App Warning: OpenTubeX non é unha aplicación oficial de Twitch. Ao iniciar sesión, o que fas aquí queda vinculado á túa conta de Twitch, e Twitch pode restrinxir as contas que usan aplicacións non oficiais.
+    Sign In Explanation: "OpenTubeX inicia sesión como a aplicación de TV de Twitch: aprobas o inicio de sesión no sitio web de Twitch, e OpenTubeX nunca ve o teu contrasinal. A sesión queda neste dispositivo e non se sincroniza nin se inclúe nas copias de seguranza. Coa sesión iniciada, podes escribir no chat, sincronizar as canles que segues e ver directos e vídeos nas calidades que Twitch só ofrece aos espectadores con sesión iniciada, como 1440p, onde este dispositivo as poida reproducir."
+    Sign In Instructions: Abre a páxina de inicio de sesión, inicia sesión en Twitch e introduce o código de abaixo.
+    Sign In: Iniciar sesión
+    Sign Out: Pechar sesión
+    Signed In As: Sesión iniciada en Twitch como {name}
+    Signed Out: Pechouse a sesión de Twitch
+    Revoke Failed: Pechaches a sesión de Twitch, pero Twitch non confirmou que o inicio de sesión rematase. Podes desconectalo en Conexións, nos axustes de Twitch.
+    Signed out by Twitch: Twitch pechou a sesión. Volve iniciar sesión en Axustes para seguir usando a túa conta.
+    Sync Follows: Sincronizar as canles seguidas con Twitch
+    Synced: Sincronizado con Twitch
+    Sync Failed: "Non se puido sincronizar con Twitch: {error}"
 Tutorial:
   Skip: Omitir
   Next: Seguinte
@@ -1993,6 +2016,7 @@ Channel:
   Show refresh errors: "Mostrar os erros de actualización"
   Track removed videos: Rexistrar vídeos retirados
 Video:
+  Live videos cannot be marked as watched: 'As emisións en directo e os vídeos programados non se poden marcar como vistos ata que rematen'
   Play in Background: "Reproducir en segundo plano"
   Info panel source: 'Fonte: {source}'
   External DRM Protected: "Os vídeos protexidos con DRM non se poden reproducir en OpenTubeX, xa que requiren compoñentes propietarios e de código pechado."
@@ -2092,6 +2116,11 @@ Video:
   Close Live Chat Replay: Pechar a repetición da conversa en directo
   Live Chat Settings: Configuración da conversa en directo
   Show Live Chat Timestamps: Amosar as marcas de tempo
+  Chat Emotes:
+    Twitch: Emotes de Twitch
+    BetterTTV: Emotes de BetterTTV
+    FrankerFaceZ: Emotes de FrankerFaceZ
+    SevenTV: Emotes de 7TV
   Chat Filter: Filtro da conversa
   Top Chat: Conversa destacada
   All Messages: Todas as mensaxes
@@ -2342,6 +2371,7 @@ Video:
       Copy as Markdown: Copiar como Markdown
       Copied: Nota copiada como Markdown
       Obsidian Failed: Non se puido abrir Obsidian
+    Hide Video: Ocultar o vídeo
   Station: Estación
   Playlist:
     Unavailable videos are hidden: 1 vídeo non dispoñible está oculto | {count} vídeos non dispoñibles están ocultos
@@ -2382,6 +2412,8 @@ Video:
     Run: "Executar"
     LaunchCanceledTemplate: "Non se abriu {externalPlayer}"
   Save Thumbnail: Gardar miniatura
+  IP block account hint: OpenTubeX tamén pode reproducir estes vídeos coa túa conta de YouTube. Inicia sesión en Axustes > Contas e sincronización.
+  Retry With YouTube Account: Tentar de novo coa conta de YouTube
 Playlist:
   Playlist Already Preloaded: "Todos os vídeos da lista xa están precargados"
   Playlist Preload Progress: "Precargando vídeos: {completed} de {requested}"
@@ -2620,6 +2652,7 @@ Tooltips:
     Rate Videos: "Mostra os botóns de gústame e non me gusta nos vídeos e nas publicacións. Para mostrar a túa valoración, cada vídeo que abres consúltase en YouTube coa túa conta, así que YouTube sabe que vídeos abres, aínda que non se engadan ao teu historial de reprodución. As valoracións das publicacións non se consultan, así que só se mostran as que fas aquí."
     Sync Subscriptions: "As canles ás que te subscribes en YouTube engádense a «Tódalas canles», e as canles das que cancelas a subscrición alí elimínanse de todos os perfís. Subscribirse ou cancelar a subscrición aquí en «Tódalas canles» fai o mesmo en YouTube."
     Sync Playlists: "As túas listas de reprodución de YouTube, «Ver máis tarde» e «Vídeos que me gustan» aparecen en «As túas listaxes de reprodución», e os cambios que fagas nelas aquí tamén se fan en YouTube. Non se sincronizan cos teus outros dispositivos nin se inclúen cando exportas todas as listas de reprodución ou fas unha copia de seguranza dos teus datos. Cando desactivas isto ou pechas sesión, podes conservalas neste dispositivo como listas de reprodución normais. En calquera caso, seguen en YouTube."
+    Play With Account: "Cando YouTube se nega a reproducir un vídeo sen iniciar sesión, por exemplo por un bloqueo de IP, unha comprobación de «non son un robot» ou unha restrición de idade, OpenTubeX volve solicitalo de inmediato coa túa conta, en lugar de ofrecerche tentalo de novo con ela. Así, YouTube sabe cales destes vídeos reproduces, aínda que non se engadan ao teu historial de reprodución."
   General Settings:
     Invidious Instance Credentials: 'Só é necesario se a instancia pide un nome de usuario e un contrasinal. Só se gardan neste dispositivo e só se envían a esta instancia.'
     Reply Notifications: "OpenTubeX comproba se os comentarios que segues teñen respostas novas. Tamén che avisa cando un creador pon un corazón nun dos teus comentarios. Un comentario segue sendo seguido ata que pasan 30 días sen respostas novas, corazóns nin que o abras. Pódense seguir ata 50 comentarios á vez, polo que, se segues máis, deixas de seguir os que levan máis tempo inactivos. Segue calquera comentario co botón da campá que hai ao lado."
@@ -2660,6 +2693,7 @@ Tooltips:
     Notifications: Escolle como che avisa OpenTubeX dos directos, os vídeos novos e as descargas automáticas. Con Sistema e na aplicación, as notificacións aparecen dentro de OpenTubeX mentres o usas e como notificacións do sistema noutro caso, e a campá gárdaas. Desactivadas tamén agocha as opcións de notificación.
     Ignore System Haptics Setting: Vibrar ao manter premido e cos xestos aínda que a resposta táctil estea desactivada na configuración de Android.
     Content Language: O idioma ao que YouTube traduce os títulos e as descricións dos vídeos, se teñen tradución, e que usa para as datas e as contas. Só se aplica á API local.
+    Untranslated Languages: «Idiomas que sabes ler» mantén as traducións de YouTube dos títulos, descricións e capítulos dos vídeos, e das descricións das canles, noutros idiomas. Sabes ler o idioma da aplicación, o idioma do contido e os idiomas engadidos en «Tradución». O idioma dun vídeo tómase do seu audio cando YouTube o indica; se non, detéctase a partir do texto. Os nomes das canles sempre manteñen o seu texto orixinal.
   Proxy Settings:
     IP Block Recovery Script Path: Ruta do ficheiro de script que se executará ao detectar un bloqueo de IP. OpenTubeX agarda a que remate e despois recarga o vídeo. Se o servizo alternativo está activado, só se executa cando este tamén falla.
   Player Settings:
@@ -2696,6 +2730,7 @@ Tooltips:
     Enable Timestamp Notes: "Engade un botón ao reprodutor e o atallo N, que pausan o vídeo e abren unha nota que ligue co momento actual. As notas pódense copiar como Markdown ou, no escritorio, engadir a Obsidian."
     Obsidian Vault: Nome da caixa forte de Obsidian para as notas con marca de tempo. Se se define, as notas pódense engadir a Obsidian. As notas de cada vídeo recóllense nunha nota co nome do vídeo, no cartafol da caixa forte para notas novas.
     Double-Tap With Two Fingers to Skip Chapters: "Toca dúas veces con dous dedos o lado dereito do vídeo para saltar ao seguinte capítulo, ou o lado esquerdo para volver ao inicio do capítulo actual. Nos primeiros 3 segundos dun capítulo, o lado esquerdo leva en cambio ao capítulo anterior, así que se o repites vas retrocedendo polos capítulos."
+    Auto Select Dubs: Cando o audio orixinal dun vídeo está nun idioma que non sabes ler, reproduce a súa dobraxe nun idioma que si sabes ler, se a ten. Sabes ler o idioma da aplicación, o idioma do contido e os idiomas engadidos en «Tradución». Podes seguir escollendo outra pista de son no reprodutor.
   Download Settings:
     Download Folder: Os vídeos gárdanse neste cartafol. Déixao en branco para usar o cartafol Descargas do sistema.
     Global Additional yt-dlp Arguments: Argumentos adicionais da liña de ordes que se pasan a yt-dlp en todas as descargas, por exemplo --cookies-from-browser firefox.
@@ -2745,6 +2780,7 @@ Tooltips:
     Track Removed Videos: Cando un vídeo desaparece das últimas subidas dunha canle subscrita, OpenTubeX compróbao dúas veces e móstrao en Vídeos retirados se se eliminou, se fixo privado, se deixou como non listado ou xa non está dispoñible. Só pode detectar vídeos que as fontes mostraron antes, e comproba os máis antigos de cando en vez. Podes desactivalo para unha canle na súa configuración de subscrición. Require o historial de metadatos, que se activa xunto con esta opción. Este garda os seus títulos e miniaturas, e borralo tamén borra os vídeos retirados.
     Check Older Videos: Con que frecuencia OpenTubeX comproba algúns dos vídeos que xa non están entre as últimas subidas das canles rexistradas, e o total de visualizacións dalgunhas canles. Cando as visualizacións dunha canle baixan, os seus vídeos compróbanse antes, pero só a comprobación de cada vídeo decide se se retirou.
   Theme Settings:
+    TV Layout: Mostra filas grandes de vídeos que percorres co mando a distancia, abre páxinas dende unha barra lateral e reproduce os vídeos en toda a pantalla. Android TV e Google TV comezan con esta opción activada.
     Toggle Playback With Tab Icon: Ao premer na icona dunha lapela cun vídeo en reprodución ou en pausa, ponse en pausa ou retómase sen cambiar a esa lapela.
     Only Show Important Notifications: Oculta as notificacións da aplicación que só confirman unha acción ou informan dun estado, incluídas as que ofrecen Desfacer. Os erros, os avisos, os recordatorios que configuraches e as notificacións que piden unha decisión, como as solicitudes de actualización, seguen aparecendo. O progreso das operacións en segundo plano, como a actualización das subscricións, móstrase na barra de progreso global en lugar dunha notificación. As notificacións do sistema non se ven afectadas.
     Visible Search Suggestions: "Define cantas entradas do historial de busca e suxestións mostra a barra de busca antes de que a súa lista se desprace. A lista nunca se estende máis alá da parte inferior da xanela."
@@ -2763,6 +2799,8 @@ Tooltips:
     Disable Hardware Acceleration: Desactiva a aceleración por hardware da GPU. Pode resolver problemas gráficos, pero probablemente reducirá o rendemento.
   SponsorBlock Settings:
     Always Show DeArrow Badge: Mantén visible o botón de DeArrow nos vídeos cuxo título ou miniatura substituíu DeArrow, en lugar de só ao pasar o cursor por riba.
+  Twitch Account Settings:
+    Sync Follows: As canles que segues en Twitch tamén se seguen aquí, e as que deixas de seguir alí deixan de seguirse aquí. Seguir ou deixar de seguir unha canle de Twitch aquí fai o mesmo en Twitch. A primeira sincronización só engade canles.
 The playlist is at the beginning. Enable loop to continue playing: A lista de reprodución está no principio. Activa a repetición para continuar a reprodución
 External link opening has been disabled in Settings → Privacy: A apertura de ligazóns externas desactivouse en Configuración → Privacidade
 KeyboardShortcutPrompt:
@@ -2802,11 +2840,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: Limpar a repetición A-B
   Video Zoom In: Ampliar o vídeo
   Video Zoom Out: Reducir o vídeo
+  Rotate Video Clockwise: Xirar o vídeo en sentido horario
+  Rotate Video Counterclockwise: Xirar o vídeo en sentido antihorario
   Tab Switcher: Selector de lapelas
   Undo Seek: Desfacer o último salto
   Redo Seek: Refacer un salto desfeito
   New Incognito Tab: Crear unha lapela de incógnito nova
   Shortcuts Label: Atallos
+  Refresh Subscriptions: Actualizar o feed de subscricións
 CommandPalette:
   Title: Paleta de ordes
   Open: Abrir a paleta de ordes
@@ -3181,6 +3222,7 @@ Digital Wellbeing:
   Time for bed: "É hora de durmir"
   Bedtime started at: "A túa hora de durmir comezou ás {time}."
   Remind Me in 10 Minutes: "Lembrarmo en 10 minutos"
+  Skip Tonight: "Omitir esta noite"
 Notification Center:
   Notifications: "Notificacións"
   Notifications With Unread: "Notificacións ({count} sen ler)"
@@ -3304,3 +3346,16 @@ Removed Videos:
     Private: "{channel} cambiou un vídeo a privado"
     Unlisted: "{channel} cambiou un vídeo a non listado"
     Unavailable: Un vídeo de {channel} xa non está dispoñible
+Twitch Account:
+  Message Unconfirmed: "Twitch non confirmou a mensaxe, así que quizais non se enviou."
+  Send a Message: Enviar unha mensaxe como {name}
+  Send: Enviar
+  Follow Failed: "Non se puido seguir a {name} en Twitch: {error}"
+  Unfollow Failed: "Non se puido deixar de seguir a {name} en Twitch: {error}"
+  Follows Synced: "Canles seguidas sincronizadas desde Twitch: {added} engadidas, {removed} eliminadas"
+Emote Picker:
+  Emotes: Emotes
+  Search Emotes: Buscar emotes
+  No Emotes Found: Non se atoparon emotes
+  Subscriber Emote: "{name}, para subscritores de nivel {tier}"
+  Follower Emote: "{name}, para seguidores"

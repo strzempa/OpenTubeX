@@ -10,13 +10,14 @@
       hideLabelsSideBar: hideLabelsSideBar && !isSideNavOpen,
       compactNavigation: compactNavigationLabels,
       capacitorTabs: isCapacitor,
-      capacitorPhoneLayout: isCapacitor && !capacitorTabletLayout,
-      capacitorTabletLayout,
-      verticalTabs: useVerticalTabBar,
-      verticalTabsLeft: tabBarPosition === 'left',
-      verticalTabsRight: tabBarPosition === 'right',
-      bottomTabs: isElectron && tabBarPosition === 'bottom',
-      topTabs: (isElectron && tabBarPosition === 'top') || showTabletTabStrip,
+      capacitorPhoneLayout: isCapacitor && !capacitorTabletLayout && !tvLayout,
+      capacitorTabletLayout: capacitorTabletLayout && !tvLayout,
+      tvLayout,
+      verticalTabs: useVerticalTabBar && !tvLayout,
+      verticalTabsLeft: tabBarPosition === 'left' && !tvLayout,
+      verticalTabsRight: tabBarPosition === 'right' && !tvLayout,
+      bottomTabs: isElectron && tabBarPosition === 'bottom' && !tvLayout,
+      topTabs: ((isElectron && tabBarPosition === 'top') || showTabletTabStrip) && !tvLayout,
       customTitleBar: hasCustomTitleBar,
       watchSideNavOverlay: useWatchSideNavOverlay,
       watchSideNavTransitionDisabled
@@ -24,6 +25,7 @@
     :style="appStyle"
   >
     <TabBar
+      v-if="!tvLayout"
       :inert="isAnyPromptOpen"
     />
     <WindowControls
@@ -31,7 +33,7 @@
       @insets="windowControlsInsets = $event"
     />
     <CapacitorTabletTabBar
-      v-if="isCapacitor && store.getters.getTabsEnabled"
+      v-if="isCapacitor && store.getters.getTabsEnabled && !tvLayout"
       :inert="isAnyPromptOpen"
       @request-exit="requestAndroidAppExit"
     />
@@ -45,7 +47,12 @@
       @pointercancel.capture="cancelPageSwipe"
       @click.capture="suppressPageSwipeClick"
     />
+    <TvNavRail
+      v-if="tvLayout"
+      :inert="isAnyPromptOpen"
+    />
     <SideNav
+      v-else
       :inert="isAnyPromptOpen"
       :force-expanded="useWatchSideNavOverlay"
       :data-watch-return-expanded="sideNavOpenBeforeWatchOverlay"
@@ -243,6 +250,13 @@
       :option-values="['yes', 'no']"
       :option-icons="[['fas', 'check'], ['fas', 'xmark']]"
       @click="answerChannelUnsubscribeConfirmation"
+    />
+    <WatchVideoDownloadPrompt
+      v-if="videoLinkDownloadPrompt && supportsYtDlp && store.getters.getEnableDownloads"
+      :video-id="videoLinkDownloadPrompt.videoId"
+      :title="videoLinkDownloadPrompt.title"
+      :thumbnail="videoLinkDownloadPrompt.thumbnail"
+      @close="closeVideoLinkDownloadPrompt"
     />
     <FtPrompt
       v-if="showAndroidExitPrompt"
@@ -700,6 +714,7 @@ import { routerKey, useRoute, useRouter } from 'vue-router'
 import FtFlexBox from './components/ft-flex-box/ft-flex-box.vue'
 import TopNav from './components/TopNav/TopNav.vue'
 import SideNav from './components/SideNav/SideNav.vue'
+import TvNavRail from './components/TvNavRail/TvNavRail.vue'
 import TabBar from './components/TabBar/TabBar.vue'
 import WindowControls from './components/WindowControls/WindowControls.vue'
 import CapacitorTabletTabBar from './components/TabBar/CapacitorTabletTabBar.vue'
@@ -750,7 +765,7 @@ import { updateAppIcon, updateTrayIcon } from './helpers/desktopIcons'
 import { resolveBaseTheme, resolveSystemThemeSettings } from '../appearanceSettings'
 import { calculateColorLuminance, resolveColor } from './helpers/colors'
 import { matchesKeyboardShortcut } from './helpers/keyboardShortcuts'
-import { deactivateActiveRangeInput, hasVisibleGamepadLayer, initializeGamepadNavigation, initializeRemoteNavigation } from './helpers/gamepadNavigation'
+import { deactivateActiveRangeInput, hasVisibleGamepadLayer, initializeGamepadNavigation, initializeRemoteNavigation, restorePageFocus } from './helpers/gamepadNavigation'
 import { initializeAndroidBack } from './helpers/androidBack'
 import {
   combineAndroidBackPreviews,
@@ -779,6 +794,7 @@ import { fetchReleasePages, findUpdateReleases, formatReleaseChangelog, isOlderR
 import { copyToClipboard, isUnloadedBackgroundTabClick, openExternalLink, openInExternalPlayer, openInternalPath, shareLink, showToast } from './helpers/utils'
 import { titleUnloadedTabsFromSavedData } from './helpers/unloadedTabTitles'
 import { channelUnsubscribeConfirmation, getChannelLinkDetails, getChannelLinkMenuItems } from './helpers/channel-context-menu'
+import { getAppLinkUrl, getVideoLinkDetails, getVideoLinkMenuItems, videoLinkDownloadPrompt } from './helpers/youtube-link-context-menu'
 import { initializeCapacitorLiveReminderActions } from './helpers/liveReminders'
 import {
   getSettingsNotificationTarget,
@@ -842,11 +858,12 @@ import { startPlayerScriptRefresh } from './helpers/api/playerScriptRefresh'
 import { installFocusClearance } from './helpers/focusClearance'
 import { getTabsKeptLoaded } from './tabs/TabResidency'
 import { initializeCapacitorPullToRefresh } from './helpers/capacitorPullToRefresh'
-import { initializeHapticFeedback } from './helpers/mobileHaptics'
+import { initializeHapticFeedback, lightHaptic } from './helpers/mobileHaptics'
 import { getWebViewHeapStatistics, startMemoryPressureMonitor } from './helpers/memoryPressure'
 import { collapseSeparators } from './helpers/menuSeparators'
 import { supportsYouTubeAccount } from './helpers/youtube-account-state'
 import { holdWindowedLists } from './helpers/windowedList'
+import WatchVideoDownloadPrompt from './components/WatchVideoDownloadPrompt/lazyWatchVideoDownloadPrompt'
 
 const SharedYoutubeLinkPrompt = defineAsyncComponent(() => import('./components/SharedYoutubeLinkPrompt/SharedYoutubeLinkPrompt.vue'))
 const FtAddToPlaylistDropdown = defineAsyncComponent(() => import('./components/FtAddToPlaylistDropdown/FtAddToPlaylistDropdown.vue'))
@@ -857,6 +874,7 @@ const FtTutorialOverlay = defineAsyncComponent(() => import('./components/FtTuto
 const FtCommandPalette = defineAsyncComponent(() => import('./components/FtCommandPalette/FtCommandPalette.vue'))
 const TabOrganizer = defineAsyncComponent(() => import('./components/TabOrganizer/TabOrganizer.vue'))
 const OPEN_TAB_ORGANIZER_EVENT = 'opentubex:open-tab-organizer'
+const REFRESH_SUBSCRIPTIONS_EVENT = 'opentubex:refresh-subscriptions'
 
 const route = useRoute()
 const router = useRouter()
@@ -1120,7 +1138,9 @@ const capacitorLayoutMode = computed(() => store.getters.getCapacitorLayoutMode)
 const capacitorTabletLayout = computed(() => isCapacitor && (
   usesCapacitorTabletLayout(capacitorLayoutMode.value, automaticTabletTabStrip.value)
 ))
-const showTabletTabStrip = computed(() => capacitorTabletLayout.value && store.getters.getTabsEnabled)
+const tvLayout = computed(() => store.getters.getTvLayout)
+useRootClass('appTvLayout', tvLayout)
+const showTabletTabStrip = computed(() => capacitorTabletLayout.value && store.getters.getTabsEnabled && !tvLayout.value)
 tabletTabStripQuery.addEventListener('change', handleTabletTabStripChange)
 
 const appStyle = computed(() => {
@@ -1144,7 +1164,7 @@ function handleTabletTabStripChange(event) {
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const useWatchSideNavOverlay = computed(() => {
-  return store.getters.getHideSideBarOnWatchPages && isPlayerRoutePath(route.path)
+  return store.getters.getHideSideBarOnWatchPages && isPlayerRoutePath(route.path) && !tvLayout.value
 })
 
 const sideNavOpenBeforeWatchOverlay = ref(null)
@@ -2200,6 +2220,11 @@ onMounted(async () => {
         .then(({ startYouTubeSync }) => { if (!appUnmounted) startYouTubeSync() })
         .catch(error => console.error('Failed to start YouTube sync', error))
     }
+    if (supportsYtDlp) {
+      import('./helpers/twitchFollowSync')
+        .then(({ startTwitchFollowSync }) => { if (!appUnmounted) startTwitchFollowSync() })
+        .catch(error => console.error('Failed to start Twitch sync', error))
+    }
 
     dataReady.value = true
 
@@ -3072,6 +3097,10 @@ watch(television, enabled => {
   }
 }, { immediate: true })
 onBeforeUnmount(() => removeRemoteNavigation?.())
+// Back from a video returns the remote's focus to where the page had it.
+watch(() => route.fullPath, () => {
+  if (television.value) requestAnimationFrame(() => requestAnimationFrame(restorePageFocus))
+}, { flush: 'post' })
 
 // On <html>, like hideOutlines, so every list in the document matches.
 watch(() => store.getters.getTitleLineLimit, lines => {
@@ -3084,8 +3113,10 @@ watch(() => store.getters.getLinkUnderline, value => {
   document.documentElement.dataset.linkUnderline = value
 }, { flush: 'sync', immediate: true })
 
+// Mobile apps only dim behind dialogs and sheets: Android WebViews blur the page
+// again on every frame a sheet moves or the page under it changes, which stutters.
 watch(() => store.getters.getModalBackdrop, value => {
-  document.documentElement.dataset.modalBackdrop = value
+  document.documentElement.dataset.modalBackdrop = isCapacitor ? 'dim' : value
 }, { flush: 'sync', immediate: true })
 
 watch(() => store.getters.getUiDensity, value => {
@@ -3582,6 +3613,13 @@ function handleKeyboardShortcuts(event) {
   }
 
   if (commandPaletteOpen.value || tabOrganizerOpen.value) return
+
+  if (matchesKeyboardShortcut(event, shortcuts.REFRESH_SUBSCRIPTIONS) &&
+    !isAnyPromptOpen.value && !isTypingTarget(event.target)) {
+    event.preventDefault()
+    if (!event.repeat) window.dispatchEvent(new CustomEvent(REFRESH_SUBSCRIPTIONS_EVENT))
+    return
+  }
 
   if (matchesKeyboardShortcut(event, shortcuts.COPY_CURRENT_URL)) {
     event.preventDefault()
@@ -4509,14 +4547,29 @@ async function handleMobileLinkContextMenu(event) {
 
   event.preventDefault()
   event.stopPropagation()
+  const video = getVideoLinkDetails(link)
+  if (video) {
+    // The video's commands include opening, copying and sharing its link
+    openMobileContextActions({
+      title: video.title || link.textContent?.trim() || link.href,
+      actions: getVideoLinkMenuItems(video, { t, locale })
+    })
+    lightHaptic()
+    return
+  }
+
   if (!mobileContextActions.value && !mobileContextLink.value) rememberMobileContextFocus()
-  const channel = getChannelLinkDetails(link)
+  const channel = getChannelLinkDetails(link, getAppLinkUrl(link.href))
   mobileContextActions.value = channel
     ? { title: channel.name, actions: getChannelLinkMenuItems(channel, t) }
     : null
   mobileContextLink.value = link
   await nextTick()
   focusMobileLinkActions()
+}
+
+function closeVideoLinkDownloadPrompt() {
+  videoLinkDownloadPrompt.value = null
 }
 
 /** @param {'yes' | 'no' | null} answer */
@@ -5388,4 +5441,5 @@ function handleDragStart(event) {
 </script>
 
 <style src="./themes.css" />
+<style src="./tvLayout.css" />
 <style scoped src="./App.css" />

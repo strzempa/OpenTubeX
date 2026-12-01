@@ -348,6 +348,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Verwijdert video's zodra ze de drempel voor het percentage bekeken uit de privacyinstellingen bereiken."
   Removal threshold: "Verwijderdrempel"
   Removal threshold Tooltip: "Video's worden verwijderd zodra het geselecteerde percentage is bereikt en er niet meer dan 2 minuten over zijn. Bij 0% gebeurt dit wanneer het afspelen begint. Bij 100% wanneer het afspelen eindigt."
+  Play audio only: "Alleen audio afspelen"
+  Play audio only Tooltip: "Speelt de video's van deze afspeellijst af met audioformaten, wat data bespaart. Tijdens het kijken kun je overschakelen naar videoformaten."
   Repair Playlists: Afspeellijsten herstellen
   Repair Description: Herstel ontbrekende videogegevens na het importeren van afspeellijsten. De volgorde van video's in afspeellijsten blijft gelijk.
   Remove Unavailable Videos: "Verwijder niet-beschikbare video's"
@@ -470,6 +472,7 @@ Settings:
     Sync Now: "Nu synchroniseren"
     Synced: "Gesynchroniseerd met YouTube"
     Sync Failed: "Kan niet synchroniseren met YouTube: {error}"
+    Play With Account: "Geblokkeerde video's automatisch met dit account afspelen"
   Diagnostics:
     Diagnostics: Diagnostiek
     Description: Zolang het diagnoselogboek is ingeschakeld, bewaart OpenTubeX recente logberichten in het geheugen zodat je ze aan bugrapporten kunt toevoegen. Het slaat ze nooit uit zichzelf op en verstuurt ze nooit, en als je het logboek uitschakelt, worden ze verwijderd. Rapporten laten cookies, tokens, IP-adressen en URL-parameters weg, maar kunnen ID's bevatten van video's die je hebt afgespeeld, dus controleer een rapport voordat je het deelt.
@@ -542,6 +545,8 @@ Settings:
     Advanced: Geavanceerd
     Advanced Description: Back-ends, buffering, externe hulpmiddelen, proxy en diagnostiek
     Alternative providers: Providers voor video en metadata
+    Providers: Aanbieders
+    System: Systeem
   Highlight Changed Settings: Instellingen markeren die afwijken van de standaardwaarden
   Reset Setting to Default: Deze instelling terugzetten op de standaardwaarde
   Performance Impact:
@@ -657,13 +662,16 @@ Settings:
       Enable Post Translations: Vertaling van posts inschakelen
       Never Translate: Tekst nooit vertalen uit het
       Choose Language: Kies een taal
-      Description: Tekst in de taal van de app is al uitgesloten. Voeg andere talen toe die je kunt lezen.
+      Description: Tekst in de taal van de app is al uitgesloten. Voeg andere talen toe die je kunt lezen. Onvertaalde videotekst en automatische nasynchronisatie gebruiken deze lijst ook.
       Remove Language: Tekst in het {language} weer vertalen
     Avoid translation:
       Avoid translation: Onvertaalde videotekst verkiezen
       Disabled: Uitgeschakeld
       Watch Only: Alleen video-interface
       Entire App: Hele app
+      Untranslated Languages: Onvertaalde talen
+      All Languages: Alle talen
+      Readable Languages: Talen die je kunt lezen
     Playlist View Type:
       Playlist View Type: Weergavetype voor afspeellijsten
     Show Thumbnail Previews: Voorbeelden van miniaturen tonen
@@ -680,6 +688,9 @@ Settings:
       Tablet: 'Tablet'
     Video View Type:
       Full Width: Volledige breedte
+      Per-Page View Types: Weergavetypen per pagina
+      Global Setting: Algemene instelling gebruiken ({viewType})
+      For Page: Type videoweergave voor {page}
     Grid Columns:
       Grid Columns: Rasterkolommen
       Playlist Grid Columns: Rasterkolommen voor afspeellijsten
@@ -740,6 +751,7 @@ Settings:
     Invalid Engine: Voer een naam en een geldige HTTP- of HTTPS-zoek-URL met %s in.
     Engine Limit: Je kunt maximaal {count} aangepaste zoekmachines toevoegen.
   Theme Settings:
+    TV Layout: Tv-indeling
     Toggle Playback With Tab Icon: Afspelen en pauzeren met het tabbladpictogram
     Show New Tab Button Next to Tabs: Knop Nieuw tabblad naast de tabbladen tonen
     Theme and Colors: "Thema en kleuren"
@@ -955,9 +967,6 @@ Settings:
     Minimum Pause Before Rewinding: "Minimale pauze voor terugspoelen"
     Mono Audio: 'Mono-audio'
     Normalize Loudness: 'Volume normaliseren'
-    Show Mono Audio Toggle: 'Schakelaar voor mono-audio tonen'
-    Show Mirror Video Toggle: "Schakelaar voor 'Video spiegelen' tonen"
-    Show Rotate Video Menu: "Menu Video draaien weergeven"
     Default Media Format:
       Default Media Format: 'Standaardmediaformaat'
     Pause on Stream Recovery: "Pauzeren bij streamherstel"
@@ -983,13 +992,10 @@ Settings:
       Quality Limit on Metered Networks: "Maximale kwaliteit op netwerken met datalimiet"
       No Limit: "Geen limiet"
       Tooltip: "Op mobiele data en andere netwerken met een datalimiet starten video's in deze kwaliteit of lager. Je kunt in de speler nog steeds een hogere kwaliteit kiezen."
-    Show Music Mode Toggle: "Schakelaar voor muziekmodus tonen"
     Enable DLNA Casting: "DLNA-casting inschakelen"
     Skip Unavailable Playlist Videos: "Niet-beschikbare video's in afspeellijsten overslaan"
     Lights Off: Lichten uit
     Mirror Video: "Video spiegelen"
-    Show Lights Off Toggle: Schakelaar voor 'Lichten uit' tonen
-    Show Volume Boost Toggle: "Schakelaar voor volumeversterking tonen"
     Swipe Gestures:
       Fullscreen Brightness: Maximale helderheid op volledig scherm
       Left: Vegen aan de linkerkant
@@ -1072,11 +1078,9 @@ Settings:
     Autoplay Next Short: Volgende Short automatisch afspelen
     Remember Volume: Volume onthouden
     Skip Silence: Stiltes overslaan
-    Show Skip Silence Toggle: Schakelaar voor stiltes overslaan tonen
     Enable Skip Silence by Default: Stiltes standaard overslaan
     Enable Video Zoom: Videozoom inschakelen
     Enable Seek History: Spoelgeschiedenis inschakelen
-    Show Seek Bar Filmstrip: "Filmstrip van zoekbalk tonen"
     Voice-over Translation:
       Title: Voice-oververtaling
       Attribution: (mogelijk gemaakt door Yandex)
@@ -1130,6 +1134,8 @@ Settings:
       Shorts: Shorts
       Screenshots: Schermafbeeldingen
       Timestamp Notes: Notities met tijdstempel
+      Volume: Volume
+      Seeking: Spoelen
     Enable FCast: "FCast inschakelen"
     Ask Before Preloading Large Playlists: "Vragen voordat grote afspeellijsten vooraf worden geladen"
     Timestamp Notes:
@@ -1161,6 +1167,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Smart-tv's en mediaspelers in je netwerk
       Cast To: Casten naar
+      Hide Video Description: Maakt de video zwart terwijl hij blijft afspelen
+    Auto Select Dubs: Video's in talen die je niet kunt lezen nagesynchroniseerd afspelen
   Channel Settings:
     Channel Settings: Kanaalinstellingen
     Channel Settings Description: Onthoud de instellingen die je tijdens het kijken kiest afzonderlijk voor elk kanaal, zodat ze weer worden toegepast wanneer je een andere video van dat kanaal bekijkt.
@@ -1385,7 +1393,7 @@ Settings:
     Tab Image Cache Effect: Afbeeldingen van tabbladen kunnen kort verdwijnen en worden opnieuw aangemaakt wanneer de tabbladen worden gebruikt.
     Playback Caches: Afspeelcaches
     Playback Caches Description: Bewaart URL's van yt-dlp-streams tussen appsessies en YouTube-spelerbestanden. De URL-cache geldt alleen voor streams die met yt-dlp zijn opgehaald.
-    Playback URL Cache Entry Size: Cachelimiet voor URL van yt-dlp-stream
+    Playback URL Cache Entry Size: Cachegrootte voor URL's van yt-dlp-streams per video
     Playback URL Cache Entry Size Tooltip: Stelt de maximale grootte van elk gecacht item voor een yt-dlp-stream in. Stel dit in op 0 MB om permanente caching van yt-dlp-streams uit te schakelen.
     Clear Playback Caches: Afspeelcaches wissen
     Clear Playback Caches Confirmation: Caches van yt-dlp en de speler wissen?
@@ -1835,6 +1843,7 @@ Settings:
     Custom Color: Aangepaste kleur
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: DeArrow-badge altijd tonen
+    Segment Categories: Segmentcategorieën
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Return YouTube Dislike inschakelen
@@ -1874,6 +1883,20 @@ Settings:
     Hint: "Wijzig de volgorde van de tabbladen op de pagina Abonnementen. Verborgen tabbladen behouden hun plek voor wanneer je ze weer toont."
     Hidden: "(verborgen)"
   Profile Setting: "Alleen gebruikt door {profile}. Selecteer om in plaats daarvan de gedeelde waarde te gebruiken."
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch-account
+    Unofficial App Warning: OpenTubeX is geen officiële Twitch-app. Als u inlogt, wordt wat u hier doet aan uw Twitch-account gekoppeld, en Twitch kan accounts die onofficiële apps gebruiken beperken.
+    Sign In Explanation: "OpenTubeX logt in zoals de tv-app van Twitch: u keurt het inloggen goed op de website van Twitch en OpenTubeX ziet uw wachtwoord nooit. De aanmelding blijft op dit apparaat en wordt niet gesynchroniseerd of in back-ups opgenomen. Als u bent ingelogd, kunt u chatten, de kanalen die u volgt synchroniseren en streams en video's bekijken in kwaliteiten die Twitch alleen aan ingelogde kijkers aanbiedt, zoals 1440p, waar dit apparaat ze kan afspelen."
+    Sign In Instructions: Open de inlogpagina, log in bij Twitch en voer de onderstaande code in.
+    Sign In: Inloggen
+    Sign Out: Uitloggen
+    Signed In As: Ingelogd bij Twitch als {name}
+    Signed Out: Uitgelogd bij Twitch
+    Revoke Failed: Afgemeld bij Twitch, maar Twitch heeft niet bevestigd dat de aanmelding is beëindigd. U kunt de verbinding verbreken onder Verbindingen in uw Twitch-instellingen.
+    Signed out by Twitch: Twitch heeft de aanmelding beëindigd. Log opnieuw in via Instellingen om uw account te blijven gebruiken.
+    Sync Follows: Gevolgde kanalen synchroniseren met Twitch
+    Synced: Gesynchroniseerd met Twitch
+    Sync Failed: "Kan niet synchroniseren met Twitch: {error}"
 Tutorial:
   Skip: Overslaan
   Next: Volgende
@@ -2000,6 +2023,7 @@ Channel:
   Show refresh errors: "Vernieuwingsfouten tonen"
   Track removed videos: Verwijderde video's bijhouden
 Video:
+  Live videos cannot be marked as watched: 'Livestreams en aankomende video''s kunnen pas als bekeken worden gemarkeerd als ze zijn afgelopen'
   Play in Background: "Op de achtergrond afspelen"
   Info panel source: 'Bron: {source}'
   External DRM Protected: "Video's die beschermd worden door DRM kunnen niet worden afgespeeld in OpenTubeX omdat ze propriëtaire onderdelen met gesloten broncode vereisen."
@@ -2099,6 +2123,11 @@ Video:
   Close Live Chat Replay: Herhaling van livechat sluiten
   Live Chat Settings: Instellingen voor livechat
   Show Live Chat Timestamps: Tijdsaanduidingen tonen
+  Chat Emotes:
+    Twitch: Twitch-emotes
+    BetterTTV: BetterTTV-emotes
+    FrankerFaceZ: FrankerFaceZ-emotes
+    SevenTV: 7TV-emotes
   Chat Filter: Chatfilter
   Top Chat: Topchat
   All Messages: Alle berichten
@@ -2345,6 +2374,7 @@ Video:
       Copy as Markdown: Kopiëren als Markdown
       Copied: Notitie gekopieerd als Markdown
       Obsidian Failed: Kan Obsidian niet openen
+    Hide Video: Video verbergen
   Watch:
     'Remaining preroll-ad time: {remindingTimeSeconds}s': 'Resterende tijd van preroll-advertentie: {remindingTimeSeconds}s'
     'Remaining SABR backoff time: {remindingTimeSeconds}s': 'Resterende SABR-wachttijd: {remindingTimeSeconds}s'
@@ -2388,6 +2418,8 @@ Video:
     Run: "Uitvoeren"
     LaunchCanceledTemplate: "{externalPlayer} is niet geopend"
   Save Thumbnail: Miniatuur opslaan
+  IP block account hint: OpenTubeX kan deze video's ook met uw YouTube-account afspelen. Log in via Instellingen > Accounts en synchronisatie.
+  Retry With YouTube Account: Opnieuw proberen met YouTube-account
 Playlist:
   Playlist Already Preloaded: "Alle video's in de afspeellijst zijn al vooraf geladen"
   Playlist Preload Progress: "Video's vooraf laden: {completed} van {requested}"
@@ -2626,6 +2658,7 @@ Tooltips:
     Rate Videos: "Toont knoppen om video's en posts leuk of niet leuk te vinden. Om je beoordeling te tonen, wordt elke video die je opent met je account op YouTube opgezocht, zodat YouTube weet welke video's je opent, ook als ze niet aan je kijkgeschiedenis worden toegevoegd. Beoordelingen van posts worden niet opgezocht, dus alleen de beoordelingen die je hier geeft worden getoond."
     Sync Subscriptions: "Kanalen waarop u zich op YouTube abonneert, worden toegevoegd aan ‘Alle kanalen’, en kanalen waarvan u daar het abonnement opzegt, worden uit elk profiel verwijderd. Abonneren of deabonneren hier in ‘Alle kanalen’ doet hetzelfde op YouTube."
     Sync Playlists: "Uw YouTube-afspeellijsten, ‘Later bekijken’ en ‘Video's die ik leuk vind’ verschijnen in ‘Jouw afspeellijsten’, en wijzigingen die u er hier in aanbrengt, worden ook op YouTube doorgevoerd. Ze worden niet gesynchroniseerd met uw andere apparaten en niet meegenomen wanneer u alle afspeellijsten exporteert of een back-up van uw gegevens maakt. Wanneer u dit uitschakelt of uitlogt, kunt u ze als gewone afspeellijsten op dit apparaat behouden. Hoe dan ook blijven ze op YouTube staan."
+    Play With Account: "Als YouTube weigert een video zonder inloggen af te spelen, bijvoorbeeld door een IP-blokkade, een ‘ik ben geen robot’-controle of een leeftijdsbeperking, vraagt OpenTubeX deze meteen opnieuw op met je account, in plaats van aan te bieden het daarmee opnieuw te proberen. YouTube weet dan welke van deze video's je afspeelt, ook als ze niet aan je kijkgeschiedenis worden toegevoegd."
   General Settings:
     Invidious Instance Credentials: 'Alleen nodig als de instantie om een gebruikersnaam en wachtwoord vraagt. Ze worden alleen op dit apparaat opgeslagen en alleen naar deze instantie verzonden.'
     Reply Notifications: "OpenTubeX controleert de reacties die je volgt op nieuwe antwoorden. Het laat je ook weten wanneer een maker een van je reacties een hartje geeft. Een reactie blijft gevolgd totdat er 30 dagen voorbijgaan zonder nieuwe antwoorden, hartjes of dat je de reactie opent. Maximaal 50 reacties blijven gevolgd, dus als je er meer volgt, stop je met het volgen van de reacties die het langst inactief zijn. Volg een reactie met de belknop ernaast."
@@ -2666,6 +2699,7 @@ Tooltips:
     Notifications: Kies hoe OpenTubeX je op de hoogte brengt van livestreams, nieuwe uploads en automatische downloads. Met Systeem en in de app verschijnen meldingen in OpenTubeX terwijl je het gebruikt en anders als systeemmeldingen, en de bel bewaart ze. Uit verbergt ook de meldingsopties.
     Ignore System Haptics Setting: Trillen bij lang indrukken en gebaren, ook als aanraakfeedback is uitgeschakeld in de instellingen van Android.
     Content Language: De taal waarin YouTube videotitels en -beschrijvingen vertaalt, als er een vertaling is, en die het gebruikt voor datums en aantallen. Geldt alleen voor de lokale API.
+    Untranslated Languages: "'Talen die je kunt lezen' behoudt de vertalingen van YouTube voor titels, beschrijvingen en hoofdstukken van video's, en voor kanaalbeschrijvingen, in andere talen. Je kunt de taal van de app, de taal van de inhoud en de talen lezen die onder 'Vertaling' zijn toegevoegd. De taal van een video komt uit de audio als YouTube die noemt, anders wordt die uit de tekst herkend. Kanaalnamen behouden altijd hun oorspronkelijke tekst."
   Proxy Settings:
     IP Block Recovery Script Path: Pad naar het scriptbestand dat wordt uitgevoerd wanneer een IP-blokkade wordt gedetecteerd. OpenTubeX wacht tot het klaar is en laadt daarna de video opnieuw. Als terugvallen is ingeschakeld, wordt het alleen uitgevoerd wanneer ook dat mislukt.
   Player Settings:
@@ -2702,6 +2736,7 @@ Tooltips:
     Enable Timestamp Notes: "Voegt een spelerknop en de sneltoets N toe die de video pauzeren en een notitie openen die naar het huidige moment linkt. Notities kunnen als Markdown worden gekopieerd of op de computer aan Obsidian worden toegevoegd."
     Obsidian Vault: Naam van de Obsidian-kluis voor notities met tijdstempel. Als deze is ingesteld, kunnen notities aan Obsidian worden toegevoegd. De notities van elke video worden verzameld in een notitie met de naam van de video, in de map van de kluis voor nieuwe notities.
     Double-Tap With Two Fingers to Skip Chapters: "Dubbeltik met twee vingers op de rechterkant van de video om naar het volgende hoofdstuk te gaan, of op de linkerkant om terug te gaan naar het begin van het huidige hoofdstuk. In de eerste 3 seconden van een hoofdstuk gaat de linkerkant in plaats daarvan naar het vorige hoofdstuk, dus door het te herhalen ga je stap voor stap terug door de hoofdstukken."
+    Auto Select Dubs: Als de oorspronkelijke audio van een video in een taal is die je niet kunt lezen, wordt de nagesynchroniseerde versie in een taal die je wel kunt lezen afgespeeld, als die er is. Je kunt de taal van de app, de taal van de inhoud en de talen lezen die onder 'Vertaling' zijn toegevoegd. Je kunt in de speler nog steeds een ander audiospoor kiezen.
   Download Settings:
     Download Folder: Video's worden in deze map opgeslagen. Laat dit leeg om de downloadmap van je systeem te gebruiken.
     Global Additional yt-dlp Arguments: Aanvullende opdrachtregelargumenten die bij elke download aan yt-dlp worden doorgegeven, bijvoorbeeld --cookies-from-browser firefox.
@@ -2751,6 +2786,7 @@ Tooltips:
     Track Removed Videos: Als een video verdwijnt uit de nieuwste uploads van een kanaal waarop je bent geabonneerd, controleert OpenTubeX de video twee keer en toont hem onder Verwijderde video's als hij is verwijderd, privé of verborgen is gemaakt, of niet meer beschikbaar is. Alleen video's die de feeds eerder toonden, kunnen worden opgemerkt, en oudere video's worden af en toe gecontroleerd. Je kunt het voor een kanaal uitschakelen in de abonnementsinstellingen ervan. Vereist de metadatageschiedenis, die hiermee wordt ingeschakeld. Die bewaart hun titels en miniaturen, en als je hem wist, worden ook de verwijderde video's gewist.
     Check Older Videos: Hoe vaak OpenTubeX een deel van de video's controleert die niet meer bij de nieuwste uploads van bijgehouden kanalen horen, en het totale aantal weergaven van sommige kanalen. Als het aantal weergaven van een kanaal daalt, worden de video's ervan eerder gecontroleerd, maar alleen de controle van elke video bepaalt of hij is verwijderd.
   Theme Settings:
+    TV Layout: Toont grote rijen video's waar je met een afstandsbediening doorheen gaat, opent pagina's vanuit een balk aan de zijkant en speelt video's op het hele scherm af. Android TV en Google TV starten met deze optie aan.
     Toggle Playback With Tab Icon: Klikken op het pictogram van een tabblad met een afspelende of gepauzeerde video pauzeert of hervat deze zonder naar dat tabblad te wisselen.
     Only Show Important Notifications: Verbergt meldingen in de app die alleen een actie bevestigen of een status melden, ook als ze Ongedaan maken aanbieden. Fouten, waarschuwingen, herinneringen die je hebt ingesteld en meldingen die om een beslissing vragen, zoals updateverzoeken, worden nog steeds getoond. De voortgang van achtergrondtaken, zoals het vernieuwen van abonnementen, wordt in de algemene voortgangsbalk getoond in plaats van in een melding. Systeemmeldingen worden niet beïnvloed.
     Visible Search Suggestions: "Bepaalt hoeveel items uit de zoekgeschiedenis en suggesties de zoekbalk toont voordat de lijst gaat scrollen. De lijst loopt nooit door voorbij de onderkant van het venster."
@@ -2769,6 +2805,8 @@ Tooltips:
     Disable Hardware Acceleration: Schakelt GPU-hardwareversnelling uit. Kan grafische problemen oplossen, maar zal waarschijnlijk de prestaties verminderen.
   SponsorBlock Settings:
     Always Show DeArrow Badge: Houd de DeArrow-knop zichtbaar op video's waarvan de titel of miniatuur door DeArrow is vervangen, in plaats van alleen bij aanwijzen.
+  Twitch Account Settings:
+    Sync Follows: Kanalen die u op Twitch volgt, worden hier ook gevolgd, en kanalen die u daar ontvolgt, worden hier ook ontvolgd. Een Twitch-kanaal hier volgen of ontvolgen doet hetzelfde op Twitch. De eerste synchronisatie voegt alleen kanalen toe.
 The playlist is at the beginning. Enable loop to continue playing: De afspeellijst staat aan het begin. Schakel herhalen in om door te gaan met afspelen
 External link opening has been disabled in Settings → Privacy: Het openen van externe links is uitgeschakeld via Instellingen → Privacy
 Screenshot Clipboard Success: Schermafbeelding op klembord opgeslagen
@@ -2810,11 +2848,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: A-B-herhaling wissen
   Video Zoom In: Inzoomen op de video
   Video Zoom Out: Uitzoomen op de video
+  Rotate Video Clockwise: Video rechtsom draaien
+  Rotate Video Counterclockwise: Video linksom draaien
   Tab Switcher: Tabbladwisselaar
   Undo Seek: Laatste sprong ongedaan maken
   Redo Seek: Ongedaan gemaakte sprong opnieuw uitvoeren
   New Incognito Tab: Nieuw incognitotabblad maken
   Shortcuts Label: Sneltoetsen
+  Refresh Subscriptions: Abonnementenfeed vernieuwen
 CommandPalette:
   Title: Opdrachtpalet
   Open: Opdrachtpalet openen
@@ -3189,6 +3230,7 @@ Digital Wellbeing:
   Time for bed: "Het is bedtijd"
   Bedtime started at: "Je bedtijd begon om {time}."
   Remind Me in 10 Minutes: "Over 10 minuten herinneren"
+  Skip Tonight: "Vanavond overslaan"
 Notification Center:
   Notifications: "Meldingen"
   Notifications With Unread: "Meldingen ({count} ongelezen)"
@@ -3312,3 +3354,16 @@ Removed Videos:
     Private: "{channel} heeft een video privé gemaakt"
     Unlisted: "{channel} heeft een video verborgen"
     Unavailable: Een video van {channel} is niet meer beschikbaar
+Twitch Account:
+  Message Unconfirmed: "Twitch heeft het bericht niet bevestigd, dus het is mogelijk niet verzonden."
+  Send a Message: Bericht versturen als {name}
+  Send: Versturen
+  Follow Failed: "Kan {name} niet volgen op Twitch: {error}"
+  Unfollow Failed: "Kan {name} niet ontvolgen op Twitch: {error}"
+  Follows Synced: "Gevolgde kanalen gesynchroniseerd vanaf Twitch: {added} toegevoegd, {removed} verwijderd"
+Emote Picker:
+  Emotes: Emotes
+  Search Emotes: Emotes zoeken
+  No Emotes Found: Geen emotes gevonden
+  Subscriber Emote: "{name}, voor abonnees van niveau {tier}"
+  Follower Emote: "{name}, voor volgers"

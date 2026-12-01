@@ -349,6 +349,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Videoları, Gizlilik ayarlarında belirlenen izlenmiş sayılma yüzdesi eşiğine ulaştıkları anda kaldırır."
   Removal threshold: "Kaldırma eşiği"
   Removal threshold Tooltip: "Videolar seçilen yüzdeye ulaştığında ve en fazla 2 dakika kaldığında kaldırılır. %0'da oynatma başladığında, %100'de ise oynatma bittiğinde kaldırılır."
+  Play audio only: "Yalnızca sesi oynat"
+  Play audio only Tooltip: "Bu oynatma listesindeki videoları ses biçimleriyle oynatır ve veri tasarrufu sağlar. İzlerken video biçimlerine geçebilirsiniz."
   Repair Playlists: Oynatma listelerini onar
   Repair Description: Oynatma listelerini içe aktardıktan sonra eksik video bilgilerini geri yükleyin. Oynatma listesi sırası değişmez.
   Remove Unavailable Videos: "Kullanılamayan videoları kaldır"
@@ -465,6 +467,7 @@ Settings:
     Sync Now: "Şimdi eşitle"
     Synced: "YouTube ile eşitlendi"
     Sync Failed: "YouTube ile eşitlenemedi: {error}"
+    Play With Account: "Engellenen videoları otomatik olarak bu hesapla oynat"
   Diagnostics:
     Diagnostics: Tanılama
     Description: Tanılama günlüğü açıkken OpenTubeX, hata raporlarına ekleyebilmeniz için son günlük iletilerini bellekte tutar. Bunları hiçbir zaman kendiliğinden kaydetmez veya göndermez ve günlüğü kapatmak bunları siler. Raporlar çerezleri, belirteçleri, IP adreslerini ve URL parametrelerini içermez, ancak oynattığınız videoların kimliklerini içerebilir; bu yüzden paylaşmadan önce raporu kontrol edin.
@@ -537,6 +540,8 @@ Settings:
     Advanced: Gelişmiş
     Advanced Description: Arka uçlar, arabelleğe alma, harici araçlar, vekil sunucu ve tanılama
     Alternative providers: Video ve meta veri sağlayıcıları
+    Providers: Sağlayıcılar
+    System: Sistem
   Highlight Changed Settings: Varsayılanlardan farklı ayarları vurgula
   Reset Setting to Default: Bu ayarı varsayılanına sıfırla
   Performance Impact:
@@ -652,13 +657,16 @@ Settings:
       Enable Post Translations: Gönderi çevirilerini etkinleştir
       Never Translate: Şu dildeki metinleri asla çevirme
       Choose Language: Bir dil seçin
-      Description: Uygulama dilindeki metinler zaten çevrilmez. Okuyabildiğiniz diğer dilleri ekleyin.
+      Description: Uygulama dilindeki metinler zaten çevrilmez. Okuyabildiğiniz diğer dilleri ekleyin. Çevrilmemiş video metni ve otomatik dublajlar da bu listeyi kullanır.
       Remove Language: '{language} dilindeki metinleri yeniden çevir'
     Avoid translation:
       Avoid translation: Çevrilmemiş video metnini tercih et
       Disabled: Devre dışı
       Watch Only: Yalnızca Video Arayüzü
       Entire App: Tüm Uygulama
+      Untranslated Languages: Çevrilmemiş diller
+      All Languages: Tüm Diller
+      Readable Languages: Okuyabildiğiniz Diller
     Playlist View Type:
       Playlist View Type: Oynatma Listesi Görünüm Türü
     Show Thumbnail Previews: Küçük resim önizlemelerini göster
@@ -675,6 +683,9 @@ Settings:
       Tablet: 'Tablet'
     Video View Type:
       Full Width: Tam genişlik
+      Per-Page View Types: Sayfaya Göre Görüntüleme Düzenleri
+      Global Setting: Genel ayarı kullan ({viewType})
+      For Page: "{page} için Video Görüntüleme Düzeni"
     Grid Columns:
       Grid Columns: Izgara sütunları
       Playlist Grid Columns: Oynatma listesi ızgara sütunları
@@ -735,6 +746,7 @@ Settings:
     Invalid Engine: Bir ad ve %s içeren geçerli bir HTTP veya HTTPS arama URL'si girin.
     Engine Limit: En fazla {count} özel arama motoru ekleyebilirsiniz.
   Theme Settings:
+    TV Layout: TV düzeni
     Toggle Playback With Tab Icon: Sekme simgesiyle oynat ve duraklat
     Show New Tab Button Next to Tabs: Yeni Sekme Düğmesini Sekmelerin Yanında Göster
     Theme and Colors: "Tema ve renkler"
@@ -950,9 +962,6 @@ Settings:
     Minimum Pause Before Rewinding: "Geri sarmadan önce en kısa duraklatma"
     Mono Audio: 'Mono ses'
     Normalize Loudness: 'Ses yüksekliğini normalleştir'
-    Show Mono Audio Toggle: 'Mono ses düğmesini göster'
-    Show Mirror Video Toggle: "Video aynalama düğmesini göster"
-    Show Rotate Video Menu: "Videoyu döndür menüsünü göster"
     Pause on Stream Recovery: "Akış kurtarmada duraklat"
     Buffering:
       Buffering: Arabelleğe Alma
@@ -976,13 +985,10 @@ Settings:
       Quality Limit on Metered Networks: "Sınırlı Ağlarda Kalite Sınırı"
       No Limit: "Sınır Yok"
       Tooltip: "Mobil veride ve diğer sınırlı ağlarda videolar bu kalitede veya daha düşük kalitede başlar. Oynatıcıda yine de daha yüksek bir kalite seçebilirsiniz."
-    Show Music Mode Toggle: "Müzik modu düğmesini göster"
     Enable DLNA Casting: "DLNA yayınını etkinleştir"
     Skip Unavailable Playlist Videos: "Oynatma listelerindeki kullanılamayan videoları atla"
     Lights Off: Işıkları kapat
     Mirror Video: "Videoyu aynala"
-    Show Lights Off Toggle: Işıkları kapatma düğmesini göster
-    Show Volume Boost Toggle: "Ses yükseltme düğmesini göster"
     Swipe Gestures:
       Fullscreen Brightness: Tam ekranda en yüksek parlaklık
       Left: Sol tarafta kaydırma
@@ -1061,11 +1067,9 @@ Settings:
     Autoplay Next Short: Sonraki Kısa Videoyu Otomatik Oynat
     Remember Volume: Ses Düzeyini Hatırla
     Skip Silence: Sessizliği Atla
-    Show Skip Silence Toggle: Sessizliği Atlama Düğmesini Göster
     Enable Skip Silence by Default: Sessizliği Atlamayı Varsayılan Olarak Etkinleştir
     Enable Video Zoom: Video Yakınlaştırmayı Etkinleştir
     Enable Seek History: Atlama Geçmişini Etkinleştir
-    Show Seek Bar Filmstrip: "Sarma çubuğu kare şeridini göster"
     Voice-over Translation:
       Title: Seslendirme çevirisi
       Attribution: (Yandex tarafından desteklenmektedir)
@@ -1112,6 +1116,8 @@ Settings:
       Shorts: Shorts
       Screenshots: Ekran görüntüleri
       Timestamp Notes: Zaman Damgalı Notlar
+      Volume: Ses düzeyi
+      Seeking: Sarma
     Enable FCast: "FCast özelliğini etkinleştir"
     Screenshot:
       Legacy Formats: "Eski biçimler"
@@ -1146,6 +1152,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Ağınızdaki akıllı TV'ler ve medya oynatıcılar
       Cast To: Yayınlama hedefi
+      Hide Video Description: Video oynatılmaya devam ederken görüntüyü siyaha çevirir
+    Auto Select Dubs: Okuyamadığınız dillerdeki videoları dublajlı oynat
   Channel Settings:
     Channel Settings: Kanal Ayarları
     Channel Settings Description: İzlerken seçtiğiniz ayarları her kanal için ayrı ayrı hatırlayarak kanalın bir sonraki videosunda yeniden uygular.
@@ -1370,7 +1378,7 @@ Settings:
     Tab Image Cache Effect: Sekme görselleri kısa süreliğine kaybolabilir ve sekmeler kullanıldıkça yeniden oluşturulur.
     Playback Caches: Oynatma önbellekleri
     Playback Caches Description: Uygulama oturumları arasında yt-dlp akış URL'lerini ve YouTube oynatıcı dosyalarını saklar. URL önbelleği yalnızca yt-dlp ile getirilen akışlar için geçerlidir.
-    Playback URL Cache Entry Size: yt-dlp akış URL'si önbellek sınırı
+    Playback URL Cache Entry Size: Video başına yt-dlp akış URL'si önbellek boyutu
     Playback URL Cache Entry Size Tooltip: Önbelleğe alınan her yt-dlp akış kaydının en büyük boyutunu belirler. yt-dlp akışlarında kalıcı önbelleği devre dışı bırakmak için 0 MB olarak ayarlayın.
     Clear Playback Caches: Oynatma önbelleklerini temizle
     Clear Playback Caches Confirmation: yt-dlp ve oynatıcı önbellekleri temizlensin mi?
@@ -1804,6 +1812,7 @@ Settings:
     Custom Color: Özel renk
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: DeArrow rozetini her zaman göster
+    Segment Categories: Bölüm kategorileri
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Return YouTube Dislike'ı Etkinleştir
@@ -1838,6 +1847,20 @@ Settings:
     Hint: "Abonelikler sayfasındaki sekmelerin sırasını değiştirin. Gizlenen sekmeler, yeniden gösterdiğinizde yerlerini korur."
     Hidden: "(gizli)"
   Profile Setting: "Yalnızca {profile} kullanır. Bunun yerine ortak değeri kullanmak için seçin."
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch Hesabı
+    Unofficial App Warning: OpenTubeX resmi bir Twitch uygulaması değildir. Oturum açtığınızda burada yaptıklarınız Twitch hesabınızla ilişkilendirilir ve Twitch resmi olmayan uygulamalar kullanan hesapları kısıtlayabilir.
+    Sign In Explanation: "OpenTubeX, Twitch'in TV uygulaması gibi oturum açar: oturum açmayı Twitch'in web sitesinde onaylarsınız ve OpenTubeX şifrenizi hiçbir zaman görmez. Oturum bu cihazda kalır; eşitlenmez ve yedeklenmez. Oturum açtığınızda sohbete katılabilir, takip ettiğiniz kanalları eşitleyebilir ve yayınlarla videoları Twitch'in yalnızca oturum açmış izleyicilere sunduğu kalitelerde, örneğin bu cihaz oynatabiliyorsa 1440p'de izleyebilirsiniz."
+    Sign In Instructions: Oturum açma sayfasını açın, Twitch'te oturum açın ve aşağıdaki kodu girin.
+    Sign In: Oturum aç
+    Sign Out: Oturumu kapat
+    Signed In As: Twitch'te {name} olarak oturum açıldı
+    Signed Out: Twitch oturumu kapatıldı
+    Revoke Failed: Twitch oturumu kapatıldı, ancak Twitch oturumun sonlandığını onaylamadı. Bağlantıyı Twitch ayarlarınızdaki Bağlantılar bölümünden kesebilirsiniz.
+    Signed out by Twitch: Twitch oturumu sonlandırdı. Hesabınızı kullanmaya devam etmek için Ayarlar'da yeniden oturum açın.
+    Sync Follows: Takip edilen kanalları Twitch ile eşitle
+    Synced: Twitch ile eşitlendi
+    Sync Failed: "Twitch ile eşitlenemedi: {error}"
 Tutorial:
   Skip: Atla
   Next: İleri
@@ -1952,6 +1975,7 @@ Channel:
   Show refresh errors: "Yenileme hatalarını göster"
   Track removed videos: Kaldırılan videoları izle
 Video:
+  Live videos cannot be marked as watched: 'Canlı yayınlar ve yaklaşan videolar ancak sona erdikten sonra izlendi olarak işaretlenebilir'
   Play in Background: "Arka Planda Oynat"
   Info panel source: 'Kaynak: {source}'
   External DRM Protected: "DRM korumalı videolar, özel kapalı kaynak bileşenleri gerektirdiğinden OpenTubeX ile oynatılamaz."
@@ -2045,6 +2069,11 @@ Video:
   Close Live Chat Replay: Canlı Sohbet Tekrarını Kapat
   Live Chat Settings: Canlı sohbet ayarları
   Show Live Chat Timestamps: Zaman damgalarını göster
+  Chat Emotes:
+    Twitch: "Twitch emote'ları"
+    BetterTTV: "BetterTTV emote'ları"
+    FrankerFaceZ: "FrankerFaceZ emote'ları"
+    SevenTV: 7TV emote'ları
   Chat Filter: Sohbet süzgeci
   Top Chat: Öne çıkan sohbet
   All Messages: Tüm mesajlar
@@ -2286,6 +2315,7 @@ Video:
       Copy as Markdown: Markdown Olarak Kopyala
       Copied: Not Markdown olarak kopyalandı
       Obsidian Failed: Obsidian açılamadı
+    Hide Video: Videoyu gizle
   External Media:
     Open Local Network Link: "{url} açılsın mı? Bu bağlantı bu bilgisayarı veya yerel ağınızı gösteriyor."
     Dislikes: "Beğenmeme | Beğenmeme"
@@ -2322,6 +2352,8 @@ Video:
     Run: "Çalıştır"
     LaunchCanceledTemplate: "{externalPlayer} açılmadı"
   Save Thumbnail: Küçük Resmi Kaydet
+  IP block account hint: OpenTubeX bu videoları YouTube hesabınızla da oynatabilir. Ayarlar > Hesaplar ve Eşitleme bölümünden oturum açın.
+  Retry With YouTube Account: YouTube hesabıyla yeniden dene
 Playlist:
   Playlist Already Preloaded: "Oynatma listesindeki tüm videolar zaten önceden yüklendi"
   Playlist Preload Progress: "Videolar önceden yükleniyor: {completed}/{requested}"
@@ -2558,6 +2590,7 @@ Tooltips:
     Add to YouTube Watch History: "Oynattığınız videolar YouTube izleme geçmişinize eklenir, böylece YouTube önerileri bunlardan öğrenir. Geçmiş YouTube'da duraklatılmışken hiçbir şey eklenmez."
     YouTube Watch History: "YouTube'un bu kanalla izlediğiniz videoları tüm cihazlarda kaydedip kaydetmeyeceği. Bunu kapatmak YouTube'daki izleme geçmişini duraklatır."
     Rate Videos: "Videolarda ve gönderilerde beğen ve beğenme düğmelerini gösterir. Puanınızı göstermek için açtığınız her video hesabınızla YouTube'da sorgulanır; bu nedenle YouTube, izleme geçmişinize eklenmeseler bile hangi videoları açtığınızı öğrenir. Gönderi puanları sorgulanmaz, bu yüzden yalnızca burada verdikleriniz gösterilir."
+    Play With Account: "YouTube bir videoyu oturum açmadan oynatmayı reddettiğinde, örneğin bir IP engeli, “ben robot değilim” doğrulaması veya yaş kısıtlaması nedeniyle, OpenTubeX hesapla yeniden denemeyi önermek yerine videoyu hemen hesabınızla yeniden ister. YouTube bu durumda, izleme geçmişinize eklenmeseler bile bu videolardan hangilerini oynattığınızı öğrenir."
   General Settings:
     Invidious Instance Credentials: 'Yalnızca örnek bir kullanıcı adı ve parola isterse gerekir. Yalnızca bu cihazda saklanır ve yalnızca bu örneğe gönderilir.'
     Reply Notifications: "OpenTubeX, izlediğiniz yorumlara gelen yeni yanıtları denetler. Bir içerik üreticisi yorumlarınızdan birine kalp bıraktığında da sizi bilgilendirir. Bir yorum, yeni yanıt, kalp veya sizin açmanız olmadan 30 gün geçene kadar izlenmeye devam eder. En fazla 50 yorum izlenmeye devam eder; bu nedenle daha fazlasını izlerseniz en uzun süredir etkin olmayan yorumların izlenmesi durdurulur. Herhangi bir yorumu yanındaki zil düğmesiyle izleyin."
@@ -2598,6 +2631,7 @@ Tooltips:
     Notifications: OpenTubeX’in sizi canlı yayınlar, yeni yüklemeler ve otomatik indirmeler hakkında nasıl bilgilendireceğini seçin. Sistem ve uygulama içi seçeneğinde bildirimler OpenTubeX’i kullanırken uygulamanın içinde, aksi hâlde sistem bildirimi olarak görünür ve zil onları saklar. Kapalı, bildirim seçeneklerini de gizler.
     Ignore System Haptics Setting: Android ayarlarında dokunma geri bildirimi kapalı olsa bile uzun basmalarda ve hareketlerde titreşim ver.
     Content Language: YouTube'un video başlıklarını ve açıklamalarını, çevirileri varsa, çevirdiği ve tarihler ile sayılar için kullandığı dil. Yalnızca yerel API için geçerlidir.
+    Untranslated Languages: "\"Okuyabildiğiniz Diller\", diğer dillerdeki video başlıkları, açıklamaları ve bölümleri ile kanal açıklamaları için YouTube'un çevirilerini korur. Uygulama dilini, içerik dilini ve \"Çeviri\" altında eklenen dilleri okuyabildiğiniz kabul edilir. Bir videonun dili, YouTube belirttiğinde sesinden alınır, aksi halde metinden algılanır. Kanal adları her zaman orijinal metinlerini korur."
   Proxy Settings:
     IP Block Recovery Script Path: IP engeli algılandığında çalıştırılacak betik dosyasının yolu. OpenTubeX betiğin tamamlanmasını bekler ve videoyu yeniden yükler. Yedek arka uç etkinse yalnızca yedek arka uç da başarısız olduğunda çalışır.
   Player Settings:
@@ -2634,6 +2668,7 @@ Tooltips:
     Enable Timestamp Notes: "Videoyu duraklatan ve geçerli ana bağlantı veren bir not açan bir oynatıcı düğmesi ve N kısayolu ekler. Notlar Markdown olarak kopyalanabilir veya masaüstünde Obsidian'a eklenebilir."
     Obsidian Vault: Zaman damgalı notlar için Obsidian kasasının adı. Ayarlandığında notlar Obsidian'a eklenebilir. Her videonun notları, kasanın yeni notlar klasöründe videonun adını taşıyan bir notta toplanır.
     Double-Tap With Two Fingers to Skip Chapters: "Sonraki bölüme geçmek için videonun sağ tarafına, geçerli bölümün başına dönmek için sol tarafına iki parmakla çift dokunun. Bir bölümün ilk 3 saniyesinde sol taraf bunun yerine önceki bölüme gider, böylece tekrarladıkça bölümler arasında geriye doğru ilerlersiniz."
+    Auto Select Dubs: Bir videonun orijinal sesi okuyamadığınız bir dildeyse, varsa okuyabildiğiniz bir dildeki dublajını oynatır. Uygulama dilini, içerik dilini ve "Çeviri" altında eklenen dilleri okuyabildiğiniz kabul edilir. Oynatıcıda yine de başka bir ses parçası seçebilirsiniz.
   Download Settings:
     Download Folder: Videolar bu klasöre kaydedilir. Sisteminizin İndirilenler klasörünü kullanmak için boş bırakın.
     Global Additional yt-dlp Arguments: Her indirmede yt-dlp'ye iletilen ek komut satırı argümanları, örneğin --cookies-from-browser firefox.
@@ -2683,6 +2718,7 @@ Tooltips:
     Track Removed Videos: Abone olunan bir kanalın son yüklemelerinden bir video kaybolduğunda OpenTubeX onu iki kez denetler ve silinmiş, özel yapılmış, listelenmemiş yapılmış ya da artık kullanılamıyorsa Kaldırılan Videolar altında listeler. Yalnızca akışların daha önce listelediği videoları fark edebilir ve eski olanları zaman zaman denetler. Bir kanal için bunu kanalın abonelik ayarlarından kapatabilirsiniz. Bununla birlikte açılan meta veri geçmişini gerektirir. Meta veri geçmişi videoların başlıklarını ve küçük resimlerini saklar; temizlenmesi kaldırılan videoları da temizler.
     Check Older Videos: OpenTubeX'in izlenen kanalların son yüklemeleri arasında artık bulunmayan videoların bir kısmını ve bazı kanalların toplam görüntülenme sayısını ne sıklıkla denetleyeceği. Bir kanalın görüntülenme sayısı düştüğünde videoları daha erken denetlenir, ancak bir videonun kaldırılıp kaldırılmadığına yalnızca o videonun denetimi karar verir.
   Theme Settings:
+    TV Layout: Kumandayla aralarında gezindiğiniz büyük video satırları gösterir, sayfaları yandaki bir çubuktan açar ve videoları tüm ekranda oynatır. Android TV ve Google TV bu seçenek açık olarak başlar.
     Toggle Playback With Tab Icon: Oynatılan veya duraklatılmış bir video içeren sekmenin simgesine tıklamak, o sekmeye geçmeden videoyu duraklatır veya devam ettirir.
     Only Show Important Notifications: Yalnızca bir işlemi onaylayan veya bir durumu bildiren uygulama içi bildirimleri, Geri al sunanlar dahil, gizler. Hatalar, uyarılar, ayarladığınız hatırlatıcılar ve güncelleme istemleri gibi karar gerektiren bildirimler görünmeye devam eder. Abonelikleri yenileme gibi arka plan işlemlerinin ilerlemesi bildirim yerine genel ilerleme çubuğunda gösterilir. Sistem bildirimleri etkilenmez.
     Visible Search Suggestions: "Arama çubuğunun listesi kaydırılmadan önce kaç arama geçmişi girdisi ve öneri göstereceğini belirler. Liste hiçbir zaman pencerenin alt kenarını aşmaz."
@@ -2699,6 +2735,8 @@ Tooltips:
     Click Scrollbar Track to Scroll: "Bir kaydırma çubuğuna tutamacının dışında tıklamak, tıklama yönünde yaklaşık bir sayfa kaydırır. Bu açıkken, görünür bir kaydırma çubuğu altındaki öğelere yönelik tıklamaları yakalar. Sekme çubuğunun kaydırma çubuğu her zaman bu şekilde çalışır."
   SponsorBlock Settings:
     Always Show DeArrow Badge: Başlığı veya önizleme görseli DeArrow tarafından değiştirilen videolarda DeArrow düğmesini yalnızca üzerine gelindiğinde değil, her zaman görünür tut.
+  Twitch Account Settings:
+    Sync Follows: Twitch'te takip ettiğiniz kanallar burada da takip edilir, orada takibi bıraktığınız kanalların takibi burada da bırakılır. Burada bir Twitch kanalını takip etmek veya takibi bırakmak Twitch'te de aynısını yapar. İlk eşitleme yalnızca kanal ekler.
 The playlist is at the beginning. Enable loop to continue playing: Oynatma listesinin başındasınız. Oynatmaya devam etmek için döngüyü etkinleştirin
 External link opening has been disabled in Settings → Privacy: Harici bağlantıları açma, Ayarlar → Gizlilik bölümünde devre dışı bırakıldı
 KeyboardShortcutPrompt:
@@ -2738,11 +2776,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: A-B tekrarını temizle
   Video Zoom In: Videoyu yakınlaştır
   Video Zoom Out: Videoyu uzaklaştır
+  Rotate Video Clockwise: Videoyu saat yönünde döndür
+  Rotate Video Counterclockwise: Videoyu saat yönünün tersine döndür
   Tab Switcher: Sekme değiştirici
   Undo Seek: Son atlamayı geri al
   Redo Seek: Geri alınan atlamayı yinele
   New Incognito Tab: Yeni bir gizli sekme oluştur
   Shortcuts Label: Kısayollar
+  Refresh Subscriptions: Abonelik akışını yenile
 CommandPalette:
   Title: Komut paleti
   Open: Komut paletini aç
@@ -3116,6 +3157,7 @@ Digital Wellbeing:
   Time for bed: "Uyku vakti geldi"
   Bedtime started at: "Uyku vaktiniz saat {time} itibarıyla başladı."
   Remind Me in 10 Minutes: "10 Dakika Sonra Hatırlat"
+  Skip Tonight: "Bu Gece Atla"
 Notification Center:
   Notifications: "Bildirimler"
   Notifications With Unread: "Bildirimler ({count} okunmamış)"
@@ -3239,3 +3281,16 @@ Removed Videos:
     Private: "{channel} bir videoyu özel yaptı"
     Unlisted: "{channel} bir videoyu listelenmemiş yaptı"
     Unavailable: "{channel} kanalındaki bir video artık kullanılamıyor"
+Twitch Account:
+  Message Unconfirmed: "Twitch mesajı onaylamadı, bu yüzden gönderilmemiş olabilir."
+  Send a Message: "{name} olarak mesaj gönder"
+  Send: Gönder
+  Follow Failed: "{name} kanalı Twitch'te takip edilemedi: {error}"
+  Unfollow Failed: "{name} kanalının Twitch'teki takibi bırakılamadı: {error}"
+  Follows Synced: "Takip edilen kanallar Twitch'ten eşitlendi: {added} eklendi, {removed} kaldırıldı"
+Emote Picker:
+  Emotes: Emote'lar
+  Search Emotes: Emote ara
+  No Emotes Found: Emote bulunamadı
+  Subscriber Emote: "{name}, {tier}. seviye aboneler için"
+  Follower Emote: "{name}, takipçiler için"

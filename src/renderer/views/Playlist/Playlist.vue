@@ -298,6 +298,7 @@ import { hasConfiguredRestrictedPlaybackAuthentication } from '../../helpers/res
 import { usesYtDlpCookiesFor } from '../../../ytDlpCookieUses'
 import {
   getYtDlpPlaybackSource,
+  getStoredYtDlpPlaybackSourcesUsableUntil,
   getYtDlpPlaybackSourcesUsableUntil,
   onYtDlpPlaybackSourceCacheChange,
   reserveYtDlpPlaybackSourceCache,
@@ -396,6 +397,8 @@ const playlistBookmarkPending = ref(false)
 const playlistPreloadPending = ref(false)
 const playlistPreloadComplete = ref(false)
 let playlistPreloadExpiryTimer = null
+// Discards disk cache checks that a newer refresh replaced.
+let playlistPreloadCompleteGeneration = 0
 let playlistPreloadRun = null
 /** @type {AbortController | null} */
 let undoToastAbortController = null
@@ -428,23 +431,30 @@ const ytDlpPlaybackUseAuthentication = computed(() =>
 function clearPlaylistPreloadComplete() {
   clearTimeout(playlistPreloadExpiryTimer)
   playlistPreloadExpiryTimer = null
+  playlistPreloadCompleteGeneration++
   playlistPreloadComplete.value = false
 }
 
-function refreshPlaylistPreloadComplete() {
+async function refreshPlaylistPreloadComplete() {
   clearTimeout(playlistPreloadExpiryTimer)
   playlistPreloadExpiryTimer = null
+  const generation = ++playlistPreloadCompleteGeneration
 
   if (isLoading.value || playlistPreloadHasUnknownVideos.value) {
     playlistPreloadComplete.value = false
     return
   }
 
-  const usableUntil = getYtDlpPlaybackSourcesUsableUntil(
-    playlistPreloadVideoIds.value,
-    ytDlpPlaybackCacheKey.value,
-    ytDlpPlaybackUseAuthentication.value
-  )
+  const videoIds = playlistPreloadVideoIds.value
+  const cacheKey = ytDlpPlaybackCacheKey.value
+  const useAuthentication = ytDlpPlaybackUseAuthentication.value
+  // A running preload changes the cache for every video, so it only checks
+  // the disk cache once it finishes.
+  const usableUntil = playlistPreloadAvailable.value && !playlistPreloadPending.value
+    ? await getStoredYtDlpPlaybackSourcesUsableUntil(videoIds, cacheKey, useAuthentication)
+    : getYtDlpPlaybackSourcesUsableUntil(videoIds, cacheKey, useAuthentication)
+  if (generation !== playlistPreloadCompleteGeneration) return
+
   playlistPreloadComplete.value = usableUntil !== null
   if (usableUntil === null) return
 
@@ -510,7 +520,9 @@ const playlistViewType = computed(() => store.getters.getPlaylistViewType)
 // A sticky top bar would cover too much of small windows, so they show the
 // playlist info like list view does. This never changes the item layout.
 /** @type {import('vue').ComputedRef<'grid' | 'list'>} */
-const pageLayout = computed(() => compactLayout.value || playlistViewType.value === 'list' ? 'list' : 'grid')
+// The TV layout keeps the playlist's details beside its videos, so the videos
+// start on the first screen.
+const pageLayout = computed(() => store.getters.getTvLayout || compactLayout.value || playlistViewType.value === 'list' ? 'list' : 'grid')
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const userPlaylistsReady = computed(() => store.getters.getPlaylistsReady)

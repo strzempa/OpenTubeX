@@ -394,6 +394,8 @@ User Playlists:
   Use global watched threshold Tooltip: "رازداری کی ترتیبات میں مقرر کردہ دیکھی گئی فیصد کی حد تک پہنچتے ہی ویڈیوز ہٹا دیتا ہے۔"
   Removal threshold: "ہٹانے کی حد"
   Removal threshold Tooltip: "ویڈیوز منتخب فیصد تک پہنچنے اور 2 منٹ سے زیادہ باقی نہ رہنے کے بعد ہٹا دی جاتی ہیں۔ 0% پر وہ پلے بیک شروع ہوتے ہی ہٹا دی جاتی ہیں۔ 100% پر وہ پلے بیک ختم ہونے پر ہٹا دی جاتی ہیں۔"
+  Play audio only: "صرف آڈیو چلائیں"
+  Play audio only Tooltip: "اس پلے لسٹ کی ویڈیوز آڈیو فارمیٹس میں چلاتا ہے، جس سے ڈیٹا کی بچت ہوتی ہے۔ دیکھتے ہوئے آپ ویڈیو فارمیٹس پر جا سکتے ہیں۔"
   Repair Playlists: پلے لسٹس کی مرمت کریں
   Repair Description: پلے لسٹس امپورٹ کرنے کے بعد ویڈیوز کی گمشدہ تفصیلات بحال کریں۔ پلے لسٹ کی ترتیب تبدیل نہیں ہوتی۔
   Add Missing Videos: سورس پلے لسٹ سے گمشدہ ویڈیوز شامل کریں
@@ -525,6 +527,7 @@ Settings:
     Sync Now: "ابھی سنک کریں"
     Synced: "YouTube کے ساتھ سنک ہو گیا"
     Sync Failed: "YouTube کے ساتھ سنک نہیں ہو سکا: {error}"
+    Play With Account: "بلاک شدہ ویڈیوز اس اکاؤنٹ کے ساتھ خودکار طور پر چلائیں"
   Tab Unloading:
     Automatically unload tabs: ٹیبز خود بخود ان لوڈ کریں
     Memory threshold: میموری کی حد
@@ -593,6 +596,8 @@ Settings:
     Advanced: ایڈوانسڈ
     Advanced Description: بیک اینڈز، بفرنگ، بیرونی ٹولز، پراکسی اور تشخیص
     Alternative providers: ویڈیو اور میٹا ڈیٹا فراہم کنندگان
+    Providers: فراہم کنندگان
+    System: سسٹم
   Highlight Changed Settings: ڈیفالٹ سے تبدیل شدہ سیٹنگز کو نمایاں کریں
   Reset Setting to Default: اس سیٹنگ کو ڈیفالٹ پر ری سیٹ کریں
   Performance Impact:
@@ -713,19 +718,25 @@ Settings:
       Enable Post Translations: پوسٹس کے ترجمے فعال کریں
       Never Translate: ان زبانوں کے متن کا کبھی ترجمہ نہ کریں
       Choose Language: زبان منتخب کریں
-      Description: ایپ کی زبان کا متن پہلے ہی خارج ہے۔ کوئی دوسری زبانیں شامل کریں جو آپ پڑھ سکتے ہیں۔
+      Description: ایپ کی زبان کا متن پہلے ہی خارج ہے۔ کوئی دوسری زبانیں شامل کریں جو آپ پڑھ سکتے ہیں۔ ویڈیو کا غیر ترجمہ شدہ متن اور خودکار ڈب بھی یہی فہرست استعمال کرتے ہیں۔
       Remove Language: '{language} متن کا دوبارہ ترجمہ کریں'
     Avoid translation:
       Avoid translation: ویڈیو کے غیر ترجمہ شدہ متن کو ترجیح دیں
       Disabled: غیر فعال
       Watch Only: صرف ویڈیو UI
       Entire App: پوری ایپ
+      Untranslated Languages: غیر ترجمہ شدہ زبانیں
+      All Languages: تمام زبانیں
+      Readable Languages: وہ زبانیں جو آپ پڑھتے ہیں
     Preferred API Backend:
       Yattee Server: Yattee سرور
       Local API Extension Required: ویب ایپ مقامی API صرف OpenTubeX Local API براؤزر ایکسٹینشن کے ساتھ استعمال کر سکتی ہے۔
       Install Local API Extension: ایکسٹینشن انسٹال کریں
     Video View Type:
       Full Width: پوری چوڑائی
+      Per-Page View Types: ہر صفحے کے لیے دیکھنے کی اقسام
+      Global Setting: عمومی ترتیب استعمال کریں ({viewType})
+      For Page: "{page} کے لیے ویڈیو دیکھنے کی قسم"
     Playlist View Type:
       Playlist View Type: پلے لسٹ دیکھنے کی قسم
     Grid Columns:
@@ -791,6 +802,7 @@ Settings:
     Invalid Engine: نام اور %s پر مشتمل ایک درست HTTP یا HTTPS تلاش URL درج کریں۔
     Engine Limit: آپ زیادہ سے زیادہ {count} حسب ضرورت سرچ انجن شامل کر سکتے ہیں۔
   Theme Settings:
+    TV Layout: ٹی وی لے آؤٹ
     Toggle Playback With Tab Icon: ٹیب آئیکن سے چلائیں اور روکیں
     Show New Tab Button Next to Tabs: نیا ٹیب بٹن ٹیبز کے ساتھ دکھائیں
     Theme and Colors: "تھیم اور رنگ"
@@ -1014,14 +1026,10 @@ Settings:
       Shorts: شارٹس
       Screenshots: اسکرین شاٹس
       Timestamp Notes: ٹائم اسٹیمپ نوٹس
+      Volume: والیوم
+      Seeking: آگے پیچھے کرنا
     Lights Off: لائٹس بند
     Mirror Video: "ویڈیو کو آئینہ کریں"
-    Show Lights Off Toggle: لائٹس بند کا ٹوگل دکھائیں
-    Show Volume Boost Toggle: والیوم بوسٹ کا ٹوگل دکھائیں
-    Show Mono Audio Toggle: مونو آڈیو کا ٹوگل دکھائیں
-    Show Mirror Video Toggle: "ویڈیو آئینہ کرنے کا ٹوگل دکھائیں"
-    Show Rotate Video Menu: "ویڈیو گھمائیں مینو دکھائیں"
-    Show Music Mode Toggle: میوزک موڈ کا ٹوگل دکھائیں
     Swipe Gestures:
       Fullscreen Brightness: فل اسکرین میں پوری چمک
       Left: بائیں جانب سوائپ
@@ -1108,12 +1116,10 @@ Settings:
     Mono Audio: مونو آڈیو
     Normalize Loudness: 'آواز کی بلندی معمول پر لائیں'
     Skip Silence: خاموشی چھوڑ دیں
-    Show Skip Silence Toggle: خاموشی چھوڑنے کا ٹوگل دکھائیں
     Enable DLNA Casting: DLNA کاسٹنگ فعال کریں
     Enable Skip Silence by Default: ڈیفالٹ کے طور پر خاموشی چھوڑنا فعال کریں
     Enable Video Zoom: ویڈیو زوم فعال کریں
     Enable Seek History: سیک ہسٹری فعال کریں
-    Show Seek Bar Filmstrip: "سیک بار کی فریم پٹی دکھائیں"
     Pause on Stream Recovery: اسٹریم بحال ہونے پر روکیں
     Continue Playback When Screen Is Locked: اسکرین لاک ہونے پر بھی پلے بیک جاری رکھیں
     Switch to Audio in Background: 'پس منظر میں آڈیو فارمیٹس پر سوئچ کریں'
@@ -1212,6 +1218,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: آپ کے نیٹ ورک پر اسمارٹ ٹی وی اور میڈیا پلیئرز
       Cast To: اس پر کاسٹ کریں
+      Hide Video Description: ویڈیو چلتی رہنے کے دوران اسے سیاہ کر دیتا ہے
+    Auto Select Dubs: جو زبانیں آپ نہیں پڑھتے ان کی ویڈیوز ڈب کے ساتھ چلائیں
   Channel Settings:
     Channel Settings: چینل سیٹنگز
     Channel Settings Description: دیکھتے وقت منتخب کردہ سیٹنگز کو ہر چینل کے لیے الگ الگ یاد رکھیں، تاکہ اگلی بار اس کی کوئی ویڈیو دیکھنے پر وہ دوبارہ لاگو ہو جائیں۔
@@ -1436,7 +1444,7 @@ Settings:
     Tab Image Cache Effect: ٹیب کی تصاویر تھوڑی دیر کے لیے غائب ہو سکتی ہیں اور ٹیبز کے استعمال پر دوبارہ بن جائیں گی۔
     Playback Caches: پلے بیک کیشز
     Playback Caches Description: ایپ سیشنز کے درمیان yt-dlp اسٹریم URLs کے ساتھ YouTube پلیئر فائلیں محفوظ کرتا ہے۔ URL کیش صرف yt-dlp کے ذریعے حاصل کردہ اسٹریمز پر لاگو ہوتا ہے۔
-    Playback URL Cache Entry Size: yt-dlp اسٹریم URL کیش کی حد
+    Playback URL Cache Entry Size: فی ویڈیو yt-dlp اسٹریم URL کیش کا سائز
     Playback URL Cache Entry Size Tooltip: ہر کیش شدہ yt-dlp اسٹریم اندراج کا زیادہ سے زیادہ سائز مقرر کرتا ہے۔ yt-dlp اسٹریمز کے لیے مستقل کیشنگ غیر فعال کرنے کے لیے اسے 0 MB پر سیٹ کریں۔
     Clear Playback Caches: پلے بیک کیشز صاف کریں
     Clear Playback Caches Confirmation: yt-dlp اور پلیئر کیشز صاف کریں؟
@@ -1886,6 +1894,7 @@ Settings:
       Excluded Channels: خارج شدہ چینلز
       Tooltip: کسی چینل کی ویڈیوز میں SponsorBlock سیگمنٹس کو اسکیپ ہونے سے روکنے کے لیے اس چینل کی ID درج کریں۔ ID بالکل مماثل ہونی چاہیے اور اس میں بڑے اور چھوٹے حروف کا فرق ہوتا ہے۔
     Always Show DeArrow Badge: DeArrow بیج ہمیشہ دکھائیں
+    Segment Categories: حصوں کے زمرے
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Return YouTube Dislike فعال کریں
@@ -1929,6 +1938,20 @@ Settings:
     Hint: "سبسکرپشنز صفحے پر ٹیبز کی ترتیب تبدیل کریں۔ چھپے ہوئے ٹیبز دوبارہ دکھانے کے لیے اپنی جگہ برقرار رکھتے ہیں۔"
     Hidden: "(چھپا ہوا)"
   Profile Setting: "صرف {profile} استعمال کرتا ہے۔ اس کے بجائے مشترکہ قدر استعمال کرنے کے لیے منتخب کریں۔"
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch اکاؤنٹ
+    Unofficial App Warning: OpenTubeX، Twitch کی آفیشل ایپ نہیں ہے۔ سائن ان کرنے سے یہاں آپ جو کچھ کرتے ہیں وہ آپ کے Twitch اکاؤنٹ سے منسلک ہو جاتا ہے، اور Twitch غیر آفیشل ایپس استعمال کرنے والے اکاؤنٹس کو محدود کر سکتا ہے۔
+    Sign In Explanation: "OpenTubeX، Twitch کی ٹی وی ایپ کی طرح سائن ان کرتا ہے: آپ Twitch کی ویب سائٹ پر اسے منظور کرتے ہیں، اور OpenTubeX کبھی آپ کا پاس ورڈ نہیں دیکھتا۔ سائن ان اسی آلے پر رہتا ہے اور نہ مطابقت پذیر ہوتا ہے نہ اس کا بیک اپ بنتا ہے۔ سائن ان ہونے پر آپ چیٹ کر سکتے ہیں، فالو کیے گئے چینلز سنک کر سکتے ہیں، اور اسٹریمز اور ویڈیوز ان کوالٹیز میں دیکھ سکتے ہیں جو Twitch صرف سائن ان ناظرین کو دیتا ہے، جیسے 1440p، جہاں یہ آلہ انہیں چلا سکے۔"
+    Sign In Instructions: سائن ان صفحہ کھولیں، Twitch میں سائن ان کریں، اور نیچے دیا گیا کوڈ درج کریں۔
+    Sign In: سائن ان کریں
+    Sign Out: سائن آؤٹ کریں
+    Signed In As: Twitch میں {name} کے طور پر سائن ان ہو گیا
+    Signed Out: Twitch سے سائن آؤٹ ہو گیا
+    Revoke Failed: Twitch سے سائن آؤٹ ہو گیا، لیکن Twitch نے سائن ان ختم ہونے کی تصدیق نہیں کی۔ آپ اسے اپنی Twitch سیٹنگز میں "Connections" کے تحت منقطع کر سکتے ہیں۔
+    Signed out by Twitch: Twitch نے سائن ان ختم کر دیا۔ اپنا اکاؤنٹ استعمال جاری رکھنے کے لیے سیٹنگز میں دوبارہ سائن ان کریں۔
+    Sync Follows: فالو کیے گئے چینلز کو Twitch کے ساتھ سنک کریں
+    Synced: Twitch کے ساتھ سنک ہو گیا
+    Sync Failed: "Twitch کے ساتھ سنک نہیں ہو سکا: {error}"
 Tutorial:
   Skip: چھوڑیں
   Next: اگلا
@@ -2055,6 +2078,7 @@ Channel:
   Show refresh errors: "ریفریش کی خرابیاں دکھائیں"
   Track removed videos: ہٹائی گئی ویڈیوز ٹریک کریں
 Video:
+  Live videos cannot be marked as watched: 'لائیو اسٹریمز اور آنے والی ویڈیوز کو ختم ہونے تک دیکھی گئی کے طور پر نشان زد نہیں کیا جا سکتا'
   Play in Background: "پس منظر میں چلائیں"
   Mark As Fully Watched: مکمل دیکھی گئی نشان زد کریں
   AI-generated video summary: AI سے تیار کردہ ویڈیو کا خلاصہ
@@ -2181,6 +2205,11 @@ Video:
   Close Live Chat Replay: لائیو چیٹ ری پلے بند کریں
   Live Chat Settings: لائیو چیٹ سیٹنگز
   Show Live Chat Timestamps: ٹائم اسٹیمپس دکھائیں
+  Chat Emotes:
+    Twitch: Twitch ایموٹس
+    BetterTTV: BetterTTV ایموٹس
+    FrankerFaceZ: FrankerFaceZ ایموٹس
+    SevenTV: 7TV ایموٹس
   Chat Filter: چیٹ فلٹر
   Top Chat: ٹاپ چیٹ
   All Messages: تمام پیغامات
@@ -2432,6 +2461,7 @@ Video:
       Copy as Markdown: Markdown کے طور پر کاپی کریں
       Copied: نوٹ Markdown کے طور پر کاپی ہو گیا
       Obsidian Failed: Obsidian نہیں کھل سکا
+    Hide Video: ویڈیو چھپائیں
   Playlist:
     Unavailable videos are hidden: 1 غیر دستیاب ویڈیو پوشیدہ ہے | {count} غیر دستیاب ویڈیوز پوشیدہ ہیں
   How this was made: یہ کیسے بنایا گیا
@@ -2444,6 +2474,8 @@ Video:
     Run: "چلائیں"
     LaunchCanceledTemplate: "{externalPlayer} نہیں کھولا گیا"
   Save Thumbnail: تھمب نیل محفوظ کریں
+  IP block account hint: OpenTubeX یہ ویڈیوز آپ کے YouTube اکاؤنٹ کے ساتھ بھی چلا سکتا ہے۔ سیٹنگز > اکاؤنٹس اور سنک میں سائن ان کریں۔
+  Retry With YouTube Account: YouTube اکاؤنٹ کے ساتھ دوبارہ کوشش کریں
 Playlist:
   Close Playlist: پلے لسٹ بند کریں
   Add Playlist to Queue: پلے لسٹ قطار میں شامل کریں
@@ -2682,6 +2714,7 @@ Tooltips:
     Add to YouTube Watch History: "آپ جو ویڈیوز چلاتے ہیں وہ آپ کی YouTube واچ ہسٹری میں شامل ہو جاتی ہیں، تاکہ YouTube کی تجاویز ان سے سیکھیں۔ جب YouTube پر ہسٹری موقوف ہو تو کچھ بھی شامل نہیں کیا جاتا۔"
     YouTube Watch History: "آیا YouTube ان ویڈیوز کو محفوظ کرتا ہے جو آپ اس چینل کے ساتھ دیکھتے ہیں، ہر ڈیوائس پر۔ اسے بند کرنے سے YouTube پر واچ ہسٹری موقوف ہو جاتی ہے۔"
     Rate Videos: "ویڈیوز اور پوسٹس پر پسند اور ناپسند کے بٹن دکھاتا ہے۔ آپ کی درجہ بندی دکھانے کے لیے، آپ کی کھولی ہوئی ہر ویڈیو آپ کے اکاؤنٹ کے ساتھ YouTube پر تلاش کی جاتی ہے، اس لیے YouTube جان لیتا ہے کہ آپ کون سی ویڈیوز کھولتے ہیں، چاہے وہ آپ کی دیکھنے کی سرگزشت میں شامل نہ ہوں۔ پوسٹس کی درجہ بندی تلاش نہیں کی جاتی، اس لیے صرف وہی دکھائی دیتی ہیں جو آپ یہاں دیتے ہیں۔"
+    Play With Account: "جب YouTube سائن ان کیے بغیر کوئی ویڈیو چلانے سے انکار کرتا ہے، مثلاً آئی پی بلاک، “میں روبوٹ نہیں ہوں” کی جانچ یا عمر کی پابندی کی وجہ سے، تو OpenTubeX اکاؤنٹ کے ساتھ دوبارہ کوشش کی پیشکش کرنے کے بجائے آپ کے اکاؤنٹ کے ساتھ اسے فوراً دوبارہ طلب کرتا ہے۔ پھر YouTube کو معلوم ہو جاتا ہے کہ آپ ان میں سے کون سی ویڈیوز چلاتے ہیں، چاہے وہ آپ کی دیکھنے کی ہسٹری میں شامل نہ کی جائیں۔"
   General Settings:
     Invidious Instance Credentials: 'صرف اس صورت میں ضروری ہے جب انسٹینس صارف نام اور پاس ورڈ مانگے۔ یہ صرف اسی آلے پر محفوظ ہوتے ہیں اور صرف اسی انسٹینس کو بھیجے جاتے ہیں۔'
     Reply Notifications: "OpenTubeX آپ کے زیرِ نگرانی تبصروں پر نئے جوابات چیک کرتا ہے۔ جب کوئی تخلیق کار آپ کے کسی تبصرے کو دل دے تو یہ آپ کو اس کی اطلاع بھی دیتا ہے۔ کوئی تبصرہ اس وقت تک زیرِ نگرانی رہتا ہے جب تک 30 دن نئے جوابات، دل یا آپ کے اسے کھولنے کے بغیر نہ گزر جائیں۔ زیادہ سے زیادہ 50 تبصرے زیرِ نگرانی رہتے ہیں، اس لیے مزید تبصروں کی نگرانی شروع کرنے پر سب سے طویل عرصے سے غیر فعال تبصروں کی نگرانی ختم ہو جاتی ہے۔ کسی بھی تبصرے کو اس کے ساتھ موجود گھنٹی کے بٹن سے زیرِ نگرانی رکھیں۔"
@@ -2722,6 +2755,7 @@ Tooltips:
     Notifications: منتخب کریں کہ OpenTubeX آپ کو لائیو اسٹریمز، نئے اپ لوڈز اور خودکار ڈاؤن لوڈز کی اطلاع کیسے دے۔ سسٹم اور ایپ میں کے ساتھ، اطلاعات OpenTubeX استعمال کرتے وقت اس کے اندر اور بصورت دیگر سسٹم اطلاعات کے طور پر ظاہر ہوتی ہیں، اور گھنٹی انہیں محفوظ رکھتی ہے۔ بند اطلاعات کے اختیارات کو بھی چھپا دیتا ہے۔
     Ignore System Haptics Setting: Android کی ترتیبات میں ٹچ فیڈبیک بند ہونے پر بھی لمبے دباؤ اور اشاروں پر وائبریٹ کریں۔
     Content Language: وہ زبان جس میں YouTube ویڈیو کے عنوانات اور تفصیلات کا ترجمہ کرتا ہے، اگر ترجمہ موجود ہو، اور جسے تاریخوں اور گنتیوں کے لیے استعمال کرتا ہے۔ صرف مقامی API پر لاگو ہوتا ہے۔
+    Untranslated Languages: '"وہ زبانیں جو آپ پڑھتے ہیں" دوسری زبانوں میں ویڈیو عنوانات، تفصیلات اور چیپٹرز، اور چینل کی تفصیلات کے YouTube کے ترجمے برقرار رکھتا ہے۔ آپ ایپ کی زبان، مواد کی زبان اور "ترجمہ" کے تحت شامل کی گئی زبانیں پڑھتے ہیں۔ جب YouTube ویڈیو کی زبان بتاتا ہے تو وہ اس کی آڈیو سے لی جاتی ہے، ورنہ اسے متن سے پہچانا جاتا ہے۔ چینل کے نام ہمیشہ اپنا اصل متن برقرار رکھتے ہیں۔'
   Proxy Settings:
     IP Block Recovery Script Path: IP بلاک کا پتہ چلنے پر چلانے کے لیے اسکرپٹ فائل کا راستہ۔ OpenTubeX اس کے مکمل ہونے کا انتظار کرتا ہے، پھر ویڈیو دوبارہ لوڈ کرتا ہے۔ اگر فال بیک فعال ہو تو یہ صرف فال بیک کے بھی ناکام ہونے پر چلتا ہے۔
   Player Settings:
@@ -2758,6 +2792,7 @@ Tooltips:
     Enable Timestamp Notes: "پلیئر میں ایک بٹن اور N شارٹ کٹ شامل کرتا ہے جو ویڈیو روک کر موجودہ لمحے کے لنک والا نوٹ کھولتے ہیں۔ نوٹس کو Markdown کے طور پر کاپی کیا جا سکتا ہے یا ڈیسک ٹاپ پر Obsidian میں شامل کیا جا سکتا ہے۔"
     Obsidian Vault: ٹائم اسٹیمپ نوٹس کے لیے Obsidian والٹ کا نام۔ سیٹ ہونے پر نوٹس Obsidian میں شامل کیے جا سکتے ہیں۔ ہر ویڈیو کے نوٹس والٹ میں نئے نوٹس کے فولڈر کے اندر ویڈیو کے نام والے ایک نوٹ میں جمع کیے جاتے ہیں۔
     Double-Tap With Two Fingers to Skip Chapters: "اگلے باب پر جانے کے لیے ویڈیو کی دائیں جانب دو انگلیوں سے دو بار تھپتھپائیں، یا موجودہ باب کے آغاز پر واپس جانے کے لیے بائیں جانب۔ کسی باب کے پہلے 3 سیکنڈ میں بائیں جانب اس کے بجائے پچھلے باب پر لے جاتی ہے، اس لیے دہرانے سے آپ ابواب میں ایک ایک کر کے پیچھے جاتے ہیں۔"
+    Auto Select Dubs: جب کسی ویڈیو کی اصل آڈیو ایسی زبان میں ہو جو آپ نہیں پڑھتے، تو اگر اس کا ڈب کسی ایسی زبان میں موجود ہو جو آپ پڑھتے ہیں تو وہ چلایا جاتا ہے۔ آپ ایپ کی زبان، مواد کی زبان اور "ترجمہ" کے تحت شامل کی گئی زبانیں پڑھتے ہیں۔ آپ پلیئر میں اب بھی کوئی دوسرا آڈیو ٹریک منتخب کر سکتے ہیں۔
   Download Settings:
     Download Folder: ویڈیوز اس فولڈر میں محفوظ ہوتی ہیں۔ اپنے سسٹم کا ڈاؤن لوڈز فولڈر استعمال کرنے کے لیے خالی چھوڑیں۔
     Global Additional yt-dlp Arguments: ہر ڈاؤن لوڈ کے لیے yt-dlp کو دیے جانے والے اضافی کمانڈ لائن آرگیومینٹس، مثلاً --cookies-from-browser firefox۔
@@ -2807,6 +2842,7 @@ Tooltips:
     Track Removed Videos: جب کسی سبسکرائب شدہ چینل کی تازہ ترین اپ لوڈز سے کوئی ویڈیو غائب ہو جاتی ہے تو OpenTubeX اسے دو بار چیک کرتا ہے اور اگر وہ حذف، نجی یا ان لسٹڈ کر دی گئی ہو یا اب دستیاب نہ ہو تو اسے ہٹائی گئی ویڈیوز میں درج کرتا ہے۔ یہ صرف وہی ویڈیوز نوٹ کر سکتا ہے جو فیڈز میں پہلے درج تھیں، اور پرانی ویڈیوز کو وقتاً فوقتاً چیک کرتا ہے۔ آپ کسی چینل کے لیے اسے اس کی سبسکرپشن سیٹنگز میں بند کر سکتے ہیں۔ اس کے لیے میٹا ڈیٹا ہسٹری ضروری ہے، جو اس کے ساتھ آن ہو جاتی ہے۔ یہ ان کے عنوانات اور تھمب نیلز محفوظ رکھتی ہے، اور اسے صاف کرنے سے ہٹائی گئی ویڈیوز بھی صاف ہو جاتی ہیں۔
     Check Older Videos: OpenTubeX کتنی بار ان میں سے کچھ ویڈیوز چیک کرتا ہے جو اب ٹریک کیے گئے چینلز کی تازہ ترین اپ لوڈز میں شامل نہیں ہیں، اور کچھ چینلز کے کل ویوز۔ جب کسی چینل کے ویوز کم ہوتے ہیں تو اس کی ویڈیوز جلد چیک کی جاتی ہیں، لیکن ویڈیو ہٹائی گئی ہے یا نہیں، اس کا فیصلہ صرف ہر ویڈیو کی چیک کرتی ہے۔
   Theme Settings:
+    TV Layout: ویڈیوز کی بڑی قطاریں دکھاتا ہے جن میں آپ ریموٹ سے حرکت کرتے ہیں، صفحات کو کنارے پر موجود پٹی سے کھولتا ہے، اور ویڈیوز پوری اسکرین پر چلاتا ہے۔ Android TV اور Google TV اسے آن رکھ کر شروع ہوتے ہیں۔
     Toggle Playback With Tab Icon: چلتی یا رکی ہوئی ویڈیو والے ٹیب کے آئیکن پر کلک کرنے سے وہ اس ٹیب پر جائے بغیر رک جاتی ہے یا دوبارہ چلنے لگتی ہے۔
     Only Show Important Notifications: ایپ کے اندر وہ اطلاعات چھپاتا ہے جو صرف کسی کارروائی کی تصدیق کرتی ہیں یا کسی حالت کی اطلاع دیتی ہیں، بشمول وہ جو پہلے جیسا کریں پیش کرتی ہیں۔ غلطیاں، انتباہات، آپ کی ترتیب دی ہوئی یاد دہانیاں، اور ایسی اطلاعات جو آپ سے فیصلہ مانگتی ہیں، جیسے اپ ڈیٹ کی درخواستیں، بدستور ظاہر ہوتی ہیں۔ پس منظر کے کاموں کی پیش رفت، جیسے سبسکرپشنز کو تازہ کرنا، اطلاع کے بجائے عمومی پیش رفت بار میں دکھائی جاتی ہے۔ سسٹم کی اطلاعات متاثر نہیں ہوتیں۔
     Thumbnail Size: گرڈز اور فہرستوں میں ویڈیو تھمب نیلز کا سائز بدلتا ہے۔ مقررہ کالمز والے گرڈز یا پوری چوڑائی والا منظر ہر قطار کو بھر دیتے ہیں، اس لیے وہاں یہ صرف فہرست کے تھمب نیلز اور شارٹس کو تبدیل کرتا ہے۔ فون کے سائز کی ونڈوز گرڈ تھمب نیلز کو 100% تک محدود کرتی ہیں۔
@@ -2825,6 +2861,8 @@ Tooltips:
     Disable Hardware Acceleration: GPU ہارڈ ویئر ایکسلریشن غیر فعال کرتا ہے۔ گرافیکل مسائل حل ہو سکتے ہیں، لیکن کارکردگی غالباً کم ہو جائے گی۔
   SponsorBlock Settings:
     Always Show DeArrow Badge: ان ویڈیوز پر جن کا عنوان یا تھمب نیل DeArrow نے تبدیل کیا ہے، DeArrow بٹن کو صرف ماؤس لے جانے پر نہیں بلکہ ہمیشہ نظر آنے دیں۔
+  Twitch Account Settings:
+    Sync Follows: جن چینلز کو آپ Twitch پر فالو کرتے ہیں وہ یہاں بھی فالو ہو جاتے ہیں، اور جنہیں آپ وہاں ان فالو کرتے ہیں وہ یہاں بھی ان فالو ہو جاتے ہیں۔ یہاں کسی Twitch چینل کو فالو یا ان فالو کرنے سے Twitch پر بھی یہی ہوتا ہے۔ پہلی سنک صرف چینلز شامل کرتی ہے۔
 Yattee Server:
   API Error (Click to copy): Yattee سرور ایرر (کاپی کرنے کے لیے کلک کریں)
   Errors:
@@ -2878,11 +2916,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: A-B ریپیٹ صاف کریں
   Video Zoom In: ویڈیو میں زوم ان کریں
   Video Zoom Out: ویڈیو سے زوم آؤٹ کریں
+  Rotate Video Clockwise: ویڈیو کو گھڑی کی سمت میں گھمائیں
+  Rotate Video Counterclockwise: ویڈیو کو گھڑی کی مخالف سمت میں گھمائیں
   Tab Switcher: ٹیب سوئچر
   Undo Seek: آخری سیک واپس لیں
   Redo Seek: واپس لیا گیا سیک دوبارہ کریں
   New Incognito Tab: نیا پوشیدگی ٹیب بنائیں
   Shortcuts Label: شارٹ کٹس
+  Refresh Subscriptions: سبسکرپشنز فیڈ ریفریش کریں
 CommandPalette:
   Title: کمانڈ پیلیٹ
   Open: کمانڈ پیلیٹ کھولیں
@@ -3187,6 +3228,7 @@ Digital Wellbeing:
   Time for bed: سونے کا وقت ہو گیا ہے
   Bedtime started at: آپ کا سونے کا وقت {time} پر شروع ہوا۔
   Remind Me in 10 Minutes: مجھے 10 منٹ میں یاد دلائیں
+  Skip Tonight: "آج رات چھوڑیں"
 Notification Center:
   Notifications: "اطلاعات"
   Notifications With Unread: "اطلاعات (غیر پڑھی ہوئی: {count})"
@@ -3310,3 +3352,16 @@ Removed Videos:
     Private: "{channel} نے ایک ویڈیو نجی کر دی"
     Unlisted: "{channel} نے ایک ویڈیو ان لسٹڈ کر دی"
     Unavailable: "{channel} کی ایک ویڈیو اب دستیاب نہیں ہے"
+Twitch Account:
+  Message Unconfirmed: "Twitch نے پیغام کی تصدیق نہیں کی، اس لیے ہو سکتا ہے یہ نہ بھیجا گیا ہو۔"
+  Send a Message: "{name} کے طور پر پیغام بھیجیں"
+  Send: بھیجیں
+  Follow Failed: "Twitch پر {name} کو فالو نہیں کیا جا سکا: {error}"
+  Unfollow Failed: "Twitch پر {name} کو ان فالو نہیں کیا جا سکا: {error}"
+  Follows Synced: "Twitch سے فالو کیے گئے چینلز سنک ہو گئے: {added} شامل کیے گئے، {removed} ہٹائے گئے"
+Emote Picker:
+  Emotes: ایموٹس
+  Search Emotes: ایموٹس تلاش کریں
+  No Emotes Found: کوئی ایموٹ نہیں ملا
+  Subscriber Emote: "{name}، درجہ {tier} کے سبسکرائبرز کے لیے"
+  Follower Emote: "{name}، فالوورز کے لیے"

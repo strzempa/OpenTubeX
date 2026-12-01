@@ -383,6 +383,8 @@ User Playlists:
   Use global watched threshold Tooltip: "Forigas videojn tuj kiam ili atingas la procentan sojlon de spektado agorditan en la privatecaj agordoj."
   Removal threshold: "Sojlo de forigo"
   Removal threshold Tooltip: "Videoj estas forigitaj post atingo de la elektita procento kaj kiam restas ne pli ol 2 minutoj. Je 0%, ili estas forigitaj kiam la ludado komenciĝas. Je 100%, ili estas forigitaj kiam la ludado finiĝas."
+  Play audio only: "Ludi nur sonon"
+  Play audio only Tooltip: "Ludas la filmetojn de ĉi tiu ludlisto per sonformatoj, kio ŝparas datumojn. Vi povas ŝanĝi al videoformatoj dum spektado."
   Repair Playlists: Ripari ludlistojn
   Repair Description: Restarigi mankantajn detalojn de videaĵoj post enporto de ludlistoj. La ordo de la ludlisto restas senŝanĝa.
   Add Missing Videos: Aldoni mankantajn videaĵojn el la fonta ludlisto
@@ -511,6 +513,7 @@ Settings:
     Sync Now: "Sinkronigi nun"
     Synced: "Sinkronigita kun YouTube"
     Sync Failed: "Ne eblis sinkronigi kun YouTube: {error}"
+    Play With Account: "Aŭtomate ludi blokitajn videaĵojn per ĉi tiu konto"
   Tab Unloading:
     Automatically unload tabs: Aŭtomate malŝargi langetojn
     Memory threshold: Memorsojlo
@@ -579,6 +582,8 @@ Settings:
     Advanced: Altnivela
     Advanced Description: Internaj API-oj, bufrado, eksteraj iloj, prokurilo kaj diagnozo
     Alternative providers: Provizantoj de videaĵoj kaj metadatumoj
+    Providers: Provizantoj
+    System: Sistemo
   Highlight Changed Settings: Emfazi agordojn ŝanĝitajn de la defaŭltoj
   Reset Setting to Default: Restarigi ĉi tiun agordon al ĝia defaŭlto
   Performance Impact:
@@ -699,19 +704,25 @@ Settings:
       Enable Post Translations: Ŝalti tradukojn de afiŝoj
       Never Translate: Neniam traduki tekston en
       Choose Language: Elektu lingvon
-      Description: Teksto en la lingvo de la aplikaĵo jam estas ekskluzivita. Aldonu aliajn lingvojn, kiujn vi povas legi.
+      Description: Teksto en la lingvo de la aplikaĵo jam estas ekskluzivita. Aldonu aliajn lingvojn, kiujn vi povas legi. Netradukita teksto de videaĵoj kaj aŭtomataj dublaĵoj ankaŭ uzas ĉi tiun liston.
       Remove Language: Denove traduki tekston en {language}
     Avoid translation:
       Avoid translation: Preferi netradukitan tekston de videaĵoj
       Disabled: Malŝaltita
       Watch Only: Nur videaĵa interfaco
       Entire App: Tuta aplikaĵo
+      Untranslated Languages: Netradukataj lingvoj
+      All Languages: Ĉiuj lingvoj
+      Readable Languages: Lingvoj, kiujn vi legas
     Preferred API Backend:
       Yattee Server: Yattee-servilo
       Local API Extension Required: La retaplikaĵo povas uzi la lokan API-on nur kun la retumila etendaĵo OpenTubeX Local API.
       Install Local API Extension: Instali la etendaĵon
     Video View Type:
       Full Width: Plena larĝo
+      Per-Page View Types: Vidspecoj laŭ paĝo
+      Global Setting: Uzi la ĝeneralan agordon ({viewType})
+      For Page: Videa vidspeco por {page}
     Playlist View Type:
       Playlist View Type: Aranĝo de ludlistoj
     Grid Columns:
@@ -777,6 +788,7 @@ Settings:
     Invalid Engine: Enigu nomon kaj validan HTTP- aŭ HTTPS-serĉan URL, kiu enhavas %s.
     Engine Limit: Vi povas aldoni ĝis {count} laŭmendajn serĉilojn.
   Theme Settings:
+    TV Layout: TV-aranĝo
     Toggle Playback With Tab Icon: Ludi kaj paŭzi per la langeta piktogramo
     Show New Tab Button Next to Tabs: Montri la butonon de nova langeto apud la langetoj
     Theme and Colors: "Etoso kaj koloroj"
@@ -1000,14 +1012,10 @@ Settings:
       Shorts: Videaĵetoj
       Screenshots: Ekrankopioj
       Timestamp Notes: Tempomarkaj notoj
+      Volume: Laŭteco
+      Seeking: Saltado
     Lights Off: Lumoj estingitaj
     Mirror Video: "Speguli videon"
-    Show Lights Off Toggle: Montri baskulon de estingitaj lumoj
-    Show Volume Boost Toggle: Montri baskulon de laŭteca plifortigo
-    Show Mono Audio Toggle: Montri baskulon de monofonia sono
-    Show Mirror Video Toggle: "Montri baskulon por speguli videon"
-    Show Rotate Video Menu: "Montri menuon Turni videon"
-    Show Music Mode Toggle: Montri baskulon de muzika reĝimo
     Swipe Gestures:
       Fullscreen Brightness: Plena heleco en plenekrana reĝimo
       Left: Ŝovo sur la maldekstra flanko
@@ -1090,12 +1098,10 @@ Settings:
     Mono Audio: Monofonia sono
     Normalize Loudness: 'Normigi laŭtecon'
     Skip Silence: Salti silenton
-    Show Skip Silence Toggle: Montri baskulon de silento-saltado
     Enable DLNA Casting: Ŝalti elsendadon per DLNA
     Enable Skip Silence by Default: Defaŭlte ŝalti silento-saltadon
     Enable Video Zoom: Ŝalti videaĵan zomon
     Enable Seek History: Ŝalti historion de saltoj
-    Show Seek Bar Filmstrip: "Montri filmstrion de la serĉbreto"
     Pause on Stream Recovery: Paŭzigi je restariĝo de fluo
     Continue Playback When Screen Is Locked: Daŭrigi ludadon kiam la ekrano estas ŝlosita
     Switch to Audio in Background: 'Ŝanĝi al sonformatoj en la fono'
@@ -1188,6 +1194,8 @@ Settings:
       DLNA: DLNA
       DLNA Description: Inteligentaj televidiloj kaj aŭdvidaj ludiloj en via reto
       Cast To: Elsendi al
+      Hide Video Description: Nigrigas la videon dum ĝi daŭre ludas
+    Auto Select Dubs: Ludi dublaĵon de videaĵoj en lingvoj, kiujn vi ne legas
   Channel Settings:
     Channel Settings: Kanalaj agordoj
     Channel Settings Description: Memori la agordojn, kiujn vi elektas dum spektado, aparte por ĉiu kanalo, por ke ili estu reaplikitaj la venontan fojon, kiam vi spektos unu el ĝiaj videaĵoj.
@@ -1412,7 +1420,7 @@ Settings:
     Tab Image Cache Effect: Langetaj bildoj eble malaperos mallonge kaj estos rekreitaj dum iliaj langetoj estas uzataj.
     Playback Caches: Ludadaj kaŝmemoroj
     Playback Caches Description: Konservas URL-ojn de yt-dlp-fluoj inter seancoj de la aplikaĵo, plus ludilajn dosierojn de YouTube. La URL-kaŝmemoro validas nur por fluoj venigitaj per yt-dlp.
-    Playback URL Cache Entry Size: Limo de URL-kaŝmemoro de yt-dlp-fluoj
+    Playback URL Cache Entry Size: Grando de URL-kaŝmemoro de yt-dlp-fluoj po video
     Playback URL Cache Entry Size Tooltip: Difinas la maksimuman grandecon de ĉiu kaŝmemorita yt-dlp-flua ero. Agordu ĝin al 0 MB por malŝalti daŭran kaŝmemoradon de yt-dlp-fluoj.
     Clear Playback Caches: Viŝi ludadajn kaŝmemorojn
     Clear Playback Caches Confirmation: Ĉu viŝi la kaŝmemorojn de yt-dlp kaj de la ludilo?
@@ -1847,6 +1855,7 @@ Settings:
     DeArrow Settings: DeArrow
     Custom Color: Laŭmenda koloro
     Always Show DeArrow Badge: Ĉiam montri insignon de DeArrow
+    Segment Categories: Segmentaj kategorioj
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Ŝalti Return YouTube Dislike
@@ -1886,6 +1895,20 @@ Settings:
     Hint: "Ŝanĝu la ordon de la langetoj en la paĝo Abonoj. Kaŝitaj langetoj konservas sian lokon por kiam vi denove montros ilin."
     Hidden: "(kaŝita)"
   Profile Setting: "Uzata nur de {profile}. Elektu por uzi la komunan valoron anstataŭe."
+  Twitch Account Settings:
+    Twitch Account Settings: Twitch-konto
+    Unofficial App Warning: OpenTubeX ne estas oficiala aplikaĵo de Twitch. Ensalutante vi ligas tion, kion vi faras ĉi tie, al via Twitch-konto, kaj Twitch povas limigi kontojn, kiuj uzas neoficialajn aplikaĵojn.
+    Sign In Explanation: "OpenTubeX ensalutas kiel la televida aplikaĵo de Twitch: vi aprobas ĝin en la retejo de Twitch, kaj OpenTubeX neniam vidas vian pasvorton. La ensaluto restas en ĉi tiu aparato kaj estas nek sinkronigata nek sekurkopiata. Ensalutinte vi povas babili, sinkronigi la kanalojn, kiujn vi sekvas, kaj spekti elsendojn kaj videojn en kvalitoj, kiujn Twitch ofertas nur al ensalutintaj spektantoj, ekzemple 1440p, kie ĉi tiu aparato povas ilin ludi."
+    Sign In Instructions: Malfermu la ensalutan paĝon, ensalutu al Twitch kaj enigu la suban kodon.
+    Sign In: Ensaluti
+    Sign Out: Elsaluti
+    Signed In As: Ensalutinta al Twitch kiel {name}
+    Signed Out: Elsalutinta el Twitch
+    Revoke Failed: Vi elsalutis el Twitch, sed Twitch ne konfirmis, ke la ensaluto finiĝis. Vi povas malkonekti ĝin sub “Konektoj” en viaj Twitch-agordoj.
+    Signed out by Twitch: Twitch finis la ensaluton. Ensalutu denove en Agordoj por plu uzi vian konton.
+    Sync Follows: Sinkronigi sekvatajn kanalojn kun Twitch
+    Synced: Sinkronigita kun Twitch
+    Sync Failed: "Ne eblis sinkronigi kun Twitch: {error}"
 Tutorial:
   Skip: Preterlasi
   Next: Sekva
@@ -2000,6 +2023,7 @@ Channel:
   Show refresh errors: "Montri erarojn de aktualigo"
   Track removed videos: Spuri forigitajn videaĵojn
 Video:
+  Live videos cannot be marked as watched: 'Rektaj elsendoj kaj venontaj videoj ne povas esti markitaj kiel spektitaj antaŭ ol ili finiĝas'
   Play in Background: "Ludi fone"
   Mark As Fully Watched: Marki kiel tute spektita
   AI-generated video summary: Resumo de videaĵo generita de AI
@@ -2120,6 +2144,11 @@ Video:
   Close Live Chat Replay: Fermi reludon de tujelsenda babilejo
   Live Chat Settings: Agordoj de tujelsenda babilejo
   Show Live Chat Timestamps: Montri tempindikojn
+  Chat Emotes:
+    Twitch: Emociaĵoj de Twitch
+    BetterTTV: Emociaĵoj de BetterTTV
+    FrankerFaceZ: Emociaĵoj de FrankerFaceZ
+    SevenTV: Emociaĵoj de 7TV
   Chat Filter: Babileja filtrilo
   Top Chat: Ĉefaj mesaĝoj
   All Messages: Ĉiuj mesaĝoj
@@ -2371,6 +2400,7 @@ Video:
       Copy as Markdown: Kopii kiel Markdown
       Copied: Noto kopiita kiel Markdown
       Obsidian Failed: Ne eblis malfermi Obsidian
+    Hide Video: Kaŝi videon
   Info panel source: 'Fonto: {source}'
   External Player:
     LaunchFailedTemplate: Ne eblis lanĉi {externalPlayer}. Kontrolu, ke ĝi estas instalita, aŭ agordu la vojon al ĝia plenumebla dosiero en la agordoj de ekstera ludilo.
@@ -2380,6 +2410,8 @@ Video:
     Run: "Lanĉi"
     LaunchCanceledTemplate: "{externalPlayer} ne estis malfermita"
   Save Thumbnail: Konservi bildeton
+  IP block account hint: OpenTubeX ankaŭ povas ludi tiujn videaĵojn per via YouTube-konto. Ensalutu en Agordoj > Kontoj kaj sinkronigo.
+  Retry With YouTube Account: Reprovi per YouTube-konto
 Playlist:
   Close Playlist: Fermi ludliston
   Add Playlist to Queue: Aldoni ludliston al la vico
@@ -2616,6 +2648,7 @@ Tooltips:
     Add to YouTube Watch History: "Videaĵoj, kiujn vi ludas, aldoniĝas al via YouTube-spekthistorio, do la rekomendoj de YouTube lernas el ili. Nenio aldoniĝas dum la historio estas paŭzigita ĉe YouTube."
     YouTube Watch History: "Ĉu YouTube konservas la videaĵojn, kiujn vi spektas per ĉi tiu kanalo, en ĉiuj aparatoj. Malŝalto de ĉi tio paŭzigas la spekthistorion ĉe YouTube."
     Rate Videos: "Montras butonojn por ŝati kaj malŝati videojn kaj afiŝojn. Por montri vian takson, ĉiu video, kiun vi malfermas, estas serĉata ĉe YouTube per via konto, do YouTube ekscias, kiujn videojn vi malfermas, eĉ se ili ne estas aldonitaj al via spekta historio. Taksoj de afiŝoj ne estas serĉataj, do montriĝas nur tiuj, kiujn vi faras ĉi tie."
+    Play With Account: "Kiam YouTube rifuzas ludi videaĵon sen ensaluto, ekzemple pro IP-blokado, kontrolo “mi ne estas roboto” aŭ aĝolimigo, OpenTubeX tuj petas ĝin denove per via konto, anstataŭ proponi reprovi per ĝi. Tiam YouTube ekscias, kiujn el tiuj videaĵoj vi ludas, eĉ kiam ili ne estas aldonataj al via spekta historio."
   General Settings:
     Invidious Instance Credentials: 'Necesa nur se la nodo petas uzantnomon kaj pasvorton. Ili estas konservataj nur en ĉi tiu aparato kaj sendataj nur al ĉi tiu nodo.'
     Reply Notifications: "OpenTubeX kontrolas la komentojn, kiujn vi observas, por novaj respondoj. Ĝi ankaŭ sciigas vin, kiam kreinto donas koron al unu el viaj komentoj. Komento restas observata ĝis pasas 30 tagoj sen novaj respondoj, koroj aŭ malfermo de vi. Ĝis 50 komentoj restas observataj, do observi pliajn ĉesigas la observadon de tiuj, kiuj estis neaktivaj plej longe. Observu ajnan komenton per la sonorila butono apud ĝi."
@@ -2656,6 +2689,7 @@ Tooltips:
     Notifications: Elektu kiel OpenTubeX sciigas vin pri rektaj elsendoj, novaj alŝutoj kaj aŭtomataj elŝutoj. Kun Sistemo kaj en la aplikaĵo, sciigoj aperas en OpenTubeX dum vi uzas ĝin kaj alie kiel sistemaj sciigoj, kaj la sonorilo konservas ilin. Malŝaltitaj ankaŭ kaŝas la sciigajn agordojn.
     Ignore System Haptics Setting: Vibri ĉe longaj premoj kaj gestoj, eĉ kiam tuŝa reago estas malŝaltita en la agordoj de Android.
     Content Language: La lingvo, en kiun YouTube tradukas titolojn kaj priskribojn de videoj, se ili havas tradukon, kaj kiun ĝi uzas por datoj kaj nombroj. Validas nur por la loka API.
+    Untranslated Languages: „Lingvoj, kiujn vi legas“ konservas la tradukojn de YouTube por titoloj, priskriboj kaj ĉapitroj de videaĵoj, kaj por priskriboj de kanaloj, en aliaj lingvoj. Vi legas la lingvon de la aplikaĵo, la lingvon de enhavo kaj la lingvojn aldonitajn sub „Tradukado“. La lingvo de videaĵo venas el ĝia sono, kiam YouTube nomas ĝin, alie ĝi estas detektata el la teksto. Nomoj de kanaloj ĉiam konservas sian originalan tekston.
   Proxy Settings:
     IP Block Recovery Script Path: Vojo al skriptodosiero rulota kiam IP-bloko estas detektita. OpenTubeX atendas ĝis ĝi finiĝas, poste reŝargas la videaĵon. Se retropaŝo estas ŝaltita, ĝi ruliĝas nur kiam ankaŭ la retropaŝo malsukcesas.
   Player Settings:
@@ -2692,6 +2726,7 @@ Tooltips:
     Enable Timestamp Notes: "Aldonas ludilan butonon kaj la klavkombinon N, kiuj paŭzigas la videon kaj malfermas noton, kiu ligas al la nuna momento. Notojn eblas kopii kiel Markdown aŭ, ĉe labortablo, aldoni al Obsidian."
     Obsidian Vault: Nomo de la Obsidian-trezorejo por tempomarkaj notoj. Se ĝi estas agordita, notoj aldoneblas al Obsidian. La notoj de ĉiu video estas kolektataj en noto nomita laŭ la video, en la dosierujo de la trezorejo por novaj notoj.
     Double-Tap With Two Fingers to Skip Chapters: "Duoble tuŝetu per du fingroj la dekstran flankon de la video por salti al la sekva ĉapitro, aŭ la maldekstran flankon por reveni al la komenco de la nuna ĉapitro. Dum la unuaj 3 sekundoj de ĉapitro, la maldekstra flanko anstataŭe iras al la antaŭa ĉapitro, do ripetado paŝas malantaŭen tra la ĉapitroj."
+    Auto Select Dubs: Kiam la originala sono de videaĵo estas en lingvo, kiun vi ne legas, ludiĝas ĝia dublaĵo en lingvo, kiun vi legas, se ĝi havas tian. Vi legas la lingvon de la aplikaĵo, la lingvon de enhavo kaj la lingvojn aldonitajn sub „Tradukado“. Vi ankoraŭ povas elekti alian aŭdiofluon en la ludilo.
   Download Settings:
     Download Folder: Videaĵoj estas konservataj en ĉi tiu dosierujo. Lasu malplena por uzi la elŝutan dosierujon de via sistemo.
     Global Additional yt-dlp Arguments: Aldonaj komandliniaj argumentoj donataj al yt-dlp por ĉiu elŝuto, ekzemple --cookies-from-browser firefox.
@@ -2741,6 +2776,7 @@ Tooltips:
     Track Removed Videos: Kiam videaĵo malaperas el la plej novaj alŝutoj de abonita kanalo, OpenTubeX kontrolas ĝin dufoje kaj listigas ĝin sub Forigitaj videaĵoj, se ĝi estis forviŝita, privatigita, nelistigita aŭ ne plu disponeblas. Ĝi povas rimarki nur videaĵojn, kiujn la fluoj antaŭe listigis, kaj de tempo al tempo kontrolas la pli malnovajn. Vi povas malŝalti ĝin por kanalo en ĝiaj abonaj agordoj. Postulas la historion de metadatumoj, kiu ŝaltiĝas kune. La historio konservas iliajn titolojn kaj bildetojn, kaj vakigi ĝin ankaŭ vakigas la forigitajn videaĵojn.
     Check Older Videos: Kiom ofte OpenTubeX kontrolas kelkajn el la videaĵoj, kiuj ne plu estas inter la plej novaj alŝutoj de spurataj kanaloj, kaj la tutan nombron de spektoj de kelkaj kanaloj. Kiam la nombro de spektoj de kanalo malpliiĝas, ĝiaj videaĵoj estas kontrolataj pli frue, sed nur la kontrolo de ĉiu videaĵo decidas, ĉu ĝi estis forigita.
   Theme Settings:
+    TV Layout: Montras grandajn vicojn de videoj, tra kiuj vi moviĝas per teleregilo, malfermas paĝojn el flanka breto kaj ludas videojn sur la tuta ekrano. Android TV kaj Google TV komenciĝas kun ĝi ŝaltita.
     Toggle Playback With Tab Icon: Alklako sur la piktogramo de langeto kun ludata aŭ paŭzigita video paŭzigas aŭ daŭrigas ĝin sen ŝanĝi al tiu langeto.
     Only Show Important Notifications: Kaŝas sciigojn en la aplikaĵo, kiuj nur konfirmas agon aŭ raportas staton, inkluzive de tiuj, kiuj proponas Malfari. Eraroj, avertoj, memorigoj, kiujn vi agordis, kaj sciigoj, kiuj petas decidon, ekzemple ĝisdatigaj invitoj, ankoraŭ aperas. Fona progreso, ekzemple aktualigo de abonoj, montriĝas en la ĝenerala progresbreto anstataŭ kiel sciigo. Sistemaj sciigoj ne estas tuŝitaj.
     Thumbnail Size: Skalas bildetojn de videaĵoj en kradoj kaj listoj. Kradoj kun fiksa nombro de kolumnoj aŭ la aranĝo "Plena larĝo" anstataŭe plenigas ĉiun vicon, do tie ĝi ŝanĝas nur listajn bildetojn kaj videaĵetojn. Telefongrandaj fenestroj limigas kradajn bildetojn al 100%.
@@ -2757,6 +2793,8 @@ Tooltips:
     Click Scrollbar Track to Scroll: "Klako sur rulumskalo ekster ĝia tenilo rulumas proksimume unu paĝon al la direkto de la klako. Dum ĉi tio estas ŝaltita, videbla rulumskalo kaptas klakojn celitajn al eroj sub ĝi. La rulumskalo de la langeta breto ĉiam funkcias tiel."
   SponsorBlock Settings:
     Always Show DeArrow Badge: Konservi la butonon de DeArrow videbla ĉe videaĵoj, kies titolon aŭ bildeton anstataŭigis DeArrow, anstataŭ nur kiam la kursoro estas super ili.
+  Twitch Account Settings:
+    Sync Follows: Kanaloj, kiujn vi sekvas ĉe Twitch, estas sekvataj ankaŭ ĉi tie, kaj kanaloj, kiujn vi tie ĉesas sekvi, ne plu estas sekvataj ĉi tie. Sekvi aŭ ĉesi sekvi Twitch-kanalon ĉi tie faras la samon ĉe Twitch. La unua sinkronigo nur aldonas kanalojn.
 Yattee Server:
   API Error (Click to copy): Eraro de Yattee-servilo (alklaku por kopii)
   Errors:
@@ -2808,11 +2846,14 @@ KeyboardShortcutPrompt:
   Clear A-B Repeat: Viŝi A-B-ripeton
   Video Zoom In: Zomi en la videaĵon
   Video Zoom Out: Malzomi la videaĵon
+  Rotate Video Clockwise: Turni la videon dekstrumen
+  Rotate Video Counterclockwise: Turni la videon maldekstrumen
   Tab Switcher: Langeta ŝanĝilo
   Undo Seek: Malfari la lastan salton
   Redo Seek: Refari malfaritan salton
   New Incognito Tab: Krei novan inkognitan langeton
   Shortcuts Label: Ŝparvojoj
+  Refresh Subscriptions: Aktualigi la abonfluon
 CommandPalette:
   Title: Komanda paletro
   Open: Malfermi komandan paletron
@@ -3117,6 +3158,7 @@ Digital Wellbeing:
   Time for bed: Estas tempo enlitiĝi
   Bedtime started at: Via dormotempo komenciĝis je {time}.
   Remind Me in 10 Minutes: Memorigi min post 10 minutoj
+  Skip Tonight: "Preterlasi ĉi-nokte"
 Notification Center:
   Notifications: "Sciigoj"
   Notifications With Unread: "Sciigoj (nelegitaj: {count})"
@@ -3240,3 +3282,16 @@ Removed Videos:
     Private: "{channel} privatigis videaĵon"
     Unlisted: "{channel} nelistigis videaĵon"
     Unavailable: Videaĵo de {channel} ne plu disponeblas
+Twitch Account:
+  Message Unconfirmed: "Twitch ne konfirmis la mesaĝon, do eble ĝi ne estis sendita."
+  Send a Message: Sendi mesaĝon kiel {name}
+  Send: Sendi
+  Follow Failed: "Ne eblis sekvi {name} ĉe Twitch: {error}"
+  Unfollow Failed: "Ne eblis ĉesi sekvi {name} ĉe Twitch: {error}"
+  Follows Synced: "Sekvataj kanaloj sinkronigitaj el Twitch: {added} aldonitaj, {removed} forigitaj"
+Emote Picker:
+  Emotes: Emociaĵoj
+  Search Emotes: Serĉi emociaĵojn
+  No Emotes Found: Neniuj emociaĵoj trovitaj
+  Subscriber Emote: "{name}, por abonantoj de nivelo {tier}"
+  Follower Emote: "{name}, por sekvantoj"

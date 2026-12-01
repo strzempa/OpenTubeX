@@ -291,7 +291,21 @@
               @sponsorblock-info-change="handleSponsorBlockInfoChange"
               @toggle-shorts-metadata="toggleShortsMetadata"
               @open-phone-panel="openShortsPhonePanel"
+              @tv-back="leaveTvPlayback"
             >
+              <template
+                v-if="tvLayout && tvUpNextAvailable"
+                #tv-up-next
+              >
+                <WatchTvUpNext
+                  :video-id="videoId"
+                  :queued-videos="$store.getters.getWatchQueue"
+                  :playlist-videos="watchingPlaylist ? upcomingPlaylistVideos : []"
+                  :playlist-id="playlistId"
+                  :playlist-type="playlistType"
+                  :recommendations="hideRecommendedVideos ? [] : displayedRecommendations"
+                />
+              </template>
               <template #shorts-fullscreen-metadata>
                 <div class="shortsFullscreenMetadataContent">
                   <FtPaidPromotionBadge
@@ -441,9 +455,18 @@
                     {{ $t('Video.Configure Restricted Playback Cookies Hint') }}
                   </p>
                   <div
-                    v-if="canTryRestrictedPlaybackWithCookies || canRetryWithOtherPlaybackEngine"
+                    v-if="canRetryWithYouTubeAccount || canTryRestrictedPlaybackWithCookies || canRetryWithOtherPlaybackEngine"
                     class="errorActions"
                   >
+                    <FtButton
+                      v-if="canRetryWithYouTubeAccount"
+                      class="errorActionButton"
+                      :label="$t('Video.Retry With YouTube Account')"
+                      :icon="['fas', 'circle-user']"
+                      :text-color="null"
+                      :background-color="null"
+                      @click="retryWithYouTubeAccount"
+                    />
                     <FtButton
                       v-if="canTryRestrictedPlaybackWithCookies"
                       class="errorActionButton"
