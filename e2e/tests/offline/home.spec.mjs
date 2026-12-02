@@ -675,3 +675,34 @@ test.describe('compact scaled Home page', () => {
     }
   })
 })
+
+test.describe('with untranslated text preferred in the entire app', () => {
+  test.use({
+    seed: { ...homeSeed, settings: { ...homeSeed.settings, avoidTranslation: 'entire_app' } },
+    // eslint-disable-next-line no-empty-pattern -- Playwright requires a fixture object
+    onPhase: async ({}, use) => use(async (phase, _page, electronApp) => {
+      if (phase !== 'electronConnected') return
+      await electronApp.context().route(/\/oembed\?.*homevideo01/, route => route.fulfill({
+        json: { title: 'Original partly watched video', author_name: 'Original channel' }
+      }))
+      await electronApp.context().route(/\/oembed\?.*homefeed001/, route => route.fulfill({
+        json: { title: 'Original new Home video', author_name: 'Original subscription channel' }
+      }))
+    })
+  })
+
+  test('shows the creators\' own titles and channel names on Home cards', async ({ page }) => {
+    await goTo(page, 'home')
+
+    const continueWatching = page.locator('[data-home-section="continueWatching"] .mediaDetails').first()
+    await expect(continueWatching.locator('strong')).toHaveText('Original partly watched video')
+    await expect(continueWatching.locator('strong')).toHaveAttribute('title', 'Original partly watched video')
+    await expect(continueWatching.locator(':scope > span[dir="auto"]')).toHaveText('Original channel')
+
+    const newVideo = page.locator('[data-home-section="newSinceLastVisit"] .mediaDetails').first()
+    await expect(newVideo.locator('strong')).toHaveText('Original new Home video')
+    await expect(newVideo.locator(':scope > span[dir="auto"]')).toHaveText('Original subscription channel')
+    // A video whose original title could not be looked up keeps the feed's title.
+    await expect(page.locator('[data-home-section="continueWatching"] strong', { hasText: 'Second unfinished video' })).toBeVisible()
+  })
+})

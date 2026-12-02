@@ -162,11 +162,12 @@
                     />
                   </span>
                   <span class="mediaDetails">
-                    <strong
-                      dir="auto"
+                    <HomeMediaText
+                      :video-id="video.videoId"
                       :title="video.title"
-                    >{{ video.title }}</strong>
-                    <span dir="auto">{{ video.author }}</span>
+                      :author="video.author"
+                      :has-collaborators="video.hasCollaborators"
+                    />
                     <HomeMediaStats :video="video" />
                   </span>
                 </RouterLink>
@@ -300,11 +301,12 @@
                       />
                     </span>
                     <span class="mediaDetails">
-                      <strong
-                        dir="auto"
+                      <HomeMediaText
+                        :video-id="video.videoId"
                         :title="video.title"
-                      >{{ video.title }}</strong>
-                      <span dir="auto">{{ video.author }}</span>
+                        :author="video.author"
+                        :has-collaborators="video.hasCollaborators"
+                      />
                       <HomeMediaStats :video="video" />
                     </span>
                   </RouterLink>
@@ -369,11 +371,12 @@
                       />
                     </span>
                     <span class="mediaDetails">
-                      <strong
-                        dir="auto"
+                      <HomeMediaText
+                        :video-id="item.entry.videoId"
                         :title="item.entry.title"
-                      >{{ item.entry.title }}</strong>
-                      <span dir="auto">{{ item.entry.author }}</span>
+                        :author="item.entry.author"
+                        :has-collaborators="item.entry.hasCollaborators"
+                      />
                       <HomeMediaStats :video="item.entry" />
                     </span>
                   </RouterLink>
@@ -419,11 +422,12 @@
                     />
                   </span>
                   <span class="mediaDetails">
-                    <strong
-                      dir="auto"
+                    <HomeMediaText
+                      :video-id="video.videoId"
                       :title="video.title"
-                    >{{ video.title }}</strong>
-                    <span dir="auto">{{ video.author }}</span>
+                      :author="video.author"
+                      :has-collaborators="video.hasCollaborators"
+                    />
                   </span>
                 </RouterLink>
               </li>
@@ -611,6 +615,7 @@ import FtTooltip from '../../components/FtTooltip/FtTooltip.vue'
 import FtToggleSwitch from '../../components/FtToggleSwitch/FtToggleSwitch.vue'
 import HomeShelf from './HomeShelf.vue'
 import HomeMediaStats from './HomeMediaStats.vue'
+import HomeMediaText from './HomeMediaText.vue'
 import HomeSectionHeading from './HomeSectionHeading.vue'
 import HomeYouTubeRecommendations from './HomeYouTubeRecommendations.vue'
 import HomeRecommendationOptions from './HomeRecommendationOptions.vue'
