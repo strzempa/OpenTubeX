@@ -246,6 +246,16 @@ export default {
    */
   createBackupArchive: (sections, settings) => ipcRenderer.invoke(IpcChannels.CREATE_BACKUP_ARCHIVE, sections, settings),
   chooseScheduledBackupFolder: () => ipcRenderer.invoke(IpcChannels.CHOOSE_SCHEDULED_BACKUP_FOLDER),
+  forkUpdate: {
+    getStatus: () => ipcRenderer.invoke(IpcChannels.FORK_UPDATE_GET_STATUS),
+    start: () => ipcRenderer.invoke(IpcChannels.FORK_UPDATE_START),
+    installAndRestart: () => ipcRenderer.invoke(IpcChannels.FORK_UPDATE_INSTALL),
+    onStatusChanged: handler => {
+      const listener = (_event, status) => handler(status)
+      ipcRenderer.on(IpcChannels.FORK_UPDATE_STATUS_CHANGED, listener)
+      return () => ipcRenderer.removeListener(IpcChannels.FORK_UPDATE_STATUS_CHANGED, listener)
+    }
+  },
   watchQueue: {
     update: async (request, scope = null) => {
       const message = JSON.parse(JSON.stringify(request))

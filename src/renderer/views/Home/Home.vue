@@ -4,12 +4,18 @@
     class="homePage"
     :aria-busy="!activityReady"
   >
-    <FtCard class="homeIntro">
-      <div class="homeHeading">
-        <!-- The page needs its title for screen readers and the window title, but shows only the button -->
-        <h1 class="visuallyHidden">
-          {{ t('Home Page.Home') }}
-        </h1>
+    <!-- The page needs its title for screen readers and the window title, but doesn't show it -->
+    <h1 class="visuallyHidden">
+      {{ t('Home Page.Home') }}
+    </h1>
+    <FtCard
+      v-if="showsCustomizeButton || customizing"
+      class="homeIntro"
+    >
+      <div
+        v-if="showsCustomizeButton"
+        class="homeHeading"
+      >
         <FtButton
           size="extra-small"
           :label="customizing ? t('Home Page.Done') : t('Home Page.Customize')"
@@ -598,7 +604,7 @@
 
 <script setup>
 import { FtIcon } from '@opentubex/icons'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { ObserveVisibility as vObserveVisibility } from 'vue-observe-visibility'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
@@ -636,11 +642,39 @@ import thumbnailPlaceholder from '../../assets/img/thumbnail_placeholder.svg'
 import { formatDateTime } from '../../helpers/dateFormat'
 import { useHomeRecommendations } from '../../composables/useHomeRecommendations'
 import { useOrderedItemReorder } from '../../composables/useOrderedItemReorder'
+import { headerHasHomeCustomizeButton, presentedHomePage } from '../../helpers/homeCustomizer'
+import { useTabContext } from '../../tabs/TabContext'
 import { moveItemByVisibleOffset } from '../../../orderedItems'
 
 const { locale, t } = useI18n()
 const IS_ELECTRON = process.env.IS_ELECTRON
 const customizing = ref(false)
+// The header has the customize button when it has room for it.
+const showsCustomizeButton = computed(() => !headerHasHomeCustomizeButton.value)
+const { isTabPresented } = useTabContext()
+const homePageControls = { customizing }
+let homePageActive = true
+function updatePresentedHomePage() {
+  if (homePageActive && (isTabPresented?.value ?? true)) {
+    presentedHomePage.value = homePageControls
+  } else if (presentedHomePage.value === homePageControls) {
+    presentedHomePage.value = null
+  }
+}
+watch(() => isTabPresented?.value, updatePresentedHomePage, { immediate: true })
+onActivated(() => {
+  homePageActive = true
+  updatePresentedHomePage()
+})
+onDeactivated(() => {
+  homePageActive = false
+  customizing.value = false
+  updatePresentedHomePage()
+})
+onBeforeUnmount(() => {
+  homePageActive = false
+  updatePresentedHomePage()
+})
 const activityReady = ref(false)
 const revealedSectionCount = ref(0)
 let activityFrame = null
@@ -1029,7 +1063,7 @@ async function hideContinueWatchingVideo(video) {
     ? section?.querySelector(`[data-continue-watching-id="${CSS.escape(focusTarget)}"] a`)
     : null
   // The last card leaves no shelf behind, so fall back to the page.
-  ;(target ?? homePage.value?.querySelector('.homeIntro button'))?.focus()
+  ;(target ?? homePage.value?.querySelector('.homeIntro button, .homeSection a, .homeSection button'))?.focus()
 
   if (!await saved) return
   showToast({

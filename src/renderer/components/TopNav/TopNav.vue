@@ -189,6 +189,23 @@
           />
         </button>
         <button
+          v-if="presentedHomePage && !phoneLayout"
+          type="button"
+          class="homeCustomizeButton navButton"
+          :class="{ active: presentedHomePage.customizing.value }"
+          :aria-label="t('Home Page.Customize')"
+          :title="t('Home Page.Customize')"
+          :aria-pressed="presentedHomePage.customizing.value"
+          @click="presentedHomePage.customizing.value = !presentedHomePage.customizing.value"
+        >
+          <FtIcon
+            class="navIcon"
+            :icon="['fas', 'sliders']"
+            aria-hidden="true"
+          />
+        </button>
+        <FtForkUpdate v-if="isElectron && !phoneLayout" />
+        <button
           v-if="syncing && !hideHeaderSyncIndicator && !compactPhoneActions"
           type="button"
           class="syncIndicator navButton"
@@ -303,6 +320,8 @@ import { useRoute, useRouter } from 'vue-router'
 
 import FtInput from '../FtInput/FtInput.vue'
 import FtIconButton from '../FtIconButton/FtIconButton.vue'
+import FtForkUpdate from '../FtForkUpdate/FtForkUpdate.vue'
+import { headerHasHomeCustomizeButton, presentedHomePage } from '../../helpers/homeCustomizer'
 import FtQuickSettingsMenu from '../FtQuickSettingsMenu/FtQuickSettingsMenu.vue'
 import FtNotificationCenter from '../FtNotificationCenter/FtNotificationCenter.vue'
 import CapacitorPhoneTabSwitcher from '../TabBar/CapacitorPhoneTabSwitcher.vue'
@@ -368,6 +387,8 @@ const phoneLayout = computed(() => tvLayout.value || (process.env.IS_CAPACITOR
   ? compactHeader.value || !usesCapacitorTabletLayout(store.getters.getCapacitorLayoutMode, automaticTabletViewport.value)
   : compactHeader.value))
 const showSearchContainer = ref(!phoneLayout.value)
+watch(phoneLayout, (phone) => { headerHasHomeCustomizeButton.value = !phone }, { immediate: true })
+onBeforeUnmount(() => { headerHasHomeCustomizeButton.value = false })
 const narrowHeader = computed(() => headerMetrics.value.width < 480)
 const compactPhoneActions = computed(() => phoneLayout.value && narrowHeader.value)
 const headerShortcutsOverflow = computed(() => phoneLayout.value &&

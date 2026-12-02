@@ -1,0 +1,219 @@
+<template>
+  <FtIconButton
+    v-if="status.available"
+    class="forkUpdate"
+    :class="{ readyToRestart }"
+    :title="buttonTitle"
+    :icon="status.running ? ['fas', 'arrows-rotate'] : ['fab', 'github']"
+    :spin="status.running"
+    :theme="null"
+    :size="20"
+    force-dropdown
+    dropdown-portal
+    animated-dropdown
+    dropdown-position-x="left"
+    dropdown-class="forkUpdateDropdown"
+    @dropdown-open="refresh"
+  >
+    <div class="forkUpdatePanel">
+      <p class="forkUpdateBuild">
+        <span>{{ text('Running build') }}</span>
+        <a
+          v-if="commitUrl(buildCommit)"
+          :href="commitUrl(buildCommit)"
+          :title="buildCommit"
+        >{{ shortCommit(buildCommit) }}</a>
+        <span v-else>{{ shortCommit(buildCommit) || text('Unknown commit') }}</span>
+      </p>
+      <p
+        class="forkUpdateStatus"
+        role="status"
+      >
+        <strong v-if="statusText">{{ statusText }}</strong>
+        <span
+          v-if="status.message"
+          class="forkUpdateLog"
+        >{{ status.message }}</span>
+      </p>
+      <FtButton
+        v-if="readyToRestart && !status.running"
+        :label="text('Restart to install')"
+        :icon="['fas', 'power-off']"
+        @click="installAndRestart"
+      />
+      <FtButton
+        :label="text('Get the newest commit and build')"
+        :icon="['fas', 'download']"
+        :disabled="status.running"
+        background-color="var(--secondary-card-bg-color)"
+        text-color="var(--primary-text-color)"
+        @click="start"
+      />
+    </div>
+  </FtIconButton>
+</template>
+
+<script setup>
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+import FtButton from '../FtButton/FtButton.vue'
+import FtIconButton from '../FtIconButton/FtIconButton.vue'
+
+const { locale } = useI18n()
+
+// Only forks set up with _scripts/macos-auto-update show this, so its text isn't in the translated locales.
+const TEXT = {
+  en: {
+    'Running build': 'Running build',
+    'Unknown commit': 'unknown commit',
+    Building: 'Getting the newest commit and building it…',
+    Failed: 'The build failed. See ~/Library/Logs/opentubex-update.log.',
+    Ready: 'Build {commit} is ready.',
+    'Restart to install': 'Restart and install',
+    'Get the newest commit and build': 'Get the newest commit and build'
+  },
+  pl: {
+    'Running build': 'Uruchomiony build',
+    'Unknown commit': 'nieznany commit',
+    Building: 'Pobieram najnowszy commit i buduję aplikację…',
+    Failed: 'Budowanie się nie udało. Szczegóły są w ~/Library/Logs/opentubex-update.log.',
+    Ready: 'Build {commit} jest gotowy.',
+    'Restart to install': 'Uruchom ponownie i zainstaluj',
+    'Get the newest commit and build': 'Pobierz najnowszy commit i zbuduj'
+  }
+}
+
+/**
+ * @param {keyof TEXT.en} key
+ * @param {{ commit?: string }} [values]
+ */
+function text(key, values = {}) {
+  const strings = locale.value.split('-')[0] === 'pl' ? TEXT.pl : TEXT.en
+  return strings[key].replace('{commit}', values.commit ?? '')
+}
+
+// The commit this app was built from, which the updater checks out before building
+const buildCommit = process.env.BUILD_COMMIT ?? ''
+const forkUpdate = process.env.IS_ELECTRON ? window.ftElectron?.forkUpdate : undefined
+
+const status = ref({ available: false })
+
+const pendingCommit = computed(() => {
+  const { stagedCommit, installedCommit } = status.value
+  if (stagedCommit && stagedCommit !== buildCommit) return stagedCommit
+  // Installed while the app was open, by the daily run
+  if (installedCommit && buildCommit && installedCommit !== buildCommit) return installedCommit
+  return ''
+})
+const readyToRestart = computed(() => pendingCommit.value !== '')
+
+const statusText = computed(() => {
+  if (status.value.running) return text('Building')
+  if (status.value.failed) return text('Failed')
+  if (readyToRestart.value) return text('Ready', { commit: shortCommit(pendingCommit.value) })
+  return ''
+})
+
+const buttonTitle = computed(() => {
+  const build = `${text('Running build')} ${shortCommit(buildCommit)}`
+  return statusText.value ? `${build} · ${statusText.value}` : build
+})
+
+/** @param {string} commit */
+function shortCommit(commit) {
+  return commit.slice(0, 7)
+}
+
+/** @param {string} commit */
+function commitUrl(commit) {
+  return commit && status.value.repositoryUrl ? `${status.value.repositoryUrl}/commit/${commit}` : ''
+}
+
+async function refresh() {
+  if (forkUpdate) status.value = await forkUpdate.getStatus()
+}
+
+async function start() {
+  status.value = await forkUpdate.start()
+}
+
+function installAndRestart() {
+  forkUpdate.installAndRestart()
+}
+
+// The run reports only when it ends, so its progress is read from its log meanwhile.
+let pollTimer = null
+watch(() => status.value.running, (running) => {
+  clearInterval(pollTimer)
+  pollTimer = running ? setInterval(refresh, 2000) : null
+})
+
+let removeListener = null
+onMounted(() => {
+  if (!forkUpdate) return
+  removeListener = forkUpdate.onStatusChanged((newStatus) => { status.value = newStatus })
+  refresh()
+})
+
+onBeforeUnmount(() => {
+  clearInterval(pollTimer)
+  removeListener?.()
+})
+</script>
+
+<style scoped>
+.forkUpdate.readyToRestart :deep(.iconButton) {
+  color: var(--primary-color);
+}
+</style>
+
+<style>
+.iconDropdown.forkUpdateDropdown {
+  inline-size: min(340px, calc(100vi - 16px));
+  user-select: text;
+}
+
+.forkUpdatePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block: 14px;
+  padding-inline: 16px;
+}
+
+.forkUpdatePanel p {
+  margin: 0;
+}
+
+.forkUpdateBuild {
+  display: flex;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.forkUpdateBuild a {
+  color: var(--primary-color);
+  font-family: monospace;
+}
+
+.forkUpdateStatus {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.forkUpdateStatus:empty {
+  display: none;
+}
+
+.forkUpdateLog {
+  color: var(--secondary-text-color);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+.forkUpdatePanel .btn {
+  margin: 0;
+}
+</style>

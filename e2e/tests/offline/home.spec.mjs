@@ -256,7 +256,11 @@ test('shows local activity and keeps Home customization after relaunch', async (
   await expect(partlyWatched).toHaveCount(0)
   await expect.poll(savedHiddenVideoIds).toEqual(['homevideo01'])
 
-  await page.getByRole('button', { name: 'Customize Home' }).click()
+  // The header holds the customize button, so the page shows no card for it.
+  await expect(page.locator('.homeIntro')).toHaveCount(0)
+  const customizeButton = page.locator('.topNav').getByRole('button', { name: 'Customize Home' })
+  await customizeButton.click()
+  await expect(customizeButton).toHaveAttribute('aria-pressed', 'true')
   const customizer = page.getByRole('region', { name: 'Customize Home' })
   await customizer.getByText('Recent playlists', { exact: true }).click()
   await expect(page.getByRole('checkbox', { name: 'Recent playlists' })).not.toBeChecked()
@@ -279,6 +283,14 @@ test('shows local activity and keeps Home customization after relaunch', async (
   await page.mouse.up()
   await expect(customizerRows.first()).toHaveAttribute('data-home-section-id', 'continueWatching')
   await expect(page.locator('[data-home-section]').nth(1)).toHaveAttribute('data-home-section', 'watchStats')
+  await customizeButton.click()
+  await expect(customizer).toHaveCount(0)
+  await expect(customizeButton).toHaveAttribute('aria-pressed', 'false')
+  // Other pages have nothing to customize.
+  await goTo(page, 'history')
+  await expect(customizeButton).toHaveCount(0)
+  await goTo(page, 'home')
+  await expect(customizeButton).toHaveAttribute('aria-pressed', 'false')
 
   // The UI updates optimistically; wait for the complete layout to reach storage.
   const expectedLayout = await page.evaluate(() => window.$store.getters.getHomeSectionLayout)

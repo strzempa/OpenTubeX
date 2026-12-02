@@ -149,6 +149,7 @@
   }
 }
 
+.homeCustomizeButton,
 .downloadsButton,
 .settingsButton {
   position: relative;
@@ -164,6 +165,7 @@
   background-color: color-mix(in srgb, var(--primary-color) 16%, var(--card-bg-color));
 }
 
+.homeCustomizeButton.active:hover,
 .downloadsButton.active:hover,
 .settingsButton.active:hover,
 .minimizedUtilityButton:hover {
