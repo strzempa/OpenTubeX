@@ -193,6 +193,8 @@ Home Page:
   Done: Ferdig
   Customize description: Velg hvilke deler som skal vises, og ordne dem i ønsket rekkefølge.
   Continue watching: Fortsett å se
+  Remove from Continue watching: "Fjern fra Fortsett å se"
+  Removed from Continue watching: "Fjernet fra Fortsett å se"
   New since last visit: Nytt siden forrige besøk
   Watch queue: Avspillingskø
   Recent playlists: Nylige spillelister
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: Skjul synkroniseringsindikatoren i apphodet
     Hide Repeat Stats: Skjul gjentakelsesstatistikk
     Hide Playlist Stats: Skjul spillelistestatistikk
-    Hide Recommendation Details: Skjul årsaker til anbefalinger og tilbakemeldinger
     Sections:
       Digital Wellbeing: "Digital velvære"
       Visible While Paused: Synlig ved pause i fullt vindu / fullskjerm
@@ -1524,7 +1525,6 @@ Settings:
       Live Streams: Direktesendinger
       Upcoming Premieres: Kommende premièrer
       Playlist Stats: Spillelistestatistikk
-      Recommendation Details: Årsaker til anbefalinger
       Sharing Actions: Delingshandlinger
       Watched in Subscriptions: Sette videoer i abonnementer
       Watched in Search and Recommendations: Sette videoer i søk og anbefalinger

@@ -46,7 +46,7 @@ const state = {
 const getters = {
   // Invalidate through mutations instead of collecting reactive dependencies
   // on tens of thousands of records. Share the result across Home tabs/mounts.
-  getContinueWatchingHistory: state => () => {
+  getContinueWatchingHistory: (state, _getters, _rootState, rootGetters) => () => {
     const history = toRaw(state.historyCacheSorted)
     let cached = continueWatchingCache.get(history)
     if (!cached || cached.revision !== state.continueWatchingRevision) {
@@ -55,7 +55,9 @@ const getters = {
     }
     // Reopening Home must recheck premieres that started without a history
     // mutation. Keep the unchanged shelf identity for ordinary visits.
-    const entries = cached.candidates.filter(canMarkHistoryEntryAsWatched)
+    // Videos removed from the shelf stay out of it, also when watched again.
+    const hiddenIds = new Set(rootGetters.getContinueWatchingHiddenVideoIds ?? [])
+    const entries = cached.candidates.filter(entry => !hiddenIds.has(entry.videoId) && canMarkHistoryEntryAsWatched(entry))
     if (entries.length !== cached.entries.length || entries.some((entry, index) => entry !== cached.entries[index])) {
       cached.entries = entries
     }

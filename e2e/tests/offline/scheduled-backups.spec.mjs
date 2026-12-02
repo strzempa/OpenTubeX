@@ -14,6 +14,8 @@ test.describe('complete scheduled archives', () => {
       settings: {
         // Exercise worker archive preparation with a large section.
         forbiddenTitles: JSON.stringify(Array.from({ length: 10_000 }, (_, index) => `scheduled backup test title ${index}`)),
+        // The worker resolves the landing page of an installation that never chose one.
+        landingPage: undefined,
       },
     },
   })
@@ -43,7 +45,7 @@ test.describe('complete scheduled archives', () => {
       expect(backup.data.searchHistory.some(entry => entry.query === 'scheduled backup query')).toBe(true)
       expect(backup.data.watchStats.records.some(entry => entry.date === '2026-10-18' && entry.seconds === 42)).toBe(true)
       expect(backup.data.settings.autoplayVideos).toBe(true)
-      expect(backup.data.settings.landingPage).toBe('subscriptions')
+      expect(backup.data.settings.landingPage).toBe('home')
       expect(backup.data.settings).not.toHaveProperty('scheduledBackupEnabled')
       expect(backup.data.settings).not.toHaveProperty('scheduledBackupFolderPath')
       expect(backup.data.settings).not.toHaveProperty('syncServerToken')
@@ -69,7 +71,7 @@ test.describe('complete scheduled archives', () => {
       const restarted = await app.relaunch()
       const restartedSection = await goToSettingsSection(restarted.page, 'data')
       expect(await restarted.page.evaluate(() => window.$store.getters.getAutoplayVideos)).toBe(true)
-      expect(await restarted.page.evaluate(() => window.$store.getters.getLandingPage)).toBe('subscriptions')
+      expect(await restarted.page.evaluate(() => window.$store.getters.getLandingPage)).toBe('home')
       await expect(restartedSection.getByRole('checkbox', { name: 'Enable scheduled backups' })).toBeChecked()
       await expect(restartedSection.locator('.backupFolder')).toHaveText(directory)
       await expect(restartedSection.locator('.scheduledBackups').getByRole('status')).toContainText('Last scheduled backup:')

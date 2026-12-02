@@ -76,10 +76,9 @@ async function prepareArchive() {
       const [savedSettings, savedProfiles] = await Promise.all([
         open('settings').findAsync({ _id: { $ne: 'bounds' } }), open('profiles').findAsync({}),
       ])
-      const isFreshInstallation = savedSettings.length === 0 && savedProfiles.length === 0
       const resolvedSettings = {
         ...createDefaultSettings({ supportsLocalApi: true, isElectron: true }),
-        landingPage: resolveDefaultLandingPage(isFreshInstallation),
+        landingPage: resolveDefaultLandingPage(),
         ...migrateLegacySettings(Object.fromEntries(savedSettings.map(setting => [setting._id, setting.value]))),
       }
       // The own settings of each profile, which the app checks when it restores them

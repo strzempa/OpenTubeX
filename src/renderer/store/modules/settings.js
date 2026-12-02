@@ -1456,6 +1456,12 @@ const customActions = {
   updateFollowedRssFeeds: ({ commit, state }, update) => updateSharedSetting(commit, state, 'followedRssFeeds', update),
   updateFollowedChannels: ({ commit, state }, update) => updateSharedSetting(commit, state, 'followedChannels', update),
   updateChannelsHidden: ({ commit, state }, update) => updateSharedSetting(commit, state, 'channelsHidden', update),
+  updateContinueWatchingHiddenVideoIds: ({ commit, state }, update) => updateSharedSetting(
+    commit,
+    state,
+    'continueWatchingHiddenVideoIds',
+    update
+  ),
   updateForbiddenTitles: ({ commit, state }, update) => updateSharedSetting(commit, state, 'forbiddenTitles', update),
   updateSponsorBlockChannelWhitelist: ({ commit, state }, update) => updateSharedSetting(
     commit, state, 'sponsorBlockChannelWhitelist', update
@@ -1939,7 +1945,7 @@ const customActions = {
       if (!hasLandingPage) {
         const profiles = await DBProfileHandlers.find()
         const isFreshInstallation = userSettings.length === 0 && profiles.length === 0
-        const resolvedLandingPage = resolveDefaultLandingPage(isFreshInstallation)
+        const resolvedLandingPage = resolveDefaultLandingPage()
         commit('setLandingPage', resolvedLandingPage)
         landingPageToInitialize = isFreshInstallation
           ? resolvedLandingPage

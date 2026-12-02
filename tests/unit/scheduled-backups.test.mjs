@@ -26,7 +26,8 @@ const transferableDefaults = Object.fromEntries(Object.entries(createDefaultSett
 const expectedData = {
   ...data,
   // The instance's username and password stay on this device
-  settings: { ...transferableDefaults, ...data.settings, landingPage: 'subscriptions', defaultInvidiousInstance: 'https://invidious.example' },
+  // Existing installations without a saved landing page open Home
+  settings: { ...transferableDefaults, ...data.settings, landingPage: 'home', defaultInvidiousInstance: 'https://invidious.example' },
 }
 
 async function setup(t) {
@@ -196,7 +197,7 @@ for (const currentSettings of [false, true]) {
 }
 
 for (const [landingPage, expectedLandingPage] of [
-  ['history', 'history'], ['settings', 'subscriptions'],
+  ['history', 'history'], ['settings', 'subscriptions'], [undefined, 'home'],
 ]) {
   test(`scheduled archives resolve ${landingPage ?? 'the existing-profile default'} landing page`, async t => {
     const state = await setup(t)

@@ -37,7 +37,7 @@ export function listFromSwitches(listKey, switchValue) {
 }
 
 /** Former settings that are no longer configurable */
-export const REMOVED_SETTINGS = Object.freeze(['updateRelativeTimestamps', 'monoAudio'])
+export const REMOVED_SETTINGS = Object.freeze(['updateRelativeTimestamps', 'monoAudio', 'hideRecommendationDetails'])
 
 /**
  * The removed per-channel Enable switches, each with the automatic saving
@@ -78,6 +78,41 @@ export function isFormerDefaultQuickSettings(value) {
   return Array.isArray(value) &&
     value.length === FORMER_DEFAULT_QUICK_SETTINGS.length &&
     value.every((id, index) => id === FORMER_DEFAULT_QUICK_SETTINGS[index])
+}
+
+/** The Home section order before Home put the sections that pick videos first. */
+const FORMER_HOME_SECTION_ORDER = Object.freeze([
+  'continueWatching',
+  'recommendations',
+  'youtubeRecommendations',
+  'newSinceLastVisit',
+  'watchQueue',
+  'playlists',
+  'recentDownloads',
+  'reminders',
+  'watchStats',
+])
+
+/** Sections every saved Home layout lists; the recommendation shelves came later. */
+const ORIGINAL_HOME_SECTION_IDS = FORMER_HOME_SECTION_ORDER
+  .filter(id => id !== 'recommendations' && id !== 'youtubeRecommendations')
+
+/**
+ * Whether a saved Home layout only repeats the former default: every section
+ * shown, in the former order. Layouts saved before the recommendation shelves
+ * existed lack them, and Home added them at the end; a layout without one of
+ * the original sections was not saved by Home and is kept.
+ * @param {unknown} value
+ */
+export function isFormerDefaultHomeSectionLayout(value) {
+  if (!Array.isArray(value)) return false
+  let previousIndex = -1
+  for (const section of value) {
+    const index = FORMER_HOME_SECTION_ORDER.indexOf(section?.id)
+    if (index <= previousIndex || section.visible === false) return false
+    previousIndex = index
+  }
+  return ORIGINAL_HOME_SECTION_IDS.every(id => value.some(section => section.id === id))
 }
 
 /** Former settings and the ones that replaced them. */
@@ -199,7 +234,7 @@ export async function migrateStoredSettings(datastore) {
     _id: {
       $in: [
         'currentLocale', 'externalPlayerCustomArgs', 'defaultTheatreMode', 'saveWatchedProgress',
-        'watchedProgressSavingMode', 'screenshotAskPath', 'quickSettings',
+        'watchedProgressSavingMode', 'screenshotAskPath', 'quickSettings', 'homeSectionLayout',
         'hideVideoDescription', 'videoDescriptionMode', 'syncServerSettingsExcluded',
         'scrollMiniPlayerEnabled', 'scrollMiniPlayerOnAllTabs', 'scrollPlayerMode', 'keepPlayerVisibleOnScroll',
         'limitTitlesToTwoLines', 'titleLineLimit', 'syncServerSettingUpdatedAt',
@@ -439,5 +474,9 @@ export async function migrateStoredSettings(datastore) {
 
   if (isFormerDefaultQuickSettings(stored.get('quickSettings')?.value)) {
     await datastore.removeAsync({ _id: 'quickSettings' })
+  }
+  // An untouched Home layout follows the new default order and sections.
+  if (isFormerDefaultHomeSectionLayout(stored.get('homeSectionLayout')?.value)) {
+    await datastore.removeAsync({ _id: 'homeSectionLayout' })
   }
 }

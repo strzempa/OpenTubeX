@@ -1,6 +1,6 @@
 import { DEFAULT_MATERIAL_SEED_COLOR } from './materialTheme.js'
 import { DEFAULT_SIGNAL_ACCENT_COLOR } from './signalTheme.js'
-import { DEFAULT_LANDING_PAGE, DEFAULT_SYSTEM_THEMES, LEGACY_DEFAULT_LANDING_PAGE, DEFAULT_QUICK_PLAYBACK_SPEED_BAR_OPTIONS, DEFAULT_WATCHED_PERCENTAGE_THRESHOLD, MAIN_PROFILE_ID } from './constants.js'
+import { DEFAULT_LANDING_PAGE, DEFAULT_SYSTEM_THEMES, DEFAULT_QUICK_PLAYBACK_SPEED_BAR_OPTIONS, DEFAULT_WATCHED_PERCENTAGE_THRESHOLD, MAIN_PROFILE_ID } from './constants.js'
 import { DEFAULT_THUMBNAIL_SIZE } from './renderer/constants/thumbnailSize.js'
 import { DEFAULT_VERTICAL_TAB_HEIGHT } from './renderer/constants/tabHeight.js'
 import { DEFAULT_SCROLLBAR_THUMB_WIDTH } from './renderer/constants/scrollbar.js'
@@ -21,9 +21,12 @@ import { DEFAULT_NAVIGATION_ITEMS } from './navigationItems.js'
 import { PAGE_LIST_TYPE_SETTINGS } from './pageListTypes.js'
 import { DEFAULT_YT_DLP_COOKIE_USES } from './ytDlpCookieUses.js'
 
-/** Preserve the landing-page default used before Home was introduced. */
-export function resolveDefaultLandingPage(isFreshInstallation) {
-  return isFreshInstallation ? DEFAULT_LANDING_PAGE : LEGACY_DEFAULT_LANDING_PAGE
+/**
+ * The landing page of installations that never chose one. Older installations
+ * opened Subscriptions by default and now open Home too.
+ */
+export function resolveDefaultLandingPage() {
+  return DEFAULT_LANDING_PAGE
 }
 
 /**
@@ -243,7 +246,6 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     hideEndScreenRecommendations: false,
     hidePaidPromotion: false,
     hidePlaylistStats: false,
-    hideRecommendationDetails: false,
     hideFeaturedChannels: false,
     channelsHidden: '[]',
     forbiddenTitles: '[]',
@@ -308,6 +310,8 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     hideChapters: false,
     hidePopularityGraph: false,
     homeSectionLayout: DEFAULT_HOME_SECTION_LAYOUT.map(section => ({ ...section })),
+    // Videos removed from Continue watching, newest last
+    continueWatchingHiddenVideoIds: [],
     enableHomeRecommendations: false,
     recommendationExploration: 0.2,
     hideSavedRecommendations: 'off',
@@ -557,10 +561,10 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     showNewSubscriptionFeedIndicators: false,
     newSubscriptionFeedView: 'tabbed',
     newSubscriptionFeedSortBy: 'newest',
-    subscriptionFeedAutoRefreshInterval: '0',
-    subscriptionShortsAutoRefreshInterval: '0',
-    subscriptionLiveAutoRefreshInterval: '0',
-    subscriptionPostsAutoRefreshInterval: '0',
+    subscriptionFeedAutoRefreshInterval: '3600000',
+    subscriptionShortsAutoRefreshInterval: '3600000',
+    subscriptionLiveAutoRefreshInterval: '3600000',
+    subscriptionPostsAutoRefreshInterval: '3600000',
     subscriptionFeedsRefreshedTogether: [],
     rssFeedsAutoRefreshInterval: '0',
     platformFeedAutoRefreshInterval: '0',

@@ -233,6 +233,8 @@ Home Page:
   Done: Fet
   Customize description: Trieu quines seccions es mostren i ordeneu-les com vulgueu.
   Continue watching: Continua mirant
+  Remove from Continue watching: "Elimina de Continua mirant"
+  Removed from Continue watching: "S'ha eliminat de Continua mirant"
   New since last visit: Novetats des de l'última visita
   Watch queue: Cua de visualització
   Recent playlists: Llistes de reproducció recents
@@ -1763,7 +1765,6 @@ Settings:
     Hide Header Sync Indicator: Amaga l’indicador de sincronització de la capçalera de l’aplicació
     Hide Repeat Stats: Amaga les estadístiques de repetició
     Hide Playlist Stats: Amaga les estadístiques de la llista de reproducció
-    Hide Recommendation Details: Amaga els motius de les recomanacions i les valoracions
     Sections:
       Digital Wellbeing: "Benestar digital"
       Side Bar: Barra lateral
@@ -1830,7 +1831,6 @@ Settings:
       Live Streams: Emissions en directe
       Upcoming Premieres: Properes estrenes
       Playlist Stats: Estadístiques de la llista de reproducció
-      Recommendation Details: Motius de les recomanacions
       Sharing Actions: Accions per compartir
       Watched in Subscriptions: Vídeos vistos a les subscripcions
       Watched in Search and Recommendations: Vídeos vistos a la cerca i les recomanacions

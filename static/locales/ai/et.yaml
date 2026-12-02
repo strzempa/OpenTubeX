@@ -193,6 +193,8 @@ Home Page:
   Done: Valmis
   Customize description: Vali kuvatavad jaotised ja järjesta need soovitud viisil.
   Continue watching: Jätka vaatamist
+  Remove from Continue watching: "Eemalda jaotisest Jätka vaatamist"
+  Removed from Continue watching: "Eemaldatud jaotisest Jätka vaatamist"
   New since last visit: Uus pärast viimast külastust
   Watch queue: Vaatamisjärjekord
   Recent playlists: Hiljutised esitusloendid
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: Peida rakenduse päise sünkroonimisnäidik
     Hide Repeat Stats: Peida korduste statistika
     Hide Playlist Stats: Peida esitusloendi statistika
-    Hide Recommendation Details: Peida soovituste põhjused ja tagasiside
     Sections:
       Digital Wellbeing: "Digitaalne heaolu"
       Visible While Paused: Pausi ajal täisaknas või täisekraanil nähtav
@@ -1524,7 +1525,6 @@ Settings:
       Live Streams: Otseülekanded
       Upcoming Premieres: Tulevased esilinastused
       Playlist Stats: Esitusloendi statistika
-      Recommendation Details: Soovituste põhjused
       Sharing Actions: Jagamistoimingud
       Watched in Subscriptions: Vaadatud videod tellimustes
       Watched in Search and Recommendations: Vaadatud videod otsingus ja soovitustes

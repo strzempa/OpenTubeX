@@ -228,6 +228,8 @@ Home Page:
   Done: ہو گیا
   Customize description: منتخب کریں کہ کون سے سیکشن ظاہر ہوں اور انہیں اپنی مرضی کی ترتیب میں رکھیں۔
   Continue watching: دیکھنا جاری رکھیں
+  Remove from Continue watching: "دیکھنا جاری رکھیں سے ہٹائیں"
+  Removed from Continue watching: "دیکھنا جاری رکھیں سے ہٹا دیا گیا"
   New since last visit: پچھلے وزٹ کے بعد سے نیا
   Watch queue: دیکھنے کی قطار
   Recent playlists: حالیہ پلے لسٹس
@@ -1558,7 +1560,6 @@ Settings:
     Hide Header Sync Indicator: ہیڈر کا سنک اشارہ چھپائیں
     Hide Repeat Stats: دہرانے کے اعداد و شمار چھپائیں
     Hide Playlist Stats: پلے لسٹ کے اعداد و شمار چھپائیں
-    Hide Recommendation Details: سفارشات کی وجوہات اور تاثرات چھپائیں
     Sections:
       Digital Wellbeing: ڈیجیٹل ویل بیئنگ
       Visible While Paused: پوری ونڈو / فل اسکرین میں رکنے پر نظر آنے والے
@@ -1593,7 +1594,6 @@ Settings:
       Live Streams: لائیو اسٹریمز
       Upcoming Premieres: آنے والے پریمیئرز
       Playlist Stats: پلے لسٹ کے اعداد و شمار
-      Recommendation Details: سفارشات کی وجوہات
       Sharing Actions: شیئرنگ ایکشنز
       Watched in Subscriptions: سبسکرپشنز میں دیکھی گئی ویڈیوز
       Watched in Search and Recommendations: تلاش اور تجاویز میں دیکھی گئی ویڈیوز

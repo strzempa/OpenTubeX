@@ -193,6 +193,8 @@ Home Page:
   Done: Hotovo
   Customize description: Vyberte sekcie, ktoré sa majú zobrazovať, a usporiadajte ich v požadovanom poradí.
   Continue watching: Pokračovať v sledovaní
+  Remove from Continue watching: "Odstrániť z Pokračovať v sledovaní"
+  Removed from Continue watching: "Odstránené z Pokračovať v sledovaní"
   New since last visit: Nové od poslednej návštevy
   Watch queue: Front prehrávania
   Recent playlists: Nedávne zoznamy videí
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: Skryť indikátor synchronizácie v hlavičke aplikácie
     Hide Repeat Stats: Skryť štatistiky opakovania
     Hide Playlist Stats: Skryť štatistiky playlistu
-    Hide Recommendation Details: Skryť dôvody odporúčaní a spätnú väzbu
     Sections:
       Digital Wellbeing: "Digitálna pohoda"
       Visible While Paused: Viditeľné počas pozastavenia v režime celého okna alebo celej obrazovky
@@ -1524,7 +1525,6 @@ Settings:
       Live Streams: Živé prenosy
       Upcoming Premieres: Nadchádzajúce premiéry
       Playlist Stats: Štatistiky playlistu
-      Recommendation Details: Dôvody odporúčaní
       Sharing Actions: Akcie zdieľania
       Watched in Subscriptions: Pozreté videá v odberoch
       Watched in Search and Recommendations: Pozreté videá vo vyhľadávaní a odporúčaniach

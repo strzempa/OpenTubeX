@@ -50,6 +50,7 @@ export const SYNC_SETTING_LABELS = {
     'Settings.Channel Settings.Volume'
   ],
   channelsHidden: 'Settings.Distraction Free Settings.Hide Channels',
+  continueWatchingHiddenVideoIds: 'Home Page.Continue watching',
   blockedItemsMode: 'Settings.Distraction Free Settings.Blocked Items.Blocked Items',
   enableChannelSettings: 'Settings.Channel Settings.Enable Channel Playback Settings',
   closeWindowWithLastTab: 'Settings.General Settings.Close Window With Last Tab',
@@ -171,7 +172,6 @@ export const SYNC_SETTING_LABELS = {
   hideLiveStreams: 'Settings.Distraction Free Settings.Hide Live Streams',
   hidePaidPromotion: 'Settings.Distraction Free Settings.Hide Paid Promotion Badge',
   hidePlaylistStats: 'Settings.Distraction Free Settings.Hide Playlist Stats',
-  hideRecommendationDetails: 'Settings.Distraction Free Settings.Hide Recommendation Details',
   hidePlaylists: 'Settings.Distraction Free Settings.Hide Playlists',
   hidePopularityGraph: 'Settings.Distraction Free Settings.Hide Popularity Graph',
   hideRecommendedVideos: 'Settings.Distraction Free Settings.Hide Recommended Videos',

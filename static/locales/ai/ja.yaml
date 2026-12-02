@@ -193,6 +193,8 @@ Home Page:
   Done: 完了
   Customize description: 表示するセクションを選び、好きな順序に並べ替えます。
   Continue watching: 視聴を続ける
+  Remove from Continue watching: "視聴を続けるから削除"
+  Removed from Continue watching: "視聴を続けるから削除しました"
   New since last visit: 前回の訪問以降の新着
   Watch queue: 再生キュー
   Recent playlists: 最近のプレイリスト
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: アプリヘッダーの同期インジケーターを非表示
     Hide Repeat Stats: リピート統計を非表示
     Hide Playlist Stats: 再生リストの統計を非表示
-    Hide Recommendation Details: おすすめの理由とフィードバックを非表示
     Sections:
       Digital Wellbeing: "デジタル ウェルビーイング"
       Visible While Paused: 全ウィンドウ表示・全画面表示で一時停止中に表示
@@ -1524,7 +1525,6 @@ Settings:
       Live Streams: ライブ配信
       Upcoming Premieres: 今後のプレミア公開
       Playlist Stats: 再生リストの統計
-      Recommendation Details: おすすめの理由
       Sharing Actions: 共有ボタン
       Watched in Subscriptions: 登録チャンネルの視聴済み動画
       Watched in Search and Recommendations: 検索とおすすめの視聴済み動画

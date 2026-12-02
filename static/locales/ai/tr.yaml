@@ -193,6 +193,8 @@ Home Page:
   Done: Bitti
   Customize description: Hangi bölümlerin görüneceğini seçin ve istediğiniz sıraya dizin.
   Continue watching: İzlemeye devam et
+  Remove from Continue watching: "İzlemeye devam et listesinden kaldır"
+  Removed from Continue watching: "İzlemeye devam et listesinden kaldırıldı"
   New since last visit: Son ziyaretinizden beri yeni
   Watch queue: İzleme kuyruğu
   Recent playlists: Son oynatma listeleri
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: Uygulama başlığındaki eşitleme göstergesini gizle
     Hide Repeat Stats: Tekrar istatistiklerini gizle
     Hide Playlist Stats: Oynatma listesi istatistiklerini gizle
-    Hide Recommendation Details: Öneri nedenlerini ve geri bildirimi gizle
     Sections:
       Digital Wellbeing: "Dijital Denge"
       Visible While Paused: Tam Pencere / Tam Ekranda Duraklatıldığında Görünür
@@ -1524,7 +1525,6 @@ Settings:
       Live Streams: Canlı yayınlar
       Upcoming Premieres: Yaklaşan ilk gösterimler
       Playlist Stats: Oynatma listesi istatistikleri
-      Recommendation Details: Öneri nedenleri
       Sharing Actions: Paylaşım eylemleri
       Watched in Subscriptions: Aboneliklerde izlenmiş videolar
       Watched in Search and Recommendations: Aramada ve önerilerde izlenmiş videolar

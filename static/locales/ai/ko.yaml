@@ -207,6 +207,8 @@ Home Page:
   Done: 완료
   Customize description: 표시할 섹션을 선택하고 원하는 순서로 정렬하세요.
   Continue watching: 이어서 시청하기
+  Remove from Continue watching: "이어서 시청하기에서 삭제"
+  Removed from Continue watching: "이어서 시청하기에서 삭제됨"
   New since last visit: 마지막 방문 이후 새로운 항목
   Watch queue: 시청 대기열
   Recent playlists: 최근 재생목록
@@ -1690,7 +1692,6 @@ Settings:
     Hide Header Sync Indicator: 앱 헤더의 동기화 표시기 숨기기
     Hide Repeat Stats: 반복 통계 숨기기
     Hide Playlist Stats: 재생목록 통계 숨기기
-    Hide Recommendation Details: 추천 이유 및 피드백 숨기기
     Sections:
       Digital Wellbeing: "디지털 웰빙"
       Side Bar: 사이드바
@@ -1749,7 +1750,6 @@ Settings:
       Live Streams: 라이브 스트림
       Upcoming Premieres: 공개 예정 Premiere
       Playlist Stats: 재생목록 통계
-      Recommendation Details: 추천 이유
       Sharing Actions: 공유 작업
       Watched in Subscriptions: 구독 피드의 시청한 동영상
       Watched in Search and Recommendations: 검색 및 추천의 시청한 동영상

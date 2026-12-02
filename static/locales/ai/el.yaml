@@ -193,6 +193,8 @@ Home Page:
   Done: Τέλος
   Customize description: Επιλέξτε ποιες ενότητες θα εμφανίζονται και τακτοποιήστε τις με τη σειρά που θέλετε.
   Continue watching: Συνέχεια παρακολούθησης
+  Remove from Continue watching: "Κατάργηση από τη Συνέχεια παρακολούθησης"
+  Removed from Continue watching: "Καταργήθηκε από τη Συνέχεια παρακολούθησης"
   New since last visit: Νέα από την τελευταία επίσκεψη
   Watch queue: Ουρά παρακολούθησης
   Recent playlists: Πρόσφατες λίστες αναπαραγωγής
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: Απόκρυψη ένδειξης συγχρονισμού στην κεφαλίδα της εφαρμογής
     Hide Repeat Stats: Απόκρυψη στατιστικών επανάληψης
     Hide Playlist Stats: Απόκρυψη στατιστικών λίστας αναπαραγωγής
-    Hide Recommendation Details: Απόκρυψη αιτιών προτάσεων και κουμπιών αξιολόγησης
     Sections:
       Digital Wellbeing: "Ψηφιακή ευεξία"
       Visible While Paused: Ορατά κατά την παύση σε πλήρες παράθυρο / πλήρη οθόνη
@@ -1525,7 +1526,6 @@ Settings:
       Live Streams: Ζωντανές ροές
       Upcoming Premieres: Επερχόμενες πρεμιέρες
       Playlist Stats: Στατιστικά λίστας αναπαραγωγής
-      Recommendation Details: Αιτίες προτάσεων
       Sharing Actions: Ενέργειες κοινής χρήσης
       Watched in Subscriptions: Βίντεο που έχετε δει στις συνδρομές
       Watched in Search and Recommendations: Βίντεο που έχετε δει στην αναζήτηση και στις προτάσεις

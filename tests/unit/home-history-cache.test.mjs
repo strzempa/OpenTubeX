@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { compileFunction } from 'node:vm'
-import { isProxy, toRaw } from 'vue'
+import { isProxy, ref, toRaw } from 'vue'
 import { createStore } from 'vuex'
 import { getContinueWatchingCandidates } from '../../src/renderer/helpers/homeSections.js'
 import { canMarkHistoryEntryAsWatched, compareHistoryRecordsNewestFirst, getRetentionCutoff, migrateLegacyHistoryRecord } from '../../src/history.js'
@@ -41,6 +41,22 @@ test('the shared Home shelf stays cached and updates after progress, status and 
   assert.deepEqual(ids(), [])
   store.commit('setHistoryCacheSorted', [video('replacement')])
   assert.deepEqual(ids(), ['replacement'])
+})
+
+test('videos removed from Continue watching stay out of it after progress saves', () => {
+  const hiddenIds = ref([])
+  const store = fixture({}, { getContinueWatchingHiddenVideoIds: () => hiddenIds.value })
+  const entries = [video('kept'), video('removed')]
+  store.commit('setHistoryCacheSorted', entries)
+  store.commit('setHistoryCacheById', Object.fromEntries(entries.map(entry => [entry.videoId, entry])))
+  const ids = () => store.getters.getContinueWatchingHistory().map(entry => entry.videoId)
+  assert.deepEqual(ids(), ['kept', 'removed'])
+  hiddenIds.value = ['removed']
+  assert.deepEqual(ids(), ['kept'])
+  store.commit('updateRecordWatchProgressInHistoryCache', { videoId: 'removed', watchProgress: 20 })
+  assert.deepEqual(ids(), ['kept'])
+  hiddenIds.value = []
+  assert.deepEqual(ids(), ['kept', 'removed'])
 })
 
 test('playback saves leave the history entries revision unchanged', () => {

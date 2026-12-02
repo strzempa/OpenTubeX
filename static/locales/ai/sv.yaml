@@ -193,6 +193,8 @@ Home Page:
   Done: Klar
   Customize description: Välj vilka avsnitt som ska visas och ordna dem i önskad ordning.
   Continue watching: Fortsätt titta
+  Remove from Continue watching: "Ta bort från Fortsätt titta"
+  Removed from Continue watching: "Borttagen från Fortsätt titta"
   New since last visit: Nytt sedan ditt senaste besök
   Watch queue: Visningskö
   Recent playlists: Senaste spellistor
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: Dölj synkroniseringsindikatorn i apphuvudet
     Hide Repeat Stats: Dölj upprepningsstatistik
     Hide Playlist Stats: Dölj spellistestatistik
-    Hide Recommendation Details: Dölj orsaker till rekommendationer och feedback
     Sections:
       Digital Wellbeing: "Digitalt välmående"
       Visible While Paused: Synligt under paus i helfönster eller helskärm
@@ -1524,7 +1525,6 @@ Settings:
       Live Streams: Direktsändningar
       Upcoming Premieres: Kommande premiärer
       Playlist Stats: Spellistestatistik
-      Recommendation Details: Orsaker till rekommendationer
       Sharing Actions: Delningsåtgärder
       Watched in Subscriptions: Sedda videor i prenumerationer
       Watched in Search and Recommendations: Sedda videor i sökningar och rekommendationer

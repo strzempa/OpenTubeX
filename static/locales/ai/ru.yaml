@@ -152,6 +152,8 @@ Home Page:
   Done: Готово
   Customize description: Выберите разделы для отображения и расположите их в нужном порядке.
   Continue watching: Продолжить просмотр
+  Remove from Continue watching: "Удалить из «Продолжить просмотр»"
+  Removed from Continue watching: "Удалено из «Продолжить просмотр»"
   New since last visit: Новое с последнего посещения
   Watch queue: Очередь просмотра
   Recent playlists: Недавние плейлисты
@@ -1452,7 +1454,6 @@ Settings:
     Hide Header Sync Indicator: Скрыть индикатор синхронизации в заголовке приложения
     Hide Repeat Stats: Скрыть статистику повторов
     Hide Playlist Stats: Скрыть статистику плейлиста
-    Hide Recommendation Details: Скрыть причины рекомендаций и отзывы
     Sections:
       Digital Wellbeing: "Цифровое благополучие"
       Visible While Paused: Показывать во время паузы в полнооконном и полноэкранном режимах
@@ -1484,7 +1485,6 @@ Settings:
       Live Streams: Прямые трансляции
       Upcoming Premieres: Предстоящие премьеры
       Playlist Stats: Статистика плейлиста
-      Recommendation Details: Причины рекомендаций
       Sharing Actions: Действия «Поделиться»
       Watched in Subscriptions: Просмотренные видео в подписках
       Watched in Search and Recommendations: Просмотренные видео в поиске и рекомендациях

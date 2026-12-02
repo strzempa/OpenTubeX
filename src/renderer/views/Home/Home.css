@@ -47,46 +47,11 @@
   white-space: normal;
 }
 
-.recommendationEntry {
-  display: flex;
-  min-inline-size: 0;
-  flex-direction: column;
-}
-
-.recommendationLoadMore {
-  margin-inline: auto;
-}
-
-.recommendationEntry :deep(.ft-list-video) {
-  flex: 1;
-  block-size: auto;
-}
-
-.recommendationHeaderActions,
-.recommendationDetails,
-.recommendationActions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .recommendationHeaderActions {
+  display: flex;
   flex: none;
+  align-items: center;
   gap: 4px;
-}
-
-.recommendationDetails {
-  flex-wrap: wrap;
-  justify-content: space-between;
-  margin-block-end: 12px;
-}
-
-.recommendationReason {
-  flex: 1 1 180px;
-  margin-block: 8px;
-  color: var(--secondary-text-color);
-  font-size: 0.85em;
-  overflow-wrap: anywhere;
 }
 
 .homeIntro,
@@ -372,7 +337,7 @@
   display: flex;
   min-inline-size: 0;
   flex-direction: column;
-  gap: 7px;
+  gap: 4px;
 }
 
 .mediaDetails strong {
@@ -420,29 +385,20 @@
   background-color: var(--side-nav-hover-color);
 }
 
-.newPostVisual {
-  display: grid;
-  inline-size: 100%;
-  block-size: 100%;
-  place-items: center;
-  color: var(--primary-color);
-  font-size: 2rem;
+/* The remove button sits in the card's corner, beside the thumbnail and title. */
+.removableMedia {
+  position: relative;
 }
 
-.newContentType {
+.mediaGrid .removableMedia > a {
+  padding-inline-end: 36px;
+}
+
+.removeMediaButton {
   position: absolute;
-  inset-block-start: 6px;
-  inset-inline-start: 6px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding-block: 4px;
-  padding-inline: 6px;
-  color: #fff;
-  background-color: rgb(0 0 0 / 75%);
-  border-radius: var(--shape-corner-extra-small);
-  font-size: 0.75rem;
-  line-height: 1;
+  inset-block-start: 4px;
+  inset-inline-end: 4px;
+  color: var(--tertiary-text-color);
 }
 
 .activityList {

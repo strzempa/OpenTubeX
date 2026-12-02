@@ -54,10 +54,25 @@ test('continue watching includes only started, unfinished videos', () => {
 test('Home shelves use one row and reserve space for paging controls', () => {
   assert.deepEqual(getHomeShelfLayout(900, 3, 260, 12), {
     pageSize: 3,
+    columns: 3,
     showControls: false,
   })
   assert.deepEqual(getHomeShelfLayout(900, 8, 260, 12), {
     pageSize: 2,
+    columns: 2,
+    showControls: true,
+  })
+})
+
+test('Home shelves with two rows page by two rows of cards', () => {
+  assert.deepEqual(getHomeShelfLayout(900, 5, 260, 12, 2), {
+    pageSize: 5,
+    columns: 3,
+    showControls: false,
+  })
+  assert.deepEqual(getHomeShelfLayout(900, 8, 260, 12, 2), {
+    pageSize: 4,
+    columns: 2,
     showControls: true,
   })
 })
@@ -66,6 +81,7 @@ test('Home shelves mount only one card before their width is measured', () => {
   for (const width of [0, Number.NaN]) {
     assert.deepEqual(getHomeShelfLayout(width, 10_800, 260, 12), {
       pageSize: 1,
+      columns: 1,
       showControls: false,
     })
   }
@@ -74,6 +90,7 @@ test('Home shelves mount only one card before their width is measured', () => {
 test('Home shelf capacity handles fractional UI scale measurements', () => {
   assert.deepEqual(getHomeShelfLayout(374.4, 8, 260, 12), {
     pageSize: 1,
+    columns: 1,
     showControls: true,
   })
 })

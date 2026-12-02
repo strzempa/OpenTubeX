@@ -195,6 +195,8 @@ Home Page:
   Done: Готово
   Customize description: Изаберите одељке који ће се приказивати и распоредите их жељеним редоследом.
   Continue watching: Настави гледање
+  Remove from Continue watching: "Уклони из „Настави гледање“"
+  Removed from Continue watching: "Уклоњено из „Настави гледање“"
   New since last visit: Ново од последње посете
   Watch queue: Ред за гледање
   Recent playlists: Недавне листе за репродукцију
@@ -1516,7 +1518,6 @@ Settings:
     Hide Header Sync Indicator: Сакриј показатељ синхронизације у заглављу апликације
     Hide Repeat Stats: Сакриј статистику понављања
     Hide Playlist Stats: Сакриј статистику плејлисте
-    Hide Recommendation Details: Сакриј разлоге препорука и повратне информације
     Sections:
       Digital Wellbeing: "Дигитално благостање"
       Visible While Paused: Видљиво током паузе у целом прозору / преко целог екрана
@@ -1550,7 +1551,6 @@ Settings:
       Live Streams: Стримови уживо
       Upcoming Premieres: Предстојеће премијере
       Playlist Stats: Статистика плејлисте
-      Recommendation Details: Разлози препорука
       Sharing Actions: Радње дељења
       Watched in Subscriptions: Одгледани видео снимци у праћењима
       Watched in Search and Recommendations: Одгледани видео снимци у претрази и препорукама

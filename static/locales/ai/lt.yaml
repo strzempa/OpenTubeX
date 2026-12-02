@@ -222,6 +222,8 @@ Home Page:
   Done: Baigta
   Customize description: Pasirinkite, kuriuos skyrius rodyti, ir išdėstykite juos norima tvarka.
   Continue watching: Tęsti žiūrėjimą
+  Remove from Continue watching: "Pašalinti iš „Tęsti žiūrėjimą“"
+  Removed from Continue watching: "Pašalinta iš „Tęsti žiūrėjimą“"
   New since last visit: Nauja nuo paskutinio apsilankymo
   Watch queue: Žiūrėjimo eilė
   Recent playlists: Naujausi grojaraščiai
@@ -1710,7 +1712,6 @@ Settings:
     Hide Header Sync Indicator: Slėpti sinchronizavimo indikatorių programos antraštėje
     Hide Repeat Stats: Slėpti kartojimo statistiką
     Hide Playlist Stats: Slėpti grojaraščio statistiką
-    Hide Recommendation Details: Slėpti rekomendacijų priežastis ir atsiliepimus
     Sections:
       Digital Wellbeing: "Skaitmeninė gerovė"
       Subscriptions Page: Prenumeratų puslapis
@@ -1762,7 +1763,6 @@ Settings:
       Live Streams: Tiesioginės transliacijos
       Upcoming Premieres: Būsimos premjeros
       Playlist Stats: Grojaraščio statistika
-      Recommendation Details: Rekomendacijų priežastys
       Sharing Actions: Bendrinimo veiksmai
       Watched in Subscriptions: Peržiūrėti vaizdo įrašai prenumeratose
       Watched in Search and Recommendations: Peržiūrėti vaizdo įrašai paieškoje ir rekomendacijose

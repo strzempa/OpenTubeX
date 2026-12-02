@@ -230,6 +230,8 @@ Home Page:
   Done: Klaar
   Customize description: Kies watter afdelings verskyn en rangskik hulle in die volgorde wat u wil hê.
   Continue watching: Kyk verder
+  Remove from Continue watching: "Verwyder uit Kyk verder"
+  Removed from Continue watching: "Uit Kyk verder verwyder"
   New since last visit: Nuut sedert laaste besoek
   Watch queue: Kyktou
   Recent playlists: Onlangse afspeellyste
@@ -1680,7 +1682,6 @@ Settings:
     Hide Header Sync Indicator: Versteek sinkroniseringsaanwyser in kopstuk
     Hide Repeat Stats: Versteek herhaalstatistieke
     Hide Playlist Stats: Versteek snitlysstatistieke
-    Hide Recommendation Details: Versteek aanbevelingsredes en terugvoer
     Sections:
       Digital Wellbeing: Digitale welstand
       Visible While Paused: Sigbaar terwyl gepouseer in volle venster / volskerm
@@ -1718,7 +1719,6 @@ Settings:
       Live Streams: Direkte strome
       Upcoming Premieres: Komende premières
       Playlist Stats: Snitlysstatistieke
-      Recommendation Details: Aanbevelingsredes
       Sharing Actions: Deel-aksies
       Watched in Subscriptions: Gekykte video’s in intekeninge
       Watched in Search and Recommendations: Gekykte video’s in soektogte en aanbevelings

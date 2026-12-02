@@ -193,6 +193,8 @@ Home Page:
   Done: Ferdig
   Customize description: Vel kva delar som skal visast, og ordne dei i den rekkjefølgja du ønskjer.
   Continue watching: Hald fram med å sjå
+  Remove from Continue watching: "Fjern frå Hald fram med å sjå"
+  Removed from Continue watching: "Fjerna frå Hald fram med å sjå"
   New since last visit: Nytt sidan sist besøk
   Watch queue: Avspelingskø
   Recent playlists: Nylege spelelister
@@ -1609,7 +1611,6 @@ Settings:
     Hide Header Sync Indicator: Gøym synkroniseringsindikatoren i apphovudet
     Hide Repeat Stats: Skjul gjentakingsstatistikk
     Hide Playlist Stats: Skjul spelelistestatistikk
-    Hide Recommendation Details: Gøym årsaker til tilrådingar og tilbakemeldingar
     Sections:
       Digital Wellbeing: "Digital velvære"
       Side Bar: Sidestolpe
@@ -1668,7 +1669,6 @@ Settings:
       Live Streams: Direktesendingar
       Upcoming Premieres: Komande premierar
       Playlist Stats: Spelelistestatistikk
-      Recommendation Details: Årsaker til tilrådingar
       Sharing Actions: Delehandlingar
       Watched in Subscriptions: Sette videoar i abonnement
       Watched in Search and Recommendations: Sette videoar i søk og tilrådingar

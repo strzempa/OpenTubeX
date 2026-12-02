@@ -203,6 +203,8 @@ Home Page:
   Done: முடிந்தது
   Customize description: எந்தப் பிரிவுகள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுத்து, விரும்பிய வரிசையில் அமைக்கவும்.
   Continue watching: தொடர்ந்து பார்க்கவும்
+  Remove from Continue watching: "தொடர்ந்து பார்க்கவும் பட்டியலிலிருந்து அகற்று"
+  Removed from Continue watching: "தொடர்ந்து பார்க்கவும் பட்டியலிலிருந்து அகற்றப்பட்டது"
   New since last visit: கடைசி வருகைக்குப் பிறகு புதியவை
   Watch queue: பார்க்கும் வரிசை
   Recent playlists: அண்மைய இயக்கப்பட்டியல்கள்
@@ -1514,7 +1516,6 @@ Settings:
     Hide Header Sync Indicator: பயன்பாட்டுத் தலைப்பில் ஒத்திசைவு காட்டியை மறை
     Hide Repeat Stats: மீளியக்கப் புள்ளிவிவரங்களை மறை
     Hide Playlist Stats: பிளேலிஸ்ட் புள்ளிவிவரங்களை மறை
-    Hide Recommendation Details: பரிந்துரைக் காரணங்களையும் மதிப்பீட்டுப் பொத்தான்களையும் மறை
     Sections:
       Digital Wellbeing: "டிஜிட்டல் நலவாழ்வு"
       Visible While Paused: முழுச் சாளரம் / முழுத்திரையில் இடைநிறுத்தியிருக்கும்போது தெரிபவை
@@ -1548,7 +1549,6 @@ Settings:
       Live Streams: நேரலை ஒளிபரப்புகள்
       Upcoming Premieres: வரவிருக்கும் பிரீமியர்கள்
       Playlist Stats: பிளேலிஸ்ட் புள்ளிவிவரங்கள்
-      Recommendation Details: பரிந்துரைக் காரணங்கள்
       Sharing Actions: பகிர்வு செயல்கள்
       Watched in Subscriptions: சந்தாக்களில் பார்த்த வீடியோக்கள்
       Watched in Search and Recommendations: தேடல் மற்றும் பரிந்துரைகளில் பார்த்த வீடியோக்கள்

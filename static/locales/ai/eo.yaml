@@ -219,6 +219,8 @@ Home Page:
   Done: Farite
   Customize description: Elektu, kiuj sekcioj aperas, kaj aranĝu ilin laŭ la ordo, kiun vi volas.
   Continue watching: Daŭrigi spektadon
+  Remove from Continue watching: "Forigi el Daŭrigi spektadon"
+  Removed from Continue watching: "Forigita el Daŭrigi spektadon"
   New since last visit: Nova ekde la lasta vizito
   Watch queue: Spektovico
   Recent playlists: Lastatempaj ludlistoj
@@ -1534,7 +1536,6 @@ Settings:
     Hide Header Sync Indicator: Kaŝi sinkronigan indikilon en la kapo
     Hide Repeat Stats: Kaŝi ripetajn statistikojn
     Hide Playlist Stats: Kaŝi statistikojn de ludlisto
-    Hide Recommendation Details: Kaŝi kialojn de rekomendoj kaj butonojn por retrosciigo
     Sections:
       Digital Wellbeing: Cifereca bonfarto
       Visible While Paused: Videbla dum paŭzo en plena fenestro / plena ekrano
@@ -1566,7 +1567,6 @@ Settings:
       Live Streams: Tujelsendoj
       Upcoming Premieres: Venontaj premieroj
       Playlist Stats: Statistikoj de ludlisto
-      Recommendation Details: Kialoj de rekomendoj
       Sharing Actions: Kunhavigaj agoj
       Watched in Subscriptions: Spektitaj videaĵoj en abonoj
       Watched in Search and Recommendations: Spektitaj videaĵoj en serĉo kaj rekomendoj

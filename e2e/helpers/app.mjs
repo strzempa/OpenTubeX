@@ -29,6 +29,9 @@ const BASE_SETTINGS = {
   confirmCloseApp: false,
   confirmCloseWindowWithMultipleTabs: false,
   useAITranslationCompletions: false,
+  // Tests start on Subscriptions, the landing page they were written for.
+  // Seed `landingPage: undefined` to cover installations that never chose one.
+  landingPage: 'subscriptions',
   // Desktop-sized window so the responsive layout doesn't collapse into
   // its mobile variant (which hides the search bar, among other things).
   bounds: { x: 0, y: 0, width: 1600, height: 900, maximized: false }
@@ -384,7 +387,7 @@ export async function expectOverlayScrollRange(scroller) {
  *
  * @param {object} [seed]
  * @param {boolean} [seed.freshProfile] leave the settings datastore absent for first-run tests
- * @param {Record<string, unknown>} [seed.settings] additional settings.db entries ({ settingId: value })
+ * @param {Record<string, unknown>} [seed.settings] additional settings.db entries ({ settingId: value }); undefined omits a base setting
  * @param {object[]} [seed.history] history.db documents
  * @param {object[]} [seed.playlists] playlists.db documents
  * @param {object[]} [seed.profiles] profiles.db documents
@@ -399,7 +402,10 @@ export async function createUserDataDir(seed = {}) {
 
   if (!seed.freshProfile) {
     const settings = { ...BASE_SETTINGS, ...seed.settings }
-    const settingsDocs = Object.entries(settings).map(([_id, value]) => ({ _id, value }))
+    // An undefined value leaves that setting unsaved, like one the user never changed.
+    const settingsDocs = Object.entries(settings)
+      .filter(([, value]) => value !== undefined)
+      .map(([_id, value]) => ({ _id, value }))
     await writeFile(path.join(userDataDir, 'settings.db'), toNedbFile(settingsDocs))
   }
 

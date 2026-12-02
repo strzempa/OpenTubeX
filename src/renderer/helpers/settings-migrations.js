@@ -1,11 +1,13 @@
 import { navigationItemsFromLegacySettings } from '../../navigationItems.js'
 import { DEFAULT_QUICK_SETTINGS } from './quickSettings.js'
+import { DEFAULT_HOME_SECTION_LAYOUT } from './homeSections.js'
 
 import {
   blockedItemsModeFromSwitches,
   fixedTabWidthFromSwitch,
   FORMER_CHANNEL_SETTING_SWITCHES,
   FORMER_NAVIGATION_SWITCHES,
+  isFormerDefaultHomeSectionLayout,
   isFormerDefaultQuickSettings,
   listFromSwitches,
   REMOVED_SETTINGS,
@@ -224,6 +226,10 @@ export function migrateLegacySettings(settings) {
       migratedSettings[autoUpdateKey] = false
     }
     delete migratedSettings[rememberKey]
+  }
+
+  if (isFormerDefaultHomeSectionLayout(migratedSettings.homeSectionLayout)) {
+    migratedSettings.homeSectionLayout = DEFAULT_HOME_SECTION_LAYOUT.map(section => ({ ...section }))
   }
 
   if (isFormerDefaultQuickSettings(migratedSettings.quickSettings)) {

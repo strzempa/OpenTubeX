@@ -1,6 +1,5 @@
 import {
   DEFAULT_LANDING_PAGE,
-  LEGACY_DEFAULT_LANDING_PAGE,
   resolveLandingPage,
 } from '../../constants.js'
 import {
@@ -169,15 +168,10 @@ export async function getStoredLandingRoute(profileSettings = {}) {
       findSetting('enableTwitchPage'),
     ])
 
+    // Installations that never chose a landing page open Home, older ones too.
     let landingPage = landingPageSetting?.value
     if (typeof landingPage !== 'string' || landingPage.length === 0) {
-      const [settings, profiles] = await Promise.all([
-        baseHandlers.settings.find(),
-        baseHandlers.profiles.find(),
-      ])
-      landingPage = settings.length > 0 || profiles.length > 0
-        ? LEGACY_DEFAULT_LANDING_PAGE
-        : DEFAULT_LANDING_PAGE
+      landingPage = DEFAULT_LANDING_PAGE
     }
 
     const configuredPages = navigationItemsSetting == null
@@ -198,7 +192,7 @@ export async function getStoredLandingRoute(profileSettings = {}) {
     return normalizeRoutePath(resolveLandingPage(landingPage, availablePages))
   } catch (error) {
     console.error('Failed to load landing page preference:', error)
-    return `/${LEGACY_DEFAULT_LANDING_PAGE}`
+    return `/${DEFAULT_LANDING_PAGE}`
   }
 }
 

@@ -8,31 +8,37 @@ const DEFAULT_CONTROL_GAP = 8
  * @param {number} itemCount
  * @param {number} itemMinWidth
  * @param {number} itemGap
- * @returns {{ pageSize: number, showControls: boolean }}
+ * @param {number} [rows] how many rows of cards a page shows
+ * @returns {{ pageSize: number, columns: number, showControls: boolean }}
  */
-export function getHomeShelfLayout(containerWidth, itemCount, itemMinWidth, itemGap) {
+export function getHomeShelfLayout(containerWidth, itemCount, itemMinWidth, itemGap, rows = 1) {
   const normalizedItemCount = Math.max(0, Math.floor(itemCount))
+  const normalizedRows = Math.max(1, Math.floor(rows))
 
   if (!Number.isFinite(containerWidth) || containerWidth <= 0) {
     return {
       // ResizeObserver measures after mounting. Keep that first render bounded
       // instead of mounting the entire library only to remove it a frame later.
       pageSize: 1,
+      columns: 1,
       showControls: false,
     }
   }
 
   const fullWidthCapacity = getCapacity(containerWidth, itemMinWidth, itemGap)
-  if (normalizedItemCount <= fullWidthCapacity) {
+  if (normalizedItemCount <= fullWidthCapacity * normalizedRows) {
     return {
       pageSize: Math.max(1, normalizedItemCount),
+      columns: Math.max(1, Math.min(fullWidthCapacity, normalizedItemCount)),
       showControls: false,
     }
   }
 
   const pageWidth = containerWidth - 2 * DEFAULT_CONTROL_SIZE - 2 * DEFAULT_CONTROL_GAP
+  const columns = getCapacity(pageWidth, itemMinWidth, itemGap)
   return {
-    pageSize: getCapacity(pageWidth, itemMinWidth, itemGap),
+    pageSize: columns * normalizedRows,
+    columns,
     showControls: true,
   }
 }

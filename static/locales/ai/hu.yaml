@@ -193,6 +193,8 @@ Home Page:
   Done: Kész
   Customize description: Válassza ki a megjelenő szakaszokat, és rendezze őket a kívánt sorrendbe.
   Continue watching: Megtekintés folytatása
+  Remove from Continue watching: "Eltávolítás a Megtekintés folytatása részből"
+  Removed from Continue watching: "Eltávolítva a Megtekintés folytatása részből"
   New since last visit: Újdonságok a legutóbbi látogatás óta
   Watch queue: Lejátszási sor
   Recent playlists: Legutóbbi lejátszási listák
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: Alkalmazásfejléc szinkronizálási jelzőjének elrejtése
     Hide Repeat Stats: Ismétlési statisztikák elrejtése
     Hide Playlist Stats: Lejátszási lista statisztikáinak elrejtése
-    Hide Recommendation Details: Ajánlási okok és visszajelzés elrejtése
     Sections:
       Digital Wellbeing: "Digitális jóllét"
       Visible While Paused: Szüneteltetéskor látható teljes ablakos vagy teljes képernyős módban
@@ -1524,7 +1525,6 @@ Settings:
       Live Streams: Élő közvetítések
       Upcoming Premieres: Közelgő bemutatók
       Playlist Stats: Lejátszási lista statisztikái
-      Recommendation Details: Ajánlási okok
       Sharing Actions: Megosztási műveletek
       Watched in Subscriptions: Megtekintett videók a feliratkozásokban
       Watched in Search and Recommendations: Megtekintett videók a keresésben és az ajánlásokban

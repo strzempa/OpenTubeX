@@ -193,6 +193,8 @@ Home Page:
   Done: 完成
   Customize description: 選擇要顯示的區塊，並依所需順序排列。
   Continue watching: 繼續觀看
+  Remove from Continue watching: "從繼續觀看中移除"
+  Removed from Continue watching: "已從繼續觀看中移除"
   New since last visit: 上次造訪後的新內容
   Watch queue: 觀看佇列
   Recent playlists: 最近的播放清單
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: 隱藏應用程式標題列中的同步指示器
     Hide Repeat Stats: 隱藏循環統計
     Hide Playlist Stats: 隱藏播放清單統計資料
-    Hide Recommendation Details: 隱藏推薦原因與意見回饋
     Sections:
       Digital Wellbeing: "數位健康"
       Visible While Paused: 在全視窗／全螢幕模式暫停播放時顯示
@@ -1524,7 +1525,6 @@ Settings:
       Live Streams: 直播串流
       Upcoming Premieres: 即將到來的首映
       Playlist Stats: 播放清單統計資料
-      Recommendation Details: 推薦原因
       Sharing Actions: 分享動作
       Watched in Subscriptions: 訂閱中已觀看的影片
       Watched in Search and Recommendations: 搜尋和推薦中已觀看的影片

@@ -131,12 +131,15 @@
         <HomeShelf
           :items="continueWatching"
           :label="sectionLabel(section.id)"
+          :item-min-width="MEDIA_CARD_MIN_WIDTH"
         >
           <template #default="{ items }">
             <ul class="mediaGrid">
               <li
                 v-for="video in items"
                 :key="video.videoId"
+                :class="{ removableMedia: !tvLayout }"
+                :data-continue-watching-id="video.videoId"
               >
                 <RouterLink
                   :to="continueWatchingRoute(video)"
@@ -164,8 +167,20 @@
                       :title="video.title"
                     >{{ video.title }}</strong>
                     <span dir="auto">{{ video.author }}</span>
+                    <HomeMediaStats :video="video" />
                   </span>
                 </RouterLink>
+                <!-- A remote moves between cards with the arrow keys; an extra stop per card would double the presses. -->
+                <FtIconButton
+                  v-if="!tvLayout"
+                  class="removeMediaButton"
+                  :title="t('Display Label', { label: t('Home Page.Remove from Continue watching'), value: video.title })"
+                  :icon="['fas', 'xmark']"
+                  :size="14"
+                  :padding="7"
+                  theme="base-no-default"
+                  @click="hideContinueWatchingVideo(video)"
+                />
               </li>
             </ul>
           </template>
@@ -248,66 +263,54 @@
           >
             {{ recommendationsError ? t('Home Page.Recommendations unavailable') : t('Home Page.No recommendations') }}
           </p>
-          <FtAutoGrid
+          <HomeShelf
             v-else
-            :key="recommendationFeedVersion"
-            class="recommendationFeed"
-            :grid="recommendationListType !== 'list'"
-            :item-count="recommendations.length"
+            :items="recommendations"
+            :label="sectionLabel(section.id)"
+            :item-min-width="MEDIA_CARD_MIN_WIDTH"
+            :rows="2"
           >
-            <div
-              v-for="video in mountedRecommendations"
-              :key="video.videoId"
-              v-observe-visibility="{
-                callback: (visible, entry) => recordRecommendationImpression(video, visible, entry),
-                intersection: { threshold: 0.6 },
-                throttle: 1000,
-                throttleOptions: { leading: false },
-              }"
-              class="recommendationEntry"
-            >
-              <FtListVideo
-                :data="video"
-                appearance="result"
-                @display-title-change="recommendationDisplayTitles.set(video.videoId, $event)"
-                @click.capture="recordRecommendationClick(video, $event)"
-                @auxclick.capture="recordRecommendationClick(video, $event)"
-              />
-              <div
-                v-if="!hideRecommendationDetails"
-                class="recommendationDetails"
-              >
-                <p class="recommendationReason">
-                  {{ recommendationReason(video) }}
-                </p>
-                <div class="recommendationActions">
-                  <FtIconButton
-                    v-for="action in recommendationActions"
-                    :key="action.type"
-                    :title="t('Display Label', { label: action.label, value: action.type === 'blockChannel' ? video.author : (recommendationDisplayTitles.get(video.videoId) ?? video.title) })"
-                    :icon="recommendationFeedbackFor(video.videoId) === action.type ? (action.selectedIcon ?? action.icon) : action.icon"
-                    :aria-pressed="action.selectedIcon ? recommendationFeedbackFor(video.videoId) === action.type : null"
-                    theme="base-no-default"
-                    @click="toggleRecommendationFeedback(video, action.type)"
-                  />
-                </div>
-              </div>
-            </div>
-          </FtAutoGrid>
-          <FtLoader
-            v-if="recommendationsLoading && recommendations.length > 0"
-            :label="t('Global.Loading More')"
-            compact
-            :tab-loading-indicator="false"
-          />
-          <FtButton
-            v-else-if="recommendations.length > 0"
-            class="recommendationLoadMore"
-            :label="t('Subscriptions.Load More Videos')"
-            :icon="['fas', 'angle-down']"
-            :disabled="!recommendationsHaveSeeds"
-            @click="loadMoreRecommendations"
-          />
+            <template #default="{ items }">
+              <ul class="mediaGrid">
+                <li
+                  v-for="video in items"
+                  :key="video.videoId"
+                  v-observe-visibility="{
+                    callback: (visible, entry) => recordRecommendationImpression(video, visible, entry),
+                    intersection: { threshold: 0.6 },
+                    throttle: 1000,
+                    throttleOptions: { leading: false },
+                  }"
+                >
+                  <RouterLink
+                    :to="`/watch/${video.videoId}`"
+                    :data-tab-title="video.title"
+                    @click="recordRecommendationClick(video, $event)"
+                    @auxclick="recordRecommendationClick(video, $event)"
+                  >
+                    <span class="mediaThumbnail">
+                      <FtRetryImage
+                        :src="videoThumbnail(video)"
+                        sizes="144px"
+                        :class="{ blur: blurThumbnails }"
+                        width="160"
+                        height="90"
+                        loading="lazy"
+                      />
+                    </span>
+                    <span class="mediaDetails">
+                      <strong
+                        dir="auto"
+                        :title="video.title"
+                      >{{ video.title }}</strong>
+                      <span dir="auto">{{ video.author }}</span>
+                      <HomeMediaStats :video="video" />
+                    </span>
+                  </RouterLink>
+                </li>
+              </ul>
+            </template>
+          </HomeShelf>
         </template>
       </FtCard>
 
@@ -334,26 +337,27 @@
           :to="newSubscriptionFeedRoute"
         />
         <HomeShelf
-          :items="newSubscriptionEntries"
+          :items="newSubscriptionVideos"
           :label="sectionLabel(section.id)"
+          :item-min-width="MEDIA_CARD_MIN_WIDTH"
+          :rows="2"
         >
           <template #default="{ items }">
-            <ul class="mediaGrid newSubscriptionGrid">
+            <ul class="mediaGrid">
               <li
                 v-for="item in items"
-                :key="item.entry.videoId ?? item.entry.postId"
+                :key="item.entry.videoId"
               >
                 <FtBlockedItem
                   :blocked="isBlurredByBlockLists(item.entry, { useChannelsHidden: false })"
-                  :reveal-key="item.entry.videoId ?? item.entry.postId"
+                  :reveal-key="item.entry.videoId"
                 >
                   <RouterLink
-                    :to="newSubscriptionEntryRoute(item)"
-                    :data-tab-title="newSubscriptionEntryTabTitle(item.entry)"
+                    :to="`/watch/${item.entry.videoId}`"
+                    :data-tab-title="item.entry.title"
                   >
                     <span class="mediaThumbnail">
                       <FtRetryImage
-                        v-if="item.entry.videoId"
                         :src="videoThumbnail(item.entry)"
                         sizes="144px"
                         :class="{ blur: blurThumbnails }"
@@ -361,27 +365,14 @@
                         height="90"
                         loading="lazy"
                       />
-                      <span
-                        v-else
-                        class="newPostVisual"
-                        aria-hidden="true"
-                      >
-                        <FtIcon :icon="['fas', 'message']" />
-                      </span>
-                      <span class="newContentType">
-                        <FtIcon
-                          :icon="newSubscriptionCategoryIcon(item.category)"
-                          aria-hidden="true"
-                        />
-                        {{ newSubscriptionCategoryLabel(item.category) }}
-                      </span>
                     </span>
                     <span class="mediaDetails">
                       <strong
                         dir="auto"
-                        :title="newSubscriptionEntryTitle(item.entry)"
-                      >{{ newSubscriptionEntryTitle(item.entry) }}</strong>
+                        :title="item.entry.title"
+                      >{{ item.entry.title }}</strong>
                       <span dir="auto">{{ item.entry.author }}</span>
+                      <HomeMediaStats :video="item.entry" />
                     </span>
                   </RouterLink>
                 </FtBlockedItem>
@@ -601,14 +592,12 @@
 
 <script setup>
 import { FtIcon } from '@opentubex/icons'
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { ObserveVisibility as vObserveVisibility } from 'vue-observe-visibility'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 
-import FtAutoGrid from '../../components/FtAutoGrid/FtAutoGrid.vue'
 import FtBlockedItem from '../../components/FtBlockedItem/FtBlockedItem.vue'
-import FtListVideo from '../../components/FtListVideo/FtListVideo.vue'
 import { clampOverlayScrollTop } from '../../helpers/overlayScrollbars'
 import FtButton from '../../components/FtButton/FtButton.vue'
 import FtCard from '../../components/ft-card/ft-card.vue'
@@ -619,12 +608,12 @@ import FtRetryImage from '../../components/FtRetryImage.vue'
 import FtTooltip from '../../components/FtTooltip/FtTooltip.vue'
 import FtToggleSwitch from '../../components/FtToggleSwitch/FtToggleSwitch.vue'
 import HomeShelf from './HomeShelf.vue'
+import HomeMediaStats from './HomeMediaStats.vue'
 import HomeSectionHeading from './HomeSectionHeading.vue'
 import HomeYouTubeRecommendations from './HomeYouTubeRecommendations.vue'
 import HomeRecommendationOptions from './HomeRecommendationOptions.vue'
 
 import store from '../../store/index'
-import { useListType } from '../../composables/useListType'
 import {
   getRecentDownloads,
   normalizeHomeSectionLayout,
@@ -636,7 +625,6 @@ import { supportsYtDlp } from '../../helpers/ytDlpCapabilities'
 import { getExternalMediaHistoryId, isExternalMediaHistoryId } from '../../helpers/externalMediaHistory'
 import { isSignedInToYouTube } from '../../helpers/youtube-account-state'
 import { showToast } from '../../helpers/utils'
-import { getPostTabTitle } from '../../helpers/tabTitles'
 import thumbnailPlaceholder from '../../assets/img/thumbnail_placeholder.svg'
 import { formatDateTime } from '../../helpers/dateFormat'
 import { useHomeRecommendations } from '../../composables/useHomeRecommendations'
@@ -650,7 +638,6 @@ const activityReady = ref(false)
 const revealedSectionCount = ref(0)
 let activityFrame = null
 const homePage = useTemplateRef('homePage')
-const recommendationListType = useListType()
 const recommendationDescription = computed(() => `${t('Home Page.Recommendations description')} ${t('Home Page.Related discovery privacy')}`)
 let homeResizeObserver = null
 const reorderStatus = ref('')
@@ -675,7 +662,6 @@ const allSectionsHidden = computed(() => visibleSections.value.length === 0)
 const {
   enabled: recommendationsEnabled,
   hasHistory: recommendationsHaveHistory,
-  hasSeeds: recommendationsHaveSeeds,
   isLoading: recommendationsLoading,
   hasError: recommendationsError,
   recommendations,
@@ -688,63 +674,7 @@ const {
   reset: resetRecommendations,
   feedback: recommendationFeedback,
   recordImpression: recordRecommendationImpression,
-  loadMore: loadMoreRecommendations,
-  feedVersion: recommendationFeedVersion,
 } = useHomeRecommendations(computed(() => visibleSections.value.some(section => section.id === 'recommendations')))
-
-const hideRecommendationDetails = computed(() => store.getters.getHideRecommendationDetails)
-
-function recommendationFeedbackFor(videoId) {
-  return store.state.recommendations.recommendationRecords[videoId]?.feedback
-}
-
-const recommendationActions = computed(() => [
-  { type: 'positive', label: t('Home Page.More like this'), icon: ['fas', 'thumbs-up'], selectedIcon: ['fas', 'thumbs-up-filled'] },
-  { type: 'dismiss', label: t('Home Page.Not interested'), icon: ['fas', 'thumbs-down'], selectedIcon: ['fas', 'thumbs-down-filled'] },
-  { type: 'blockChannel', label: t('Home Page.Hide this channel'), icon: ['fas', 'eye-slash'] },
-])
-
-// Clicking the selected feedback again clears it. Hiding a channel removes
-// its cards, so it offers Undo instead, restoring the earlier feedback.
-async function toggleRecommendationFeedback(video, type) {
-  const previous = recommendationFeedbackFor(video.videoId)
-  if (previous === type) {
-    recommendationFeedback(video, 'clearFeedback')
-    return
-  }
-  if (!await recommendationFeedback(video, type) || type !== 'blockChannel') return
-  showToast({
-    message: t('Home Page.Channel hidden', { channel: video.author }),
-    time: 5000,
-    icon: ['fas', 'eye-slash'],
-    buttons: [{
-      label: t('Undo'),
-      icon: ['fas', 'arrow-rotate-left'],
-      primary: true,
-      // Skip if a reset or history removal cleared the record meanwhile.
-      action: () => {
-        if (recommendationFeedbackFor(video.videoId) === 'blockChannel') recommendationFeedback(video, previous ?? 'clearFeedback')
-      },
-    }],
-  })
-}
-
-// Share the card's resolved text, including original and DeArrow titles.
-const recommendationDisplayTitles = ref(new Map())
-watch(recommendations, videos => {
-  const visibleIds = new Set(videos.map(video => video.videoId))
-  for (const videoId of recommendationDisplayTitles.value.keys()) {
-    if (!visibleIds.has(videoId)) recommendationDisplayTitles.value.delete(videoId)
-  }
-})
-
-function recommendationReason(video) {
-  const reason = video.recommendationReason
-  if (reason?.type === 'related') return t('Home Page.Related to', { title: reason.text })
-  if (reason?.type === 'channel') return t('Home Page.More from', { channel: reason.text })
-  if (reason?.type === 'topic') return t('Home Page.Matches interest', { topic: reason.text })
-  return t('Subscriptions.Subscriptions')
-}
 
 const continueWatching = computed(() => store.getters.getContinueWatchingHistory())
 const watchQueue = computed(() => store.getters.getWatchQueue)
@@ -759,6 +689,8 @@ const recentPlaylists = computed(() => store.getters.getAllPlaylists
 const recentDownloadEntries = computed(() => getRecentDownloads(store.getters.getYtDlpDownloads)
   .map(download => ({ download, route: downloadRoute(download) })))
 const newSubscriptionEntries = useHomeNewSubscriptionEntries()
+// Home suggests videos to watch; Shorts, live streams and posts stay in Subscriptions.
+const newSubscriptionVideos = computed(() => newSubscriptionEntries.value.filter(item => item.category === 'videos'))
 const newSubscriptionFeedRoute = Object.freeze({
   path: '/subscriptions',
   query: { tab: 'new' },
@@ -798,7 +730,7 @@ const sectionDefinitions = computed(() => ({
   },
   newSinceLastVisit: {
     label: t('Home Page.New since last visit'),
-    get hasContent() { return store.getters.getShowNewSubscriptionFeed && newSubscriptionEntries.value.length > 0 },
+    get hasContent() { return store.getters.getShowNewSubscriptionFeed && newSubscriptionVideos.value.length > 0 },
   },
   watchQueue: {
     label: t('Home Page.Watch queue'),
@@ -831,43 +763,6 @@ const renderedSections = computed(() => {
 const hasVisibleActivity = computed(() => renderedSections.value.some(section => (
   section.id !== 'recommendations' || recommendations.value.length > 0
 )))
-// A card mounts about 60 elements, so mounting a whole feed in the frame that
-// reveals it blocks phones for over 100 ms. Mount the first screenful, then
-// a batch per frame.
-const RECOMMENDATION_MOUNT_BATCH = 6
-const recommendationMountLimit = ref(RECOMMENDATION_MOUNT_BATCH)
-let recommendationMountFrame = null
-const mountedRecommendations = computed(() => recommendations.value.slice(0, recommendationMountLimit.value))
-const recommendationsRendered = computed(() => renderedSections.value.some(section => section.id === 'recommendations'))
-
-function cancelRecommendationMount() {
-  cancelAnimationFrame(recommendationMountFrame)
-  recommendationMountFrame = null
-}
-
-// A new feed replaces the grid, and a hidden section mounts again when shown.
-watch([recommendationFeedVersion, recommendationsRendered], () => {
-  cancelRecommendationMount()
-  recommendationMountLimit.value = RECOMMENDATION_MOUNT_BATCH
-})
-
-watch([
-  recommendationFeedVersion,
-  recommendationsRendered,
-  () => recommendations.value.length,
-  recommendationMountLimit,
-], () => {
-  if (
-    recommendationMountFrame !== null ||
-    !recommendationsRendered.value ||
-    recommendationMountLimit.value >= recommendations.value.length
-  ) return
-  recommendationMountFrame = requestAnimationFrame(() => {
-    recommendationMountFrame = null
-    recommendationMountLimit.value += RECOMMENDATION_MOUNT_BATCH
-  })
-}, { flush: 'post' })
-
 const sectionLabel = sectionId => sectionDefinitions.value[sectionId]?.label ?? sectionId
 
 function videoThumbnail(video) {
@@ -885,51 +780,6 @@ function playlistThumbnail(playlist) {
   return playlist.videos.length > 0
     ? videoThumbnail(playlist.videos[0])
     : thumbnailPlaceholder
-}
-
-function newSubscriptionEntryTitle(entry) {
-  return entry.title ?? entry.postText ?? t('Global.Posts')
-}
-
-/** Matches the title the opened page shows. */
-function newSubscriptionEntryTabTitle(entry) {
-  return entry.postId ? getPostTabTitle(entry.author) : entry.title
-}
-
-function newSubscriptionCategoryLabel(category) {
-  switch (category) {
-    case 'videos': return t('Global.Videos')
-    case 'shorts': return t('Global.Shorts')
-    case 'live': return t('Global.Live')
-    case 'posts': return t('Global.Posts')
-    default: return category
-  }
-}
-
-function newSubscriptionCategoryIcon(category) {
-  switch (category) {
-    case 'videos': return ['fas', 'video']
-    case 'shorts': return ['fas', 'clapperboard']
-    case 'live': return ['fas', 'tower-broadcast']
-    default: return ['fas', 'message']
-  }
-}
-
-function newSubscriptionEntryRoute({ category, entry }) {
-  if (entry.postId) {
-    return {
-      path: `/post/${entry.postId}`,
-      query: entry.authorId ? { authorId: entry.authorId } : undefined,
-    }
-  }
-
-  const query = {}
-  if (category === 'shorts') {
-    query.short = 'true'
-    query.shortSource = 'subscriptions'
-  }
-
-  return { path: `/watch/${entry.videoId}`, query }
 }
 
 function watchProgressPercent(video) {
@@ -1139,10 +989,52 @@ watch(
 
 function recordRecommendationClick(video, event) {
   if (event.button > 1) return
-  const link = event.target.closest('a[href]')
-  if (link?.getAttribute('href')?.startsWith(`#/watch/${video.videoId}`)) {
-    recommendationFeedback(video, 'click')
-  }
+  recommendationFeedback(video, 'click')
+}
+
+// Wide enough for the thumbnail and two lines of title beside it
+const MEDIA_CARD_MIN_WIDTH = 300
+// Keep the list bounded; older removals fall out of history long before this.
+const MAX_HIDDEN_CONTINUE_WATCHING_VIDEOS = 1000
+
+/**
+ * Removes a video from Continue watching for good, with Undo.
+ * Focus moves to the card that takes its place, so keyboard users stay in the shelf.
+ */
+async function hideContinueWatchingVideo(video) {
+  const { videoId } = video
+  const ids = continueWatching.value.map(entry => entry.videoId)
+  const index = ids.indexOf(videoId)
+  const focusTarget = ids[index + 1] ?? ids[index - 1]
+
+  const saved = store.dispatch('updateContinueWatchingHiddenVideoIds', hiddenIds => (
+    hiddenIds.includes(videoId)
+      ? hiddenIds
+      : [...hiddenIds, videoId].slice(-MAX_HIDDEN_CONTINUE_WATCHING_VIDEOS)
+  ))
+
+  await nextTick()
+  const section = homePage.value?.querySelector('[data-home-section="continueWatching"]')
+  const target = focusTarget != null
+    ? section?.querySelector(`[data-continue-watching-id="${CSS.escape(focusTarget)}"] a`)
+    : null
+  // The last card leaves no shelf behind, so fall back to the page.
+  ;(target ?? homePage.value?.querySelector('.homeIntro button'))?.focus()
+
+  if (!await saved) return
+  showToast({
+    message: t('Home Page.Removed from Continue watching'),
+    time: 5000,
+    icon: ['fas', 'xmark'],
+    buttons: [{
+      label: t('Undo'),
+      icon: ['fas', 'arrow-rotate-left'],
+      primary: true,
+      action: () => store.dispatch('updateContinueWatchingHiddenVideoIds', hiddenIds => (
+        hiddenIds.includes(videoId) ? hiddenIds.filter(id => id !== videoId) : hiddenIds
+      )),
+    }],
+  })
 }
 
 onMounted(() => {
@@ -1171,7 +1063,6 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(activityFrame)
-  cancelRecommendationMount()
   homeResizeObserver?.disconnect()
   reminderLoadGeneration++
   removeReminderListener?.()

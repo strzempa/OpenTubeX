@@ -193,6 +193,8 @@ Home Page:
   Done: Xong
   Customize description: Chọn các mục sẽ xuất hiện và sắp xếp chúng theo thứ tự bạn muốn.
   Continue watching: Tiếp tục xem
+  Remove from Continue watching: "Xóa khỏi Tiếp tục xem"
+  Removed from Continue watching: "Đã xóa khỏi Tiếp tục xem"
   New since last visit: Mới từ lần truy cập trước
   Watch queue: Hàng đợi xem
   Recent playlists: Danh sách phát gần đây
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: Ẩn chỉ báo đồng bộ hóa trên thanh đầu ứng dụng
     Hide Repeat Stats: Ẩn thống kê lặp lại
     Hide Playlist Stats: Ẩn thống kê danh sách phát
-    Hide Recommendation Details: Ẩn lý do đề xuất và phản hồi
     Sections:
       Digital Wellbeing: "Sức khỏe kỹ thuật số"
       Visible While Paused: Hiện khi tạm dừng ở chế độ toàn cửa sổ / toàn màn hình
@@ -1525,7 +1526,6 @@ Settings:
       Live Streams: Phát trực tiếp
       Upcoming Premieres: Video sắp ra mắt
       Playlist Stats: Thống kê danh sách phát
-      Recommendation Details: Lý do đề xuất
       Sharing Actions: Nút chia sẻ
       Watched in Subscriptions: Video đã xem trong mục đăng ký
       Watched in Search and Recommendations: Video đã xem trong tìm kiếm và đề xuất

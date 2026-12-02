@@ -7,6 +7,7 @@ import Datastore from '@seald-io/nedb'
 import { migrateStoredSettings } from '../../src/datastores/settingsMigrations.js'
 import { DEFAULT_NAVIGATION_ITEMS } from '../../src/navigationItems.js'
 import { DEFAULT_QUICK_SETTINGS } from '../../src/renderer/helpers/quickSettings.js'
+import { DEFAULT_HOME_SECTION_LAYOUT } from '../../src/renderer/helpers/homeSections.js'
 import {
   migrateLegacySettings,
   migrateStoredAiVideoSummarySetting,
@@ -423,6 +424,36 @@ test('resets saved Quick Settings that still match the former defaults', async (
 
   assert.deepEqual(migrateLegacySettings({ quickSettings: formerDefaults }), { quickSettings: [...DEFAULT_QUICK_SETTINGS] })
   assert.deepEqual(migrateLegacySettings({ quickSettings: customized }), { quickSettings: customized })
+})
+
+test('resets saved Home layouts that still match the former default order', async () => {
+  const formerIds = ['continueWatching', 'recommendations', 'youtubeRecommendations', 'newSinceLastVisit',
+    'watchQueue', 'playlists', 'recentDownloads', 'reminders', 'watchStats']
+  const formerDefault = formerIds.map(id => ({ id, visible: true }))
+  // Saved before YouTube recommendations existed
+  const older = formerDefault.filter(section => section.id !== 'youtubeRecommendations')
+  // Saved before any recommendations existed
+  const oldest = formerDefault.filter(section => !section.id.endsWith('ecommendations'))
+  const hidden = formerDefault.map(section => ({ ...section, visible: section.id !== 'watchStats' }))
+  const reordered = [formerDefault[3], ...formerDefault.filter((_, index) => index !== 3)]
+  // Home never saved a layout without one of its original sections.
+  const partial = [{ id: 'watchQueue', visible: true }]
+  for (const [value, expected] of [
+    [formerDefault, undefined], [older, undefined], [oldest, undefined],
+    [hidden, hidden], [reordered, reordered], [partial, partial], [[], []],
+  ]) {
+    const settings = new Datastore()
+    await settings.insertAsync({ _id: 'homeSectionLayout', value })
+
+    await migrateStoredSettings(settings)
+
+    assert.deepEqual((await settings.findOneAsync({ _id: 'homeSectionLayout' }))?.value, expected)
+  }
+
+  assert.deepEqual(migrateLegacySettings({ homeSectionLayout: formerDefault }), {
+    homeSectionLayout: DEFAULT_HOME_SECTION_LAYOUT.map(section => ({ ...section })),
+  })
+  assert.deepEqual(migrateLegacySettings({ homeSectionLayout: hidden }), { homeSectionLayout: hidden })
 })
 
 test('migrates the stored Hide Video Description switch to the Video descriptions select', async () => {

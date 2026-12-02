@@ -193,6 +193,8 @@ Home Page:
   Done: Gereed
   Customize description: Kies welke secties worden weergegeven en zet ze in de gewenste volgorde.
   Continue watching: Verder kijken
+  Remove from Continue watching: "Verwijderen uit Verder kijken"
+  Removed from Continue watching: "Verwijderd uit Verder kijken"
   New since last visit: Nieuw sinds het laatste bezoek
   Watch queue: Wachtrij
   Recent playlists: Recente afspeellijsten
@@ -1508,7 +1510,6 @@ Settings:
     Hide Header Sync Indicator: Synchronisatie-indicator in de appkop verbergen
     Hide Repeat Stats: Herhaalstatistieken verbergen
     Hide Playlist Stats: Afspeellijststatistieken verbergen
-    Hide Recommendation Details: Redenen voor aanbevelingen en feedback verbergen
     Sections:
       Digital Wellbeing: "Digitaal welzijn"
       Visible While Paused: Zichtbaar wanneer gepauzeerd in volledig venster of volledig scherm
@@ -1542,7 +1543,6 @@ Settings:
       Live Streams: Livestreams
       Upcoming Premieres: Aankomende premières
       Playlist Stats: Afspeellijststatistieken
-      Recommendation Details: Redenen voor aanbevelingen
       Sharing Actions: Deelacties
       Watched in Subscriptions: Bekeken video's in abonnementen
       Watched in Search and Recommendations: Bekeken video's in zoekresultaten en aanbevelingen

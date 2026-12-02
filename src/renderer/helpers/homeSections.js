@@ -1,8 +1,8 @@
 export const HOME_SECTION_IDS = Object.freeze([
   'continueWatching',
+  'newSinceLastVisit',
   'recommendations',
   'youtubeRecommendations',
-  'newSinceLastVisit',
   'watchQueue',
   'playlists',
   'recentDownloads',
@@ -10,8 +10,11 @@ export const HOME_SECTION_IDS = Object.freeze([
   'watchStats',
 ])
 
+/** Home opens with the sections that pick videos for the user, the others can be turned on. */
+const DEFAULT_VISIBLE_HOME_SECTION_IDS = new Set(['continueWatching', 'newSinceLastVisit', 'recommendations'])
+
 export const DEFAULT_HOME_SECTION_LAYOUT = Object.freeze(
-  HOME_SECTION_IDS.map(id => Object.freeze({ id, visible: true }))
+  HOME_SECTION_IDS.map(id => Object.freeze({ id, visible: DEFAULT_VISIBLE_HOME_SECTION_IDS.has(id) }))
 )
 
 /**

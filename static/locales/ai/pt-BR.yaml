@@ -146,6 +146,8 @@ Home Page:
   Done: Concluído
   Customize description: Escolha quais seções serão exibidas e organize-as na ordem desejada.
   Continue watching: Continuar assistindo
+  Remove from Continue watching: "Remover de Continuar assistindo"
+  Removed from Continue watching: "Removido de Continuar assistindo"
   New since last visit: Novidades desde a última visita
   Watch queue: Fila de reprodução
   Recent playlists: Playlists recentes
@@ -1446,7 +1448,6 @@ Settings:
     Hide Header Sync Indicator: Ocultar indicador de sincronização no cabeçalho do aplicativo
     Hide Repeat Stats: Ocultar estatísticas de repetição
     Hide Playlist Stats: Ocultar estatísticas da playlist
-    Hide Recommendation Details: Ocultar motivos das recomendações e feedback
     Sections:
       Digital Wellbeing: "Bem-estar digital"
       Visible While Paused: Visível durante a pausa em tela cheia ou tela cheia
@@ -1477,7 +1478,6 @@ Settings:
       Live Streams: Transmissões ao vivo
       Upcoming Premieres: Próximas estreias
       Playlist Stats: Estatísticas da playlist
-      Recommendation Details: Motivos das recomendações
       Sharing Actions: Ações de compartilhamento
       Watched in Subscriptions: Vídeos assistidos nas inscrições
       Watched in Search and Recommendations: Vídeos assistidos na pesquisa e nas recomendações

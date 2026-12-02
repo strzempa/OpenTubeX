@@ -193,6 +193,8 @@ Home Page:
   Done: Wedi gorffen
   Customize description: Dewiswch pa adrannau sy'n ymddangos a'u trefnu yn y drefn rydych chi ei heisiau.
   Continue watching: Parhau i wylio
+  Remove from Continue watching: "Tynnu o Parhau i wylio"
+  Removed from Continue watching: "Wedi'i dynnu o Parhau i wylio"
   New since last visit: Newydd ers yr ymweliad diwethaf
   Watch queue: Ciw gwylio
   Recent playlists: Rhestrau chwarae diweddar
@@ -1496,7 +1498,6 @@ Settings:
     Hide Header Sync Indicator: Cuddio’r dangosydd cysoni ym mhennyn yr ap
     Hide Repeat Stats: Cuddio ystadegau ailadrodd
     Hide Playlist Stats: Cuddio ystadegau’r rhestr chwarae
-    Hide Recommendation Details: Cuddio rhesymau argymhellion ac adborth
     Sections:
       Digital Wellbeing: "Llesiant Digidol"
       Visible While Paused: Yn weladwy wrth oedi mewn ffenestr lawn / sgrin lawn
@@ -1528,7 +1529,6 @@ Settings:
       Live Streams: Ffrydiau byw
       Upcoming Premieres: Cyflwyniadau i ddod
       Playlist Stats: Ystadegau’r rhestr chwarae
-      Recommendation Details: Rhesymau argymhellion
       Sharing Actions: Gweithredoedd rhannu
       Watched in Subscriptions: Fideos a wyliwyd mewn tanysgrifiadau
       Watched in Search and Recommendations: Fideos a wyliwyd mewn chwiliadau ac argymhellion

@@ -186,8 +186,6 @@ for (const limit of ['global', 'daily']) {
       seed: {
         settings: {
           ...largeSubscriptionsSeed.settings,
-          hideSubscriptionsVideos: true,
-          hideSubscriptionsShorts: false,
           onlyShowLatestFromChannel: limit === 'global',
           onlyShowLatestFromChannelNumber: 1
         },
@@ -197,10 +195,10 @@ for (const limit of ['global', 'daily']) {
         }],
         subscriptionCache: [{
           ...largeSubscriptionsSeed.subscriptionCache[0],
-          videos: [],
-          shorts: largeSubscriptionsSeed.subscriptionCache[0].videos.slice(0, 3).map((video, index) => ({
+          // Home's New shelf shows videos only
+          videos: largeSubscriptionsSeed.subscriptionCache[0].videos.slice(0, 3).map((video, index) => ({
             ...video,
-            title: `Limited Short ${index}`,
+            title: `Limited video ${index}`,
             published: new Date(2026, 9, 3, 12, 0, 3 - index).getTime(),
             thumbnailUrl: thumbnail('red')
           }))
@@ -208,23 +206,25 @@ for (const limit of ['global', 'daily']) {
       }
     })
 
-    test('updates retained Home cards when cached Shorts metadata changes in place', async ({ page }) => {
+    test('updates retained Home cards when cached video metadata changes', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 })
       await goTo(page, 'home')
       const cards = page.locator('[data-home-section="newSinceLastVisit"] .mediaGrid li')
       await expect(cards).toHaveCount(1)
-      await expect(cards).toContainText('Limited Short 0')
+      await expect(cards).toContainText('Limited video 0')
       await page.evaluate(thumbnailUrl => {
         const store = window.$store
         const channelId = store.getters.getActiveProfile.subscriptions[0].id
-        const video = store.state.subscriptionCache.shortsCache[channelId].videos[0]
-        store.commit('updateShortsCacheWithChannelPageShorts', {
+        const videos = store.state.subscriptionCache.videoCache[channelId].videos
+        store.commit('updateVideoCacheByChannel', {
           channelId,
-          entries: [{ ...video, title: 'Refreshed Limited Short', thumbnailUrl }]
+          entries: videos.map((video, index) => index === 0
+            ? { ...video, title: 'Refreshed limited video', thumbnailUrl }
+            : video)
         })
       }, refreshedThumbnail)
       await expect(cards).toHaveCount(1)
-      await expect(cards).toContainText('Refreshed Limited Short')
+      await expect(cards).toContainText('Refreshed limited video')
       await expect(cards.locator('img')).toHaveAttribute('src', refreshedThumbnail)
     })
   })

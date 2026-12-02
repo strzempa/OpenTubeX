@@ -193,6 +193,8 @@ Home Page:
   Done: Hazırdır
   Customize description: Görünəcək bölmələri seçin və istədiyiniz ardıcıllıqla düzün.
   Continue watching: Baxmağa davam et
+  Remove from Continue watching: "Baxmağa davam et bölməsindən sil"
+  Removed from Continue watching: "Baxmağa davam et bölməsindən silindi"
   New since last visit: Son ziyarətdən bəri yeniliklər
   Watch queue: Baxış növbəsi
   Recent playlists: Son pleylistlər
@@ -1504,7 +1506,6 @@ Settings:
     Disable A-B Repeat: A-B təkrarını söndür
     Hide Repeat Stats: Təkrar statistikasını gizlət
     Hide Playlist Stats: Pleylist statistikasını gizlət
-    Hide Recommendation Details: Tövsiyə səbəblərini və rəyi gizlət
     Hide End-Screen Annotations: Son ekran qeydlərini gizlət
     Hide End-Screen Recommendations: "Son ekran tövsiyələrini gizlət"
     Hide Paid Promotion Badge: Ödənişli tanıtım nişanını gizlət
@@ -1526,7 +1527,6 @@ Settings:
       Live Streams: Canlı yayımlar
       Upcoming Premieres: Yaxınlaşan premyeralar
       Playlist Stats: Pleylist statistikası
-      Recommendation Details: Tövsiyə səbəbləri
       Sharing Actions: Paylaşım fəaliyyətləri
       Watched in Subscriptions: Abunəliklərdə baxılmış videolar
       Watched in Search and Recommendations: Axtarışda və tövsiyələrdə baxılmış videolar

@@ -27,6 +27,8 @@ test.use({
       hideSubscriptionsShorts: false,
       showNewSubscriptionFeedIndicators: true,
       newSubscriptionFeedView: 'combined',
+      // The mobile test turns automatic refreshes on itself to compare the header with and without them.
+      subscriptionFeedAutoRefreshInterval: '0',
       uiScale: 95
     },
     profiles: [
@@ -487,5 +489,19 @@ test.describe('subscriptions header layout', () => {
     expect(Math.max(...layout.tabs.map(tab => tab.top)) - Math.min(...layout.tabs.map(tab => tab.top))).toBeLessThan(1)
     expect(layout.tabs.every(tab => tab.width >= 24)).toBe(true)
     expect(layout.tabs.every(tab => tab.left >= layout.container.left - 1 && tab.right <= layout.container.right + 1)).toBe(true)
+  })
+
+  test('sets how often the open feed refreshes from its header', async ({ page }) => {
+    await goTo(page, 'subscriptions')
+    await page.locator('[data-subscription-feed-tab="videos"]').click()
+    const intervalButton = page.locator('.autoRefreshIntervalButton').getByRole('button').first()
+    await expect(intervalButton).toHaveAttribute('title', 'Auto Refresh Interval: Disabled')
+    await expect(page.locator('.nextAutoRefreshTimestamp')).toHaveCount(0)
+
+    await intervalButton.click()
+    await page.getByRole('option', { name: '1 h', exact: true }).click()
+    await expect.poll(() => page.evaluate(() => window.$store.getters.getSubscriptionFeedAutoRefreshInterval)).toBe('3600000')
+    await expect(intervalButton).toHaveAttribute('title', 'Auto Refresh Interval: 1 h')
+    await expect(page.locator('.nextAutoRefreshTimestamp')).toBeVisible()
   })
 })

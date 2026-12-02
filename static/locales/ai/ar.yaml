@@ -193,6 +193,8 @@ Home Page:
   Done: تم
   Customize description: اختر الأقسام التي تظهر ورتّبها بالترتيب الذي تريده.
   Continue watching: متابعة المشاهدة
+  Remove from Continue watching: "إزالة من متابعة المشاهدة"
+  Removed from Continue watching: "تمت الإزالة من متابعة المشاهدة"
   New since last visit: جديد منذ زيارتك الأخيرة
   Watch queue: قائمة انتظار المشاهدة
   Recent playlists: قوائم التشغيل الأخيرة
@@ -1504,7 +1506,6 @@ Settings:
     Hide Header Sync Indicator: إخفاء مؤشر المزامنة في ترويسة التطبيق
     Hide Repeat Stats: إخفاء إحصاءات التكرار
     Hide Playlist Stats: إخفاء إحصاءات قائمة التشغيل
-    Hide Recommendation Details: إخفاء أسباب التوصيات والملاحظات
     Sections:
       Digital Wellbeing: "الرفاهية الرقمية"
       Visible While Paused: مرئي أثناء الإيقاف المؤقت في نافذة كاملة/شاشة كاملة
@@ -1538,7 +1539,6 @@ Settings:
       Live Streams: البث المباشر
       Upcoming Premieres: العروض الأولى القادمة
       Playlist Stats: إحصاءات قائمة التشغيل
-      Recommendation Details: أسباب التوصيات
       Sharing Actions: إجراءات المشاركة
       Watched in Subscriptions: الفيديوهات التي شاهدتها في الاشتراكات
       Watched in Search and Recommendations: الفيديوهات التي شاهدتها في البحث والتوصيات

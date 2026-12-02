@@ -59,16 +59,30 @@
           {{ t('Feed.Next Auto Refresh', { date: nextAutoRefreshTimestamp }) }}
         </p>
       </div>
-      <!-- While a refresh runs, the same button cancels it -->
-      <FtIconButton
-        :disabled="!refreshInProgress && disableRefresh"
-        :icon="refreshInProgress ? ['fas', 'xmark'] : ['fas', 'arrows-rotate']"
-        class="refreshButton"
-        :title="refreshInProgress ? t('Feed.Cancel Refresh') : refreshFeedButtonTitle"
-        :size="12"
-        theme="primary"
-        @click="click"
-      />
+      <div class="refreshButtons">
+        <FtIconButton
+          v-if="autoRefreshIntervalOptions.length > 0"
+          class="autoRefreshIntervalButton"
+          :title="autoRefreshIntervalTitle"
+          :icon="['fas', 'clock']"
+          :size="14"
+          theme="base-no-default"
+          dropdown-position-x="left"
+          :dropdown-options="autoRefreshIntervalDropdownOptions"
+          dropdown-modal-on-mobile
+          @click="selectAutoRefreshInterval"
+        />
+        <!-- While a refresh runs, the same button cancels it -->
+        <FtIconButton
+          :disabled="!refreshInProgress && disableRefresh"
+          :icon="refreshInProgress ? ['fas', 'xmark'] : ['fas', 'arrows-rotate']"
+          class="refreshButton"
+          :title="refreshInProgress ? t('Feed.Cancel Refresh') : refreshFeedButtonTitle"
+          :size="12"
+          theme="primary"
+          @click="click"
+        />
+      </div>
     </div>
   </div>
 </template>
@@ -121,6 +135,16 @@ const props = defineProps({
   title: {
     type: String,
     required: true
+  },
+  /** Choices for how often the feed refreshes itself, `{ label, value }`; none hides the menu. */
+  autoRefreshIntervalOptions: {
+    type: Array,
+    default: () => []
+  },
+  /** The chosen value of `autoRefreshIntervalOptions` */
+  autoRefreshIntervalValue: {
+    type: String,
+    default: ''
   }
 })
 
@@ -243,7 +267,25 @@ const refreshFeedButtonTitle = computed(() => {
   )
 })
 
-const emit = defineEmits(['cancel', 'click'])
+const emit = defineEmits(['cancel', 'click', 'change-auto-refresh-interval'])
+
+const autoRefreshIntervalDropdownOptions = computed(() => props.autoRefreshIntervalOptions.map(option => ({
+  label: option.label,
+  value: option.value,
+  active: option.value === props.autoRefreshIntervalValue,
+})))
+
+const autoRefreshIntervalTitle = computed(() => t('Display Label', {
+  label: t('Settings.Subscription Settings.Auto Refresh Interval'),
+  value: props.autoRefreshIntervalOptions.find(option => option.value === props.autoRefreshIntervalValue)?.label ?? '',
+}))
+
+/** @param {string | undefined} value undefined when the button itself was pressed */
+function selectAutoRefreshInterval(value) {
+  if (value != null && value !== props.autoRefreshIntervalValue) {
+    emit('change-auto-refresh-interval', value)
+  }
+}
 
 useTabLifecycle({
   pullToRefresh(request) {

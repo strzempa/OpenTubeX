@@ -193,6 +193,8 @@ Home Page:
   Done: 完成
   Customize description: 选择要显示的版块，并按所需顺序排列。
   Continue watching: 继续观看
+  Remove from Continue watching: "从继续观看中移除"
+  Removed from Continue watching: "已从继续观看中移除"
   New since last visit: 上次访问后的新内容
   Watch queue: 观看队列
   Recent playlists: 最近的播放列表
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: 隐藏应用标题栏中的同步指示器
     Hide Repeat Stats: 隐藏循环统计
     Hide Playlist Stats: 隐藏播放列表统计信息
-    Hide Recommendation Details: 隐藏推荐原因和反馈
     Sections:
       Digital Wellbeing: "数字健康"
       Visible While Paused: 全窗口或全屏暂停时显示
@@ -1524,7 +1525,6 @@ Settings:
       Live Streams: 直播
       Upcoming Premieres: 即将到来的首映
       Playlist Stats: 播放列表统计信息
-      Recommendation Details: 推荐原因
       Sharing Actions: 分享操作
       Watched in Subscriptions: 订阅中已观看的视频
       Watched in Search and Recommendations: 搜索和推荐中已观看的视频

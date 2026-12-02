@@ -193,6 +193,8 @@ Home Page:
   Done: Selesai
   Customize description: Pilih bagian yang ditampilkan dan atur sesuai urutan yang Anda inginkan.
   Continue watching: Lanjutkan menonton
+  Remove from Continue watching: "Hapus dari Lanjutkan menonton"
+  Removed from Continue watching: "Dihapus dari Lanjutkan menonton"
   New since last visit: Baru sejak kunjungan terakhir
   Watch queue: Antrean tontonan
   Recent playlists: Daftar putar terbaru
@@ -1496,7 +1498,6 @@ Settings:
     Hide Header Sync Indicator: Sembunyikan indikator sinkronisasi di header aplikasi
     Hide Repeat Stats: Sembunyikan statistik pengulangan
     Hide Playlist Stats: Sembunyikan statistik daftar putar
-    Hide Recommendation Details: Sembunyikan alasan rekomendasi dan masukan
     Sections:
       Digital Wellbeing: "Kesejahteraan Digital"
       Visible While Paused: Terlihat Saat Dijeda dalam Jendela Penuh / Layar Penuh
@@ -1528,7 +1529,6 @@ Settings:
       Live Streams: Siaran langsung
       Upcoming Premieres: Tayangan perdana mendatang
       Playlist Stats: Statistik daftar putar
-      Recommendation Details: Alasan rekomendasi
       Sharing Actions: Tindakan berbagi
       Watched in Subscriptions: Video yang sudah ditonton di langganan
       Watched in Search and Recommendations: Video yang sudah ditonton di pencarian dan rekomendasi

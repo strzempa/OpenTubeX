@@ -188,10 +188,13 @@
                 :next-auto-refresh-tooltip="currentTabPanel.nextAutoRefreshTooltip"
                 :next-auto-refresh-at="currentAutoRefresh.timestamp"
                 :auto-refresh-interval="currentAutoRefresh.interval"
+                :auto-refresh-interval-options="currentAutoRefreshIntervalSetting ? autoRefreshIntervalOptions : []"
+                :auto-refresh-interval-value="currentAutoRefreshIntervalSetting ? String(store.getters[currentAutoRefreshIntervalSetting.getter]) : ''"
                 :title="currentTabPanel.refreshTitle"
                 :refresh-in-progress="currentTabRefreshInProgress"
                 @click="refreshCurrentTab"
                 @cancel="cancelRefresh"
+                @change-auto-refresh-interval="updateCurrentAutoRefreshInterval"
               />
             </div>
           </div>
@@ -412,6 +415,7 @@ import { requestSubscriptionRefreshCancellation } from '../../helpers/subscripti
 import { refreshSubscriptionFeed } from '../../helpers/subscriptionFeedRefresh'
 import { getSubscriptionsForFeed } from '../../helpers/subscription-channels'
 import { getEnabledSubscriptionFeedSources } from '../../helpers/newSubscriptionFeed'
+import { AUTO_REFRESH_INTERVAL_VALUES, getAutoRefreshIntervalNames } from '../../helpers/autoRefreshIntervals'
 import {
   cancelRssFeedsRefresh,
   getRssFeedsAutoRefreshInterval,
@@ -1329,6 +1333,29 @@ function handleFeedMarkSeenRequest(payload) {
   }
 
   markAllAsSeen('new', payload.feedTab)
+}
+
+/** The setting behind each tab's auto refresh, which its header lets users change */
+const AUTO_REFRESH_INTERVAL_SETTINGS = Object.freeze({
+  videos: { getter: 'getSubscriptionFeedAutoRefreshInterval', action: 'updateSubscriptionFeedAutoRefreshInterval' },
+  shorts: { getter: 'getSubscriptionShortsAutoRefreshInterval', action: 'updateSubscriptionShortsAutoRefreshInterval' },
+  live: { getter: 'getSubscriptionLiveAutoRefreshInterval', action: 'updateSubscriptionLiveAutoRefreshInterval' },
+  community: { getter: 'getSubscriptionPostsAutoRefreshInterval', action: 'updateSubscriptionPostsAutoRefreshInterval' },
+  feeds: { getter: 'getRssFeedsAutoRefreshInterval', action: 'updateRssFeedsAutoRefreshInterval' },
+  platforms: { getter: 'getPlatformFeedAutoRefreshInterval', action: 'updatePlatformFeedAutoRefreshInterval' },
+})
+
+const currentAutoRefreshIntervalSetting = computed(() => AUTO_REFRESH_INTERVAL_SETTINGS[currentTab.value] ?? null)
+
+const autoRefreshIntervalOptions = computed(() => {
+  const names = getAutoRefreshIntervalNames(t)
+  return AUTO_REFRESH_INTERVAL_VALUES.map((value, index) => ({ label: names[index], value }))
+})
+
+/** @param {string} value */
+function updateCurrentAutoRefreshInterval(value) {
+  const setting = currentAutoRefreshIntervalSetting.value
+  if (setting) store.dispatch(setting.action, value)
 }
 
 const currentAutoRefresh = computed(() => {

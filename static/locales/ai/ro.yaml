@@ -193,6 +193,8 @@ Home Page:
   Done: Gata
   Customize description: Alege secțiunile afișate și aranjează-le în ordinea dorită.
   Continue watching: Continuă vizionarea
+  Remove from Continue watching: "Elimină din Continuă vizionarea"
+  Removed from Continue watching: "Eliminat din Continuă vizionarea"
   New since last visit: Noutăți de la ultima vizită
   Watch queue: Coadă de vizionare
   Recent playlists: Liste de redare recente
@@ -1495,7 +1497,6 @@ Settings:
     Hide Header Sync Indicator: Ascunde indicatorul de sincronizare din antetul aplicației
     Hide Repeat Stats: Ascunde statisticile de repetare
     Hide Playlist Stats: Ascunde statisticile listei de redare
-    Hide Recommendation Details: Ascunde motivele recomandărilor și feedbackul
     Sections:
       Digital Wellbeing: "Bunăstare digitală"
       Visible While Paused: Vizibile în pauză în fereastră completă / pe ecran complet
@@ -1529,7 +1530,6 @@ Settings:
       Live Streams: Stream-uri live
       Upcoming Premieres: Premiere viitoare
       Playlist Stats: Statisticile listei de redare
-      Recommendation Details: Motivele recomandărilor
       Sharing Actions: Butoane de sharing
       Watched in Subscriptions: Videoclipuri vizionate în abonamente
       Watched in Search and Recommendations: Videoclipuri vizionate în căutare și recomandări

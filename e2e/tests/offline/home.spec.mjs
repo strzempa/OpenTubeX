@@ -11,6 +11,7 @@ import {
   waitForAppReady,
 } from '../../helpers/app.mjs'
 import { DBActions } from '../../../src/constants.js'
+import { HOME_SECTION_IDS } from '../../../src/renderer/helpers/homeSections.js'
 import { expectImagesLoaded } from '../../helpers/visual-fixtures.mjs'
 
 const now = Date.now()
@@ -98,7 +99,11 @@ const homeSeed = {
     historyEntry('homevideo01', 'Partly watched video', 30, false, {
       thumbnailUrl: HOME_THUMBNAIL_DATA_URL
     }),
-    historyEntry('homevideo02', 'Finished video', 120, true)
+    historyEntry('homevideo02', 'Finished video', 120, true),
+    historyEntry('homevideo03', 'Second unfinished video', 60, false, {
+      thumbnailUrl: HOME_THUMBNAIL_DATA_URL,
+      timeWatched: now - 60_000
+    })
   ],
   playlists: [{
     _id: 'homeplaylist',
@@ -120,7 +125,7 @@ const homeSeed = {
     _id: HOME_CHANNEL_ID,
     videos: [
       subscriptionVideo('homefeed001', 'New Home video', { published: now - 3_600_000 }),
-      ...Array.from({ length: 8 }, (_, index) => subscriptionVideo(
+      ...Array.from({ length: 11 }, (_, index) => subscriptionVideo(
           `homeold${String(index + 1).padStart(4, '0')}`,
           `Older Home video ${index + 1}`,
           { published: now - (index + 2) * 3_600_000 }
@@ -143,28 +148,36 @@ const homeSeed = {
       hadEstimates: false,
       adjustment: null
     }
-  ]
+  ],
+  settings: {
+    // Home shows only its first sections until the user turns on the others.
+    homeSectionLayout: HOME_SECTION_IDS.map(id => ({ id, visible: true }))
+  }
 }
 
 test.use({ seed: homeSeed })
 
-test('keeps the previous landing page for an existing installation', async ({ page }) => {
-  await expect(page).toHaveURL(/#\/subscriptions$/)
+test.describe('existing installation without a saved landing page', () => {
+  test.use({ seed: { ...homeSeed, settings: { ...homeSeed.settings, landingPage: undefined } } })
 
-  const hasPersistedLandingPage = await page.evaluate(async (findAction) => {
-    const settings = await window.ftElectron.dbSettings(findAction)
-    return settings.some(setting => setting._id === 'landingPage')
-  }, DBActions.GENERAL.FIND)
-  expect(hasPersistedLandingPage).toBe(false)
+  test('opens Home', async ({ page }) => {
+    await expect(page).toHaveURL(/#\/home$/)
 
-  const tab = await page.evaluate(async () => {
-    return await window.ftElectron.tabs.create({
-      makeActive: false,
-      lazyLoad: true
+    const hasPersistedLandingPage = await page.evaluate(async (findAction) => {
+      const settings = await window.ftElectron.dbSettings(findAction)
+      return settings.some(setting => setting._id === 'landingPage')
+    }, DBActions.GENERAL.FIND)
+    expect(hasPersistedLandingPage).toBe(false)
+
+    const tab = await page.evaluate(async () => {
+      return await window.ftElectron.tabs.create({
+        makeActive: false,
+        lazyLoad: true
+      })
     })
-  })
 
-  expect(tab.route.fullPath).toBe('/subscriptions')
+    expect(tab.route.fullPath).toBe('/home')
+  })
 })
 
 test('shows local activity and keeps Home customization after relaunch', async ({ app }) => {
@@ -172,24 +185,23 @@ test('shows local activity and keeps Home customization after relaunch', async (
   await goTo(page, 'home')
 
   await expect(page.getByRole('heading', { name: 'Home', exact: true })).toBeVisible()
-  await expect(page.getByText('Partly watched video')).toBeVisible()
-  await expectImagesLoaded(page.locator('[data-home-section="continueWatching"] .mediaThumbnail img'))
-  await expect(page.locator('[data-home-section="continueWatching"] .mediaThumbnail img'))
-    .toHaveAttribute('src', HOME_THUMBNAIL_DATA_URL)
-  await expect(page.getByText('Finished video')).toHaveCount(0)
+  const continueWatching = page.locator('[data-home-section="continueWatching"]')
+  const partlyWatched = continueWatching.getByRole('link', { name: /Partly watched video/ })
+  const secondUnfinished = continueWatching.getByRole('link', { name: /Second unfinished video/ })
+  await expect(partlyWatched).toBeVisible()
+  await expect(secondUnfinished).toBeVisible()
+  const partlyWatchedThumbnail = continueWatching.locator('[data-continue-watching-id="homevideo01"] .mediaThumbnail img')
+  await expectImagesLoaded(partlyWatchedThumbnail)
+  await expect(partlyWatchedThumbnail).toHaveAttribute('src', HOME_THUMBNAIL_DATA_URL)
+  await expect(page.getByText('Finished video', { exact: true })).toHaveCount(0)
   await expect(page.getByText('Recent Home playlist')).toBeVisible()
+  // The New shelf suggests videos only; Shorts and posts stay in Subscriptions.
   const newSinceLastVisit = page.locator('[data-home-section="newSinceLastVisit"]')
   const newSubscriptionTitles = newSinceLastVisit.locator('.mediaDetails strong')
-  await expect(newSubscriptionTitles.nth(0)).toHaveText('New Home post')
-  await expect(newSubscriptionTitles.nth(1)).toHaveText('New Home short')
-  await expect(newSubscriptionTitles.nth(2)).toHaveText('New Home video')
-  await expect(newSinceLastVisit).toContainText('Posts')
-  await expect(newSinceLastVisit).toContainText('Shorts')
-  await expect(newSinceLastVisit).toContainText('Videos')
-  await expect(newSinceLastVisit.getByRole('link', { name: /New Home post/ }))
-    .toHaveAttribute('href', /#\/post\/home-post-1\?authorId=/)
-  await expect(newSinceLastVisit.getByRole('link', { name: /New Home short/ }))
-    .toHaveAttribute('href', /#\/watch\/homefeed002\?short=true&shortSource=subscriptions$/)
+  await expect(newSubscriptionTitles.nth(0)).toHaveText('New Home video')
+  await expect(newSubscriptionTitles.nth(1)).toHaveText('Older Home video 1')
+  await expect(newSinceLastVisit.getByText('New Home short', { exact: true })).toHaveCount(0)
+  await expect(newSinceLastVisit.getByText('New Home post', { exact: true })).toHaveCount(0)
   await expect(newSinceLastVisit.getByRole('link', { name: /New Home video/ }))
     .toHaveAttribute('href', /#\/watch\/homefeed001$/)
   const watchStats = page.locator('[data-home-section="watchStats"]')
@@ -212,13 +224,37 @@ test('shows local activity and keeps Home customization after relaunch', async (
   await nextShelfPage.click()
   await expect(newSinceLastVisit.locator('[data-home-shelf-page="2"]')).toBeVisible()
   await expect(newSinceLastVisit.locator('[aria-hidden="true"][data-home-shelf-page]')).toHaveCount(0)
-  await expect(newSinceLastVisit.getByText('New Home post', { exact: true })).toHaveCount(0)
+  await expect(newSinceLastVisit.getByText('New Home video', { exact: true })).toHaveCount(0)
   await expect(newSinceLastVisit.getByRole('status'))
     .toHaveText(/New since last visit, page 2 of \d+\./)
 
   await previousShelfPage.click()
   await expect(newSinceLastVisit.locator('[aria-hidden="true"][data-home-shelf-page]')).toHaveCount(0)
-  await expect(newSinceLastVisit.getByText('New Home post', { exact: true })).toBeVisible()
+  await expect(newSinceLastVisit.getByText('New Home video', { exact: true })).toBeVisible()
+
+  // Removing a video from Continue watching keeps keyboard focus in the shelf
+  // and offers Undo.
+  const savedHiddenVideoIds = () => page.evaluate(async findAction => {
+    const settings = await window.ftElectron.dbSettings(findAction)
+    return settings.find(setting => setting._id === 'continueWatchingHiddenVideoIds')?.value ?? []
+  }, DBActions.GENERAL.FIND)
+  const removePartlyWatched = continueWatching.getByRole('button', {
+    name: 'Remove from Continue watching: Partly watched video',
+    exact: true
+  })
+  await removePartlyWatched.focus()
+  await page.keyboard.press('Enter')
+  await expect(partlyWatched).toHaveCount(0)
+  await expect(secondUnfinished).toBeFocused()
+  await expect.poll(savedHiddenVideoIds).toEqual(['homevideo01'])
+  await page.locator('.toast', { hasText: 'Removed from Continue watching' })
+    .getByRole('button', { name: 'Undo' }).click()
+  await expect(partlyWatched).toBeVisible()
+  await expect.poll(savedHiddenVideoIds).toEqual([])
+
+  await removePartlyWatched.click()
+  await expect(partlyWatched).toHaveCount(0)
+  await expect.poll(savedHiddenVideoIds).toEqual(['homevideo01'])
 
   await page.getByRole('button', { name: 'Customize Home' }).click()
   const customizer = page.getByRole('region', { name: 'Customize Home' })
@@ -258,6 +294,9 @@ test('shows local activity and keeps Home customization after relaunch', async (
   await expect(page.locator('[data-home-section="playlists"]')).toHaveCount(0)
   await expect(page.locator('[data-home-section]').first()).toHaveAttribute('data-home-section', 'continueWatching')
   await expect(page.locator('[data-home-section]').nth(1)).toHaveAttribute('data-home-section', 'watchStats')
+  const relaunchedContinueWatching = page.locator('[data-home-section="continueWatching"]')
+  await expect(relaunchedContinueWatching.getByRole('link', { name: /Second unfinished video/ })).toBeVisible()
+  await expect(relaunchedContinueWatching.getByRole('link', { name: /Partly watched video/ })).toHaveCount(0)
 })
 
 test('opens the subscriptions New feed from its Home summary', async ({ page }) => {
@@ -279,7 +318,7 @@ test('opens the subscriptions New feed from its Home summary', async ({ page }) 
   // a page is closed must still reach it when it opens again.
   await page.evaluate(() => window.$store.dispatch('markSubscriptionVideoAsSeen', 'homefeed001'))
   await goTo(page, 'home')
-  await expect(section.getByText('New Home short', { exact: true })).toBeVisible()
+  await expect(section.getByText('Older Home video 1', { exact: true })).toBeVisible()
   await expect(section.getByText('New Home video', { exact: true })).toHaveCount(0)
   await page.evaluate(() => window.$store.dispatch('markSubscriptionVideoAsSeen', 'homefeed002'))
   await section.getByRole('link', { name: 'View all' }).click()

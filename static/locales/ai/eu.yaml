@@ -193,6 +193,8 @@ Home Page:
   Done: Eginda
   Customize description: Aukeratu zer atal agertuko diren eta antolatu nahi duzun hurrenkeran.
   Continue watching: Jarraitu ikusten
+  Remove from Continue watching: "Kendu Jarraitu ikusten ataletik"
+  Removed from Continue watching: "Jarraitu ikusten ataletik kendu da"
   New since last visit: Azken bisitatik berria
   Watch queue: Erreprodukzio-ilara
   Recent playlists: Azken erreprodukzio-zerrendak
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: Ezkutatu aplikazioaren goiburuko sinkronizazio-adierazlea
     Hide Repeat Stats: Ezkutatu errepikapenen estatistikak
     Hide Playlist Stats: Ezkutatu erreprodukzio-zerrendaren estatistikak
-    Hide Recommendation Details: Ezkutatu gomendioen arrazoiak eta iritziak
     Sections:
       Digital Wellbeing: "Ongizate digitala"
       Visible While Paused: Ikusgai pausatuta dagoenean leiho osoan edo pantaila osoan
@@ -1524,7 +1525,6 @@ Settings:
       Live Streams: Zuzeneko emanaldiak
       Upcoming Premieres: Datozen estreinaldiak
       Playlist Stats: Erreprodukzio-zerrendaren estatistikak
-      Recommendation Details: Gomendioen arrazoiak
       Sharing Actions: Partekatze-ekintzak
       Watched in Subscriptions: Ikusitako bideoak harpidetzetan
       Watched in Search and Recommendations: Ikusitako bideoak bilaketan eta gomendioetan

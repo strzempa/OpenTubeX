@@ -155,6 +155,8 @@ Home Page:
   Done: Fertig
   Customize description: Wähle aus, welche Bereiche angezeigt werden, und lege ihre Reihenfolge fest.
   Continue watching: Weiterschauen
+  Remove from Continue watching: "Aus „Weiterschauen“ entfernen"
+  Removed from Continue watching: "Aus „Weiterschauen“ entfernt"
   New since last visit: Neu seit deinem letzten Besuch
   Watch queue: Wiedergabewarteschlange
   Recent playlists: Kürzlich verwendete Playlists
@@ -1792,7 +1794,6 @@ Settings:
     Hide Active Subscriptions: Aktive Abos ausblenden
     Hide Playlists: Playlists ausblenden
     Hide Playlist Stats: Playlist-Statistiken ausblenden
-    Hide Recommendation Details: Empfehlungsgründe und Feedback ausblenden
     Hide Comments: Kommentare ausblenden
     Hide Live Streams: Livestreams ausblenden
     Hide Sharing Actions: Aktionen zum Teilen ausblenden
@@ -1837,7 +1838,6 @@ Settings:
       Live Streams: Livestreams
       Upcoming Premieres: Anstehende Premieren
       Playlist Stats: Playlist-Statistiken
-      Recommendation Details: Empfehlungsgründe
       Sharing Actions: Aktionen zum Teilen
       Watched in Subscriptions: Angesehene Videos in Abos
       Watched in Search and Recommendations: Angesehene Videos in Suche und Empfehlungen

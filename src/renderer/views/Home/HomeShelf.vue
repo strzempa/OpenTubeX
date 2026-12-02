@@ -46,7 +46,7 @@
         <div
           :key="pageIndex"
           class="shelfPage"
-          :style="{ '--home-shelf-columns': layout.pageSize }"
+          :style="{ '--home-shelf-columns': layout.columns }"
           :data-home-shelf-page="pageIndex + 1"
         >
           <slot :items="pageItems" />
@@ -105,6 +105,11 @@ const props = defineProps({
     type: Number,
     default: 12,
   },
+  /** How many rows of cards a page shows. The TV layout keeps one scrolling row. */
+  rows: {
+    type: Number,
+    default: 1,
+  },
 })
 
 const { t } = useI18n()
@@ -118,8 +123,8 @@ let resizeObserver = null
 // The TV layout's remote moves through the whole shelf, which scrolls along.
 const tvLayout = computed(() => store.getters.getTvLayout)
 const layout = computed(() => tvLayout.value
-  ? { pageSize: Math.max(1, props.items.length), showControls: false }
-  : getHomeShelfLayout(shelfWidth.value, props.items.length, props.itemMinWidth, props.itemGap))
+  ? { pageSize: Math.max(1, props.items.length), columns: Math.max(1, props.items.length), showControls: false }
+  : getHomeShelfLayout(shelfWidth.value, props.items.length, props.itemMinWidth, props.itemGap, props.rows))
 const pageCount = computed(() => Math.max(1, Math.ceil(props.items.length / layout.value.pageSize)))
 const slideTransitionName = computed(() => `shelf-${slideDirection.value}`)
 const transitionDuration = computed(() => {

@@ -210,6 +210,8 @@ Home Page:
   Done: انجام شد
   Customize description: انتخاب کنید کدام بخش‌ها نمایش داده شوند و آن‌ها را به ترتیب دلخواه بچینید.
   Continue watching: ادامهٔ تماشا
+  Remove from Continue watching: "حذف از ادامهٔ تماشا"
+  Removed from Continue watching: "از ادامهٔ تماشا حذف شد"
   New since last visit: جدید از آخرین بازدید
   Watch queue: صف تماشا
   Recent playlists: فهرست‌های پخش اخیر
@@ -1530,7 +1532,6 @@ Settings:
     Hide Header Sync Indicator: پنهان کردن نشانگر همگام‌سازی در سربرگ برنامه
     Hide Repeat Stats: پنهان کردن آمار تکرار
     Hide Playlist Stats: پنهان کردن آمار فهرست پخش
-    Hide Recommendation Details: پنهان کردن دلیل پیشنهادها و بازخورد
     Sections:
       Digital Wellbeing: "سلامت دیجیتال"
       Visible While Paused: نمایش هنگام توقف در پنجرهٔ کامل / تمام‌صفحه
@@ -1564,7 +1565,6 @@ Settings:
       Live Streams: پخش‌های زنده
       Upcoming Premieres: اولین نمایش‌های آینده
       Playlist Stats: آمار فهرست پخش
-      Recommendation Details: دلیل پیشنهادها
       Sharing Actions: فعالیت‌های اشتراک‌گذاری
       Watched in Subscriptions: ویدیوهای تماشاشده در اشتراک‌ها
       Watched in Search and Recommendations: ویدیوهای تماشاشده در جستجو و پیشنهادها

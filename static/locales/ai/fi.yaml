@@ -193,6 +193,8 @@ Home Page:
   Done: Valmis
   Customize description: Valitse näytettävät osiot ja järjestä ne haluamaasi järjestykseen.
   Continue watching: Jatka katselua
+  Remove from Continue watching: "Poista Jatka katselua -osiosta"
+  Removed from Continue watching: "Poistettu Jatka katselua -osiosta"
   New since last visit: Uutta edellisen käynnin jälkeen
   Watch queue: Katselujono
   Recent playlists: Viimeisimmät soittolistat
@@ -1493,7 +1495,6 @@ Settings:
     Hide Header Sync Indicator: Piilota sovelluksen otsakepalkin synkronoinnin ilmaisin
     Hide Repeat Stats: Piilota toistotilastot
     Hide Playlist Stats: Piilota soittolistan tilastot
-    Hide Recommendation Details: Piilota suositusten syyt ja palaute
     Sections:
       Digital Wellbeing: "Digitaalinen hyvinvointi"
       Visible While Paused: Näkyvissä keskeytyksen aikana koko ikkunan tai koko näytön tilassa
@@ -1525,7 +1526,6 @@ Settings:
       Live Streams: Suorat lähetykset
       Upcoming Premieres: Tulevat ensiesitykset
       Playlist Stats: Soittolistan tilastot
-      Recommendation Details: Suositusten syyt
       Sharing Actions: Jakamistoiminnot
       Watched in Subscriptions: Katsotut videot tilauksissa
       Watched in Search and Recommendations: Katsotut videot haussa ja suosituksissa

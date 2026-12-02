@@ -162,7 +162,15 @@ for (const mobile of [false, true]) {
     })
     test.use({
       seed: {
-        settings: { landingPage: 'history', enableDownloads: true, autoplayVideos: false, uiScale: mobile ? 95 : 100, iconPack: mobile ? 'remix' : 'material' },
+        settings: {
+          landingPage: 'history',
+          enableDownloads: true,
+          autoplayVideos: false,
+          uiScale: mobile ? 95 : 100,
+          iconPack: mobile ? 'remix' : 'material',
+          // Home hides its queue until the user turns it on.
+          homeSectionLayout: [{ id: 'watchQueue', visible: true }],
+        },
         downloads: [
           download(1, 'offline0001', 'Offline download', 'video', mediaPath,
             [{ videoId: 'offline0001', path: mediaPath, extension: 'webm' }]),

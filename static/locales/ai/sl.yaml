@@ -217,6 +217,8 @@ Home Page:
   Done: Končano
   Customize description: Izberite prikazane razdelke in jih razporedite v želenem vrstnem redu.
   Continue watching: Nadaljuj ogled
+  Remove from Continue watching: "Odstrani iz Nadaljuj ogled"
+  Removed from Continue watching: "Odstranjeno iz Nadaljuj ogled"
   New since last visit: Novo od zadnjega obiska
   Watch queue: Čakalna vrsta za ogled
   Recent playlists: Nedavni seznami predvajanja
@@ -1714,7 +1716,6 @@ Settings:
     Hide Header Sync Indicator: Skrij kazalnik sinhronizacije v glavi aplikacije
     Hide Repeat Stats: Skrij statistiko ponavljanja
     Hide Playlist Stats: Skrij statistiko seznama predvajanja
-    Hide Recommendation Details: Skrij razloge za priporočila in povratne informacije
     Sections:
       Digital Wellbeing: "Digitalno dobro počutje"
       Side Bar: Stranska vrstica
@@ -1775,7 +1776,6 @@ Settings:
       Live Streams: Prenosi v živo
       Upcoming Premieres: Prihajajoče premiere
       Playlist Stats: Statistika seznama predvajanja
-      Recommendation Details: Razlogi za priporočila
       Sharing Actions: Dejanja za deljenje
       Watched in Subscriptions: Gledani videoposnetki v naročninah
       Watched in Search and Recommendations: Gledani videoposnetki v iskanju in priporočilih

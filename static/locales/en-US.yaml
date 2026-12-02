@@ -335,6 +335,8 @@ Home Page:
   Done: Done
   Customize description: Choose which sections appear and arrange them in the order you want.
   Continue watching: Continue watching
+  Remove from Continue watching: "Remove from Continue watching"
+  Removed from Continue watching: "Removed from Continue watching"
   New since last visit: New since last visit
   Watch queue: Watch queue
   Recent playlists: Recent playlists
@@ -2116,7 +2118,6 @@ Settings:
       Live Streams: Live Streams
       Upcoming Premieres: Upcoming Premieres
       Playlist Stats: Playlist Stats
-      Recommendation Details: Recommendation Reasons
       Sharing Actions: Sharing Actions
       Watched in Subscriptions: Watched Videos in Subscriptions
       Watched in Search and Recommendations: Watched Videos in Search and Recommendations
@@ -2144,7 +2145,6 @@ Settings:
     Hide Recommended Videos: Hide Recommended Videos
     Hide Playlists: Hide Playlists
     Hide Playlist Stats: Hide Playlist Stats
-    Hide Recommendation Details: Hide Recommendation Reasons and Feedback
     Hide Live Chat: Hide Live Chat
     Hide Live Chat Replay: Hide Live Chat Replay
     Hide Active Subscriptions: Hide Active Subscriptions

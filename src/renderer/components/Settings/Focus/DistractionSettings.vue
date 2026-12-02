@@ -275,7 +275,6 @@ const videoListChips = computed(() => [
   chip('hidePlaylistStats', t('Settings.Distraction Free Settings.Hide Playlist Stats'), t('Settings.Distraction Free Settings.Chips.Playlist Stats'), {
     tooltip: t('Tooltips.Distraction Free Settings.Hide Playlist Stats')
   }),
-  chip('hideRecommendationDetails', t('Settings.Distraction Free Settings.Hide Recommendation Details'), t('Settings.Distraction Free Settings.Chips.Recommendation Details')),
   chip('hideSharingActions', t('Settings.Distraction Free Settings.Hide Sharing Actions'), t('Settings.Distraction Free Settings.Chips.Sharing Actions')),
   chip('hideWatchedSubs', t('Settings.Distraction Free Settings.Hide Videos on Watch'), t('Settings.Distraction Free Settings.Chips.Watched in Subscriptions'), {
     tooltip: t('Tooltips.Distraction Free Settings.Hide Videos on Watch')

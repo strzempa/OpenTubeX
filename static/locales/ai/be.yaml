@@ -206,6 +206,8 @@ Home Page:
   Done: Гатова
   Customize description: Выберыце раздзелы, якія будуць паказвацца, і размясціце іх у патрэбным парадку.
   Continue watching: Працягнуць прагляд
+  Remove from Continue watching: "Выдаліць з «Працягнуць прагляд»"
+  Removed from Continue watching: "Выдалена з «Працягнуць прагляд»"
   New since last visit: Новае з апошняга наведвання
   Watch queue: Чарга прагляду
   Recent playlists: Нядаўнія плэйлісты
@@ -1527,7 +1529,6 @@ Settings:
     Hide Header Sync Indicator: Схаваць індыкатар сінхранізацыі ў загалоўку праграмы
     Hide Repeat Stats: Схаваць статыстыку паўтораў
     Hide Playlist Stats: Схаваць статыстыку плэйліста
-    Hide Recommendation Details: Схаваць прычыны рэкамендацый і водгукі
     Sections:
       Digital Wellbeing: "Лічбавы дабрабыт"
       Visible While Paused: Бачныя падчас паўзы ў поўным акне або поўнаэкранным рэжыме
@@ -1561,7 +1562,6 @@ Settings:
       Live Streams: Жывыя эфіры
       Upcoming Premieres: Будучыя прэм'еры
       Playlist Stats: Статыстыка плэйліста
-      Recommendation Details: Прычыны рэкамендацый
       Sharing Actions: Дзеянні абагульвання
       Watched in Subscriptions: Прагледжаныя відэа ў падпісках
       Watched in Search and Recommendations: Прагледжаныя відэа ў пошуку і рэкамендацыях
