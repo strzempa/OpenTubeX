@@ -18,7 +18,14 @@ commit, the script builds the app in a separate clone and replaces the installed
    brew install node
    ```
 
-   Enable pnpm, in the version `package.json` asks for:
+   Install Go, which builds one of the app's helpers:
+
+   ```bash
+   brew install go
+   ```
+
+   Enable pnpm, in the version `package.json` asks for. If your Node.js has no `corepack` command, run
+   `brew install corepack` first.
 
    ```bash
    corepack enable
@@ -39,6 +46,25 @@ commit, the script builds the app in a separate clone and replaces the installed
    It builds the `development` branch of the repository the checkout was cloned from (its `origin` remote). The
    first build takes a few minutes, and the app is in `/Applications` when it finishes.
 
+## Official changes
+
+Before each build, the script merges the official repository's `development` branch into your branch and pushes
+the merge to your fork, so the app has the newest official changes and yours. It takes the official repository
+from your checkout's `upstream` remote, or else uses `https://github.com/OpenTubeX/OpenTubeX.git`, and pushes to
+the checkout's push address for `origin`. To push with a personal SSH key, point that address at its host alias
+before running the installer:
+
+```bash
+git -C ~/OpenTubeX remote set-url --push origin git@github-personal:<you>/OpenTubeX.git
+```
+
+- When the official changes conflict with yours, the script builds your branch without them, shows a
+  notification and writes the conflict to the log. Merge them by hand in your checkout and push.
+- When the push fails, for example on a Mac without your key, the script builds your fork as it is, so every Mac
+  installs the same commit.
+- The merge commit uses the Mac's Git name and email (`git config --global user.name` and `user.email`). Without
+  them, the script doesn't merge.
+
 Your OpenTubeX data, such as history, subscriptions and sync settings, is in
 `~/Library/Application Support/OpenTubeX` and stays when the app is replaced.
 
@@ -48,6 +74,9 @@ Your OpenTubeX data, such as history, subscriptions and sync settings, is in
 | --- | --- |
 | `--repo URL` | Builds another repository, for example when `origin` isn't your fork |
 | `--branch NAME` | Builds another branch instead of `development` |
+| `--upstream URL` | Merges another repository's branch instead of the official one |
+| `--upstream-branch NAME` | Merges another branch than `development` of that repository |
+| `--no-upstream` | Builds your branch as it is, without merging official changes |
 | `--interval SECONDS` | Checks this often instead of every 86400 seconds (once a day) |
 | `--no-schedule` | Adds no launchd agent; update by running `opentubex-update` yourself |
 | `--no-run` | Doesn't build right away |
