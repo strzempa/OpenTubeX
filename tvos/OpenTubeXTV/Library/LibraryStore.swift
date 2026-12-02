@@ -12,12 +12,15 @@ final class LibraryStore: ObservableObject {
     @Published private(set) var history: [HistoryEntry] = []
     /// IDs of subscribed channels shown first on the Channels tab, in the order they were added.
     @Published private(set) var favorites: [String] = []
+    /// Videos saved to the Favorites tab, in the order they were added.
+    @Published private(set) var favoriteVideos: [Video] = []
 
     let profileId: String
     private let defaults: UserDefaults
     private let subscriptionsKey: String
     private let historyKey: String
     private let favoritesKey: String
+    private let favoriteVideosKey: String
     private var historyIndex: [String: Int] = [:]
     private var pendingHistorySave: DispatchWorkItem?
 
@@ -27,9 +30,11 @@ final class LibraryStore: ObservableObject {
         subscriptionsKey = "subscriptions.\(profileId).v1"
         historyKey = "history.\(profileId).v1"
         favoritesKey = "favorites.\(profileId).v1"
+        favoriteVideosKey = "favoriteVideos.\(profileId).v1"
         subscriptions = Self.load([Channel].self, defaults, subscriptionsKey) ?? []
         history = Self.load([HistoryEntry].self, defaults, historyKey) ?? []
         favorites = Self.load([String].self, defaults, favoritesKey) ?? []
+        favoriteVideos = Self.load([Video].self, defaults, favoriteVideosKey) ?? []
         rebuildHistoryIndex()
     }
 
@@ -47,10 +52,12 @@ final class LibraryStore: ObservableObject {
         subscriptions = []
         history = []
         favorites = []
+        favoriteVideos = []
         rebuildHistoryIndex()
         defaults.removeObject(forKey: subscriptionsKey)
         defaults.removeObject(forKey: historyKey)
         defaults.removeObject(forKey: favoritesKey)
+        defaults.removeObject(forKey: favoriteVideosKey)
     }
 
     func subscribe(_ channel: Channel) {
@@ -90,6 +97,27 @@ final class LibraryStore: ObservableObject {
         var seen = Set<String>()
         favorites = ids.filter { seen.insert($0).inserted }
         Self.save(favorites, defaults, favoritesKey)
+    }
+
+    // MARK: Favorite videos
+
+    func isFavoriteVideo(_ videoId: String) -> Bool {
+        favoriteVideos.contains { $0.id == videoId }
+    }
+
+    /// Adds a video to the Favorites tab, or removes it.
+    func toggleFavoriteVideo(_ video: Video) {
+        if isFavoriteVideo(video.id) {
+            setFavoriteVideos(favoriteVideos.filter { $0.id != video.id })
+        } else {
+            setFavoriteVideos(favoriteVideos + [video])
+        }
+    }
+
+    private func setFavoriteVideos(_ videos: [Video]) {
+        var seen = Set<String>()
+        favoriteVideos = videos.filter { seen.insert($0.id).inserted }
+        Self.save(favoriteVideos, defaults, favoriteVideosKey)
     }
 
     /// Adds channels that aren't subscribed yet and fills in missing names and avatars of existing ones.
@@ -213,6 +241,7 @@ final class LibraryStore: ObservableObject {
         sortAndSaveSubscriptions()
         saveHistoryNow()
         setFavorites(other.favorites)
+        setFavoriteVideos(other.favoriteVideos)
         other.erase()
     }
 
@@ -220,7 +249,8 @@ final class LibraryStore: ObservableObject {
 
     /// Takes the subscriptions from network storage and merges the history, keeping each video's latest entry,
     /// so videos watched on another Apple TV and here both stay.
-    func applyRemote(subscriptions remoteSubscriptions: [Channel], history remoteHistory: [HistoryEntry], favorites remoteFavorites: [String]? = nil) {
+    func applyRemote(subscriptions remoteSubscriptions: [Channel], history remoteHistory: [HistoryEntry], favorites remoteFavorites: [String]? = nil,
+                     favoriteVideos remoteFavoriteVideos: [Video]? = nil) {
         var seen = Set<String>()
         let channels = remoteSubscriptions.filter { seen.insert($0.id).inserted }
         if Set(channels) != Set(subscriptions) {
@@ -235,6 +265,9 @@ final class LibraryStore: ObservableObject {
         }
         if let remoteFavorites, remoteFavorites != favorites {
             setFavorites(remoteFavorites)
+        }
+        if let remoteFavoriteVideos, remoteFavoriteVideos != favoriteVideos {
+            setFavoriteVideos(remoteFavoriteVideos)
         }
     }
 

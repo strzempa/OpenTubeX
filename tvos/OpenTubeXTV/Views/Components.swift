@@ -134,6 +134,17 @@ struct VideoCard: View {
                     Label("Go to channel", systemImage: "person.crop.square")
                 }
             }
+            Button {
+                var saved = entry.map { merged(video, with: $0.video) } ?? video
+                saved.title = title
+                library.toggleFavoriteVideo(saved)
+            } label: {
+                if library.isFavoriteVideo(video.id) {
+                    Label("Remove from favorites", systemImage: "star.slash")
+                } else {
+                    Label("Add to favorites", systemImage: "star")
+                }
+            }
             if entry != nil {
                 Button(role: .destructive) {
                     library.removeFromHistory(video.id)

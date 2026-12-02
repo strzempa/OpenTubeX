@@ -437,6 +437,16 @@
         }
       }
     },
+    "Hold a video to add it to Favorites.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przytrzymaj film, aby dodać go do ulubionych."
+          }
+        }
+      }
+    },
     "Import them at %@.": {
       "localizations": {
         "pl": {
@@ -503,6 +513,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dysk sieciowy"
+          }
+        }
+      }
+    },
+    "No favorite videos yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma jeszcze ulubionych filmów"
           }
         }
       }

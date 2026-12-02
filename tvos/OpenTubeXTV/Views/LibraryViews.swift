@@ -74,6 +74,26 @@ struct ChannelsView: View {
     }
 }
 
+/// Videos the profile saved by holding a card, newest first.
+struct FavoriteVideosView: View {
+    @EnvironmentObject private var library: LibraryStore
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 40) {
+                Text("Favorites").font(.title2.weight(.bold)).padding(.horizontal, 10)
+                if library.favoriteVideos.isEmpty {
+                    MessageView(systemImage: "star", title: "No favorite videos yet",
+                                message: String(localized: "Hold a video to add it to Favorites."))
+                } else {
+                    VideoGrid(videos: library.favoriteVideos.reversed())
+                }
+            }
+            .padding(.vertical, 40)
+        }
+    }
+}
+
 struct HistoryView: View {
     @EnvironmentObject private var library: LibraryStore
     @State private var confirmingClear = false

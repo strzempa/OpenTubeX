@@ -7,7 +7,7 @@ import UIKit
 /// Each folder in the storage folder is a profile named after the folder:
 ///
 ///     Name/profile.json   kind ("child" or "adult"), emoji and the adult's PIN hash; optional
-///     Name/library.json   subscriptions and watch history
+///     Name/library.json   subscriptions, watch history, favorite channels and favorite videos
 ///     Name/avatar.jpg     a picture that replaces the emoji (also .png, .heic, .webp)
 ///
 /// A folder without `profile.json` is a child profile, the safer default for a folder someone just created.
@@ -177,11 +177,13 @@ final class StorageSync: ObservableObject {
             let library = libraries[profile.id]
             if let library {
                 app.library(for: profile.id).applyRemote(subscriptions: library.subscriptions, history: library.history,
-                                                         favorites: library.favorites ?? [])
+                                                         favorites: library.favorites ?? [],
+                                                         favoriteVideos: library.favoriteVideos ?? [])
             }
             newBases[profile.id] = SyncBase(subscriptionIds: library?.subscriptions.map(\.id) ?? [],
                                             settings: Self.settings(of: profile, pin: pins[profile.id]),
-                                            favoriteIds: library?.favorites ?? [])
+                                            favoriteIds: library?.favorites ?? [],
+                                            favoriteVideoIds: library?.favoriteVideos?.map(\.id) ?? [])
         }
         bases = newBases
         avatars = pictures
@@ -221,14 +223,19 @@ final class StorageSync: ObservableObject {
             let mergedIds = Set(merged.map(\.id))
             let favorites = Self.mergeIds(local: library.favorites, base: base?.favoriteIds, remote: remote?.favorites)
                 .filter { mergedIds.contains($0) }
-            if remote == nil || merged != remote?.subscriptions || history != remote?.history || favorites != (remote?.favorites ?? []) {
-                try await folder.write(try encoder.encode(LibraryFile(subscriptions: merged, history: history, favorites: favorites)),
-                                       to: "\(profile.id)/library.json")
+            let favoriteVideos = Self.mergeVideos(local: library.favoriteVideos, base: base?.favoriteVideoIds,
+                                                  remote: remote?.favoriteVideos)
+            if remote == nil || merged != remote?.subscriptions || history != remote?.history || favorites != (remote?.favorites ?? [])
+                || favoriteVideos != (remote?.favoriteVideos ?? []) {
+                let file = LibraryFile(subscriptions: merged, history: history, favorites: favorites,
+                                       favoriteVideos: favoriteVideos.isEmpty ? nil : favoriteVideos)
+                try await folder.write(try encoder.encode(file), to: "\(profile.id)/library.json")
             }
             applyingRemote = true
-            library.applyRemote(subscriptions: merged, history: history, favorites: favorites)
+            library.applyRemote(subscriptions: merged, history: history, favorites: favorites, favoriteVideos: favoriteVideos)
             applyingRemote = false
-            bases[profile.id] = SyncBase(subscriptionIds: merged.map(\.id), settings: settings, favoriteIds: favorites)
+            bases[profile.id] = SyncBase(subscriptionIds: merged.map(\.id), settings: settings, favoriteIds: favorites,
+                                         favoriteVideoIds: favoriteVideos.map(\.id))
         }
         self.bases = bases
         dirty = false
@@ -257,6 +264,15 @@ final class StorageSync: ObservableObject {
         return remote.filter { !removed.contains($0) } + added
     }
 
+    /// The three-way merge of `mergeIds` for favorite videos. A video on the storage keeps the storage's details,
+    /// so an unchanged list compares equal and isn't written again.
+    nonisolated static func mergeVideos(local: [Video], base: [String]?, remote: [Video]?) -> [Video] {
+        guard let remote else { return local }
+        var byId = Dictionary(local.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        for video in remote { byId[video.id] = video }
+        return mergeIds(local: local.map(\.id), base: base, remote: remote.map(\.id)).compactMap { byId[$0] }
+    }
+
     private static func settings(of profile: Profile, pin: ProfileStore.StoredPin?) -> ProfileFile {
         ProfileFile(kind: profile.kind, avatar: profile.avatar, pin: pin, autoplayNext: profile.autoplayNext,
                     watchedLast: profile.watchedLast)
@@ -273,6 +289,8 @@ final class StorageSync: ObservableObject {
         var settings: ProfileFile
         /// Optional so a state saved before favorites existed still reads.
         var favoriteIds: [String]?
+        /// Optional so a state saved before favorite videos existed still reads.
+        var favoriteVideoIds: [String]?
     }
 
     private var bases: [String: SyncBase] {
@@ -356,4 +374,6 @@ struct LibraryFile: Codable {
     var history: [HistoryEntry]
     /// IDs of favorite channels, shown first on the Channels tab.
     var favorites: [String]?
+    /// Videos on the Favorites tab, in the order they were added.
+    var favoriteVideos: [Video]?
 }

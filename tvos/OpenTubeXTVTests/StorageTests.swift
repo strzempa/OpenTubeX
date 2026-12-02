@@ -267,4 +267,54 @@ final class FavoritesTests: XCTestCase {
 
         XCTAssertEqual(StorageSync.mergeIds(local: ["x"], base: nil, remote: ["y"]), ["y", "x"])
     }
+
+    func testFavoriteVideosAreSavedPerProfile() {
+        let defaults = UserDefaults(suiteName: "FavoriteVideos-\(UUID())")!
+        let library = LibraryStore(profileId: "Kid", defaults: defaults)
+        let first = Video(id: "aaaaaaaaaaa", title: "First", channelId: a.id, channelName: "A")
+        let second = Video(id: "bbbbbbbbbbb", title: "Second")
+        library.toggleFavoriteVideo(first)
+        library.toggleFavoriteVideo(second)
+        XCTAssertTrue(library.isFavoriteVideo(first.id))
+        XCTAssertEqual(LibraryStore(profileId: "Kid", defaults: defaults).favoriteVideos, [first, second])
+        XCTAssertEqual(LibraryStore(profileId: "Other", defaults: defaults).favoriteVideos, [])
+        library.toggleFavoriteVideo(first)
+        XCTAssertEqual(library.favoriteVideos, [second])
+        library.erase()
+        XCTAssertEqual(LibraryStore(profileId: "Kid", defaults: defaults).favoriteVideos, [])
+    }
+
+    func testFavoriteVideosMergeWithTheStorage() async throws {
+        let folder = MemoryFolder()
+        let defaults = UserDefaults(suiteName: "FavoriteVideosSync-\(UUID())")!
+        let app = AppModel(defaults: defaults)
+        let sync = StorageSync(defaults: defaults) { _ in folder }
+        sync.attach(app)
+        let added = Video(id: "khLwykVfYFw", title: "Added on the storage", channelName: "A")
+        let kept = Video(id: "ccccccccccc", title: "Kept")
+        let removed = Video(id: "ddddddddddd", title: "Removed here")
+        // A file written by hand or by an older version of the app, with only some keys.
+        await folder.set("Kid/library.json", Data(#"{"subscriptions": [], "history": [], "version": 1}"#.utf8))
+        sync.setLocation("smb://nas/share/OpenTubeX")
+        await sync.waitForSync()
+        let library = app.library(for: "Kid")
+        XCTAssertEqual(library.favoriteVideos, [])
+        library.toggleFavoriteVideo(kept)
+        library.toggleFavoriteVideo(removed)
+        await sync.pushNow()
+
+        // Someone adds a video to the file while this Apple TV removes another one.
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        await folder.set("Kid/library.json", try encoder.encode(LibraryFile(subscriptions: [], history: [],
+                                                                            favoriteVideos: [kept, removed, added])))
+        library.toggleFavoriteVideo(removed)
+        await sync.pushNow()
+        XCTAssertEqual(library.favoriteVideos, [kept, added])
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        let data = try await folder.read("Kid/library.json")
+        let file = try decoder.decode(LibraryFile.self, from: try XCTUnwrap(data))
+        XCTAssertEqual(file.favoriteVideos, [kept, added])
+    }
 }

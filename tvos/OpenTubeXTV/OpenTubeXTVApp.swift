@@ -112,6 +112,12 @@ struct ProfileHome: View {
             ChannelNavigationStack { FeedView() }
                 .tabItem { Label("Subscriptions", systemImage: "play.square.stack") }
                 .tag("feed")
+            // Children rewatch the same videos; adults get the tab once they save one.
+            if profile.kind == .child || !library.favoriteVideos.isEmpty {
+                ChannelNavigationStack { FavoriteVideosView() }
+                    .tabItem { Label("Favorites", systemImage: "star") }
+                    .tag("favorites")
+            }
             // Recommendations reach outside the subscriptions, so only profiles that may watch anything get them.
             if profile.permissions.watchesAnyChannel {
                 ChannelNavigationStack { RecommendedView() }
