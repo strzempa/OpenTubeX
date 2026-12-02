@@ -438,7 +438,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Overvak kommentarar eg legg ut, for svar"
     YouTube Account Settings: "YouTube-konto"
-    Unofficial App Warning: "OpenTubeX er ikkje ein offisiell YouTube-app. Når du loggar inn, blir det du gjer her, knytt til Google-kontoen din, og Google kan avgrense eller utestengje kontoar som brukar uoffisielle appar. Logg berre inn med ein konto du har råd til å miste."
+    Unofficial App Warning: "OpenTubeX er ikkje ein offisiell YouTube-app. Når du loggar inn, blir det du gjer her, knytt til Google-kontoen din, og Google kan avgrense eller utestengje kontoar som brukar uoffisielle appar. Så langt er det ingen kjende tilfelle av at ein konto har vorte utestengd berre for å ha brukt ein YouTube-app frå ein tredjepart. Dersom det ville vore eit alvorleg problem for deg å miste denne kontoen, bør du vurdere å logge inn med ein eigen konto."
     Sign In Explanation: "OpenTubeX loggar inn som ein TV-app: du godkjenner innlogginga på nettstaden til Google, og OpenTubeX ser aldri passordet ditt. Innlogginga blir verande på denne eininga og blir korkje synkronisert eller sikkerheitskopiert."
     Sign In: "Logg inn"
     Sign In Anyway: "Logg inn likevel"
@@ -611,7 +611,9 @@ Settings:
       Close to Tray: "Lukk til systemtrauet"
       Minimize to Tray: "Minimer til systemtrauet"
     Tray required for background refresh: "Ikonet i systemtrauet er påkravd medan oppdatering av abonnement i bakgrunnen er aktivert."
-    Show Video Menu Button: Vis videomenyknapp
+    Show Video Menu Button: "Vis menyknappar på videoar og spelelister"
+    Show Queue Menu Buttons: "Vis menyknappar i køen"
+    Show Watch Playlist Menu Buttons: "Vis menyknappar i spelelistepanelet"
     Swipe to refresh: Sveip for å oppdatere
     Blur Thumbnails: Gjer miniatyrbilete uskarpe
     Navigation:
@@ -1048,6 +1050,7 @@ Settings:
     Default Media Format:
       Default Media Format: 'Medieformat'
     Pause on Stream Recovery: "Set på pause ved gjenoppretting av straum"
+    Pause When Muted: "Set på pause ved demping"
     Buffering:
       Buffering: Bufring
       Description: Vel kor mykje av videoen avspelaren lastar inn på førehand og held innlasta.
@@ -1348,6 +1351,7 @@ Settings:
       System: Systemet (PATH eller tilpassa stig)
       Managed: Forvalta av OpenTubeX
     Detected Version Template: 'Oppdaga yt-dlp-versjon: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} er utdatert. Oppdater til {minimum} eller nyare, elles kan det hende at YouTube-videoar ikkje vert spela av.'
     Managed Not Downloaded: yt-dlp er ikkje lasta ned enno. Trykk på knappen nedanfor for å laste det ned.
     System yt-dlp Missing Warning: Fann ikkje yt-dlp på systemet. Installer det, vel ein tilpassa stig nedanfor eller byt kjelde til "Forvalta av OpenTubeX".
     Download yt-dlp: Last ned yt-dlp
@@ -1687,6 +1691,7 @@ Settings:
       Paid Promotion Badge: Merket for betalt marknadsføring
       A-B Repeat: A-B-gjentaking
       Full Screen Video Title: Videotittel i fullt vindauge og på fullskjerm
+    Show Watch Dates: Vis sjådatoar
   Data Settings:
     Backup separate profile data: "Denne tryggingskopien inneheld også dataa til {count} separat profil, som blir gjenoppretta i den profilen. | Denne tryggingskopien inneheld også dataa til {count} separate profilar, som blir gjenoppretta i desse profilane."
     Subscription cache file: "Denne fila mellomlagrar berre videoane frå abonnementa dine, ikkje kanalane. Vel profiles.db eller ein eksport av abonnement i staden."
@@ -1768,6 +1773,7 @@ Settings:
     Individual data: "Enkeltdata"
     Import: "Importer"
     Export: "Eksporter"
+    Import backup formats: "Støtta format: OpenTubeX (.zip), NewPipe-tryggleikskopi (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Synkroniseringa vart logga ut fordi desse appdataa vart gjenoppretta frå ein tryggleikskopi eller ei anna eining. Logg på igjen for å synkronisere denne eininga.'
     Revoke Session Tabs Warning: "Dei synkroniserte fanesetta til denne eininga vert òg sletta."
@@ -2034,6 +2040,7 @@ Settings:
     Revoke Failed: Logga ut av Twitch, men Twitch stadfesta ikkje at innlogginga vart avslutta. Du kan kople ho frå under Tilkoplingar i Twitch-innstillingane dine.
     Signed out by Twitch: Twitch avslutta innlogginga. Logg inn att i innstillingane for å halde fram med å bruke kontoen din.
     Sync Follows: Synkroniser følgde kanalar med Twitch
+    Earn Channel Points: "Tén kanalpoeng og sjåarrekkjer"
     Synced: Synkronisert med Twitch
     Sync Failed: "Klarte ikkje å synkronisere med Twitch: {error}"
 Tutorial:
@@ -2202,6 +2209,8 @@ Channel:
   Show refresh errors: "Vis oppdateringsfeil"
   Track removed videos: Spor fjerna videoar
 Video:
+  RegionRestricted: 'Denne videoen er ikkje tilgjengeleg i landet ditt.'
+  RegionRestrictedAvailableIn: 'Denne videoen er ikkje tilgjengeleg i landet ditt. Videoen er berre tilgjengeleg i {countries}.'
   Live videos cannot be marked as watched: 'Direktesendingar og komande videoar kan ikkje merkjast som sett før dei er ferdige'
   Play in Background: "Spel av i bakgrunnen"
   Info panel source: 'Kjelde: {source}'
@@ -2641,6 +2650,7 @@ Video:
   Save Thumbnail: Lagre miniatyrbilete
   IP block account hint: OpenTubeX kan òg spele av desse videoane med YouTube-kontoen din. Logg inn under Innstillingar > Kontoar og synkronisering.
   Retry With YouTube Account: Prøv igjen med YouTube-konto
+  Watched On: Sett {date}
 Playlist:
   Playlist Already Preloaded: "Alle videoane i spelelista er allereie førehandslasta"
   Playlist Preload Progress: "Førehandslastar videoar: {completed} av {requested}"
@@ -2688,7 +2698,6 @@ Change Format:
     Legacy: Éi fil med video og lyd, avgrensa til lågare oppløysingar
     Audio: Berre lyd, nyttig for å spare bandbreidd eller lytte i bakgrunnen
   yt-dlp Fallback Template: 'yt-dlp kunne ikkje levere straumane, så den innebygde motoren blir brukt i staden: {error}'
-  yt-dlp Default Clients Fallback: Dei føretrekte yt-dlp-klientane kunne ikkje levere spelbare straumar. Prøver standardklientane til yt-dlp i staden
   Built-in Fallback Template: 'Den innebygde motoren kunne ikkje spele av straumen. Prøver yt-dlp i staden: {error}'
 Share:
   Shared YouTube Link: "Delt YouTube-lenkje"
@@ -2950,6 +2959,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Spolar berre tilbake når videoen har vore på pause minst så lenge. Set til 0 for å spole tilbake etter kvar pause."
     Normalize Loudness: 'Skrur ned videoar som er høgare enn dei fleste, slik at lydstyrken ikkje hoppar mellom videoar. Stille videoar held på lydstyrken sin. Fungerer berre for videoar som er lasta inn med det lokale API-et.'
     Pause on Stream Recovery: "Når videostraumen feilar og spelaren lastar han inn på nytt eller byter til eit anna format eller ein annan motor, vert avspelinga sett på pause, og feilen vert ståande øvst i spelaren til du lukkar han. Når dette er slått av, held avspelinga fram, og feilen vert vist kort som eit varsel."
+    Pause When Muted: "Set videoen på pause når du dempar han eller skrur volumet ned til 0, og held fram når du skrur volumet opp att. På Android og iOS gjeld dette òg medievolumet til eininga."
     Continue Playback When Screen Is Locked: 'Held fram med lydavspeling i bakgrunnen og viser Android-mediekontrollar. Slå av dette for å setje på pause når appen ikkje lenger er synleg.'
     Switch to Audio in Background: 'Spelar av lydformat medan appen køyrer i bakgrunnen eller skjermen er av, noko som sparar data og batteri. Bilete-i-bilete held på videoen. Videoen kjem tilbake når du opnar appen att. Krev at avspelinga held fram når skjermen er låst.'
     Ignore Headphone Controls: 'Ignorerer avspelings-, pause- og hoppekommandoar frå Bluetooth-einingar, kabla hovudtelefonar og medietastar på tastatur, slik at utilsikta trykk på øyreplugger ikkje avbryt avspelinga. Kontrollane i appen og i medievarselet fungerer framleis.'
@@ -3015,6 +3025,7 @@ Tooltips:
     Hide Subscriptions Live: Denne innstillinga vert overstyrt av innstillinga "{appWideSetting}" for heile appen i underdelen "{subsection}" under "{settingsSection}"
     Hide Videos, Playlists and Channels Containing Text: Skriv inn eit ord, ein del av eit ord eller ei setning, utan skilnad på store og små bokstavar, for å gøyme alle videoar, spelelister og kanalar med ein originaltittel som inneheld teksten. Dette gjeld i heile OpenTubeX, bortsett frå Historikk, Dine spelelister og videoar i spelelister.
     Hide Videos on Watch: Gøymer videoar du har sett, frå fanene Videoar, Shorts og Direkte på abonnements- og kanalsidene. Dette påverkar ikkje Heim-fana på kanalsider
+    Show Watch Dates: Viser under sette videoar i videolister når du sist såg dei.
   Subscription Settings:
     Refresh These Feeds Together: "Når du oppdaterer ein av dei avkryssa straumane, blir dei andre avkryssa straumane oppdaterte rett etterpå. Automatiske oppdateringar følgjer framleis intervallet til kvar straum."
     Fetch Feed on Startup: Når dette er slått på, hentar OpenTubeX automatisk abonnementsstraumen ved oppstart og når eit nytt vindauge vert opna.
@@ -3057,6 +3068,7 @@ Tooltips:
     Disable Hardware Acceleration: Slår av GPU-maskinvareakselerasjon. Kan løyse grafikkproblem, men vil truleg redusere ytinga.
   Twitch Account Settings:
     Sync Follows: Kanalar du følgjer på Twitch, blir følgde her òg, og kanalar du sluttar å følgje der, sluttar du å følgje her òg. Følgjer du eller sluttar å følgje ein Twitch-kanal her, skjer det same på Twitch. Den første synkroniseringa legg berre til kanalar.
+    Earn Channel Points: "Medan du ser ei direktesending, fortel OpenTubeX Twitch kvart minutt at du ser på, slik nettstaden til Twitch gjer, så du tener kanalpoeng og held på sjåarrekkjene dine. Bonuspoeng vert henta for deg. Inkognitofaner rapporterer ikkje kva du ser på."
 Autoplay Interruption Timer: Automatisk avspeling vart avbroten etter {autoplayInterruptionIntervalHours} timar utan aktivitet
 The playlist is at the beginning. Enable loop to continue playing: Spelelista er på byrjinga. Slå på gjentaking for å spele vidare
 Age Restricted:
@@ -3531,6 +3543,7 @@ Yattee Server:
     HTTPS required: Android kan berre spele av videoar frå Yattee-tenarar som brukar HTTPS.
     Streams unavailable: Kunne ikkje laste inn straumane til denne videoen frå Yattee-tenaren. Bruk «Test tilkopling» under Innstillingar → Avansert for å kontrollere tenaren.
     Unreachable: Klarte ikkje å nå Yattee-tenaren ({instance}). Sjekk URL-en og om tenaren køyrer under Innstillingar → Avansert.
+    Invalid response: Yattee-tenaren ({instance}) sende ei nettside eller eit anna uleseleg svar i staden for dei førespurde dataa. Sjekk URL-en under Innstillingar → Avansert, og om ein mellomtenar framfor tenaren blokkerer førespurnaden.
 Yattee Fallback Warning: Denne førespurnaden går utanom den konfigurerte Yattee-tenaren din og koplar direkte til YouTube, noko som avslører IP-adressa di.
 Update With Package Manager: 'Oppdater med {packageManager}:'
 Update Command Copied: 'Oppdateringskommandoen er kopiert'
@@ -3648,6 +3661,7 @@ Invidious:
     Unreachable: Klarte ikkje å nå Invidious-instansen ({instance}). Han kan vera nede eller blokkera tilkoplinga di. Prøv ein annan instans under Innstillingar → Avansert.
     Unreachable Web: Klarte ikkje å nå Invidious-instansen ({instance}). Han kan vera nede, blokkera tilkoplinga di (til dømes ein VPN) eller mangla CORS-hovud. Prøv ein annan instans under Innstillingar → Avansert.
     Server error: Invidious-instansen ({instance}) returnerte ein feil (HTTP {status}).
+    Invalid response: Invidious-instansen ({instance}) sende ei nettside eller eit anna uleseleg svar i staden for dei førespurde dataa. Han kan avgrensa førespurnader eller sjekka etter robotar. Prøv igjen seinare, eller vel ein annan instans under Innstillingar → Avansert.
 Thumbnail Saved: Miniatyrbiletet er lagra
 Thumbnail Save Failed: Kunne ikkje lagre miniatyrbiletet. {error}
 Thumbnail File Not Found: Fann ikkje det lagra miniatyrbiletet.
@@ -3683,6 +3697,35 @@ Twitch Account:
   Follow Failed: "Klarte ikkje å følgje {name} på Twitch: {error}"
   Unfollow Failed: "Klarte ikkje å slutte å følgje {name} på Twitch: {error}"
   Follows Synced: "Følgde kanalar synkroniserte frå Twitch: {added} lagde til, {removed} fjerna"
+  Channel Points: "Kanalpoeng"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Framhev meldinga mi"
+  Send a Message in Sub-Only Mode: "Send ei melding i berre-abonnentar-modus"
+  Unlock a Random Sub Emote: "Lås opp ein tilfeldig abonnent-emote"
+  Choose an Emote to Unlock: "Vel ein emote å låse opp"
+  Modify a Single Emote: "Endre éin emote"
+  Emote Modifiers:
+    Black and White: "Svart-kvitt"
+    Horizontal Flip: "Spegelvend vassrett"
+    Sunglasses: "Solbriller"
+    Squished: "Samanklemd"
+    Thinking: "Tenkjande"
+  Reward Paused: "Sett på pause"
+  Reward Sold Out: "Utselt for denne sendinga"
+  Reward Cooldown: "Nedkjøling"
+  Reward Subscribers Only: "Berre for abonnentar"
+  Reward No Emotes: "Du har alt alle emotane"
+  Reward Loading: "Lastar…"
+  Reward Emotes Failed: "Kunne ikkje lasta inn emotane dine"
+  Reward Message: "Meldinga di"
+  Redeem for: "Løys inn for {points}"
+  No Rewards: "Denne kanalen tilbyr ingen påskjøningar for kanalpoeng no."
+  Rewards Failed: "Klarte ikkje å lasta inn påskjøningane: {error}"
+  Not Enough Points: "Du har ikkje nok poeng til denne påskjøninga."
+  Reward Changed: "Kanalen har endra denne påskjøninga. Sjå over ho og prøv igjen."
+  Redeem Failed: "Klarte ikkje å løysa inn påskjøninga: {error}"
+  Reward Redeemed: "Løyste inn {reward}"
+  Emote Unlocked: "Låste opp emoten {emote}"
 Emote Picker:
   Emotes: Emotes
   Search Emotes: Søk etter emotes

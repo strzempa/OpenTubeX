@@ -287,7 +287,7 @@
           <FtIconButton
             v-if="inToolbar('externalPlayer')"
             :title="toolbarActions.externalPlayer.label"
-            :icon="['fas', 'up-right-from-square']"
+            :icon="toolbarActions.externalPlayer.icon"
             theme="base-no-default"
             @click="handleExternalPlayer"
           />
@@ -698,7 +698,7 @@ const toolbarActions = computed(() => ({
   externalPlayer: {
     visible: !props.offline && USING_ELECTRON && externalPlayer.value !== '',
     label: t('Video.External Player.OpenInTemplate', { externalPlayer: externalPlayer.value }),
-    icon: ['fas', 'up-right-from-square'],
+    icon: ['fas', 'external-player'],
     run: handleExternalPlayer
   },
   formats: {
@@ -1099,7 +1099,8 @@ function handleChannelLinkClick(event) {
     doCreateNewWindow: event.shiftKey,
     doCreateNewTab: !event.shiftKey,
     makeActive: !isMiddleClick,
-    lazyLoad: isUnloadedBackgroundTabClick(event)
+    lazyLoad: isUnloadedBackgroundTabClick(event),
+    morphFrom: event.currentTarget
   })
 }
 </script>

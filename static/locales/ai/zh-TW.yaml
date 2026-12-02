@@ -427,7 +427,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "追蹤我發布的留言的回覆"
     YouTube Account Settings: "YouTube 帳戶"
-    Unofficial App Warning: "OpenTubeX 不是 YouTube 官方應用程式。登入後，您在這裡的操作會與您的 Google 帳戶連結，Google 可能會限制或停用使用非官方應用程式的帳戶。請只使用您能承受失去的帳戶登入。"
+    Unofficial App Warning: "OpenTubeX 不是 YouTube 官方應用程式。登入後，您在這裡的操作會與您的 Google 帳戶連結，Google 可能會限制或停用使用非官方應用程式的帳戶。目前尚無已知案例顯示有帳戶僅因使用第三方 YouTube 應用程式而遭停用。如果失去這個帳戶會對您造成嚴重問題，請考慮使用另一個帳戶登入。"
     Sign In Explanation: "OpenTubeX 會像電視應用程式一樣登入：您在 Google 網站上核准登入，OpenTubeX 永遠不會看到您的密碼。登入資訊只會保留在這部裝置上，不會同步或備份。"
     Sign In: "登入"
     Sign In Anyway: "仍要登入"
@@ -598,7 +598,9 @@ Settings:
       Close to Tray: "關閉時縮小至系統匣"
       Minimize to Tray: "最小化至系統匣"
     Tray required for background refresh: "啟用背景重新整理訂閱時，必須顯示系統匣圖示。"
-    Show Video Menu Button: 顯示影片選單按鈕
+    Show Video Menu Button: "在影片和播放清單上顯示選單按鈕"
+    Show Queue Menu Buttons: "在佇列中顯示選單按鈕"
+    Show Watch Playlist Menu Buttons: "在播放清單面板中顯示選單按鈕"
     Swipe to refresh: 下拉重新整理
     Blur Thumbnails: 模糊縮圖
     Navigation:
@@ -965,6 +967,7 @@ Settings:
     Mono Audio: '單聲道音訊'
     Normalize Loudness: '響度正規化'
     Pause on Stream Recovery: "串流復原時暫停"
+    Pause When Muted: "靜音時暫停"
     Buffering:
       Buffering: 緩衝
       Description: 選擇播放器要預先載入並保留多少影片內容。
@@ -1249,6 +1252,7 @@ Settings:
       System: 系統（PATH 或自訂路徑）
       Managed: 由 OpenTubeX 管理
     Detected Version Template: '偵測到的 yt-dlp 版本：{version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} 已過時。請更新至 {minimum} 或更新版本，否則 YouTube 影片可能無法播放。'
     Managed Not Downloaded: 尚未下載 yt-dlp。請按下方按鈕下載。
     System yt-dlp Missing Warning: 系統中找不到 yt-dlp。請安裝 yt-dlp、在下方設定自訂路徑，或將來源切換為「由 OpenTubeX 管理」。
     Download yt-dlp: 下載 yt-dlp
@@ -1543,6 +1547,7 @@ Settings:
       Paid Promotion Badge: 付費宣傳標章
       A-B Repeat: A-B 循環
       Full Screen Video Title: 全視窗與全螢幕模式的影片標題
+    Show Watch Dates: 顯示觀看日期
   Data Settings:
     Backup separate profile data: "此備份還包含 {count} 個獨立設定檔的資料，這些資料會還原到對應的設定檔中。"
     Subscription cache file: "此檔案只快取了你訂閱中的影片，不包含頻道本身。請改為選擇 profiles.db 或訂閱匯出檔案。"
@@ -1608,6 +1613,7 @@ Settings:
     Individual data: "個別資料"
     Import: "匯入"
     Export: "匯出"
+    Import backup formats: 支援的格式：OpenTubeX (.zip)、NewPipe 備份 (.zip)
   Sync Settings:
     Signed Out After Restore: '由於此應用程式資料是從備份或其他裝置還原的，同步已登出。請重新登入以同步此裝置。'
     Revoke Session Tabs Warning: "此裝置已同步的分頁集合也將被刪除。"
@@ -1859,6 +1865,7 @@ Settings:
     Revoke Failed: 已登出 Twitch，但 Twitch 未確認登入已結束。您可以在 Twitch 設定的「連結」中解除連結。
     Signed out by Twitch: Twitch 已結束登入。請在設定中重新登入，以繼續使用您的帳戶。
     Sync Follows: 與 Twitch 同步追隨的頻道
+    Earn Channel Points: "賺取頻道點數和觀看連續紀錄"
     Synced: 已與 Twitch 同步
     Sync Failed: 無法與 Twitch 同步：{error}
 Tutorial:
@@ -1975,6 +1982,8 @@ Channel:
   Show refresh errors: "顯示重新整理錯誤"
   Track removed videos: 追蹤已移除的影片
 Video:
+  RegionRestricted: '這部影片在你所在的國家/地區無法觀看。'
+  RegionRestrictedAvailableIn: '這部影片在你所在的國家/地區無法觀看。僅限以下國家/地區觀看：{countries}。'
   Live videos cannot be marked as watched: '直播和即將推出的影片要等結束後才能標示為已觀看'
   Play in Background: "背景播放"
   Info panel source: '來源：{source}'
@@ -2357,6 +2366,7 @@ Video:
   Save Thumbnail: 儲存縮圖
   IP block account hint: OpenTubeX 也可以使用您的 YouTube 帳戶播放這些影片。請在 設定 > 帳戶與同步 中登入。
   Retry With YouTube Account: 使用 YouTube 帳戶重試
+  Watched On: 觀看於 {date}
 Playlist:
   Playlist Already Preloaded: "播放清單中的所有影片均已預載"
   Playlist Preload Progress: "正在預載影片：{completed}/{requested}"
@@ -2391,7 +2401,6 @@ Change Format:
     Legacy: 影片與音訊合併在單一檔案中，僅支援較低解析度
     Audio: 僅播放音訊，適合節省頻寬或在背景收聽
   yt-dlp Fallback Template: 'yt-dlp 無法提供串流，改用內建引擎：{error}'
-  yt-dlp Default Clients Fallback: 偏好的 yt-dlp 用戶端無法提供可播放的串流，改用 yt-dlp 的預設用戶端
   Built-in Fallback Template: '內建引擎無法播放串流，改用 yt-dlp：{error}'
 Share:
   Shared YouTube Link: "分享的 YouTube 連結"
@@ -2642,6 +2651,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "僅在影片暫停至少這麼久時才倒轉。設為 0 則每次暫停後都會倒轉。"
     Normalize Loudness: '降低比多數影片更大聲的影片音量，避免切換影片時音量忽大忽小。較安靜的影片會維持原本的音量。僅適用於透過本機 API 載入的影片。'
     Pause on Stream Recovery: "當影片串流失敗且播放器重新載入或切換至其他格式或引擎時，暫停播放，並在播放器頂端保留錯誤訊息，直到你將其關閉。停用後，播放會繼續，錯誤會以通知短暫顯示。"
+    Pause When Muted: "將影片靜音或把音量調到 0 時暫停影片，再次調高音量時繼續播放。在 Android 和 iOS 上，這也適用於裝置的媒體音量。"
     Continue Playback When Screen Is Locked: '在背景繼續播放音訊並提供 Android 媒體控制項。關閉此選項後，應用程式不再顯示時將暫停播放。'
     Switch to Audio in Background: '在應用程式於背景執行或螢幕關閉時播放音訊格式，以節省數據用量與電量。子母畫面會保留影片。重新開啟應用程式後會恢復影片。需要開啟「螢幕鎖定時繼續播放」。'
     Ignore Headphone Controls: '忽略來自藍牙裝置、有線耳機和鍵盤媒體鍵的播放、暫停和跳過指令，避免誤觸耳機中斷播放。應用程式內和媒體通知中的控制項仍可正常使用。'
@@ -2702,6 +2712,7 @@ Tooltips:
     Bedtime Reminder: "在開始時間與結束時間之間暫停影片，並提醒你停止觀看。"
     Shorten View Counts: 將 YouTube 已四捨五入的觀看次數、留言數與留言按讚數以縮寫顯示，例如以 14K 取代 14,000。精確數字一律完整顯示。
     Blocked Items: 「隱藏」會移除符合下方清單的影片、播放清單和頻道。「模糊」會模糊顯示它們，直到你點開查看。「顯示」會忽略這些清單。
+    Show Watch Dates: 在影片清單中已觀看的影片下方顯示你上次觀看它們的時間。
   Subscription Settings:
     Refresh These Feeds Together: "重新整理任一已勾選的動態消息時，其他已勾選的動態消息會緊接著重新整理。自動重新整理仍依各動態消息自己的間隔進行。"
     Fetch Feed on Startup: 啟用後，OpenTubeX 會在啟動及開啟新視窗時自動擷取您的訂閱動態消息。
@@ -2740,6 +2751,7 @@ Tooltips:
     Always Show DeArrow Badge: 在標題或縮圖已被 DeArrow 取代的影片上一律顯示 DeArrow 按鈕，而非僅在滑鼠游標停留時顯示。
   Twitch Account Settings:
     Sync Follows: 您在 Twitch 上追隨的頻道也會在這裡追隨，在 Twitch 上取消追隨的頻道也會在這裡取消追隨。在這裡追隨或取消追隨 Twitch 頻道，也會在 Twitch 上進行相同操作。首次同步只會新增頻道。
+    Earn Channel Points: "觀看直播時，OpenTubeX 會像 Twitch 網站一樣每分鐘告知 Twitch 你正在觀看，讓你賺取頻道點數並維持觀看連續紀錄。獎勵點數會自動為你領取。無痕分頁不會回報你觀看的內容。"
 The playlist is at the beginning. Enable loop to continue playing: 播放清單已在開頭。啟用循環播放即可繼續播放
 External link opening has been disabled in Settings → Privacy: 已在「設定」→「隱私權」中停用開啟外部連結
 KeyboardShortcutPrompt:
@@ -3139,6 +3151,7 @@ Yattee Server:
     HTTPS required: Android 只能播放來自使用 HTTPS 的 Yattee 伺服器的影片。
     Streams unavailable: 無法從 Yattee 伺服器載入此影片的串流。請使用「設定」→「進階」中的「測試連線」檢查伺服器。
     Unreachable: 無法連線至 Yattee 伺服器（{instance}）。請在「設定 → 進階」中檢查 URL 以及伺服器是否正在執行。
+    Invalid response: Yattee 伺服器（{instance}）傳回了網頁或其他無法讀取的回應，而非所要求的資料。請在「設定 → 進階」中檢查 URL，並確認伺服器前方的代理伺服器是否封鎖了該請求。
 Yattee Fallback Warning: 此請求繞過了您設定的 Yattee 伺服器，直接連線至 YouTube，因而暴露您的 IP 位址。
 Update With Package Manager: '使用 {packageManager} 更新：'
 Update Command Copied: '已複製更新指令'
@@ -3256,6 +3269,7 @@ Invidious:
     Unreachable: 無法連線至 Invidious 執行個體（{instance}）。該執行個體可能已離線或封鎖了你的連線。請在「設定 → 進階」中嘗試其他執行個體。
     Unreachable Web: 無法連線至 Invidious 執行個體（{instance}）。該執行個體可能已離線、封鎖了你的連線（例如 VPN）或缺少 CORS 標頭。請在「設定 → 進階」中嘗試其他執行個體。
     Server error: Invidious 執行個體（{instance}）傳回了錯誤（HTTP {status}）。
+    Invalid response: Invidious 執行個體（{instance}）傳回了網頁或其他無法讀取的回應，而非所要求的資料。該執行個體可能正在限制請求或進行機器人驗證。請稍後再試，或在「設定 → 進階」中選擇其他執行個體。
 Thumbnail Saved: 已儲存縮圖
 Thumbnail Save Failed: 無法儲存縮圖。{error}
 Thumbnail File Not Found: 找不到已儲存的縮圖。
@@ -3291,6 +3305,35 @@ Twitch Account:
   Follow Failed: 無法在 Twitch 上追隨 {name}：{error}
   Unfollow Failed: 無法在 Twitch 上取消追隨 {name}：{error}
   Follows Synced: 已從 Twitch 同步追隨的頻道：新增 {added} 個，移除 {removed} 個
+  Channel Points: "頻道點數"
+  Points Balance: "{name}：{points}"
+  Highlight My Message: "醒目顯示我的訊息"
+  Send a Message in Sub-Only Mode: "在限訂閱者模式下傳送訊息"
+  Unlock a Random Sub Emote: "解鎖隨機訂閱者表情符號"
+  Choose an Emote to Unlock: "選擇要解鎖的表情符號"
+  Modify a Single Emote: "修改單一表情符號"
+  Emote Modifiers:
+    Black and White: "黑白"
+    Horizontal Flip: "水平翻轉"
+    Sunglasses: "太陽眼鏡"
+    Squished: "壓扁"
+    Thinking: "思考中"
+  Reward Paused: "已暫停"
+  Reward Sold Out: "本次直播已兌換完畢"
+  Reward Cooldown: "冷卻中"
+  Reward Subscribers Only: "限訂閱者"
+  Reward No Emotes: "你已擁有所有表情符號"
+  Reward Loading: "載入中…"
+  Reward Emotes Failed: "無法載入你的表情符號"
+  Reward Message: "你的訊息"
+  Redeem for: "以 {points} 兌換"
+  No Rewards: "此頻道目前沒有可用頻道點數兌換的獎勵。"
+  Rewards Failed: "無法載入獎勵：{error}"
+  Not Enough Points: "你的點數不足以兌換此獎勵。"
+  Reward Changed: "頻道已變更此獎勵。請查看後再試一次。"
+  Redeem Failed: "無法兌換獎勵：{error}"
+  Reward Redeemed: "已兌換 {reward}"
+  Emote Unlocked: "已解鎖表情符號 {emote}"
 Emote Picker:
   Emotes: 表情符號
   Search Emotes: 搜尋表情符號

@@ -381,8 +381,8 @@ $grid-mode-grab-bar-padding: 1em;
       grid-area: optionsExternalButton;
 
       :deep(.iconDropdown) {
-        inline-size: min(320px, calc(100vw - 16px));
-        max-block-size: calc(100vh - 16px);
+        inline-size: min(320px, calc(100vi - 16px));
+        max-block-size: calc(100vb - 16px);
         overflow: hidden auto;
       }
 
@@ -498,6 +498,11 @@ $grid-mode-grab-bar-padding: 1em;
       overflow-y: hidden;
 
       @include low-contrast-when-watched(var(--secondary-text-color));
+
+      // Phones have no room for description snippets beside the thumbnail
+      @media only screen and (width <= 680px) {
+        display: none;
+      }
     }
 
     .restArea {
@@ -518,6 +523,26 @@ $grid-mode-grab-bar-padding: 1em;
       }
     }
 
+    // In narrow queue and Watch page playlist rows, such as on phones or beside
+    // a menu button, the thumbnail scales down instead of being cropped to a strip.
+    @include is-watch-playlist-item {
+      grid-template-columns: auto fit-content(45%) minmax(0, 1fr);
+
+      .videoThumbnail {
+        justify-self: start;
+      }
+
+      .videoThumbnail .thumbnailImage {
+        inline-size: 133px;
+        max-inline-size: 100%;
+        block-size: auto;
+      }
+
+      .info {
+        min-inline-size: 0;
+      }
+    }
+
     &.result {
       .info {
         grid-template-columns: minmax(0, 1fr) auto;
@@ -529,20 +554,20 @@ $grid-mode-grab-bar-padding: 1em;
       .thumbnailLink,
       .thumbnailImage {
         inline-size: var(--thumbnail-list-size, 336px);
-        max-inline-size: var(--thumbnail-list-max-size, 25vw);
+        max-inline-size: var(--thumbnail-list-max-size, 25vi);
 
         @media only screen and (width <= 680px) {
-          max-inline-size: var(--thumbnail-list-mobile-max-size, 30vw);
+          max-inline-size: var(--thumbnail-list-mobile-max-size, 30vi);
         }
       }
 
       .channelImage {
-        max-inline-size: 25vw;
-        max-block-size: 25vw;
+        max-inline-size: 25vi;
+        max-block-size: 25vi;
 
         @media only screen and (width <= 680px) {
-          max-inline-size: 30vw;
-          max-block-size: 30vw;
+          max-inline-size: 30vi;
+          max-block-size: 30vi;
         }
       }
     }

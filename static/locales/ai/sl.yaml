@@ -541,7 +541,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Spremljaj odgovore na komentarje, ki jih objavim"
     YouTube Account Settings: "Račun YouTube"
-    Unofficial App Warning: "OpenTubeX ni uradna aplikacija storitve YouTube. Ob prijavi se to, kar počnete tukaj, poveže z vašim Google računom, Google pa lahko omeji ali prepove račune, ki uporabljajo neuradne aplikacije. Prijavite se samo z računom, ki si ga lahko privoščite izgubiti."
+    Unofficial App Warning: "OpenTubeX ni uradna aplikacija storitve YouTube. Ob prijavi se to, kar počnete tukaj, poveže z vašim Google računom, Google pa lahko omeji ali prepove račune, ki uporabljajo neuradne aplikacije. Zaenkrat ni znanih primerov, da bi bil račun prepovedan samo zaradi uporabe aplikacije YouTube drugega ponudnika. Če bi bila izguba tega računa za vas resna težava, razmislite o prijavi z ločenim računom."
     Sign In Explanation: "OpenTubeX se prijavi kot aplikacija za televizor: prijavo odobrite na spletnem mestu Google, OpenTubeX pa nikoli ne vidi vašega gesla. Prijava ostane v tej napravi in se ne sinhronizira ali varnostno kopira."
     Sign In: "Prijava"
     Sign In Anyway: "Vseeno se prijavi"
@@ -710,7 +710,9 @@ Settings:
       Close to Tray: "Zapri v sistemsko vrstico"
       Minimize to Tray: "Pomanjšaj v sistemsko vrstico"
     Tray required for background refresh: "Ikona v sistemski vrstici je potrebna, dokler je omogočeno osveževanje naročnin v ozadju."
-    Show Video Menu Button: Prikaži gumb menija videoposnetka
+    Show Video Menu Button: "Prikaži gumbe menija pri videoposnetkih in seznamih predvajanja"
+    Show Queue Menu Buttons: "Prikaži gumbe menija v čakalni vrsti"
+    Show Watch Playlist Menu Buttons: "Prikaži gumbe menija na plošči seznama predvajanja"
     Swipe to refresh: Povlecite za osvežitev
     Blur Thumbnails: Zamegli sličice
     Navigation:
@@ -1147,6 +1149,7 @@ Settings:
     Default Media Format:
       Default Media Format: 'Prevzeta oblika predstavnosti'
     Pause on Stream Recovery: "Začasno ustavi ob obnovitvi pretoka"
+    Pause When Muted: "Začasno ustavi ob utišanju"
     Buffering:
       Buffering: Medpomnjenje
       Description: Izberite, koliko videoposnetka predvajalnik naloži vnaprej in ohrani naloženega.
@@ -1454,6 +1457,7 @@ Settings:
       System: Sistemski (PATH ali pot po meri)
       Managed: Upravlja OpenTubeX
     Detected Version Template: 'Zaznana različica yt-dlp: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} je zastarel. Posodobite ga na {minimum} ali novejšo različico, sicer se videoposnetki YouTube morda ne bodo predvajali.'
     Managed Not Downloaded: yt-dlp še ni prenesen. Za prenos kliknite spodnji gumb.
     System yt-dlp Missing Warning: Orodja yt-dlp ni bilo mogoče najti v sistemu. Namestite ga, spodaj nastavite pot po meri ali kot vir izberite »Upravlja OpenTubeX«.
     Download yt-dlp: Prenesi yt-dlp
@@ -1794,6 +1798,7 @@ Settings:
       Paid Promotion Badge: Oznaka plačane promocije
       A-B Repeat: Ponavljanje A-B
       Full Screen Video Title: Naslov videoposnetka v celotnem oknu in celozaslonskem načinu
+    Show Watch Dates: Prikaži datume ogleda
   Data Settings:
     Backup separate profile data: "Ta varnostna kopija vsebuje tudi podatke {count} ločenega profila, ki se obnovijo v ta profil. | Ta varnostna kopija vsebuje tudi podatke {count} ločenih profilov, ki se obnovijo v ta profila. | Ta varnostna kopija vsebuje tudi podatke {count} ločenih profilov, ki se obnovijo v te profile. | Ta varnostna kopija vsebuje tudi podatke {count} ločenih profilov, ki se obnovijo v te profile."
     Subscription cache file: "Ta datoteka hrani v predpomnilniku samo videoposnetke iz vaših naročnin, ne kanalov. Namesto nje izberite profiles.db ali izvoz naročnin."
@@ -1882,6 +1887,7 @@ Settings:
     Individual data: "Posamezni podatki"
     Import: "Uvozi"
     Export: "Izvozi"
+    Import backup formats: "Podprte oblike: OpenTubeX (.zip), varnostna kopija NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Sinhronizacija je bila odjavljena, ker so bili ti podatki aplikacije obnovljeni iz varnostne kopije ali z druge naprave. Znova se prijavite, da sinhronizirate to napravo.'
     Revoke Session Tabs Warning: "Izbrisani bodo tudi sinhronizirani nabori zavihkov te naprave."
@@ -2176,6 +2182,7 @@ Settings:
     Revoke Failed: Odjava iz storitve Twitch je uspela, vendar Twitch ni potrdil, da je prijava končana. Prekinete jo lahko pod Povezave v nastavitvah storitve Twitch.
     Signed out by Twitch: Twitch je končal prijavo. Za nadaljnjo uporabo računa se znova prijavite v nastavitvah.
     Sync Follows: Sinhroniziraj spremljane kanale s storitvijo Twitch
+    Earn Channel Points: "Zbiraj točke kanala in nize ogledov"
     Synced: Sinhronizirano s storitvijo Twitch
     Sync Failed: "Sinhronizacija s storitvijo Twitch ni uspela: {error}"
 Tutorial:
@@ -2343,6 +2350,8 @@ Channel:
   Show refresh errors: "Prikaži napake osveževanja"
   Track removed videos: Sledi odstranjenim videoposnetkom
 Video:
+  RegionRestricted: 'Ta videoposnetek ni na voljo v vaši državi.'
+  RegionRestrictedAvailableIn: 'Ta videoposnetek ni na voljo v vaši državi. Na voljo je samo v naslednjih državah: {countries}.'
   Live videos cannot be marked as watched: 'Prenose v živo in prihajajoče videoposnetke lahko označite kot ogledane šele, ko se končajo'
   Play in Background: "Predvajaj v ozadju"
   Info panel source: 'Vir: {source}'
@@ -2812,6 +2821,7 @@ Video:
   Save Thumbnail: Shrani sličico
   IP block account hint: OpenTubeX lahko te videoposnetke predvaja tudi z vašim računom YouTube. Prijavite se v razdelku Nastavitve > Računi in sinhronizacija.
   Retry With YouTube Account: Poskusi znova z računom YouTube
+  Watched On: Ogledano {date}
 Playlist:
   Playlist Already Preloaded: "Vsi videoposnetki na seznamu so že prednaloženi"
   Playlist Preload Progress: "Prednalaganje videoposnetkov: {completed} od {requested}"
@@ -2859,7 +2869,6 @@ Change Format:
     Legacy: Ena datoteka z združenima videoposnetkom in zvokom, omejena na nižje ločljivosti
     Audio: Samo zvok, uporabno za varčevanje s pasovno širino ali poslušanje v ozadju
   yt-dlp Fallback Template: 'yt-dlp ni mogel zagotoviti pretokov, zato bo uporabljen vgrajeni pogon: {error}'
-  yt-dlp Default Clients Fallback: Prednostni odjemalci yt-dlp niso mogli zagotoviti predvajljivih pretokov, zato se poskuša s privzetimi odjemalci yt-dlp
   Built-in Fallback Template: 'Vgrajeni pogon ni mogel predvajati pretoka, zato se poskuša z yt-dlp: {error}'
 Share:
   Shared YouTube Link: "Deljena povezava YouTube"
@@ -3134,6 +3143,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Previje nazaj samo, če je bil videoposnetek zaustavljen vsaj tako dolgo. Nastavite na 0, da previje po vsakem premoru."
     Normalize Loudness: 'Utiša videoposnetke, ki so glasnejši od večine, da glasnost med videoposnetki ne skače. Tihi videoposnetki ohranijo svojo glasnost. Deluje samo za videoposnetke, naložene prek lokalnega APV.'
     Pause on Stream Recovery: "Ko video pretok ne uspe in predvajalnik ga znova naloži ali preklopi na drug format ali pogon, se predvajanje začasno ustavi, napaka pa ostane na vrhu predvajalnika, dokler je ne opustite. Ko je izklopljeno, se predvajanje nadaljuje, napaka pa se na kratko prikaže kot obvestilo."
+    Pause When Muted: "Začasno ustavi videoposnetek, ko ga utišate ali znižate glasnost na 0, in ga nadaljuje, ko glasnost znova povišate. V Androidu in iOS-u to velja tudi za glasnost predstavnosti naprave."
     Continue Playback When Screen Is Locked: 'Nadaljuje predvajanje zvoka v ozadju in omogoča predstavnostne kontrolnike Android. Izklopite, da se predvajanje začasno ustavi, ko aplikacija ni več vidna.'
     Switch to Audio in Background: 'Predvaja zvočne formate, ko aplikacija teče v ozadju ali je zaslon izklopljen, kar varčuje s podatki in baterijo. Slika v sliki ohrani videoposnetek. Videoposnetek se vrne, ko znova odprete aplikacijo. Zahteva nadaljevanje predvajanja pri zaklenjenem zaslonu.'
     Ignore Headphone Controls: 'Prezre ukaze za predvajanje, premor in preskok iz naprav Bluetooth, žičnih slušalk in predstavnostnih tipk na tipkovnicah, da nenamerni dotiki slušalk ne prekinejo predvajanja. Kontrolniki v aplikaciji in v obvestilu o predstavnosti še naprej delujejo.'
@@ -3208,6 +3218,7 @@ Tooltips:
     Hide Subscriptions Live: To nastavitev preglasi nastavitev »{appWideSetting}« za celotno aplikacijo v podrazdelku »{subsection}« razdelka »{settingsSection}«
     Hide Videos, Playlists and Channels Containing Text: Vnesite besedo, del besede ali besedno zvezo ne glede na velikost črk, da po vsej aplikaciji OpenTubeX skrijete videoposnetke, sezname predvajanja in kanale, katerih izvirni naslovi jo vsebujejo. Izvzeti so le Zgodovina, Vaši seznami predvajanja in videoposnetki znotraj seznamov predvajanja.
     Hide Videos on Watch: Skrije ogledane videoposnetke z zavihkov Videoposnetki, Shorts in V živo na straneh naročnin in kanalov. To ne vpliva na zavihek Domov na straneh kanalov
+    Show Watch Dates: Pod ogledanimi videoposnetki na seznamih videoposnetkov prikaže, kdaj ste si jih nazadnje ogledali.
   Subscription Settings:
     Refresh These Feeds Together: "Ko osvežite enega od označenih virov, se drugi označeni viri osvežijo takoj za njim. Samodejne osvežitve še vedno sledijo intervalu posameznega vira."
     Fetch Feed on Startup: Ko je možnost omogočena, OpenTubeX samodejno pridobi vir naročnin ob zagonu in odprtju novega okna.
@@ -3251,6 +3262,7 @@ Tooltips:
     Always Show DeArrow Badge: Ohrani gumb DeArrow viden pri videoposnetkih, katerih naslov ali sličico je zamenjal DeArrow, namesto samo ob premiku miške nanje.
   Twitch Account Settings:
     Sync Follows: Kanale, ki jih spremljate v storitvi Twitch, spremljate tudi tukaj, kanale, ki jih tam prenehate spremljati, pa prenehate spremljati tudi tukaj. Če tukaj začnete ali prenehate spremljati kanal Twitch, se enako zgodi v storitvi Twitch. Prva sinhronizacija kanale samo doda.
+    Earn Channel Points: "Medtem ko gledate prenos v živo, OpenTubeX vsako minuto sporoči Twitchu, da gledate, tako kot to počne Twitchovo spletno mesto, da zbirate točke kanala in ohranite nize ogledov. Bonusne točke se prevzamejo za vas. Zavihki brez beleženja ne sporočajo, kaj gledate."
 Unknown YouTube url type, cannot be opened in app: Tega URL-ja za YouTube ni mogoče odpreti v aplikaciji, ker njegova vrsta ni znana
 Autoplay Interruption Timer: Samodejno predvajanje je bilo preklicano zaradi {autoplayInterruptionIntervalHours} ur nedejavnosti
 Default Invidious instance has been set to {instance}: Privzeti primerek Invidious je nastavljen na {instance}
@@ -3721,6 +3733,7 @@ Yattee Server:
     HTTPS required: Android lahko predvaja videoposnetke samo s strežnikov Yattee, ki uporabljajo HTTPS.
     Streams unavailable: Pretokov tega videoposnetka ni bilo mogoče naložiti s strežnika Yattee. Strežnik preverite z »Preizkusi povezavo« v razdelku Nastavitve → Napredno.
     Unreachable: Ni bilo mogoče doseči strežnika Yattee ({instance}). Preverite URL in ali strežnik deluje v Nastavitve → Napredno.
+    Invalid response: Strežnik Yattee ({instance}) je namesto zahtevanih podatkov poslal spletno stran ali drug neberljiv odgovor. Preverite URL v Nastavitve → Napredno in ali posredniški strežnik pred strežnikom blokira zahtevo.
 Yattee Fallback Warning: Ta zahteva zaobide nastavljeni strežnik Yattee in se poveže neposredno z YouTubom ter razkrije vaš naslov IP.
 Update With Package Manager: 'Posodobi z upravitljem {packageManager}:'
 Update Command Copied: 'Ukaz za posodobitev je kopiran'
@@ -3836,6 +3849,7 @@ Invidious:
     Unreachable: Ni bilo mogoče doseči primerka Invidious ({instance}). Morda ne deluje ali blokira vašo povezavo. Poskusite drug primerek v Nastavitve → Napredno.
     Unreachable Web: Ni bilo mogoče doseči primerka Invidious ({instance}). Morda ne deluje, blokira vašo povezavo (npr. VPN) ali mu manjkajo glave CORS. Poskusite drug primerek v Nastavitve → Napredno.
     Server error: Primerek Invidious ({instance}) je vrnil napako (HTTP {status}).
+    Invalid response: Primerek Invidious ({instance}) je namesto zahtevanih podatkov poslal spletno stran ali drug neberljiv odgovor. Morda omejuje zahteve ali preverja, ali gre za robota. Poskusite znova pozneje ali izberite drug primerek v Nastavitve → Napredno.
 Removed Videos:
   Removed Videos: Odstranjeni videoposnetki
   Description: Videoposnetki, ki so izginili iz najnovejših objav vaših naročnin, skupaj s tem, kar je OpenTubeX ugotovil ob preverjanju. Videoposnetki, ki jih obdržite, ostanejo tudi po izteku obdobja hrambe.
@@ -3867,6 +3881,35 @@ Twitch Account:
   Follow Failed: "Spremljanje kanala {name} v storitvi Twitch ni uspelo: {error}"
   Unfollow Failed: "Prenehanje spremljanja kanala {name} v storitvi Twitch ni uspelo: {error}"
   Follows Synced: "Spremljani kanali iz storitve Twitch so sinhronizirani (dodano: {added}, odstranjeno: {removed})"
+  Channel Points: "Točke kanala"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Poudari moje sporočilo"
+  Send a Message in Sub-Only Mode: "Pošlji sporočilo v načinu samo za naročnike"
+  Unlock a Random Sub Emote: "Odkleni naključni emote za naročnike"
+  Choose an Emote to Unlock: "Izberi emote za odklepanje"
+  Modify a Single Emote: "Spremeni en emote"
+  Emote Modifiers:
+    Black and White: "Črno-belo"
+    Horizontal Flip: "Vodoravno zrcaljeno"
+    Sunglasses: "Sončna očala"
+    Squished: "Stisnjeno"
+    Thinking: "Zamišljeno"
+  Reward Paused: "Začasno ustavljeno"
+  Reward Sold Out: "Razprodano za ta prenos"
+  Reward Cooldown: "V čakanju"
+  Reward Subscribers Only: "Samo za naročnike"
+  Reward No Emotes: "Že imaš vse emote"
+  Reward Loading: "Nalaganje…"
+  Reward Emotes Failed: "Tvojih emotov ni bilo mogoče naložiti"
+  Reward Message: "Vaše sporočilo"
+  Redeem for: "Unovči za {points}"
+  No Rewards: "Ta kanal trenutno ne ponuja nagrad za točke kanala."
+  Rewards Failed: "Nagrad ni bilo mogoče naložiti: {error}"
+  Not Enough Points: "Za to nagrado nimate dovolj točk."
+  Reward Changed: "Kanal je spremenil to nagrado. Preverite jo in poskusite znova."
+  Redeem Failed: "Nagrade ni bilo mogoče unovčiti: {error}"
+  Reward Redeemed: "Unovčeno: {reward}"
+  Emote Unlocked: "Emote {emote} je odklenjen"
 Emote Picker:
   Emotes: Emotikoni
   Search Emotes: Iskanje emotikonov

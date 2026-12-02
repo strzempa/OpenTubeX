@@ -351,7 +351,7 @@ test.describe('video downloads', () => {
     await video.locator('.title').click({ button: 'right' })
     // Clicking the entry opens the prompt, hovering it the templates
     await page.getByRole('menuitem', { name: 'Download Video' }).hover()
-    await page.getByRole('menuitem', { name: 'Audio - MP3', exact: true }).click()
+    await page.getByRole('menuitemradio', { name: 'Audio - MP3', exact: true }).click()
 
     await expect(page.getByText(/^Started downloading ".+"$/)).toBeVisible()
     await expect(page.locator('.downloadPromptCard')).toHaveCount(0)
@@ -377,6 +377,8 @@ test.describe('video downloads', () => {
     expect(belowMenuBox.y).toBeGreaterThanOrEqual(topButtonBox.y + topButtonBox.height - 2)
     await expect(menu.getByRole('menuitem').first()).toHaveText('Customize…')
     await expect(menu.getByRole('menuitem', { name: 'Customize…', exact: true })).toBeFocused()
+    // The menus check the template the last download started with.
+    await expect(menu.getByRole('menuitemradio', { checked: true })).toHaveAccessibleName('Audio - MP3')
     await page.keyboard.press('Escape')
 
     // In a shorter window, the menu opens above the button so Customize… moves to the bottom.
@@ -387,15 +389,23 @@ test.describe('video downloads', () => {
     expect(aboveMenuBox.y + aboveMenuBox.height).toBeLessThanOrEqual(bottomButtonBox.y + 2)
     await expect(menu.getByRole('menuitem').last()).toHaveText('Customize…')
     await expect(menu.getByRole('menuitem', { name: 'Customize…', exact: true })).toBeFocused()
-    await page.getByRole('menuitem', { name: 'Video - 720p', exact: true }).click()
+    await page.getByRole('menuitemradio', { name: 'Video - 720p', exact: true }).click()
 
     await expect.poll(() => readFile(capturedArgs, 'utf8')).toContain('jNQXAC9IVRw')
     await expect(page.locator('.downloadPromptCard')).toHaveCount(0)
     await expect.poll(() => page.evaluate(() => Object.values(window.$store.getters.getYtDlpDownloads)
       .map(download => [download.videoId, download.status, download.template]))).toContainEqual(['jNQXAC9IVRw', 'completed', 'video:720'])
+
+    // A deleted custom template can leave its name behind, for example when a download stored it as the last used one during the deletion.
+    await page.evaluate(() => window.$store.dispatch('updateYtDlpSelectedTemplate', 'template:Deleted elsewhere'))
+    await downloadButton.click()
+    await expect(menu).toBeVisible()
+    await expect(menu.getByRole('menuitemradio', { checked: true })).toHaveCount(0)
+    await menu.getByRole('menuitem', { name: 'Customize…', exact: true }).click()
+    await expect(page.locator('.downloadPromptCard .templateSection select')).toHaveValue('video:best')
   })
 
-  test('requests automatic subtitles only when needed and can retry playback extraction with yt-dlp default clients', async ({ app, page }) => {
+  test('requests automatic subtitles only when needed and keeps yt-dlp\'s default clients', async ({ app, page }) => {
     const executable = path.join(app.userDataDir, 'capture-yt-dlp-playback-args.sh')
     const capturedArgs = path.join(app.userDataDir, 'captured-yt-dlp-playback-args.txt')
     await writeFile(executable, [
@@ -408,16 +418,15 @@ test.describe('video downloads', () => {
     await choosePickerPaths(app, page, { ytDlpPath: executable })
 
     await page.bringToFront()
-    await page.evaluate(() => window.ftElectron.ytDlpGetPlaybackInfo('eeeeeeeeeee', false, false, false))
+    await page.evaluate(() => window.ftElectron.ytDlpGetPlaybackInfo('eeeeeeeeeee', false, false))
 
     let passedArguments = (await readFile(capturedArgs, 'utf8')).trim().split('\n')
     expect(passedArguments).not.toContain('--write-auto-subs')
     expect(passedArguments).not.toContain('--sub-langs')
     expect(passedArguments).not.toContain('--sub-format')
-    const extractorArgsIndex = passedArguments.indexOf('--extractor-args')
-    expect(passedArguments[extractorArgsIndex + 1]).toBe('youtube:player_client=default,web_embedded,-android_vr')
+    expect(passedArguments).not.toContain('--extractor-args')
 
-    const info = await page.evaluate(() => window.ftElectron.ytDlpGetPlaybackInfo('eeeeeeeeeee', true, false, true))
+    const info = await page.evaluate(() => window.ftElectron.ytDlpGetPlaybackInfo('eeeeeeeeeee', false, true))
 
     passedArguments = (await readFile(capturedArgs, 'utf8')).trim().split('\n')
     expect(passedArguments).toContain('--write-auto-subs')
@@ -519,27 +528,34 @@ test.describe('video downloads', () => {
       await store.dispatch('updateYtDlpPlaybackCookiesBrowser', 'firefox')
     })
 
-    await page.evaluate(() => window.ftElectron.ytDlpGetPlaybackInfo('eeeeeeeeeee'))
+    // Signed out, yt-dlp's defaults already include HLS manifests
+    await page.evaluate(() => window.ftElectron.ytDlpGetPlaybackInfo('eeeeeeeeeee', false, true, false, true))
     let passedArguments = (await readFile(capturedArgs, 'utf8')).trim().split('\n')
     expect(passedArguments).not.toContain('--cookies')
     expect(passedArguments).not.toContain('--cookies-from-browser')
+    expect(passedArguments).not.toContain('--extractor-args')
 
-    await page.evaluate(() => window.ftElectron.ytDlpGetPlaybackInfo('eeeeeeeeeee', false, true))
+    await page.evaluate(() => window.ftElectron.ytDlpGetPlaybackInfo('eeeeeeeeeee', true))
     passedArguments = (await readFile(capturedArgs, 'utf8')).trim().split('\n')
-    const extractorArgsIndex = passedArguments.indexOf('--extractor-args')
-    expect(passedArguments[extractorArgsIndex + 1]).toBe(
-      'youtube:player_client=default,web_safari'
-    )
+    // yt-dlp picks its own clients for signed-in sessions
+    expect(passedArguments).not.toContain('--extractor-args')
     let cookiesIndex = passedArguments.indexOf('--cookies-from-browser')
     expect(cookiesIndex).toBeGreaterThanOrEqual(0)
     expect(passedArguments[cookiesIndex + 1]).toBe('firefox:/tmp/restricted-profile')
+
+    // except for mesh videos, whose flat view needs an HLS manifest
+    await page.evaluate(() => window.ftElectron.ytDlpGetPlaybackInfo('eeeeeeeeeee', true, true, false, true))
+    passedArguments = (await readFile(capturedArgs, 'utf8')).trim().split('\n')
+    const extractorArgsIndex = passedArguments.indexOf('--extractor-args')
+    expect(passedArguments.slice(extractorArgsIndex, extractorArgsIndex + 2))
+      .toEqual(['--extractor-args', 'youtube:player_client=default,web_safari'])
 
     await choosePickerPaths(app, page, { ytDlpPlaybackCookiesPath: '/tmp/restricted-cookies.txt' })
     await page.evaluate(async () => {
       const store = window.$store
       await store.dispatch('updateYtDlpPlaybackAuthMode', 'file')
     })
-    await page.evaluate(() => window.ftElectron.ytDlpGetPlaybackInfo('eeeeeeeeeee', false, true))
+    await page.evaluate(() => window.ftElectron.ytDlpGetPlaybackInfo('eeeeeeeeeee', true))
     passedArguments = (await readFile(capturedArgs, 'utf8')).trim().split('\n')
     cookiesIndex = passedArguments.indexOf('--cookies')
     expect(cookiesIndex).toBeGreaterThanOrEqual(0)
@@ -1408,7 +1424,15 @@ test.describe('list video actions', () => {
     const video = page.locator('.ft-list-video').first()
     await video.hover()
     await video.locator('.title').click({ button: 'right' })
-    await page.getByRole('menuitem', { name: 'Download Video' }).click()
+    // At this width, hovering the entry expands its templates inline. The menu
+    // must not move up to fit them, which would take the entry from under the pointer.
+    const downloadEntry = page.getByRole('menuitem', { name: 'Download Video' })
+    const entryBox = await downloadEntry.boundingBox()
+    await downloadEntry.hover()
+    await expect(page.getByRole('menuitemradio', { name: 'Video - Best Quality', exact: true })).toBeVisible()
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    expect(await downloadEntry.boundingBox()).toEqual(entryBox)
+    await downloadEntry.click()
 
     for (const locator of [page.locator('.downloadPromptCard'), page.locator('.downloadOptions')]) {
       await expect.poll(() => locator.evaluate(element => element.scrollWidth - element.clientWidth)).toBe(0)

@@ -427,7 +427,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Paylaştığım yorumlara gelen yanıtları izle"
     YouTube Account Settings: "YouTube Hesabı"
-    Unofficial App Warning: "OpenTubeX resmi bir YouTube uygulaması değildir. Oturum açtığınızda burada yaptıklarınız Google hesabınızla ilişkilendirilir ve Google resmi olmayan uygulamalar kullanan hesapları kısıtlayabilir veya yasaklayabilir. Yalnızca kaybetmeyi göze alabileceğiniz bir hesapla oturum açın."
+    Unofficial App Warning: "OpenTubeX resmi bir YouTube uygulaması değildir. Oturum açtığınızda burada yaptıklarınız Google hesabınızla ilişkilendirilir ve Google resmi olmayan uygulamalar kullanan hesapları kısıtlayabilir veya yasaklayabilir. Şimdiye kadar bir hesabın yalnızca üçüncü taraf bir YouTube uygulaması kullandığı için yasaklandığı bilinen bir vaka yok. Bu hesabı kaybetmek sizin için ciddi bir sorun olacaksa ayrı bir hesapla oturum açmayı düşünün."
     Sign In Explanation: "OpenTubeX bir TV uygulaması gibi oturum açar: oturum açmayı Google'ın web sitesinde onaylarsınız ve OpenTubeX şifrenizi hiçbir zaman görmez. Oturum bu cihazda kalır; eşitlenmez ve yedeklenmez."
     Sign In: "Oturum aç"
     Sign In Anyway: "Yine de oturum aç"
@@ -598,7 +598,9 @@ Settings:
       Close to Tray: "Sistem tepsisine kapat"
       Minimize to Tray: "Sistem tepsisine küçült"
     Tray required for background refresh: "Arka planda abonelik yenileme etkinken tepsi simgesi gereklidir."
-    Show Video Menu Button: Video menüsü düğmesini göster
+    Show Video Menu Button: "Videolarda ve oynatma listelerinde menü düğmelerini göster"
+    Show Queue Menu Buttons: "Kuyrukta menü düğmelerini göster"
+    Show Watch Playlist Menu Buttons: "Oynatma listesi panelinde menü düğmelerini göster"
     Swipe to refresh: Yenilemek için kaydır
     Blur Thumbnails: Küçük resimleri bulanıklaştır
     Navigation:
@@ -965,6 +967,7 @@ Settings:
     Mono Audio: 'Mono ses'
     Normalize Loudness: 'Ses yüksekliğini normalleştir'
     Pause on Stream Recovery: "Akış kurtarmada duraklat"
+    Pause When Muted: "Ses kapatılınca duraklat"
     Buffering:
       Buffering: Arabelleğe Alma
       Description: Oynatıcının videonun ne kadarını önceden yükleyip yüklü tutacağını seçin.
@@ -1249,6 +1252,7 @@ Settings:
       System: Sistem (PATH veya özel yol)
       Managed: OpenTubeX tarafından yönetilen
     Detected Version Template: 'Algılanan yt-dlp sürümü: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} eski. {minimum} veya daha yeni bir sürüme güncelleyin, aksi halde YouTube videoları oynatılamayabilir.'
     Managed Not Downloaded: yt-dlp henüz indirilmedi. İndirmek için aşağıdaki düğmeye tıklayın.
     System yt-dlp Missing Warning: yt-dlp sisteminizde bulunamadı. Yükleyin, aşağıda özel bir yol ayarlayın veya kaynağı "OpenTubeX tarafından yönetilen" olarak değiştirin.
     Download yt-dlp: yt-dlp'yi İndir
@@ -1543,6 +1547,7 @@ Settings:
       Paid Promotion Badge: Ücretli tanıtım rozeti
       A-B Repeat: A-B tekrarı
       Full Screen Video Title: Tam pencerede ve tam ekranda video başlığı
+    Show Watch Dates: İzlenme Tarihlerini Göster
   Data Settings:
     Backup separate profile data: "Bu yedek ayrıca {count} ayrı profilin verilerini de içerir ve bu veriler o profile geri yüklenir. | Bu yedek ayrıca {count} ayrı profilin verilerini de içerir ve bu veriler o profillere geri yüklenir."
     Subscription cache file: "Bu dosya yalnızca aboneliklerinizdeki videoları önbelleğe alır, kanalları değil. Bunun yerine profiles.db dosyasını veya bir abonelik dışa aktarımını seçin."
@@ -1608,6 +1613,7 @@ Settings:
     Individual data: "Ayrı veriler"
     Import: "İçe aktar"
     Export: "Dışa aktar"
+    Import backup formats: "Desteklenen biçimler: OpenTubeX (.zip), NewPipe yedeği (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Bu uygulama verileri bir yedekten veya başka bir cihazdan geri yüklendiği için eşitleme oturumu kapatıldı. Bu cihazı eşitlemek için yeniden oturum açın.'
     Revoke Session Tabs Warning: "Bu cihazın eşitlenmiş sekme kümeleri de silinecek."
@@ -1859,6 +1865,7 @@ Settings:
     Revoke Failed: Twitch oturumu kapatıldı, ancak Twitch oturumun sonlandığını onaylamadı. Bağlantıyı Twitch ayarlarınızdaki Bağlantılar bölümünden kesebilirsiniz.
     Signed out by Twitch: Twitch oturumu sonlandırdı. Hesabınızı kullanmaya devam etmek için Ayarlar'da yeniden oturum açın.
     Sync Follows: Takip edilen kanalları Twitch ile eşitle
+    Earn Channel Points: "Kanal puanları ve izleme serileri kazan"
     Synced: Twitch ile eşitlendi
     Sync Failed: "Twitch ile eşitlenemedi: {error}"
 Tutorial:
@@ -1975,6 +1982,8 @@ Channel:
   Show refresh errors: "Yenileme hatalarını göster"
   Track removed videos: Kaldırılan videoları izle
 Video:
+  RegionRestricted: 'Bu video ülkenizde kullanılamıyor.'
+  RegionRestrictedAvailableIn: 'Bu video ülkenizde kullanılamıyor. Yalnızca şu ülkelerde kullanılabilir: {countries}.'
   Live videos cannot be marked as watched: 'Canlı yayınlar ve yaklaşan videolar ancak sona erdikten sonra izlendi olarak işaretlenebilir'
   Play in Background: "Arka Planda Oynat"
   Info panel source: 'Kaynak: {source}'
@@ -2354,6 +2363,7 @@ Video:
   Save Thumbnail: Küçük Resmi Kaydet
   IP block account hint: OpenTubeX bu videoları YouTube hesabınızla da oynatabilir. Ayarlar > Hesaplar ve Eşitleme bölümünden oturum açın.
   Retry With YouTube Account: YouTube hesabıyla yeniden dene
+  Watched On: '{date} tarihinde izlendi'
 Playlist:
   Playlist Already Preloaded: "Oynatma listesindeki tüm videolar zaten önceden yüklendi"
   Playlist Preload Progress: "Videolar önceden yükleniyor: {completed}/{requested}"
@@ -2388,7 +2398,6 @@ Change Format:
     Legacy: Video ve sesin birleştirildiği tek dosya, daha düşük çözünürlüklerle sınırlıdır
     Audio: Yalnızca ses, bant genişliğinden tasarruf etmek veya arka planda dinlemek için kullanışlıdır
   yt-dlp Fallback Template: 'yt-dlp akışları sağlayamadı, bunun yerine yerleşik motor kullanılıyor: {error}'
-  yt-dlp Default Clients Fallback: Tercih edilen yt-dlp istemcileri oynatılabilir akış sağlayamadı, bunun yerine yt-dlp'nin varsayılan istemcileri deneniyor
   Built-in Fallback Template: 'Yerleşik motor akışı oynatamadı, bunun yerine yt-dlp deneniyor: {error}'
 Share:
   Shared YouTube Link: "Paylaşılan YouTube bağlantısı"
@@ -2639,6 +2648,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Yalnızca video en az bu kadar süre duraklatıldıysa geri sarar. Her duraklatmadan sonra geri sarmak için 0 olarak ayarlayın."
     Normalize Loudness: 'Çoğundan daha yüksek sesli videoların sesini kısar, böylece ses düzeyi videolar arasında sıçramaz. Sessiz videolar ses düzeylerini korur. Yalnızca Yerel API ile yüklenen videolarda çalışır.'
     Pause on Stream Recovery: "Video akışı başarısız olduğunda ve oynatıcı onu yeniden yüklediğinde ya da başka bir biçime veya motora geçtiğinde oynatma duraklatılır ve hata siz kapatana kadar oynatıcının üstünde kalır. Devre dışı bırakıldığında oynatma devam eder ve hata kısa süreliğine bildirim olarak görünür."
+    Pause When Muted: "Videonun sesini kapattığınızda veya ses düzeyini 0'a indirdiğinizde videoyu duraklatır, sesi yeniden açtığınızda devam ettirir. Android ve iOS'ta bu, cihazın medya ses düzeyi için de geçerlidir."
     Continue Playback When Screen Is Locked: 'Sesi arka planda çalmaya devam eder ve Android medya kontrolleri sağlar. Uygulama artık görünür olmadığında duraklatmak için bunu kapatın.'
     Switch to Audio in Background: 'Uygulama arka plandayken veya ekran kapalıyken ses biçimlerini oynatır; bu da veri ve pilden tasarruf sağlar. Resim içinde Resim videoyu korur. Uygulamayı yeniden açtığınızda video geri gelir. Ekran kilitliyken oynatmanın devam etmesini gerektirir.'
     Ignore Headphone Controls: 'Bluetooth cihazlarından, kablolu kulaklıklardan ve klavyelerdeki medya tuşlarından gelen oynatma, duraklatma ve atlama komutlarını yok sayar; böylece kulaklığa yanlışlıkla dokunmak oynatmayı kesmez. Uygulamadaki ve medya bildirimindeki kontroller çalışmaya devam eder.'
@@ -2699,6 +2709,7 @@ Tooltips:
     Bedtime Reminder: "Başlangıç ve bitiş saatleri arasında videoyu duraklatır ve izlemeyi bırakmanızı hatırlatır."
     Shorten View Counts: YouTube'un zaten yuvarlayarak kısalttığı izlenme, yorum ve yorum beğeni sayılarını gösterir, örneğin 14.000 yerine 14 B. Kesin sayılar her zaman tam gösterilir.
     Blocked Items: Gizle, aşağıdaki listelerle eşleşen videoları, oynatma listelerini ve kanalları kaldırır. Bulanıklaştır, siz gösterene kadar onları bulanık gösterir. Göster, listeleri yok sayar.
+    Show Watch Dates: Video listelerinde izlenen videoların altında onları en son ne zaman izlediğinizi gösterir.
   Subscription Settings:
     Refresh These Feeds Together: "İşaretli akışlardan birini yenilediğinizde, diğer işaretli akışlar hemen ardından yenilenir. Otomatik yenilemeler her akışın kendi aralığını izlemeye devam eder."
     Fetch Feed on Startup: Etkinleştirildiğinde OpenTubeX, başlangıçta ve yeni pencere açıldığında abonelik akışınızı otomatik olarak getirir.
@@ -2737,6 +2748,7 @@ Tooltips:
     Always Show DeArrow Badge: Başlığı veya önizleme görseli DeArrow tarafından değiştirilen videolarda DeArrow düğmesini yalnızca üzerine gelindiğinde değil, her zaman görünür tut.
   Twitch Account Settings:
     Sync Follows: Twitch'te takip ettiğiniz kanallar burada da takip edilir, orada takibi bıraktığınız kanalların takibi burada da bırakılır. Burada bir Twitch kanalını takip etmek veya takibi bırakmak Twitch'te de aynısını yapar. İlk eşitleme yalnızca kanal ekler.
+    Earn Channel Points: "Bir canlı yayın izlerken OpenTubeX, Twitch'in web sitesinin yaptığı gibi her dakika Twitch'e izlediğinizi bildirir; böylece kanal puanları kazanır ve izleme serilerinizi korursunuz. Bonus puanlar sizin için alınır. Gizli sekmeler ne izlediğinizi bildirmez."
 The playlist is at the beginning. Enable loop to continue playing: Oynatma listesinin başındasınız. Oynatmaya devam etmek için döngüyü etkinleştirin
 External link opening has been disabled in Settings → Privacy: Harici bağlantıları açma, Ayarlar → Gizlilik bölümünde devre dışı bırakıldı
 KeyboardShortcutPrompt:
@@ -3136,6 +3148,7 @@ Yattee Server:
     HTTPS required: Android yalnızca HTTPS kullanan Yattee sunucularındaki videoları oynatabilir.
     Streams unavailable: Bu videonun akışları Yattee sunucusundan yüklenemedi. Sunucuyu denetlemek için Ayarlar → Gelişmiş bölümündeki “Bağlantıyı Test Et” düğmesini kullanın.
     Unreachable: Yattee sunucusuna ({instance}) ulaşılamadı. Ayarlar → Gelişmiş bölümünden URL’yi ve sunucunun çalışıp çalışmadığını kontrol edin.
+    Invalid response: Yattee sunucusu ({instance}) istenen veriler yerine bir web sayfası veya okunamayan başka bir yanıt gönderdi. Ayarlar → Gelişmiş bölümünden URL’yi ve sunucunun önündeki bir proxy’nin isteği engelleyip engellemediğini kontrol edin.
 Yattee Fallback Warning: Bu istek, yapılandırdığınız Yattee sunucusunu atlayarak doğrudan YouTube'a bağlanır ve IP adresinizi açığa çıkarır.
 Update With Package Manager: '{packageManager} ile güncelle:'
 Update Command Copied: 'Güncelleme komutu kopyalandı'
@@ -3253,6 +3266,7 @@ Invidious:
     Unreachable: Invidious örneğine ({instance}) ulaşılamadı. Çevrimdışı olabilir veya bağlantınızı engelliyor olabilir. Ayarlar → Gelişmiş bölümünden başka bir örnek deneyin.
     Unreachable Web: Invidious örneğine ({instance}) ulaşılamadı. Çevrimdışı olabilir, bağlantınızı (örneğin bir VPN) engelliyor olabilir veya CORS başlıkları eksik olabilir. Ayarlar → Gelişmiş bölümünden başka bir örnek deneyin.
     Server error: Invidious örneği ({instance}) bir hata döndürdü (HTTP {status}).
+    Invalid response: Invidious örneği ({instance}) istenen veriler yerine bir web sayfası veya okunamayan başka bir yanıt gönderdi. İstekleri sınırlıyor veya bot denetimi yapıyor olabilir. Daha sonra tekrar deneyin veya Ayarlar → Gelişmiş bölümünden başka bir örnek seçin.
 Thumbnail Saved: Küçük resim kaydedildi
 Thumbnail Save Failed: Küçük resim kaydedilemedi. {error}
 Thumbnail File Not Found: Kaydedilen küçük resim bulunamadı.
@@ -3288,6 +3302,35 @@ Twitch Account:
   Follow Failed: "{name} kanalı Twitch'te takip edilemedi: {error}"
   Unfollow Failed: "{name} kanalının Twitch'teki takibi bırakılamadı: {error}"
   Follows Synced: "Takip edilen kanallar Twitch'ten eşitlendi: {added} eklendi, {removed} kaldırıldı"
+  Channel Points: "Kanal puanları"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Mesajımı vurgula"
+  Send a Message in Sub-Only Mode: "Yalnızca abone modunda mesaj gönder"
+  Unlock a Random Sub Emote: "Rastgele bir abone ifadesinin kilidini aç"
+  Choose an Emote to Unlock: "Kilidini açmak için bir ifade seçin"
+  Modify a Single Emote: "Tek bir ifadeyi değiştirin"
+  Emote Modifiers:
+    Black and White: "Siyah beyaz"
+    Horizontal Flip: "Yatay çevrilmiş"
+    Sunglasses: "Güneş gözlüğü"
+    Squished: "Ezilmiş"
+    Thinking: "Düşünen"
+  Reward Paused: "Duraklatıldı"
+  Reward Sold Out: "Bu yayın için tükendi"
+  Reward Cooldown: "Bekleme süresinde"
+  Reward Subscribers Only: "Yalnızca aboneler"
+  Reward No Emotes: "Tüm ifadelere zaten sahipsiniz"
+  Reward Loading: "Yükleniyor…"
+  Reward Emotes Failed: "İfadeleriniz yüklenemedi"
+  Reward Message: "Mesajınız"
+  Redeem for: "{points} karşılığında kullan"
+  No Rewards: "Bu kanal şu anda kanal puanları karşılığında ödül sunmuyor."
+  Rewards Failed: "Ödüller yüklenemedi: {error}"
+  Not Enough Points: "Bu ödül için yeterli puanınız yok."
+  Reward Changed: "Kanal bu ödülü değiştirdi. Kontrol edip yeniden deneyin."
+  Redeem Failed: "Ödül kullanılamadı: {error}"
+  Reward Redeemed: "{reward} kullanıldı"
+  Emote Unlocked: "{emote} ifadesinin kilidi açıldı"
 Emote Picker:
   Emotes: Emote'lar
   Search Emotes: Emote ara

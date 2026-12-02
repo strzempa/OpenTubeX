@@ -462,7 +462,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Seguir las respuestas a los comentarios que publico"
     YouTube Account Settings: "Cuenta de YouTube"
-    Unofficial App Warning: "OpenTubeX no es una app oficial de YouTube. Al iniciar sesión, lo que haces aquí queda vinculado a tu cuenta de Google, y Google puede restringir o bloquear las cuentas que usan apps no oficiales. Solo inicia sesión con una cuenta que puedas darte el lujo de perder."
+    Unofficial App Warning: "OpenTubeX no es una app oficial de YouTube. Al iniciar sesión, lo que haces aquí queda vinculado a tu cuenta de Google, y Google puede restringir o bloquear las cuentas que usan apps no oficiales. Hasta ahora no se conocen casos de cuentas bloqueadas solo por usar una app de YouTube de terceros. Si perder esta cuenta sería un problema serio para ti, considera iniciar sesión con una cuenta aparte."
     Sign In Explanation: "OpenTubeX inicia sesión como una app de TV: lo apruebas en el sitio web de Google y OpenTubeX nunca ve tu contraseña. La sesión se queda en este dispositivo y no se sincroniza ni se respalda."
     Sign In: "Iniciar sesión"
     Sign In Anyway: "Iniciar sesión de todos modos"
@@ -629,7 +629,9 @@ Settings:
       Close to Tray: "Cerrar a la bandeja"
       Minimize to Tray: "Minimizar a la bandeja"
     Tray required for background refresh: "El icono de la bandeja es necesario mientras la actualización de suscripciones en segundo plano esté activada."
-    Show Video Menu Button: Mostrar botón del menú del video
+    Show Video Menu Button: "Mostrar botones de menú en videos y listas de reproducción"
+    Show Queue Menu Buttons: "Mostrar botones de menú en la cola"
+    Show Watch Playlist Menu Buttons: "Mostrar botones de menú en el panel de la lista de reproducción"
     Swipe to refresh: Deslizar para actualizar
     Blur Thumbnails: Desenfocar miniaturas
     Navigation:
@@ -1068,6 +1070,7 @@ Settings:
     Default Media Format:
       Default Media Format: 'Formato multimedia predeterminado'
     Pause on Stream Recovery: "Pausar al recuperar la transmisión"
+    Pause When Muted: "Pausar al silenciar"
     Buffering:
       Buffering: Almacenamiento en búfer
       Description: Elige cuánto video carga el reproductor por adelantado y cuánto mantiene cargado.
@@ -1369,6 +1372,7 @@ Settings:
       System: Sistema (PATH o ruta personalizada)
       Managed: Gestionada por OpenTubeX
     Detected Version Template: 'Versión de yt-dlp detectada: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} está desactualizado. Actualízalo a {minimum} o posterior; de lo contrario, es posible que los videos de YouTube no se reproduzcan.'
     Managed Not Downloaded: yt-dlp aún no se ha descargado. Haz clic en el botón de abajo para descargarlo.
     System yt-dlp Missing Warning: No se encontró yt-dlp en el sistema. Instálalo, define una ruta personalizada abajo o cambia la fuente a «Gestionada por OpenTubeX».
     Download yt-dlp: Descargar yt-dlp
@@ -1701,6 +1705,7 @@ Settings:
       Paid Promotion Badge: Distintivo de promoción pagada
       A-B Repeat: Repetición A-B
       Full Screen Video Title: Título del video en ventana completa y pantalla completa
+    Show Watch Dates: Mostrar fechas de visualización
   Data Settings:
     Backup separate profile data: "Esta copia de seguridad también contiene los datos de {count} perfil separado, que se restaura en ese perfil. | Esta copia de seguridad también contiene los datos de {count} de perfiles separados, que se restauran en esos perfiles. | Esta copia de seguridad también contiene los datos de {count} perfiles separados, que se restauran en esos perfiles."
     Subscription cache file: "Este archivo solo guarda en caché los videos de tus suscripciones, no los canales. Elige profiles.db o una exportación de suscripciones."
@@ -1785,6 +1790,7 @@ Settings:
     Individual data: "Datos individuales"
     Import: "Importar"
     Export: "Exportar"
+    Import backup formats: "Formatos compatibles: OpenTubeX (.zip), copia de seguridad de NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Se cerró la sesión de sincronización porque estos datos de la aplicación se restauraron desde una copia de seguridad o desde otro dispositivo. Vuelve a iniciar sesión para sincronizar este dispositivo.'
     Revoke Session Tabs Warning: "También se eliminarán los conjuntos de pestañas sincronizados de este dispositivo."
@@ -2075,6 +2081,7 @@ Settings:
     Revoke Failed: Cerraste la sesión de Twitch, pero Twitch no confirmó que el inicio de sesión haya terminado. Puedes desconectarlo en “Conexiones”, en la configuración de Twitch.
     Signed out by Twitch: Twitch cerró la sesión. Vuelve a iniciar sesión en Ajustes para seguir usando tu cuenta.
     Sync Follows: Sincronizar canales seguidos con Twitch
+    Earn Channel Points: "Ganar puntos del canal y rachas de visualización"
     Synced: Sincronizado con Twitch
     Sync Failed: "No se pudo sincronizar con Twitch: {error}"
 Tutorial:
@@ -2241,6 +2248,8 @@ Channel:
   Show refresh errors: "Mostrar errores de actualización"
   Track removed videos: Registrar videos retirados
 Video:
+  RegionRestricted: 'Este video no está disponible en tu país.'
+  RegionRestrictedAvailableIn: 'Este video no está disponible en tu país. Solo está disponible en: {countries}.'
   Live videos cannot be marked as watched: 'Las transmisiones en vivo y los videos programados no se pueden marcar como vistos hasta que terminen'
   Play in Background: "Reproducir en segundo plano"
   Info panel source: 'Fuente: {source}'
@@ -2682,6 +2691,7 @@ Video:
   Save Thumbnail: Guardar miniatura
   IP block account hint: OpenTubeX también puede reproducir estos videos con tu cuenta de YouTube. Inicia sesión en Ajustes > Cuentas y sincronización.
   Retry With YouTube Account: Reintentar con la cuenta de YouTube
+  Watched On: Visto el {date}
 Playlist:
   Playlist Already Preloaded: "Todos los videos de la lista ya están precargados"
   Playlist Preload Progress: "Precargando videos: {completed} de {requested}"
@@ -2729,7 +2739,6 @@ Change Format:
     Legacy: Un solo archivo con video y audio combinados, limitado a resoluciones más bajas
     Audio: Solo audio, útil para ahorrar ancho de banda o escuchar en segundo plano
   yt-dlp Fallback Template: 'yt-dlp no pudo proporcionar las emisiones; se usará el motor integrado: {error}'
-  yt-dlp Default Clients Fallback: Los clientes preferidos de yt-dlp no pudieron proporcionar emisiones reproducibles; se probarán los clientes predeterminados de yt-dlp
   Built-in Fallback Template: 'El motor integrado no pudo reproducir la emisión; se probará yt-dlp: {error}'
 Share:
   Shared YouTube Link: "Enlace de YouTube compartido"
@@ -2998,6 +3007,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Solo retrocede cuando el video estuvo en pausa al menos este tiempo. Configúralo en 0 para retroceder después de cada pausa."
     Normalize Loudness: 'Baja el volumen de los videos que suenan más fuerte que la mayoría para que el volumen no salte entre videos. Los videos silenciosos mantienen su volumen. Solo funciona con videos cargados con la API Local.'
     Pause on Stream Recovery: "Cuando la transmisión de video falla y el reproductor la recarga o cambia a otro formato o motor, la reproducción se pausa y el error permanece en la parte superior del reproductor hasta que lo descartes. Si está desactivado, la reproducción continúa y el error aparece brevemente como notificación."
+    Pause When Muted: "Pausa el video cuando lo silencias o bajas el volumen a 0, y lo reanuda cuando vuelves a subir el volumen. En Android e iOS, también se aplica al volumen multimedia del dispositivo."
     Continue Playback When Screen Is Locked: 'Mantiene el audio reproduciéndose en segundo plano y ofrece controles multimedia de Android. Desactiva esta opción para pausar cuando la aplicación deje de estar visible.'
     Switch to Audio in Background: 'Reproduce formatos de audio mientras la app está en segundo plano o la pantalla está apagada, lo que ahorra datos y batería. La pantalla en pantalla mantiene el video. El video vuelve cuando abres la app de nuevo. Requiere continuar la reproducción con la pantalla bloqueada.'
     Ignore Headphone Controls: 'Ignora los comandos de reproducción, pausa y salto de los dispositivos Bluetooth, los audífonos con cable y las teclas multimedia de los teclados, para que los toques accidentales en los audífonos no interrumpan la reproducción. Los controles de la app y de la notificación multimedia siguen funcionando.'
@@ -3064,6 +3074,7 @@ Tooltips:
     Hide Channels: Introduzca un ID del canal para ocultar todos los videos, listas de reproducción y el propio canal para que no aparezcan en las búsquedas, tendencias, más populares y recomendados. El ID del canal introducido debe coincidir completamente y se debe distinguir entre mayúsculas y minúsculas.
     Hide Videos, Playlists and Channels Containing Text: Introduzca una palabra, fragmento de palabra o frase (sin distinguir mayúsculas de minúsculas) para ocultar todos los videos y listas de reproducción cuyos títulos originales la contengan en todo OpenTubeX, excluyendo únicamente Historial, Tus listas de reproducción y los videos dentro de las listas de reproducción.
     Hide Videos on Watch: Oculta los videos vistos de las pestañas de Videos, Shorts y En directo en las páginas de Suscripciones y Canales. Esto no afecta a la pestaña de inicio en las páginas de Canales
+    Show Watch Dates: Muestra debajo de los videos vistos en las listas de videos cuándo los viste por última vez.
   Subscription Settings:
     Refresh These Feeds Together: "Al actualizar una de las fuentes marcadas, las demás fuentes marcadas se actualizan justo después. Las actualizaciones automáticas siguen el intervalo propio de cada fuente."
     Fetch Feed on Startup: Al activarlo, OpenTubeX obtiene automáticamente la fuente de suscripciones al iniciarse y al abrir una ventana nueva.
@@ -3107,6 +3118,7 @@ Tooltips:
     Always Show DeArrow Badge: Mantiene visible el botón de DeArrow en los videos cuyo título o miniatura fue reemplazado por DeArrow, en lugar de solo al pasar el cursor.
   Twitch Account Settings:
     Sync Follows: Los canales que sigues en Twitch también se siguen aquí, y los que dejas de seguir allí se dejan de seguir aquí. Seguir o dejar de seguir un canal de Twitch aquí hace lo mismo en Twitch. La primera sincronización solo agrega canales.
+    Earn Channel Points: "Mientras ves una transmisión en vivo, OpenTubeX le avisa a Twitch cada minuto que estás viendo, como lo hace el sitio de Twitch, para que ganes puntos del canal y mantengas tus rachas de visualización. Los puntos de bonificación se reclaman por ti. Las pestañas de incógnito no informan lo que ves."
 Autoplay Interruption Timer: Reproducción automática cancelada debido a {autoplayInterruptionIntervalHours} horas de inactividad
 The playlist is at the beginning. Enable loop to continue playing: La lista de reproducción está al principio. Activa la repetición para seguir reproduciendo
 Age Restricted:
@@ -3580,6 +3592,7 @@ Yattee Server:
     HTTPS required: Android solo puede reproducir videos de servidores de Yattee que usen HTTPS.
     Streams unavailable: No se pudieron cargar las transmisiones de este video desde el servidor de Yattee. Usa «Probar conexión» en Ajustes → Avanzado para revisar el servidor.
     Unreachable: No se pudo conectar con el servidor Yattee ({instance}). Verifica la URL y si el servidor está en ejecución en Configuración → Avanzado.
+    Invalid response: El servidor Yattee ({instance}) envió una página web u otra respuesta ilegible en lugar de los datos solicitados. Verifica la URL en Ajustes → Avanzado y si un proxy delante del servidor bloquea la solicitud.
 Yattee Fallback Warning: Esta solicitud omite el servidor de Yattee que configuraste y se conecta directamente a YouTube, exponiendo tu dirección IP.
 Update With Package Manager: 'Actualizar con {packageManager}:'
 Update Command Copied: 'Comando de actualización copiado'
@@ -3697,6 +3710,7 @@ Invidious:
     Unreachable: No se pudo conectar con la instancia de Invidious ({instance}). Puede estar caída o bloqueando tu conexión. Prueba otra instancia en Configuración → Avanzado.
     Unreachable Web: No se pudo conectar con la instancia de Invidious ({instance}). Puede estar caída, bloqueando tu conexión (como una VPN) o no tener encabezados CORS. Prueba otra instancia en Configuración → Avanzado.
     Server error: La instancia de Invidious ({instance}) devolvió un error (HTTP {status}).
+    Invalid response: La instancia de Invidious ({instance}) envió una página web u otra respuesta ilegible en lugar de los datos solicitados. Puede estar limitando las solicitudes o verificando que no seas un bot. Vuelve a intentarlo más tarde o selecciona otra instancia en Ajustes → Avanzado.
 Removed Videos:
   Removed Videos: Videos retirados
   Description: Videos que desaparecieron de las últimas subidas de tus suscripciones, con lo que OpenTubeX encontró al comprobarlos. Los videos que conserves se mantienen tras el periodo de retención.
@@ -3728,6 +3742,35 @@ Twitch Account:
   Follow Failed: "No se pudo seguir a {name} en Twitch: {error}"
   Unfollow Failed: "No se pudo dejar de seguir a {name} en Twitch: {error}"
   Follows Synced: "Canales seguidos sincronizados desde Twitch: {added} agregados, {removed} quitados"
+  Channel Points: "Puntos del canal"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Destacar mi mensaje"
+  Send a Message in Sub-Only Mode: "Enviar un mensaje en modo solo suscriptores"
+  Unlock a Random Sub Emote: "Desbloquear un emote de suscriptor al azar"
+  Choose an Emote to Unlock: "Elegir un emote para desbloquear"
+  Modify a Single Emote: "Modificar un solo emote"
+  Emote Modifiers:
+    Black and White: "Blanco y negro"
+    Horizontal Flip: "Volteado horizontalmente"
+    Sunglasses: "Lentes de sol"
+    Squished: "Aplastado"
+    Thinking: "Pensativo"
+  Reward Paused: "En pausa"
+  Reward Sold Out: "Agotada para esta transmisión"
+  Reward Cooldown: "En enfriamiento"
+  Reward Subscribers Only: "Solo suscriptores"
+  Reward No Emotes: "Ya tienes todos los emotes"
+  Reward Loading: "Cargando…"
+  Reward Emotes Failed: "No se pudieron cargar tus emotes"
+  Reward Message: "Tu mensaje"
+  Redeem for: "Canjear por {points}"
+  No Rewards: "Este canal no ofrece recompensas por puntos del canal en este momento."
+  Rewards Failed: "No se pudieron cargar las recompensas: {error}"
+  Not Enough Points: "No tienes suficientes puntos para esta recompensa."
+  Reward Changed: "El canal cambió esta recompensa. Revísala e inténtalo de nuevo."
+  Redeem Failed: "No se pudo canjear la recompensa: {error}"
+  Reward Redeemed: "Canjeaste {reward}"
+  Emote Unlocked: "Desbloqueaste el emote {emote}"
 Emote Picker:
   Emotes: Emotes
   Search Emotes: Buscar emotes

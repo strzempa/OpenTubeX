@@ -245,7 +245,7 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  max-block-size: calc(var(--phone-viewport-height, 100dvh) - var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) - 24px);
+  max-block-size: calc(var(--phone-viewport-height, 100dvb) - var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) - 24px);
   gap: 4px;
   padding-block: 0 max(16px, var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
   padding-inline: max(16px, var(--safe-area-inset-inline-start)) max(16px, var(--safe-area-inset-inline-end));
@@ -324,6 +324,13 @@
 
 .mobileLinkActions button:is(:active, :focus-visible) {
   background-color: var(--side-nav-hover-color);
+}
+
+/* Like the desktop menu, unavailable actions such as moving the first video up stay visible but dimmed. */
+.mobileLinkActions button:disabled {
+  color: var(--tertiary-text-color);
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .mobileLinkQuickActionGroups {
@@ -457,7 +464,7 @@
   /* DOM rectangles use physical coordinates in both text directions. */
   /* stylelint-disable-next-line liberty/use-logical-spec */
   inset: var(--android-pip-source-top, 0) auto auto var(--android-pip-source-left, 0) !important;
-  inline-size: var(--android-pip-source-width, 100vw) !important;
+  inline-size: var(--android-pip-source-width, 100vi) !important;
   block-size: var(--android-pip-source-height, 0) !important;
   min-inline-size: 0 !important;
   max-inline-size: none !important;
@@ -510,13 +517,13 @@
 }
 
 :global(:root.appAmbientMode .app) {
-  overflow-inline: clip;
+  overflow-x: clip;
 }
 
 :global(:root.appPhoneLayout),
 :global(:root.appPhoneLayout body) {
   max-inline-size: 100%;
-  overflow-inline: clip;
+  overflow-x: clip;
   overscroll-behavior: none;
 }
 
@@ -697,7 +704,7 @@
     inline-size: 100%;
     margin-block: var(--top-nav-height) 0;
     margin-inline: 0;
-    overflow-inline: clip;
+    overflow-x: clip;
   }
 }
 
@@ -760,7 +767,7 @@
 .changeLogText {
   flex: 0 1 auto;
   overflow-y: scroll;
-  min-block-size: min(40vh, 240px);
+  min-block-size: min(40vb, 240px);
   display: block;
   margin-block-end: 16px;
   margin-inline: calc(-1 * var(--prompt-padding-inline));
@@ -821,41 +828,72 @@
 }
 
 .changeLogText :deep(blockquote[data-alert]) {
-  --change-log-alert-color: #0969da;
+  /* light-dark() picks GitHub's colors for the theme. Where it is missing
+     (iOS before 17.5), the color is invalid and the title, icon, and bar
+     fall back to the text color. */
+  --change-log-alert-color: light-dark(#0969da, #4493f8);
+  --change-log-alert-icon: var(--change-log-alert-icon-note);
 
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.5em;
   margin-inline: 0;
-  padding-block: 0.75em;
+  padding-block: 0.5em;
   padding-inline: 1em;
-  background-color: color-mix(in srgb, var(--change-log-alert-color) 12%, var(--card-bg-color));
-  border-inline-start: 4px solid var(--change-log-alert-color);
-  border-start-end-radius: var(--shape-corner-small);
-  border-end-end-radius: var(--shape-corner-small);
+  border-inline-start: 0.25em solid;
+  border-inline-start-color: var(--change-log-alert-color);
+  color-scheme: var(--native-color-scheme);
+}
+
+/* Like GitHub, a title row with the type's icon and name */
+.changeLogText :deep(blockquote[data-alert]::before),
+.changeLogText :deep(blockquote[data-alert]::after) {
+  grid-row: 1;
+  color: var(--change-log-alert-color);
+}
+
+.changeLogText :deep(blockquote[data-alert]::after) {
+  grid-column: 1;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  background-color: currentcolor;
+  content: '';
+
+  /* Draw nothing while the icon pack loads */
+  mask: var(--change-log-alert-icon, linear-gradient(transparent, transparent)) no-repeat center / contain;
 }
 
 .changeLogText :deep(blockquote[data-alert]::before) {
-  display: block;
-  margin-block-end: 0.5em;
-  color: var(--change-log-alert-color);
+  grid-column: 2;
   content: attr(data-alert);
-  font-size: 0.8em;
-  font-weight: bold;
-  text-transform: uppercase;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.changeLogText :deep(blockquote[data-alert] > *) {
+  grid-column: 1 / -1;
+  margin-block: 0;
 }
 
 .changeLogText :deep(blockquote[data-alert='tip']) {
-  --change-log-alert-color: #1a7f37;
+  --change-log-alert-color: light-dark(#1a7f37, #3fb950);
+  --change-log-alert-icon: var(--change-log-alert-icon-tip);
 }
 
 .changeLogText :deep(blockquote[data-alert='important']) {
-  --change-log-alert-color: #8250df;
+  --change-log-alert-color: light-dark(#8250df, #ab7df8);
+  --change-log-alert-icon: var(--change-log-alert-icon-important);
 }
 
 .changeLogText :deep(blockquote[data-alert='warning']) {
-  --change-log-alert-color: #9a6700;
+  --change-log-alert-color: light-dark(#9a6700, #d29922);
+  --change-log-alert-icon: var(--change-log-alert-icon-warning);
 }
 
 .changeLogText :deep(blockquote[data-alert='caution']) {
-  --change-log-alert-color: #cf222e;
+  --change-log-alert-color: light-dark(#d1242f, #f85149);
+  --change-log-alert-icon: var(--change-log-alert-icon-caution);
 }
 
 /* A Material 3 search bar floating over the page: a full-pill container
@@ -869,7 +907,7 @@
   align-items: center;
   gap: 4px;
   box-sizing: border-box;
-  inline-size: min(440px, calc(100vw - 36px));
+  inline-size: min(440px, calc(100vi - 36px));
   min-block-size: 48px;
   padding-block: 4px;
   padding-inline: 14px 4px;
@@ -1024,8 +1062,8 @@
   justify-content: center;
   gap: 10px;
   inline-size: fit-content;
-  max-inline-size: min(88vw, 980px);
-  max-block-size: min(80vh, 720px);
+  max-inline-size: min(88vi, 980px);
+  max-block-size: min(80vb, 720px);
   overflow: auto;
   padding: 12px;
   background-color: color-mix(in srgb, var(--bg-color) 92%, #000);
@@ -1216,7 +1254,7 @@
   .tabSwitcher {
     grid-template-columns: repeat(auto-fit, minmax(138px, 176px));
     gap: 8px;
-    max-inline-size: 94vw;
+    max-inline-size: 94vi;
     padding: 10px;
   }
 
@@ -1236,12 +1274,12 @@
 
 /* The bottom strip includes a 2px compositor-safe inset. */
 .app.topTabs :deep(.sideNav) {
-  block-size: calc(100vh - var(--app-safe-area-inset-top) - var(--top-tab-bar-height) - var(--top-nav-height) - var(--connection-status-space, 0px));
+  block-size: calc(100vb - var(--app-safe-area-inset-top) - var(--top-tab-bar-height) - var(--top-nav-height) - var(--connection-status-space, 0px));
   inset-block-start: calc(var(--app-safe-area-inset-top) + var(--top-tab-bar-height) + var(--top-nav-height));
 }
 
 .app.bottomTabs :deep(.sideNav) {
-  block-size: calc(100vh - 60px - var(--bottom-tab-bar-height) - var(--connection-status-space, 0px));
+  block-size: calc(100vb - 60px - var(--bottom-tab-bar-height) - var(--connection-status-space, 0px));
   inset-block-start: 60px;
 }
 
@@ -1339,7 +1377,7 @@
 
 @media only screen and (width > 680px) {
   .app.verticalTabs :deep(.sideNav) {
-    block-size: calc(100vh - 60px - var(--connection-status-space, 0px));
+    block-size: calc(100vb - 60px - var(--connection-status-space, 0px));
     inset-block-start: 60px;
   }
 
@@ -1442,7 +1480,7 @@
 /* stylelint-disable length-zero-no-unit -- calc() needs units in the fallbacks */
 .app.customTitleBar {
   --title-bar-inset-left: env(titlebar-area-x, 0px);
-  --title-bar-inset-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw));
+  --title-bar-inset-right: calc(100vi - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vi));
   --title-bar-controls-height: env(titlebar-area-height, 0px);
 }
 /* stylelint-enable length-zero-no-unit */

@@ -428,7 +428,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Dilyn atebion i sylwadau rwy'n eu postio"
     YouTube Account Settings: "Cyfrif YouTube"
-    Unofficial App Warning: "Nid yw OpenTubeX yn ap YouTube swyddogol. Mae mewngofnodi yn cysylltu'r hyn rydych yn ei wneud yma â'ch cyfrif Google, a gall Google gyfyngu ar gyfrifon sy'n defnyddio apiau answyddogol neu eu gwahardd. Dim ond mewngofnodi gyda chyfrif y gallwch fforddio ei golli."
+    Unofficial App Warning: "Nid yw OpenTubeX yn ap YouTube swyddogol. Mae mewngofnodi yn cysylltu'r hyn rydych yn ei wneud yma â'ch cyfrif Google, a gall Google gyfyngu ar gyfrifon sy'n defnyddio apiau answyddogol neu eu gwahardd. Hyd yma, does dim achosion hysbys o gyfrif yn cael ei wahardd dim ond am ddefnyddio ap YouTube trydydd parti. Os byddai colli'r cyfrif hwn yn broblem ddifrifol i chi, ystyriwch fewngofnodi gyda chyfrif ar wahân."
     Sign In Explanation: "Mae OpenTubeX yn mewngofnodi fel ap teledu: rydych chi'n ei gymeradwyo ar wefan Google, a dydy OpenTubeX byth yn gweld eich cyfrinair. Mae'r mewngofnodi'n aros ar y ddyfais hon ac nid yw'n cael ei gysoni na'i gadw wrth gefn."
     Sign In: "Mewngofnodi"
     Sign In Anyway: "Mewngofnodi beth bynnag"
@@ -599,7 +599,9 @@ Settings:
       Close to Tray: "Cau i'r hambwrdd"
       Minimize to Tray: "Lleihau i'r hambwrdd"
     Tray required for background refresh: "Mae angen yr eicon hambwrdd tra bo diweddaru tanysgrifiadau yn y cefndir wedi’i alluogi."
-    Show Video Menu Button: Dangos botwm dewislen fideo
+    Show Video Menu Button: "Dangos botymau dewislen ar fideos a rhestrau chwarae"
+    Show Queue Menu Buttons: "Dangos botymau dewislen yn y ciw"
+    Show Watch Playlist Menu Buttons: "Dangos botymau dewislen yn y panel rhestr chwarae"
     Swipe to refresh: Sychwch i adnewyddu
     Blur Thumbnails: Niwlio mân-luniau
     Navigation:
@@ -968,6 +970,7 @@ Settings:
     Default Media Format:
       Default Media Format: 'Fformat Cyfryngau Rhagosodedig'
     Pause on Stream Recovery: "Seibio wrth adfer ffrwd"
+    Pause When Muted: "Seibio pan fydd wedi'i dawelu"
     Buffering:
       Buffering: Byffro
       Description: Dewiswch faint o fideo mae'r chwaraewr yn ei lwytho o flaen llaw ac yn ei gadw wedi'i lwytho.
@@ -1252,6 +1255,7 @@ Settings:
       System: System (PATH neu lwybr personol)
       Managed: Rheolir gan OpenTubeX
     Detected Version Template: 'Fersiwn yt-dlp a ganfuwyd: {version}'
+    Outdated yt-dlp Template: 'Mae yt-dlp {version} wedi dyddio. Diweddarwch ef i {minimum} neu''n fwy diweddar, neu efallai na fydd fideos YouTube yn chwarae.'
     Managed Not Downloaded: Nid yw yt-dlp wedi'i lawrlwytho eto. Cliciwch y botwm isod i'w lawrlwytho.
     System yt-dlp Missing Warning: Ni chanfuwyd yt-dlp ar eich system. Gosodwch ef, gosodwch lwybr personol isod, neu newidiwch y ffynhonnell i "Rheolir gan OpenTubeX".
     Download yt-dlp: Lawrlwytho yt-dlp
@@ -1547,6 +1551,7 @@ Settings:
       Paid Promotion Badge: Bathodyn hyrwyddiad taledig
       A-B Repeat: Ailadrodd A-B
       Full Screen Video Title: Teitl y fideo mewn ffenestr lawn a sgrin lawn
+    Show Watch Dates: Dangos dyddiadau gwylio
   Data Settings:
     Backup separate profile data: "Mae'r copi wrth gefn hwn hefyd yn cynnwys data {count} proffil ar wahân, sy'n cael ei adfer i'r proffiliau hynny. | Mae'r copi wrth gefn hwn hefyd yn cynnwys data {count} proffil ar wahân, sy'n cael ei adfer i'r proffil hwnnw. | Mae'r copi wrth gefn hwn hefyd yn cynnwys data {count} broffil ar wahân, sy'n cael ei adfer i'r proffiliau hynny. | Mae'r copi wrth gefn hwn hefyd yn cynnwys data {count} phroffil ar wahân, sy'n cael ei adfer i'r proffiliau hynny. | Mae'r copi wrth gefn hwn hefyd yn cynnwys data {count} proffil ar wahân, sy'n cael ei adfer i'r proffiliau hynny. | Mae'r copi wrth gefn hwn hefyd yn cynnwys data {count} proffil ar wahân, sy'n cael ei adfer i'r proffiliau hynny."
     Subscription cache file: "Mae'r ffeil hon ond yn storio fideos o'ch tanysgrifiadau, nid y sianeli. Dewiswch profiles.db neu allforiad tanysgrifiadau yn lle."
@@ -1613,6 +1618,7 @@ Settings:
     Individual data: "Data unigol"
     Import: "Mewnforio"
     Export: "Allforio"
+    Import backup formats: "Fformatau a gynhelir: OpenTubeX (.zip), copi wrth gefn NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Cafodd cysoni ei allgofnodi oherwydd i ddata''r ap hwn gael ei adfer o gopi wrth gefn neu o ddyfais arall. Mewngofnodwch eto i gysoni''r ddyfais hon.'
     Revoke Session Tabs Warning: "Bydd setiau tabiau wedi’u cysoni’r ddyfais hon hefyd yn cael eu dileu."
@@ -1869,6 +1875,7 @@ Settings:
     Revoke Failed: Wedi allgofnodi o Twitch, ond ni chadarnhaodd Twitch fod y mewngofnodi wedi dod i ben. Gallwch ei ddatgysylltu o dan Cysylltiadau yn eich gosodiadau Twitch.
     Signed out by Twitch: Daeth Twitch â'r mewngofnodi i ben. Mewngofnodwch eto yn y Gosodiadau i barhau i ddefnyddio'ch cyfrif.
     Sync Follows: Cysoni'r sianeli rydych yn eu dilyn â Twitch
+    Earn Channel Points: "Ennill pwyntiau sianel a rhediadau gwylio"
     Synced: Wedi cysoni â Twitch
     Sync Failed: "Methu cysoni â Twitch: {error}"
 Tutorial:
@@ -1993,6 +2000,8 @@ Channel:
   Show refresh errors: "Dangos gwallau adnewyddu"
   Track removed videos: Tracio fideos wedi'u tynnu
 Video:
+  RegionRestricted: 'Nid yw''r fideo hwn ar gael yn eich gwlad.'
+  RegionRestrictedAvailableIn: 'Nid yw''r fideo hwn ar gael yn eich gwlad. Mae ar gael yn y gwledydd hyn yn unig: {countries}.'
   Live videos cannot be marked as watched: 'Ni ellir marcio ffrydiau byw a fideos sydd ar ddod fel rhai a wyliwyd nes iddynt orffen'
   Play in Background: "Chwarae yn y cefndir"
   Info panel source: 'Ffynhonnell: {source}'
@@ -2390,6 +2399,7 @@ Video:
   Save Thumbnail: Cadw Mân-lun
   IP block account hint: Gall OpenTubeX hefyd chwarae'r fideos hyn gyda'ch cyfrif YouTube. Mewngofnodwch o dan Gosodiadau > Cyfrifon a chysoni.
   Retry With YouTube Account: Rhoi cynnig arall arni gyda chyfrif YouTube
+  Watched On: Wedi gwylio ar {date}
 Playlist:
   Playlist Already Preloaded: "Mae holl fideos y rhestr chwarae eisoes wedi'u rhaglwytho"
   Playlist Preload Progress: "Yn rhaglwytho fideos: {completed} o {requested}"
@@ -2425,7 +2435,6 @@ Change Format:
     Legacy: Un ffeil sy'n cyfuno fideo a sain, wedi'i chyfyngu i gydraniadau is
     Audio: Sain yn unig, sy'n ddefnyddiol i arbed lled band neu wrando yn y cefndir
   yt-dlp Fallback Template: 'Nid oedd yt-dlp yn gallu darparu''r ffrydiau, felly defnyddir y peiriant mewnol yn ei le: {error}'
-  yt-dlp Default Clients Fallback: Nid oedd y cleientiaid yt-dlp dewisol yn gallu darparu ffrydiau y gellir eu chwarae; wrthi'n rhoi cynnig ar gleientiaid rhagosodedig yt-dlp yn eu lle
   Built-in Fallback Template: 'Nid oedd y peiriant mewnol yn gallu chwarae''r ffrwd; wrthi''n rhoi cynnig ar yt-dlp yn ei le: {error}'
 Share:
   Shared YouTube Link: "Dolen YouTube a rannwyd"
@@ -2677,6 +2686,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Dim ond yn ailddirwyn pan fu’r fideo wedi’i oedi am o leiaf mor hir â hyn. Gosodwch i 0 i ailddirwyn ar ôl pob saib."
     Normalize Loudness: 'Yn troi i lawr fideos sy''n uwch na''r rhan fwyaf, fel nad yw''r sain yn neidio rhwng fideos. Mae fideos tawel yn cadw eu sain. Yn gweithio dim ond ar gyfer fideos a lwythwyd gyda''r API Lleol.'
     Pause on Stream Recovery: "Pan fydd y ffrwd fideo yn methu a'r chwaraewr yn ei hail-lwytho neu'n newid i fformat neu beiriant arall, mae chwarae'n cael ei seibio ac mae'r gwall yn aros ar frig y chwaraewr nes i chi ei wrthod. Pan fydd wedi'i analluogi, mae chwarae'n parhau ac mae'r gwall yn ymddangos yn fyr fel hysbysiad."
+    Pause When Muted: "Yn seibio'r fideo pan fyddwch yn ei dawelu neu'n troi'r sain i lawr i 0, ac yn ailddechrau pan fyddwch yn troi'r sain yn ôl i fyny. Ar Android ac iOS, mae hyn hefyd yn berthnasol i sain cyfryngau'r ddyfais."
     Continue Playback When Screen Is Locked: 'Yn cadw sain yn chwarae yn y cefndir ac yn darparu rheolyddion cyfryngau Android. Diffoddwch hyn i oedi pan nad yw’r ap yn weladwy mwyach.'
     Switch to Audio in Background: 'Yn chwarae fformatau sain tra bo’r ap yn y cefndir neu’r sgrin i ffwrdd, sy’n arbed data a batri. Mae Llun-mewn-Llun yn cadw’r fideo. Mae’r fideo’n dychwelyd pan fyddwch yn agor yr ap eto. Mae angen parhau i chwarae pan fydd y sgrin wedi’i chloi.'
     Ignore Headphone Controls: 'Yn anwybyddu gorchmynion chwarae, oedi a hepgor o ddyfeisiau Bluetooth, clustffonau â gwifren ac allweddi cyfryngau ar fysellfyrddau, fel nad yw tapiau damweiniol ar glustffonau yn torri ar draws y chwarae. Mae''r rheolyddion yn yr ap ac yn yr hysbysiad cyfryngau yn dal i weithio.'
@@ -2737,6 +2747,7 @@ Tooltips:
     Bedtime Reminder: "Mae'n seibio'r fideo ac yn eich atgoffa i roi'r gorau i wylio rhwng yr amser dechrau a'r amser gorffen."
     Shorten View Counts: Mae'n dangos cyfrif gwylwyr, sylwadau a hoffiadau sylwadau y mae YouTube eisoes wedi'u talgrynnu ar ffurf fer, e.e. 14K yn lle 14,000. Dangosir yr union gyfrifon yn llawn bob amser.
     Blocked Items: Mae Cuddio yn tynnu fideos, rhestrau chwarae a sianeli sy'n cyfateb i'r rhestrau isod. Mae Niwlio yn eu dangos yn niwlog nes i chi eu datgelu. Mae Dangos yn anwybyddu'r rhestrau.
+    Show Watch Dates: Yn dangos o dan fideos sydd wedi'u gwylio mewn rhestrau fideo pryd y gwnaethoch eu gwylio ddiwethaf.
   Subscription Settings:
     Refresh These Feeds Together: "Pan fyddwch yn adnewyddu un o'r ffrydiau a dicwyd, mae'r ffrydiau eraill a dicwyd yn adnewyddu yn syth wedyn. Mae adnewyddiadau awtomatig yn dal i ddilyn cyfwng pob ffrwd ei hun."
     Fetch Feed on Startup: Pan fydd wedi'i alluogi, bydd OpenTubeX yn cyrchu eich ffrwd tanysgrifiadau'n awtomatig wrth gychwyn a phan agorir ffenestr newydd.
@@ -2777,6 +2788,7 @@ Tooltips:
     Always Show DeArrow Badge: Cadw'r botwm DeArrow yn weladwy ar fideos y mae DeArrow wedi amnewid eu teitl neu eu llun bach, yn lle dim ond wrth hofran.
   Twitch Account Settings:
     Sync Follows: Mae sianeli rydych chi'n eu dilyn ar Twitch yn cael eu dilyn yma hefyd, ac mae sianeli rydych chi'n eu dad-ddilyn yno yn cael eu dad-ddilyn yma. Mae dilyn neu ddad-ddilyn sianel Twitch yma yn gwneud yr un peth ar Twitch. Dim ond ychwanegu sianeli y mae'r cysoni cyntaf.
+    Earn Channel Points: "Tra byddwch yn gwylio ffrwd fyw, mae OpenTubeX yn dweud wrth Twitch bob munud eich bod yn gwylio, fel y mae gwefan Twitch yn ei wneud, fel eich bod yn ennill pwyntiau sianel ac yn cadw eich rhediadau gwylio. Mae pwyntiau bonws yn cael eu hawlio ar eich rhan. Nid yw tabiau incognito yn adrodd yr hyn rydych yn ei wylio."
 The playlist is at the beginning. Enable loop to continue playing: Mae'r rhestr chwarae ar y dechrau. Galluogwch ailadrodd i barhau i chwarae
 External link opening has been disabled in Settings → Privacy: Mae agor dolenni allanol wedi'i analluogi yn Gosodiadau → Preifatrwydd
 KeyboardShortcutPrompt:
@@ -3175,6 +3187,7 @@ Yattee Server:
     HTTPS required: Dim ond fideos o weinyddion Yattee sy'n defnyddio HTTPS y gall Android eu chwarae.
     Streams unavailable: Methu llwytho ffrydiau'r fideo hwn o'r gweinydd Yattee. Defnyddiwch “Profi'r Cysylltiad” yn Gosodiadau → Uwch i wirio'r gweinydd.
     Unreachable: Methodd â chyrraedd y gweinydd Yattee ({instance}). Gwiriwch yr URL ac a yw’r gweinydd yn rhedeg yn Gosodiadau → Uwch.
+    Invalid response: Anfonodd y gweinydd Yattee ({instance}) dudalen we neu ymateb annarllenadwy arall yn lle’r data y gofynnwyd amdano. Gwiriwch yr URL yn Gosodiadau → Uwch ac a yw dirprwy o flaen y gweinydd yn rhwystro’r cais.
 Yattee Fallback Warning: Mae'r cais hwn yn osgoi'r gweinydd Yattee rydych wedi'i ffurfweddu ac yn cysylltu'n uniongyrchol â YouTube, gan ddatgelu eich cyfeiriad IP.
 Update With Package Manager: 'Diweddaru gyda {packageManager}:'
 Update Command Copied: 'Wedi copïo''r gorchymyn diweddaru'
@@ -3292,6 +3305,7 @@ Invidious:
     Unreachable: Methodd â chyrraedd yr enghraifft Invidious ({instance}). Efallai ei bod i lawr neu’n rhwystro’ch cysylltiad. Rhowch gynnig ar enghraifft arall yn Gosodiadau → Uwch.
     Unreachable Web: Methodd â chyrraedd yr enghraifft Invidious ({instance}). Efallai ei bod i lawr, yn rhwystro’ch cysylltiad (megis VPN), neu heb benynnau CORS. Rhowch gynnig ar enghraifft arall yn Gosodiadau → Uwch.
     Server error: Dychwelodd yr enghraifft Invidious ({instance}) wall (HTTP {status}).
+    Invalid response: Anfonodd yr enghraifft Invidious ({instance}) dudalen we neu ymateb annarllenadwy arall yn lle’r data y gofynnwyd amdano. Efallai ei bod yn cyfyngu ar geisiadau neu’n gwirio am fotiau. Rhowch gynnig arall arni yn nes ymlaen neu dewiswch enghraifft arall yn Gosodiadau → Uwch.
 Thumbnail Saved: Mân-lun wedi'i gadw
 Thumbnail Save Failed: Methu cadw'r mân-lun. {error}
 Thumbnail File Not Found: Methu dod o hyd i'r mân-lun a gadwyd.
@@ -3327,6 +3341,35 @@ Twitch Account:
   Follow Failed: "Methu dilyn {name} ar Twitch: {error}"
   Unfollow Failed: "Methu dad-ddilyn {name} ar Twitch: {error}"
   Follows Synced: "Sianeli a ddilynir wedi'u cysoni o Twitch: {added} wedi'u hychwanegu, {removed} wedi'u tynnu"
+  Channel Points: "Pwyntiau sianel"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Amlygu fy neges"
+  Send a Message in Sub-Only Mode: "Anfon neges yn y modd tanysgrifwyr yn unig"
+  Unlock a Random Sub Emote: "Datgloi emote tanysgrifiwr ar hap"
+  Choose an Emote to Unlock: "Dewis emote i'w ddatgloi"
+  Modify a Single Emote: "Addasu un emote"
+  Emote Modifiers:
+    Black and White: "Du a gwyn"
+    Horizontal Flip: "Wedi'i fflipio'n llorweddol"
+    Sunglasses: "Sbectol haul"
+    Squished: "Wedi'i wasgu"
+    Thinking: "Meddwl"
+  Reward Paused: "Wedi’i oedi"
+  Reward Sold Out: "Wedi gwerthu allan ar gyfer y ffrwd hon"
+  Reward Cooldown: "Yn aros i ail-lwytho"
+  Reward Subscribers Only: "Tanysgrifwyr yn unig"
+  Reward No Emotes: "Mae gennych bob emote yn barod"
+  Reward Loading: "Yn llwytho…"
+  Reward Emotes Failed: "Methu llwytho eich emotes"
+  Reward Message: "Eich neges"
+  Redeem for: "Cyfnewid am {points}"
+  No Rewards: "Nid yw’r sianel hon yn cynnig gwobrau am bwyntiau sianel ar hyn o bryd."
+  Rewards Failed: "Methu llwytho’r gwobrau: {error}"
+  Not Enough Points: "Nid oes gennych ddigon o bwyntiau ar gyfer y wobr hon."
+  Reward Changed: "Mae’r sianel wedi newid y wobr hon. Gwiriwch hi a rhoi cynnig arall arni."
+  Redeem Failed: "Methu cyfnewid y wobr: {error}"
+  Reward Redeemed: "Wedi cyfnewid {reward}"
+  Emote Unlocked: "Wedi datgloi’r emote {emote}"
 Emote Picker:
   Emotes: Emotes
   Search Emotes: Chwilio am emotes

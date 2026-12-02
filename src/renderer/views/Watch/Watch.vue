@@ -304,6 +304,7 @@
                   :playlist-id="playlistId"
                   :playlist-type="playlistType"
                   :recommendations="hideRecommendedVideos ? [] : displayedRecommendations"
+                  @pause-player="pausePlayer"
                 />
               </template>
               <template #shorts-fullscreen-metadata>
@@ -437,11 +438,16 @@
               <div
                 class="errorWrapper"
               >
-                <ft-icon
-                  :icon="customErrorIcon || ['fas', 'circle-exclamation']"
-                  aria-hidden="true"
-                  class="errorIcon"
-                />
+                <div
+                  class="errorIconShape"
+                  :class="{ errorIconShapeCustom: customErrorIcon }"
+                >
+                  <ft-icon
+                    :icon="customErrorIcon || ['fas', 'circle-exclamation']"
+                    aria-hidden="true"
+                    class="errorIcon"
+                  />
+                </div>
                 <div class="errorContent">
                   <p
                     class="errorMessage"

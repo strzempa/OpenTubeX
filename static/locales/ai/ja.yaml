@@ -427,7 +427,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "投稿したコメントへの返信を監視"
     YouTube Account Settings: "YouTube アカウント"
-    Unofficial App Warning: "OpenTubeX は YouTube の公式アプリではありません。ログインすると、ここでの操作が Google アカウントに関連付けられます。Google は非公式アプリを使用するアカウントを制限または停止する場合があります。失っても構わないアカウントでのみログインしてください。"
+    Unofficial App Warning: "OpenTubeX は YouTube の公式アプリではありません。ログインすると、ここでの操作が Google アカウントに関連付けられます。Google は非公式アプリを使用するアカウントを制限または停止する場合があります。これまでのところ、サードパーティ製の YouTube アプリを使っただけでアカウントが停止された事例は知られていません。このアカウントを失うと深刻な問題になる場合は、別のアカウントでログインすることを検討してください。"
     Sign In Explanation: "OpenTubeX はテレビアプリと同じ方法でログインします。Google のウェブサイトで承認するため、OpenTubeX がパスワードを見ることはありません。ログイン情報はこのデバイスにのみ保存され、同期やバックアップの対象にはなりません。"
     Sign In: "ログイン"
     Sign In Anyway: "それでもログイン"
@@ -598,7 +598,9 @@ Settings:
       Close to Tray: "閉じるときにトレイに格納"
       Minimize to Tray: "最小化時にトレイに格納"
     Tray required for background refresh: "バックグラウンドでの登録チャンネルの更新が有効な間は、トレイアイコンが必要です。"
-    Show Video Menu Button: 動画メニューボタンを表示
+    Show Video Menu Button: "動画と再生リストにメニューボタンを表示"
+    Show Queue Menu Buttons: "キューにメニューボタンを表示"
+    Show Watch Playlist Menu Buttons: "再生リストパネルにメニューボタンを表示"
     Swipe to refresh: スワイプして更新
     Blur Thumbnails: サムネイルをぼかす
     Navigation:
@@ -965,6 +967,7 @@ Settings:
     Mono Audio: 'モノラル音声'
     Normalize Loudness: 'ラウドネスを正規化'
     Pause on Stream Recovery: "ストリーム復旧時に一時停止"
+    Pause When Muted: "ミュート時に一時停止"
     Buffering:
       Buffering: バッファリング
       Description: プレーヤーが動画をどれだけ先読みし、読み込んだまま保持するかを選択します。
@@ -1249,6 +1252,7 @@ Settings:
       System: システム（PATHまたはカスタムパス）
       Managed: OpenTubeXで管理
     Detected Version Template: '検出したyt-dlpのバージョン: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} は古いバージョンです。{minimum} 以降に更新しないと、YouTube の動画を再生できない場合があります。'
     Managed Not Downloaded: yt-dlpはまだダウンロードされていません。下のボタンをクリックしてダウンロードしてください。
     System yt-dlp Missing Warning: システムにyt-dlpが見つかりません。インストールするか、下でカスタムパスを指定するか、入手元を「OpenTubeXで管理」に変更してください。
     Download yt-dlp: yt-dlpをダウンロード
@@ -1543,6 +1547,7 @@ Settings:
       Paid Promotion Badge: 有料プロモーションのバッジ
       A-B Repeat: A-Bリピート
       Full Screen Video Title: 全ウィンドウ表示・全画面表示での動画タイトル
+    Show Watch Dates: 視聴日を表示
   Data Settings:
     Backup separate profile data: "このバックアップには、独立した {count} 件のプロフィールのデータも含まれており、それぞれのプロフィールに復元されます。"
     Subscription cache file: "このファイルには登録チャンネルの動画のキャッシュだけが含まれ、チャンネル自体は含まれません。代わりに profiles.db または登録チャンネルのエクスポートを選択してください。"
@@ -1608,6 +1613,7 @@ Settings:
     Individual data: "個別のデータ"
     Import: "インポート"
     Export: "エクスポート"
+    Import backup formats: "対応形式: OpenTubeX（.zip）、NewPipeバックアップ（.zip）"
   Sync Settings:
     Signed Out After Restore: 'このアプリのデータがバックアップまたは別のデバイスから復元されたため、同期からサインアウトしました。このデバイスを同期するには、もう一度サインインしてください。'
     Revoke Session Tabs Warning: "このデバイスの同期されたタブセットも削除されます。"
@@ -1859,6 +1865,7 @@ Settings:
     Revoke Failed: Twitch からログアウトしましたが、Twitch はログインの終了を確認しませんでした。Twitch の設定の「接続」から接続を解除できます。
     Signed out by Twitch: Twitch によってログインが終了されました。アカウントを引き続き使用するには、設定から再度ログインしてください。
     Sync Follows: フォロー中のチャンネルを Twitch と同期する
+    Earn Channel Points: "チャンネルポイントと視聴ストリークを獲得する"
     Synced: Twitch と同期しました
     Sync Failed: "Twitch と同期できませんでした: {error}"
 Tutorial:
@@ -1975,6 +1982,8 @@ Channel:
   Show refresh errors: "更新エラーを表示"
   Track removed videos: 消えた動画を追跡
 Video:
+  RegionRestricted: 'この動画はお住まいの国では視聴できません。'
+  RegionRestrictedAvailableIn: 'この動画はお住まいの国では視聴できません。視聴できる国：{countries}'
   Live videos cannot be marked as watched: 'ライブ配信と公開予定の動画は、終了するまで視聴済みにできません'
   Play in Background: "バックグラウンドで再生"
   Info panel source: '出典: {source}'
@@ -2354,6 +2363,7 @@ Video:
   Save Thumbnail: サムネイルを保存
   IP block account hint: OpenTubeX では、これらの動画を YouTube アカウントで再生することもできます。設定 > アカウントと同期 でログインしてください。
   Retry With YouTube Account: YouTube アカウントで再試行
+  Watched On: '{date} に視聴'
 Playlist:
   Playlist Already Preloaded: "プレイリストのすべての動画は先読み済みです"
   Playlist Preload Progress: "動画を先読み中: {requested} 本中 {completed} 本"
@@ -2388,7 +2398,6 @@ Change Format:
     Legacy: 動画と音声を一つにまとめたファイルです。低い解像度に制限されます
     Audio: 音声のみです。帯域幅の節約やバックグラウンド再生に適しています
   yt-dlp Fallback Template: 'yt-dlpでストリームを取得できないため、代わりに内蔵エンジンを使用します: {error}'
-  yt-dlp Default Clients Fallback: 優先するyt-dlpクライアントで再生可能なストリームを取得できないため、yt-dlpの既定のクライアントを試します
   Built-in Fallback Template: '内蔵エンジンでストリームを再生できないため、代わりにyt-dlpを試します: {error}'
 Share:
   Shared YouTube Link: "共有された YouTube リンク"
@@ -2639,6 +2648,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "この時間以上一時停止していた場合にのみ巻き戻します。0 にすると一時停止のたびに巻き戻します。"
     Normalize Loudness: 'ほとんどの動画より音が大きい動画の音量を下げ、動画間で音量が急に変わらないようにします。音が小さい動画の音量はそのままです。内部 API で読み込んだ動画でのみ機能します。'
     Pause on Stream Recovery: "動画ストリームが失敗し、プレーヤーが再読み込みするか別の形式やエンジンに切り替えたとき、再生を一時停止し、閉じるまでエラーをプレーヤー上部に表示します。オフにすると再生は続行され、エラーは通知として短時間表示されます。"
+    Pause When Muted: "動画をミュートするか音量を 0 にすると一時停止し、音量を再び上げると再開します。Android と iOS では、デバイスのメディア音量にも適用されます。"
     Continue Playback When Screen Is Locked: 'バックグラウンドで音声の再生を続け、Android のメディアコントロールを提供します。アプリが表示されなくなったときに一時停止するには無効にしてください。'
     Switch to Audio in Background: 'アプリがバックグラウンドにあるときや画面がオフのときに音声形式で再生し、データ通信量とバッテリーを節約します。ピクチャー・イン・ピクチャーでは動画のままです。アプリを再び開くと動画に戻ります。画面ロック中も再生を続ける設定が必要です。'
     Ignore Headphone Controls: 'Bluetooth デバイス、有線ヘッドホン、キーボードのメディアキーからの再生、一時停止、スキップのコマンドを無視し、イヤホンへの誤タップで再生が中断されないようにします。アプリ内とメディア通知のコントロールは引き続き使用できます。'
@@ -2699,6 +2709,7 @@ Tooltips:
     Bedtime Reminder: "開始時刻から終了時刻までの間、動画を一時停止して視聴をやめるようリマインドします。"
     Shorten View Counts: YouTubeですでに丸められた視聴回数、コメント数、コメントの高評価数を、14,000ではなく14Kのように省略表示します。正確な数値は常に省略せず表示します。
     Blocked Items: 「非表示」は下のリストに一致する動画、再生リスト、チャンネルを取り除きます。「ぼかす」は表示するまでぼかして表示します。「表示」はリストを無視します。
+    Show Watch Dates: 動画一覧で、視聴済みの動画の下に最後に視聴した日時を表示します。
   Subscription Settings:
     Refresh These Feeds Together: "チェックしたフィードのいずれかを更新すると、チェックした他のフィードもその直後に更新されます。自動更新は引き続き各フィードの間隔に従います。"
     Fetch Feed on Startup: 有効にすると、OpenTubeXの起動時と新しいウィンドウを開いたときに登録チャンネルのフィードを自動取得します。
@@ -2737,6 +2748,7 @@ Tooltips:
     Always Show DeArrow Badge: DeArrow によってタイトルまたはサムネイルが置き換えられた動画で、ホバー時だけでなく常に DeArrow ボタンを表示します。
   Twitch Account Settings:
     Sync Follows: Twitch でフォローしているチャンネルはここでもフォローされ、Twitch でフォローを解除したチャンネルはここでもフォローが解除されます。ここで Twitch チャンネルをフォローまたはフォロー解除すると、Twitch でも同じ操作が行われます。初回の同期ではチャンネルの追加のみを行います。
+    Earn Channel Points: "ライブ配信を視聴している間、OpenTubeX は Twitch のウェブサイトと同様に、視聴中であることを毎分 Twitch に伝えます。これによりチャンネルポイントを獲得し、視聴ストリークを維持できます。ボーナスポイントは自動で受け取ります。シークレットタブでは視聴内容を報告しません。"
 The playlist is at the beginning. Enable loop to continue playing: プレイリストの先頭です。続けて再生するにはループを有効にしてください
 External link opening has been disabled in Settings → Privacy: 「設定」→「プライバシー」で外部リンクを開く機能が無効になっています
 KeyboardShortcutPrompt:
@@ -3136,6 +3148,7 @@ Yattee Server:
     HTTPS required: Android では、HTTPS を使用する Yattee サーバーの動画しか再生できません。
     Streams unavailable: この動画のストリームを Yattee サーバーから読み込めませんでした。「設定」→「詳細設定」の「接続テスト」でサーバーを確認してください。
     Unreachable: Yattee サーバー ({instance}) に接続できませんでした。設定 → 詳細設定 で URL とサーバーが稼働しているか確認してください。
+    Invalid response: Yattee サーバー ({instance}) から、要求したデータではなくウェブページまたは読み取れない応答が返されました。設定 → 詳細設定 で URL を確認し、サーバーの前段にあるプロキシがリクエストをブロックしていないか確認してください。
 Yattee Fallback Warning: このリクエストは設定した Yattee サーバーを経由せず、YouTube に直接接続するため、IP アドレスが公開されます。
 Update With Package Manager: '{packageManager} で更新:'
 Update Command Copied: '更新コマンドをコピーしました'
@@ -3253,6 +3266,7 @@ Invidious:
     Unreachable: Invidious インスタンス ({instance}) に接続できませんでした。停止しているか、接続がブロックされている可能性があります。設定 → 詳細設定 で別のインスタンスを試してください。
     Unreachable Web: Invidious インスタンス ({instance}) に接続できませんでした。停止しているか、接続（VPN など）がブロックされているか、CORS ヘッダーが不足している可能性があります。設定 → 詳細設定 で別のインスタンスを試してください。
     Server error: Invidious インスタンス ({instance}) がエラーを返しました (HTTP {status})。
+    Invalid response: Invidious インスタンス ({instance}) から、要求したデータではなくウェブページまたは読み取れない応答が返されました。リクエストを制限しているか、ボットの確認を行っている可能性があります。しばらくしてからもう一度試すか、設定 → 詳細設定 で別のインスタンスを選択してください。
 Thumbnail Saved: サムネイルを保存しました
 Thumbnail Save Failed: サムネイルを保存できませんでした。{error}
 Thumbnail File Not Found: 保存したサムネイルが見つかりませんでした。
@@ -3288,6 +3302,35 @@ Twitch Account:
   Follow Failed: "Twitch で {name} をフォローできませんでした: {error}"
   Unfollow Failed: "Twitch で {name} のフォローを解除できませんでした: {error}"
   Follows Synced: "Twitch からフォロー中のチャンネルを同期しました: {added} 件追加、{removed} 件削除"
+  Channel Points: "チャンネルポイント"
+  Points Balance: "{name}：{points}"
+  Highlight My Message: "メッセージを強調表示"
+  Send a Message in Sub-Only Mode: "サブスク限定モードでメッセージを送信"
+  Unlock a Random Sub Emote: "ランダムなサブスクエモートをアンロック"
+  Choose an Emote to Unlock: "アンロックするエモートを選択"
+  Modify a Single Emote: "エモートを1つ変更"
+  Emote Modifiers:
+    Black and White: "白黒"
+    Horizontal Flip: "左右反転"
+    Sunglasses: "サングラス"
+    Squished: "つぶれ"
+    Thinking: "考え中"
+  Reward Paused: "一時停止中"
+  Reward Sold Out: "この配信では売り切れ"
+  Reward Cooldown: "クールダウン中"
+  Reward Subscribers Only: "サブスク限定"
+  Reward No Emotes: "すべてのエモートを持っています"
+  Reward Loading: "読み込み中…"
+  Reward Emotes Failed: "エモートを読み込めませんでした"
+  Reward Message: "メッセージ"
+  Redeem for: "{points} で引き換える"
+  No Rewards: "このチャンネルには現在、チャンネルポイントで引き換えられる特典がありません。"
+  Rewards Failed: "特典を読み込めませんでした: {error}"
+  Not Enough Points: "この特典に必要なポイントが足りません。"
+  Reward Changed: "チャンネルがこの特典を変更しました。内容を確認してもう一度お試しください。"
+  Redeem Failed: "特典を引き換えられませんでした: {error}"
+  Reward Redeemed: "{reward} を引き換えました"
+  Emote Unlocked: "エモート {emote} をアンロックしました"
 Emote Picker:
   Emotes: エモート
   Search Emotes: エモートを検索

@@ -432,7 +432,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "מעקב אחר תשובות לתגובות שאני מפרסם"
     YouTube Account Settings: "חשבון YouTube"
-    Unofficial App Warning: "OpenTubeX אינה אפליקציה רשמית של YouTube. הכניסה לחשבון מקשרת את מה שנעשה כאן לחשבון Google, ו־Google עלולה להגביל או לחסום חשבונות שמשתמשים באפליקציות לא רשמיות. יש להיכנס רק עם חשבון שאין בעיה לאבד."
+    Unofficial App Warning: "OpenTubeX אינה אפליקציה רשמית של YouTube. הכניסה לחשבון מקשרת את מה שנעשה כאן לחשבון Google, ו־Google עלולה להגביל או לחסום חשבונות שמשתמשים באפליקציות לא רשמיות. עד כה לא ידוע על מקרים שבהם חשבון נחסם רק בגלל שימוש באפליקציית YouTube של צד שלישי. אם אובדן החשבון הזה יהיה בעיה רצינית, כדאי לשקול להיכנס עם חשבון נפרד."
     Sign In Explanation: "OpenTubeX נכנס לחשבון כמו אפליקציית טלוויזיה: האישור מתבצע באתר של Google, ו־OpenTubeX אף פעם לא רואה את הסיסמה שלך. הכניסה נשמרת במכשיר הזה בלבד ואינה מסונכרנת או מגובה."
     Sign In: "כניסה"
     Sign In Anyway: "כניסה בכל זאת"
@@ -603,7 +603,9 @@ Settings:
       Close to Tray: "סגירה למגש המערכת"
       Minimize to Tray: "מזעור למגש המערכת"
     Tray required for background refresh: "סמל מגש המערכת נדרש כל עוד רענון המינויים ברקע מופעל."
-    Show Video Menu Button: הצגת כפתור תפריט הסרטון
+    Show Video Menu Button: "הצגת כפתורי תפריט בסרטונים וברשימות השמעה"
+    Show Queue Menu Buttons: "הצגת כפתורי תפריט בתור"
+    Show Watch Playlist Menu Buttons: "הצגת כפתורי תפריט בחלונית רשימת ההשמעה"
     Swipe to refresh: החלקה לרענון
     Blur Thumbnails: טשטוש תמונות ממוזערות
     Navigation:
@@ -972,6 +974,7 @@ Settings:
     Default Media Format:
       Default Media Format: 'תצורת המדיה כברירת המחדל'
     Pause on Stream Recovery: "השהה בעת שחזור הזרם"
+    Pause When Muted: "השהיה בעת השתקה"
     Buffering:
       Buffering: חציצה
       Description: בחירת כמות הווידאו שהנגן טוען מראש ושומר טעונה.
@@ -1264,6 +1267,7 @@ Settings:
       System: מערכת (PATH או נתיב מותאם אישית)
       Managed: מנוהל בידי OpenTubeX
     Detected Version Template: 'גרסת yt-dlp שזוהתה: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} מיושן. יש לעדכן אותו לגרסה {minimum} ומעלה, אחרת ייתכן שסרטוני YouTube לא יתנגנו.'
     Managed Not Downloaded: yt-dlp עדיין לא הורד. לחצו על הכפתור למטה כדי להוריד אותו.
     System yt-dlp Missing Warning: yt-dlp לא נמצא במערכת. התקינו אותו, הגדירו נתיב מותאם אישית למטה או החליפו את המקור ל"מנוהל בידי OpenTubeX".
     Download yt-dlp: הורדת yt-dlp
@@ -1561,6 +1565,7 @@ Settings:
       Paid Promotion Badge: תגית קידום ממומן
       A-B Repeat: חזרה A-B
       Full Screen Video Title: כותרת הסרטון בחלון מלא ובמסך מלא
+    Show Watch Dates: הצגת תאריכי צפייה
   Data Settings:
     Backup separate profile data: "הגיבוי הזה כולל גם את הנתונים של פרופיל נפרד אחד ({count}), והם ישוחזרו לאותו פרופיל. | הגיבוי הזה כולל גם את הנתונים של שני פרופילים נפרדים ({count}), והם ישוחזרו לאותם פרופילים. | הגיבוי הזה כולל גם את הנתונים של {count} פרופילים נפרדים, והם ישוחזרו לאותם פרופילים."
     Subscription cache file: "קובץ זה שומר במטמון רק את הסרטונים מהמינויים שלך, לא את הערוצים. יש לבחור במקום זאת profiles.db או ייצוא של המינויים."
@@ -1636,6 +1641,7 @@ Settings:
     Individual data: "נתונים בודדים"
     Import: "ייבוא"
     Export: "ייצוא"
+    Import backup formats: "תבניות נתמכות: OpenTubeX (.zip), גיבוי NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'הסנכרון נותק כי נתוני האפליקציה האלה שוחזרו מגיבוי או ממכשיר אחר. יש להתחבר שוב כדי לסנכרן את המכשיר הזה.'
     Revoke Session Tabs Warning: "גם קבוצות הכרטיסיות המסונכרנות של המכשיר הזה יימחקו."
@@ -1895,6 +1901,7 @@ Settings:
     Revoke Failed: היציאה מ־Twitch בוצעה, אך Twitch לא אישרה שהכניסה הסתיימה. אפשר לנתק אותה בחיבורים שבהגדרות Twitch.
     Signed out by Twitch: Twitch סיימה את הכניסה לחשבון. יש להיכנס שוב בהגדרות כדי להמשיך להשתמש בחשבון.
     Sync Follows: סנכרון ערוצים במעקב עם Twitch
+    Earn Channel Points: "צבירת נקודות ערוץ ורצפי צפייה"
     Synced: הסנכרון עם Twitch הושלם
     Sync Failed: "לא ניתן לסנכרן עם Twitch: {error}"
 Tutorial:
@@ -2020,6 +2027,8 @@ Channel:
   Show refresh errors: "הצגת שגיאות רענון"
   Track removed videos: מעקב אחר סרטונים שהוסרו
 Video:
+  RegionRestricted: 'סרטון זה אינו זמין במדינה שלך.'
+  RegionRestrictedAvailableIn: 'סרטון זה אינו זמין במדינה שלך. הוא זמין רק במדינות הבאות: {countries}.'
   Live videos cannot be marked as watched: 'אי אפשר לסמן שידורים חיים וסרטונים עתידיים כנצפו עד שהם מסתיימים'
   Play in Background: "הפעלה ברקע"
   Info panel source: 'מקור: {source}'
@@ -2411,6 +2420,7 @@ Video:
   Save Thumbnail: שמירת תמונה ממוזערת
   IP block account hint: OpenTubeX יכול גם להפעיל את הסרטונים האלה עם חשבון ה־YouTube שלך. יש להיכנס לחשבון תחת הגדרות > חשבונות וסנכרון.
   Retry With YouTube Account: ניסיון חוזר עם חשבון YouTube
+  Watched On: נצפה ב־{date}
 Playlist:
   Playlist Already Preloaded: "כל סרטוני הפלייליסט כבר נטענו מראש"
   Playlist Preload Progress: "טוען סרטונים מראש: {completed} מתוך {requested}"
@@ -2446,7 +2456,6 @@ Change Format:
     Legacy: קובץ יחיד המשלב וידאו ושמע, ברזולוציות נמוכות בלבד
     Audio: שמע בלבד, לחיסכון בתעבורה או להאזנה ברקע
   yt-dlp Fallback Template: 'yt-dlp לא הצליח לספק את הסטרימים, ולכן נעשה שימוש במנוע המובנה: {error}'
-  yt-dlp Default Clients Fallback: לקוחות yt-dlp המועדפים לא הצליחו לספק סטרימים שניתנים להפעלה, ולכן נעשה ניסיון עם לקוחות ברירת המחדל של yt-dlp
   Built-in Fallback Template: 'המנוע המובנה לא הצליח להפעיל את הסטרים, ולכן נעשה ניסיון עם yt-dlp: {error}'
 Share:
   Shared YouTube Link: "קישור YouTube ששותף"
@@ -2698,6 +2707,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "חוזר אחורה רק אם הסרטון היה מושהה לפחות זמן זה. הגדירו ל־0 כדי לחזור אחורה אחרי כל השהיה."
     Normalize Loudness: 'מנמיך סרטונים שרועשים יותר מרוב הסרטונים, כדי שעוצמת הקול לא תקפוץ בין סרטונים. סרטונים שקטים שומרים על עוצמת הקול שלהם. פועל רק בסרטונים שנטענו עם ה־API המקומי.'
     Pause on Stream Recovery: "כאשר זרם הווידאו נכשל והנגן טוען אותו מחדש או עובר לתבנית או למנוע אחרים, הניגון מושהה והשגיאה נשארת בראש הנגן עד שתסגור אותה. כשהאפשרות כבויה, הניגון ממשיך והשגיאה מוצגת לזמן קצר כהתראה."
+    Pause When Muted: "משהה את הסרטון כשמשתיקים אותו או מנמיכים את עוצמת הקול ל־0, וממשיך אותו כשמגבירים שוב את עוצמת הקול. ב־Android וב־iOS, זה חל גם על עוצמת המדיה של המכשיר."
     Continue Playback When Screen Is Locked: 'משאיר את השמע מתנגן ברקע ומספק פקדי מדיה של Android. יש לכבות אפשרות זו כדי להשהות כשהיישום אינו גלוי עוד.'
     Switch to Audio in Background: 'מנגן פורמטי שמע כל עוד האפליקציה פועלת ברקע או שהמסך כבוי, וכך חוסך בנתונים ובסוללה. תמונה בתוך תמונה שומרת על הווידאו. הווידאו חוזר כשפותחים שוב את האפליקציה. נדרש שההפעלה תימשך כשהמסך נעול.'
     Ignore Headphone Controls: 'מתעלם מפקודות הפעלה, השהיה ודילוג ממכשירי Bluetooth, מאוזניות חוטיות וממקשי מדיה במקלדות, כדי שנגיעות מקריות באוזניות לא יפריעו להפעלה. הפקדים באפליקציה ובהתראת המדיה ממשיכים לפעול.'
@@ -2758,6 +2768,7 @@ Tooltips:
     Bedtime Reminder: "משהה את הסרטון ומזכיר להפסיק לצפות בין שעת ההתחלה לשעת הסיום."
     Shorten View Counts: מציג ספירות צפיות, תגובות ולייקים לתגובות ש-YouTube כבר עיגלה בצורה מקוצרת, למשל 14K במקום 14,000. ספירות מדויקות תמיד מוצגות במלואן.
     Blocked Items: הסתרה מסירה סרטונים, רשימות השמעה וערוצים שתואמים לרשימות שלהלן. טשטוש מציג אותם מטושטשים עד שחושפים אותם. הצגה מתעלמת מהרשימות.
+    Show Watch Dates: מציג מתחת לסרטונים שנצפו ברשימות הסרטונים מתי צפית בהם לאחרונה.
   Subscription Settings:
     Refresh These Feeds Together: "כשמרעננים אחד מהפידים המסומנים, שאר הפידים המסומנים מתרעננים מיד אחריו. רענונים אוטומטיים עדיין פועלים לפי המרווח של כל פיד."
     Fetch Feed on Startup: כשהאפשרות מופעלת, OpenTubeX תטען אוטומטית את פיד המינויים עם ההפעלה ובפתיחת חלון חדש.
@@ -2798,6 +2809,7 @@ Tooltips:
     Always Show DeArrow Badge: משאיר את לחצן DeArrow גלוי בסרטונים שהכותרת או התמונה הממוזערת שלהם הוחלפו על ידי DeArrow, במקום רק במעבר עכבר מעליהם.
   Twitch Account Settings:
     Sync Follows: ערוצים שבמעקב ב־Twitch נכנסים למעקב גם כאן, וערוצים שהמעקב אחריהם מופסק שם יוצאים מהמעקב גם כאן. מעקב אחר ערוץ Twitch כאן או הפסקת המעקב אחריו עושים את אותו הדבר ב־Twitch. הסנכרון הראשון רק מוסיף ערוצים.
+    Earn Channel Points: "בזמן שאתם צופים בשידור חי, OpenTubeX מודיע ל-Twitch בכל דקה שאתם צופים, כפי שעושה האתר של Twitch, כדי שתצברו נקודות ערוץ ותשמרו על רצפי הצפייה שלכם. נקודות בונוס נאספות עבורכם. כרטיסיות גלישה בסתר לא מדווחות במה אתם צופים."
 The playlist is at the beginning. Enable loop to continue playing: רשימת ההשמעה בתחילתה. הפעילו לולאה כדי להמשיך לנגן
 External link opening has been disabled in Settings → Privacy: פתיחת קישורים חיצוניים הושבתה בהגדרות → פרטיות
 Screenshot Clipboard Success: צילום המסך נשמר בלוח
@@ -3200,6 +3212,7 @@ Yattee Server:
     HTTPS required: Android יכול להפעיל רק סרטונים משרתי Yattee שמשתמשים ב־HTTPS.
     Streams unavailable: לא ניתן לטעון את הזרמים של הסרטון הזה משרת Yattee. יש להשתמש ב„בדיקת החיבור” בהגדרות → מתקדם כדי לבדוק את השרת.
     Unreachable: לא ניתן להתחבר לשרת Yattee ({instance}). בדקו את הכתובת והאם השרת פועל בהגדרות ← מתקדם.
+    Invalid response: שרת Yattee ({instance}) שלח דף אינטרנט או תגובה אחרת שלא ניתן לקרוא במקום הנתונים המבוקשים. בדקו את הכתובת בהגדרות ← מתקדם והאם שרת מתווך (proxy) שלפני השרת חוסם את הבקשה.
 Yattee Fallback Warning: בקשה זו עוקפת את שרת Yattee שהגדרת ומתחברת ישירות ל־YouTube, תוך חשיפת כתובת ה־IP שלך.
 Update With Package Manager: 'עדכון באמצעות {packageManager}:'
 Update Command Copied: 'פקודת העדכון הועתקה'
@@ -3317,6 +3330,7 @@ Invidious:
     Unreachable: לא ניתן להתחבר לשרת Invidious ({instance}). ייתכן שהוא לא פעיל או חוסם את החיבור שלך. נסו שרת אחר בהגדרות ← מתקדם.
     Unreachable Web: לא ניתן להתחבר לשרת Invidious ({instance}). ייתכן שהוא לא פעיל, חוסם את החיבור שלך (כגון VPN) או חסרות לו כותרות CORS. נסו שרת אחר בהגדרות ← מתקדם.
     Server error: שרת Invidious ({instance}) החזיר שגיאה (HTTP {status}).
+    Invalid response: שרת Invidious ({instance}) שלח דף אינטרנט או תגובה אחרת שלא ניתן לקרוא במקום הנתונים המבוקשים. ייתכן שהוא מגביל בקשות או בודק אם מדובר בבוט. נסו שוב מאוחר יותר או בחרו שרת אחר בהגדרות ← מתקדם.
 Thumbnail Saved: התמונה הממוזערת נשמרה
 Thumbnail Save Failed: לא ניתן לשמור את התמונה הממוזערת. {error}
 Thumbnail File Not Found: לא ניתן למצוא את התמונה הממוזערת שנשמרה.
@@ -3352,6 +3366,35 @@ Twitch Account:
   Follow Failed: "לא ניתן לעקוב אחר {name} ב־Twitch: {error}"
   Unfollow Failed: "לא ניתן להפסיק לעקוב אחר {name} ב־Twitch: {error}"
   Follows Synced: "הערוצים שבמעקב סונכרנו מ־Twitch: {added} נוספו, {removed} הוסרו"
+  Channel Points: "נקודות ערוץ"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "הדגשת ההודעה שלי"
+  Send a Message in Sub-Only Mode: "שליחת הודעה במצב מנויים בלבד"
+  Unlock a Random Sub Emote: "פתיחת אימוג׳י מנויים אקראי"
+  Choose an Emote to Unlock: "בחירת אימוג׳י לפתיחה"
+  Modify a Single Emote: "שינוי אימוג׳י יחיד"
+  Emote Modifiers:
+    Black and White: "שחור-לבן"
+    Horizontal Flip: "היפוך אופקי"
+    Sunglasses: "משקפי שמש"
+    Squished: "מעוך"
+    Thinking: "חושב"
+  Reward Paused: "מושהה"
+  Reward Sold Out: "אזל בשידור הזה"
+  Reward Cooldown: "בהמתנה"
+  Reward Subscribers Only: "למנויים בלבד"
+  Reward No Emotes: "כבר יש לך את כל האימוג׳ים"
+  Reward Loading: "בטעינה…"
+  Reward Emotes Failed: "לא ניתן לטעון את האימוג׳ים שלך"
+  Reward Message: "ההודעה שלך"
+  Redeem for: "מימוש תמורת {points}"
+  No Rewards: "הערוץ הזה לא מציע כרגע פרסים תמורת נקודות ערוץ."
+  Rewards Failed: "לא ניתן לטעון את הפרסים: {error}"
+  Not Enough Points: "אין לך מספיק נקודות לפרס הזה."
+  Reward Changed: "הערוץ שינה את הפרס הזה. כדאי לבדוק אותו ולנסות שוב."
+  Redeem Failed: "לא ניתן לממש את הפרס: {error}"
+  Reward Redeemed: "מומש: {reward}"
+  Emote Unlocked: "האימוג׳י {emote} נפתח"
 Emote Picker:
   Emotes: אימוטים
   Search Emotes: חיפוש אימוטים

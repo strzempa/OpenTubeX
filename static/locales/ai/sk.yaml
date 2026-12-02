@@ -427,7 +427,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Sledovať odpovede na moje komentáre"
     YouTube Account Settings: "Účet YouTube"
-    Unofficial App Warning: "OpenTubeX nie je oficiálna aplikácia YouTube. Prihlásením sa to, čo tu robíte, prepojí s vaším účtom Google a Google môže účty, ktoré používajú neoficiálne aplikácie, obmedziť alebo zablokovať. Prihlasujte sa iba účtom, o ktorý si môžete dovoliť prísť."
+    Unofficial App Warning: "OpenTubeX nie je oficiálna aplikácia YouTube. Prihlásením sa to, čo tu robíte, prepojí s vaším účtom Google a Google môže účty, ktoré používajú neoficiálne aplikácie, obmedziť alebo zablokovať. Zatiaľ nie je známy žiadny prípad, keď by bol účet zablokovaný len pre používanie aplikácie YouTube tretej strany. Ak by pre vás strata tohto účtu bola vážnym problémom, zvážte prihlásenie samostatným účtom."
     Sign In Explanation: "OpenTubeX sa prihlasuje ako aplikácia pre televízory: prihlásenie schválite na webe Google a OpenTubeX nikdy neuvidí vaše heslo. Prihlásenie zostáva v tomto zariadení a nesynchronizuje sa ani nezálohuje."
     Sign In: "Prihlásiť sa"
     Sign In Anyway: "Napriek tomu sa prihlásiť"
@@ -598,7 +598,9 @@ Settings:
       Close to Tray: "Pri zatvorení skryť do systémovej lišty"
       Minimize to Tray: "Minimalizovať do systémovej lišty"
     Tray required for background refresh: "Ikona v systémovej lište je potrebná, kým je zapnutá aktualizácia odberov na pozadí."
-    Show Video Menu Button: Zobraziť tlačidlo ponuky videa
+    Show Video Menu Button: "Zobraziť tlačidlá ponuky pri videách a playlistoch"
+    Show Queue Menu Buttons: "Zobraziť tlačidlá ponuky v poradí prehrávania"
+    Show Watch Playlist Menu Buttons: "Zobraziť tlačidlá ponuky na paneli playlistu"
     Swipe to refresh: Obnoviť potiahnutím
     Blur Thumbnails: Rozmazať miniatúry
     Navigation:
@@ -965,6 +967,7 @@ Settings:
     Mono Audio: 'Mono zvuk'
     Normalize Loudness: 'Normalizovať hlasitosť'
     Pause on Stream Recovery: "Pozastaviť pri obnove streamu"
+    Pause When Muted: "Pozastaviť pri stlmení"
     Buffering:
       Buffering: Vyrovnávacia pamäť
       Description: Vyberte, koľko videa prehrávač načíta vopred a koľko ponechá načítaného.
@@ -1249,6 +1252,7 @@ Settings:
       System: Systém (PATH alebo vlastná cesta)
       Managed: Spravované aplikáciou OpenTubeX
     Detected Version Template: 'Zistená verzia yt-dlp: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} je zastaraný. Aktualizujte ho na {minimum} alebo novší, inak sa videá z YouTube nemusia prehrať.'
     Managed Not Downloaded: yt-dlp ešte nebol stiahnutý. Stiahnite ho tlačidlom nižšie.
     System yt-dlp Missing Warning: yt-dlp sa v systéme nenašiel. Nainštalujte ho, nastavte vlastnú cestu nižšie alebo zmeňte zdroj na „Spravované aplikáciou OpenTubeX“.
     Download yt-dlp: Stiahnuť yt-dlp
@@ -1543,6 +1547,7 @@ Settings:
       Paid Promotion Badge: Označenie platenej propagácie
       A-B Repeat: Opakovanie A-B
       Full Screen Video Title: Názov videa v režime celého okna a celej obrazovky
+    Show Watch Dates: Zobrazovať dátumy pozretia
   Data Settings:
     Backup separate profile data: "Táto záloha obsahuje aj údaje {count} samostatného profilu, ktoré sa obnovia do tohto profilu. | Táto záloha obsahuje aj údaje {count} samostatných profilov, ktoré sa obnovia do týchto profilov. | Táto záloha obsahuje aj údaje {count} samostatných profilov, ktoré sa obnovia do týchto profilov."
     Subscription cache file: "Tento súbor obsahuje iba vyrovnávaciu pamäť videí z vašich odberov, nie samotné kanály. Namiesto neho vyberte profiles.db alebo export odberov."
@@ -1608,6 +1613,7 @@ Settings:
     Individual data: "Jednotlivé údaje"
     Import: "Importovať"
     Export: "Exportovať"
+    Import backup formats: "Podporované formáty: OpenTubeX (.zip), záloha NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Synchronizácia bola odhlásená, pretože tieto údaje aplikácie boli obnovené zo zálohy alebo z iného zariadenia. Prihláste sa znova, aby ste toto zariadenie synchronizovali.'
     Revoke Session Tabs Warning: "Synchronizované sady kariet tohto zariadenia budú tiež odstránené."
@@ -1859,6 +1865,7 @@ Settings:
     Revoke Failed: Odhlásenie z Twitchu prebehlo, ale Twitch nepotvrdil ukončenie prihlásenia. Môžete ho odpojiť v časti Pripojenia v nastaveniach Twitchu.
     Signed out by Twitch: Twitch ukončil prihlásenie. Ak chcete účet ďalej používať, znova sa prihláste v Nastaveniach.
     Sync Follows: Synchronizovať sledované kanály s Twitchom
+    Earn Channel Points: "Získavať body kanála a série sledovania"
     Synced: Synchronizované s Twitchom
     Sync Failed: "Synchronizácia s Twitchom zlyhala: {error}"
 Tutorial:
@@ -1975,6 +1982,8 @@ Channel:
   Show refresh errors: "Zobrazovať chyby obnovenia"
   Track removed videos: Sledovať odstránené videá
 Video:
+  RegionRestricted: 'Toto video nie je vo vašej krajine dostupné.'
+  RegionRestrictedAvailableIn: 'Toto video nie je vo vašej krajine dostupné. Je dostupné iba v týchto krajinách: {countries}.'
   Live videos cannot be marked as watched: 'Živé prenosy a nadchádzajúce videá možno označiť ako pozreté až po ich skončení'
   Play in Background: "Prehrať na pozadí"
   Info panel source: 'Zdroj: {source}'
@@ -2354,6 +2363,7 @@ Video:
   Save Thumbnail: Uložiť miniatúru
   IP block account hint: OpenTubeX môže tieto videá prehrávať aj s vaším účtom YouTube. Prihláste sa v sekcii Nastavenia > Účty a synchronizácia.
   Retry With YouTube Account: Skúsiť znova s účtom YouTube
+  Watched On: Pozerané {date}
 Playlist:
   Playlist Already Preloaded: "Všetky videá v playliste sú už predbežne načítané"
   Playlist Preload Progress: "Predbežné načítavanie videí: {completed} z {requested}"
@@ -2388,7 +2398,6 @@ Change Format:
     Legacy: Jeden súbor so spojeným obrazom a zvukom, obmedzený na nižšie rozlíšenia
     Audio: Len zvuk, vhodné na úsporu šírky pásma alebo počúvanie na pozadí
   yt-dlp Fallback Template: 'yt-dlp neposkytol streamy, preto sa použije vstavaný modul: {error}'
-  yt-dlp Default Clients Fallback: Uprednostnení klienti yt-dlp neposkytli prehrateľné streamy, preto sa skúšajú predvolení klienti yt-dlp
   Built-in Fallback Template: 'Vstavaný modul nedokázal prehrať stream, preto sa skúša yt-dlp: {error}'
 Share:
   Shared YouTube Link: "Zdieľaný odkaz na YouTube"
@@ -2639,6 +2648,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Pretočí späť, len ak bolo video pozastavené aspoň takto dlho. Nastavením na 0 sa pretočí po každej pauze."
     Normalize Loudness: 'Stíši videá, ktoré sú hlasnejšie ako väčšina, aby hlasitosť medzi videami neskákala. Tiché videá si zachovajú svoju hlasitosť. Funguje len pri videách načítaných cez lokálne API.'
     Pause on Stream Recovery: "Keď video stream zlyhá a prehrávač ho znova načíta alebo prepne na iný formát či engine, prehrávanie sa pozastaví a chyba zostane v hornej časti prehrávača, kým ju nezavriete. Keď je vypnuté, prehrávanie pokračuje a chyba sa krátko zobrazí ako upozornenie."
+    Pause When Muted: "Pozastaví video, keď ho stlmíte alebo znížite hlasitosť na 0, a obnoví ho, keď hlasitosť znova zvýšite. V systémoch Android a iOS to platí aj pre hlasitosť médií zariadenia."
     Continue Playback When Screen Is Locked: 'Ponechá zvuk prehrávať na pozadí a poskytne ovládanie médií systému Android. Vypnutím sa prehrávanie pozastaví, keď aplikácia prestane byť viditeľná.'
     Switch to Audio in Background: 'Prehráva zvukové formáty, keď aplikácia beží na pozadí alebo je obrazovka vypnutá, čo šetrí dáta aj batériu. Obraz v obraze video zachová. Video sa vráti, keď aplikáciu znova otvoríte. Vyžaduje pokračovanie prehrávania pri zamknutej obrazovke.'
     Ignore Headphone Controls: 'Ignoruje príkazy na prehrávanie, pozastavenie a preskočenie z Bluetooth zariadení, káblových slúchadiel a multimediálnych klávesov na klávesniciach, aby náhodné ťuknutia na slúchadlá neprerušili prehrávanie. Ovládanie v aplikácii a v mediálnom upozornení naďalej funguje.'
@@ -2699,6 +2709,7 @@ Tooltips:
     Bedtime Reminder: "Medzi časom začiatku a konca pozastaví video a pripomenie vám, aby ste prestali sledovať."
     Shorten View Counts: Počty pozretí, komentárov a označení Páči sa mi to pri komentároch zobrazí v skrátenej podobe, ktorú už zaokrúhlila služba YouTube, napríklad 14 tis. namiesto 14 000. Presné počty sa vždy zobrazia celé.
     Blocked Items: Skryť odstráni videá, zoznamy skladieb a kanály, ktoré zodpovedajú zoznamom nižšie. Rozmazať ich zobrazí rozmazané, kým ich neodkryjete. Zobraziť zoznamy ignoruje.
+    Show Watch Dates: Pri pozretých videách v zoznamoch videí zobrazuje, kedy ste ich naposledy pozerali.
   Subscription Settings:
     Refresh These Feeds Together: "Keď obnovíte jeden zo zaškrtnutých kanálov, ostatné zaškrtnuté kanály sa obnovia hneď po ňom. Automatické obnovovanie sa naďalej riadi vlastným intervalom každého kanála."
     Fetch Feed on Startup: Po zapnutí OpenTubeX automaticky načíta kanál odberov pri spustení a otvorení nového okna.
@@ -2737,6 +2748,7 @@ Tooltips:
     Always Show DeArrow Badge: Ponechá tlačidlo DeArrow viditeľné na videách, ktorých názov alebo náhľad nahradil DeArrow, namiesto zobrazenia len pri prechode myšou.
   Twitch Account Settings:
     Sync Follows: Kanály, ktoré sledujete na Twitchi, sa sledujú aj tu, a kanály, ktoré tam prestanete sledovať, sa prestanú sledovať aj tu. Začatie alebo zrušenie sledovania kanála Twitch tu urobí to isté na Twitchi. Prvá synchronizácia kanály iba pridáva.
+    Earn Channel Points: "Keď sledujete živý prenos, OpenTubeX každú minútu oznámi Twitchu, že sledujete, rovnako ako web Twitchu, takže získavate body kanála a udržíte si série sledovania. Bonusové body sa vyzdvihnú za vás. Anonymné karty neoznamujú, čo sledujete."
 The playlist is at the beginning. Enable loop to continue playing: Zoznam videí je na začiatku. Ak chcete pokračovať v prehrávaní, zapnite opakovanie
 External link opening has been disabled in Settings → Privacy: Otváranie externých odkazov bolo vypnuté v časti Nastavenia → Súkromie
 KeyboardShortcutPrompt:
@@ -3136,6 +3148,7 @@ Yattee Server:
     HTTPS required: Android dokáže prehrávať videá iba zo serverov Yattee, ktoré používajú HTTPS.
     Streams unavailable: Streamy tohto videa sa nepodarilo načítať zo servera Yattee. Server skontrolujte pomocou „Testovať pripojenie“ v časti Nastavenia → Rozšírené.
     Unreachable: Nepodarilo sa spojiť so serverom Yattee ({instance}). Skontrolujte URL a či server beží v Nastavenia → Pokročilé.
+    Invalid response: Server Yattee ({instance}) poslal webovú stránku alebo inú nečitateľnú odpoveď namiesto požadovaných údajov. Skontrolujte URL v časti Nastavenia → Rozšírené a či požiadavku neblokuje proxy pred serverom.
 Yattee Fallback Warning: Táto požiadavka obchádza nastavený server Yattee a pripája sa priamo k YouTube, čím odhaľuje vašu IP adresu.
 Update With Package Manager: 'Aktualizovať pomocou {packageManager}:'
 Update Command Copied: 'Príkaz na aktualizáciu bol skopírovaný'
@@ -3253,6 +3266,7 @@ Invidious:
     Unreachable: Nepodarilo sa spojiť s inštanciou Invidious ({instance}). Môže byť nedostupná alebo blokovať vaše pripojenie. Skúste inú inštanciu v Nastavenia → Pokročilé.
     Unreachable Web: Nepodarilo sa spojiť s inštanciou Invidious ({instance}). Môže byť nedostupná, blokovať vaše pripojenie (napr. VPN) alebo jej chýbajú hlavičky CORS. Skúste inú inštanciu v Nastavenia → Pokročilé.
     Server error: Inštancia Invidious ({instance}) vrátila chybu (HTTP {status}).
+    Invalid response: Inštancia Invidious ({instance}) poslala webovú stránku alebo inú nečitateľnú odpoveď namiesto požadovaných údajov. Možno obmedzuje počet požiadaviek alebo kontroluje botov. Skúste to znova neskôr alebo vyberte inú inštanciu v časti Nastavenia → Rozšírené.
 Thumbnail Saved: Miniatúra uložená
 Thumbnail Save Failed: Miniatúru sa nepodarilo uložiť. {error}
 Thumbnail File Not Found: Uloženú miniatúru sa nepodarilo nájsť.
@@ -3288,6 +3302,35 @@ Twitch Account:
   Follow Failed: "Kanál {name} sa na Twitchi nepodarilo začať sledovať: {error}"
   Unfollow Failed: "Kanál {name} sa na Twitchi nepodarilo prestať sledovať: {error}"
   Follows Synced: "Sledované kanály synchronizované z Twitchu: pridané {added}, odstránené {removed}"
+  Channel Points: "Body kanála"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Zvýrazniť moju správu"
+  Send a Message in Sub-Only Mode: "Poslať správu v režime len pre odberateľov"
+  Unlock a Random Sub Emote: "Odomknúť náhodný emote pre odberateľov"
+  Choose an Emote to Unlock: "Vybrať emote na odomknutie"
+  Modify a Single Emote: "Upraviť jeden emote"
+  Emote Modifiers:
+    Black and White: "Čiernobiely"
+    Horizontal Flip: "Vodorovne prevrátený"
+    Sunglasses: "Slnečné okuliare"
+    Squished: "Stlačený"
+    Thinking: "Premýšľajúci"
+  Reward Paused: "Pozastavené"
+  Reward Sold Out: "Pre tento prenos vypredané"
+  Reward Cooldown: "Čaká sa na obnovenie"
+  Reward Subscribers Only: "Len pre odberateľov"
+  Reward No Emotes: "Už máte všetky emoty"
+  Reward Loading: "Načítava sa…"
+  Reward Emotes Failed: "Vaše emoty sa nepodarilo načítať"
+  Reward Message: "Vaša správa"
+  Redeem for: "Uplatniť za {points}"
+  No Rewards: "Tento kanál teraz neponúka žiadne odmeny za body kanála."
+  Rewards Failed: "Odmeny sa nepodarilo načítať: {error}"
+  Not Enough Points: "Na túto odmenu nemáte dosť bodov."
+  Reward Changed: "Kanál túto odmenu zmenil. Skontrolujte ju a skúste to znova."
+  Redeem Failed: "Odmenu sa nepodarilo uplatniť: {error}"
+  Reward Redeemed: "Uplatnené: {reward}"
+  Emote Unlocked: "Emote {emote} odomknutý"
 Emote Picker:
   Emotes: Emoty
   Search Emotes: Hľadať emoty

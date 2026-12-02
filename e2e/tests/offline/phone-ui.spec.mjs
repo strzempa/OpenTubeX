@@ -76,7 +76,7 @@ test.describe('phone UI', () => {
     const quick = page.locator('.quickSettingsMenu')
     await expect(quick).toBeVisible()
     await expect(quick).toHaveCSS('position', 'relative')
-    await page.locator('.mobileSheet[open]').evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)))
+    await page.locator('.mobileSheet[open]').evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished.catch(() => {}))))
     const headerBox = await page.locator('.mobileSheetHeader').boundingBox()
     const quickBox = await quick.boundingBox()
     expect(quickBox.y).toBeGreaterThanOrEqual(headerBox.y + headerBox.height - 1)
@@ -84,7 +84,7 @@ test.describe('phone UI', () => {
     const picker = page.locator('dialog[open]').last()
     await expect(picker.getByRole('searchbox', { name: 'Search', exact: true })).toBeVisible()
     await expect(picker.getByRole('searchbox', { name: 'Search', exact: true })).not.toBeFocused()
-    await picker.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)))
+    await picker.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished.catch(() => {}))))
     await attachScreenshot('mobile select search')
     await picker.locator('.selectDropdown').evaluate(element => { element.scrollTop = 100000 })
     await picker.getByRole('searchbox', { name: 'Search', exact: true }).fill('Deutsch')
@@ -119,7 +119,7 @@ test.describe('phone UI', () => {
     await page.locator('.phoneQueueButton').click()
     const sheet = page.locator('dialog[open]')
     await expect(sheet.locator('.queueItem')).toHaveCount(12)
-    await sheet.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)))
+    await sheet.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished.catch(() => {}))))
     const chooseQueueItemOption = async (item, option) => {
       await item.getByRole('button', { name: 'More options', exact: true }).click()
       await page.getByRole('menuitem', { name: option }).click()
@@ -156,9 +156,17 @@ test.describe('phone UI', () => {
     await chooseQueueItemOption(sheet.locator('.queueItem').first(), /^Move video down$/i)
     await expect(sheet.locator('.queueItem').nth(1)).toContainText('Queue item 0')
     await sheet.locator('.queueItems').evaluate(element => { element.scrollTop = 100000 })
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < 10; i++) {
       await chooseQueueItemOption(sheet.locator('.queueItem').last(), 'Remove from Queue')
     }
+    // Without the optional menu buttons, the long-press menu offers the queue actions.
+    await page.evaluate(() => window.$store.dispatch('updateShowQueueMenuButtons', false))
+    await expect(sheet.getByRole('button', { name: 'More options', exact: true })).toHaveCount(0)
+    await sheet.locator('.queueItem').last().locator('.title').evaluate(element => element.dispatchEvent(new PointerEvent('contextmenu', {
+      bubbles: true, cancelable: true, pointerType: 'touch'
+    })))
+    await page.locator('.mobileLinkActions').getByRole('menuitem', { name: 'Remove from Queue', exact: true }).click()
+    await expect(sheet.locator('.queueItem')).toHaveCount(1)
     await expectNoScrollbarOverflow(sheet.locator('.queueItems'))
     await sheet.locator('.mobileSheetHeader').getByRole('button', { name: 'Close', exact: true }).click()
     await expect(sheet).toHaveCount(0)

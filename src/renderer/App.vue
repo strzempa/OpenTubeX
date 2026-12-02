@@ -154,6 +154,7 @@
         ref="changeLogScroller"
         v-overlay-scrollbars
         class="changeLogText"
+        :style="changeLogAlertIconStyle"
         dir="ltr"
         lang="en"
       >
@@ -450,9 +451,9 @@
                       class="mobileLinkSubmenuArrow"
                       aria-hidden="true"
                     />
-                    <!-- Image icons cannot turn into the check mark. -->
+                    <!-- For rows whose icon does not already turn into the check mark, such as images. -->
                     <FtIcon
-                      v-else-if="action.checked && typeof action.icon === 'string'"
+                      v-else-if="action.checked && action.icon?.[1] !== 'check'"
                       class="mobileLinkActionCheck"
                       :icon="['fas', 'check']"
                       aria-hidden="true"
@@ -618,6 +619,7 @@
               v-if="getUsableTabSwitcherPreviewUrl(tab)"
               :src="tabSwitcherPreviewUrls[tab.id]"
               :alt="`${tab.title} preview`"
+              :class="{ tabPageCapture: isPageCapture(tabSwitcherPreviewUrls[tab.id]) }"
               loading="lazy"
               decoding="async"
               draggable="false"
@@ -691,6 +693,8 @@ import { initializeCapacitorYtDlp, ytDlp } from './helpers/ytDlp'
 import { managedToolErrorMessage } from './helpers/managedToolErrors'
 import { playDownloadedFile, refreshDownloadRecords } from './helpers/downloadPlayback'
 import { supportsYtDlp } from './helpers/ytDlpCapabilities'
+import { isOutdatedYtDlpVersion, minimumRecommendedYtDlpVersion } from '../ytDlpVersion'
+import { hasConfiguredRestrictedPlaybackAuthentication } from './helpers/restricted-playback'
 import { setAndroidAppActive, setAndroidAppVisible } from './helpers/appVisibility.js'
 import { initializeShimmerVisibility } from './helpers/shimmerVisibility.js'
 import { createAppShortcuts, getAppShortcutPath } from './helpers/appShortcuts'
@@ -723,9 +727,9 @@ import TabContent from './components/TabContent/TabContent.vue'
 import FtPrompt from './components/FtPrompt/FtPrompt.vue'
 import { initializeAndroidIncomingShare } from './helpers/androidIncomingShare'
 import { handleRestoredAndroidAppData } from './helpers/androidStorage'
-import { extractSharedMediaLink, extractSharedYoutubeLink } from './helpers/sharedYoutubeLink'
 import { getExternalUrlRoute, shouldOpenExternalMediaUrl } from './helpers/externalMediaUrl'
 import { isExternalMediaHistoryId } from './helpers/externalMediaHistory'
+import { openExternalMediaInExternalPlayer } from './helpers/externalMediaPlayer'
 import DigitalWellbeing from './components/DigitalWellbeing/DigitalWellbeing.vue'
 import FtButton from './components/FtButton/FtButton.vue'
 import FtToast from './components/FtToast/FtToast.vue'
@@ -734,6 +738,8 @@ import FtProgressBar from './components/FtProgressBar/FtProgressBar.vue'
 import FtContextMenu from './components/FtContextMenu/FtContextMenu.vue'
 import { lockBodyScroll, unlockBodyScroll } from './components/FtPrompt/scrollLock'
 import { vSaferHtml } from './directives/vSaferHtml.js'
+import { getLoadedIconData } from './icons/registerMappedIcons.js'
+import { resolveIconifyId } from './icons/resolveIconifyId.js'
 
 import store from './store/index'
 import { isSyncServerOidcCallbackUrl } from './helpers/sync-server-oidc'
@@ -784,7 +790,7 @@ import {
 } from './helpers/mobileLinkActions'
 import { startProgressBarOperation } from './helpers/progressBar'
 import { initializePlatformInfo, isLinuxWayland, supportsAutoPictureInPictureMinimize } from './helpers/platform'
-import { cacheStartupAppearance, revealStartupSplash } from './helpers/startupSplash'
+import { cacheStartupAppearance, revealStartupSplash, whenStartupSplashHidden } from './helpers/startupSplash'
 import { mirrorAppState, useRootClass } from './helpers/rootClasses'
 import {
   shouldShowProgressStartToast,
@@ -850,7 +856,8 @@ import { initializeCapacitorTabAvatars } from './tabs/capacitorTabAvatars'
 import { initializeCapacitorTabService } from './tabs/CapacitorTabService'
 import { tabMediaCoordinator } from './tabs/TabMediaCoordinator'
 import { tabRuntimeRegistry } from './tabs/TabRuntimeRegistry'
-import { getTabAvatarUrl, getTabPageIcon, getTabPreviewFallbackUrl } from './tabs/tabPreview'
+import { getTabAvatarUrl, getTabPageIcon, getTabPreviewFallbackUrl, isPageCapture } from './tabs/tabPreview'
+import { tabPreviewFilter } from './tabs/tabPreviewFilter'
 import { preloadResolvedRoute, preloadUtilityRoutes, SettingsWindow } from './router/index'
 import { installRoutePreloadIntent } from './helpers/routePreloadIntent'
 import { installVideoPrefetchIntent } from './helpers/videoPrefetchIntent'
@@ -1723,6 +1730,12 @@ async function initializeManagedExternalSoftware(requestedUpdates = null) {
     binariesToUpdate.push('ffmpeg')
   }
 
+  // An update replaces an outdated managed yt-dlp below
+  const outdatedYtDlpReported = info.ytDlp.available && !binariesToUpdate.includes('yt-dlp') &&
+    notifyAboutOutdatedYtDlp(info.ytDlp.version, isCapacitor || store.getters.getYtDlpSource === 'managed')
+  // The outdated warning already offers its update
+  const notOffered = outdatedYtDlpReported ? ['yt-dlp'] : []
+
   const settingUpdates = []
   if (missingBinaries.includes('yt-dlp') && store.getters.getYtDlpSource !== 'managed') {
     settingUpdates.push(store.dispatch('updateYtDlpSource', 'managed'))
@@ -1735,7 +1748,7 @@ async function initializeManagedExternalSoftware(requestedUpdates = null) {
 
   if (binariesToUpdate.length === 0) {
     if (updateMode === 'ask' && requestedUpdates === null) {
-      await notifyAboutManagedExternalSoftwareUpdates([])
+      await notifyAboutManagedExternalSoftwareUpdates(notOffered)
     }
     return
   }
@@ -1860,22 +1873,98 @@ async function initializeManagedExternalSoftware(requestedUpdates = null) {
   }
 
   if (updateMode === 'ask' && requestedUpdates === null) {
-    await notifyAboutManagedExternalSoftwareUpdates(missingManagedBinaries)
+    await notifyAboutManagedExternalSoftwareUpdates([...missingManagedBinaries, ...notOffered])
   }
+}
+
+// The outdated yt-dlp version the user was last told about, with the minimum it
+// missed, so each one is reported once.
+const OUTDATED_YT_DLP_NOTICE_KEY = 'outdatedYtDlpNotice'
+/** @type {AbortController | null} closes the outdated warning once it no longer applies */
+let outdatedYtDlpToast = null
+
+/**
+ * Asks to update a yt-dlp older than the one playback is verified with.
+ * @param {string} version
+ * @param {boolean} managed whether OpenTubeX can update it
+ * @returns {boolean} whether the warning was shown
+ */
+function notifyAboutOutdatedYtDlp(version, managed) {
+  const signedIn = hasConfiguredRestrictedPlaybackAuthentication(store.getters)
+  if (!isOutdatedYtDlpVersion(version, signedIn)) {
+    forgetOutdatedYtDlpNotice()
+    return false
+  }
+  const minimum = minimumRecommendedYtDlpVersion(signedIn)
+  // Configuring cookies later raises the minimum, which is reported again
+  const notice = `${version} ${minimum}`
+  if (localStorage.getItem(OUTDATED_YT_DLP_NOTICE_KEY) === notice) {
+    return false
+  }
+  localStorage.setItem(OUTDATED_YT_DLP_NOTICE_KEY, notice)
+  outdatedYtDlpToast?.abort()
+  outdatedYtDlpToast = new AbortController()
+
+  const message = t('Settings.External Software Settings.Outdated yt-dlp Template', { version, minimum })
+  const target = getSettingsNotificationTarget('external-software')
+  showToast({
+    message,
+    time: Infinity,
+    abortSignal: outdatedYtDlpToast.signal,
+    icon: ['fas', 'triangle-exclamation'],
+    buttons: [
+      { label: t('Cancel') },
+      managed
+        ? {
+            label: t('Settings.External Software Settings.Update yt-dlp'),
+            icon: ['fas', 'download'],
+            primary: true,
+            action: () => {
+              initializeManagedExternalSoftware(['yt-dlp'])
+                .catch(error => console.error('Failed to update yt-dlp', error))
+            }
+          }
+        : {
+            // A system yt-dlp updates through its package manager, or the source can be switched
+            label: t('Settings.Settings'),
+            icon: ['fas', 'gear'],
+            primary: true,
+            action: () => {
+              store.commit('setSettingsWindowSection', target.query.section)
+              store.dispatch('showSettingsWindow')
+            }
+          }
+    ]
+  })
+  recordNotification({
+    kind: 'tool-outdated',
+    ...target,
+    title: t('Settings.External Software Settings.External Software Settings'),
+    body: message
+  })
+  return true
+}
+
+function forgetOutdatedYtDlpNotice() {
+  outdatedYtDlpToast?.abort()
+  outdatedYtDlpToast = null
+  if (localStorage.getItem(OUTDATED_YT_DLP_NOTICE_KEY) === null) return
+  localStorage.removeItem(OUTDATED_YT_DLP_NOTICE_KEY)
+  removeOverNotifications(entry => entry.kind === 'tool-outdated')
 }
 
 /**
  * Checks installed managed tools and offers an explicit update action.
- * @param {('yt-dlp' | 'ffmpeg' | 'ffprobe')[]} binariesInstalledThisRun
+ * @param {('yt-dlp' | 'ffmpeg' | 'ffprobe')[]} skippedBinaries installed this run, or offered by another prompt
  */
-async function notifyAboutManagedExternalSoftwareUpdates(binariesInstalledThisRun) {
+async function notifyAboutManagedExternalSoftwareUpdates(skippedBinaries) {
   await initializeNetworkRecovery().run('managed-tools', async () => {})
   const candidates = []
-  if ((isCapacitor || store.getters.getYtDlpSource === 'managed') && !binariesInstalledThisRun.includes('yt-dlp')) {
+  if ((isCapacitor || store.getters.getYtDlpSource === 'managed') && !skippedBinaries.includes('yt-dlp')) {
     candidates.push('yt-dlp')
   }
   if (!isCapacitor && store.getters.getYtDlpFfmpegSource === 'managed' &&
-    !binariesInstalledThisRun.includes('ffmpeg') && !binariesInstalledThisRun.includes('ffprobe')) {
+    !skippedBinaries.includes('ffmpeg') && !skippedBinaries.includes('ffprobe')) {
     candidates.push('ffmpeg')
   }
 
@@ -2008,6 +2097,8 @@ onMounted(async () => {
   let tabsReady = Promise.resolve()
   if (supportsYtDlp) {
     removeYtDlpBinaryUpdatedListener = ytDlp.addYtDlpBinaryUpdatedListener(() => {
+      // Covers updates started from the settings too. A managed yt-dlp is current after one.
+      forgetOutdatedYtDlpNotice()
       import('./helpers/player/ytDlpPlayback')
         .then(({ invalidateAllYtDlpPlaybackSources }) => invalidateAllYtDlpPlaybackSources())
         .catch(error => console.error('Failed to invalidate yt-dlp playback sources', error))
@@ -2236,7 +2327,9 @@ onMounted(async () => {
       })
     }
 
-    startSubscriptionAutoRefresh()
+    // Setting it up takes a while with many subscriptions, and the splash waits
+    // for the main thread to reveal the app.
+    whenStartupSplashHidden(startSubscriptionAutoRefresh)
 
     await nextTick()
     // Startup prompts teleport into .app, which only exists after dataReady renders.
@@ -2840,6 +2933,27 @@ updateThumbnailListSize()
 const showReleaseNotes = ref(false)
 const changeLogTitle = ref('')
 const updateChangelog = ref('')
+// GitHub's alert icons, see the githubAlert extension in releaseNotesMarkdown
+const CHANGE_LOG_ALERT_ICONS = {
+  note: 'circle-info',
+  tip: 'lightbulb',
+  important: 'comment-exclamation',
+  warning: 'triangle-exclamation',
+  caution: 'octagon-exclamation'
+}
+// Sanitized release notes cannot mount FtIcon, so the alert titles mask
+// these glyphs of the selected pack instead.
+const changeLogAlertIconStyle = computed(() => Object.fromEntries(
+  Object.entries(CHANGE_LOG_ALERT_ICONS).flatMap(([type, name]) => {
+    const icon = getLoadedIconData(resolveIconifyId(name))
+    if (!icon) {
+      return []
+    }
+    // Iconify's default glyph size
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${icon.width ?? 16} ${icon.height ?? 16}">${icon.body}</svg>`
+    return [[`--change-log-alert-icon-${type}`, `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`]]
+  })
+))
 /** @type {import('vue').Ref<{ packageManager: string, command: string } | null>} */
 const packageManagerUpdate = ref(null)
 useScrollClamp(useTemplateRef('changeLogScroller'), useTemplateRef('changeLogContent'))
@@ -3212,16 +3326,18 @@ function navigateFromCommandPalette(location) {
 }
 
 async function playLibraryVideoFromCommandPalette(video, location) {
-  // The external player only takes YouTube videos
-  if (!isElectron || store.getters.getExternalPlayer === '' || store.getters.getDefaultViewingMode !== 'external_player' ||
-    isExternalMediaHistoryId(video.videoId)) {
+  if (!isElectron || store.getters.getExternalPlayer === '' || store.getters.getDefaultViewingMode !== 'external_player') {
     return navigateFromCommandPalette(location)
   }
-  const history = store.getters.getHistoryCacheById[video.videoId]
-  const saveProgress = ['auto', 'semi-auto'].includes(store.getters.getWatchedProgressSavingMode)
   // The viewer can switch tabs while the player launches
   const incognito = store.getters.getTabIncognito(presentedTabId.value)
   tabMediaCoordinator.dispatchAction('pause', {}, presentedTabId.value)
+  if (isExternalMediaHistoryId(video.videoId)) {
+    await openExternalMediaInExternalPlayer(video, incognito)
+    return
+  }
+  const history = store.getters.getHistoryCacheById[video.videoId]
+  const saveProgress = ['auto', 'semi-auto'].includes(store.getters.getWatchedProgressSavingMode)
   const opened = await openInExternalPlayer({
     videoId: video.videoId,
     // Palette results have no position within a remote playlist.
@@ -4100,6 +4216,13 @@ function loadTabSwitcherPreviews() {
   })
 }
 
+// Captures only match the grayscale filter they were taken with.
+watch(tabPreviewFilter, () => {
+  if (!tabSwitcherVisible.value) return
+  tabSwitcherPreviewUrls.value = {}
+  loadTabSwitcherPreviews()
+})
+
 function getUsableTabSwitcherAvatarUrl(tab) {
   const avatarUrl = getTabAvatarUrl(tab) || getTabPreviewFallbackUrl(tab)
   return avatarUrl !== tabSwitcherFailedAvatarUrls.value[tab.id] ? avatarUrl : null
@@ -4521,7 +4644,8 @@ function handleInternalLinkShortcut(event, link) {
     doCreateNewWindow: event.shiftKey,
     doCreateNewTab: !event.shiftKey,
     makeActive: isCtrlOrCmdClick,
-    lazyLoad: isUnloadedBackgroundTabClick(event)
+    lazyLoad: isUnloadedBackgroundTabClick(event),
+    morphFrom: link
   })
   return true
 }
@@ -4561,7 +4685,8 @@ async function handleMobileLinkContextMenu(event) {
   if (!mobileContextActions.value && !mobileContextLink.value) rememberMobileContextFocus()
   const channel = getChannelLinkDetails(link, getAppLinkUrl(link.href))
   mobileContextActions.value = channel
-    ? { title: channel.name, actions: getChannelLinkMenuItems(channel, t) }
+    // The sheet copies the address of links to other sites itself
+    ? { title: channel.name, actions: getChannelLinkMenuItems(channel, t, { copyLink: !channel.url }) }
     : null
   mobileContextLink.value = link
   await nextTick()
@@ -4802,7 +4927,8 @@ function handleLinkClick(event, link) {
       doCreateNewTab,
       isMiddleClick,
       lazyLoad: isUnloadedBackgroundTabClick(event),
-      channelTitle: linkText.startsWith('@') ? linkText : undefined
+      channelTitle: linkText.startsWith('@') ? linkText : undefined,
+      morphFrom: link
     })
   } else if (platformChannel) {
     openInternalPath({
@@ -4810,7 +4936,8 @@ function handleLinkClick(event, link) {
       doCreateNewWindow,
       doCreateNewTab,
       makeActive: !isMiddleClick,
-      lazyLoad: isUnloadedBackgroundTabClick(event)
+      lazyLoad: isUnloadedBackgroundTabClick(event),
+      morphFrom: link
     })
   } else {
     handleExternalLink(href, { background: isMiddleClick })
@@ -4833,7 +4960,8 @@ async function handleYoutubeLink(href, {
   isMiddleClick = false,
   lazyLoad = false,
   channelTitle = undefined,
-  tabId = null
+  tabId = null,
+  morphFrom = null
 } = {}) {
   // The viewer can switch tabs while the link resolves, so the link stays with the tab it came from
   const sourceTabId = tabId ?? (navigation ? navigation.getPresentedTabId() : null)
@@ -4850,7 +4978,7 @@ async function handleYoutubeLink(href, {
         state: options.title ? { tabTitle: options.title } : undefined
       })
     }
-    return openInternalPath({ ...options, lazyLoad, incognito })
+    return openInternalPath({ ...options, lazyLoad, incognito, morphFrom })
   }
 
   switch (result.urlType) {
@@ -5004,8 +5132,12 @@ function openExternalMedia(url, doCreateNewTab = false) {
   return openInternalPath({ ...getExternalUrlRoute(url), doCreateNewTab })
 }
 
+// Autolinker, which finds the links, would otherwise load with the app's startup bundle.
+const loadSharedLinkParsers = () => import('./helpers/sharedYoutubeLink')
+
 async function handleAndroidSharedText(text) {
   const id = ++sharedYoutubeLinkId
+  const { extractSharedMediaLink, extractSharedYoutubeLink } = await loadSharedLinkParsers()
   const url = extractSharedYoutubeLink(text)
   const mediaUrl = !url && supportsYtDlp ? extractSharedMediaLink(text, store.getters.getCurrentInvidiousInstanceUrl) : null
   if (mediaUrl) {

@@ -87,7 +87,7 @@
 
 body {
   margin: 0;
-  min-block-size: 100vh;
+  min-block-size: 100vb;
   font-family: var(--app-font-family);
   font-size: 16px;
   color: var(--primary-text-color);
@@ -280,7 +280,8 @@ body,
 }
 
 /* Content-only grayscale keeps the interface colors. Images the user picked, such as profile
-   pictures and custom icons, belong to the interface. These rules have no specificity, so rules that
+   pictures and custom icons, belong to the interface. Tab previews are screenshots of the page,
+   which already show its filtered content. These rules have no specificity, so rules that
    already filter content, such as blurred thumbnails, win and add var(--content-filter,) themselves. */
 :root.grayscaleContent {
   --content-filter: grayscale(1);
@@ -291,7 +292,7 @@ body,
 }
 
 :where(:root.grayscaleContent) :where(.ft-custom-icon, .appIconPreset) :where(img),
-:where(:root.grayscaleContent) :where(.profileIconImage, .cropCanvas) {
+:where(:root.grayscaleContent) :where(.profileIconImage, .cropCanvas, .tabPageCapture) {
   filter: none;
 }
 
@@ -2632,15 +2633,20 @@ a:any-link {
   z-index: 1;
 }
 
-/* Animate only a thumbnail copy; creating a background tab must not wait for
-   document snapshots or freeze the subscriptions feed while it loads. */
-.newTabThumbnailMorph {
+/* Animate only a copy of the source; creating a background tab must not wait
+   for document snapshots or freeze the subscriptions feed while it loads. */
+.newTabMorph {
   position: fixed;
   z-index: 20000;
   margin: 0;
   object-fit: cover;
   pointer-events: none;
   transform-origin: top left;
+}
+
+/* Sources without a loaded image, such as text links, morph as a box. */
+.newTabMorphBox {
+  background-color: var(--selected-container-color);
 }
 
 ::view-transition-old(root),

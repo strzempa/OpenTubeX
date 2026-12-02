@@ -182,6 +182,7 @@ export const BASIC_QUICK_SETTING_DEFINITIONS = Object.freeze([
   ['autoplayNextShort', 'Settings.Player Settings.Autoplay Next Short', 'playback', ['fas', 'autoplay'], { disabledWhen: settings => !settings.useCustomShortsPlayer }],
   ['keepPlayerVisibleOnScroll', 'Settings.Player Settings.Keep Player Visible When Scrolling', 'playback', ['fas', 'compress']],
   ['rememberVolume', 'Settings.Player Settings.Remember Volume', 'playback', ['fas', 'volume-high'], { capacitorUnsupported: true }],
+  ['pauseWhenMuted', 'Settings.Player Settings.Pause When Muted', 'playback', ['fas', 'volume-xmark']],
   ['enableSkipSilenceByDefault', 'Settings.Player Settings.Enable Skip Silence by Default', 'playback', ['fas', 'volume-xmark'], { iosUnsupported: true, disabledWhen: settings => !settings.showSkipSilenceButton }],
   {
     id: 'holdPlaybackRateMultiplier',
@@ -208,6 +209,7 @@ export const BASIC_QUICK_SETTING_DEFINITIONS = Object.freeze([
   ['hideLiveStreams', 'Settings.Distraction Free Settings.Hide Live Streams', 'content', ['fas', 'tower-broadcast']],
   ['hideUpcomingPremieres', 'Settings.Distraction Free Settings.Hide Upcoming Premieres', 'content', ['fas', 'calendar-days']],
   ['hideChapters', 'Settings.Distraction Free Settings.Hide Chapters', 'content', ['fas', 'bars-progress']],
+  ['showWatchDates', 'Settings.Distraction Free Settings.Show Watch Dates', 'content', ['fas', 'clock-rotate-left']],
   ['showDistractionFreeTitles', 'Settings.Distraction Free Settings.Display Titles Without Excessive Capitalisation', 'content', ['fas', 'font']],
   ['useAiSlopList', 'Settings.AiSList Settings.Hide AI Slop Channels', 'content', ['fas', 'users-slash'], { electronOnly: true, capacitorSupported: true }],
   ['showFamilyFriendlyOnly', 'Settings.Parental Control Settings.Show Family Friendly Only', 'content', ['fas', 'shield-halved'], { passwordProtected: true }],

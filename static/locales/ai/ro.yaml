@@ -427,7 +427,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Urmărește răspunsurile la comentariile pe care le postez"
     YouTube Account Settings: "Cont YouTube"
-    Unofficial App Warning: "OpenTubeX nu este o aplicație oficială YouTube. La conectare, ceea ce faceți aici este asociat contului dvs. Google, iar Google poate restricționa sau bloca conturile care folosesc aplicații neoficiale. Conectați-vă doar cu un cont pe care vă permiteți să îl pierdeți."
+    Unofficial App Warning: "OpenTubeX nu este o aplicație oficială YouTube. La conectare, ceea ce faceți aici este asociat contului dvs. Google, iar Google poate restricționa sau bloca conturile care folosesc aplicații neoficiale. Până acum nu se cunosc cazuri de conturi blocate doar pentru că au folosit o aplicație YouTube terță. Dacă pierderea acestui cont ar fi o problemă serioasă pentru dvs., luați în considerare conectarea cu un cont separat."
     Sign In Explanation: "OpenTubeX se conectează ca o aplicație TV: aprobați conectarea pe site-ul Google, iar OpenTubeX nu vă vede niciodată parola. Conectarea rămâne pe acest dispozitiv și nu este sincronizată sau inclusă în copiile de rezervă."
     Sign In: "Conectați-vă"
     Sign In Anyway: "Conectați-vă oricum"
@@ -598,7 +598,9 @@ Settings:
       Close to Tray: "Închide în zona de notificare"
       Minimize to Tray: "Minimizează în zona de notificare"
     Tray required for background refresh: "Pictograma din zona de notificare este necesară cât timp actualizarea abonamentelor în fundal este activată."
-    Show Video Menu Button: Afișează butonul meniului video
+    Show Video Menu Button: "Afișează butoanele de meniu pe videoclipuri și playlisturi"
+    Show Queue Menu Buttons: "Afișează butoanele de meniu în coadă"
+    Show Watch Playlist Menu Buttons: "Afișează butoanele de meniu în panoul playlistului"
     Swipe to refresh: Glisează pentru a reîmprospăta
     Blur Thumbnails: Estompează miniaturile
     Navigation:
@@ -965,6 +967,7 @@ Settings:
     Mono Audio: 'Audio mono'
     Normalize Loudness: 'Normalizează volumul'
     Pause on Stream Recovery: "Pauză la recuperarea fluxului"
+    Pause When Muted: "Întrerupe la dezactivarea sunetului"
     Buffering:
       Buffering: Memorie tampon
       Description: Alege cât din videoclip încarcă playerul în avans și cât păstrează încărcat.
@@ -1251,6 +1254,7 @@ Settings:
       System: Sistem (PATH sau cale personalizată)
       Managed: Gestionată de OpenTubeX
     Detected Version Template: 'Versiune yt-dlp detectată: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} este învechit. Actualizați-l la {minimum} sau mai nou, altfel este posibil ca videoclipurile YouTube să nu fie redate.'
     Managed Not Downloaded: yt-dlp nu a fost descărcat încă. Apăsați butonul de mai jos pentru a-l descărca.
     System yt-dlp Missing Warning: yt-dlp nu a fost găsit în sistem. Instalați-l, setați mai jos o cale personalizată sau schimbați sursa la „Gestionată de OpenTubeX”.
     Download yt-dlp: Descarcă yt-dlp
@@ -1548,6 +1552,7 @@ Settings:
       Paid Promotion Badge: Insigna de promovare plătită
       A-B Repeat: Repetare A-B
       Full Screen Video Title: Titlul videoclipului în fereastră completă și pe ecran complet
+    Show Watch Dates: Afișează datele vizionării
   Data Settings:
     Backup separate profile data: "Această copie de rezervă conține și datele unui profil separat ({count}), care sunt restaurate în acel profil. | Această copie de rezervă conține și datele a {count} profiluri separate, care sunt restaurate în acele profiluri. | Această copie de rezervă conține și datele a {count} de profiluri separate, care sunt restaurate în acele profiluri."
     Subscription cache file: "Acest fișier stochează în cache doar videoclipurile din abonamentele tale, nu și canalele. Alege în schimb profiles.db sau un export al abonamentelor."
@@ -1621,6 +1626,7 @@ Settings:
     Individual data: "Date individuale"
     Import: "Importă"
     Export: "Exportă"
+    Import backup formats: "Formate acceptate: OpenTubeX (.zip), copie de rezervă NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Sincronizarea a fost deconectată deoarece aceste date ale aplicației au fost restaurate dintr-o copie de rezervă sau de pe alt dispozitiv. Conectează-te din nou pentru a sincroniza acest dispozitiv.'
     Revoke Session Tabs Warning: "Seturile de file sincronizate ale acestui dispozitiv vor fi și ele șterse."
@@ -1882,6 +1888,7 @@ Settings:
     Revoke Failed: V-ați deconectat de la Twitch, dar Twitch nu a confirmat încheierea conectării. O puteți deconecta din secțiunea Conexiuni a setărilor Twitch.
     Signed out by Twitch: Twitch a încheiat conectarea. Conectați-vă din nou din Setări pentru a continua să folosiți contul.
     Sync Follows: Sincronizați canalele urmărite cu Twitch
+    Earn Channel Points: "Câștigă puncte de canal și serii de vizionare"
     Synced: Sincronizat cu Twitch
     Sync Failed: "Sincronizarea cu Twitch nu a reușit: {error}"
 Tutorial:
@@ -2010,6 +2017,8 @@ Channel:
   Show refresh errors: "Afișează erorile de reîmprospătare"
   Track removed videos: Urmărește videoclipurile eliminate
 Video:
+  RegionRestricted: 'Acest videoclip nu este disponibil în țara ta.'
+  RegionRestrictedAvailableIn: 'Acest videoclip nu este disponibil în țara ta. Este disponibil doar în următoarele țări: {countries}.'
   Live videos cannot be marked as watched: 'Transmisiunile live și videoclipurile viitoare pot fi marcate ca vizionate doar după ce se termină'
   Play in Background: "Redă în fundal"
   Info panel source: 'Sursă: {source}'
@@ -2403,6 +2412,7 @@ Video:
   Save Thumbnail: Salvează miniatura
   IP block account hint: OpenTubeX poate reda aceste videoclipuri și cu contul dvs. YouTube. Conectați-vă în Setări > Conturi și sincronizare.
   Retry With YouTube Account: Reîncearcă folosind contul YouTube
+  Watched On: Vizionat pe {date}
 Playlist:
   Playlist Already Preloaded: "Toate videoclipurile din lista de redare sunt deja preîncărcate"
   Playlist Preload Progress: "Se preîncarcă videoclipurile: {completed} din {requested}"
@@ -2438,7 +2448,6 @@ Change Format:
     Legacy: Un singur fișier cu imaginea și sunetul combinate, limitat la rezoluții mai mici
     Audio: Numai audio, util pentru economisirea lățimii de bandă sau ascultarea în fundal
   yt-dlp Fallback Template: 'yt-dlp nu a putut furniza fluxurile; se folosește în schimb motorul încorporat: {error}'
-  yt-dlp Default Clients Fallback: Clienții yt-dlp preferați nu au putut furniza fluxuri redabile; se încearcă în schimb clienții impliciți ai yt-dlp
   Built-in Fallback Template: 'Motorul încorporat nu a putut reda fluxul; se încearcă în schimb yt-dlp: {error}'
 Share:
   Shared YouTube Link: "Link YouTube distribuit"
@@ -2694,6 +2703,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Derulează înapoi doar dacă videoclipul a fost pe pauză cel puțin atât timp. Setează la 0 pentru a derula după fiecare pauză."
     Normalize Loudness: 'Reduce volumul videoclipurilor mai puternice decât majoritatea, astfel încât volumul să nu sară între videoclipuri. Videoclipurile cu volum redus își păstrează volumul. Funcționează doar pentru videoclipurile încărcate prin API-ul local.'
     Pause on Stream Recovery: "Când fluxul video eșuează și playerul îl reîncarcă sau trece la alt format sau motor, redarea este pusă pe pauză, iar eroarea rămâne în partea de sus a playerului până când o închizi. Când este dezactivat, redarea continuă, iar eroarea apare pentru scurt timp ca notificare."
+    Pause When Muted: "Întrerupe videoclipul când îi dezactivezi sunetul sau reduci volumul la 0 și îl reia când mărești din nou volumul. Pe Android și iOS, acest lucru se aplică și volumului media al dispozitivului."
     Continue Playback When Screen Is Locked: 'Menține redarea audio în fundal și oferă comenzi media Android. Dezactivează pentru a întrerupe redarea când aplicația nu mai este vizibilă.'
     Switch to Audio in Background: 'Redă formate audio cât timp aplicația rulează în fundal sau ecranul este oprit, economisind date și baterie. Picture-in-Picture păstrează videoclipul. Videoclipul revine când redeschizi aplicația. Necesită continuarea redării când ecranul este blocat.'
     Ignore Headphone Controls: 'Ignoră comenzile de redare, pauză și salt de la dispozitivele Bluetooth, căștile cu fir și tastele media ale tastaturilor, astfel încât atingerile accidentale ale căștilor să nu întrerupă redarea. Comenzile din aplicație și din notificarea media funcționează în continuare.'
@@ -2754,6 +2764,7 @@ Tooltips:
     Bedtime Reminder: "Întrerupe videoclipul și vă reamintește să nu mai vizionați între ora de început și cea de sfârșit."
     Shorten View Counts: Afișează în formă abreviată numărul de vizionări, de comentarii și de aprecieri ale comentariilor pe care YouTube le-a rotunjit deja, de exemplu 14 K în loc de 14.000. Valorile exacte sunt afișate întotdeauna integral.
     Blocked Items: Ascunde elimină videoclipurile, playlisturile și canalele care se potrivesc cu listele de mai jos. Estompează le afișează estompate până când le dezvălui. Afișează ignoră listele.
+    Show Watch Dates: Afișează sub videoclipurile vizionate din listele de videoclipuri când le-ați vizionat ultima dată.
   Subscription Settings:
     Refresh These Feeds Together: "Când reîmprospătezi unul dintre fluxurile bifate, celelalte fluxuri bifate se reîmprospătează imediat după el. Reîmprospătările automate respectă în continuare intervalul fiecărui flux."
     Fetch Feed on Startup: Când opțiunea este activată, OpenTubeX preia automat fluxul de abonamente la pornire și la deschiderea unei ferestre noi.
@@ -2794,6 +2805,7 @@ Tooltips:
     Always Show DeArrow Badge: Păstrează butonul DeArrow vizibil pe videoclipurile al căror titlu sau miniatură a fost înlocuit de DeArrow, în loc să apară doar la trecerea cursorului.
   Twitch Account Settings:
     Sync Follows: Canalele pe care le urmăriți pe Twitch sunt urmărite și aici, iar canalele pe care nu le mai urmăriți acolo nu mai sunt urmărite nici aici. Urmărirea sau anularea urmăririi unui canal Twitch aici face același lucru pe Twitch. Prima sincronizare doar adaugă canale.
+    Earn Channel Points: "Cât timp urmărești o transmisiune live, OpenTubeX îi spune lui Twitch în fiecare minut că urmărești, așa cum face site-ul Twitch, ca să câștigi puncte de canal și să îți păstrezi seriile de vizionare. Punctele bonus sunt revendicate pentru tine. Filele incognito nu raportează ce urmărești."
 The playlist is at the beginning. Enable loop to continue playing: Playlistul este la început. Activați redarea în buclă pentru a continua
 External link opening has been disabled in Settings → Privacy: Deschiderea linkurilor externe a fost dezactivată în Setări → Confidențialitate
 Screenshot Clipboard Success: Captura de ecran a fost salvată în clipboard
@@ -3194,6 +3206,7 @@ Yattee Server:
     HTTPS required: Android poate reda videoclipuri doar de pe servere Yattee care folosesc HTTPS.
     Streams unavailable: Fluxurile acestui videoclip nu au putut fi încărcate de pe serverul Yattee. Folosiți „Testați conexiunea” în Setări → Avansat pentru a verifica serverul.
     Unreachable: Nu s-a putut contacta serverul Yattee ({instance}). Verifică URL-ul și dacă serverul rulează în Setări → Avansat.
+    Invalid response: Serverul Yattee ({instance}) a trimis o pagină web sau un alt răspuns ilizibil în locul datelor solicitate. Verifică URL-ul în Setări → Avansat și dacă un proxy din fața serverului blochează cererea.
 Yattee Fallback Warning: Această cerere ocolește serverul Yattee configurat și se conectează direct la YouTube, expunându-vă adresa IP.
 Update With Package Manager: 'Actualizează cu {packageManager}:'
 Update Command Copied: 'Comanda de actualizare a fost copiată'
@@ -3311,6 +3324,7 @@ Invidious:
     Unreachable: Nu s-a putut contacta instanța Invidious ({instance}). Este posibil să fie oprită sau să îți blocheze conexiunea. Încearcă o altă instanță în Setări → Avansat.
     Unreachable Web: Nu s-a putut contacta instanța Invidious ({instance}). Este posibil să fie oprită, să îți blocheze conexiunea (de exemplu un VPN) sau să îi lipsească anteturile CORS. Încearcă o altă instanță în Setări → Avansat.
     Server error: Instanța Invidious ({instance}) a returnat o eroare (HTTP {status}).
+    Invalid response: Instanța Invidious ({instance}) a trimis o pagină web sau un alt răspuns ilizibil în locul datelor solicitate. Este posibil să limiteze cererile sau să verifice dacă ești un bot. Încearcă din nou mai târziu sau selectează o altă instanță în Setări → Avansat.
 Thumbnail Saved: Miniatura a fost salvată
 Thumbnail Save Failed: Miniatura nu a putut fi salvată. {error}
 Thumbnail File Not Found: Miniatura salvată nu a putut fi găsită.
@@ -3346,6 +3360,35 @@ Twitch Account:
   Follow Failed: "Urmărirea canalului {name} pe Twitch nu a reușit: {error}"
   Unfollow Failed: "Anularea urmăririi canalului {name} pe Twitch nu a reușit: {error}"
   Follows Synced: "Canale urmărite sincronizate de pe Twitch: {added} adăugate, {removed} eliminate"
+  Channel Points: "Puncte de canal"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Evidențiază mesajul meu"
+  Send a Message in Sub-Only Mode: "Trimite un mesaj în modul doar pentru abonați"
+  Unlock a Random Sub Emote: "Deblochează un emote de abonat aleatoriu"
+  Choose an Emote to Unlock: "Alege un emote de deblocat"
+  Modify a Single Emote: "Modifică un singur emote"
+  Emote Modifiers:
+    Black and White: "Alb-negru"
+    Horizontal Flip: "Întors orizontal"
+    Sunglasses: "Ochelari de soare"
+    Squished: "Turtit"
+    Thinking: "Gânditor"
+  Reward Paused: "Întreruptă"
+  Reward Sold Out: "Epuizată pentru această transmisiune"
+  Reward Cooldown: "În așteptare"
+  Reward Subscribers Only: "Doar pentru abonați"
+  Reward No Emotes: "Ai deja toate emote-urile"
+  Reward Loading: "Se încarcă…"
+  Reward Emotes Failed: "Emote-urile tale nu au putut fi încărcate"
+  Reward Message: "Mesajul tău"
+  Redeem for: "Revendică pentru {points}"
+  No Rewards: "Acest canal nu oferă acum recompense pentru puncte de canal."
+  Rewards Failed: "Recompensele nu au putut fi încărcate: {error}"
+  Not Enough Points: "Nu ai destule puncte pentru această recompensă."
+  Reward Changed: "Canalul a modificat această recompensă. Verific-o și încearcă din nou."
+  Redeem Failed: "Recompensa nu a putut fi revendicată: {error}"
+  Reward Redeemed: "Ai revendicat {reward}"
+  Emote Unlocked: "Ai deblocat emote-ul {emote}"
 Emote Picker:
   Emotes: Emoticoane
   Search Emotes: Caută emoticoane

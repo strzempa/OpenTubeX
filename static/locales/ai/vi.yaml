@@ -427,7 +427,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Theo dõi phản hồi cho bình luận tôi đăng"
     YouTube Account Settings: "Tài khoản YouTube"
-    Unofficial App Warning: "OpenTubeX không phải là ứng dụng YouTube chính thức. Khi đăng nhập, những gì bạn làm ở đây sẽ được liên kết với tài khoản Google của bạn, và Google có thể hạn chế hoặc cấm các tài khoản dùng ứng dụng không chính thức. Chỉ đăng nhập bằng tài khoản mà bạn chấp nhận bị mất."
+    Unofficial App Warning: "OpenTubeX không phải là ứng dụng YouTube chính thức. Khi đăng nhập, những gì bạn làm ở đây sẽ được liên kết với tài khoản Google của bạn, và Google có thể hạn chế hoặc cấm các tài khoản dùng ứng dụng không chính thức. Cho đến nay, chưa có trường hợp nào được biết đến về việc tài khoản bị cấm chỉ vì dùng ứng dụng YouTube của bên thứ ba. Nếu việc mất tài khoản này là vấn đề nghiêm trọng với bạn, hãy cân nhắc đăng nhập bằng một tài khoản riêng."
     Sign In Explanation: "OpenTubeX đăng nhập giống như một ứng dụng TV: bạn phê duyệt trên trang web của Google và OpenTubeX không bao giờ thấy mật khẩu của bạn. Thông tin đăng nhập chỉ lưu trên thiết bị này và không được đồng bộ hay sao lưu."
     Sign In: "Đăng nhập"
     Sign In Anyway: "Vẫn đăng nhập"
@@ -598,7 +598,9 @@ Settings:
       Close to Tray: "Đóng vào khay hệ thống"
       Minimize to Tray: "Thu nhỏ xuống khay hệ thống"
     Tray required for background refresh: "Biểu tượng khay hệ thống là bắt buộc khi bật làm mới kênh đăng ký trong nền."
-    Show Video Menu Button: Hiện nút trình đơn video
+    Show Video Menu Button: "Hiện nút trình đơn trên video và danh sách phát"
+    Show Queue Menu Buttons: "Hiện nút trình đơn trong hàng đợi"
+    Show Watch Playlist Menu Buttons: "Hiện nút trình đơn trong bảng danh sách phát"
     Swipe to refresh: Vuốt để làm mới
     Blur Thumbnails: Làm mờ hình thu nhỏ
     Navigation:
@@ -965,6 +967,7 @@ Settings:
     Mono Audio: 'Âm thanh đơn kênh'
     Normalize Loudness: 'Chuẩn hóa âm lượng'
     Pause on Stream Recovery: "Tạm dừng khi khôi phục luồng"
+    Pause When Muted: "Tạm dừng khi tắt tiếng"
     Buffering:
       Buffering: Bộ đệm
       Description: Chọn lượng video mà trình phát tải trước và giữ lại.
@@ -1249,6 +1252,7 @@ Settings:
       System: Hệ thống (PATH hoặc đường dẫn tùy chỉnh)
       Managed: Do OpenTubeX quản lý
     Detected Version Template: 'Phiên bản yt-dlp đã phát hiện: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} đã lỗi thời. Hãy cập nhật lên {minimum} hoặc mới hơn, nếu không video YouTube có thể không phát được.'
     Managed Not Downloaded: Chưa tải yt-dlp. Nhấp vào nút bên dưới để tải.
     System yt-dlp Missing Warning: Không tìm thấy yt-dlp trên hệ thống. Hãy cài đặt, đặt đường dẫn tùy chỉnh bên dưới hoặc chuyển nguồn sang "Do OpenTubeX quản lý".
     Download yt-dlp: Tải yt-dlp
@@ -1544,6 +1548,7 @@ Settings:
       Paid Promotion Badge: Huy hiệu quảng cáo trả phí
       A-B Repeat: Lặp A-B
       Full Screen Video Title: Tiêu đề video ở chế độ toàn cửa sổ và toàn màn hình
+    Show Watch Dates: Hiển thị ngày xem
   Data Settings:
     Backup separate profile data: "Bản sao lưu này cũng chứa dữ liệu của {count} hồ sơ riêng biệt, sẽ được khôi phục vào các hồ sơ đó."
     Subscription cache file: "Tệp này chỉ lưu bộ nhớ đệm video từ các kênh bạn đăng ký, không phải bản thân các kênh. Hãy chọn profiles.db hoặc tệp xuất danh sách đăng ký."
@@ -1613,6 +1618,7 @@ Settings:
     Individual data: "Dữ liệu riêng lẻ"
     Import: "Nhập"
     Export: "Xuất"
+    Import backup formats: "Định dạng được hỗ trợ: OpenTubeX (.zip), bản sao lưu NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Đồng bộ đã bị đăng xuất vì dữ liệu ứng dụng này được khôi phục từ bản sao lưu hoặc từ thiết bị khác. Hãy đăng nhập lại để đồng bộ thiết bị này.'
     Revoke Session Tabs Warning: "Các bộ thẻ đã đồng bộ của thiết bị này cũng sẽ bị xóa."
@@ -1865,6 +1871,7 @@ Settings:
     Revoke Failed: Đã đăng xuất khỏi Twitch, nhưng Twitch chưa xác nhận rằng phiên đăng nhập đã kết thúc. Bạn có thể ngắt kết nối trong mục Kết nối ở phần cài đặt Twitch.
     Signed out by Twitch: Twitch đã kết thúc phiên đăng nhập. Hãy đăng nhập lại trong Cài đặt để tiếp tục dùng tài khoản của bạn.
     Sync Follows: Đồng bộ kênh đang theo dõi với Twitch
+    Earn Channel Points: "Nhận điểm kênh và chuỗi xem"
     Synced: Đã đồng bộ với Twitch
     Sync Failed: "Không thể đồng bộ với Twitch: {error}"
 Tutorial:
@@ -1984,6 +1991,8 @@ Channel:
   Show refresh errors: "Hiển thị lỗi làm mới"
   Track removed videos: Theo dõi video đã bị gỡ
 Video:
+  RegionRestricted: 'Video này không có sẵn ở quốc gia của bạn.'
+  RegionRestrictedAvailableIn: 'Video này không có sẵn ở quốc gia của bạn. Video chỉ có sẵn ở {countries}.'
   Live videos cannot be marked as watched: 'Chỉ có thể đánh dấu đã xem cho video phát trực tiếp và video sắp ra mắt sau khi chúng kết thúc'
   Play in Background: "Phát trong nền"
   Info panel source: 'Nguồn: {source}'
@@ -2369,6 +2378,7 @@ Video:
   Save Thumbnail: Lưu hình thu nhỏ
   IP block account hint: OpenTubeX cũng có thể phát những video này bằng tài khoản YouTube của bạn. Hãy đăng nhập trong Cài đặt > Tài khoản và đồng bộ.
   Retry With YouTube Account: Thử lại bằng tài khoản YouTube
+  Watched On: Đã xem vào {date}
 Playlist:
   Playlist Already Preloaded: "Tất cả video trong danh sách phát đã được tải trước"
   Playlist Preload Progress: "Đang tải trước video: {completed}/{requested}"
@@ -2404,7 +2414,6 @@ Change Format:
     Legacy: Một tệp kết hợp video và âm thanh, giới hạn ở độ phân giải thấp hơn
     Audio: Chỉ âm thanh, phù hợp để tiết kiệm băng thông hoặc nghe trong nền
   yt-dlp Fallback Template: 'yt-dlp không thể cung cấp luồng, chuyển sang dùng bộ máy tích hợp: {error}'
-  yt-dlp Default Clients Fallback: Các máy khách yt-dlp ưu tiên không cung cấp được luồng có thể phát, đang thử máy khách mặc định của yt-dlp
   Built-in Fallback Template: 'Bộ máy tích hợp không thể phát luồng, đang thử yt-dlp: {error}'
 Share:
   Shared YouTube Link: "Liên kết YouTube được chia sẻ"
@@ -2656,6 +2665,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Chỉ tua lại khi video đã tạm dừng ít nhất trong khoảng thời gian này. Đặt thành 0 để tua lại sau mỗi lần tạm dừng."
     Normalize Loudness: 'Giảm âm lượng của những video to hơn phần lớn video khác để âm lượng không thay đổi đột ngột giữa các video. Video nhỏ tiếng vẫn giữ nguyên âm lượng. Chỉ hoạt động với video được tải bằng API địa phương.'
     Pause on Stream Recovery: "Khi luồng video bị lỗi và trình phát tải lại hoặc chuyển sang định dạng hay công cụ khác, video sẽ tạm dừng và lỗi được hiển thị ở đầu trình phát cho đến khi bạn đóng nó. Khi tắt, video tiếp tục phát và lỗi xuất hiện ngắn dưới dạng thông báo."
+    Pause When Muted: "Tạm dừng video khi bạn tắt tiếng hoặc giảm âm lượng xuống 0, và tiếp tục phát khi bạn tăng âm lượng trở lại. Trên Android và iOS, điều này cũng áp dụng cho âm lượng nội dung nghe nhìn của thiết bị."
     Continue Playback When Screen Is Locked: 'Tiếp tục phát âm thanh trong nền và cung cấp các nút điều khiển phương tiện của Android. Tắt tùy chọn này để tạm dừng khi ứng dụng không còn hiển thị.'
     Switch to Audio in Background: 'Phát định dạng âm thanh khi ứng dụng chạy nền hoặc màn hình tắt, giúp tiết kiệm dữ liệu và pin. Hình trong hình vẫn giữ video. Video sẽ trở lại khi bạn mở lại ứng dụng. Yêu cầu tiếp tục phát khi màn hình bị khóa.'
     Ignore Headphone Controls: 'Bỏ qua các lệnh phát, tạm dừng và bỏ qua từ thiết bị Bluetooth, tai nghe có dây và phím đa phương tiện trên bàn phím, để việc vô tình chạm vào tai nghe không làm gián đoạn phát lại. Các điều khiển trong ứng dụng và trong thông báo đa phương tiện vẫn hoạt động.'
@@ -2716,6 +2726,7 @@ Tooltips:
     Bedtime Reminder: "Tạm dừng video và nhắc bạn ngừng xem trong khoảng giữa giờ bắt đầu và giờ kết thúc."
     Shorten View Counts: Hiện số lượt xem, bình luận và lượt thích bình luận theo dạng rút gọn mà YouTube đã làm tròn, ví dụ 14K thay vì 14.000. Số chính xác luôn được hiện đầy đủ.
     Blocked Items: Ẩn sẽ loại bỏ video, danh sách phát và kênh khớp với các danh sách bên dưới. Làm mờ hiển thị chúng ở dạng mờ cho đến khi bạn mở. Hiện bỏ qua các danh sách.
+    Show Watch Dates: Hiển thị bên dưới các video đã xem trong danh sách video thời điểm bạn xem chúng lần gần nhất.
   Subscription Settings:
     Refresh These Feeds Together: "Khi bạn làm mới một trong các bảng tin đã chọn, các bảng tin đã chọn khác sẽ được làm mới ngay sau đó. Việc làm mới tự động vẫn theo khoảng thời gian riêng của từng bảng tin."
     Fetch Feed on Startup: Khi bật, OpenTubeX sẽ tự động tải bảng tin đăng ký lúc khởi động và khi mở cửa sổ mới.
@@ -2756,6 +2767,7 @@ Tooltips:
     Always Show DeArrow Badge: Giữ nút DeArrow luôn hiển thị trên video có tiêu đề hoặc ảnh thu nhỏ đã được DeArrow thay thế, thay vì chỉ khi di chuột qua.
   Twitch Account Settings:
     Sync Follows: Các kênh bạn theo dõi trên Twitch cũng sẽ được theo dõi ở đây, còn các kênh bạn bỏ theo dõi ở đó cũng sẽ bị bỏ theo dõi ở đây. Theo dõi hoặc bỏ theo dõi một kênh Twitch tại đây cũng sẽ thực hiện tương tự trên Twitch. Lần đồng bộ đầu tiên chỉ thêm kênh.
+    Earn Channel Points: "Khi bạn xem một buổi phát trực tiếp, OpenTubeX báo cho Twitch mỗi phút rằng bạn đang xem, giống như trang web của Twitch, để bạn nhận điểm kênh và giữ chuỗi xem của mình. Điểm thưởng được nhận giúp bạn. Các thẻ ẩn danh không báo cáo bạn đang xem gì."
 The playlist is at the beginning. Enable loop to continue playing: Danh sách phát đang ở đầu. Hãy bật lặp lại để tiếp tục phát
 External link opening has been disabled in Settings → Privacy: Tính năng mở liên kết bên ngoài đã bị tắt trong Cài đặt → Quyền riêng tư
 KeyboardShortcutPrompt:
@@ -3154,6 +3166,7 @@ Yattee Server:
     HTTPS required: Android chỉ có thể phát video từ các máy chủ Yattee sử dụng HTTPS.
     Streams unavailable: Không thể tải luồng của video này từ máy chủ Yattee. Hãy dùng “Kiểm tra kết nối” trong Cài đặt → Nâng cao để kiểm tra máy chủ.
     Unreachable: Không thể kết nối đến máy chủ Yattee ({instance}). Hãy kiểm tra URL và xem máy chủ có đang chạy không trong Cài đặt → Nâng cao.
+    Invalid response: Máy chủ Yattee ({instance}) đã gửi một trang web hoặc phản hồi không đọc được khác thay vì dữ liệu được yêu cầu. Hãy kiểm tra URL trong Cài đặt → Nâng cao và xem proxy phía trước máy chủ có chặn yêu cầu không.
 Yattee Fallback Warning: Yêu cầu này bỏ qua máy chủ Yattee bạn đã cấu hình và kết nối trực tiếp đến YouTube, làm lộ địa chỉ IP của bạn.
 Update With Package Manager: 'Cập nhật bằng {packageManager}:'
 Update Command Copied: 'Đã sao chép lệnh cập nhật'
@@ -3271,6 +3284,7 @@ Invidious:
     Unreachable: Không thể kết nối đến máy chủ Invidious ({instance}). Máy chủ có thể đang ngừng hoạt động hoặc chặn kết nối của bạn. Hãy thử máy chủ khác trong Cài đặt → Nâng cao.
     Unreachable Web: Không thể kết nối đến máy chủ Invidious ({instance}). Máy chủ có thể đang ngừng hoạt động, chặn kết nối của bạn (chẳng hạn VPN) hoặc thiếu tiêu đề CORS. Hãy thử máy chủ khác trong Cài đặt → Nâng cao.
     Server error: Máy chủ Invidious ({instance}) đã trả về lỗi (HTTP {status}).
+    Invalid response: Máy chủ Invidious ({instance}) đã gửi một trang web hoặc phản hồi không đọc được khác thay vì dữ liệu được yêu cầu. Máy chủ có thể đang giới hạn yêu cầu hoặc kiểm tra bot. Hãy thử lại sau hoặc chọn máy chủ khác trong Cài đặt → Nâng cao.
 Thumbnail Saved: Đã lưu hình thu nhỏ
 Thumbnail Save Failed: Không thể lưu hình thu nhỏ. {error}
 Thumbnail File Not Found: Không thể tìm thấy hình thu nhỏ đã lưu.
@@ -3306,6 +3320,35 @@ Twitch Account:
   Follow Failed: "Không thể theo dõi {name} trên Twitch: {error}"
   Unfollow Failed: "Không thể bỏ theo dõi {name} trên Twitch: {error}"
   Follows Synced: "Đã đồng bộ kênh đang theo dõi từ Twitch: thêm {added}, xóa {removed}"
+  Channel Points: "Điểm kênh"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Làm nổi bật tin nhắn của tôi"
+  Send a Message in Sub-Only Mode: "Gửi tin nhắn ở chế độ chỉ người đăng ký"
+  Unlock a Random Sub Emote: "Mở khóa một biểu tượng cảm xúc người đăng ký ngẫu nhiên"
+  Choose an Emote to Unlock: "Chọn một biểu tượng cảm xúc để mở khóa"
+  Modify a Single Emote: "Sửa đổi một biểu tượng cảm xúc"
+  Emote Modifiers:
+    Black and White: "Đen trắng"
+    Horizontal Flip: "Lật ngang"
+    Sunglasses: "Kính râm"
+    Squished: "Bị ép dẹt"
+    Thinking: "Đang suy nghĩ"
+  Reward Paused: "Đã tạm dừng"
+  Reward Sold Out: "Đã hết trong buổi phát này"
+  Reward Cooldown: "Đang hồi"
+  Reward Subscribers Only: "Chỉ người đăng ký"
+  Reward No Emotes: "Bạn đã có mọi biểu tượng cảm xúc"
+  Reward Loading: "Đang tải…"
+  Reward Emotes Failed: "Không thể tải biểu tượng cảm xúc của bạn"
+  Reward Message: "Tin nhắn của bạn"
+  Redeem for: "Đổi với {points}"
+  No Rewards: "Kênh này hiện không có phần thưởng nào cho điểm kênh."
+  Rewards Failed: "Không thể tải phần thưởng: {error}"
+  Not Enough Points: "Bạn không đủ điểm cho phần thưởng này."
+  Reward Changed: "Kênh đã thay đổi phần thưởng này. Hãy xem lại và thử lại."
+  Redeem Failed: "Không thể đổi phần thưởng: {error}"
+  Reward Redeemed: "Đã đổi {reward}"
+  Emote Unlocked: "Đã mở khóa biểu tượng cảm xúc {emote}"
 Emote Picker:
   Emotes: Biểu tượng cảm xúc
   Search Emotes: Tìm biểu tượng cảm xúc

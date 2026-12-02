@@ -427,7 +427,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Heuliañ ar respontoù d'an evezhiadennoù a embannan"
     YouTube Account Settings: "Kont YouTube"
-    Unofficial App Warning: "OpenTubeX n'eo ket un arload ofisiel YouTube. Pa gennaskit e vez liammet ar pezh a rit amañ ouzh ho kont Google, ha Google a c'hall bevenniñ pe stankañ ar c'hontoù a implij arloadoù n'int ket ofisiel. Na gennaskit nemet gant ur gont a c'hallit koll hep keuz."
+    Unofficial App Warning: "OpenTubeX n'eo ket un arload ofisiel YouTube. Pa gennaskit e vez liammet ar pezh a rit amañ ouzh ho kont Google, ha Google a c'hall bevenniñ pe stankañ ar c'hontoù a implij arloadoù n'int ket ofisiel. Betek-henn n'anavezer kont ebet bet stanket abalamour d'an implij eus un arload YouTube a-berzh un trede hepken. Ma vefe ur gudenn vras evidoc'h koll ar gont-mañ, soñjit kennaskañ gant ur gont all."
     Sign In Explanation: "OpenTubeX a gennask evel un arload skinwel: aprouiñ a rit anezhañ war lec'hienn Google, ha ne wel morse OpenTubeX ho ker-tremen. Ar c'hennaskañ a chom war an trobarzhell-mañ ha n'eo ket goubredet nag enrollet en un enrolladenn gwarez."
     Sign In: "Kennaskañ"
     Sign In Anyway: "Kennaskañ memes tra"
@@ -598,7 +598,9 @@ Settings:
       Close to Tray: "Serriñ er maez reizhiad"
       Minimize to Tray: "Bihanaat er maez reizhiad"
     Tray required for background refresh: "Ret eo an arlun er maez reizhiad pa vez gweredekaet hizivaat ar c’houmanantoù en drekleur."
-    Show Video Menu Button: Diskouez afell lañser ar video
+    Show Video Menu Button: "Diskouez afelloù lañser war ar videoioù hag ar rolloù-lenn"
+    Show Queue Menu Buttons: "Diskouez afelloù lañser el lost"
+    Show Watch Playlist Menu Buttons: "Diskouez afelloù lañser e panell ar roll-lenn"
     Swipe to refresh: Riklañ evit freskaat
     Blur Thumbnails: Lakaat ar skeudennoùigoù da vezañ dispis
     Navigation:
@@ -965,6 +967,7 @@ Settings:
     Mono Audio: 'Son mono'
     Normalize Loudness: 'Reizhañ an ampled'
     Pause on Stream Recovery: "Ehan pa vez adtapet al lanv"
+    Pause When Muted: "Ehanañ pa vez mudet"
     Buffering:
       Buffering: Memor c'hortoz
       Description: Dibabit pegement a video a vez karget a-raok ha miret karget gant al lenner.
@@ -1249,6 +1252,7 @@ Settings:
       System: "Reizhiad (PATH pe hent personelaet)"
       Managed: "Meret gant OpenTubeX"
     Detected Version Template: "Stumm yt-dlp dinoet: {version}"
+    Outdated yt-dlp Template: 'Diamzeret eo yt-dlp {version}. Hizivait anezhañ da {minimum} pe nevesoc''h, a-hend-all e c''hallfe videoioù YouTube chom hep bezañ lennet.'
     Managed Not Downloaded: "N'eo ket bet pellgarget yt-dlp c'hoazh. Klikit war ar bouton amañ dindan evit e bellgargañ."
     System yt-dlp Missing Warning: "N'eo ket bet kavet yt-dlp war ho reizhiad. Staliit anezhañ, lakait un hent personelaet amañ dindan pe dibabit «Meret gant OpenTubeX» evel tarzh."
     Download yt-dlp: "Pellgargañ yt-dlp"
@@ -1543,6 +1547,7 @@ Settings:
       Paid Promotion Badge: Badj bruderezh paeet
       A-B Repeat: Adlenn A-B
       Full Screen Video Title: Titl ar video er prenestr leun hag er skramm leun
+    Show Watch Dates: Diskouez deiziadoù ar sellout
   Data Settings:
     Backup separate profile data: "Er gopi wareziñ-mañ emañ ivez roadennoù {count} profil distag, a vo assavet er profil-se. | Er gopi wareziñ-mañ emañ ivez roadennoù {count} brofil distag, a vo assavet er profiloù-se. | Er gopi wareziñ-mañ emañ ivez roadennoù {count} profil distag, a vo assavet er profiloù-se. | Er gopi wareziñ-mañ emañ ivez roadennoù {count} a brofiloù distag, a vo assavet er profiloù-se. | Er gopi wareziñ-mañ emañ ivez roadennoù {count} profil distag, a vo assavet er profiloù-se."
     Subscription cache file: "Ar restr-mañ a vir ar videoioù eus ho koumanantoù hepken, ket ar chadennoù. Dibabit profiles.db pe un ezporzhiadur koumanantoù en e lec'h."
@@ -1609,6 +1614,7 @@ Settings:
     Individual data: "Roadennoù hiniennel"
     Import: "Enporzhiañ"
     Export: "Ezporzhiañ"
+    Import backup formats: "Mentrezhioù skoret: OpenTubeX (.zip), gwaredadenn NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Digennasket eo bet ar goubredañ peogwir eo bet assavet roadennoù an arload-mañ eus un enrolladenn gwarez pe eus ur benveg all. Kevreit en-dro evit goubredañ ar benveg-mañ.'
     Revoke Session Tabs Warning: "Holladoù ivinelloù sinkronizet an trevnad-mañ a vo diverket ivez."
@@ -1861,6 +1867,7 @@ Settings:
     Revoke Failed: Digennasket eus Twitch, met n'en deus ket kadarnaet Twitch eo bet echuet ar c'hennaskañ. Gallout a rit e zilemel e « Kennaskoù » en ho arventennoù Twitch.
     Signed out by Twitch: Twitch en deus echuet ar c'hennaskañ. Kennaskit en-dro en Arventennoù evit kenderc'hel da implijout ho kont.
     Sync Follows: Goubredañ ar chadennoù heuliet gant Twitch
+    Earn Channel Points: "Gounit poentoù chadenn ha heuliadoù sellout"
     Synced: Goubredet gant Twitch
     Sync Failed: "N'haller ket goubredañ gant Twitch: {error}"
 Tutorial:
@@ -1977,6 +1984,8 @@ Channel:
   Show refresh errors: "Diskouez fazioù an adkargañ"
   Track removed videos: Heuliañ ar videoioù dilamet
 Video:
+  RegionRestricted: 'N''eo ket hegerz ar video-mañ en ho pro.'
+  RegionRestrictedAvailableIn: 'N''eo ket hegerz ar video-mañ en ho pro. Hegerz eo hepken e: {countries}.'
   Live videos cannot be marked as watched: 'N''haller ket merkañ ar skignadennoù war-eeun hag ar videoioù da zont evel sellet a-raok ma vint echu'
   Play in Background: "Lenn en drekleur"
   Info panel source: 'Mammenn: {source}'
@@ -2365,6 +2374,7 @@ Video:
   Save Thumbnail: Enrollañ ar skeudennig
   IP block account hint: Gallout a ra OpenTubeX lenn ar videoioù-se gant ho kont YouTube ivez. Kennaskit e Arventennoù > Kontoù ha goubredañ.
   Retry With YouTube Account: Klask en-dro gant ar gont YouTube
+  Watched On: Sellet d'an {date}
 Playlist:
   Playlist Already Preloaded: "Karget eo bet holl videoioù ar roll-lenn en a-raok"
   Playlist Preload Progress: "O kargañ videoioù en a-raok: {completed} diwar {requested}"
@@ -2399,7 +2409,6 @@ Change Format:
     Legacy: "Ur restr hepken gant video ha son kendeuziñ, bevennet d'an diarunusted izelañ"
     Audio: "Son hepken, evit espern ledander-bann pe selaou en drekleur"
   yt-dlp Fallback Template: "N'eus ket bet gallet da yt-dlp pourchas ar gwazhioù; implijet e vo ar c'heflusker enframmat en e lec'h: {error}"
-  yt-dlp Default Clients Fallback: "N'eus ket bet gallet da arvalien yt-dlp gwellañ-garet pourchas gwazhioù lennadus; o klask gant arvalien dre ziouer yt-dlp"
   Built-in Fallback Template: "N'eus ket bet gallet d'ar c'heflusker enframmat lenn ar gwazh; o klask gant yt-dlp en e lec'h: {error}"
 Share:
   Shared YouTube Link: "Liamm YouTube rannet"
@@ -2650,6 +2659,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Distreiñ a ra hepken pa oa ehanet ar video da nebeutañ e-pad an amzer-se. Lakait 0 evit distreiñ goude pep ehan."
     Normalize Loudness: 'Digreskiñ a ra ampled ar videoioù a zo kreñvoc''h eget ar peurliesañ, evit na lammfe ket an ampled etre ar videoioù. Ar videoioù sioul a vir o ampled. Ne ya en-dro nemet evit ar videoioù karget gant an API lec''hel.'
     Pause on Stream Recovery: "Pa c'hwit al lanv video hag e adkarg al lenner anezhañ pe e tremen d'ur furmad pe d'ur c'heflusker all, e vez ehanet al lenn hag e chom ar fazi e krec'h al lenner betek ma vo kuzhet ganeoc'h. Diweredekaet, e kendalc'h al lenn hag e vez diskouezet ar fazi berr evel ur gemenadenn."
+    Pause When Muted: "Ehanañ a ra ar video pa vez mudet ganeoc'h pe pa vez lakaet ar son da 0, hag adkregiñ a ra pa vez kresket ar son en-dro. War Android hag iOS e talvez ivez evit son ar mediaoù en trevnad."
     Continue Playback When Screen Is Locked: 'Dalc’h a ra ar son o vont en-dro en drekleur ha reiñ a ra reolerezhioù media Android. Diweredekait evit lakaat war ehan pa ne vez ket mui gwelet an arload.'
     Switch to Audio in Background: 'Lenn a ra ar mentrezhoù son e-pad ma vez an arload en drekleur pe ma vez lazhet ar skramm, ar pezh a espern roadennoù hag ar batiri. Skeudenn-e-skeudenn a vir ar video. Distreiñ a ra ar video pa zigorit an arload en-dro. Ret eo kenderc’hel al lenn pa vez prennet ar skramm.'
     Ignore Headphone Controls: 'Ober a ra fae ouzh an urzhioù lenn, ehan ha lammat a zeu eus an trobarzhioù Bluetooth, ar selaouelloù orjalennek hag alc''hwezioù media ar c''hlavieroù, evit ma ne vo ket troc''het al lenn gant ur stokadenn dre fazi war ar selaouelloù. Kendalc''h a ra an arloadoù en arload hag er c''hemenn media da labourat.'
@@ -2710,6 +2720,7 @@ Tooltips:
     Bedtime Reminder: "Ehanañ ar video ha degas da soñj deoc'h paouez da sellet etre an eur deroù hag an eur fin."
     Shorten View Counts: "Diskouez niver ar selladennoù, evezhiadennoù ha plijadennoù an evezhiadennoù er stumm berr rontaet dija gant YouTube, da skouer 14K e-lec'h 14 000. Diskouezet e vez an niver resis en e bezh bepred."
     Blocked Items: Kuzhat a lam kuit ar videoioù, ar rolloù lenn hag ar chadennoù a glot gant ar rolloù dindan. Dispisaat a ziskouez anezho dispis betek ma tiskouezot anezho. Diskouez ne ra van ebet ouzh ar rolloù.
+    Show Watch Dates: Diskouez a ra dindan ar videoioù sellet er rolloù videoioù pegoulz ho peus sellet outo da ziwezhañ.
   Subscription Settings:
     Refresh These Feeds Together: "Pa freskaez unan eus ar gwazhioù merket, e vez freskaet ar gwazhioù merket all diouzhtu war he lerc'h. Ar freskadurioù emgefre a heuilh atav etrezamzer pep gwazh."
     Fetch Feed on Startup: "Pa vez gweredekaet e adtap OpenTubeX gwazh ho koumanantoù ent emgefreek el loc'hañ ha pa vez digoret ur prenestr nevez."
@@ -2748,6 +2759,7 @@ Tooltips:
     Always Show DeArrow Badge: Lakaat afell DeArrow da chom gwelus war ar videoioù ma'z eo bet erlec'hiet o zitl pe o skeudennig gant DeArrow, e plas nemet pa dremen al logodenn warnañ.
   Twitch Account Settings:
     Sync Follows: Ar chadennoù a heuliit war Twitch a vez heuliet amañ ivez, hag ar chadennoù a baouezit d'o heuliañ eno ne vezont ket heuliet amañ ken. Heuliañ pe paouez da heuliañ ur chadenn Twitch amañ a ra kement all war Twitch. Ar goubredañ kentañ ne ra nemet ouzhpennañ chadennoù.
+    Earn Channel Points: "E-pad ma sellit ouzh ul lusk war-eeun e lavar OpenTubeX da Twitch bep munutenn emaoc’h o sellout, evel ma ra lec’hienn Twitch, evit ma c’hounezfec’h poentoù chadenn ha ma virfec’h ho heuliadoù sellout. Ar poentoù bonus a vez goulennet evidoc’h. Ne lavar ket an ivinelloù kuzh petra a sellit outañ."
 The playlist is at the beginning. Enable loop to continue playing: "Ar roll-videoioù zo en e zerou. Gweredekait al lenn en ur voul evit kenderc'hel da lenn"
 External link opening has been disabled in Settings → Privacy: "Diweredekaet eo bet digeriñ al liammoù diavaez en Arventennoù → Prevezded"
 KeyboardShortcutPrompt:
@@ -3147,6 +3159,7 @@ Yattee Server:
     HTTPS required: Ne c'hall Android lenn videoioù nemet eus servijerioù Yattee a implij HTTPS.
     Streams unavailable: N'haller ket kargañ froudoù ar video-mañ eus ar servijer Yattee. Implijit « Amprouiñ ar c'hennask » en Arventennoù → Araokaet evit gwiriañ ar servijer.
     Unreachable: Dibosupl eo tizhout ar servijer Yattee ({instance}). Gwiriit an URL ha hag-eñ emañ ar servijer o vont en-dro e Arventennoù → Araokaet.
+    Invalid response: Ar servijer Yattee ({instance}) en deus kaset ur bajenn web pe ur respont all na c'haller ket lenn e-lec'h ar roadennoù goulennet. Gwiriit an URL e Arventennoù → Araokaet ha hag-eñ e vez stanket ar reked gant ur proksi a-raok ar servijer.
 Yattee Fallback Warning: An azgoulenn-mañ a dremen heb ho servijer Yattee kefluniet hag a gennask war-eeun ouzh YouTube, o tiskouez ho chomlec'h IP.
 Update With Package Manager: 'Hizivaat gant {packageManager}:'
 Update Command Copied: 'Eilet eo bet an urzhiad hizivaat'
@@ -3264,6 +3277,7 @@ Invidious:
     Unreachable: Dibosupl eo tizhout an erounez Invidious ({instance}). Marteze emañ war-sav pe e stank ho kevreadenn. Klaskit un erounez all e Arventennoù → Araokaet.
     Unreachable Web: Dibosupl eo tizhout an erounez Invidious ({instance}). Marteze emañ war-sav, e stank ho kevreadenn (evel ur VPN), pe e vank talbennoù CORS. Klaskit un erounez all e Arventennoù → Araokaet.
     Server error: An erounez Invidious ({instance}) he deus distroet ur fazi (HTTP {status}).
+    Invalid response: An erounez Invidious ({instance}) he deus kaset ur bajenn web pe ur respont all na c’haller ket lenn e-lec’h ar roadennoù goulennet. Marteze e vevenn ar rekedoù pe e wiri ma’z eus robotoù. Klaskit en-dro diwezhatoc’h pe dibabit un erounez all e Arventennoù → Araokaet.
 Thumbnail Saved: Enrollet eo bet ar skeudennig
 Thumbnail Save Failed: N'haller ket enrollañ ar skeudennig. {error}
 Thumbnail File Not Found: N'haller ket kavout ar skeudennig enrollet.
@@ -3299,6 +3313,35 @@ Twitch Account:
   Follow Failed: "N'eus ket bet gallet heuliañ {name} war Twitch: {error}"
   Unfollow Failed: "N'eus ket bet gallet paouez da heuliañ {name} war Twitch: {error}"
   Follows Synced: "Chadennoù heuliet goubredet eus Twitch: {added} ouzhpennet, {removed} lamet"
+  Channel Points: "Poentoù chadenn"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Lakaat ma c’hemennadenn war wel"
+  Send a Message in Sub-Only Mode: "Kas ur gemennadenn er mod koumananterien hepken"
+  Unlock a Random Sub Emote: "Dibrennañ ur fromlun koumananter dre zegouezh"
+  Choose an Emote to Unlock: "Dibab ur fromlun da zibrennañ"
+  Modify a Single Emote: "Kemmañ ur fromlun hepken"
+  Emote Modifiers:
+    Black and White: "Du-ha-gwenn"
+    Horizontal Flip: "Eilpennet a-blaen"
+    Sunglasses: "Lunedoù-heol"
+    Squished: "Moustret"
+    Thinking: "O soñjal"
+  Reward Paused: "Ehanet"
+  Reward Sold Out: "Echu evit al lusk-mañ"
+  Reward Cooldown: "O c’hortoz"
+  Reward Subscribers Only: "Koumananterien hepken"
+  Reward No Emotes: "An holl fromlunioù ho peus dija"
+  Reward Loading: "O kargañ…"
+  Reward Emotes Failed: "N’haller ket kargañ ho fromlunioù"
+  Reward Message: "Ho kemennadenn"
+  Redeem for: "Eskemm evit {points}"
+  No Rewards: "Ne ginnig ket ar chadenn-mañ gopr ebet evit poentoù chadenn evit poent."
+  Rewards Failed: "N’haller ket kargañ ar gopr : {error}"
+  Not Enough Points: "N’ho peus ket a-walc’h a boentoù evit ar gopr-mañ."
+  Reward Changed: "Cheñchet eo bet ar gopr-mañ gant ar chadenn. Gwiriit anezhañ hag adklaskit."
+  Redeem Failed: "N’haller ket eskemm ar gopr : {error}"
+  Reward Redeemed: "Eskemmet : {reward}"
+  Emote Unlocked: "Dibrennet eo ar fromlun {emote}"
 Emote Picker:
   Emotes: Emojioù
   Search Emotes: Klask emojioù

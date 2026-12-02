@@ -427,7 +427,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Az általam közzétett hozzászólások válaszainak figyelése"
     YouTube Account Settings: "YouTube-fiók"
-    Unofficial App Warning: "Az OpenTubeX nem hivatalos YouTube-alkalmazás. Bejelentkezéskor az itt végzett tevékenysége a Google-fiókjához kapcsolódik, és a Google korlátozhatja vagy letilthatja a nem hivatalos alkalmazásokat használó fiókokat. Csak olyan fiókkal jelentkezzen be, amelynek elvesztését megengedheti magának."
+    Unofficial App Warning: "Az OpenTubeX nem hivatalos YouTube-alkalmazás. Bejelentkezéskor az itt végzett tevékenysége a Google-fiókjához kapcsolódik, és a Google korlátozhatja vagy letilthatja a nem hivatalos alkalmazásokat használó fiókokat. Eddig nem ismert olyan eset, amikor egy fiókot csak azért tiltottak volna le, mert harmadik féltől származó YouTube-alkalmazást használt. Ha komoly gondot jelentene Önnek ennek a fióknak az elvesztése, fontolja meg, hogy külön fiókkal jelentkezik be."
     Sign In Explanation: "Az OpenTubeX úgy jelentkezik be, mint egy tévéalkalmazás: a bejelentkezést a Google webhelyén hagyja jóvá, és az OpenTubeX soha nem látja a jelszavát. A bejelentkezés ezen az eszközön marad, és nem kerül szinkronizálásra vagy biztonsági mentésre."
     Sign In: "Bejelentkezés"
     Sign In Anyway: "Bejelentkezés ennek ellenére"
@@ -598,7 +598,9 @@ Settings:
       Close to Tray: "Bezárás a rendszertálcára"
       Minimize to Tray: "Kicsinyítés a rendszertálcára"
     Tray required for background refresh: "A rendszertálcaikon szükséges, amíg a feliratkozások háttérben történő frissítése engedélyezve van."
-    Show Video Menu Button: Videómenü gombjának megjelenítése
+    Show Video Menu Button: "Menügombok megjelenítése a videókon és lejátszási listákon"
+    Show Queue Menu Buttons: "Menügombok megjelenítése a lejátszási sorban"
+    Show Watch Playlist Menu Buttons: "Menügombok megjelenítése a lejátszási lista panelen"
     Swipe to refresh: Frissítés húzással
     Blur Thumbnails: Bélyegképek elhomályosítása
     Navigation:
@@ -965,6 +967,7 @@ Settings:
     Mono Audio: 'Monó hang'
     Normalize Loudness: 'Hangerő kiegyenlítése'
     Pause on Stream Recovery: "Szüneteltetés a stream helyreállításakor"
+    Pause When Muted: "Szüneteltetés némításkor"
     Buffering:
       Buffering: Pufferelés
       Description: Válassza ki, hogy a lejátszó mennyit töltsön be előre a videóból, és mennyit tartson betöltve.
@@ -1249,6 +1252,7 @@ Settings:
       System: Rendszer (PATH vagy egyéni elérési út)
       Managed: Az OpenTubeX felügyeletével
     Detected Version Template: 'Észlelt yt-dlp-verzió: {version}'
+    Outdated yt-dlp Template: 'Az yt-dlp {version} elavult. Frissítse {minimum} vagy újabb verzióra, különben előfordulhat, hogy a YouTube-videók nem játszhatók le.'
     Managed Not Downloaded: Az yt-dlp még nincs letöltve. A letöltéshez kattintson az alábbi gombra.
     System yt-dlp Missing Warning: Az yt-dlp nem található a rendszeren. Telepítse, adjon meg alább egy egyéni elérési utat, vagy váltson „Az OpenTubeX felügyeletével” forrásra.
     Download yt-dlp: yt-dlp letöltése
@@ -1543,6 +1547,7 @@ Settings:
       Paid Promotion Badge: Fizetett promóció jelvénye
       A-B Repeat: A-B ismétlés
       Full Screen Video Title: Videó címe teljes ablakos és teljes képernyős módban
+    Show Watch Dates: Megtekintési dátumok megjelenítése
   Data Settings:
     Backup separate profile data: "Ez a biztonsági mentés {count} különálló profil adatait is tartalmazza, amelyek abba a profilba állíthatók vissza. | Ez a biztonsági mentés {count} különálló profil adatait is tartalmazza, amelyek azokba a profilokba állíthatók vissza."
     Subscription cache file: "Ez a fájl csak a feliratkozásaid videóit tárolja gyorsítótárban, a csatornákat nem. Válaszd helyette a profiles.db fájlt vagy egy feliratkozás-exportot."
@@ -1608,6 +1613,7 @@ Settings:
     Individual data: "Egyes adatok"
     Import: "Importálás"
     Export: "Exportálás"
+    Import backup formats: "Támogatott formátumok: OpenTubeX (.zip), NewPipe biztonsági másolat (.zip)"
   Sync Settings:
     Signed Out After Restore: 'A szinkronizálás kijelentkezett, mert ezeket az alkalmazásadatokat biztonsági mentésből vagy másik eszközről állították vissza. Jelentkezz be újra az eszköz szinkronizálásához.'
     Revoke Session Tabs Warning: "Az eszköz szinkronizált lapkészletei is törlődnek."
@@ -1859,6 +1865,7 @@ Settings:
     Revoke Failed: Kijelentkezett a Twitchről, de a Twitch nem erősítette meg, hogy a bejelentkezés megszűnt. A kapcsolatot a Twitch-beállítások Kapcsolatok részében bonthatja.
     Signed out by Twitch: A Twitch megszüntette a bejelentkezést. Jelentkezzen be újra a Beállításokban, hogy továbbra is használhassa fiókját.
     Sync Follows: Követett csatornák szinkronizálása a Twitch-csel
+    Earn Channel Points: "Csatornapontok és nézési sorozatok gyűjtése"
     Synced: Szinkronizálva a Twitch-csel
     Sync Failed: "Nem sikerült szinkronizálni a Twitch-csel: {error}"
 Tutorial:
@@ -1975,6 +1982,8 @@ Channel:
   Show refresh errors: "Frissítési hibák megjelenítése"
   Track removed videos: Eltávolított videók követése
 Video:
+  RegionRestricted: 'Ez a videó nem érhető el az országodban.'
+  RegionRestrictedAvailableIn: 'Ez a videó nem érhető el az országodban. Csak a következő országokban érhető el: {countries}.'
   Live videos cannot be marked as watched: 'Az élő közvetítések és a közelgő videók csak a befejezésük után jelölhetők megtekintettként'
   Play in Background: "Lejátszás a háttérben"
   Info panel source: 'Forrás: {source}'
@@ -2354,6 +2363,7 @@ Video:
   Save Thumbnail: Bélyegkép mentése
   IP block account hint: Az OpenTubeX ezeket a videókat az Ön YouTube-fiókjával is le tudja játszani. Jelentkezzen be a Beállítások > Fiókok és szinkronizálás menüpontban.
   Retry With YouTube Account: Újrapróbálkozás YouTube-fiókkal
+  Watched On: 'Megtekintve: {date}'
 Playlist:
   Playlist Already Preloaded: "A lejátszási lista összes videója már elő van töltve"
   Playlist Preload Progress: "Videók előtöltése: {completed}/{requested}"
@@ -2388,7 +2398,6 @@ Change Format:
     Legacy: Egyetlen, videót és hangot tartalmazó fájl, csak kisebb felbontásokkal
     Audio: Csak hang, sávszélesség megtakarításához vagy háttérben történő hallgatáshoz
   yt-dlp Fallback Template: 'Az yt-dlp nem tudta biztosítani az adatfolyamokat, ezért a beépített motor veszi át a lejátszást: {error}'
-  yt-dlp Default Clients Fallback: Az előnyben részesített yt-dlp-kliensek nem biztosítottak lejátszható adatfolyamokat, ezért az yt-dlp alapértelmezett klienseivel folytatódik a próbálkozás
   Built-in Fallback Template: 'A beépített motor nem tudta lejátszani az adatfolyamot, ezért az yt-dlp veszi át a lejátszást: {error}'
 Share:
   Shared YouTube Link: "Megosztott YouTube-hivatkozás"
@@ -2640,6 +2649,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Csak akkor teker vissza, ha a videó legalább ennyi ideig szünetelt. Állítsd 0-ra, hogy minden szünet után visszatekerjen."
     Normalize Loudness: 'Lehalkítja a legtöbbnél hangosabb videókat, hogy a hangerő ne ugráljon a videók között. A halk videók megtartják a hangerejüket. Csak a helyi API-val betöltött videóknál működik.'
     Pause on Stream Recovery: "Ha a videostream meghiúsul, és a lejátszó újratölti, vagy másik formátumra vagy motorra vált, a lejátszás szünetel, és a hiba a lejátszó tetején marad, amíg el nem veted. Kikapcsolva a lejátszás folytatódik, és a hiba röviden értesítésként jelenik meg."
+    Pause When Muted: "Szünetelteti a videót, amikor elnémítod vagy 0-ra veszed a hangerőt, és folytatja, amikor újra felhangosítod. Androidon és iOS-en ez az eszköz médiahangerejére is vonatkozik."
     Continue Playback When Screen Is Locked: 'A háttérben folytatja a hang lejátszását, és Android-médiavezérlőket biztosít. Kapcsold ki, ha az alkalmazás elrejtésekor szüneteltetni szeretnéd a lejátszást.'
     Switch to Audio in Background: 'Hangformátumokat játszik le, amíg az alkalmazás a háttérben fut, vagy a képernyő ki van kapcsolva, így adatot és akkumulátort takarít meg. A kép a képben mód megtartja a videót. A videó visszatér, amikor újra megnyitod az alkalmazást. A lejátszás folytatása szükséges zárolt képernyőnél.'
     Ignore Headphone Controls: 'Figyelmen kívül hagyja a Bluetooth-eszközök, a vezetékes fejhallgatók és a billentyűzetek médiabillentyűinek lejátszás, szünet és ugrás parancsait, hogy a fülhallgató véletlen megérintése ne szakítsa meg a lejátszást. Az alkalmazás és a médiaértesítés vezérlői továbbra is működnek.'
@@ -2700,6 +2710,7 @@ Tooltips:
     Bedtime Reminder: "Szünetelteti a videót, és a kezdési és befejezési idő között emlékezteti, hogy hagyja abba a nézést."
     Shorten View Counts: A YouTube által már kerekített megtekintés-, hozzászólás- és hozzászóláskedvelési számok rövidített megjelenítése, például 14 E a 14 000 helyett. A pontos számok mindig teljesen jelennek meg.
     Blocked Items: Az Elrejtés eltávolítja az alábbi listáknak megfelelő videókat, lejátszási listákat és csatornákat. Az Elhomályosítás elhomályosítva jeleníti meg őket, amíg fel nem feded őket. A Megjelenítés figyelmen kívül hagyja a listákat.
+    Show Watch Dates: A videólistákban a megtekintett videók alatt megjeleníti, mikor nézted meg őket utoljára.
   Subscription Settings:
     Refresh These Feeds Together: "Ha frissíted az egyik bejelölt hírfolyamot, a többi bejelölt hírfolyam közvetlenül utána frissül. Az automatikus frissítések továbbra is az egyes hírfolyamok saját időközét követik."
     Fetch Feed on Startup: Bekapcsolva az OpenTubeX automatikusan lekéri a feliratkozási hírfolyamot indításkor és új ablak megnyitásakor.
@@ -2738,6 +2749,7 @@ Tooltips:
     Always Show DeArrow Badge: A DeArrow gomb látható marad azokon a videókon, amelyek címét vagy bélyegképét a DeArrow lecserélte, nem csak egérrel fölé mutatva.
   Twitch Account Settings:
     Sync Follows: A Twitchen követett csatornáit itt is követi, és ha ott megszünteti egy csatorna követését, itt is megszűnik. Ha itt követ egy Twitch-csatornát, vagy megszünteti a követését, ugyanez történik a Twitchen is. Az első szinkronizálás csak hozzáad csatornákat.
+    Earn Channel Points: "Amíg élő közvetítést nézel, az OpenTubeX percenként jelzi a Twitchnek, hogy nézed, ahogy a Twitch weboldala is teszi, így csatornapontokat gyűjtesz, és megtartod a nézési sorozataidat. A bónuszpontokat helyetted váltja be. Az inkognitó lapok nem jelzik, mit nézel."
 The playlist is at the beginning. Enable loop to continue playing: A lejátszási lista elején jár. Kapcsolja be az ismétlést a lejátszás folytatásához
 External link opening has been disabled in Settings → Privacy: A külső hivatkozások megnyitása ki van kapcsolva a Beállítások → Adatvédelem menüben
 KeyboardShortcutPrompt:
@@ -3137,6 +3149,7 @@ Yattee Server:
     HTTPS required: Az Android csak HTTPS-t használó Yattee-kiszolgálókról tud videókat lejátszani.
     Streams unavailable: A videó streamjeit nem sikerült betölteni a Yattee-kiszolgálóról. Ellenőrizze a kiszolgálót a Beállítások → Speciális menü „Kapcsolat tesztelése” gombjával.
     Unreachable: Nem érhető el a Yattee-szerver ({instance}). Ellenőrizd az URL-t és hogy fut-e a szerver a Beállítások → Haladó menüben.
+    Invalid response: A Yattee-szerver ({instance}) a kért adatok helyett egy weboldalt vagy más olvashatatlan választ küldött. Ellenőrizd az URL-t a Beállítások → Speciális menüben, és hogy nem blokkolja-e a kérést egy, a szerver előtt álló proxy.
 Yattee Fallback Warning: Ez a kérés megkerüli a beállított Yattee-kiszolgálót, és közvetlenül a YouTube-hoz csatlakozik, felfedve az IP-címét.
 Update With Package Manager: 'Frissítés a(z) {packageManager} segítségével:'
 Update Command Copied: 'Frissítési parancs másolva'
@@ -3254,6 +3267,7 @@ Invidious:
     Unreachable: Nem érhető el az Invidious-példány ({instance}). Lehet, hogy nem működik vagy blokkolja a kapcsolatodat. Próbálj másik példányt a Beállítások → Haladó menüben.
     Unreachable Web: Nem érhető el az Invidious-példány ({instance}). Lehet, hogy nem működik, blokkolja a kapcsolatodat (például VPN miatt), vagy hiányoznak a CORS-fejlécek. Próbálj másik példányt a Beállítások → Haladó menüben.
     Server error: Az Invidious-példány ({instance}) hibát adott vissza (HTTP {status}).
+    Invalid response: Az Invidious-példány ({instance}) a kért adatok helyett egy weboldalt vagy más olvashatatlan választ küldött. Lehet, hogy korlátozza a kéréseket, vagy robotellenőrzést végez. Próbáld újra később, vagy válassz másik példányt a Beállítások → Speciális menüben.
 Thumbnail Saved: Bélyegkép mentve
 Thumbnail Save Failed: Nem sikerült menteni a bélyegképet. {error}
 Thumbnail File Not Found: A mentett bélyegkép nem található.
@@ -3289,6 +3303,35 @@ Twitch Account:
   Follow Failed: "Nem sikerült követni a(z) {name} csatornát a Twitchen: {error}"
   Unfollow Failed: "Nem sikerült megszüntetni a(z) {name} csatorna követését a Twitchen: {error}"
   Follows Synced: "Követett csatornák szinkronizálva a Twitchről: {added} hozzáadva, {removed} eltávolítva"
+  Channel Points: "Csatornapontok"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Üzenetem kiemelése"
+  Send a Message in Sub-Only Mode: "Üzenet küldése csak feliratkozói módban"
+  Unlock a Random Sub Emote: "Véletlenszerű feliratkozói emote feloldása"
+  Choose an Emote to Unlock: "Feloldandó emote kiválasztása"
+  Modify a Single Emote: "Egyetlen emote módosítása"
+  Emote Modifiers:
+    Black and White: "Fekete-fehér"
+    Horizontal Flip: "Vízszintesen tükrözött"
+    Sunglasses: "Napszemüveg"
+    Squished: "Összenyomott"
+    Thinking: "Gondolkodó"
+  Reward Paused: "Szüneteltetve"
+  Reward Sold Out: "Erre a közvetítésre elfogyott"
+  Reward Cooldown: "Várakozási idő"
+  Reward Subscribers Only: "Csak feliratkozóknak"
+  Reward No Emotes: "Már minden emote a tiéd"
+  Reward Loading: "Betöltés…"
+  Reward Emotes Failed: "Nem sikerült betölteni az emote-jaidat"
+  Reward Message: "Az üzeneted"
+  Redeem for: "Beváltás {points} pontért"
+  No Rewards: "Ez a csatorna jelenleg nem kínál jutalmakat csatornapontokért."
+  Rewards Failed: "Nem sikerült betölteni a jutalmakat: {error}"
+  Not Enough Points: "Nincs elég pontod ehhez a jutalomhoz."
+  Reward Changed: "A csatorna módosította ezt a jutalmat. Nézd meg, és próbáld újra."
+  Redeem Failed: "Nem sikerült beváltani a jutalmat: {error}"
+  Reward Redeemed: "Beváltva: {reward}"
+  Emote Unlocked: "A(z) {emote} emote feloldva"
 Emote Picker:
   Emotes: Emote-ok
   Search Emotes: Emote-ok keresése

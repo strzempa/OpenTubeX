@@ -5,6 +5,7 @@ import { getCapacitorTabPreviewRegion } from '../helpers/capacitorTabPreviewRegi
 import { isRendered } from '../helpers/rendered.js'
 import { canCaptureCapacitorTab, createCapacitorPreviewCache } from './capacitorPreviewCache.js'
 import { clearCapacitorTabAvatars } from './capacitorTabAvatars.js'
+import { tabPreviewFilter } from './tabPreviewFilter.js'
 import {
   clearStoredTabImages,
   readStoredTabImages,
@@ -18,8 +19,10 @@ const PREVIEW_PREFIX = 'preview-'
 const cache = createCapacitorPreviewCache(capturePage, shallowReactive(new Map()), 24, {
   write: (id, entry) => writeStoredTabImage(PREVIEW_PREFIX + id, entry),
   remove: id => removeStoredTabImage(PREVIEW_PREFIX + id),
-})
+}, () => tabPreviewFilter.value)
 let timer
+// Whether `timer` will capture the presented tab.
+let capturePending = false
 // Bumped whenever previews are discarded, so a slow disk read cannot bring them back.
 let discardRevision = 0
 
@@ -43,6 +46,7 @@ export function prepareForTabOrganizer() {
   // Open from the last-seen preview without a native capture on the input path.
   // Discard pending captures before the overlay or live-page animation can paint.
   clearTimeout(timer)
+  capturePending = false
   cache.invalidate()
 }
 
@@ -52,10 +56,12 @@ export function initializeCapacitorTabPreviews(store, pageSwipe, tabsReady = Pro
   const canCapture = () => !pageSwipe.value && canCaptureCapacitorTab(store.getters, !isAppHidden()) && !hasVisibleOverlay()
   const captureCurrent = async () => {
     clearTimeout(timer)
+    capturePending = false
     if (!canCapture()) return
     // Page loaders do not mark mobile tabs as loading. Keep the last-seen
     // preview until the spinner is gone instead of capturing a blank page.
     if (isTabLoading(store.getters.getPresentedTabId)) {
+      capturePending = true
       timer = setTimeout(captureCurrent, 600)
       return
     }
@@ -64,6 +70,7 @@ export function initializeCapacitorTabPreviews(store, pageSwipe, tabsReady = Pro
   const schedule = () => {
     cache.invalidate()
     clearTimeout(timer)
+    capturePending = true
     timer = setTimeout(captureCurrent, 600)
   }
   // Invalidate before the pages move, including a swipe cancelled on the same tab.
@@ -93,8 +100,24 @@ export function initializeCapacitorTabPreviews(store, pageSwipe, tabsReady = Pro
   // Images and video can become ready after the route's initial screenshot.
   // Keep the last-seen image current without capturing when the organizer opens.
   const contentEvents = ['scroll', 'load', 'loadeddata', 'playing', 'seeked']
+  // Many thumbnails load at once, such as while a feed renders at startup, and
+  // measuring each one would lay out the page every time. While a capture is
+  // pending anyway, only postpone it. Otherwise measure them together in the
+  // next frame, which lays out the page anyway.
+  const loadedTargets = new Set()
+  let loadedFrame = 0
   const scheduleForContent = event => {
-    if (canChangeCapture(event)) schedule()
+    if (capturePending || event.type === 'scroll' || !(event.target instanceof Element)) {
+      schedule()
+      return
+    }
+    loadedTargets.add(event.target)
+    loadedFrame ||= requestAnimationFrame(() => {
+      loadedFrame = 0
+      const targets = [...loadedTargets]
+      loadedTargets.clear()
+      if (targets.some(isInViewport)) schedule()
+    })
   }
   for (const event of contentEvents) document.addEventListener(event, scheduleForContent, true)
   document.addEventListener('visibilitychange', schedule)
@@ -105,6 +128,9 @@ export function initializeCapacitorTabPreviews(store, pageSwipe, tabsReady = Pro
     stopEnabled()
     stopSwipe()
     clearTimeout(timer)
+    capturePending = false
+    if (loadedFrame) cancelAnimationFrame(loadedFrame)
+    loadedTargets.clear()
     cache.clear()
     for (const event of contentEvents) document.removeEventListener(event, scheduleForContent, true)
     document.removeEventListener('visibilitychange', schedule)
@@ -115,12 +141,10 @@ export function initializeCapacitorTabPreviews(store, pageSwipe, tabsReady = Pro
 /**
  * Images and videos outside the viewport, including those of background tabs
  * and lazy loading below the fold, cannot change the screenshot.
- * @param {Event} event
+ * @param {Element} target
  */
-function canChangeCapture(event) {
-  const target = event.target
-  if (event.type === 'scroll' || !(target instanceof Element)) return true
-  if (!isRendered(target)) return false
+function isInViewport(target) {
+  if (!target.isConnected || !isRendered(target)) return false
   const rect = target.getBoundingClientRect()
   return rect.bottom > 0 && rect.right > 0 && rect.top < window.innerHeight && rect.left < window.innerWidth
 }

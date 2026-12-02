@@ -473,7 +473,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Observi miajn afiŝitajn komentojn por respondoj"
     YouTube Account Settings: "YouTube-konto"
-    Unofficial App Warning: "OpenTubeX ne estas oficiala aplikaĵo de YouTube. Ensalutante vi ligas tion, kion vi faras ĉi tie, al via Google-konto, kaj Google povas limigi aŭ forbari kontojn, kiuj uzas neoficialajn aplikaĵojn. Ensalutu nur per konto, kies perdon vi povas akcepti."
+    Unofficial App Warning: "OpenTubeX ne estas oficiala aplikaĵo de YouTube. Ensalutante vi ligas tion, kion vi faras ĉi tie, al via Google-konto, kaj Google povas limigi aŭ forbari kontojn, kiuj uzas neoficialajn aplikaĵojn. Ĝis nun ne estas konataj kazoj, en kiuj konto estis forbarita nur pro uzado de alipartia YouTube-aplikaĵo. Se perdi ĉi tiun konton estus serioza problemo por vi, konsideru ensaluti per aparta konto."
     Sign In Explanation: "OpenTubeX ensalutas kiel televida aplikaĵo: vi aprobas ĝin en la retejo de Google, kaj OpenTubeX neniam vidas vian pasvorton. La ensaluto restas en ĉi tiu aparato kaj estas nek sinkronigata nek sekurkopiata."
     Sign In: "Ensaluti"
     Sign In Anyway: "Tamen ensaluti"
@@ -637,7 +637,9 @@ Settings:
       Close to Tray: "Fermi al la taskopleto"
       Minimize to Tray: "Minimumigi al la taskopleto"
     Tray required for background refresh: La taskopleta piktogramo necesas dum la fona aktualigo de abonoj estas ŝaltita.
-    Show Video Menu Button: Montri butonon de videaĵa menuo
+    Show Video Menu Button: "Montri menuobutonojn ĉe videaĵoj kaj ludlistoj"
+    Show Queue Menu Buttons: "Montri menuobutonojn en la vico"
+    Show Watch Playlist Menu Buttons: "Montri menuobutonojn en la ludlista panelo"
     Swipe to refresh: Ŝovi por aktualigi
     Blur Thumbnails: Nebuligi bildetojn
     Navigation:
@@ -1105,6 +1107,7 @@ Settings:
     Enable Video Zoom: Ŝalti videaĵan zomon
     Enable Seek History: Ŝalti historion de saltoj
     Pause on Stream Recovery: Paŭzigi je restariĝo de fluo
+    Pause When Muted: "Paŭzigi dum silentigo"
     Continue Playback When Screen Is Locked: Daŭrigi ludadon kiam la ekrano estas ŝlosita
     Switch to Audio in Background: 'Ŝanĝi al sonformatoj en la fono'
     Ignore Headphone Controls: 'Ignori kontrolojn de aŭdiloj'
@@ -1291,6 +1294,7 @@ Settings:
       System: Sistemo (PATH aŭ laŭmenda vojo)
       Managed: Administrata de OpenTubeX
     Detected Version Template: 'Detektita versio de yt-dlp: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} estas malaktuala. Ĝisdatigu ĝin al {minimum} aŭ pli nova, alie YouTube-videoj eble ne ludiĝos.'
     Managed Not Downloaded: yt-dlp ankoraŭ ne estas elŝutita. Alklaku la suban butonon por elŝuti ĝin.
     System yt-dlp Missing Warning: yt-dlp ne troviĝis en via sistemo. Instalu ĝin, difinu laŭmendan vojon sube aŭ ŝanĝu la fonton al "Administrata de OpenTubeX".
     Download yt-dlp: Elŝuti yt-dlp
@@ -1585,6 +1589,7 @@ Settings:
       Paid Promotion Badge: Insigno de pagita reklamo
       A-B Repeat: A-B-ripeto
       Full Screen Video Title: Titolo de videaĵo en plena fenestro kaj plena ekrano
+    Show Watch Dates: Montri datojn de spektado
   Data Settings:
     Backup separate profile data: "Ĉi tiu savkopio enhavas ankaŭ la datumojn de {count} aparta profilo, kiuj restariĝos en tiu profilo. | Ĉi tiu savkopio enhavas ankaŭ la datumojn de {count} apartaj profiloj, kiuj restariĝos en tiuj profiloj."
     Subscription cache file: "Ĉi tiu dosiero nur kaŝmemoras la videojn de viaj abonoj, ne la kanalojn. Elektu anstataŭe profiles.db aŭ eksporton de abonoj."
@@ -1645,12 +1650,12 @@ Settings:
     Invalid channel playback speeds file: Neniuj kanalaj ludrapidoj troviĝis en ĉi tiu dosiero
     Channel playback speeds imported: Enportis la ludrapidon de {count} kanalo | Enportis la ludrapidojn de {count} kanaloj
     Channels not found: '{count} kanalo ne troviĝis | {count} kanaloj ne troviĝis'
-    Playlists have been successfully imported: "1/{total} ludlisto sukcese importita | {count}/{total} ludlistoj sukcese importitaj"
     Import subscription groups hint: Por ordigi kanalojn en grupojn, aldonu kolumnon post la kanaltitolo en .csv-dosiero kun grupnomoj apartigitaj per punktokomoj, aŭ importu .opml-dosieron kun dosierujoj. Mankantaj grupoj estas kreataj.
     Takeout description: "Importi abonojn, ludlistojn, spekthistorion kaj serĉhistorion el ZIP-dosiero de Google Takeout."
     Individual data: "Apartaj datumoj"
     Import: "Importi"
     Export: "Eksporti"
+    Import backup formats: "Subtenataj formoj: OpenTubeX (.zip), savkopio de NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Sinkronigo estis elsalutita ĉar ĉi tiuj aplikaĵaj datumoj estis restaŭritaj el sekurkopio aŭ el alia aparato. Ensalutu denove por sinkronigi ĉi tiun aparaton.'
     Revoke Session Tabs Warning: La sinkronigitaj langetaroj de ĉi tiu aparato ankaŭ estos forigitaj.
@@ -1883,7 +1888,6 @@ Settings:
     Incorrect Password: Malĝusta pasvorto
     Unlock: Malŝlosi
     Unlocking: Malŝlosado…
-  Search Settings: Serĉi agordojn
   No Settings Found: Neniu agordo trovita
   Password Settings:
     Failed to Save Password: Malsukcesis konservi la pasvorton.
@@ -1907,6 +1911,7 @@ Settings:
     Revoke Failed: Vi elsalutis el Twitch, sed Twitch ne konfirmis, ke la ensaluto finiĝis. Vi povas malkonekti ĝin sub “Konektoj” en viaj Twitch-agordoj.
     Signed out by Twitch: Twitch finis la ensaluton. Ensalutu denove en Agordoj por plu uzi vian konton.
     Sync Follows: Sinkronigi sekvatajn kanalojn kun Twitch
+    Earn Channel Points: "Gajni kanalpoentojn kaj spektoseriojn"
     Synced: Sinkronigita kun Twitch
     Sync Failed: "Ne eblis sinkronigi kun Twitch: {error}"
 Tutorial:
@@ -2023,6 +2028,8 @@ Channel:
   Show refresh errors: "Montri erarojn de aktualigo"
   Track removed videos: Spuri forigitajn videaĵojn
 Video:
+  RegionRestricted: 'Ĉi tiu video ne estas disponebla en via lando.'
+  RegionRestrictedAvailableIn: 'Ĉi tiu video ne estas disponebla en via lando. Ĝi estas disponebla nur en: {countries}.'
   Live videos cannot be marked as watched: 'Rektaj elsendoj kaj venontaj videoj ne povas esti markitaj kiel spektitaj antaŭ ol ili finiĝas'
   Play in Background: "Ludi fone"
   Mark As Fully Watched: Marki kiel tute spektita
@@ -2412,6 +2419,7 @@ Video:
   Save Thumbnail: Konservi bildeton
   IP block account hint: OpenTubeX ankaŭ povas ludi tiujn videaĵojn per via YouTube-konto. Ensalutu en Agordoj > Kontoj kaj sinkronigo.
   Retry With YouTube Account: Reprovi per YouTube-konto
+  Watched On: Spektita je {date}
 Playlist:
   Close Playlist: Fermi ludliston
   Add Playlist to Queue: Aldoni ludliston al la vico
@@ -2446,7 +2454,6 @@ Change Format:
     Legacy: Unu dosiero kun kunigitaj video kaj sono, limigita al pli malaltaj distingivoj
     Audio: Nur sono, utila por ŝpari kapaciton aŭ aŭskulti fone
   yt-dlp Fallback Template: 'yt-dlp ne povis provizi la fluojn, uzante anstataŭe la integritan motoron: {error}'
-  yt-dlp Default Clients Fallback: La preferataj klientoj de yt-dlp ne povis provizi ludeblajn fluojn, provante anstataŭe la defaŭltajn klientojn de yt-dlp
   Built-in Fallback Template: 'La integrita motoro ne povis ludi la fluon, provante anstataŭe yt-dlp: {error}'
 Share:
   Shared YouTube Link: Kunhavigita ligilo de YouTube
@@ -2705,6 +2712,7 @@ Tooltips:
     Enable Video Zoom: Montras la zoman regilon en la agorda menuo de la ludilo kaj ŝaltas ĝiajn fulmoklavojn kaj panoramajn regilojn.
     Enable Seek History: Memoras de kie vi saltis en ĉiu videaĵo ĝis la aplikaĵo fermiĝas. Montras la liston de historio de saltoj en la agorda menuo de la ludilo kaj ŝaltas ĝiajn fulmoklavojn.
     Pause on Stream Recovery: Kiam la videofluo malsukcesas kaj la ludilo reŝargas ĝin aŭ ŝanĝas al alia formo aŭ motoro, paŭzigi la ludadon kaj teni la eraron supre de la ludilo ĝis vi fermas ĝin. Kiam malŝaltita, la ludado daŭras kaj la eraro aperas mallonge kiel sciigo.
+    Pause When Muted: "Paŭzigas la videon kiam vi silentigas ĝin aŭ malaltigas ĝian laŭtecon ĝis 0, kaj daŭrigas ĝin kiam vi denove plialtigas la laŭtecon. Ĉe Android kaj iOS, tio validas ankaŭ por la aŭdvidaĵa laŭteco de la aparato."
     Continue Playback When Screen Is Locked: Daŭrigas la sonludadon fone kaj provizas Android-aŭdvidajn regilojn. Malŝaltu ĉi tion por paŭzigi kiam la aplikaĵo ne plu estas videbla.
     Switch to Audio in Background: 'Ludas sonformatojn dum la aplikaĵo estas en la fono aŭ la ekrano estas malŝaltita, kio ŝparas datumojn kaj baterion. Bildo-en-bildo konservas la videon. La video revenas kiam vi denove malfermas la aplikaĵon. Postulas daŭrigi la ludadon kiam la ekrano estas ŝlosita.'
     Ignore Headphone Controls: 'Ignoras komandojn por ludi, paŭzi kaj salti el Bluetooth-aparatoj, dratitaj aŭdiloj kaj aŭdvidaj klavoj de klavaroj, por ke hazardaj frapetoj sur aŭdiloj ne interrompu la ludadon. La regiloj en la aplikaĵo kaj en la aŭdvida sciigo plu funkcias.'
@@ -2757,6 +2765,7 @@ Tooltips:
     Bedtime Reminder: Paŭzigas la videaĵon kaj memorigas vin ĉesi spekti inter la komenca kaj fina horoj.
     Shorten View Counts: Montras nombrojn de rigardoj, komentoj kaj ŝatoj de komentoj, kiujn YouTube jam rondigis, en mallongigita formo, ekz. 14K anstataŭ 14 000. Ĝustaj nombroj ĉiam estas montrataj plene.
     Blocked Items: Kaŝi forigas videaĵojn, ludlistojn kaj kanalojn, kiuj kongruas kun la subaj listoj. Nebuligi montras ilin nebulaj ĝis vi malkaŝas ilin. Montri ignoras la listojn.
+    Show Watch Dates: Montras sub spektitaj videoj en videolistoj, kiam vi laste spektis ilin.
   Subscription Settings:
     Refresh These Feeds Together: "Kiam vi refreŝigas unu el la markitaj fluoj, la aliaj markitaj fluoj refreŝiĝas tuj poste. Aŭtomataj refreŝigoj ankoraŭ sekvas la propran intervalon de ĉiu fluo."
     Fetch Feed on Startup: Kiam ŝaltita, OpenTubeX aŭtomate venigos vian abonfluon je startigo kaj kiam nova fenestro malfermiĝas.
@@ -2795,6 +2804,7 @@ Tooltips:
     Always Show DeArrow Badge: Konservi la butonon de DeArrow videbla ĉe videaĵoj, kies titolon aŭ bildeton anstataŭigis DeArrow, anstataŭ nur kiam la kursoro estas super ili.
   Twitch Account Settings:
     Sync Follows: Kanaloj, kiujn vi sekvas ĉe Twitch, estas sekvataj ankaŭ ĉi tie, kaj kanaloj, kiujn vi tie ĉesas sekvi, ne plu estas sekvataj ĉi tie. Sekvi aŭ ĉesi sekvi Twitch-kanalon ĉi tie faras la samon ĉe Twitch. La unua sinkronigo nur aldonas kanalojn.
+    Earn Channel Points: "Dum vi spektas rektan elsendon, OpenTubeX ĉiuminute sciigas al Twitch, ke vi spektas, kiel faras la retejo de Twitch, por ke vi gajnu kanalpoentojn kaj konservu viajn spektoseriojn. Bonusaj poentoj estas prenataj por vi. Inkognitaj langetoj ne raportas, kion vi spektas."
 Yattee Server:
   API Error (Click to copy): Eraro de Yattee-servilo (alklaku por kopii)
   Errors:
@@ -2805,6 +2815,7 @@ Yattee Server:
     HTTPS required: Android povas ludi videaĵojn nur de Yattee-serviloj, kiuj uzas HTTPS.
     Streams unavailable: Ne eblis ŝargi la fluojn de ĉi tiu videaĵo el la Yattee-servilo. Uzu "Kontroli konekton" en Agordoj → Altnivela por kontroli la servilon.
     Unreachable: Ne eblis atingi la Yattee-servilon ({instance}). Kontrolu la URL-on kaj ĉu la servilo funkcias en Agordoj → Altnivelaj.
+    Invalid response: La Yattee-servilo ({instance}) sendis retpaĝon aŭ alian nelegeblan respondon anstataŭ la petitaj datumoj. Kontrolu la URL-on en Agordoj → Altnivelaj kaj ĉu prokurilo antaŭ la servilo blokas la peton.
   Unsupported page: Ĉi tiu paĝo ne disponeblas kun la Yattee-servilo. Ŝaltu “{fallbackSetting}” por ŝargi ĝin per la loka API.
   Posts unavailable: Yattee-serviloj ne provizas afiŝojn. Ŝaltu “{fallbackSetting}” por ŝargi ilin per la loka API.
 The playlist is at the beginning. Enable loop to continue playing: La ludlisto estas ĉe la komenco. Ŝaltu la ripetadon por daŭrigi la ludadon
@@ -3254,6 +3265,7 @@ Invidious:
     Unreachable: Ne eblis atingi la Invidious-instancon ({instance}). Ĝi eble ne funkcias aŭ blokas vian konekton. Provu alian instancon en Agordoj → Altnivelaj.
     Unreachable Web: Ne eblis atingi la Invidious-instancon ({instance}). Ĝi eble ne funkcias, blokas vian konekton (ekzemple VPN), aŭ mankas CORS-kaplinioj. Provu alian instancon en Agordoj → Altnivelaj.
     Server error: La Invidious-instanco ({instance}) redonis eraron (HTTP {status}).
+    Invalid response: La Invidious-instanco ({instance}) sendis retpaĝon aŭ alian nelegeblan respondon anstataŭ la petitaj datumoj. Ĝi eble limigas petojn aŭ kontrolas pri robotoj. Reprovu poste aŭ elektu alian instancon en Agordoj → Altnivelaj.
 Thumbnail Saved: Bildeto konservita
 Thumbnail Save Failed: Ne eblis konservi la bildeton. {error}
 Thumbnail File Not Found: Ne eblis trovi la konservitan bildeton.
@@ -3289,6 +3301,35 @@ Twitch Account:
   Follow Failed: "Ne eblis sekvi {name} ĉe Twitch: {error}"
   Unfollow Failed: "Ne eblis ĉesi sekvi {name} ĉe Twitch: {error}"
   Follows Synced: "Sekvataj kanaloj sinkronigitaj el Twitch: {added} aldonitaj, {removed} forigitaj"
+  Channel Points: "Kanalpoentoj"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Emfazi mian mesaĝon"
+  Send a Message in Sub-Only Mode: "Sendi mesaĝon en abonantoj-nur-reĝimo"
+  Unlock a Random Sub Emote: "Malŝlosi hazardan abonantan emoĝion"
+  Choose an Emote to Unlock: "Elekti emoĝion por malŝlosi"
+  Modify a Single Emote: "Modifi unu emoĝion"
+  Emote Modifiers:
+    Black and White: "Nigrablanka"
+    Horizontal Flip: "Horizontale spegulita"
+    Sunglasses: "Sunokulvitroj"
+    Squished: "Premita"
+    Thinking: "Pensanta"
+  Reward Paused: "Paŭzigita"
+  Reward Sold Out: "Elĉerpita por ĉi tiu elsendo"
+  Reward Cooldown: "Atendotempo"
+  Reward Subscribers Only: "Nur por abonantoj"
+  Reward No Emotes: "Vi jam havas ĉiujn emoĝiojn"
+  Reward Loading: Ŝargado…
+  Reward Emotes Failed: "Ne eblis ŝargi viajn emoĝiojn"
+  Reward Message: "Via mesaĝo"
+  Redeem for: "Elaĉeti kontraŭ {points}"
+  No Rewards: "Ĉi tiu kanalo nun proponas neniujn premiojn por kanalpoentoj."
+  Rewards Failed: "Ne eblis ŝargi la premiojn: {error}"
+  Not Enough Points: "Vi ne havas sufiĉe da poentoj por ĉi tiu premio."
+  Reward Changed: "La kanalo ŝanĝis ĉi tiun premion. Kontrolu ĝin kaj reprovu."
+  Redeem Failed: "Ne eblis elaĉeti la premion: {error}"
+  Reward Redeemed: "Elaĉetis {reward}"
+  Emote Unlocked: "Malŝlosis la emoĝion {emote}"
 Emote Picker:
   Emotes: Emociaĵoj
   Search Emotes: Serĉi emociaĵojn

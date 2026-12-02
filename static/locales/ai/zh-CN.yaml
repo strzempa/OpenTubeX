@@ -427,7 +427,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "关注我发布的评论的回复"
     YouTube Account Settings: "YouTube 账号"
-    Unofficial App Warning: "OpenTubeX 不是 YouTube 官方应用。登录后，你在这里的操作会与你的 Google 账号关联，Google 可能会限制或封禁使用非官方应用的账号。请只使用你能承受丢失的账号登录。"
+    Unofficial App Warning: "OpenTubeX 不是 YouTube 官方应用。登录后，你在这里的操作会与你的 Google 账号关联，Google 可能会限制或封禁使用非官方应用的账号。目前还没有已知案例表明有账号仅因使用第三方 YouTube 应用而被封禁。如果失去这个账号会给你带来严重问题，请考虑使用单独的账号登录。"
     Sign In Explanation: "OpenTubeX 像电视应用一样登录：你在 Google 网站上批准登录，OpenTubeX 永远不会看到你的密码。登录信息仅保存在此设备上，不会同步或备份。"
     Sign In: "登录"
     Sign In Anyway: "仍然登录"
@@ -598,7 +598,9 @@ Settings:
       Close to Tray: "关闭时最小化到托盘"
       Minimize to Tray: "最小化到托盘"
     Tray required for background refresh: "启用后台刷新订阅时，必须显示托盘图标。"
-    Show Video Menu Button: 显示视频菜单按钮
+    Show Video Menu Button: "在视频和播放列表上显示菜单按钮"
+    Show Queue Menu Buttons: "在队列中显示菜单按钮"
+    Show Watch Playlist Menu Buttons: "在播放列表面板中显示菜单按钮"
     Swipe to refresh: 下拉刷新
     Blur Thumbnails: 模糊缩略图
     Navigation:
@@ -965,6 +967,7 @@ Settings:
     Mono Audio: '单声道音频'
     Normalize Loudness: '响度标准化'
     Pause on Stream Recovery: "流恢复时暂停"
+    Pause When Muted: "静音时暂停"
     Buffering:
       Buffering: 缓冲
       Description: 选择播放器提前加载并保留多少视频内容。
@@ -1249,6 +1252,7 @@ Settings:
       System: 系统（PATH 或自定义路径）
       Managed: 由 OpenTubeX 管理
     Detected Version Template: '检测到的 yt-dlp 版本：{version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} 已过时。请更新到 {minimum} 或更高版本，否则 YouTube 视频可能无法播放。'
     Managed Not Downloaded: 尚未下载 yt-dlp。点击下方按钮进行下载。
     System yt-dlp Missing Warning: 系统中未找到 yt-dlp。请安装该工具，在下方设置自定义路径，或将来源切换为“由 OpenTubeX 管理”。
     Download yt-dlp: 下载 yt-dlp
@@ -1543,6 +1547,7 @@ Settings:
       Paid Promotion Badge: 付费推广徽章
       A-B Repeat: A-B 循环
       Full Screen Video Title: 全窗口和全屏时的视频标题
+    Show Watch Dates: 显示观看日期
   Data Settings:
     Backup separate profile data: "此备份还包含 {count} 个独立个人资料的数据，这些数据将恢复到对应的个人资料中。"
     Subscription cache file: "此文件只缓存了你订阅中的视频，不包含频道本身。请改为选择 profiles.db 或订阅导出文件。"
@@ -1608,6 +1613,7 @@ Settings:
     Individual data: "单项数据"
     Import: "导入"
     Export: "导出"
+    Import backup formats: 支持的格式：OpenTubeX (.zip)、NewPipe 备份 (.zip)
   Sync Settings:
     Signed Out After Restore: '由于此应用数据是从备份或其他设备恢复的，同步已退出登录。请重新登录以同步此设备。'
     Revoke Session Tabs Warning: "此设备已同步的标签页集合也将被删除。"
@@ -1859,6 +1865,7 @@ Settings:
     Revoke Failed: 已退出 Twitch，但 Twitch 未确认登录已结束。你可以在 Twitch 设置的“关联”中断开连接。
     Signed out by Twitch: Twitch 已终止登录。请在设置中重新登录以继续使用你的账号。
     Sync Follows: 与 Twitch 同步关注的频道
+    Earn Channel Points: "赚取频道积分和观看连胜"
     Synced: 已与 Twitch 同步
     Sync Failed: 无法与 Twitch 同步：{error}
 Tutorial:
@@ -1975,6 +1982,8 @@ Channel:
   Show refresh errors: "显示刷新错误"
   Track removed videos: 跟踪已移除的视频
 Video:
+  RegionRestricted: '此视频在你所在的国家/地区不可用。'
+  RegionRestrictedAvailableIn: '此视频在你所在的国家/地区不可用。仅在以下国家/地区可用：{countries}。'
   Live videos cannot be marked as watched: '直播和即将发布的视频要等结束后才能标记为已观看'
   Play in Background: "后台播放"
   Info panel source: '来源：{source}'
@@ -2354,6 +2363,7 @@ Video:
   Save Thumbnail: 保存缩略图
   IP block account hint: OpenTubeX 也可以使用你的 YouTube 账号播放这些视频。请在 设置 > 账号和同步 中登录。
   Retry With YouTube Account: 使用 YouTube 账号重试
+  Watched On: 观看于 {date}
 Playlist:
   Playlist Already Preloaded: "播放列表中的所有视频均已预加载"
   Playlist Preload Progress: "正在预加载视频：{completed}/{requested}"
@@ -2388,7 +2398,6 @@ Change Format:
     Legacy: 视频和音频合并为单个文件，仅支持较低分辨率
     Audio: 仅音频，适合节省带宽或后台收听
   yt-dlp Fallback Template: 'yt-dlp 无法提供流，改用内置引擎：{error}'
-  yt-dlp Default Clients Fallback: 首选的 yt-dlp 客户端无法提供可播放的流，改用 yt-dlp 的默认客户端
   Built-in Fallback Template: '内置引擎无法播放此流，改用 yt-dlp：{error}'
 Share:
   Shared YouTube Link: "分享的 YouTube 链接"
@@ -2639,6 +2648,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "仅当视频暂停至少这么久时才后退。设为 0 则每次暂停后都后退。"
     Normalize Loudness: '降低比大多数视频更响的视频的音量，避免切换视频时音量忽高忽低。较安静的视频保持原有音量。仅适用于通过本地API加载的视频。'
     Pause on Stream Recovery: "当视频流失败且播放器重新加载它或切换到其他格式或引擎时，暂停播放，并在播放器顶部保留错误信息，直到你将其关闭。关闭此选项后，播放会继续，错误会以通知形式短暂显示。"
+    Pause When Muted: "将视频静音或把音量调到 0 时暂停视频，再次调高音量时继续播放。在 Android 和 iOS 上，这也适用于设备的媒体音量。"
     Continue Playback When Screen Is Locked: '在后台继续播放音频并提供 Android 媒体控件。关闭此选项后，应用不再可见时将暂停播放。'
     Switch to Audio in Background: '在应用于后台运行或屏幕关闭时播放音频格式，以节省流量和电量。画中画会保留视频。重新打开应用后会恢复视频。需要开启“屏幕锁定时继续播放”。'
     Ignore Headphone Controls: '忽略来自蓝牙设备、有线耳机和键盘媒体键的播放、暂停和跳过命令，避免误触耳机打断播放。应用内和媒体通知中的控件仍可正常使用。'
@@ -2699,6 +2709,7 @@ Tooltips:
     Bedtime Reminder: "在开始时间与结束时间之间暂停视频，并提醒你停止观看。"
     Shorten View Counts: 以缩写形式显示 YouTube 已取整的观看次数、评论数和评论点赞数，例如显示 14K 而不是 14,000。精确计数始终完整显示。
     Blocked Items: “隐藏”会移除与下方列表匹配的视频、播放列表和频道。“模糊”会将它们模糊显示，直到你点开查看。“显示”会忽略这些列表。
+    Show Watch Dates: 在视频列表中已观看的视频下方显示你上次观看它们的时间。
   Subscription Settings:
     Refresh These Feeds Together: "刷新任一已勾选的订阅源时，其他已勾选的订阅源会紧接着刷新。自动刷新仍按各订阅源自己的间隔进行。"
     Fetch Feed on Startup: 启用后，OpenTubeX 会在启动时和打开新窗口时自动获取订阅动态。
@@ -2737,6 +2748,7 @@ Tooltips:
     Always Show DeArrow Badge: 在标题或缩略图已被 DeArrow 替换的视频上始终显示 DeArrow 按钮，而不是仅在鼠标悬停时显示。
   Twitch Account Settings:
     Sync Follows: 你在 Twitch 上关注的频道也会在这里关注，在 Twitch 上取消关注的频道也会在这里取消关注。在这里关注或取消关注 Twitch 频道，也会在 Twitch 上执行相同操作。首次同步只会添加频道。
+    Earn Channel Points: "观看直播时，OpenTubeX 会像 Twitch 网站一样每分钟告知 Twitch 你正在观看，让你赚取频道积分并保持观看连胜。奖励积分会自动为你领取。无痕标签页不会报告你观看的内容。"
 The playlist is at the beginning. Enable loop to continue playing: 播放列表已到开头。启用循环可继续播放
 External link opening has been disabled in Settings → Privacy: 已在“设置”→“隐私”中禁用打开外部链接
 KeyboardShortcutPrompt:
@@ -3136,6 +3148,7 @@ Yattee Server:
     HTTPS required: Android 只能播放来自使用 HTTPS 的 Yattee 服务器的视频。
     Streams unavailable: 无法从 Yattee 服务器加载此视频的流。请使用“设置”→“高级”中的“测试连接”检查服务器。
     Unreachable: 无法连接到 Yattee 服务器（{instance}）。请在“设置 → 高级”中检查 URL 以及服务器是否正在运行。
+    Invalid response: Yattee 服务器（{instance}）返回了网页或其他无法读取的响应，而不是所请求的数据。请在“设置 → 高级”中检查 URL，并确认服务器前面的代理是否拦截了该请求。
 Yattee Fallback Warning: 此请求绕过了你配置的 Yattee 服务器，直接连接到 YouTube，从而暴露你的 IP 地址。
 Update With Package Manager: '使用 {packageManager} 更新：'
 Update Command Copied: '已复制更新命令'
@@ -3253,6 +3266,7 @@ Invidious:
     Unreachable: 无法连接到 Invidious 实例（{instance}）。该实例可能已离线或屏蔽了你的连接。请在“设置 → 高级”中尝试其他实例。
     Unreachable Web: 无法连接到 Invidious 实例（{instance}）。该实例可能已离线、屏蔽了你的连接（例如 VPN）或缺少 CORS 响应头。请在“设置 → 高级”中尝试其他实例。
     Server error: Invidious 实例（{instance}）返回了错误（HTTP {status}）。
+    Invalid response: Invidious 实例（{instance}）返回了网页或其他无法读取的响应，而不是所请求的数据。该实例可能正在限制请求或进行机器人验证。请稍后重试，或在“设置 → 高级”中选择其他实例。
 Thumbnail Saved: 已保存缩略图
 Thumbnail Save Failed: 无法保存缩略图。{error}
 Thumbnail File Not Found: 找不到已保存的缩略图。
@@ -3288,6 +3302,35 @@ Twitch Account:
   Follow Failed: 无法在 Twitch 上关注 {name}：{error}
   Unfollow Failed: 无法在 Twitch 上取消关注 {name}：{error}
   Follows Synced: 已从 Twitch 同步关注的频道：新增 {added} 个，移除 {removed} 个
+  Channel Points: "频道积分"
+  Points Balance: "{name}：{points}"
+  Highlight My Message: "突出显示我的消息"
+  Send a Message in Sub-Only Mode: "在仅限订阅者模式下发送消息"
+  Unlock a Random Sub Emote: "解锁随机订阅者表情"
+  Choose an Emote to Unlock: "选择要解锁的表情"
+  Modify a Single Emote: "修改单个表情"
+  Emote Modifiers:
+    Black and White: "黑白"
+    Horizontal Flip: "水平翻转"
+    Sunglasses: "墨镜"
+    Squished: "压扁"
+    Thinking: "思考"
+  Reward Paused: "已暂停"
+  Reward Sold Out: "本次直播已兑完"
+  Reward Cooldown: "冷却中"
+  Reward Subscribers Only: "仅限订阅者"
+  Reward No Emotes: "你已拥有所有表情"
+  Reward Loading: "加载中…"
+  Reward Emotes Failed: "无法加载你的表情"
+  Reward Message: "你的消息"
+  Redeem for: "用 {points} 兑换"
+  No Rewards: "此频道目前没有可用频道积分兑换的奖励。"
+  Rewards Failed: "无法加载奖励：{error}"
+  Not Enough Points: "你的积分不足以兑换此奖励。"
+  Reward Changed: "频道更改了此奖励。请查看后重试。"
+  Redeem Failed: "无法兑换奖励：{error}"
+  Reward Redeemed: "已兑换 {reward}"
+  Emote Unlocked: "已解锁表情 {emote}"
 Emote Picker:
   Emotes: 表情
   Search Emotes: 搜索表情

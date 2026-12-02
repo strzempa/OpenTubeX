@@ -184,7 +184,7 @@
         <FtIconButton
           v-if="externalPlayer !== '' && !externalPlayerIsDefaultViewingMode"
           :title="t('Video.External Player.OpenInTemplate', { externalPlayer })"
-          :icon="['fas', 'up-right-from-square']"
+          :icon="['fas', 'external-player']"
           class="externalPlayerIcon"
           theme="base"
           :padding="appearance === 'watchPlaylistItem' ? 6 : 7"
@@ -430,6 +430,17 @@
               aria-hidden="true"
             />{{ t('Global.Counts.Watching Count', { count: parsedViewCount }, viewCount) }}</span>
           </FtInlineMetadata>
+          <FtInlineMetadata
+            v-if="watchDateText"
+            class="watchDate"
+            icon-labels
+          >
+            <span><FtIcon
+              :icon="['fas', 'clock-rotate-left']"
+              class="statIcon"
+              aria-hidden="true"
+            />{{ watchDateText }}</span>
+          </FtInlineMetadata>
         </div>
         <FtCollaboratorsPrompt
           v-if="showCollaboratorsPrompt"
@@ -660,12 +671,10 @@ import { withThumbnail } from '../../helpers/notificationHistory'
 import { getUpcomingPremiereTimestamp } from '../../helpers/subscription-entries.js'
 import { isThumbnailPreviewImageUsable } from '../../helpers/thumbnailPreview.js'
 import { deArrowData, deArrowThumbnail, getSponsorBlockVideoLabel } from '../../helpers/sponsorblock.js'
-import {
-  morphThumbnailIntoNewTab,
-  requestWatchPageViewTransition
-} from '../../helpers/viewTransitions.js'
+import { requestWatchPageViewTransition } from '../../helpers/viewTransitions.js'
 import { setCollaboratorsLoading } from './collaboratorsLoading.js'
 import { useRelativeTimeClock } from '../../composables/useRelativeTimeClock.js'
+import { useWatchDate } from '../../composables/useWatchDate.js'
 import { thumbnailSizeSettingKey } from '../../composables/useThumbnailSizeSlider'
 import { useListType, useViewType } from '../../composables/useListType'
 import { useHideSubscriptionFeedType } from '../../composables/useHideSubscriptionFeedType'
@@ -772,6 +781,11 @@ const props = defineProps({
   grabBarEnabled: {
     type: Boolean,
     default: false,
+  },
+  // Actions of the list that holds the video, such as the queue, which lead its menu.
+  rowMenuItems: {
+    type: Array,
+    default: () => [],
   },
 })
 
@@ -889,6 +903,8 @@ const historyEntry = computed(() => store.getters.getHistoryCacheById[id.value])
 const historyEntryExists = computed(() => historyEntry.value !== undefined)
 
 const isWatched = computed(() => isHistoryEntryWatched(historyEntry.value))
+
+const watchDateText = useWatchDate(() => isWatched.value ? historyEntry.value : null)
 
 const premiereTimestamp = computed(() => getUpcomingPremiereTimestamp(props.data))
 const premiereNow = ref(Date.now())
@@ -1257,6 +1273,13 @@ const videoMenuOptions = computed(() => {
           label: t('Context Menu.Open in an Incognito Tab'),
           value: 'openIncognitoTab',
           icon: ['fas', 'user-secret']
+        }]
+      : []),
+    ...(process.env.IS_ELECTRON && externalPlayer.value !== ''
+      ? [{
+          label: t('Video.External Player.OpenInTemplate', { externalPlayer: externalPlayer.value }),
+          value: 'openExternalPlayer',
+          icon: ['fas', 'external-player']
         }]
       : []),
     { type: 'divider' },
@@ -1635,7 +1658,11 @@ const videoContextMenuItems = computed(() => {
   })
   const copyItems = items.filter(item => item.actionId?.startsWith('copy'))
   const openItems = items.filter(item => ['openYoutube', 'openInvidious', 'openYoutubeChannel', 'openInvidiousChannel'].includes(item.actionId))
-  const rows = items.filter(item => !copyItems.includes(item) && !openItems.includes(item))
+  const rows = [
+    ...props.rowMenuItems,
+    ...(props.rowMenuItems.length ? [{ type: 'separator' }] : []),
+    ...items.filter(item => !copyItems.includes(item) && !openItems.includes(item))
+  ]
   if (copyItems.length || openItems.length) rows.push({ type: 'separator' })
   if (copyItems.length) {
     rows.push(copyItems.length === 1
@@ -1757,6 +1784,12 @@ const mobileThumbnailActions = computed(() => {
 })
 
 const openMobileContextActions = inject('openMobileContextActions')
+// The bottom sheet leads with the thumbnail actions, so it leaves out list
+// actions that repeat them, such as moving a video in a user playlist.
+const sheetVideoContextMenuItems = computed(() => {
+  const thumbnailLabels = new Set(mobileThumbnailActions.value.map(action => action.label))
+  return videoContextMenuItems.value.filter(item => !props.rowMenuItems.includes(item) || !thumbnailLabels.has(item.label))
+})
 
 const { startMenuHold, moveMenuHold, cancelMenuHold, handleMenuHoldDragStart, suppressMenuHoldClick } = useContextMenuHold(openVideoContextMenu)
 
@@ -1830,7 +1863,9 @@ const {
 watch([id, () => store.getters.getThumbnailLeftSwipeAction, () => store.getters.getThumbnailRightSwipeAction], cancelThumbnailSwipe)
 
 onBeforeUnmount(() => {
-  window.dispatchEvent(new CustomEvent('opentubex:close-context-menu', { detail: videoContextMenuItems }))
+  for (const items of [videoContextMenuItems, sheetVideoContextMenuItems]) {
+    window.dispatchEvent(new CustomEvent('opentubex:close-context-menu', { detail: items }))
+  }
 })
 
 const showVideoMenuButton = computed(() => store.getters.getShowVideoMenuButton)
@@ -1842,7 +1877,7 @@ function openVideoOptionsMenu() {
   if (process.env.IS_CAPACITOR || window.matchMedia(PHONE_LAYOUT_QUERY).matches) {
     openMobileContextActions({
       title: title.value,
-      actions: videoContextMenuItems,
+      actions: sheetVideoContextMenuItems,
       thumbnailActions: mobileThumbnailActions,
       trigger: videoMenuButton.value.$el.querySelector('button')
     })
@@ -1876,7 +1911,7 @@ function openVideoContextMenu(event) {
     suppressMenuHoldClick()
     openMobileContextActions({
       title: title.value,
-      actions: videoContextMenuItems,
+      actions: sheetVideoContextMenuItems,
       thumbnailActions: mobileThumbnailActions
     })
     lightHaptic()
@@ -1939,7 +1974,8 @@ function handleOptionsClick(option) {
         doCreateNewTab: option !== 'openNewWindow',
         doCreateNewWindow: option === 'openNewWindow',
         // Like in browsers, desktop keeps the current tab in front
-        makeActive: option === 'openNewTab' && !process.env.IS_ELECTRON
+        makeActive: option === 'openNewTab' && !process.env.IS_ELECTRON,
+        morphFrom: card.value
       })
       break
     case 'openIncognitoTab':
@@ -1948,7 +1984,8 @@ function handleOptionsClick(option) {
         query: watchPageLinkQuery.value,
         title: title.value,
         doCreateNewTab: true,
-        incognito: true
+        incognito: true,
+        morphFrom: card.value
       })
       break
     case 'copyYoutubeWithoutPlaylist':
@@ -1965,6 +2002,9 @@ function handleOptionsClick(option) {
       break
     case 'playInBackground':
       playInBackground({ path: `/watch/${id.value}`, query: watchPageLinkQuery.value })
+      break
+    case 'openExternalPlayer':
+      openInExternalPlayer()
       break
     case 'toggleDeArrow':
       toggleDeArrow()
@@ -2397,24 +2437,19 @@ async function handleWatchPageLinkClick(event) {
   if (process.env.IS_ELECTRON && event?.button === 1) {
     event.preventDefault()
 
-    const openVideo = () => openInternalPath({
-      path: `/watch/${id.value}`,
-      query: watchPageLinkQuery.value,
-      title: title.value,
-      doCreateNewWindow: event.shiftKey,
-      doCreateNewTab: !event.shiftKey,
-      makeActive: false,
-      lazyLoad: isUnloadedBackgroundTabClick(event)
-    })
-
-    if (event.shiftKey) {
-      openVideo()
-    } else {
-      try {
-        await morphThumbnailIntoNewTab(event.currentTarget, openVideo)
-      } catch (error) {
-        console.error('Failed to open the video in a new tab:', error)
-      }
+    try {
+      await openInternalPath({
+        path: `/watch/${id.value}`,
+        query: watchPageLinkQuery.value,
+        title: title.value,
+        doCreateNewWindow: event.shiftKey,
+        doCreateNewTab: !event.shiftKey,
+        makeActive: false,
+        lazyLoad: isUnloadedBackgroundTabClick(event),
+        morphFrom: card.value
+      })
+    } catch (error) {
+      console.error('Failed to open the video in a new tab:', error)
     }
     return
   }
@@ -2442,7 +2477,8 @@ function handleChannelLinkClick(event) {
     doCreateNewWindow: event.shiftKey,
     doCreateNewTab: !event.shiftKey,
     makeActive: false,
-    lazyLoad: isUnloadedBackgroundTabClick(event)
+    lazyLoad: isUnloadedBackgroundTabClick(event),
+    morphFrom: event.currentTarget
   })
 }
 
@@ -2600,6 +2636,8 @@ async function openChannelByline(event) {
   isFetchingCollaborators.value = true
   setCollaboratorsLoading(true)
   const videoId = id.value
+  // The event no longer has a current target once the collaborators load.
+  const byline = event?.currentTarget
 
   try {
     const collaborators = await getVideoChannels(videoId)
@@ -2621,7 +2659,8 @@ async function openChannelByline(event) {
         doCreateNewWindow: isMiddleClick && event.shiftKey,
         doCreateNewTab: isMiddleClick && !event.shiftKey,
         makeActive: !isMiddleClick,
-        lazyLoad: isUnloadedBackgroundTabClick(event)
+        lazyLoad: isUnloadedBackgroundTabClick(event),
+        morphFrom: byline
       })
     }
   } catch (error) {

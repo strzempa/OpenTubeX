@@ -487,7 +487,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "میرے پوسٹ کیے گئے تبصروں کے جوابات کی نگرانی کریں"
     YouTube Account Settings: "YouTube اکاؤنٹ"
-    Unofficial App Warning: "OpenTubeX، YouTube کی آفیشل ایپ نہیں ہے۔ سائن ان کرنے سے یہاں آپ جو کچھ کرتے ہیں وہ آپ کے Google اکاؤنٹ سے منسلک ہو جاتا ہے، اور Google غیر آفیشل ایپس استعمال کرنے والے اکاؤنٹس کو محدود یا بین کر سکتا ہے۔ صرف ایسے اکاؤنٹ سے سائن ان کریں جسے کھونا آپ برداشت کر سکیں۔"
+    Unofficial App Warning: "OpenTubeX، YouTube کی آفیشل ایپ نہیں ہے۔ سائن ان کرنے سے یہاں آپ جو کچھ کرتے ہیں وہ آپ کے Google اکاؤنٹ سے منسلک ہو جاتا ہے، اور Google غیر آفیشل ایپس استعمال کرنے والے اکاؤنٹس کو محدود یا بین کر سکتا ہے۔ اب تک کسی اکاؤنٹ کے صرف تھرڈ پارٹی YouTube ایپ استعمال کرنے کی وجہ سے بین ہونے کا کوئی معلوم واقعہ نہیں ہے۔ اگر اس اکاؤنٹ کا کھو جانا آپ کے لیے سنگین مسئلہ ہو تو الگ اکاؤنٹ سے سائن ان کرنے پر غور کریں۔"
     Sign In Explanation: "OpenTubeX ایک ٹی وی ایپ کی طرح سائن ان کرتا ہے: آپ Google کی ویب سائٹ پر اسے منظور کرتے ہیں، اور OpenTubeX کبھی آپ کا پاس ورڈ نہیں دیکھتا۔ سائن ان اسی آلے پر رہتا ہے اور نہ مطابقت پذیر ہوتا ہے نہ اس کا بیک اپ بنتا ہے۔"
     Sign In: "سائن ان کریں"
     Sign In Anyway: "پھر بھی سائن ان کریں"
@@ -651,7 +651,9 @@ Settings:
       Close to Tray: "بند کرنے پر سسٹم ٹرے میں رکھیں"
       Minimize to Tray: "سسٹم ٹرے میں چھوٹا کریں"
     Tray required for background refresh: پس منظر میں سبسکرپشن ریفریش فعال ہونے کے دوران ٹرے آئیکن ضروری ہے۔
-    Show Video Menu Button: ویڈیو مینو بٹن دکھائیں
+    Show Video Menu Button: "ویڈیوز اور پلے لسٹس پر مینو بٹن دکھائیں"
+    Show Queue Menu Buttons: "قطار میں مینو بٹن دکھائیں"
+    Show Watch Playlist Menu Buttons: "پلے لسٹ پینل میں مینو بٹن دکھائیں"
     Swipe to refresh: ریفریش کے لیے سوائپ کریں
     Blur Thumbnails: تھمب نیلز دھندلے کریں
     Navigation:
@@ -1123,6 +1125,7 @@ Settings:
     Enable Video Zoom: ویڈیو زوم فعال کریں
     Enable Seek History: سیک ہسٹری فعال کریں
     Pause on Stream Recovery: اسٹریم بحال ہونے پر روکیں
+    Pause When Muted: "خاموش ہونے پر روکیں"
     Continue Playback When Screen Is Locked: اسکرین لاک ہونے پر بھی پلے بیک جاری رکھیں
     Switch to Audio in Background: 'پس منظر میں آڈیو فارمیٹس پر سوئچ کریں'
     Ignore Headphone Controls: 'ہیڈفون کنٹرولز کو نظر انداز کریں'
@@ -1315,6 +1318,7 @@ Settings:
       System: سسٹم (PATH یا حسب ضرورت راستہ)
       Managed: OpenTubeX کے زیر انتظام
     Detected Version Template: 'yt-dlp کا ورژن ملا: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} پرانا ہے۔ اسے {minimum} یا نئے ورژن پر اپ ڈیٹ کریں، ورنہ YouTube ویڈیوز شاید نہ چلیں۔'
     Managed Not Downloaded: yt-dlp ابھی ڈاؤن لوڈ نہیں ہوا۔ اسے ڈاؤن لوڈ کرنے کے لیے نیچے دیے گئے بٹن پر کلک کریں۔
     System yt-dlp Missing Warning: آپ کے سسٹم پر yt-dlp نہیں ملا۔ اسے انسٹال کریں، نیچے حسب ضرورت راستہ سیٹ کریں، یا ماخذ کو "OpenTubeX کے زیر انتظام" پر تبدیل کریں۔
     Download yt-dlp: yt-dlp ڈاؤن لوڈ کریں
@@ -1612,6 +1616,7 @@ Settings:
       Paid Promotion Badge: معاوضہ شدہ تشہیر کا بیج
       A-B Repeat: A-B ریپیٹ
       Full Screen Video Title: پوری ونڈو اور فل اسکرین میں ویڈیو کا عنوان
+    Show Watch Dates: دیکھنے کی تاریخیں دکھائیں
   Data Settings:
     Backup separate profile data: "اس بیک اپ میں {count} الگ پروفائل کا ڈیٹا بھی شامل ہے، جو اسی پروفائل میں بحال کیا جائے گا۔ | اس بیک اپ میں {count} الگ پروفائلز کا ڈیٹا بھی شامل ہے، جو انہی پروفائلز میں بحال کیا جائے گا۔"
     Subscription cache file: "یہ فائل صرف آپ کی سبسکرپشنز کی ویڈیوز کو کیش کرتی ہے، چینلز کو نہیں۔ اس کے بجائے profiles.db یا سبسکرپشنز کی ایکسپورٹ منتخب کریں۔"
@@ -1687,6 +1692,7 @@ Settings:
     Individual data: "انفرادی ڈیٹا"
     Import: "درآمد کریں"
     Export: "برآمد کریں"
+    Import backup formats: "معاون فارمیٹس: OpenTubeX (.zip)، NewPipe بیک اپ (.zip)"
   Sync Settings:
     Signed Out After Restore: 'مطابقت سے سائن آؤٹ کر دیا گیا کیونکہ اس ایپ کا ڈیٹا بیک اپ یا کسی دوسرے آلے سے بحال کیا گیا تھا۔ اس آلے کو مطابقت پذیر کرنے کے لیے دوبارہ سائن ان کریں۔'
     Revoke Session Tabs Warning: اس ڈیوائس کے سنک شدہ ٹیب سیٹس بھی حذف ہو جائیں گے۔
@@ -1950,6 +1956,7 @@ Settings:
     Revoke Failed: Twitch سے سائن آؤٹ ہو گیا، لیکن Twitch نے سائن ان ختم ہونے کی تصدیق نہیں کی۔ آپ اسے اپنی Twitch سیٹنگز میں "Connections" کے تحت منقطع کر سکتے ہیں۔
     Signed out by Twitch: Twitch نے سائن ان ختم کر دیا۔ اپنا اکاؤنٹ استعمال جاری رکھنے کے لیے سیٹنگز میں دوبارہ سائن ان کریں۔
     Sync Follows: فالو کیے گئے چینلز کو Twitch کے ساتھ سنک کریں
+    Earn Channel Points: "چینل پوائنٹس اور دیکھنے کے سلسلے حاصل کریں"
     Synced: Twitch کے ساتھ سنک ہو گیا
     Sync Failed: "Twitch کے ساتھ سنک نہیں ہو سکا: {error}"
 Tutorial:
@@ -2078,6 +2085,8 @@ Channel:
   Show refresh errors: "ریفریش کی خرابیاں دکھائیں"
   Track removed videos: ہٹائی گئی ویڈیوز ٹریک کریں
 Video:
+  RegionRestricted: 'یہ ویڈیو آپ کے ملک میں دستیاب نہیں ہے۔'
+  RegionRestrictedAvailableIn: 'یہ ویڈیو آپ کے ملک میں دستیاب نہیں ہے۔ یہ صرف ان ممالک میں دستیاب ہے: {countries}۔'
   Live videos cannot be marked as watched: 'لائیو اسٹریمز اور آنے والی ویڈیوز کو ختم ہونے تک دیکھی گئی کے طور پر نشان زد نہیں کیا جا سکتا'
   Play in Background: "پس منظر میں چلائیں"
   Mark As Fully Watched: مکمل دیکھی گئی نشان زد کریں
@@ -2476,6 +2485,7 @@ Video:
   Save Thumbnail: تھمب نیل محفوظ کریں
   IP block account hint: OpenTubeX یہ ویڈیوز آپ کے YouTube اکاؤنٹ کے ساتھ بھی چلا سکتا ہے۔ سیٹنگز > اکاؤنٹس اور سنک میں سائن ان کریں۔
   Retry With YouTube Account: YouTube اکاؤنٹ کے ساتھ دوبارہ کوشش کریں
+  Watched On: '{date} کو دیکھا'
 Playlist:
   Close Playlist: پلے لسٹ بند کریں
   Add Playlist to Queue: پلے لسٹ قطار میں شامل کریں
@@ -2511,7 +2521,6 @@ Change Format:
     Legacy: ویڈیو اور آڈیو پر مشتمل ایک ہی فائل، کم ریزولوشنز تک محدود
     Audio: صرف آڈیو، بینڈوڈتھ بچانے یا پس منظر میں سننے کے لیے مفید
   yt-dlp Fallback Template: 'yt-dlp اسٹریمز فراہم نہیں کر سکا، اس کے بجائے بلٹ ان انجن استعمال ہو رہا ہے: {error}'
-  yt-dlp Default Clients Fallback: ترجیحی yt-dlp کلائنٹس قابل پلے اسٹریمز فراہم نہیں کر سکے، اس کے بجائے yt-dlp کے ڈیفالٹ کلائنٹس آزمائے جا رہے ہیں
   Built-in Fallback Template: 'بلٹ ان انجن اسٹریم نہیں چلا سکا، اس کے بجائے yt-dlp آزمایا جا رہا ہے: {error}'
 Share:
   Shared YouTube Link: شیئر کیا گیا YouTube لنک
@@ -2771,6 +2780,7 @@ Tooltips:
     Enable Video Zoom: پلیئر کے سیٹنگز مینو میں زوم کنٹرول دکھاتا ہے اور اس کے کی بورڈ شارٹ کٹس اور پیننگ کنٹرولز فعال کرتا ہے۔
     Enable Seek History: ایپ بند ہونے تک ہر ویڈیو میں یاد رکھتا ہے کہ آپ کہاں سے آگے پیچھے گئے۔ پلیئر کے سیٹنگز مینو میں سیک ہسٹری کی فہرست دکھاتا ہے اور اس کے کی بورڈ شارٹ کٹس فعال کرتا ہے۔
     Pause on Stream Recovery: جب ویڈیو اسٹریم ناکام ہو اور پلیئر اسے دوبارہ لوڈ کرے یا کسی دوسرے فارمیٹ یا انجن پر منتقل ہو، تو پلے بیک روکیں اور ایرر کو پلیئر کے اوپر اس وقت تک رکھیں جب تک آپ اسے بند نہ کریں۔ غیر فعال ہونے پر پلے بیک جاری رہتا ہے اور ایرر مختصر طور پر نوٹیفکیشن کے طور پر ظاہر ہوتا ہے۔
+    Pause When Muted: "جب آپ ویڈیو کی آواز بند کریں یا والیوم 0 تک کم کریں تو ویڈیو کو روک دیتا ہے، اور جب آپ دوبارہ والیوم بڑھائیں تو اسے دوبارہ شروع کر دیتا ہے۔ Android اور iOS پر، یہ آلے کے میڈیا والیوم پر بھی لاگو ہوتا ہے۔"
     Continue Playback When Screen Is Locked: پس منظر میں آڈیو چلتی رہتی ہے اور Android میڈیا کنٹرولز فراہم کرتا ہے۔ ایپ نظر نہ آنے پر روکنے کے لیے اسے بند کریں۔
     Switch to Audio in Background: 'جب ایپ پس منظر میں ہو یا اسکرین بند ہو تو آڈیو فارمیٹس چلاتا ہے، جس سے ڈیٹا اور بیٹری کی بچت ہوتی ہے۔ تصویر میں تصویر ویڈیو برقرار رکھتا ہے۔ ایپ دوبارہ کھولنے پر ویڈیو واپس آ جاتی ہے۔ اسکرین لاک ہونے پر پلے بیک جاری رکھنا ضروری ہے۔'
     Ignore Headphone Controls: 'بلوٹوتھ آلات، تار والے ہیڈ فونز اور کی بورڈ کی میڈیا کلیدوں سے آنے والی چلانے، روکنے اور چھوڑنے کی کمانڈز کو نظر انداز کرتا ہے تاکہ ایئربڈز پر غلطی سے تھپتھپانے سے پلے بیک میں خلل نہ پڑے۔ ایپ اور میڈیا اطلاع میں موجود کنٹرولز کام کرتے رہتے ہیں۔'
@@ -2823,6 +2833,7 @@ Tooltips:
     Bedtime Reminder: آغاز اور اختتامی وقت کے درمیان ویڈیو روکتا ہے اور آپ کو دیکھنا بند کرنے کی یاد دہانی کراتا ہے۔
     Shorten View Counts: ویوز، کمنٹس اور کمنٹ لائکس کی وہ تعداد جو YouTube پہلے ہی گول کر چکا ہو مختصر شکل میں دکھاتا ہے، مثلاً 14,000 کے بجائے 14K۔ درست تعداد ہمیشہ مکمل دکھائی جاتی ہے۔
     Blocked Items: چھپائیں نیچے دی گئی فہرستوں سے مطابقت رکھنے والی ویڈیوز، پلے لسٹس اور چینلز کو ہٹا دیتا ہے۔ دھندلا کریں انہیں اس وقت تک دھندلا دکھاتا ہے جب تک آپ انہیں ظاہر نہ کریں۔ دکھائیں فہرستوں کو نظر انداز کرتا ہے۔
+    Show Watch Dates: ویڈیو فہرستوں میں دیکھی گئی ویڈیوز کے نیچے دکھاتا ہے کہ آپ نے انہیں آخری بار کب دیکھا۔
   Subscription Settings:
     Refresh These Feeds Together: "جب آپ نشان زدہ فیڈز میں سے کسی ایک کو ریفریش کرتے ہیں، تو باقی نشان زدہ فیڈز اس کے فوراً بعد ریفریش ہو جاتی ہیں۔ خودکار ریفریش اب بھی ہر فیڈ کے اپنے وقفے پر چلتے ہیں۔"
     Fetch Feed on Startup: فعال ہونے پر OpenTubeX آغاز پر اور نئی ونڈو کھلنے پر آپ کی سبسکرپشن فیڈ خود بخود حاصل کرے گا۔
@@ -2863,6 +2874,7 @@ Tooltips:
     Always Show DeArrow Badge: ان ویڈیوز پر جن کا عنوان یا تھمب نیل DeArrow نے تبدیل کیا ہے، DeArrow بٹن کو صرف ماؤس لے جانے پر نہیں بلکہ ہمیشہ نظر آنے دیں۔
   Twitch Account Settings:
     Sync Follows: جن چینلز کو آپ Twitch پر فالو کرتے ہیں وہ یہاں بھی فالو ہو جاتے ہیں، اور جنہیں آپ وہاں ان فالو کرتے ہیں وہ یہاں بھی ان فالو ہو جاتے ہیں۔ یہاں کسی Twitch چینل کو فالو یا ان فالو کرنے سے Twitch پر بھی یہی ہوتا ہے۔ پہلی سنک صرف چینلز شامل کرتی ہے۔
+    Earn Channel Points: "جب آپ لائیو اسٹریم دیکھتے ہیں تو OpenTubeX ہر منٹ Twitch کو بتاتا ہے کہ آپ دیکھ رہے ہیں، جیسا کہ Twitch کی ویب سائٹ کرتی ہے، تاکہ آپ چینل پوائنٹس حاصل کریں اور اپنے دیکھنے کے سلسلے برقرار رکھیں۔ بونس پوائنٹس آپ کے لیے حاصل کیے جاتے ہیں۔ پوشیدگی ٹیبز یہ نہیں بتاتے کہ آپ کیا دیکھ رہے ہیں۔"
 Yattee Server:
   API Error (Click to copy): Yattee سرور ایرر (کاپی کرنے کے لیے کلک کریں)
   Errors:
@@ -2873,6 +2885,7 @@ Yattee Server:
     HTTPS required: Android صرف HTTPS استعمال کرنے والے Yattee سرورز سے ویڈیوز چلا سکتا ہے۔
     Streams unavailable: Yattee سرور سے اس ویڈیو کی اسٹریمز لوڈ نہیں ہو سکیں۔ سرور چیک کرنے کے لیے سیٹنگز → ایڈوانسڈ میں کنکشن ٹیسٹ کریں استعمال کریں۔
     Unreachable: Yattee سرور ({instance}) تک رسائی ممکن نہیں ہوئی۔ ترتیبات ← جدید میں URL اور سرور کے فعال ہونے کی جانچ کریں۔
+    Invalid response: Yattee سرور ({instance}) نے مطلوبہ ڈیٹا کے بجائے ایک ویب صفحہ یا کوئی اور ناقابلِ فہم جواب بھیجا۔ سیٹنگز → ایڈوانسڈ میں URL کی جانچ کریں اور دیکھیں کہ کہیں سرور کے سامنے موجود پراکسی درخواست کو بلاک تو نہیں کر رہی۔
   Unsupported page: یہ صفحہ Yattee سرور کے ساتھ دستیاب نہیں ہے۔ اسے لوکل API سے لوڈ کرنے کے لیے “{fallbackSetting}” آن کریں۔
   Posts unavailable: Yattee سرورز پوسٹس فراہم نہیں کرتے۔ انہیں لوکل API سے لوڈ کرنے کے لیے “{fallbackSetting}” آن کریں۔
 The playlist is at the beginning. Enable loop to continue playing: پلے لسٹ شروع میں ہے۔ چلانا جاری رکھنے کے لیے لوپ فعال کریں
@@ -3324,6 +3337,7 @@ Invidious:
     Unreachable: Invidious انسٹینس ({instance}) تک رسائی ممکن نہیں ہوئی۔ ہو سکتا ہے یہ بند ہو یا آپ کے کنکشن کو بلاک کر رہا ہو۔ ترتیبات ← جدید میں کوئی دوسرا انسٹینس آزمائیں۔
     Unreachable Web: Invidious انسٹینس ({instance}) تک رسائی ممکن نہیں ہوئی۔ ہو سکتا ہے یہ بند ہو، آپ کے کنکشن (مثلاً VPN) کو بلاک کر رہا ہو، یا CORS ہیڈرز غائب ہوں۔ ترتیبات ← جدید میں کوئی دوسرا انسٹینس آزمائیں۔
     Server error: Invidious انسٹینس ({instance}) نے ایک خرابی واپس کی (HTTP {status})۔
+    Invalid response: Invidious انسٹینس ({instance}) نے مطلوبہ ڈیٹا کے بجائے ایک ویب صفحہ یا کوئی اور ناقابلِ فہم جواب بھیجا۔ ہو سکتا ہے یہ درخواستوں کو محدود کر رہا ہو یا بوٹس کی جانچ کر رہا ہو۔ بعد میں دوبارہ کوشش کریں یا سیٹنگز → ایڈوانسڈ میں کوئی دوسرا انسٹینس منتخب کریں۔
 Thumbnail Saved: تھمب نیل محفوظ ہو گیا
 Thumbnail Save Failed: تھمب نیل محفوظ نہیں ہو سکا۔ {error}
 Thumbnail File Not Found: محفوظ کیا گیا تھمب نیل نہیں مل سکا۔
@@ -3359,6 +3373,35 @@ Twitch Account:
   Follow Failed: "Twitch پر {name} کو فالو نہیں کیا جا سکا: {error}"
   Unfollow Failed: "Twitch پر {name} کو ان فالو نہیں کیا جا سکا: {error}"
   Follows Synced: "Twitch سے فالو کیے گئے چینلز سنک ہو گئے: {added} شامل کیے گئے، {removed} ہٹائے گئے"
+  Channel Points: "چینل پوائنٹس"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "میرا پیغام نمایاں کریں"
+  Send a Message in Sub-Only Mode: "صرف سبسکرائبرز موڈ میں پیغام بھیجیں"
+  Unlock a Random Sub Emote: "ایک بے ترتیب سبسکرائبر ایموٹ کھولیں"
+  Choose an Emote to Unlock: "کھولنے کے لیے ایموٹ منتخب کریں"
+  Modify a Single Emote: "ایک ایموٹ میں تبدیلی کریں"
+  Emote Modifiers:
+    Black and White: "سیاہ و سفید"
+    Horizontal Flip: "افقی پلٹا ہوا"
+    Sunglasses: "دھوپ کا چشمہ"
+    Squished: "دبا ہوا"
+    Thinking: "سوچتا ہوا"
+  Reward Paused: "موقوف"
+  Reward Sold Out: "اس اسٹریم کے لیے ختم"
+  Reward Cooldown: "انتظار کا وقت"
+  Reward Subscribers Only: "صرف سبسکرائبرز"
+  Reward No Emotes: "آپ کے پاس پہلے سے سب ایموٹس ہیں"
+  Reward Loading: لوڈ ہو رہا ہے…
+  Reward Emotes Failed: "آپ کے ایموٹس لوڈ نہیں ہو سکے"
+  Reward Message: "آپ کا پیغام"
+  Redeem for: "{points} میں حاصل کریں"
+  No Rewards: "یہ چینل فی الحال چینل پوائنٹس کے بدلے کوئی انعام پیش نہیں کرتا۔"
+  Rewards Failed: "انعامات لوڈ نہیں ہو سکے: {error}"
+  Not Enough Points: "اس انعام کے لیے آپ کے پاس کافی پوائنٹس نہیں ہیں۔"
+  Reward Changed: "چینل نے یہ انعام تبدیل کر دیا ہے۔ اسے دیکھیں اور دوبارہ کوشش کریں۔"
+  Redeem Failed: "انعام حاصل نہیں ہو سکا: {error}"
+  Reward Redeemed: "{reward} حاصل کیا"
+  Emote Unlocked: "ایموٹ {emote} کھل گیا"
 Emote Picker:
   Emotes: ایموٹس
   Search Emotes: ایموٹس تلاش کریں

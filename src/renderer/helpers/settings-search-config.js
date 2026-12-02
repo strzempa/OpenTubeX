@@ -40,6 +40,8 @@ const GENERAL_APPEARANCE_KEYS = new Set([
   'Reduced Motion',
   'Show Thumbnail Previews',
   'Show Video Menu Button',
+  'Show Queue Menu Buttons',
+  'Show Watch Playlist Menu Buttons',
   'Thumbnail Preference',
   'Title Lines',
   'Video View Type'
@@ -431,7 +433,7 @@ export const SETTINGS_SEARCH_SOURCES = {
   }, {
     type: 'twitch-account',
     key: 'Settings.Twitch Account Settings',
-    include: new Set(['Twitch Account Settings', 'Sign In', 'Sign Out', 'Sync Follows']),
+    include: new Set(['Twitch Account Settings', 'Sign In', 'Sign Out', 'Sync Follows', 'Earn Channel Points']),
     electronOnly: true,
     capacitorSupported: true,
     tab: 'twitch-account'

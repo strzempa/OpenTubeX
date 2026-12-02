@@ -595,7 +595,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Volg kommentaar wat ek plaas vir antwoorde"
     YouTube Account Settings: "YouTube-rekening"
-    Unofficial App Warning: "OpenTubeX is nie ’n amptelike YouTube-toep nie. Wanneer u aanmeld, word wat u hier doen aan u Google-rekening gekoppel, en Google kan rekeninge wat nie-amptelike toeps gebruik, beperk of verban. Meld slegs aan met ’n rekening wat u kan bekostig om te verloor."
+    Unofficial App Warning: "OpenTubeX is nie ’n amptelike YouTube-toep nie. Wanneer u aanmeld, word wat u hier doen aan u Google-rekening gekoppel, en Google kan rekeninge wat nie-amptelike toeps gebruik, beperk of verban. Tot dusver is daar geen bekende gevalle van rekeninge wat verban is net omdat hulle ’n derdeparty-YouTube-toep gebruik het nie. As dit vir u ’n ernstige probleem sou wees om hierdie rekening te verloor, oorweeg dit om met ’n aparte rekening aan te meld."
     Sign In Explanation: "OpenTubeX meld aan soos ’n TV-toepassing: u keur dit op Google se webwerf goed, en OpenTubeX sien nooit u wagwoord nie. Die aanmelding bly op hierdie toestel en word nie gesinkroniseer of gerugsteun nie."
     Sign In: "Meld aan"
     Sign In Anyway: "Meld tog aan"
@@ -762,7 +762,9 @@ Settings:
       Close to Tray: "Sluit na stelselbak"
       Minimize to Tray: "Minimaliseer na stelselbak"
     Tray required for background refresh: Die stelselbakikoon word benodig terwyl agtergrondverfrissing van intekeninge geaktiveer is.
-    Show Video Menu Button: Wys videokieslysknoppie
+    Show Video Menu Button: "Wys kieslysknoppies op video’s en snitlyste"
+    Show Queue Menu Buttons: "Wys kieslysknoppies in die tou"
+    Show Watch Playlist Menu Buttons: "Wys kieslysknoppies in die snitlyspaneel"
     Swipe to refresh: Swiep om te verfris
     Blur Thumbnails: Vervaag duimnaels
     General Settings: Algemeen
@@ -1239,6 +1241,7 @@ Settings:
     Enable Video Zoom: Aktiveer videozoem
     Enable Seek History: Aktiveer spoelgeskiedenis
     Pause on Stream Recovery: Pouseer by stroomherstel
+    Pause When Muted: "Pouseer wanneer gedemp"
     Continue Playback When Screen Is Locked: Speel voort wanneer die skerm gesluit is
     Switch to Audio in Background: 'Skakel in die agtergrond oor na klankformate'
     Ignore Headphone Controls: 'Ignoreer oorfoonkontroles'
@@ -1431,6 +1434,7 @@ Settings:
       System: Stelsel (PATH of pasgemaakte pad)
       Managed: Bestuur deur OpenTubeX
     Detected Version Template: 'Bespeurde yt-dlp-weergawe: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} is verouderd. Werk dit by na {minimum} of nuwer, anders speel YouTube-video''s dalk nie.'
     Managed Not Downloaded: yt-dlp is nog nie afgelaai nie. Klik op die knoppie hieronder om dit af te laai.
     System yt-dlp Missing Warning: yt-dlp is nie op u stelsel gevind nie. Installeer dit, stel hieronder ’n pasgemaakte pad in, of skakel die bron oor na "Bestuur deur OpenTubeX".
     Download yt-dlp: Laai yt-dlp af
@@ -1737,6 +1741,7 @@ Settings:
       Paid Promotion Badge: Kenteken vir betaalde promosie
       A-B Repeat: A-B-herhaling
       Full Screen Video Title: Videotitel in volle venster en volskerm
+    Show Watch Dates: Wys kykdatums
   Data Settings:
     Backup separate profile data: "Hierdie rugsteun bevat ook die data van {count} afsonderlike profiel, wat in daardie profiel herstel word. | Hierdie rugsteun bevat ook die data van {count} afsonderlike profiele, wat in daardie profiele herstel word."
     Subscription cache file: "Hierdie lêer kas net die video's van jou intekeninge, nie die kanale nie. Kies eerder profiles.db of 'n uitvoer van intekeninge."
@@ -1818,6 +1823,7 @@ Settings:
     Individual data: "Individuele data"
     Import: "Voer in"
     Export: "Voer uit"
+    Import backup formats: "Ondersteunde formate: OpenTubeX (.zip), NewPipe-rugsteun (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Sinkronisering is afgemeld omdat hierdie toepassingsdata vanaf ''n rugsteun of ''n ander toestel herstel is. Meld weer aan om hierdie toestel te sinkroniseer.'
     Revoke Session Tabs Warning: Hierdie toestel se gesinkroniseerde oortjiestelle sal ook geskrap word.
@@ -2084,6 +2090,7 @@ Settings:
     Revoke Failed: Van Twitch afgemeld, maar Twitch het nie bevestig dat die aanmelding beëindig is nie. U kan dit onder Verbindings in u Twitch-instellings ontkoppel.
     Signed out by Twitch: Twitch het die aanmelding beëindig. Meld weer in Instellings aan om u rekening verder te gebruik.
     Sync Follows: Sinkroniseer gevolgde kanale met Twitch
+    Earn Channel Points: "Verdien kanaalpunte en kykreekse"
     Synced: Met Twitch gesinkroniseer
     Sync Failed: "Kon nie met Twitch sinkroniseer nie: {error}"
 Tutorial:
@@ -2214,6 +2221,8 @@ Channel:
   Show refresh errors: "Wys herlaaifoute"
   Track removed videos: Spoor verwyderde video’s na
 Video:
+  RegionRestricted: 'Hierdie video is nie in jou land beskikbaar nie.'
+  RegionRestrictedAvailableIn: 'Hierdie video is nie in jou land beskikbaar nie. Dit is slegs beskikbaar in {countries}.'
   Live videos cannot be marked as watched: 'Regstreekse uitsendings en komende video''s kan eers as gekyk gemerk word wanneer hulle verby is'
   Play in Background: "Speel in die agtergrond"
   Mark As Fully Watched: Merk as volledig gekyk
@@ -2617,6 +2626,7 @@ Video:
   Save Thumbnail: Bewaar duimnael
   IP block account hint: OpenTubeX kan hierdie video’s ook met u YouTube-rekening speel. Meld aan onder Instellings > Rekeninge en sinkronisering.
   Retry With YouTube Account: Probeer weer met YouTube-rekening
+  Watched On: Gekyk op {date}
 Playlist:
   Close Playlist: Sluit afspeellys
   Add Playlist to Queue: Voeg afspeellys by tou
@@ -2652,7 +2662,6 @@ Change Format:
     Legacy: ’n Enkele lêer met video en oudio gekombineer, beperk tot laer resolusies
     Audio: Slegs oudio, nuttig om bandwydte te bespaar of in die agtergrond te luister
   yt-dlp Fallback Template: 'yt-dlp kon nie die strome verskaf nie; gebruik eerder die ingeboude enjin: {error}'
-  yt-dlp Default Clients Fallback: Die voorkeur-yt-dlp-kliënte kon nie speelbare strome verskaf nie; probeer eerder yt-dlp se verstekkliënte
   Built-in Fallback Template: 'Die ingeboude enjin kon nie die stroom speel nie; probeer eerder yt-dlp: {error}'
 Share:
   Shared YouTube Link: Gedeelde YouTube-skakel
@@ -2911,6 +2920,7 @@ Tooltips:
     Enable Video Zoom: Wys die zoemkontrole in die speler se instellingskieslys en aktiveer die sleutelbordkortpaaie en panneerkontroles daarvan.
     Enable Seek History: Onthou waarvandaan u in elke video gespring het totdat die toep sluit. Wys die spoelgeskiedenislys in die speler se instellingskieslys en aktiveer die sleutelbordkortpaaie daarvan.
     Pause on Stream Recovery: Wanneer die videostroom misluk en die speler dit herlaai of na ’n ander formaat of enjin oorskakel, pouseer afspeel en hou die fout bo-aan die speler totdat u dit toemaak. Wanneer gedeaktiveer, gaan afspeel voort en verskyn die fout kortliks as ’n kennisgewing.
+    Pause When Muted: "Pouseer die video wanneer jy dit demp of die volume na 0 draai, en hervat dit wanneer jy die volume weer harder draai. Op Android en iOS geld dit ook vir die toestel se mediavolume."
     Continue Playback When Screen Is Locked: Hou oudio in die agtergrond aan die speel en verskaf Android-mediakontroles. Skakel dit af om te pouseer wanneer die toep nie meer sigbaar is nie.
     Switch to Audio in Background: 'Speel klankformate terwyl die app in die agtergrond loop of die skerm af is, wat data en battery spaar. Prent-in-prent behou die video. Die video keer terug wanneer jy die app weer oopmaak. Vereis dat afspeel voortgaan wanneer die skerm gesluit is.'
     Ignore Headphone Controls: 'Ignoreer speel-, pouse- en oorslaanopdragte van Bluetooth-toestelle, bedrade oorfone en mediasleutels op sleutelborde, sodat onbedoelde tikke op oordopjies nie die afspeel onderbreek nie. Kontroles in die toepassing en in die mediakennisgewing werk steeds.'
@@ -2963,6 +2973,7 @@ Tooltips:
     Bedtime Reminder: Pouseer die video en herinner u om op te hou kyk tussen die begin- en eindtyd.
     Shorten View Counts: Wys getalle van kyke, kommentaar en kommentaar-hou-van’s wat YouTube reeds afgerond het in ’n verkorte vorm, bv. 14K in plaas van 14 000. Presiese getalle word altyd volledig gewys.
     Blocked Items: Versteek verwyder video’s, afspeellyste en kanale wat by die lyste hieronder pas. Vervaag wys hulle vervaag totdat jy hulle onthul. Wys ignoreer die lyste.
+    Show Watch Dates: Wys onder gekykte video's in videolyste wanneer jy hulle laas gekyk het.
   Subscription Settings:
     Refresh These Feeds Together: "Wanneer jy een van die gemerkte voere verfris, word die ander gemerkte voere direk daarna verfris. Outomatiese verfrissings volg steeds elke voer se eie interval."
     Fetch Feed on Startup: Wanneer geaktiveer, sal OpenTubeX u intekeningvoer outomaties by opstart ophaal en wanneer ’n nuwe venster oopgemaak word.
@@ -3003,6 +3014,7 @@ Tooltips:
     Always Show DeArrow Badge: Hou die DeArrow-knoppie sigbaar op video's waarvan die titel of duimnael deur DeArrow vervang is, in plaas van net wanneer die muis daaroor beweeg.
   Twitch Account Settings:
     Sync Follows: Kanale wat u op Twitch volg, word ook hier gevolg, en kanale wat u daar ontvolg, word ook hier ontvolg. As u ’n Twitch-kanaal hier volg of ontvolg, gebeur dieselfde op Twitch. Die eerste sinkronisering voeg slegs kanale by.
+    Earn Channel Points: "Terwyl jy ’n regstreekse stroom kyk, laat OpenTubeX Twitch elke minuut weet dat jy kyk, soos Twitch se webwerf doen, sodat jy kanaalpunte verdien en jou kykreekse behou. Bonuspunte word vir jou geëis. Incognito-oortjies rapporteer nie wat jy kyk nie."
 Yattee Server:
   API Error (Click to copy): Yattee-bedienerfout (klik om te kopieer)
   Errors:
@@ -3013,6 +3025,7 @@ Yattee Server:
     HTTPS required: Android kan slegs video’s speel van Yattee-bedieners wat HTTPS gebruik.
     Streams unavailable: Kon nie die strome van hierdie video van die Yattee-bediener laai nie. Gebruik Toets verbinding in Instellings → Gevorderd om die bediener na te gaan.
     Unreachable: Kon nie die Yattee-bediener ({instance}) bereik nie. Kontroleer die URL en of die bediener loop onder Instellings → Gevorderd.
+    Invalid response: Die Yattee-bediener ({instance}) het ’n webblad of ’n ander onleesbare antwoord gestuur in plaas van die gevraagde data. Kontroleer die URL onder Instellings → Gevorderd en of ’n instaanbediener voor die bediener die versoek blokkeer.
   Unsupported page: Hierdie blad is nie met die Yattee-bediener beskikbaar nie. Skakel “{fallbackSetting}” aan om dit met die lokale API te laai.
   Posts unavailable: Yattee-bedieners verskaf nie plasings nie. Skakel “{fallbackSetting}” aan om hulle met die lokale API te laai.
 The playlist is at the beginning. Enable loop to continue playing: Die afspeellys is aan die begin. Aktiveer herhaling om verder te speel
@@ -3464,6 +3477,7 @@ Invidious:
     Unreachable: Kon nie die Invidious-instansie ({instance}) bereik nie. Dit is moontlik af of blokkeer jou verbinding. Probeer ’n ander instansie onder Instellings → Gevorderd.
     Unreachable Web: Kon nie die Invidious-instansie ({instance}) bereik nie. Dit is moontlik af, blokkeer jou verbinding (soos ’n VPN), of kort CORS-koptekste. Probeer ’n ander instansie onder Instellings → Gevorderd.
     Server error: Die Invidious-instansie ({instance}) het ’n fout teruggestuur (HTTP {status}).
+    Invalid response: Die Invidious-instansie ({instance}) het ’n webblad of ’n ander onleesbare antwoord gestuur in plaas van die gevraagde data. Dit beperk moontlik versoeke of kontroleer vir bots. Probeer later weer of kies ’n ander instansie onder Instellings → Gevorderd.
 Thumbnail Saved: Duimnael bewaar
 Thumbnail Save Failed: Kon nie die duimnael bewaar nie. {error}
 Thumbnail File Not Found: Die bewaarde duimnael kon nie gevind word nie.
@@ -3499,6 +3513,35 @@ Twitch Account:
   Follow Failed: "Kon nie {name} op Twitch volg nie: {error}"
   Unfollow Failed: "Kon nie {name} op Twitch ontvolg nie: {error}"
   Follows Synced: "Gevolgde kanale vanaf Twitch gesinkroniseer: {added} bygevoeg, {removed} verwyder"
+  Channel Points: "Kanaalpunte"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Beklemtoon my boodskap"
+  Send a Message in Sub-Only Mode: "Stuur ’n boodskap in slegs-intekenaar-modus"
+  Unlock a Random Sub Emote: "Ontsluit ’n ewekansige intekenaar-emote"
+  Choose an Emote to Unlock: "Kies ’n emote om te ontsluit"
+  Modify a Single Emote: "Verander ’n enkele emote"
+  Emote Modifiers:
+    Black and White: "Swart-en-wit"
+    Horizontal Flip: "Horisontaal omgeflip"
+    Sunglasses: "Sonbril"
+    Squished: "Platgedruk"
+    Thinking: "Dinkend"
+  Reward Paused: "Gepouseer"
+  Reward Sold Out: "Uitverkoop vir hierdie stroom"
+  Reward Cooldown: "Afkoeltyd loop"
+  Reward Subscribers Only: "Slegs intekenaars"
+  Reward No Emotes: "Jy het reeds elke emote"
+  Reward Loading: Laai…
+  Reward Emotes Failed: "Kon nie jou emotes laai nie"
+  Reward Message: "Jou boodskap"
+  Redeem for: "Wissel in vir {points}"
+  No Rewards: "Hierdie kanaal bied tans geen belonings vir kanaalpunte nie."
+  Rewards Failed: "Kon nie die belonings laai nie: {error}"
+  Not Enough Points: "Jy het nie genoeg punte vir hierdie beloning nie."
+  Reward Changed: "Die kanaal het hierdie beloning verander. Kyk daarna en probeer weer."
+  Redeem Failed: "Kon nie die beloning inwissel nie: {error}"
+  Reward Redeemed: "{reward} ingewissel"
+  Emote Unlocked: "Emote {emote} ontsluit"
 Emote Picker:
   Emotes: Emotes
   Search Emotes: Soek emotes

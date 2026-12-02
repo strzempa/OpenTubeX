@@ -519,7 +519,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Meine Kommentare auf Antworten beobachten"
     YouTube Account Settings: "YouTube-Konto"
-    Unofficial App Warning: "OpenTubeX ist keine offizielle YouTube-App. Wenn du dich anmeldest, wird dein Handeln hier mit deinem Google-Konto verknüpft, und Google kann Konten, die inoffizielle Apps nutzen, einschränken oder sperren. Melde dich nur mit einem Konto an, auf das du verzichten kannst."
+    Unofficial App Warning: "OpenTubeX ist keine offizielle YouTube-App. Wenn du dich anmeldest, wird dein Handeln hier mit deinem Google-Konto verknüpft. Google kann Konten, die inoffizielle Apps nutzen, einschränken oder sperren. Bisher sind aber keine Fälle bekannt, in denen ein Konto nur wegen der Nutzung einer YouTube-App eines Drittanbieters gesperrt wurde. Wenn der Verlust dieses Kontos ein ernstes Problem für dich wäre, melde dich besser mit einem separaten Konto an."
     Sign In Explanation: "OpenTubeX meldet sich wie eine TV-App an: Du bestätigst die Anmeldung auf der Website von Google, und OpenTubeX sieht dein Passwort nie. Die Anmeldung bleibt auf diesem Gerät und wird weder synchronisiert noch gesichert."
     Sign In: "Anmelden"
     Sign In Anyway: "Trotzdem anmelden"
@@ -574,6 +574,7 @@ Settings:
     Revoke Failed: "Von Twitch abgemeldet, aber Twitch hat nicht bestätigt, dass die Anmeldung beendet ist. Du kannst sie in deinen Twitch-Einstellungen unter „Verbindungen“ trennen."
     Signed out by Twitch: "Twitch hat die Anmeldung beendet. Melde dich in den Einstellungen erneut an, um dein Konto weiter zu nutzen."
     Sync Follows: "Gefolgte Kanäle mit Twitch synchronisieren"
+    Earn Channel Points: "Kanalpunkte und Zuschauerserien sammeln"
     Synced: "Mit Twitch synchronisiert"
     Sync Failed: "Synchronisierung mit Twitch fehlgeschlagen: {error}"
   Tab Unloading:
@@ -676,7 +677,9 @@ Settings:
       Close to Tray: Beim Schließen dorthin ausblenden
       Minimize to Tray: Beim Minimieren dorthin ausblenden
     Tray required for background refresh: "Das Symbol im Infobereich ist erforderlich, solange die Hintergrundaktualisierung von Abonnements aktiviert ist."
-    Show Video Menu Button: Videomenü-Schaltfläche anzeigen
+    Show Video Menu Button: Menüschaltflächen bei Videos und Playlists anzeigen
+    Show Queue Menu Buttons: Menüschaltflächen in der Warteschlange anzeigen
+    Show Watch Playlist Menu Buttons: Menüschaltflächen im Playlist-Bereich anzeigen
     Swipe to refresh: Zum Aktualisieren wischen
     Haptic Feedback: Haptisches Feedback
     Ignore System Haptics Setting: Systemeinstellung für haptisches Feedback ignorieren
@@ -1430,6 +1433,7 @@ Settings:
     Enable Video Zoom: Videozoom aktivieren
     Enable Seek History: Sprungverlauf aktivieren
     Pause on Stream Recovery: Bei Stream-Wiederherstellung pausieren
+    Pause When Muted: Bei Stummschaltung pausieren
     Rewind on Resume: Beim Fortsetzen zurückspulen
     Minimum Pause Before Rewinding: Mindestpause vor dem Zurückspulen
     Voice-over Translation:
@@ -1657,6 +1661,7 @@ Settings:
     Import backup: Sicherung importieren
     Export backup: Sicherung exportieren
     Backup description: Profile, Playlists, Verlauf, Statistiken und übertragbare Einstellungen in einer ZIP-Datei sichern. Beim Import werden sie mit den vorhandenen Daten zusammengeführt.
+    Import backup formats: 'Unterstützte Formate: OpenTubeX (.zip), NewPipe-Sicherung (.zip)'
     Backup separate profile data: Diese Sicherung enthält auch die Daten eines getrennten Profils, die in dieses Profil wiederhergestellt werden. | Diese Sicherung enthält auch die Daten von {count} getrennten Profilen, die in diese Profile wiederhergestellt werden.
     Select backup data: Zu importierende Daten auswählen
     Profiles and subscriptions: Profile und Abonnements
@@ -1874,6 +1879,7 @@ Settings:
     Hide Channel Posts: Tab „Beiträge“ im Kanal ausblenden
     Hide Subscriptions Posts: Beiträge aus Abos ausblenden
     Shorten View Counts: Aufrufzahlen, Kommentarzahlen und Kommentar-Likes abkürzen
+    Show Watch Dates: Datum des Ansehens anzeigen
     Hide Live Chat Replay: Livechat-Wiederholung ausblenden
     Hide End-Screen Annotations: Anmerkungen auf dem Abspann ausblenden
     Hide End-Screen Recommendations: Empfehlungen auf dem Abspann ausblenden
@@ -2039,6 +2045,7 @@ Settings:
       System: System (PATH oder benutzerdefinierter Pfad)
       Managed: Von OpenTubeX verwaltet
     Detected Version Template: 'Erkannte yt-dlp-Version: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} ist veraltet. Aktualisiere es auf {minimum} oder neuer, sonst werden YouTube-Videos möglicherweise nicht abgespielt.'
     Managed Not Downloaded: yt-dlp wurde noch nicht heruntergeladen. Klicke auf die Schaltfläche unten, um es herunterzuladen.
     System yt-dlp Missing Warning: yt-dlp wurde auf deinem System nicht gefunden. Installiere es, lege unten einen benutzerdefinierten Pfad fest oder wechsle die Quelle auf „Von OpenTubeX verwaltet“.
     Download yt-dlp: yt-dlp herunterladen
@@ -2619,6 +2626,7 @@ Video:
   Copy Invidious Link: Invidious-Link kopieren
   Views: Aufrufe
   Watched: Angesehen
+  Watched On: Angesehen am {date}
   # As in a Live Video
   Live: Livestream
   Live Now: Jetzt live
@@ -2977,6 +2985,8 @@ Video:
   AI-generated content: KI-generierte Inhalte
   MembersOnly: Videos, die nur für Mitglieder bestimmt sind, können mit OpenTubeX nicht angesehen werden, da sie einen Google-Login und eine kostenpflichtige Kanalmitgliedschaft erfordern.
   AgeRestricted: Videos mit Altersbeschränkung können mit OpenTubeX nicht angesehen werden, da sie eine Google-Anmeldung und die Verwendung eines altersgeprüften YouTube-Kontos erfordern.
+  RegionRestricted: Dieses Video ist in deinem Land nicht verfügbar.
+  RegionRestrictedAvailableIn: 'Dieses Video ist in deinem Land nicht verfügbar. Es ist nur in folgenden Ländern verfügbar: {countries}.'
   Configure Restricted Playback Cookies Hint: "Konfiguriere Cookies unter Einstellungen → Erweitert → Externe Software → yt-dlp-Cookies."
   Try With Configured Cookies: Mit konfigurierten Cookies versuchen
   Restricted Playback Authentication Failed Template: 'yt-dlp konnte mit den konfigurierten Cookies nicht auf dieses Video zugreifen: {error}'
@@ -3133,9 +3143,6 @@ Change Format:
   Local Video File: Lokale Videodatei
   Local Audio File: Lokale Audiodatei
   Online Video: Onlinevideo
-  yt-dlp Default Clients Fallback: >-
-    Die bevorzugten yt-dlp-Clients konnten keine abspielbaren Streams bereitstellen. Stattdessen werden die
-    Standardclients von yt-dlp versucht
   Built-in Fallback Template: 'Die integrierte Engine konnte den Stream nicht wiedergeben. Stattdessen wird yt-dlp versucht: {error}'
 Share:
   Shared YouTube Link: "Geteilter YouTube-Link"
@@ -3232,6 +3239,7 @@ Invidious:
     Unreachable: "Die Invidious-Instanz ({instance}) ist nicht erreichbar. Sie ist möglicherweise offline oder blockiert deine Verbindung. Probiere eine andere Instanz unter Einstellungen → Erweitert."
     Unreachable Web: "Die Invidious-Instanz ({instance}) ist nicht erreichbar. Sie ist möglicherweise offline, blockiert deine Verbindung (z. B. ein VPN) oder sendet keine CORS-Header. Probiere eine andere Instanz unter Einstellungen → Erweitert."
     Server error: "Die Invidious-Instanz ({instance}) hat einen Fehler zurückgegeben (HTTP {status})."
+    Invalid response: "Die Invidious-Instanz ({instance}) hat statt der angeforderten Daten eine Webseite oder eine andere unlesbare Antwort gesendet. Sie begrenzt möglicherweise Anfragen oder prüft auf Bots. Versuche es später erneut oder wähle eine andere Instanz unter Einstellungen → Erweitert."
 Yattee Server:
   API Error (Click to copy): "Yattee-Server-Fehler (Zum Kopieren anklicken)"
   Errors:
@@ -3242,6 +3250,7 @@ Yattee Server:
     Not configured: "Gib die URL deines Yattee-Servers unter Einstellungen → Erweitert ein."
     HTTPS required: "Android kann nur Videos von Yattee-Servern abspielen, die HTTPS verwenden."
     Streams unavailable: "Die Streams dieses Videos konnten nicht vom Yattee-Server geladen werden. Prüfe den Server mit „Verbindung testen“ unter Einstellungen → Erweitert."
+    Invalid response: "Der Yattee-Server ({instance}) hat statt der angeforderten Daten eine Webseite oder eine andere unlesbare Antwort gesendet. Prüfe die URL unter Einstellungen → Erweitert und ob ein Proxy vor dem Server die Anfrage blockiert."
   Unsupported page: "Diese Seite ist mit dem Yattee-Server nicht verfügbar. Aktiviere „{fallbackSetting}“, um sie mit der lokalen API zu laden."
   Posts unavailable: "Yattee-Server stellen keine Beiträge bereit. Aktiviere „{fallbackSetting}“, um sie mit der lokalen API zu laden."
 Falling back to Invidious API: Es wird auf die Invidious-API zurückgegriffen
@@ -3364,6 +3373,7 @@ Tooltips:
     Rate Videos: "Zeigt bei Videos und Beiträgen die Schaltflächen „Mag ich“ und „Mag ich nicht“. Um deine Bewertung anzuzeigen, wird jedes Video, das du öffnest, mit deinem Konto bei YouTube abgefragt. So erfährt YouTube, welche Videos du öffnest, auch wenn sie nicht zu deinem Verlauf hinzugefügt werden. Bewertungen von Beiträgen werden nicht abgefragt, daher siehst du nur die, die du hier abgibst."
   Twitch Account Settings:
     Sync Follows: "Kanälen, denen du auf Twitch folgst, folgst du auch hier, und Kanälen, denen du dort entfolgst, entfolgst du auch hier. Wenn du hier einem Twitch-Kanal folgst oder entfolgst, passiert das auch auf Twitch. Die erste Synchronisierung fügt nur Kanäle hinzu."
+    Earn Channel Points: "Während du einen Livestream ansiehst, teilt OpenTubeX Twitch jede Minute mit, dass du zusiehst, wie es die Website von Twitch tut. So sammelst du Kanalpunkte und hältst deine Zuschauerserien. Bonuspunkte werden für dich eingelöst. Inkognito-Tabs melden nicht, was du ansiehst."
   General Settings:
     Reply Notifications: "OpenTubeX prüft beobachtete Kommentare auf neue Antworten und meldet, wenn ein Kanal einem deiner Kommentare ein Herz gibt. Ein Kommentar bleibt beobachtet, bis er 30 Tage lang keine neuen Antworten oder Herzen bekommt und du ihn nicht öffnest. Es bleiben höchstens 50 Kommentare beobachtet. Beobachtest du mehr, endet die Beobachtung der am längsten inaktiven. Beobachte einen Kommentar mit der Glocke daneben."
     Preferred Video Codec: |
@@ -3465,6 +3475,9 @@ Tooltips:
       Merkt sich bis zum Schließen der App, von wo du in jedem Video weggesprungen bist. Zeigt den Sprungverlauf im
       Einstellungsmenü des Players an und aktiviert die zugehörigen Tastenkürzel.
     Pause on Stream Recovery: "Wenn der Videostream fehlschlägt und der Player ihn neu lädt oder zu einem anderen Format oder einer anderen Engine wechselt, wird die Wiedergabe pausiert und der Fehler oben im Player angezeigt, bis du ihn ausblendest. Wenn deaktiviert, läuft die Wiedergabe weiter und der Fehler erscheint kurz als Benachrichtigung."
+    Pause When Muted: >-
+      Pausiert das Video, wenn du es stummschaltest oder die Lautstärke auf 0 stellst, und setzt es fort, sobald du die
+      Lautstärke wieder erhöhst. Unter Android und iOS gilt das auch für die Medienlautstärke des Geräts.
     Rewind on Resume: Springt beim Fortsetzen eines pausierten Videos um so viele Sekunden zurück, damit du die letzten Momente noch einmal siehst. Bei 0 ist die Funktion deaktiviert.
     Minimum Pause Before Rewinding: Spult nur zurück, wenn das Video mindestens so lange pausiert war. Bei 0 wird nach jeder Pause zurückgespult.
     Continue Playback When Screen Is Locked: >-
@@ -3536,6 +3549,7 @@ Tooltips:
     Shorten View Counts: >-
       Zeigt von YouTube bereits gerundete Aufrufzahlen, Kommentarzahlen und Like-Zahlen von Kommentaren in abgekürzter Form an,
       z. B. 14 Tsd. statt 14.000. Exakte Zahlen werden immer vollständig angezeigt.
+    Show Watch Dates: Zeigt unter angesehenen Videos in Videolisten an, wann du sie zuletzt angesehen hast.
   SponsorBlock Settings:
     UseDeArrowTitles: Videotitel durch von der Community eingereichte Titel von DeArrow ersetzen.
     UseDeArrowThumbnails: Video-Miniaturansichten durch Miniaturansichten von DeArrow ersetzen.
@@ -4497,6 +4511,35 @@ Twitch Account:
   Follow Failed: "Folgen von {name} auf Twitch fehlgeschlagen: {error}"
   Unfollow Failed: "Entfolgen von {name} auf Twitch fehlgeschlagen: {error}"
   Follows Synced: "Gefolgte Kanäle von Twitch synchronisiert: {added} hinzugefügt, {removed} entfernt"
+  Channel Points: "Kanalpunkte"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Meine Nachricht hervorheben"
+  Send a Message in Sub-Only Mode: "Nachricht im Nur-Abonnenten-Modus senden"
+  Unlock a Random Sub Emote: "Zufälliges Abo-Emote freischalten"
+  Choose an Emote to Unlock: "Emote zum Freischalten auswählen"
+  Modify a Single Emote: "Ein einzelnes Emote verändern"
+  Emote Modifiers:
+    Black and White: "Schwarz-Weiß"
+    Horizontal Flip: "Horizontal gespiegelt"
+    Sunglasses: "Sonnenbrille"
+    Squished: "Gestaucht"
+    Thinking: "Nachdenklich"
+  Reward Paused: "Pausiert"
+  Reward Sold Out: "Für diesen Stream ausverkauft"
+  Reward Cooldown: "Abklingzeit läuft"
+  Reward Subscribers Only: "Nur für Abonnenten"
+  Reward No Emotes: "Du hast schon alle Emotes"
+  Reward Loading: "Wird geladen…"
+  Reward Emotes Failed: "Deine Emotes konnten nicht geladen werden"
+  Reward Message: "Deine Nachricht"
+  Redeem for: "Für {points} einlösen"
+  No Rewards: "Dieser Kanal bietet gerade keine Belohnungen für Kanalpunkte an."
+  Rewards Failed: "Belohnungen konnten nicht geladen werden: {error}"
+  Not Enough Points: "Du hast nicht genug Punkte für diese Belohnung."
+  Reward Changed: "Der Kanal hat diese Belohnung geändert. Prüfe sie und versuche es erneut."
+  Redeem Failed: "Belohnung konnte nicht eingelöst werden: {error}"
+  Reward Redeemed: "{reward} eingelöst"
+  Emote Unlocked: "Emote {emote} freigeschaltet"
 Twitch Page:
   Twitch: "Twitch"
   Search: "Twitch durchsuchen"

@@ -31,6 +31,7 @@
       <FtIcon :icon="thumbnailSwipe.action.icon" />
     </div>
     <div
+      ref="card"
       class="ft-list-video ft-list-item result"
       :class="{ grid: layout === 'grid', list: layout === 'list', watched: showWatchedStyle && watchProgress?.watched }"
       @contextmenu="openContextMenu"
@@ -48,8 +49,8 @@
           :to="to"
           :data-tab-title="data.title"
           :aria-label="data.title"
-          @click="markAsOpened"
-          @auxclick.middle="markAsOpened"
+          @click.capture="handleLinkClick"
+          @auxclick.middle="handleLinkClick"
         >
           <FtRetryImage
             v-if="thumbnail"
@@ -90,6 +91,16 @@
         >
           {{ t('Video.Watched') }}
         </div>
+        <FtIconButton
+          v-if="canOpenInExternalPlayer && !externalPlayerIsDefaultViewingMode"
+          :title="externalPlayerItem.label"
+          :icon="externalPlayerItem.icon"
+          class="externalPlayerIcon"
+          theme="base"
+          :padding="7"
+          :size="16"
+          @click="openInExternalPlayer"
+        />
       </div>
       <div class="info">
         <RouterLink
@@ -97,8 +108,8 @@
           :to="to"
           :data-tab-title="data.title"
           :title="store.getters.getTitleLineLimit > 0 ? data.title : null"
-          @click="markAsOpened"
-          @auxclick.middle="markAsOpened"
+          @click.capture="handleLinkClick"
+          @auxclick.middle="handleLinkClick"
         >
           <h3
             class="h3Title"
@@ -150,6 +161,17 @@
               aria-hidden="true"
             />{{ publishedText }}</span>
           </FtInlineMetadata>
+          <FtInlineMetadata
+            v-if="watchDateText"
+            class="watchDate"
+            icon-labels
+          >
+            <span><FtIcon
+              :icon="['fas', 'clock-rotate-left']"
+              class="statIcon"
+              aria-hidden="true"
+            />{{ watchDateText }}</span>
+          </FtInlineMetadata>
         </div>
         <div class="buttonStack">
           <FtIconButton
@@ -194,6 +216,7 @@ import { useCardContextMenu } from '../../composables/useCardContextMenu'
 import { useRelativeTimeClock } from '../../composables/useRelativeTimeClock'
 import { usePlatformChannelAvatar } from '../../composables/usePlatformChannelAvatar'
 import { useThumbnailSwipe } from '../../composables/useThumbnailSwipe'
+import { useWatchDate } from '../../composables/useWatchDate'
 import { getAnimationSpeedMultiplier } from '../../helpers/animationSpeed'
 import { formatDate } from '../../helpers/dateFormat.js'
 import { getExternalMediaAuthorId, getExternalMediaHistoryId } from '../../helpers/externalMediaHistory'
@@ -208,6 +231,7 @@ import {
   formatViewCount,
   getRelativeTimeFromDate,
   openExternalLink,
+  openInExternalPlayer as openExternalPlayer,
   openInternalPath,
   shareLink,
   showToast
@@ -293,6 +317,7 @@ const position = computed(() => {
   return { watched: false, progress: duration > 0 ? Math.min(seconds / duration, 1) : 0, seconds }
 })
 const watchProgress = computed(() => position.value?.progress > 0 ? position.value : null)
+const watchDateText = useWatchDate(() => position.value?.watched ? historyEntry.value : null)
 const to = computed(() => ({ path: '/external-media', query: { url: props.data.url } }))
 // Items from other platforms link to the page of their channel
 const platform = computed(() => getPlatform(props.data.platform))
@@ -351,6 +376,45 @@ function markAsUnseen() {
   markUnseen([props.data])
 }
 
+const externalPlayer = computed(() => store.getters.getExternalPlayer)
+// External players take the same web addresses as the media page.
+const canOpenInExternalPlayer = computed(() => process.env.IS_ELECTRON && externalPlayer.value !== '' && historyId.value !== null)
+const externalPlayerIsDefaultViewingMode = computed(() => canOpenInExternalPlayer.value &&
+  store.getters.getDefaultViewingMode === 'external_player')
+const externalPlayerItem = computed(() => ({
+  label: t('Video.External Player.OpenInTemplate', { externalPlayer: externalPlayer.value }),
+  icon: ['fas', 'external-player'],
+  run: openInExternalPlayer
+}))
+
+/**
+ * Like YouTube videos, the item counts as opened and watched once the player has started.
+ */
+async function openInExternalPlayer() {
+  const saveProgress = ['auto', 'semi-auto'].includes(store.getters.getWatchedProgressSavingMode)
+  const opened = await openExternalPlayer({
+    url: props.data.url,
+    startTime: saveProgress && !props.data.isLive ? historyEntry.value?.watchProgress ?? 0 : 0,
+    playbackRate: props.data.isLive ? null : store.getters.getDefaultPlayback,
+  })
+  if (!opened || isIncognitoTab.value) return
+  if (store.getters.getRememberHistory && !props.data.isLive) {
+    setWatched(true)
+  } else {
+    markAsSeen()
+  }
+}
+
+/** @param {MouseEvent} event */
+function handleLinkClick(event) {
+  if (externalPlayerIsDefaultViewingMode.value) {
+    event.preventDefault()
+    openInExternalPlayer()
+    return
+  }
+  markAsOpened()
+}
+
 const showDownloadPrompt = ref(false)
 const canDownload = computed(() => supportsYtDlp && store.getters.getEnableDownloads)
 watch(canDownload, (enabled) => {
@@ -404,7 +468,15 @@ function removeFromHistory() {
 }
 
 function openElsewhere({ newWindow = false, background = false, incognito = false } = {}) {
-  openInternalPath({ ...to.value, title: props.data.title, doCreateNewTab: !newWindow, doCreateNewWindow: newWindow, makeActive: !background, incognito })
+  openInternalPath({
+    ...to.value,
+    title: props.data.title,
+    doCreateNewTab: !newWindow,
+    doCreateNewWindow: newWindow,
+    makeActive: !background,
+    incognito,
+    morphFrom: card.value
+  })
   if (!incognito) markAsOpened()
 }
 
@@ -424,6 +496,8 @@ const queueVideo = computed(() => ({
   authorId: getExternalMediaAuthorId(props.data.platform, props.data.channelId),
   thumbnail: props.data.thumbnail,
   ...(props.data.duration > 0 ? { lengthSeconds: props.data.duration } : {}),
+  // Like on the media page, live streams start live and stay out of the history in the external player.
+  ...(props.data.isLive ? { isLive: true } : {}),
   route: to.value
 }))
 // The media page only exists where yt-dlp plays the item.
@@ -477,6 +551,7 @@ const menuItems = computed(() => {
       run: () => openElsewhere({ incognito: true })
     })
   }
+  if (canOpenInExternalPlayer.value) items.push({ ...externalPlayerItem.value, actionId: 'externalPlayer' })
   if (items.length > 0) items.push({ type: 'separator' })
   if (canQueue.value) {
     items.push({
@@ -554,6 +629,7 @@ const thumbnailActions = computed(() => process.env.IS_CAPACITOR && store.getter
   : [])
 
 const menuButton = useTemplateRef('menuButton')
+const card = useTemplateRef('card')
 const {
   startMenuHold, moveMenuHold, cancelMenuHold, handleMenuHoldDragStart, suppressMenuHoldClick,
   openContextMenu, openOptionsMenu: openCardOptionsMenu, handleMenuKeydown,

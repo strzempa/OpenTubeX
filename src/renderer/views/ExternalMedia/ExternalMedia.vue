@@ -69,6 +69,25 @@
       >
         <WatchVideoInfoSkeleton class="watchVideo" />
       </div>
+      <!-- The layout keeps the sidebar of the panels that open with the media,
+           so its queue can also skip media that fails to load. -->
+      <aside
+        v-if="hasSidebar"
+        class="sidebarArea"
+      >
+        <FtCard
+          v-if="loading && chatAvailable && chatOpen"
+          class="watchVideoSideBar externalMediaChatSkeleton"
+          aria-hidden="true"
+        >
+          <div class="externalMediaChatSkeletonTitle ft-shimmer" />
+          <LiveChatSkeleton />
+        </FtCard>
+        <WatchVideoQueue
+          v-if="queueAvailable"
+          class="watchVideoSideBar watchVideoQueue"
+        />
+      </aside>
     </div>
 
     <template v-else-if="info">
@@ -350,12 +369,19 @@
                     @click="toggleTranscript"
                   />
                 </template>
-                <template #secondary>
+                <template #secondary="{ inToolbar }">
                   <FtShareButton
                     v-if="!hideSharingActions"
                     id=""
                     :external-url="mediaUrl"
                     theme="base-no-default"
+                  />
+                  <FtIconButton
+                    v-if="inToolbar('externalPlayer')"
+                    :title="toolbarActions.externalPlayer.label"
+                    :icon="toolbarActions.externalPlayer.icon"
+                    theme="base-no-default"
+                    @click="openInExternalPlayer"
                   />
                 </template>
                 <template #trailing>
@@ -551,6 +577,7 @@ import WatchVideoQueue from '../../components/WatchVideoQueue/WatchVideoQueue.vu
 import WatchSidebarPanel from '../../components/WatchSidebarPanel/WatchSidebarPanel.vue'
 import WatchVideoToolbar from '../../components/WatchVideoToolbar/WatchVideoToolbar.vue'
 import WatchVideoInfoSkeleton from '../../components/WatchVideoInfoSkeleton/WatchVideoInfoSkeleton.vue'
+import LiveChatSkeleton from '../../components/LiveChatSkeleton/LiveChatSkeleton.vue'
 import FtPhonePanel from '../../components/FtPhonePanel/FtPhonePanel.vue'
 import TwitchChat from './TwitchChat.vue'
 import PlatformFollowButton from '../../components/PlatformFollowButton/PlatformFollowButton.vue'
@@ -565,7 +592,7 @@ import { getPreferredCaption } from '../../../captionLanguages'
 import { usePhoneLayout } from '../../composables/usePhoneLayout'
 import { hasConfiguredRestrictedPlaybackAuthentication } from '../../helpers/restricted-playback'
 import { usesYtDlpCookiesFor } from '../../../ytDlpCookieUses'
-import { buildChaptersVttFile, formatDurationAsTimestamp, formatViewCount, getRelativeTimeFromDate, showToast } from '../../helpers/utils'
+import { buildChaptersVttFile, formatDurationAsTimestamp, formatViewCount, getRelativeTimeFromDate, openInExternalPlayer as openInExternalPlayerHelper, showToast } from '../../helpers/utils'
 import {
   CHANNEL_PREFERENCE_TYPES,
   getPlatformChannelPreferenceKey,
@@ -586,6 +613,7 @@ import { findRssFeedMediaItem } from '../../helpers/rssFeeds'
 import { HISTORY_MIN_PLAYBACK_SECONDS, hasReachedWatchedThreshold, isHistoryEntryWatched } from '../../helpers/history'
 import { findPlatformChannel, getPlatformChannelRoute } from '../../../platforms/index'
 import { createWatchTimeTracker } from '../../helpers/watchTimeTracker'
+import { createTwitchWatchTimeReporter } from '../../helpers/twitchWatchTime'
 import { useIncognitoTab, useTabAvatar, useTabContext, useTabLifecycle, useTabTitle } from '../../tabs/TabContext'
 import { tabMediaCoordinator } from '../../tabs/TabMediaCoordinator'
 import { watchRouteForVideo } from '../../helpers/downloadPlayback'
@@ -736,6 +764,11 @@ const watchTimeTracker = createWatchTimeTracker(
     }),
   }
 )
+// Incognito tabs leave no trace, also not on Twitch.
+const twitchWatchTime = createTwitchWatchTimeReporter(() => {
+  if (loading.value || isIncognitoTab.value || player.value?.isPaused() !== false) return null
+  return source.value?.twitchLiveLogin ?? null
+})
 watch(() => store.getters.getWatchStatsResetAt, () => watchTimeTracker.clear())
 // Buffered time follows the recording policy it was watched under.
 watch(() => [savesHistory.value, store.getters.getEnableWatchStats], () => watchTimeTracker.clear())
@@ -836,8 +869,15 @@ const descriptionHtml = computed(() => escapeHTML(info.value?.description ?? '')
 const hasDescription = computed(() => Boolean(info.value?.description || metadata.value.tags?.length || metadata.value.license))
 
 // The order in which actions move to the More menu
-const TOOLBAR_OVERFLOW_ORDER = ['transcript', 'liveChat']
+const TOOLBAR_OVERFLOW_ORDER = ['externalPlayer', 'transcript', 'liveChat']
+const externalPlayer = computed(() => store.getters.getExternalPlayer)
 const toolbarActions = computed(() => ({
+  externalPlayer: {
+    visible: process.env.IS_ELECTRON && externalPlayer.value !== '',
+    label: t('Video.External Player.OpenInTemplate', { externalPlayer: externalPlayer.value }),
+    icon: ['fas', 'external-player'],
+    run: openInExternalPlayer
+  },
   liveChat: {
     visible: Boolean(chatAvailable.value),
     label: twitchChatTarget.value?.type === 'replay'
@@ -855,6 +895,17 @@ const toolbarActions = computed(() => ({
     run: toggleTranscript
   }
 }))
+
+// Like on the Watch page, the external player continues where this player is
+function openInExternalPlayer() {
+  const position = source.value && !source.value.isLive ? getPlaybackPosition() : undefined
+  player.value?.pause()
+  openInExternalPlayerHelper({
+    url: mediaUrl.value,
+    startTime: position,
+    playbackRate: source.value?.isLive ? null : currentPlaybackRate.value,
+  })
+}
 
 /**
  * Docking a panel disables its phone sheet, which reports that as a
@@ -1366,8 +1417,19 @@ function handleCompanionAudioEnded() {
   }
 }
 
-/** The stream whose notifications playback marked read already. */
-let notificationsReadSource = null
+/**
+ * Marks the live stream's notification seen once the user can see the stream,
+ * except in incognito tabs, which leave no trace.
+ */
+function markLiveNotificationsRead() {
+  // Like on the watch page, a background tab's brief autoplay attempt is not watching.
+  if (!(isTabPresented?.value ?? true) && player.value?.presentedOutsideTab !== true) return
+  const login = source.value?.isLive ? parseTwitchChannelLogin(mediaUrl.value) : null
+  if (login && !isIncognitoTab.value) markTwitchLiveNotificationsRead(login)
+}
+
+// Opening the stream shows it, even before it plays.
+watch(() => [source.value, isTabPresented?.value], () => markLiveNotificationsRead())
 
 function handlePlay() {
   const wellbeingBlock = store.getters.getWellbeingPlaybackBlock(false)
@@ -1377,12 +1439,8 @@ function handlePlay() {
     return
   }
   store.commit('markWellbeingPlay', Date.now())
-  // The stream's notification was seen, except in incognito tabs, which leave no trace.
-  const login = source.value?.isLive ? parseTwitchChannelLogin(mediaUrl.value) : null
-  if (login && source.value !== notificationsReadSource && !isIncognitoTab.value) {
-    notificationsReadSource = source.value
-    markTwitchLiveNotificationsRead(login)
-  }
+  // Also when it plays on in the mini player. Each play catches news that arrived since opening.
+  markLiveNotificationsRead()
   playCompanionAudio()
 }
 
@@ -1406,6 +1464,7 @@ function handleBuffering() {
   pauseCompanionAudio()
   // Buffering keeps the media unpaused, so restart the watch time baseline when playback resumes.
   watchTimeTracker.flush()
+  twitchWatchTime.reset()
 }
 function pauseCompanionVideo() { getCompanionVideo()?.pause() }
 function updateVolume(volume) {
@@ -1473,6 +1532,7 @@ function updateCurrentTime(seconds) {
   currentTime.value = seconds
   syncCompanionAudio(seconds)
   watchTimeTracker.track()
+  twitchWatchTime.track()
   const media = getPositionMedia()
   const position = getPlaybackPosition() ?? seconds
   // A looping soundtrack, as on Coub, starts over without ending.

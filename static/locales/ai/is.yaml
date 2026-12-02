@@ -427,7 +427,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Vakta svör við athugasemdum sem ég birti"
     YouTube Account Settings: "YouTube-reikningur"
-    Unofficial App Warning: "OpenTubeX er ekki opinbert YouTube-forrit. Þegar þú skráir þig inn tengist það sem þú gerir hér Google-reikningnum þínum og Google getur takmarkað eða bannað reikninga sem nota óopinber forrit. Skráðu þig aðeins inn með reikningi sem þú mátt við að missa."
+    Unofficial App Warning: "OpenTubeX er ekki opinbert YouTube-forrit. Þegar þú skráir þig inn tengist það sem þú gerir hér Google-reikningnum þínum og Google getur takmarkað eða bannað reikninga sem nota óopinber forrit. Enn sem komið er eru engin þekkt dæmi um að reikningur hafi verið bannaður eingöngu fyrir að nota YouTube-forrit frá þriðja aðila. Ef það væri alvarlegt mál fyrir þig að missa þennan reikning skaltu íhuga að skrá þig inn með sérstökum reikningi."
     Sign In Explanation: "OpenTubeX skráir sig inn eins og sjónvarpsforrit: þú samþykkir innskráninguna á vefsvæði Google og OpenTubeX sér aldrei lykilorðið þitt. Innskráningin helst á þessu tæki og er hvorki samstillt né afrituð."
     Sign In: "Skrá inn"
     Sign In Anyway: "Skrá inn samt"
@@ -598,7 +598,9 @@ Settings:
       Close to Tray: "Loka í kerfisbakka"
       Minimize to Tray: "Lágmarka í kerfisbakka"
     Tray required for background refresh: "Tákn í kerfisbakka er nauðsynlegt meðan uppfærsla áskrifta í bakgrunni er virk."
-    Show Video Menu Button: Sýna myndskeiðsvalmyndarhnapp
+    Show Video Menu Button: "Sýna valmyndarhnappa á myndskeiðum og spilunarlistum"
+    Show Queue Menu Buttons: "Sýna valmyndarhnappa í biðröðinni"
+    Show Watch Playlist Menu Buttons: "Sýna valmyndarhnappa í spilunarlistaspjaldinu"
     Swipe to refresh: Strjúktu til að endurhlaða
     Blur Thumbnails: Þoka smámyndir
     Navigation:
@@ -965,6 +967,7 @@ Settings:
     Mono Audio: 'Einóma hljóð'
     Normalize Loudness: 'Jafna hljóðstyrk'
     Pause on Stream Recovery: "Gera hlé við endurheimt streymis"
+    Pause When Muted: "Gera hlé þegar hljóð er tekið af"
     Buffering:
       Buffering: Biðminni
       Description: Veldu hversu mikið af myndskeiðinu spilarinn hleður fyrir fram og heldur hlöðnu.
@@ -1251,6 +1254,7 @@ Settings:
       System: Kerfið (PATH eða sérsniðin slóð)
       Managed: Umsjón OpenTubeX
     Detected Version Template: 'Útgáfa yt-dlp fannst: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} er úrelt. Uppfærðu í {minimum} eða nýrri, annars gætu YouTube-myndskeið ekki spilast.'
     Managed Not Downloaded: yt-dlp hefur ekki verið hlaðið niður enn. Smelltu á hnappinn fyrir neðan til að hlaða því niður.
     System yt-dlp Missing Warning: yt-dlp fannst ekki í kerfinu. Settu það upp, tilgreindu sérsniðna slóð fyrir neðan eða veldu "Umsjón OpenTubeX" sem uppruna.
     Download yt-dlp: Hlaða niður yt-dlp
@@ -1545,6 +1549,7 @@ Settings:
       Paid Promotion Badge: Merki um greidda kynningu
       A-B Repeat: A-B-endurtekning
       Full Screen Video Title: Heiti myndskeiðs í heilum glugga og á öllum skjánum
+    Show Watch Dates: Sýna áhorfsdagsetningar
   Data Settings:
     Backup separate profile data: "Þetta afrit inniheldur einnig gögn {count} aðskilins notandasniðs, sem eru endurheimt í það notandasnið. | Þetta afrit inniheldur einnig gögn {count} aðskilinna notandasniða, sem eru endurheimt í þau notandasnið."
     Subscription cache file: "Þessi skrá geymir aðeins myndskeið úr áskriftunum þínum í skyndiminni, ekki rásirnar. Veldu frekar profiles.db eða útflutning áskrifta."
@@ -1612,6 +1617,7 @@ Settings:
     Individual data: "Einstök gögn"
     Import: "Flytja inn"
     Export: "Flytja út"
+    Import backup formats: "Studd snið: OpenTubeX (.zip), öryggisafrit NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Samstillingu var skráð út vegna þess að þessi forritsgögn voru endurheimt úr öryggisafriti eða af öðru tæki. Skráðu þig inn aftur til að samstilla þetta tæki.'
     Revoke Session Tabs Warning: "Samstilltum flipasöfnum þessa tækis verður einnig eytt."
@@ -1865,6 +1871,7 @@ Settings:
     Revoke Failed: Útskráning af Twitch tókst, en Twitch staðfesti ekki að innskráningunni væri lokið. Þú getur aftengt hana undir Tengingar í Twitch-stillingunum þínum.
     Signed out by Twitch: Twitch batt enda á innskráninguna. Skráðu þig aftur inn í stillingum til að halda áfram að nota reikninginn þinn.
     Sync Follows: Samstilla rásir sem þú fylgir við Twitch
+    Earn Channel Points: "Vinna inn rásarstig og áhorfsraðir"
     Synced: Samstillt við Twitch
     Sync Failed: "Ekki tókst að samstilla við Twitch: {error}"
 Tutorial:
@@ -1981,6 +1988,8 @@ Channel:
   Show refresh errors: "Sýna villur við uppfærslu"
   Track removed videos: Vakta fjarlægð myndskeið
 Video:
+  RegionRestricted: 'Þetta myndskeið er ekki aðgengilegt í þínu landi.'
+  RegionRestrictedAvailableIn: 'Þetta myndskeið er ekki aðgengilegt í þínu landi. Það er aðeins aðgengilegt í eftirfarandi löndum: {countries}.'
   Live videos cannot be marked as watched: 'Ekki er hægt að merkja beinar útsendingar og væntanleg myndskeið sem skoðuð fyrr en þeim lýkur'
   Play in Background: "Spila í bakgrunni"
   Info panel source: 'Heimild: {source}'
@@ -2370,6 +2379,7 @@ Video:
   Save Thumbnail: Vista smámynd
   IP block account hint: OpenTubeX getur líka spilað þessi myndskeið með YouTube-reikningnum þínum. Skráðu þig inn undir Stillingar > Reikningar og samstilling.
   Retry With YouTube Account: Reyna aftur með YouTube-reikningi
+  Watched On: Horft á {date}
 Playlist:
   Playlist Already Preloaded: "Öll myndskeið spilunarlistans eru þegar forhlaðin"
   Playlist Preload Progress: "Forhleðsla myndskeiða: {completed} af {requested}"
@@ -2404,7 +2414,6 @@ Change Format:
     Legacy: Ein skrá með mynd og hljóði, takmörkuð við lægri upplausn
     Audio: Aðeins hljóð, hentugt til að spara bandbreidd eða hlusta í bakgrunni
   yt-dlp Fallback Template: 'yt-dlp gat ekki útvegað streymi, nota innbyggðu vélina í staðinn: {error}'
-  yt-dlp Default Clients Fallback: Valdir yt-dlp-biðlarar gátu ekki útvegað spilanlegt streymi, reyni sjálfgefna yt-dlp-biðlara í staðinn
   Built-in Fallback Template: 'Innbyggða vélin gat ekki spilað streymið, reyni yt-dlp í staðinn: {error}'
 Share:
   Shared YouTube Link: "Samnýttur YouTube-tengill"
@@ -2655,6 +2664,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Spólar aðeins til baka ef myndskeiðið var í bið að minnsta kosti svona lengi. Stilltu á 0 til að spóla til baka eftir hvert hlé."
     Normalize Loudness: 'Lækkar í myndskeiðum sem eru háværari en flest, svo hljóðstyrkurinn hoppi ekki milli myndskeiða. Lágvær myndskeið halda sínum hljóðstyrk. Virkar aðeins fyrir myndskeið sem eru hlaðin með staðværa API-kerfisviðmótinu.'
     Pause on Stream Recovery: "Þegar myndstreymið bregst og spilarinn endurhleður það eða skiptir yfir í annað snið eða aðra vél er gert hlé á spilun og villan helst efst í spilaranum þar til þú lokar henni. Þegar slökkt er á þessu heldur spilun áfram og villan birtist stuttlega sem tilkynning."
+    Pause When Muted: "Gerir hlé á myndskeiðinu þegar þú tekur hljóðið af eða lækkar hljóðstyrkinn í 0 og heldur áfram þegar þú hækkar hljóðstyrkinn aftur. Í Android og iOS gildir þetta líka um margmiðlunarhljóðstyrk tækisins."
     Continue Playback When Screen Is Locked: 'Heldur hljóði í spilun í bakgrunni og birtir miðlunarstýringar Android. Slökktu á þessu til að gera hlé þegar forritið er ekki lengur sýnilegt.'
     Switch to Audio in Background: 'Spilar hljóðsnið á meðan forritið er í bakgrunni eða slökkt er á skjánum, sem sparar gögn og rafhlöðu. Mynd í mynd heldur myndskeiðinu. Myndskeiðið kemur aftur þegar þú opnar forritið á ný. Krefst þess að spilun haldi áfram þegar skjárinn er læstur.'
     Ignore Headphone Controls: 'Hunsar skipanir um spilun, hlé og að sleppa frá Bluetooth-tækjum, heyrnartólum með snúru og margmiðlunarlyklum á lyklaborðum, svo að óviljandi snerting á heyrnartólum trufli ekki spilun. Stýringar í forritinu og í margmiðlunartilkynningunni virka áfram.'
@@ -2715,6 +2725,7 @@ Tooltips:
     Bedtime Reminder: "Gerir hlé á myndbandinu og minnir þig á að hætta að horfa milli upphafs- og lokatíma."
     Shorten View Counts: Sýnir fjölda áhorfa, athugasemda og fjölda þeirra sem líka við athugasemdir á styttu formi ef YouTube hefur þegar námundað tölurnar, t.d. 14 þ. í stað 14.000. Nákvæmur fjöldi er alltaf sýndur fullskrifaður.
     Blocked Items: Fela fjarlægir myndskeið, spilunarlista og rásir sem passa við listana hér fyrir neðan. Þoka sýnir þau þokukennd þar til þú birtir þau. Sýna hunsar listana.
+    Show Watch Dates: Sýnir undir myndskeiðum sem búið er að horfa á í myndskeiðalistum hvenær þú horfðir síðast á þau.
   Subscription Settings:
     Refresh These Feeds Together: "Þegar þú uppfærir eina af merktu veitunum eru hinar merktu veiturnar uppfærðar strax á eftir. Sjálfvirkar uppfærslur fylgja áfram tímabili hverrar veitu."
     Fetch Feed on Startup: Þegar þetta er virkt sækir OpenTubeX áskriftarstreymið sjálfkrafa við ræsingu og þegar nýr gluggi er opnaður.
@@ -2753,6 +2764,7 @@ Tooltips:
     Always Show DeArrow Badge: Halda DeArrow-hnappnum sýnilegum á myndskeiðum þar sem DeArrow hefur skipt út titli eða smámynd, í stað þess að sýna hann aðeins þegar bendill er yfir.
   Twitch Account Settings:
     Sync Follows: Rásum sem þú fylgir á Twitch er líka fylgt hér, og þegar þú hættir að fylgja rás þar er líka hætt að fylgja henni hér. Ef þú fylgir Twitch-rás hér eða hættir að fylgja henni gerist það sama á Twitch. Fyrsta samstillingin bætir aðeins við rásum.
+    Earn Channel Points: "Á meðan þú horfir á beint streymi lætur OpenTubeX Twitch vita á hverri mínútu að þú sért að horfa, eins og vefsvæði Twitch gerir, svo þú vinnir inn rásarstig og haldir áhorfsröðunum þínum. Bónusstig eru sótt fyrir þig. Huliðsflipar tilkynna ekki hvað þú horfir á."
 The playlist is at the beginning. Enable loop to continue playing: Þú ert við upphaf spilunarlistans. Kveiktu á endurtekningu til að halda spilun áfram
 External link opening has been disabled in Settings → Privacy: Slökkt hefur verið á opnun ytri tengla undir Stillingar → Persónuvernd
 KeyboardShortcutPrompt:
@@ -3152,6 +3164,7 @@ Yattee Server:
     HTTPS required: Android getur aðeins spilað myndskeið frá Yattee-netþjónum sem nota HTTPS.
     Streams unavailable: Ekki tókst að hlaða streymum þessa myndskeiðs frá Yattee-netþjóninum. Notaðu „Prófa tengingu“ í Stillingar → Ítarlegt til að athuga netþjóninn.
     Unreachable: Ekki tókst að ná sambandi við Yattee-þjóninn ({instance}). Athugaðu slóðina og hvort þjónninn sé í gangi í Stillingar → Ítarlegt.
+    Invalid response: Yattee-þjónninn ({instance}) sendi vefsíðu eða annað ólæsilegt svar í stað umbeðinna gagna. Athugaðu slóðina í Stillingar → Ítarlegt og hvort milliþjónn fyrir framan þjóninn loki á beiðnina.
 Yattee Fallback Warning: Þessi beiðni fer fram hjá Yattee-netþjóninum sem þú stilltir og tengist beint við YouTube, sem afhjúpar IP-töluna þína.
 Update With Package Manager: 'Uppfæra með {packageManager}:'
 Update Command Copied: 'Uppfærsluskipun afrituð'
@@ -3269,6 +3282,7 @@ Invidious:
     Unreachable: Ekki tókst að ná sambandi við Invidious-tilvikið ({instance}). Það gæti verið niðri eða lokað á tenginguna þína. Prófaðu annað tilvik í Stillingar → Ítarlegt.
     Unreachable Web: Ekki tókst að ná sambandi við Invidious-tilvikið ({instance}). Það gæti verið niðri, lokað á tenginguna þína (t.d. VPN) eða vantað CORS-hausa. Prófaðu annað tilvik í Stillingar → Ítarlegt.
     Server error: Invidious-tilvikið ({instance}) skilaði villu (HTTP {status}).
+    Invalid response: Invidious-tilvikið ({instance}) sendi vefsíðu eða annað ólæsilegt svar í stað umbeðinna gagna. Það gæti verið að takmarka beiðnir eða leita að vélmennum. Reyndu aftur síðar eða veldu annað tilvik í Stillingar → Ítarlegt.
 Thumbnail Saved: Smámynd vistuð
 Thumbnail Save Failed: Ekki tókst að vista smámyndina. {error}
 Thumbnail File Not Found: Vistaða smámyndin fannst ekki.
@@ -3304,6 +3318,35 @@ Twitch Account:
   Follow Failed: "Ekki tókst að fylgja {name} á Twitch: {error}"
   Unfollow Failed: "Ekki tókst að hætta að fylgja {name} á Twitch: {error}"
   Follows Synced: "Rásir sem þú fylgir samstilltar frá Twitch: {added} bætt við, {removed} fjarlægðar"
+  Channel Points: "Rásarstig"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Auðkenna skilaboðin mín"
+  Send a Message in Sub-Only Mode: "Senda skilaboð í áskrifendaham"
+  Unlock a Random Sub Emote: "Opna handahófskennt áskrifendatjákn"
+  Choose an Emote to Unlock: "Veldu tjákn til að opna"
+  Modify a Single Emote: "Breyta einu tjákni"
+  Emote Modifiers:
+    Black and White: "Svarthvítt"
+    Horizontal Flip: "Speglað lárétt"
+    Sunglasses: "Sólgleraugu"
+    Squished: "Kramið"
+    Thinking: "Hugsandi"
+  Reward Paused: "Í bið"
+  Reward Sold Out: "Uppselt fyrir þetta streymi"
+  Reward Cooldown: "Í kælingu"
+  Reward Subscribers Only: "Aðeins áskrifendur"
+  Reward No Emotes: "Þú átt nú þegar öll tjáknin"
+  Reward Loading: "Hleð…"
+  Reward Emotes Failed: "Ekki tókst að hlaða tjáknunum þínum"
+  Reward Message: "Skilaboðin þín"
+  Redeem for: "Innleysa fyrir {points}"
+  No Rewards: "Þessi rás býður engin verðlaun fyrir rásarstig eins og er."
+  Rewards Failed: "Ekki tókst að hlaða verðlaununum: {error}"
+  Not Enough Points: "Þú átt ekki nógu mörg stig fyrir þessi verðlaun."
+  Reward Changed: "Rásin breytti þessum verðlaunum. Skoðaðu þau og reyndu aftur."
+  Redeem Failed: "Ekki tókst að innleysa verðlaunin: {error}"
+  Reward Redeemed: "Innleyst: {reward}"
+  Emote Unlocked: "Tjáknið {emote} opnað"
 Emote Picker:
   Emotes: Tjáknmyndir
   Search Emotes: Leita í tjáknmyndum

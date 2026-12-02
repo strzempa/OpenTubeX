@@ -564,7 +564,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Segueix les respostes als comentaris que publico"
     YouTube Account Settings: "Compte de YouTube"
-    Unofficial App Warning: "OpenTubeX no és una aplicació oficial de YouTube. En iniciar la sessió, el que facis aquí queda vinculat al teu compte de Google, i Google pot restringir o bloquejar els comptes que fan servir aplicacions no oficials. Inicia la sessió només amb un compte que et puguis permetre perdre."
+    Unofficial App Warning: "OpenTubeX no és una aplicació oficial de YouTube. En iniciar la sessió, el que facis aquí queda vinculat al teu compte de Google, i Google pot restringir o bloquejar els comptes que fan servir aplicacions no oficials. Fins ara no es coneix cap cas d'un compte bloquejat només per fer servir una aplicació de YouTube de tercers. Si perdre aquest compte et suposaria un problema greu, planteja't iniciar la sessió amb un compte a part."
     Sign In Explanation: "OpenTubeX inicia la sessió com una aplicació de televisor: l'aproves al lloc web de Google i OpenTubeX no veu mai la teva contrasenya. La sessió es queda en aquest dispositiu i no se sincronitza ni s'inclou a les còpies de seguretat."
     Sign In: "Inicia la sessió"
     Sign In Anyway: "Inicia la sessió igualment"
@@ -733,7 +733,9 @@ Settings:
       Close to Tray: "Tanca a la safata"
       Minimize to Tray: "Minimitza a la safata"
     Tray required for background refresh: "La icona de la safata és necessària mentre l’actualització de subscripcions en segon pla està activada."
-    Show Video Menu Button: Mostra el botó del menú del vídeo
+    Show Video Menu Button: "Mostra els botons de menú als vídeos i les llistes de reproducció"
+    Show Queue Menu Buttons: "Mostra els botons de menú a la cua"
+    Show Watch Playlist Menu Buttons: "Mostra els botons de menú al tauler de la llista de reproducció"
     Swipe to refresh: Llisca per actualitzar
     Blur Thumbnails: Difumina les miniatures
     Navigation:
@@ -1186,6 +1188,7 @@ Settings:
     Default Media Format:
       Default Media Format: 'Format multimèdia predeterminat'
     Pause on Stream Recovery: "Posa en pausa en recuperar el flux"
+    Pause When Muted: "Posa en pausa en silenciar"
     Buffering:
       Buffering: Memòria intermèdia
       Description: Trieu quant de vídeo carrega el reproductor per avançat i quant en manté carregat.
@@ -1502,6 +1505,7 @@ Settings:
       System: Sistema (PATH o camí personalitzat)
       Managed: Gestionat per l'OpenTubeX
     Detected Version Template: 'Versió de yt-dlp detectada: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} està obsolet. Actualitzeu-lo a la {minimum} o posterior; si no, és possible que els vídeos de YouTube no es reprodueixin.'
     Managed Not Downloaded: Encara no s'ha baixat yt-dlp. Feu clic al botó de sota per baixar-lo.
     System yt-dlp Missing Warning: No s'ha trobat yt-dlp al sistema. Instal·leu-lo, definiu un camí personalitzat a sota o canvieu l'origen a "Gestionat per l'OpenTubeX".
     Download yt-dlp: Baixa yt-dlp
@@ -1849,6 +1853,7 @@ Settings:
       Paid Promotion Badge: Insígnia de promoció de pagament
       A-B Repeat: Repetició A-B
       Full Screen Video Title: Títol del vídeo a finestra completa i pantalla completa
+    Show Watch Dates: Mostra les dates de visualització
   Data Settings:
     Backup separate profile data: "Aquesta còpia de seguretat també conté les dades de {count} perfil separat, que es restaura en aquest perfil. | Aquesta còpia de seguretat també conté les dades de {count} de perfils separats, que es restauren en aquests perfils. | Aquesta còpia de seguretat també conté les dades de {count} perfils separats, que es restauren en aquests perfils."
     Subscription cache file: "Aquest fitxer només desa a la memòria cau els vídeos de les teves subscripcions, no els canals. Tria profiles.db o una exportació de subscripcions."
@@ -1933,6 +1938,7 @@ Settings:
     Individual data: "Dades individuals"
     Import: "Importa"
     Export: "Exporta"
+    Import backup formats: "Formats admesos: OpenTubeX (.zip), còpia de seguretat de NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'S''ha tancat la sessió de la sincronització perquè aquestes dades de l''aplicació s''han restaurat d''una còpia de seguretat o d''un altre dispositiu. Torna a iniciar la sessió per sincronitzar aquest dispositiu.'
     Revoke Session Tabs Warning: "També se suprimiran els conjunts de pestanyes sincronitzats d’aquest dispositiu."
@@ -2223,6 +2229,7 @@ Settings:
     Revoke Failed: S'ha tancat la sessió de Twitch, però Twitch no ha confirmat que l'inici de sessió hagi acabat. Pots desconnectar-lo a «Connexions», a la configuració de Twitch.
     Signed out by Twitch: Twitch ha tancat la sessió. Torna a iniciar la sessió a la Configuració per continuar utilitzant el teu compte.
     Sync Follows: Sincronitza els canals seguits amb Twitch
+    Earn Channel Points: "Guanya punts del canal i ratxes de visualització"
     Synced: S'ha sincronitzat amb Twitch
     Sync Failed: "No s'ha pogut sincronitzar amb Twitch: {error}"
 Tutorial:
@@ -2391,6 +2398,8 @@ Channel:
   Show refresh errors: "Mostra els errors d'actualització"
   Track removed videos: Segueix els vídeos retirats
 Video:
+  RegionRestricted: 'Aquest vídeo no està disponible al vostre país.'
+  RegionRestrictedAvailableIn: 'Aquest vídeo no està disponible al vostre país. Només està disponible a: {countries}.'
   Live videos cannot be marked as watched: 'Les emissions en directe i els vídeos programats no es poden marcar com a vistos fins que acabin'
   Play in Background: "Reprodueix en segon pla"
   Info panel source: 'Font: {source}'
@@ -2849,6 +2858,7 @@ Video:
   Save Thumbnail: Desa la miniatura
   IP block account hint: OpenTubeX també pot reproduir aquests vídeos amb el vostre compte de YouTube. Inicieu la sessió a Configuració > Comptes i sincronització.
   Retry With YouTube Account: Torna-ho a provar amb el compte de YouTube
+  Watched On: Vist el {date}
 Playlist:
   Playlist Already Preloaded: "Tots els vídeos de la llista ja estan precarregats"
   Playlist Preload Progress: "S'estan precarregant vídeos: {completed} de {requested}"
@@ -2897,7 +2907,6 @@ Change Format:
     Legacy: Un sol fitxer amb vídeo i àudio combinats, limitat a resolucions més baixes
     Audio: Només àudio, útil per estalviar amplada de banda o escoltar en segon pla
   yt-dlp Fallback Template: 'yt-dlp no ha pogut proporcionar els fluxos; s''utilitza el motor integrat: {error}'
-  yt-dlp Default Clients Fallback: Els clients preferits de yt-dlp no han pogut proporcionar fluxos reproduïbles; es proven els clients predeterminats de yt-dlp
   Built-in Fallback Template: 'El motor integrat no ha pogut reproduir el flux; es prova yt-dlp: {error}'
 Share:
   Shared YouTube Link: "Enllaç de YouTube compartit"
@@ -3188,6 +3197,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Només rebobina quan el vídeo ha estat en pausa almenys aquest temps. Posa-ho a 0 per rebobinar després de cada pausa."
     Normalize Loudness: 'Abaixa el volum dels vídeos que sonen més fort que la majoria perquè el volum no faci salts entre vídeos. Els vídeos fluixos mantenen el seu volum. Només funciona amb els vídeos carregats amb l''API local.'
     Pause on Stream Recovery: "Quan el flux de vídeo falla i el reproductor el torna a carregar o canvia a un altre format o motor, la reproducció es posa en pausa i l'error es manté a la part superior del reproductor fins que el descartis. Si està desactivat, la reproducció continua i l'error apareix breument com a notificació."
+    Pause When Muted: "Posa en pausa el vídeo quan el silencieu o abaixeu el volum a 0, i el reprèn quan torneu a apujar el volum. A Android i iOS, també s'aplica al volum multimèdia del dispositiu."
     Continue Playback When Screen Is Locked: 'Manté l’àudio reproduint-se en segon pla i proporciona controls multimèdia d’Android. Desactiveu-ho per posar en pausa quan l’aplicació deixi de ser visible.'
     Switch to Audio in Background: 'Reprodueix formats d’àudio mentre l’aplicació és en segon pla o la pantalla està apagada, cosa que estalvia dades i bateria. La imatge en imatge conserva el vídeo. El vídeo torna quan tornes a obrir l’aplicació. Cal continuar la reproducció amb la pantalla bloquejada.'
     Ignore Headphone Controls: 'Ignora les ordres de reproducció, pausa i salt dels dispositius Bluetooth, els auriculars amb cable i les tecles multimèdia dels teclats, perquè els tocs accidentals als auriculars no interrompin la reproducció. Els controls de l''aplicació i de la notificació multimèdia continuen funcionant.'
@@ -3263,6 +3273,7 @@ Tooltips:
     Hide Subscriptions Live: L'opció general "{appWideSetting}", de la secció "{subsection}" de "{settingsSection}", substitueix aquesta opció
     Hide Videos, Playlists and Channels Containing Text: Introduïu una paraula, un fragment de paraula o una frase, sense distinció entre majúscules i minúscules, per ocultar a tot l'OpenTubeX els vídeos, les llistes de reproducció i els canals que la continguin al títol original. Només s'exclouen Historial, Les vostres llistes de reproducció i els vídeos dins de llistes.
     Hide Videos on Watch: Oculta els vídeos vistos de les pestanyes Vídeos, Vídeos curts i En directe de les pàgines de subscripcions i canals. No afecta la pestanya Inici de les pàgines dels canals
+    Show Watch Dates: Mostra sota els vídeos visualitzats de les llistes de vídeos quan els vau veure per última vegada.
   Subscription Settings:
     Refresh These Feeds Together: "Quan actualitzes un dels canals marcats, els altres canals marcats s'actualitzen just després. Les actualitzacions automàtiques continuen seguint l'interval de cada canal."
     Fetch Feeds from RSS: Si s'activa, l'OpenTubeX utilitza RSS en lloc del mètode predeterminat per obtenir el canal de subscripcions. RSS és més ràpid i evita els bloqueigs d'IP, però no proporciona algunes dades, com ara la durada dels vídeos, l'estat en directe o les publicacions
@@ -3307,6 +3318,7 @@ Tooltips:
     Always Show DeArrow Badge: Mantén visible el botó de DeArrow als vídeos el títol o la miniatura dels quals DeArrow ha substituït, en lloc de només en passar-hi el cursor per sobre.
   Twitch Account Settings:
     Sync Follows: Els canals que segueixes a Twitch també se segueixen aquí, i els canals que deixes de seguir allà es deixen de seguir aquí. Seguir o deixar de seguir un canal de Twitch aquí fa el mateix a Twitch. La primera sincronització només afegeix canals.
+    Earn Channel Points: "Mentre mires una emissió en directe, l’OpenTubeX indica a Twitch cada minut que l’estàs mirant, com fa el lloc web de Twitch, perquè guanyis punts del canal i mantinguis les ratxes de visualització. Els punts de bonificació es reclamen per tu. Les pestanyes d’incògnit no informen del que mires."
 Local API Error (Click to copy): Error de l'API local (feu clic per copiar-lo)
 Falling back to Local API: S'està utilitzant l'API local com a alternativa
 This video is unavailable because of missing formats. This can happen due to country unavailability.: Aquest vídeo no està disponible perquè falten formats. Pot ser que no estigui disponible al país.
@@ -3786,6 +3798,7 @@ Yattee Server:
     HTTPS required: Android només pot reproduir vídeos de servidors Yattee que utilitzin HTTPS.
     Streams unavailable: No s'han pogut carregar els fluxos d'aquest vídeo des del servidor Yattee. Feu servir «Prova la connexió» a Configuració → Avançat per comprovar el servidor.
     Unreachable: No s’ha pogut accedir al servidor Yattee ({instance}). Comproveu l’URL i si el servidor s’està executant a Configuració → Avançat.
+    Invalid response: El servidor Yattee ({instance}) ha enviat una pàgina web o una altra resposta il·legible en lloc de les dades sol·licitades. Comproveu l’URL a Configuració → Avançat i si un servidor intermediari davant del servidor bloqueja la sol·licitud.
 Yattee Fallback Warning: Aquesta sol·licitud omet el servidor Yattee que heu configurat i es connecta directament a YouTube, exposant la vostra adreça IP.
 Update With Package Manager: 'Actualitza amb {packageManager}:'
 Update Command Copied: 'S''ha copiat l''ordre d''actualització'
@@ -3903,6 +3916,7 @@ Invidious:
     Unreachable: No s’ha pogut accedir a la instància d’Invidious ({instance}). Pot estar fora de servei o bloquejar la vostra connexió. Proveu una altra instància a Configuració → Avançat.
     Unreachable Web: No s’ha pogut accedir a la instància d’Invidious ({instance}). Pot estar fora de servei, bloquejar la vostra connexió (com ara una VPN) o no tenir capçaleres CORS. Proveu una altra instància a Configuració → Avançat.
     Server error: La instància d’Invidious ({instance}) ha retornat un error (HTTP {status}).
+    Invalid response: La instància d’Invidious ({instance}) ha enviat una pàgina web o una altra resposta il·legible en lloc de les dades sol·licitades. Pot ser que estigui limitant les sol·licituds o comprovant si hi ha bots. Torneu-ho a provar més tard o seleccioneu una altra instància a Configuració → Avançat.
 Removed Videos:
   Removed Videos: Vídeos retirats
   Description: Vídeos que han desaparegut de les darreres pujades de les teves subscripcions, amb el que l'OpenTubeX ha trobat en comprovar-los. Els vídeos que conservis es mantenen després del període de conservació.
@@ -3934,6 +3948,35 @@ Twitch Account:
   Follow Failed: "No s'ha pogut seguir {name} a Twitch: {error}"
   Unfollow Failed: "No s'ha pogut deixar de seguir {name} a Twitch: {error}"
   Follows Synced: "Canals seguits sincronitzats des de Twitch: {added} afegits, {removed} suprimits"
+  Channel Points: "Punts del canal"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Destaca el meu missatge"
+  Send a Message in Sub-Only Mode: "Envia un missatge en mode només per a subscriptors"
+  Unlock a Random Sub Emote: "Desbloqueja una emoticona de subscriptor a l’atzar"
+  Choose an Emote to Unlock: "Tria una emoticona per desbloquejar"
+  Modify a Single Emote: "Modifica una sola emoticona"
+  Emote Modifiers:
+    Black and White: "Blanc i negre"
+    Horizontal Flip: "Girada horitzontalment"
+    Sunglasses: "Ulleres de sol"
+    Squished: "Aixafada"
+    Thinking: "Pensativa"
+  Reward Paused: "En pausa"
+  Reward Sold Out: "Esgotada per a aquesta emissió"
+  Reward Cooldown: "En temps de recàrrega"
+  Reward Subscribers Only: "Només per a subscriptors"
+  Reward No Emotes: "Ja tens totes les emoticones"
+  Reward Loading: "S'està carregant…"
+  Reward Emotes Failed: "No s’han pogut carregar les teves emoticones"
+  Reward Message: "El teu missatge"
+  Redeem for: "Bescanvia per {points}"
+  No Rewards: "Ara mateix aquest canal no ofereix recompenses per punts del canal."
+  Rewards Failed: "No s’han pogut carregar les recompenses: {error}"
+  Not Enough Points: "No tens prou punts per a aquesta recompensa."
+  Reward Changed: "El canal ha canviat aquesta recompensa. Revisa-la i torna-ho a provar."
+  Redeem Failed: "No s’ha pogut bescanviar la recompensa: {error}"
+  Reward Redeemed: "Has bescanviat {reward}"
+  Emote Unlocked: "S’ha desbloquejat l’emoticona {emote}"
 Emote Picker:
   Emotes: Emotes
   Search Emotes: Cerca emotes

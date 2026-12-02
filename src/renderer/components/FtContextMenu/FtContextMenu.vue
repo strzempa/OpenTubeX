@@ -17,6 +17,7 @@
         :aria-label="t('Context Menu.Context Menu')"
         @contextmenu.prevent
         @pointerdown.stop
+        @pointerover="rememberPointerType"
       >
         <div
           v-if="tabColorMenu || videoQuickActions.length"
@@ -217,6 +218,7 @@ import { getFullscreenLayer, onFullscreenLayerChange } from '../../helpers/fulls
 import { getWebContextMenuItems } from '../../helpers/webContextMenu'
 import { getAppLinkUrl, getVideoLinkDetails, getVideoLinkMenuItems } from '../../helpers/youtube-link-context-menu'
 import { resolveSearchEngineFavicon } from '../../helpers/searchEngineFavicon'
+import { morphIntoNewTab } from '../../helpers/viewTransitions'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -226,6 +228,9 @@ let removeFullscreenListener = null
 const isOpen = ref(false)
 const items = ref([])
 const localItems = shallowRef(null)
+/** The link of the open native menu, which morphs into the tabs it opens. */
+let contextLink = null
+const NEW_TAB_LABEL_KEYS = new Set(['Context Menu.Open in a New Tab', 'Context Menu.Open in an Incognito Tab'])
 const touchFriendly = ref(false)
 const sessionId = ref(null)
 const position = ref({ x: 0, y: 0 })
@@ -236,13 +241,17 @@ const submenuAnchorBottom = ref(new Set())
 const submenusOpenStart = ref(false)
 const verticalTabLayout = ref(false)
 let openRequest = 0
+// Caps the menu's height while a hovered fly-out is expanded inline, see the resize observer
+const hoverMaxHeight = ref(null)
+let hoverPointerType = null
 let scrollResizeObserver = null
 let previousFocus = null
 
 const menuStyle = computed(() => ({
   left: `${position.value.x}px`,
   top: `${position.value.y}px`,
-  '--menu-origin': `${anchor.value.x - position.value.x}px ${anchor.value.y - position.value.y}px`
+  '--menu-origin': `${anchor.value.x - position.value.x}px ${anchor.value.y - position.value.y}px`,
+  ...(hoverMaxHeight.value === null ? {} : { maxBlockSize: `${hoverMaxHeight.value}px` })
 }))
 
 /**
@@ -478,6 +487,7 @@ async function open(event) {
   }
 
   const request = ++openRequest
+  contextLink = link
   const channel = link ? getChannelLinkDetails(link, getAppLinkUrl(link.href)) : null
   const tabId = event.target instanceof Element ? event.target.closest('.tab[data-tab-id]')?.dataset.tabId : null
   const selectedIds = store.getters.getSelectedTabIds
@@ -537,7 +547,9 @@ function openWebMenu(event) {
 function openVideoLinkMenu(event, video) {
   openLocalMenu({
     detail: {
-      items: ref(getVideoLinkMenuItems(video, { t, locale })),
+      items: ref(getVideoLinkMenuItems(video, { t, locale }, {
+        morphFrom: event.target instanceof Element ? event.target.closest('a[href]') : null
+      })),
       x: event.clientX,
       y: event.clientY,
       contextEvent: event
@@ -567,6 +579,7 @@ watch(() => route.fullPath, () => close())
 async function openLocalMenu(event) {
   const { items, x, y, anchorTop, contextEvent } = event.detail
   const request = ++openRequest
+  contextLink = null
   touchFriendly.value = event.detail.touchFriendly === true
   localItems.value = items
   let contextualMenu = { items: [], sessionId: null }
@@ -593,6 +606,8 @@ async function showMenu(menuItems, menuSessionId, clientX, clientY, request, foc
   sessionId.value = menuSessionId
   anchorBottom.value = false
   submenuAnchorBottom.value = new Set()
+  hoverMaxHeight.value = null
+  hoverPointerType = null
   position.value = { x: clientX, y: clientY }
   anchor.value = { x: clientX, y: clientY }
   submenusOpenStart.value = clientX > window.innerWidth / 2
@@ -609,9 +624,18 @@ async function showMenu(menuItems, menuSessionId, clientX, clientY, request, foc
       clampOverlayScrollTop(scroller, scroller.querySelector(':scope > .menuContent'))
     }
     if (localItems.value && menuRef.value) {
-      position.value = {
-        ...position.value,
-        y: Math.max(8, Math.min(position.value.y, window.innerHeight - menuRef.value.offsetHeight - 8))
+      // In narrow windows, video menus expand fly-outs inline. Moving the menu up
+      // to fit one that a mouse or pen hovers would move its entry out from under
+      // the pointer, so the next click would land on the fly-out's items instead.
+      // Such a menu keeps its place and scrolls; touch and keyboard still move it.
+      const hoverExpanded = hoverPointerType !== 'touch' &&
+        menuRef.value.querySelector('.submenuContainer:hover') !== null
+      hoverMaxHeight.value = hoverExpanded ? window.innerHeight - position.value.y - 8 : null
+      if (!hoverExpanded) {
+        position.value = {
+          ...position.value,
+          y: Math.max(8, Math.min(position.value.y, window.innerHeight - menuRef.value.offsetHeight - 8))
+        }
       }
     }
     positionOpenSubmenu()
@@ -724,6 +748,13 @@ function positionSubmenu(eventOrContainer) {
   }
 }
 
+/**
+ * @param {PointerEvent} event
+ */
+function rememberPointerType(event) {
+  hoverPointerType = event.pointerType
+}
+
 function positionOpenSubmenu() {
   const container = menuRef.value?.querySelector(
     '.submenuContainer:hover, .submenuContainer:focus-within'
@@ -756,8 +787,11 @@ async function execute(item) {
   if (!item.actionId || sessionId.value == null) return
 
   const currentSessionId = sessionId.value
+  const link = contextLink
   close()
-  await window.ftElectron.contextMenu.execute(currentSessionId, item.actionId)
+  const run = () => window.ftElectron.contextMenu.execute(currentSessionId, item.actionId)
+    .then(result => result && { id: result.tabId })
+  await (link && NEW_TAB_LABEL_KEYS.has(item.labelKey) ? morphIntoNewTab(link, run) : run())
 }
 
 function localizedLabel(item) {

@@ -202,6 +202,16 @@ test('playlist row menu adds, moves and removes videos while thumbnail shortcuts
   await expect(page.getByRole('menuitem', { name: /^Remove from playlist$/i })).toBeVisible()
   await expect(page.locator('.contextMenu')).toHaveCSS('opacity', '1')
   await attachScreenshot('playlist row actions menu')
+  await page.keyboard.press('Escape')
+
+  // Without the optional menu buttons, the right-click menu offers the row actions.
+  await page.evaluate(() => window.$store.dispatch('updateShowWatchPlaylistMenuButtons', false))
+  await expect(page.locator('.watchVideoPlaylist .playlistItemMenu')).toHaveCount(0)
+  await item.locator('.h3Title').click({ button: 'right' })
+  await expect(page.getByRole('menuitem', { name: /^Add to playlist$/i })).toBeVisible()
+  await expect(page.getByRole('menuitem', { name: /^Move video up$/i })).toBeEnabled()
+  await page.getByRole('menuitem', { name: /^Remove from playlist$/i }).click()
+  await expect(titles).toHaveCount(videos.length - 2)
 })
 
 test('playlist thumbnails remove videos with one click or tap, and phones from the long-press menu', { tag: '@scale' }, async ({ app, page, attachScreenshot, uiScale }) => {
@@ -253,10 +263,18 @@ test('playlist thumbnails remove videos with one click or tap, and phones from t
   await page.setViewportSize({ width: Math.round(480 * uiScale / 100), height: Math.round(800 * uiScale / 100) })
   await page.locator('.phonePlaylistButton').click()
   const sheet = page.locator('.dockedSheet[open]')
-  await sheet.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)))
+  await sheet.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished.catch(() => {}))))
   const phoneRow = rowOf(sheet, 'Playlist video 4')
   await expect(phoneRow.locator('.videoThumbnail')).toBeVisible()
   await expect(phoneRow.locator('.playlistIcons button').filter({ visible: true })).toHaveCount(0)
+  // Without the row menu buttons, a right click at phone width still offers
+  // the row actions, and the long-press sheet below does not repeat them.
+  await page.evaluate(() => window.$store.dispatch('updateShowWatchPlaylistMenuButtons', false))
+  await expect(sheet.locator('.playlistItemMenu')).toHaveCount(0)
+  await phoneRow.locator('.h3Title').click({ button: 'right' })
+  await expect(page.locator('.contextMenu').getByRole('menuitem', { name: /^Move video up$/i })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.contextMenu')).toHaveCount(0)
   const menu = page.locator('.mobileLinkActions')
   // The toasts of both removals stack at the bottom of the phone sheet, over
   // the row, until they time out.
@@ -269,7 +287,7 @@ test('playlist thumbnails remove videos with one click or tap, and phones from t
   await expect(menu.getByRole('menuitem', { name: 'Save, Add to playlist', exact: true })).toBeVisible()
   const menuRemove = menu.getByRole('menuitem', { name: 'Remove from playlist', exact: true })
   await expect(menuRemove).toBeVisible()
-  await menu.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished)))
+  await menu.evaluate(element => Promise.all(element.getAnimations().map(animation => animation.finished.catch(() => {}))))
   await page.screenshot({ path: test.info().outputPath('playlist-remove-phone-long-press.png') })
   await attachScreenshot('phone playlist long-press removal')
   await tap(menuRemove)
@@ -352,7 +370,7 @@ test('portrait playlist opens below the video and clamps after resize and remova
   await page.locator('.phonePlaylistButton').press('Enter')
   const sheet = page.locator('.dockedSheet[open]')
   await expect(sheet).toBeVisible()
-  await sheet.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)))
+  await sheet.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished.catch(() => {}))))
   await expect(sheet.locator('.mobileSheetHeader')).toContainText('Layout test playlist')
   await expect(sheet.locator('.playlistIndex')).toBeHidden()
   await expect(sheet.locator('.playlistProgressBarContainer')).toBeHidden()

@@ -101,6 +101,7 @@ import {
   generateAudioTrackField,
   getLocalShortLinkedVideo,
   getLocalVideoInfo,
+  getPlayabilitySubreason,
   mapLocalLegacyFormat,
   parseLocalSubscriberCount,
   parseLocalEndscreen,
@@ -519,7 +520,6 @@ export default defineComponent({
       // immediately and only the player waits behind a thumbnail placeholder.
       ytDlpStreamsPending: false,
       vrStreamsPending: false,
-      ytDlpDefaultClientsFallbackToastShown: false,
       legacyFormats: [],
       chromecastActive: false,
       dlnaCastActive: false,
@@ -713,6 +713,10 @@ export default defineComponent({
     }
   },
   computed: {
+    /** The video the user opened in a visible tab, or chose to play in the background */
+    presentedVideoId() {
+      return this.hasBeenPresented && this.videoId !== '' ? this.videoId : null
+    },
     castingActive() {
       return this.chromecastActive || this.dlnaCastActive
     },
@@ -1613,6 +1617,14 @@ export default defineComponent({
     }
   },
   watch: {
+    // Opening a video shows the news of its upload or reminder, even before it plays.
+    presentedVideoId: {
+      immediate: true,
+      handler(videoId) {
+        // Incognito tabs leave no trace.
+        if (videoId !== null && !this.isIncognitoTab) markVideoNotificationsRead(videoId)
+      }
+    },
     // The late /next response can replace the description chapters of the
     // /player response with a different list, even while the video is paused.
     videoChapters() {
@@ -2080,7 +2092,6 @@ export default defineComponent({
         loadSource: videoId => getYtDlpPlaybackSource(
           videoId,
           this.ytDlpPlaybackCacheKey,
-          undefined,
           this.alwaysUseYtDlpPlaybackCookies,
           false,
           true
@@ -2954,7 +2965,6 @@ export default defineComponent({
           this.nextVideoStreamsPreloaded = false
           this.playbackEngineFallbackAttemptedForCurrentVideo = false
           this.playbackEngineFallbackTarget = null
-          this.ytDlpDefaultClientsFallbackToastShown = false
           this.sabrErrorRecoveryAttempts = 0
           this.sabrErrorRecoveriesForCurrentVideo = 0
           this.sabrErrorRecoveryLastSeconds = null
@@ -3585,7 +3595,8 @@ export default defineComponent({
         doCreateNewWindow: event.shiftKey,
         doCreateNewTab: !event.shiftKey,
         makeActive: !isMiddleClick,
-        lazyLoad: isUnloadedBackgroundTabClick(event)
+        lazyLoad: isUnloadedBackgroundTabClick(event),
+        morphFrom: event.currentTarget
       })
     },
 
@@ -3666,6 +3677,21 @@ export default defineComponent({
       this.skipUnavailablePlaylistVideo = type === 'private'
     },
 
+    /**
+     * @param {string[]} availableCountries the country codes of the only countries that can play the video
+     */
+    getRegionRestrictedMessage: function (availableCountries) {
+      // Long lists, such as everywhere but a few countries, don't help
+      if (availableCountries.length === 0 || availableCountries.length > 5) {
+        return this.t('Video.RegionRestricted')
+      }
+
+      const countryNames = new Intl.DisplayNames([this.currentLocale, 'en'], { type: 'region' })
+      const countries = new Intl.ListFormat(this.currentLocale, { style: 'long', type: 'conjunction' })
+        .format(availableCountries.map(country => countryNames.of(country)))
+      return this.t('Video.RegionRestrictedAvailableIn', { countries })
+    },
+
     getRestrictedPlaybackErrorType: function (message) {
       if (typeof message !== 'string') {
         return null
@@ -3733,7 +3759,6 @@ export default defineComponent({
       this.customErrorIcon = null
       this.playbackEngineFallbackTarget = 'yt-dlp'
       this.ytDlpStreamsPending = true
-      this.ytDlpDefaultClientsFallbackToastShown = false
 
       try {
         const sourceApplied = await this.extractYtDlpPlaybackSource(
@@ -3931,6 +3956,8 @@ export default defineComponent({
           watchPageIpBlocked,
           triedYouTubeAccount,
           isAgeRestricted,
+          isRegionRestricted,
+          availableCountries,
           musicMediaType,
           contentDisclosures,
           infoPanels,
@@ -4337,10 +4364,12 @@ export default defineComponent({
             if (playabilityStatus.reason === BOT_MESSAGE || playabilityStatus.reason === 'Please sign in') {
               errorText = this.getIpBlockMessage()
               this.ipBlockDetectedInCurrentChain = true
+            } else if (isRegionRestricted) {
+              errorText = this.getRegionRestrictedMessage(availableCountries)
             } else {
               errorText = `[${playabilityStatus.status}] ${playabilityStatus.reason}`
 
-              const subreason = playabilityStatus.error_screen?.subreason?.text
+              const subreason = getPlayabilitySubreason(playabilityStatus)
               if (subreason) {
                 errorText += `: ${subreason}`
               }
@@ -4748,6 +4777,7 @@ export default defineComponent({
           if (this.finishDownloadedPlaybackWithoutMetadata()) return
 
           this.isLoading = false
+          this.updateTitle()
 
           if (!this.thumbnail) {
             this.thumbnail = this.getUnavailableVideoThumbnail()
@@ -5840,7 +5870,7 @@ export default defineComponent({
       const source = selectCastSource(this.legacyFormats, this.manifestSrc, this.manifestMimeType)
       if (!supportsYtDlp || this.manifestMimeType !== MANIFEST_TYPE_SABR) return source
       try {
-        const extracted = await getYtDlpPlaybackSource(this.videoId, this.ytDlpPlaybackCacheKey, undefined,
+        const extracted = await getYtDlpPlaybackSource(this.videoId, this.ytDlpPlaybackCacheKey,
           this.alwaysUseYtDlpPlaybackCookies, false, false)
         return (extracted && selectCastSource(extracted.legacyFormats, extracted.manifestSrc, extracted.manifestMimeType)) ?? source
       } catch (error) {
@@ -5878,10 +5908,10 @@ export default defineComponent({
       this.$store.commit('markWellbeingPlay', Date.now())
       this.dropQueuedCopyOfCurrentVideo()
       this.addToYouTubeWatchHistory()
-      // A background tab's brief autoplay attempt is not watching. Each play
-      // updates again, which catches news that arrived in between.
+      // A background tab's brief autoplay attempt is not watching. Opening the
+      // video already marked its news read; each play also catches news that
+      // arrived since, except in incognito tabs, which leave no trace.
       if (this.isPlaybackPresented()) {
-        // Its upload or reminder was seen, except in incognito tabs, which leave no trace.
         if (!this.isIncognitoTab) markVideoNotificationsRead(this.videoId)
         // The download was announced so it could be played.
         if (this.localFilePlayback) removeDownloadNotifications([this.localPlaybackDownloadId])
@@ -7588,19 +7618,7 @@ export default defineComponent({
         (source?.vrProjection === 'EQUIRECTANGULAR' && source.manifestMimeType === MANIFEST_TYPE_HLS))
       const vr180 = backendSources.some(source => source?.vrProjection === 'VR180')
       try {
-        source = await getYtDlpPlaybackSource(videoId, this.ytDlpPlaybackCacheKey, () => {
-          if (
-            this.isCurrentVideoLoad(loadGeneration, videoId) &&
-            playbackEngineSwitchGeneration === this.playbackEngineSwitchGeneration &&
-            !this.ytDlpDefaultClientsFallbackToastShown
-          ) {
-            this.ytDlpDefaultClientsFallbackToastShown = true
-            this.showTabToast({
-              message: this.t('Change Format.yt-dlp Default Clients Fallback'),
-              icon: ['fas', 'right-left'],
-            })
-          }
-        }, useAuthentication, cachedOnly, this.captions.length === 0, preferVrHls, vr180)
+        source = await getYtDlpPlaybackSource(videoId, this.ytDlpPlaybackCacheKey, useAuthentication, cachedOnly, this.captions.length === 0, preferVrHls, vr180)
       } catch (error) {
         if (
           !this.isCurrentVideoLoad(loadGeneration, videoId) ||

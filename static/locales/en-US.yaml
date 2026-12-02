@@ -750,7 +750,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Watch comments I post for replies"
     YouTube Account Settings: "YouTube Account"
-    Unofficial App Warning: "OpenTubeX is not an official YouTube app. Signing in links what you do here to your Google account, and Google can restrict or ban accounts that use unofficial apps. Only sign in with an account you can afford to lose."
+    Unofficial App Warning: "OpenTubeX is not an official YouTube app. Signing in links what you do here to your Google account, and Google can restrict or ban accounts that use unofficial apps. So far, there are no known cases of an account being banned just for using a third-party YouTube app. If losing this account would be a serious problem for you, consider signing in with a separate one."
     Sign In Explanation: "OpenTubeX signs in like a TV app: you approve it on Google's website, and OpenTubeX never sees your password. The sign-in stays on this device and is not synced or backed up."
     Sign In: "Sign in"
     Sign In Anyway: "Sign in anyway"
@@ -805,6 +805,7 @@ Settings:
     Revoke Failed: "Signed out of Twitch, but Twitch did not confirm that the sign-in ended. You can disconnect it under Connections in your Twitch settings."
     Signed out by Twitch: "Twitch ended the sign-in. Sign in again in Settings to keep using your account."
     Sync Follows: "Sync followed channels with Twitch"
+    Earn Channel Points: "Earn channel points and watch streaks"
     Synced: "Synced with Twitch"
     Sync Failed: "Could not sync with Twitch: {error}"
   Tab Unloading:
@@ -940,7 +941,9 @@ Settings:
       Close to Tray: Close to tray
       Minimize to Tray: Minimize to tray
     Tray required for background refresh: "The tray icon is required while background subscription refresh is enabled."
-    Show Video Menu Button: Show video menu button
+    Show Video Menu Button: Show menu buttons on videos and playlists
+    Show Queue Menu Buttons: Show menu buttons in the queue
+    Show Watch Playlist Menu Buttons: Show menu buttons in the playlist panel
     Swipe to refresh: Swipe to refresh
     Haptic Feedback: Haptic feedback
     Ignore System Haptics Setting: Ignore system haptics setting
@@ -1613,6 +1616,7 @@ Settings:
     Enable Video Zoom: Enable Video Zoom
     Enable Seek History: Enable Seek History
     Pause on Stream Recovery: Pause on Stream Recovery
+    Pause When Muted: Pause When Muted
     Rewind on Resume: Rewind on Resume
     Minimum Pause Before Rewinding: Minimum Pause Before Rewinding
     Continue Playback When Screen Is Locked: Continue playback when the screen is locked
@@ -1823,6 +1827,7 @@ Settings:
       System: System (PATH or custom path)
       Managed: Managed by OpenTubeX
     Detected Version Template: 'Detected yt-dlp version: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} is outdated. Update it to {minimum} or newer, or YouTube videos may not play.'
     Managed Not Downloaded: yt-dlp has not been downloaded yet. Click the button below to download it.
     System yt-dlp Missing Warning: yt-dlp was not found on your system. Install it, set a custom path below, or switch the source to "Managed by OpenTubeX".
     Download yt-dlp: Download yt-dlp
@@ -2139,6 +2144,7 @@ Settings:
     Hide Video Views: Hide Video Views
     Hide Channel Avatars: Hide Channel Avatars
     Shorten View Counts: Shorten View, Comment and Comment Like Counts
+    Show Watch Dates: Show Watch Dates
     Hide Video Likes And Dislikes: Hide Video Likes And Dislikes
     Hide Channel Subscribers: Hide Channel Subscribers
     Hide Comment Likes: Hide Comment Likes
@@ -2227,6 +2233,7 @@ Settings:
     Import backup: Import backup
     Export backup: Export backup
     Backup description: Save profiles, playlists, history, statistics, and transferable settings in one ZIP file. Importing merges them with data already on this device.
+    Import backup formats: 'Supported formats: OpenTubeX (.zip), NewPipe backup (.zip)'
     Backup separate profile data: This backup also contains the data of {count} separate profile, which is restored into that profile. | This backup also contains the data of {count} separate profiles, which is restored into those profiles.
     Select backup data: Select the data to import
     Profiles and subscriptions: Profiles and subscriptions
@@ -2923,6 +2930,8 @@ Video:
   Reloading video after streaming URL error: Reloading video after streaming URL error
   MembersOnly: This members-only video requires a Google account with an active membership to this channel.
   AgeRestricted: This age-restricted video requires an age-verified Google account.
+  RegionRestricted: This video is not available in your country.
+  RegionRestrictedAvailableIn: 'This video is not available in your country. It is only available in {countries}.'
   Configure Restricted Playback Cookies Hint: "Configure cookies in Settings → Advanced → External Software → yt-dlp Cookies."
   Try With Configured Cookies: Try with configured cookies
   Restricted Playback Authentication Failed Template: 'yt-dlp could not access this video with the configured cookies: {error}'
@@ -3006,6 +3015,7 @@ Video:
   Previous: Previous
   Next: Next
   Watched: Watched
+  Watched On: Watched on {date}
   Autoplay: Autoplay
   Starting soon, please refresh the page to check again: Starting soon, please refresh
     the page to check again
@@ -3443,8 +3453,6 @@ Change Format:
     Audio: Audio only, useful for saving bandwidth or listening in the background
   yt-dlp Fallback Template: 'yt-dlp could not provide the streams, using the built-in
     engine instead: {error}'
-  yt-dlp Default Clients Fallback: The preferred yt-dlp clients could not provide playable
-    streams, trying yt-dlp's default clients instead
   Built-in Fallback Template: 'The built-in engine could not play the stream, trying
     yt-dlp instead: {error}'
 Share:
@@ -3702,6 +3710,7 @@ Tooltips:
     Rate Videos: "Shows like and dislike buttons on videos and posts. To show your rating, each video you open is looked up on YouTube with your account, so YouTube learns which videos you open, even when they are not added to your watch history. Ratings of posts are not looked up, so only the ones you make here show."
   Twitch Account Settings:
     Sync Follows: "Channels you follow on Twitch are followed here too, and channels you unfollow there are unfollowed here. Following or unfollowing a Twitch channel here does the same on Twitch. The first sync only adds channels."
+    Earn Channel Points: "While you watch a livestream, OpenTubeX tells Twitch every minute that you are watching, as Twitch's website does, so you earn channel points and keep your watch streaks. Bonus points are claimed for you. Incognito tabs don't report what you watch."
   General Settings:
     Reply Notifications: "OpenTubeX checks the comments you watch for new replies, and tells you when a creator hearts one of yours. A comment stays watched until 30 days pass without new replies, hearts, or you opening it. Up to 50 comments stay watched, so watching more stops watching the ones inactive the longest. Watch any comment with the bell button next to it."
     Preferred Video Codec: |
@@ -3792,6 +3801,7 @@ Tooltips:
     Double-Tap With Two Fingers to Skip Chapters: Double-tap the right side of the video with two fingers to skip to the next chapter, or the left side to return to the start of the current chapter. In the first 3 seconds of a chapter, the left side goes to the previous chapter instead, so repeating it steps back through the chapters.
     Enable Seek History: Remembers where you jumped from in each video until the app closes. Shows the Seek history list in the player's settings menu and enables its keyboard shortcuts.
     Pause on Stream Recovery: "When the video stream fails and the player reloads it or switches to another format or engine, pause playback and keep the error at the top of the player until you dismiss it. When disabled, playback continues and the error appears briefly as a notification."
+    Pause When Muted: Pauses the video when you mute it or turn its volume down to 0, and resumes it when you turn the volume back up. On Android and iOS, this also applies to the device's media volume.
     Rewind on Resume: Jumps back this many seconds when you resume a paused video, so you can catch the last moments again. Set to 0 to turn it off.
     Minimum Pause Before Rewinding: Only rewinds when the video was paused for at least this long. Set to 0 to rewind after every pause.
     Continue Playback When Screen Is Locked: Keeps audio playing in the background and provides Android media controls. Turn this off to pause when the app is no longer visible.
@@ -3859,6 +3869,7 @@ Tooltips:
     Take a Break Reminder: "Pauses the video after this much watching. A pause of 10 minutes or more starts the count again."
     Bedtime Reminder: "Pauses the video and reminds you to stop watching between the start and end time."
     Shorten View Counts: Shows view, comment and comment like counts that YouTube has already rounded in a shortened form, e.g. 14K instead of 14,000. Exact counts are always shown in full.
+    Show Watch Dates: Shows below watched videos in video lists when you last watched them.
     Blocked Items: "Hide removes videos, playlists and channels that match the lists below. Blur shows them blurred until you reveal them. Show ignores the lists."
     Hide Channels: Enter a channel ID to hide all videos, playlists and the channel itself from appearing in search, trending, most popular and recommended.
        The channel ID entered must be a complete match and is case sensitive.
@@ -3922,6 +3933,7 @@ Invidious:
     Unreachable: "Could not reach the Invidious instance ({instance}). It may be down or blocking your connection. Try another instance in Settings → Advanced."
     Unreachable Web: "Could not reach the Invidious instance ({instance}). It may be down, blocking your connection (such as a VPN), or missing CORS headers. Try another instance in Settings → Advanced."
     Server error: "The Invidious instance ({instance}) returned an error (HTTP {status})."
+    Invalid response: "The Invidious instance ({instance}) sent a web page or another unreadable response instead of the requested data. It may be limiting requests or checking for bots. Try again later or select another instance in Settings → Advanced."
 Yattee Server:
   API Error (Click to copy): "Yattee Server Error (Click to copy)"
   Errors:
@@ -3932,6 +3944,7 @@ Yattee Server:
     Not configured: "Enter the URL of your Yattee server in Settings → Advanced."
     HTTPS required: "Android can only play videos from Yattee servers that use HTTPS."
     Streams unavailable: "Could not load the streams of this video from the Yattee server. Use Test Connection in Settings → Advanced to check the server."
+    Invalid response: "The Yattee server ({instance}) sent a web page or another unreadable response instead of the requested data. Check the URL in Settings → Advanced and whether a proxy in front of the server blocks the request."
   Unsupported page: "This page is not available with the Yattee server. Turn on “{fallbackSetting}” to load it with the local API."
   Posts unavailable: "Yattee servers do not provide posts. Turn on “{fallbackSetting}” to load them with the local API."
 Falling back to Invidious API: Falling back to Invidious API
@@ -4501,6 +4514,35 @@ Twitch Account:
   Follow Failed: "Could not follow {name} on Twitch: {error}"
   Unfollow Failed: "Could not unfollow {name} on Twitch: {error}"
   Follows Synced: "Followed channels synced from Twitch: {added} added, {removed} removed"
+  Channel Points: "Channel points"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Highlight my message"
+  Send a Message in Sub-Only Mode: "Send a message in sub-only mode"
+  Unlock a Random Sub Emote: "Unlock a random sub emote"
+  Choose an Emote to Unlock: "Choose an emote to unlock"
+  Modify a Single Emote: "Modify a single emote"
+  Emote Modifiers:
+    Black and White: "Black and white"
+    Horizontal Flip: "Horizontal flip"
+    Sunglasses: "Sunglasses"
+    Squished: "Squished"
+    Thinking: "Thinking"
+  Reward Paused: "Paused"
+  Reward Sold Out: "Sold out for this stream"
+  Reward Cooldown: "On cooldown"
+  Reward Subscribers Only: "Subscribers only"
+  Reward No Emotes: "You have every emote"
+  Reward Loading: "Loading…"
+  Reward Emotes Failed: "Couldn't load your emotes"
+  Reward Message: "Your message"
+  Redeem for: "Redeem for {points}"
+  No Rewards: "This channel offers no rewards for channel points right now."
+  Rewards Failed: "Could not load the rewards: {error}"
+  Not Enough Points: "You don't have enough points for this reward."
+  Reward Changed: "The channel changed this reward. Check it and try again."
+  Redeem Failed: "Could not redeem the reward: {error}"
+  Reward Redeemed: "Redeemed {reward}"
+  Emote Unlocked: "Unlocked the emote {emote}"
 Twitch Page:
   Twitch: "Twitch"
   Search: "Search Twitch"

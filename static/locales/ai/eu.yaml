@@ -427,7 +427,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Jarraitu argitaratzen ditudan iruzkinen erantzunak"
     YouTube Account Settings: "YouTube kontua"
-    Unofficial App Warning: "OpenTubeX ez da YouTube-ren aplikazio ofiziala. Saioa hastean, hemen egiten duzuna zure Google kontuarekin lotzen da, eta Google-k aplikazio ez-ofizialak erabiltzen dituzten kontuak mugatu edo blokeatu ditzake. Hasi saioa galtzea axola ez zaizun kontu batekin soilik."
+    Unofficial App Warning: "OpenTubeX ez da YouTube-ren aplikazio ofiziala. Saioa hastean, hemen egiten duzuna zure Google kontuarekin lotzen da, eta Google-k aplikazio ez-ofizialak erabiltzen dituzten kontuak mugatu edo blokeatu ditzake. Orain arte ez da ezagutzen hirugarrenen YouTube aplikazio bat erabiltzeagatik soilik blokeatutako konturik. Kontu hau galtzea arazo larria izango balitz zuretzat, pentsatu beste kontu batekin saioa hastea."
     Sign In Explanation: "OpenTubeX-ek telebista-aplikazio batek bezala hasten du saioa: Google-ren webgunean onartzen duzu, eta OpenTubeX-ek ez du inoiz zure pasahitza ikusten. Saioa gailu honetan geratzen da, eta ez da sinkronizatzen ez babeskopietan gordetzen."
     Sign In: "Hasi saioa"
     Sign In Anyway: "Hasi saioa hala ere"
@@ -598,7 +598,9 @@ Settings:
       Close to Tray: "Itxi erretilura"
       Minimize to Tray: "Minimizatu erretilura"
     Tray required for background refresh: "Sistemaren erretiluko ikonoa beharrezkoa da harpidetzak atzeko planoan eguneratzea gaituta dagoen bitartean."
-    Show Video Menu Button: Erakutsi bideo-menuaren botoia
+    Show Video Menu Button: "Erakutsi menu-botoiak bideoetan eta erreprodukzio-zerrendetan"
+    Show Queue Menu Buttons: "Erakutsi menu-botoiak ilaran"
+    Show Watch Playlist Menu Buttons: "Erakutsi menu-botoiak erreprodukzio-zerrendaren panelean"
     Swipe to refresh: Irristatu freskatzeko
     Blur Thumbnails: Lausotu koadro txikiak
     Navigation:
@@ -965,6 +967,7 @@ Settings:
     Mono Audio: 'Audio monoa'
     Normalize Loudness: 'Normalizatu bolumena'
     Pause on Stream Recovery: "Pausatu jarioa berreskuratzean"
+    Pause When Muted: "Pausatu isilarazten denean"
     Buffering:
       Buffering: Bufferra
       Description: Aukeratu erreproduzigailuak bideoaren zenbat kargatzen duen aldez aurretik eta zenbat mantentzen duen kargatuta.
@@ -1249,6 +1252,7 @@ Settings:
       System: Sistema (PATH edo bide-izen pertsonalizatua)
       Managed: OpenTubeX aplikazioak kudeatua
     Detected Version Template: 'Hautemandako yt-dlp bertsioa: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} zaharkituta dago. Eguneratu {minimum} bertsiora edo berriagora; bestela, baliteke YouTubeko bideoak ez erreproduzitzea.'
     Managed Not Downloaded: yt-dlp ez da deskargatu oraindik. Egin klik beheko botoian deskargatzeko.
     System yt-dlp Missing Warning: Ez da yt-dlp aurkitu sisteman. Instalatu, ezarri bide-izen pertsonalizatu bat behean edo aldatu jatorria "OpenTubeX aplikazioak kudeatua" aukerara.
     Download yt-dlp: Deskargatu yt-dlp
@@ -1543,6 +1547,7 @@ Settings:
       Paid Promotion Badge: Ordainpeko sustapenaren bereizgarria
       A-B Repeat: A-B errepikapena
       Full Screen Video Title: Bideoaren izenburua leiho osoan eta pantaila osoan
+    Show Watch Dates: Erakutsi ikusteko datak
   Data Settings:
     Backup separate profile data: "Babeskopia honek {count} profil bereizien datuak ere badauzka, eta profil horretan leheneratzen dira. | Babeskopia honek {count} profil bereizien datuak ere badauzka, eta profil horietan leheneratzen dira."
     Subscription cache file: "Fitxategi honek zure harpidetzetako bideoak soilik gordetzen ditu cachean, ez kanalak. Aukeratu profiles.db edo harpidetzen esportazio bat."
@@ -1608,6 +1613,7 @@ Settings:
     Individual data: "Banakako datuak"
     Import: "Inportatu"
     Export: "Esportatu"
+    Import backup formats: "Onartutako formatuak: OpenTubeX (.zip), NewPipe babeskopia (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Sinkronizazioaren saioa itxi da, aplikazioaren datu hauek babeskopia batetik edo beste gailu batetik leheneratu direlako. Hasi saioa berriro gailu hau sinkronizatzeko.'
     Revoke Session Tabs Warning: "Gailu honen sinkronizatutako fitxa multzoak ere ezabatuko dira."
@@ -1859,6 +1865,7 @@ Settings:
     Revoke Failed: Twitch-eko saioa amaitu da, baina Twitch-ek ez du berretsi saioa amaitu denik. Zure Twitch ezarpenetako Konexioak atalean deskonekta dezakezu.
     Signed out by Twitch: Twitch-ek saioa amaitu du. Hasi saioa berriro Ezarpenetan zure kontua erabiltzen jarraitzeko.
     Sync Follows: Sinkronizatu jarraitutako kanalak Twitch-ekin
+    Earn Channel Points: "Irabazi kanaleko puntuak eta ikusteko boladak"
     Synced: Twitch-ekin sinkronizatuta
     Sync Failed: "Ezin izan da Twitch-ekin sinkronizatu: {error}"
 Tutorial:
@@ -1975,6 +1982,8 @@ Channel:
   Show refresh errors: "Erakutsi freskatze-erroreak"
   Track removed videos: Kendutako bideoen jarraipena
 Video:
+  RegionRestricted: 'Bideo hau ez dago erabilgarri zure herrialdean.'
+  RegionRestrictedAvailableIn: 'Bideo hau ez dago erabilgarri zure herrialdean. Herrialde hauetan bakarrik dago erabilgarri: {countries}.'
   Live videos cannot be marked as watched: 'Zuzeneko emanaldiak eta datozen bideoak ezin dira ikusitako gisa markatu amaitu arte'
   Play in Background: "Erreproduzitu atzeko planoan"
   Info panel source: 'Iturria: {source}'
@@ -2364,6 +2373,7 @@ Video:
   Save Thumbnail: Gorde miniatura
   IP block account hint: OpenTubeX-ek bideo horiek zure YouTube kontuarekin ere erreproduzi ditzake. Hasi saioa Ezarpenak > Kontuak eta sinkronizazioa atalean.
   Retry With YouTube Account: Saiatu berriro YouTube kontuarekin
+  Watched On: '{date} egunean ikusia'
 Playlist:
   Playlist Already Preloaded: "Erreprodukzio-zerrendako bideo guztiak aurrez kargatuta daude"
   Playlist Preload Progress: "Bideoak aurrez kargatzen: {completed}/{requested}"
@@ -2398,7 +2408,6 @@ Change Format:
     Legacy: Bideoa eta audioa batera dituen fitxategi bakarra, bereizmen txikiagoetara mugatua
     Audio: Audioa soilik, banda-zabalera aurrezteko edo atzeko planoan entzuteko
   yt-dlp Fallback Template: 'yt-dlp-k ezin izan ditu korronteak eman; motor integratua erabiliko da: {error}'
-  yt-dlp Default Clients Fallback: Hobetsitako yt-dlp bezeroek ezin izan dituzte korronte erreproduzigarriak eman; yt-dlp-ren bezero lehenetsiekin saiatzen
   Built-in Fallback Template: 'Motor integratuak ezin izan du korrontea erreproduzitu; yt-dlp-rekin saiatzen: {error}'
 Share:
   Shared YouTube Link: "Partekatutako YouTube esteka"
@@ -2649,6 +2658,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Bideoa gutxienez denbora horretan pausatuta egon bada bakarrik egiten du atzera. Ezarri 0 pausa bakoitzaren ondoren atzera egiteko."
     Normalize Loudness: 'Gehienak baino ozenagoak diren bideoen bolumena jaisten du, bideoen artean bolumenak jauzirik egin ez dezan. Bideo isilek beren bolumena mantentzen dute. Tokiko APIarekin kargatutako bideoekin soilik dabil.'
     Pause on Stream Recovery: "Bideo-jarioak huts egiten duenean eta erreproduzigailuak berriro kargatzen duenean edo beste formatu edo motor batera aldatzen denean, erreprodukzioa pausatu egiten da eta errorea erreproduzigailuaren goialdean geratzen da baztertu arte. Desgaituta badago, erreprodukzioak jarraitzen du eta errorea jakinarazpen gisa agertzen da laburki."
+    Pause When Muted: "Bideoa pausatzen du isilarazten duzunean edo bolumena 0ra jaisten duzunean, eta berriro abiarazten du bolumena berriro igotzen duzunean. Android-en eta iOS-en, gailuaren multimedia-bolumenari ere aplikatzen zaio."
     Continue Playback When Screen Is Locked: 'Audioa atzeko planoan erreproduzitzen mantentzen du eta Android multimedia-kontrolak eskaintzen ditu. Desaktibatu aplikazioa ikusgai ez dagoenean erreprodukzioa pausatzeko.'
     Switch to Audio in Background: 'Audio-formatuak erreproduzitzen ditu aplikazioa atzeko planoan dagoen bitartean edo pantaila itzalita dagoenean, eta horrela datuak eta bateria aurrezten ditu. Irudia irudian moduak bideoa mantentzen du. Bideoa itzultzen da aplikazioa berriro irekitzean. Pantaila blokeatuta dagoenean erreprodukzioarekin jarraitzea eskatzen du.'
     Ignore Headphone Controls: 'Bluetooth gailuetatik, kabledun entzungailuetatik eta teklatuetako multimedia-tekletatik datozen erreprodukzio-, pausa- eta saltatze-aginduei ez die jaramonik egiten, entzungailuetan nahi gabe sakatzeak erreprodukzioa eten ez dezan. Aplikazioko eta multimedia-jakinarazpeneko kontrolek funtzionatzen jarraitzen dute.'
@@ -2709,6 +2719,7 @@ Tooltips:
     Bedtime Reminder: "Bideoa pausatzen du eta ikusteari uzteko gogorarazten dizu hasiera- eta amaiera-orduen artean."
     Shorten View Counts: YouTube-k dagoeneko biribildu dituen ikustaldi-, iruzkin- eta iruzkinetako atsegite-kopuruak modu laburtuan erakusten ditu; adibidez, 14K, 14.000 ordez. Kopuru zehatzak osorik erakusten dira beti.
     Blocked Items: Ezkutatu aukerak behean dauden zerrendekin bat datozen bideoak, erreprodukzio-zerrendak eta kanalak kentzen ditu. Lausotu aukerak lausotuta erakusten ditu agerian jarri arte. Erakutsi aukerak zerrendei ez die jaramonik egiten.
+    Show Watch Dates: Bideo-zerrendetan ikusitako bideoen azpian azkenekoz noiz ikusi zenituen erakusten du.
   Subscription Settings:
     Refresh These Feeds Together: "Markatutako jarioetako bat freskatzean, markatutako beste jarioak berehala freskatzen dira haren ondoren. Freskatze automatikoek jario bakoitzaren tartea jarraitzen dute."
     Fetch Feed on Startup: Gaituta dagoenean, OpenTubeX aplikazioak harpidetza-jarioa automatikoki eskuratuko du abioan eta leiho berri bat irekitzean.
@@ -2747,6 +2758,7 @@ Tooltips:
     Always Show DeArrow Badge: Mantendu DeArrow botoia ikusgai DeArrow-ek izenburua edo miniatura ordeztu dien bideoetan, kurtsorea gainetik pasatzen denean soilik erakutsi beharrean.
   Twitch Account Settings:
     Sync Follows: Twitch-en jarraitzen dituzun kanalei hemen ere jarraitzen zaie, eta han jarraitzeari uzten diezun kanalei hemen ere uzten zaie jarraitzeari. Hemen Twitch kanal bati jarraitzeak edo jarraitzeari uzteak gauza bera egiten du Twitch-en. Lehen sinkronizazioak kanalak gehitu besterik ez du egiten.
+    Earn Channel Points: "Zuzeneko emanaldi bat ikusten duzun bitartean, OpenTubeX-ek minuturo esaten dio Twitch-i ikusten ari zarela, Twitch-en webguneak egiten duen bezala, kanaleko puntuak irabaz ditzazun eta ikusteko boladak mantendu ditzazun. Bonus-puntuak zure ordez eskatzen dira. Fitxa ezkutuek ez dute jakinarazten zer ikusten duzun."
 The playlist is at the beginning. Enable loop to continue playing: Erreprodukzio-zerrenda hasieran dago. Gaitu begizta erreproduzitzen jarraitzeko
 External link opening has been disabled in Settings → Privacy: Kanpoko estekak irekitzea desgaitu da Ezarpenak → Pribatutasuna atalean
 KeyboardShortcutPrompt:
@@ -3146,6 +3158,7 @@ Yattee Server:
     HTTPS required: Android-ek HTTPS erabiltzen duten Yattee zerbitzarietako bideoak soilik erreproduzi ditzake.
     Streams unavailable: Ezin izan dira bideo honen jarioak Yattee zerbitzaritik kargatu. Erabili «Probatu konexioa» Ezarpenak → Aurreratua atalean zerbitzaria egiaztatzeko.
     Unreachable: Ezin izan da Yattee zerbitzariarekin ({instance}) konektatu. Egiaztatu URLa eta zerbitzaria martxan dagoen Ezarpenak → Aurreratua atalean.
+    Invalid response: Yattee zerbitzariak ({instance}) web-orri bat edo irakurri ezin den beste erantzun bat bidali du eskatutako datuen ordez. Egiaztatu URLa Ezarpenak → Aurreratua atalean, eta zerbitzariaren aurreko proxy batek eskaera blokeatzen duen.
 Yattee Fallback Warning: Eskaera honek konfiguratutako Yattee zerbitzaria saihesten du eta zuzenean YouTubera konektatzen da, zure IP helbidea agerian utziz.
 Update With Package Manager: 'Eguneratu {packageManager} erabiliz:'
 Update Command Copied: 'Eguneratze-komandoa kopiatu da'
@@ -3263,6 +3276,7 @@ Invidious:
     Unreachable: Ezin izan da Invidious instantziarekin ({instance}) konektatu. Baliteke erorita egotea edo zure konexioa blokeatzea. Probatu beste instantzia bat Ezarpenak → Aurreratua atalean.
     Unreachable Web: Ezin izan da Invidious instantziarekin ({instance}) konektatu. Baliteke erorita egotea, zure konexioa blokeatzea (adibidez, VPN bat) edo CORS goibururik ez izatea. Probatu beste instantzia bat Ezarpenak → Aurreratua atalean.
     Server error: Invidious instantziak ({instance}) errorea itzuli du (HTTP {status}).
+    Invalid response: Invidious instantziak ({instance}) web-orri bat edo irakurri ezin den beste erantzun bat bidali du eskatutako datuen ordez. Baliteke eskaerak mugatzen edo botak egiaztatzen aritzea. Saiatu berriro geroago edo hautatu beste instantzia bat Ezarpenak → Aurreratua atalean.
 Thumbnail Saved: Miniatura gorde da
 Thumbnail Save Failed: Ezin izan da miniatura gorde. {error}
 Thumbnail File Not Found: Ezin izan da gordetako miniatura aurkitu.
@@ -3298,6 +3312,35 @@ Twitch Account:
   Follow Failed: "Ezin izan zaio {name} kanalari Twitch-en jarraitu: {error}"
   Unfollow Failed: "Ezin izan zaio {name} kanalari Twitch-en jarraitzeari utzi: {error}"
   Follows Synced: "Jarraitutako kanalak Twitch-etik sinkronizatuta: {added} gehituta, {removed} kenduta"
+  Channel Points: "Kanaleko puntuak"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Nabarmendu nire mezua"
+  Send a Message in Sub-Only Mode: "Bidali mezu bat harpidedunentzako soilik moduan"
+  Unlock a Random Sub Emote: "Desblokeatu ausazko harpidedun-emote bat"
+  Choose an Emote to Unlock: "Aukeratu desblokeatzeko emote bat"
+  Modify a Single Emote: "Aldatu emote bakar bat"
+  Emote Modifiers:
+    Black and White: "Zuri-beltza"
+    Horizontal Flip: "Horizontalki iraulia"
+    Sunglasses: "Eguzkitako betaurrekoak"
+    Squished: "Zapalduta"
+    Thinking: "Pentsakor"
+  Reward Paused: "Pausatuta"
+  Reward Sold Out: "Agortuta emanaldi honetarako"
+  Reward Cooldown: "Itxaronaldian"
+  Reward Subscribers Only: "Harpidedunentzat soilik"
+  Reward No Emotes: "Dagoeneko emote guztiak dituzu"
+  Reward Loading: "Kargatzen…"
+  Reward Emotes Failed: "Ezin izan dira zure emoteak kargatu"
+  Reward Message: "Zure mezua"
+  Redeem for: "Trukatu {points} truke"
+  No Rewards: "Kanal honek ez du une honetan saririk eskaintzen kanaleko puntuen truke."
+  Rewards Failed: "Ezin izan dira sariak kargatu: {error}"
+  Not Enough Points: "Ez duzu puntu nahikorik sari honetarako."
+  Reward Changed: "Kanalak sari hau aldatu du. Egiaztatu eta saiatu berriro."
+  Redeem Failed: "Ezin izan da saria trukatu: {error}"
+  Reward Redeemed: "Trukatuta: {reward}"
+  Emote Unlocked: "{emote} emotea desblokeatuta"
 Emote Picker:
   Emotes: Emoteak
   Search Emotes: Bilatu emoteak

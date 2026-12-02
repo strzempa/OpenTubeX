@@ -171,6 +171,10 @@
     "ri": "checkbox-multiple-blank-line",
     "material": "library-add-outline"
   },
+  "coins": {
+    "ri": "copper-coin-line",
+    "material": "toll-outline-rounded"
+  },
   "closed-captioning": {
     "ri": "closed-captioning-line",
     "material": "closed-caption-outline"
@@ -254,6 +258,10 @@
   "up-right-from-square": {
     "ri": "arrow-right-up-box-line",
     "material": "open-in-new-down"
+  },
+  "external-player": {
+    "ri": "slideshow-3-line",
+    "material": "live-tv-outline-rounded"
   },
   "eye": {
     "ri": "eye-line",
@@ -1082,5 +1090,17 @@
   "face-smile": {
     "ri": "emotion-line",
     "material": "mood-outline"
+  },
+  "lightbulb": {
+    "ri": "lightbulb-line",
+    "material": "lightbulb-outline"
+  },
+  "comment-exclamation": {
+    "ri": "feedback-line",
+    "material": "feedback-outline"
+  },
+  "octagon-exclamation": {
+    "ri": "spam-2-line",
+    "material": "report-outline"
   }
 }

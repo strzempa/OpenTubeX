@@ -896,20 +896,20 @@ export default {
 
   /**
    * @param {string} videoId
-   * @param {boolean} [useDefaultClients]
    * @param {boolean} [useAuthentication]
    * @param {boolean} [includeSubtitles]
    * @param {boolean} [liveFromStart]
+   * @param {boolean} [preferHls]
    * @returns {Promise<import('../main/ytDlp').YtDlpPlaybackInfo | { error: string } | null>}
    */
-  ytDlpGetPlaybackInfo: (videoId, useDefaultClients = false, useAuthentication = false, includeSubtitles = true, liveFromStart = false) => {
+  ytDlpGetPlaybackInfo: (videoId, useAuthentication = false, includeSubtitles = true, liveFromStart = false, preferHls = false) => {
     return ipcRenderer.invoke(
       IpcChannels.YT_DLP_GET_PLAYBACK_INFO,
       videoId,
-      useDefaultClients,
       useAuthentication,
       includeSubtitles,
-      liveFromStart
+      liveFromStart,
+      preferHls
     )
   },
 
@@ -1545,7 +1545,7 @@ export default {
      * Run an action from the currently open custom context menu.
      * @param {number} sessionId
      * @param {string} actionId
-     * @returns {Promise<void>}
+     * @returns {Promise<{ tabId: string } | null>} the tab the action opened
      */
     execute: (sessionId, actionId) => {
       return ipcRenderer.invoke(IpcChannels.CONTEXT_MENU_EXECUTE, { sessionId, actionId })

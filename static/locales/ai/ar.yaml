@@ -432,7 +432,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "متابعة الردود على التعليقات التي أنشرها"
     YouTube Account Settings: "حساب YouTube"
-    Unofficial App Warning: "OpenTubeX ليس تطبيقًا رسميًا من YouTube. يؤدي تسجيل الدخول إلى ربط ما تفعله هنا بحسابك على Google، وقد تقيّد Google الحسابات التي تستخدم تطبيقات غير رسمية أو تحظرها. لا تسجّل الدخول إلا بحساب يمكنك تحمّل خسارته."
+    Unofficial App Warning: "OpenTubeX ليس تطبيقًا رسميًا من YouTube. يؤدي تسجيل الدخول إلى ربط ما تفعله هنا بحسابك على Google، وقد تقيّد Google الحسابات التي تستخدم تطبيقات غير رسمية أو تحظرها. حتى الآن، لا توجد حالات معروفة لحظر حساب لمجرد استخدامه تطبيق YouTube تابعًا لجهة خارجية. إذا كانت خسارة هذا الحساب مشكلة كبيرة بالنسبة إليك، ففكّر في تسجيل الدخول بحساب منفصل."
     Sign In Explanation: "يسجّل OpenTubeX الدخول كما يفعل تطبيق التلفاز: توافق على ذلك في موقع Google، ولا يرى OpenTubeX كلمة مرورك أبدًا. يبقى تسجيل الدخول على هذا الجهاز ولا تتم مزامنته أو نسخه احتياطيًا."
     Sign In: "تسجيل الدخول"
     Sign In Anyway: "تسجيل الدخول على أي حال"
@@ -603,7 +603,9 @@ Settings:
       Close to Tray: "الإغلاق إلى علبة النظام"
       Minimize to Tray: "التصغير إلى علبة النظام"
     Tray required for background refresh: "أيقونة علبة النظام مطلوبة أثناء تفعيل تحديث الاشتراكات في الخلفية."
-    Show Video Menu Button: إظهار زر قائمة الفيديو
+    Show Video Menu Button: "إظهار أزرار القائمة على مقاطع الفيديو وقوائم التشغيل"
+    Show Queue Menu Buttons: "إظهار أزرار القائمة في الطابور"
+    Show Watch Playlist Menu Buttons: "إظهار أزرار القائمة في لوحة قائمة التشغيل"
     Swipe to refresh: اسحب للتحديث
     Blur Thumbnails: تمويه الصور المصغرة
     Navigation:
@@ -972,6 +974,7 @@ Settings:
     Default Media Format:
       Default Media Format: 'تنسيق الوسائط الافتراضي'
     Pause on Stream Recovery: "الإيقاف المؤقت عند استعادة البث"
+    Pause When Muted: "الإيقاف المؤقت عند كتم الصوت"
     Buffering:
       Buffering: التخزين المؤقت
       Description: اختر مقدار الفيديو الذي يحمّله المشغّل مسبقًا ويبقيه محمَّلًا.
@@ -1260,6 +1263,7 @@ Settings:
       System: النظام (PATH أو المسار المخصص)
       Managed: تتم إدارته بواسطة OpenTubeX
     Detected Version Template: 'تم اكتشاف إصدار yt-dlp: {version}'
+    Outdated yt-dlp Template: 'إصدار yt-dlp {version} قديم. حدّثه إلى {minimum} أو أحدث، وإلا فقد لا تعمل مقاطع فيديو YouTube.'
     Managed Not Downloaded: لم يتم تنزيل yt-dlp بعد. انقر على الزر أدناه لتنزيله.
     System yt-dlp Missing Warning: لم يتم العثور على yt-dlp على نظامك. قم بتثبيته، أو قم بتعيين مسار مخصص أدناه، أو قم بتبديل المصدر إلى "Managed by OpenTubeX".
     Download yt-dlp: تحميل yt-dlp
@@ -1557,6 +1561,7 @@ Settings:
       Paid Promotion Badge: شارة الترويج المدفوعة
       A-B Repeat: تكرار A-B
       Full Screen Video Title: عنوان الفيديو في النافذة الكاملة والشاشة الكاملة
+    Show Watch Dates: إظهار تواريخ المشاهدة
   Data Settings:
     Backup separate profile data: "تحتوي هذه النسخة الاحتياطية أيضًا على بيانات {count} ملف شخصي منفصل، وستُستعاد إلى تلك الملفات الشخصية. | تحتوي هذه النسخة الاحتياطية أيضًا على بيانات ملف شخصي منفصل واحد ({count})، وستُستعاد إلى ذلك الملف الشخصي. | تحتوي هذه النسخة الاحتياطية أيضًا على بيانات ملفين شخصيين منفصلين ({count})، وستُستعاد إلى هذين الملفين الشخصيين. | تحتوي هذه النسخة الاحتياطية أيضًا على بيانات {count} ملفات شخصية منفصلة، وستُستعاد إلى تلك الملفات الشخصية. | تحتوي هذه النسخة الاحتياطية أيضًا على بيانات {count} ملفًا شخصيًا منفصلًا، وستُستعاد إلى تلك الملفات الشخصية. | تحتوي هذه النسخة الاحتياطية أيضًا على بيانات {count} ملف شخصي منفصل، وستُستعاد إلى تلك الملفات الشخصية."
     Subscription cache file: "يخزّن هذا الملف مقاطع الفيديو من اشتراكاتك مؤقتًا فقط، وليس القنوات. اختر profiles.db أو ملف تصدير للاشتراكات بدلًا منه."
@@ -1632,6 +1637,7 @@ Settings:
     Individual data: "بيانات فردية"
     Import: "استيراد"
     Export: "تصدير"
+    Import backup formats: "التنسيقات المدعومة: OpenTubeX (.zip)، النسخ الاحتياطي NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'تم تسجيل الخروج من المزامنة لأن بيانات التطبيق هذه استُعيدت من نسخة احتياطية أو من جهاز آخر. سجّل الدخول مجددًا لمزامنة هذا الجهاز.'
     Revoke Session Tabs Warning: "ستُحذف أيضًا مجموعات علامات التبويب المتزامنة لهذا الجهاز."
@@ -1891,6 +1897,7 @@ Settings:
     Revoke Failed: تم تسجيل الخروج من Twitch، لكن Twitch لم تؤكد إنهاء تسجيل الدخول. يمكنك فصله من قسم «الاتصالات» في إعدادات Twitch.
     Signed out by Twitch: أنهت Twitch تسجيل الدخول. سجّل الدخول مجددًا من الإعدادات لمواصلة استخدام حسابك.
     Sync Follows: مزامنة القنوات المتابَعة مع Twitch
+    Earn Channel Points: "اكسب نقاط القناة وسلاسل المشاهدة"
     Synced: تمت المزامنة مع Twitch
     Sync Failed: "تعذّرت المزامنة مع Twitch: {error}"
 Tutorial:
@@ -2016,6 +2023,8 @@ Channel:
   Show refresh errors: "إظهار أخطاء التحديث"
   Track removed videos: تتبّع الفيديوهات المُزالة
 Video:
+  RegionRestricted: 'هذا الفيديو غير متاح في بلدك.'
+  RegionRestrictedAvailableIn: 'هذا الفيديو غير متاح في بلدك. وهو متاح فقط في: {countries}.'
   Live videos cannot be marked as watched: 'لا يمكن وضع علامة مشاهدة على البث المباشر والفيديوهات القادمة إلا بعد انتهائها'
   Play in Background: "تشغيل في الخلفية"
   Info panel source: 'المصدر: {source}'
@@ -2405,6 +2414,7 @@ Video:
   Save Thumbnail: حفظ الصورة المصغرة
   IP block account hint: يمكن لـ OpenTubeX أيضًا تشغيل هذه الفيديوهات باستخدام حسابك على YouTube. سجّل الدخول من الإعدادات > الحسابات والمزامنة.
   Retry With YouTube Account: أعد المحاولة باستخدام حساب YouTube
+  Watched On: شوهد في {date}
 Playlist:
   Playlist Already Preloaded: "تم تحميل جميع فيديوهات قائمة التشغيل مسبقًا بالفعل"
   Playlist Preload Progress: "جارٍ تحميل الفيديوهات مسبقًا: {completed} من {requested}"
@@ -2440,7 +2450,6 @@ Change Format:
     Legacy: ملف واحد يحتوي على فيديو وصوت مدمجين، ويقتصر على دقة أقل
     Audio: الصوت فقط، مفيد لحفظ النطاق الترددي أو الاستماع في الخلفية
   yt-dlp Fallback Template: 'تعذر على yt-dlp توفير التدفقات، باستخدام المحرك المدمج بدلاً من ذلك: {error}'
-  yt-dlp Default Clients Fallback: لم يتمكن عملاء yt-dlp المفضلين من توفير تدفقات قابلة للتشغيل، وجربوا عملاء yt-dlp الافتراضيين بدلاً من ذلك
   Built-in Fallback Template: 'لم يتمكن المحرك المدمج من تشغيل البث، جرب yt-dlp بدلاً من ذلك: {error}'
 Share:
   Shared YouTube Link: "رابط YouTube مشترك"
@@ -2697,6 +2706,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "لا يرجع إلا إذا كان الفيديو متوقفًا مؤقتًا لهذه المدة على الأقل. اضبطه على 0 للترجيع بعد كل إيقاف مؤقت."
     Normalize Loudness: 'يخفض صوت مقاطع الفيديو الأعلى من المعتاد حتى لا يتغير مستوى الصوت فجأة بين مقاطع الفيديو. تحتفظ مقاطع الفيديو الهادئة بمستوى صوتها. يعمل فقط مع مقاطع الفيديو المحمّلة عبر واجهة البرمجة المحلية.'
     Pause on Stream Recovery: "عند فشل بث الفيديو وقيام المشغل بإعادة تحميله أو التبديل إلى صيغة أو محرك آخر، يتم إيقاف التشغيل مؤقتًا ويبقى الخطأ ظاهرًا أعلى المشغل حتى تتجاهله. عند التعطيل، يستمر التشغيل ويظهر الخطأ لفترة وجيزة كإشعار."
+    Pause When Muted: "يوقف الفيديو مؤقتًا عند كتم صوته أو خفض مستوى الصوت إلى 0، ويستأنفه عند رفع مستوى الصوت مجددًا. على Android وiOS، ينطبق هذا أيضًا على مستوى صوت الوسائط في الجهاز."
     Continue Playback When Screen Is Locked: 'يبقي الصوت قيد التشغيل في الخلفية ويوفر عناصر تحكم وسائط Android. عطّل هذا الخيار لإيقاف التشغيل مؤقتًا عندما لا يعود التطبيق مرئيًا.'
     Switch to Audio in Background: 'يشغّل صيغ الصوت فقط عندما يعمل التطبيق في الخلفية أو تكون الشاشة مطفأة، مما يوفّر البيانات والبطارية. يحتفظ وضع الصورة داخل الصورة بالفيديو. يعود الفيديو عند فتح التطبيق مجددًا. يتطلب تفعيل متابعة التشغيل عند قفل الشاشة.'
     Ignore Headphone Controls: 'يتجاهل أوامر التشغيل والإيقاف المؤقت والتخطي الصادرة من أجهزة البلوتوث وسماعات الرأس السلكية ومفاتيح الوسائط في لوحات المفاتيح، حتى لا تقاطع النقرات غير المقصودة على سماعات الأذن التشغيل. تظل عناصر التحكم في التطبيق وفي إشعار الوسائط تعمل.'
@@ -2759,6 +2769,7 @@ Tooltips:
     Bedtime Reminder: "يوقف الفيديو مؤقتًا ويذكّرك بالتوقف عن المشاهدة بين وقت البداية ووقت النهاية."
     Shorten View Counts: يعرض عدد المشاهدات والتعليقات والإعجابات بالتعليقات التي قام YouTube بتقريبها بالفعل في شكل مختصر، على سبيل المثال. 14 الف بدلاً من 14000. يتم عرض الأعداد الدقيقة دائمًا بالكامل.
     Blocked Items: يزيل الإخفاء الفيديوهات وقوائم التشغيل والقنوات المطابقة للقوائم أدناه. يعرضها التمويه مموّهة حتى تكشفها. يتجاهل الإظهار القوائم.
+    Show Watch Dates: يعرض أسفل الفيديوهات المُشاهدة في قوائم الفيديو آخر مرة شاهدتها فيها.
   Subscription Settings:
     Refresh These Feeds Together: "عند تحديث إحدى الخلاصات المحددة، تُحدَّث الخلاصات المحددة الأخرى بعدها مباشرةً. تظل التحديثات التلقائية تتبع الفاصل الزمني الخاص بكل خلاصة."
     Fetch Feed on Startup: عند تمكينه، سيقوم OpenTubeX تلقائيًا بجلب موجز اشتراكك عند بدء التشغيل وعند فتح نافذة جديدة.
@@ -2799,6 +2810,7 @@ Tooltips:
     Always Show DeArrow Badge: إبقاء زر DeArrow ظاهرًا على مقاطع الفيديو التي استبدل DeArrow عنوانها أو صورتها المصغرة، بدلًا من إظهاره عند التمرير فوقها فقط.
   Twitch Account Settings:
     Sync Follows: القنوات التي تتابعها على Twitch تُتابَع هنا أيضًا، والقنوات التي تلغي متابعتها هناك تُلغى متابعتها هنا. ومتابعة قناة Twitch أو إلغاء متابعتها هنا يُطبَّق كذلك على Twitch. المزامنة الأولى تضيف القنوات فقط.
+    Earn Channel Points: "أثناء مشاهدتك بثًا مباشرًا، يُخبر OpenTubeX ‏Twitch كل دقيقة بأنك تشاهد، كما يفعل موقع Twitch، فتكسب نقاط القناة وتحافظ على سلاسل المشاهدة. يُطالَب بنقاط المكافأة نيابةً عنك. لا تُبلغ علامات التبويب المتخفية عمّا تشاهده."
 The playlist is at the beginning. Enable loop to continue playing: قائمة التشغيل في البداية. تمكين الحلقة لمواصلة اللعب
 External link opening has been disabled in Settings → Privacy: تم تعطيل فتح الرابط الخارجي في الإعدادات → الخصوصية
 KeyboardShortcutPrompt:
@@ -3199,6 +3211,7 @@ Yattee Server:
     HTTPS required: لا يمكن لنظام Android تشغيل الفيديوهات إلا من خوادم Yattee التي تستخدم HTTPS.
     Streams unavailable: تعذّر تحميل بثوث هذا الفيديو من خادم Yattee. استخدم «اختبار الاتصال» في الإعدادات → متقدم للتحقق من الخادم.
     Unreachable: تعذر الوصول إلى خادم Yattee ({instance}). تحقق من عنوان URL وما إذا كان الخادم يعمل من الإعدادات ← متقدم.
+    Invalid response: أرسل خادم Yattee ({instance}) صفحة ويب أو استجابة أخرى غير مقروءة بدلًا من البيانات المطلوبة. تحقق من عنوان URL في الإعدادات ← متقدم، ومما إذا كان وكيل (proxy) أمام الخادم يحظر الطلب.
 Yattee Fallback Warning: يتجاوز هذا الطلب خادم Yattee الذي أعددته ويتصل مباشرةً بـ YouTube، مما يكشف عنوان IP الخاص بك.
 Update With Package Manager: 'التحديث باستخدام {packageManager}:'
 Update Command Copied: 'تم نسخ أمر التحديث'
@@ -3316,6 +3329,7 @@ Invidious:
     Unreachable: تعذر الوصول إلى خادم Invidious ({instance}). قد يكون متوقفًا أو يحظر اتصالك. جرّب خادمًا آخر من الإعدادات ← متقدم.
     Unreachable Web: تعذر الوصول إلى خادم Invidious ({instance}). قد يكون متوقفًا أو يحظر اتصالك (مثل VPN) أو يفتقر إلى ترويسات CORS. جرّب خادمًا آخر من الإعدادات ← متقدم.
     Server error: أعاد خادم Invidious ({instance}) خطأً (HTTP {status}).
+    Invalid response: أرسل خادم Invidious ({instance}) صفحة ويب أو استجابة أخرى غير مقروءة بدلًا من البيانات المطلوبة. قد يكون يحدّ من عدد الطلبات أو يتحقق من الروبوتات. حاول مرة أخرى لاحقًا أو اختر خادمًا آخر من الإعدادات ← متقدم.
 Thumbnail Saved: تم حفظ الصورة المصغرة
 Thumbnail Save Failed: تعذّر حفظ الصورة المصغرة. {error}
 Thumbnail File Not Found: تعذّر العثور على الصورة المصغرة المحفوظة.
@@ -3351,6 +3365,35 @@ Twitch Account:
   Follow Failed: "تعذّرت متابعة {name} على Twitch: {error}"
   Unfollow Failed: "تعذّر إلغاء متابعة {name} على Twitch: {error}"
   Follows Synced: "تمت مزامنة القنوات المتابَعة من Twitch: أُضيف {added} وأُزيل {removed}"
+  Channel Points: "نقاط القناة"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "إبراز رسالتي"
+  Send a Message in Sub-Only Mode: "إرسال رسالة في وضع المشتركين فقط"
+  Unlock a Random Sub Emote: "فتح رمز تعبيري عشوائي للمشتركين"
+  Choose an Emote to Unlock: "اختر رمزًا تعبيريًا لفتحه"
+  Modify a Single Emote: "تعديل رمز تعبيري واحد"
+  Emote Modifiers:
+    Black and White: "أبيض وأسود"
+    Horizontal Flip: "انعكاس أفقي"
+    Sunglasses: "نظارة شمسية"
+    Squished: "مضغوط"
+    Thinking: "يفكر"
+  Reward Paused: "متوقفة مؤقتًا"
+  Reward Sold Out: "نفدت لهذا البث"
+  Reward Cooldown: "في فترة الانتظار"
+  Reward Subscribers Only: "للمشتركين فقط"
+  Reward No Emotes: "لديك كل الرموز التعبيرية بالفعل"
+  Reward Loading: "جارٍ التحميل…"
+  Reward Emotes Failed: "تعذّر تحميل رموزك التعبيرية"
+  Reward Message: "رسالتك"
+  Redeem for: "استبدال مقابل {points}"
+  No Rewards: "لا تقدّم هذه القناة مكافآت مقابل نقاط القناة حاليًا."
+  Rewards Failed: "تعذّر تحميل المكافآت: {error}"
+  Not Enough Points: "ليست لديك نقاط كافية لهذه المكافأة."
+  Reward Changed: "غيّرت القناة هذه المكافأة. راجعها وحاول مرة أخرى."
+  Redeem Failed: "تعذّر استبدال المكافأة: {error}"
+  Reward Redeemed: "تم استبدال {reward}"
+  Emote Unlocked: "تم فتح الرمز التعبيري {emote}"
 Emote Picker:
   Emotes: الرموز التعبيرية
   Search Emotes: البحث في الرموز التعبيرية

@@ -438,7 +438,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Overvåg mine kommentarer for svar"
     YouTube Account Settings: "YouTube-konto"
-    Unofficial App Warning: "OpenTubeX er ikke en officiel YouTube-app. Når du logger ind, knyttes det, du gør her, til din Google-konto, og Google kan begrænse eller udelukke konti, der bruger uofficielle apps. Log kun ind med en konto, du har råd til at miste."
+    Unofficial App Warning: "OpenTubeX er ikke en officiel YouTube-app. Når du logger ind, knyttes det, du gør her, til din Google-konto, og Google kan begrænse eller udelukke konti, der bruger uofficielle apps. Indtil videre kendes der ingen tilfælde, hvor en konto er blevet udelukket alene for at bruge en YouTube-app fra tredjepart. Hvis det ville være et alvorligt problem for dig at miste denne konto, så overvej at logge ind med en separat konto."
     Sign In Explanation: "OpenTubeX logger ind som en tv-app: Du godkender det på Googles websted, og OpenTubeX ser aldrig din adgangskode. Login forbliver på denne enhed og bliver ikke synkroniseret eller sikkerhedskopieret."
     Sign In: "Log ind"
     Sign In Anyway: "Log ind alligevel"
@@ -609,7 +609,9 @@ Settings:
       Close to Tray: "Luk til systembakken"
       Minimize to Tray: "Minimér til systembakken"
     Tray required for background refresh: "Ikonet i systembakken er påkrævet, mens opdatering af abonnementer i baggrunden er aktiveret."
-    Show Video Menu Button: Vis videomenuknap
+    Show Video Menu Button: "Vis menuknapper på videoer og playlister"
+    Show Queue Menu Buttons: "Vis menuknapper i køen"
+    Show Watch Playlist Menu Buttons: "Vis menuknapper i playlistepanelet"
     Swipe to refresh: Stryg for at opdatere
     Blur Thumbnails: Slør miniaturebilleder
     Navigation:
@@ -981,6 +983,7 @@ Settings:
     Default Media Format:
       Default Media Format: 'Standardmedieformat'
     Pause on Stream Recovery: "Sæt på pause ved genopretning af stream"
+    Pause When Muted: "Sæt på pause ved lydløs"
     Buffering:
       Buffering: Buffering
       Description: Vælg, hvor meget af videoen afspilleren indlæser på forhånd og holder indlæst.
@@ -1273,6 +1276,7 @@ Settings:
       System: System (PATH eller brugerdefineret sti)
       Managed: Administreret af OpenTubeX
     Detected Version Template: 'Registreret yt-dlp-version: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} er forældet. Opdater til {minimum} eller nyere, ellers afspilles YouTube-videoer muligvis ikke.'
     Managed Not Downloaded: yt-dlp er ikke downloadet endnu. Klik på knappen nedenfor for at downloade det.
     System yt-dlp Missing Warning: yt-dlp blev ikke fundet på dit system. Installer det, angiv en brugerdefineret sti nedenfor, eller skift kilden til "Administreret af OpenTubeX".
     Download yt-dlp: Download yt-dlp
@@ -1571,6 +1575,7 @@ Settings:
       Paid Promotion Badge: Mærkat for betalt promovering
       A-B Repeat: A-B-gentagelse
       Full Screen Video Title: Videotitel i helt vindue og fuld skærm
+    Show Watch Dates: Vis visningsdatoer
   Data Settings:
     Backup separate profile data: "Denne sikkerhedskopi indeholder også data fra {count} adskilt profil, som gendannes i den profil. | Denne sikkerhedskopi indeholder også data fra {count} adskilte profiler, som gendannes i de profiler."
     Subscription cache file: "Denne fil gemmer kun videoerne fra dine abonnementer i cachen, ikke kanalerne. Vælg profiles.db eller en eksport af abonnementer i stedet."
@@ -1652,6 +1657,7 @@ Settings:
     Individual data: "Individuelle data"
     Import: "Importér"
     Export: "Eksportér"
+    Import backup formats: "Understøttede formater: OpenTubeX (.zip), NewPipe-sikkerhedskopi (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Synkroniseringen blev logget ud, fordi disse appdata blev gendannet fra en sikkerhedskopi eller en anden enhed. Log ind igen for at synkronisere denne enhed.'
     Revoke Session Tabs Warning: "Denne enheds synkroniserede fanesæt vil også blive slettet."
@@ -1914,6 +1920,7 @@ Settings:
     Revoke Failed: Logget ud af Twitch, men Twitch bekræftede ikke, at login blev afsluttet. Du kan afbryde forbindelsen under Forbindelser i dine Twitch-indstillinger.
     Signed out by Twitch: Twitch har afsluttet login. Log ind igen i Indstillinger for at fortsætte med at bruge din konto.
     Sync Follows: Synkroniser fulgte kanaler med Twitch
+    Earn Channel Points: "Optjen kanalpoint og seerstreaks"
     Synced: Synkroniseret med Twitch
     Sync Failed: "Kunne ikke synkronisere med Twitch: {error}"
 Tutorial:
@@ -2042,6 +2049,8 @@ Channel:
   Show refresh errors: "Vis opdateringsfejl"
   Track removed videos: Spor fjernede videoer
 Video:
+  RegionRestricted: 'Denne video er ikke tilgængelig i dit land.'
+  RegionRestrictedAvailableIn: 'Denne video er ikke tilgængelig i dit land. Den er kun tilgængelig i {countries}.'
   Live videos cannot be marked as watched: 'Livestreams og kommende videoer kan først markeres som set, når de er slut'
   Play in Background: "Afspil i baggrunden"
   Info panel source: 'Kilde: {source}'
@@ -2437,6 +2446,7 @@ Video:
   Save Thumbnail: Gem miniaturebillede
   IP block account hint: OpenTubeX kan også afspille disse videoer med din YouTube-konto. Log ind under Indstillinger > Konti og synkronisering.
   Retry With YouTube Account: Prøv igen med YouTube-konto
+  Watched On: Set {date}
 Playlist:
   Playlist Already Preloaded: "Alle videoer i playlisten er allerede forudindlæst"
   Playlist Preload Progress: "Forudindlæser videoer: {completed} af {requested}"
@@ -2472,7 +2482,6 @@ Change Format:
     Legacy: En enkelt fil med kombineret video og lyd, begrænset til lavere opløsninger
     Audio: Kun lyd. Brug dette for at spare båndbredde eller lytte i baggrunden
   yt-dlp Fallback Template: 'yt-dlp kunne ikke levere streams. Bruger den indbyggede motor i stedet: {error}'
-  yt-dlp Default Clients Fallback: De foretrukne yt-dlp-klienter kunne ikke levere streams, der kunne afspilles. Prøver yt-dlp's standardklienter i stedet
   Built-in Fallback Template: 'Den indbyggede motor kunne ikke afspille streamen. Prøver yt-dlp i stedet: {error}'
 Share:
   Shared YouTube Link: "Delt YouTube-link"
@@ -2728,6 +2737,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Spoler kun tilbage, når videoen har været sat på pause i mindst så lang tid. Sæt til 0 for at spole tilbage efter hver pause."
     Normalize Loudness: 'Skruer ned for videoer, der er højere end de fleste, så lydstyrken ikke springer mellem videoer. Stille videoer beholder deres lydstyrke. Virker kun for videoer, der er indlæst med den lokale API.'
     Pause on Stream Recovery: "Når videostreamen fejler, og afspilleren genindlæser den eller skifter til et andet format eller en anden motor, sættes afspilningen på pause, og fejlen vises øverst i afspilleren, indtil du afviser den. Når den er slået fra, fortsætter afspilningen, og fejlen vises kortvarigt som en notifikation."
+    Pause When Muted: "Sætter videoen på pause, når du slår lyden fra eller skruer lydstyrken ned til 0, og genoptager den, når du skruer op igen. På Android og iOS gælder det også enhedens medielydstyrke."
     Continue Playback When Screen Is Locked: 'Fortsætter lydafspilning i baggrunden og viser Android-mediekontroller. Slå dette fra for at sætte på pause, når appen ikke længere er synlig.'
     Switch to Audio in Background: 'Afspiller lydformater, mens appen kører i baggrunden, eller skærmen er slukket, hvilket sparer data og batteri. Billede-i-billede beholder videoen. Videoen vender tilbage, når du åbner appen igen. Kræver, at afspilningen fortsætter, når skærmen er låst.'
     Ignore Headphone Controls: 'Ignorerer afspilnings-, pause- og spring over-kommandoer fra Bluetooth-enheder, kablede hovedtelefoner og medietaster på tastaturer, så utilsigtede tryk på earbuds ikke afbryder afspilningen. Betjeningen i appen og i medienotifikationen virker stadig.'
@@ -2789,6 +2799,7 @@ Tooltips:
     Shorten View Counts: Viser antal visninger, kommentarer og likes på kommentarer i den forkortede form, som YouTube allerede har afrundet, f.eks. 14 t. i stedet for 14.000. Nøjagtige tal vises altid fuldt ud.
     Blocked Items: Skjul fjerner videoer, afspilningslister og kanaler, der matcher listerne nedenfor. Slør viser dem sløret, indtil du viser dem. Vis ignorerer listerne.
     Hide Videos on Watch: Skjuler sete videoer fra fanerne Videoer, Shorts og Live på abonnements- og kanalsiderne. Dette påvirker ikke fanen Start på kanalsider
+    Show Watch Dates: Viser under sete videoer i videolister, hvornår du sidst så dem.
   Subscription Settings:
     Refresh These Feeds Together: "Når du opdaterer et af de markerede feeds, opdateres de andre markerede feeds lige efter. Automatiske opdateringer følger stadig hvert feeds eget interval."
     Fetch Feed on Startup: Når funktionen er slået til, henter OpenTubeX automatisk dit abonnementsfeed ved opstart, og når et nyt vindue åbnes.
@@ -2829,6 +2840,7 @@ Tooltips:
     Always Show DeArrow Badge: Hold DeArrow-knappen synlig på videoer, hvis titel eller miniaturebillede er erstattet af DeArrow, i stedet for kun når musen holdes over.
   Twitch Account Settings:
     Sync Follows: Kanaler, du følger på Twitch, følges også her, og når du stopper med at følge en kanal der, sker det samme her. Når du følger eller stopper med at følge en Twitch-kanal her, sker det samme på Twitch. Den første synkronisering tilføjer kun kanaler.
+    Earn Channel Points: "Mens du ser en livestream, fortæller OpenTubeX hvert minut Twitch, at du ser med, ligesom Twitchs websted gør, så du optjener kanalpoint og bevarer dine seerstreaks. Bonuspoint indløses for dig. Inkognitofaner rapporterer ikke, hvad du ser."
 The playlist is at the beginning. Enable loop to continue playing: Playlistens begyndelse er nået. Slå gentagelse til for at fortsætte afspilningen
 External link opening has been disabled in Settings → Privacy: Åbning af eksterne links er slået fra under Indstillinger → Privatliv
 Screenshot Clipboard Success: Skærmbilledet er gemt i udklipsholderen
@@ -3233,6 +3245,7 @@ Yattee Server:
     HTTPS required: Android kan kun afspille videoer fra Yattee-servere, der bruger HTTPS.
     Streams unavailable: Streams til denne video kunne ikke indlæses fra Yattee-serveren. Brug »Test forbindelse« under Indstillinger → Avanceret for at kontrollere serveren.
     Unreachable: Kunne ikke nå Yattee-serveren ({instance}). Tjek URL’en og om serveren kører i Indstillinger → Avanceret.
+    Invalid response: Yattee-serveren ({instance}) sendte en webside eller et andet ulæseligt svar i stedet for de ønskede data. Tjek URL’en i Indstillinger → Avanceret, og om en proxy foran serveren blokerer forespørgslen.
 Yattee Fallback Warning: Denne anmodning omgår din konfigurerede Yattee-server og opretter forbindelse direkte til YouTube, hvilket afslører din IP-adresse.
 Update With Package Manager: 'Opdater med {packageManager}:'
 Update Command Copied: 'Opdateringskommando kopieret'
@@ -3350,6 +3363,7 @@ Invidious:
     Unreachable: Kunne ikke nå Invidious-instansen ({instance}). Den kan være nede eller blokere din forbindelse. Prøv en anden instans i Indstillinger → Avanceret.
     Unreachable Web: Kunne ikke nå Invidious-instansen ({instance}). Den kan være nede, blokere din forbindelse (f.eks. en VPN) eller mangle CORS-headere. Prøv en anden instans i Indstillinger → Avanceret.
     Server error: Invidious-instansen ({instance}) returnerede en fejl (HTTP {status}).
+    Invalid response: Invidious-instansen ({instance}) sendte en webside eller et andet ulæseligt svar i stedet for de ønskede data. Den begrænser måske antallet af forespørgsler eller tjekker for bots. Prøv igen senere, eller vælg en anden instans i Indstillinger → Avanceret.
 Thumbnail Saved: Gemt miniaturebillede
 Thumbnail Save Failed: Miniaturebilledet kunne ikke gemmes. {error}
 Thumbnail File Not Found: Det gemte miniaturebillede blev ikke fundet.
@@ -3385,6 +3399,35 @@ Twitch Account:
   Follow Failed: "Kunne ikke følge {name} på Twitch: {error}"
   Unfollow Failed: "Kunne ikke stoppe med at følge {name} på Twitch: {error}"
   Follows Synced: "Fulgte kanaler synkroniseret fra Twitch: {added} tilføjet, {removed} fjernet"
+  Channel Points: "Kanalpoint"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Fremhæv min besked"
+  Send a Message in Sub-Only Mode: "Send en besked i kun-abonnenter-tilstand"
+  Unlock a Random Sub Emote: "Lås en tilfældig abonnent-emote op"
+  Choose an Emote to Unlock: "Vælg en emote, der skal låses op"
+  Modify a Single Emote: "Rediger en enkelt emote"
+  Emote Modifiers:
+    Black and White: "Sort-hvid"
+    Horizontal Flip: "Vendt vandret"
+    Sunglasses: "Solbriller"
+    Squished: "Mast"
+    Thinking: "Tænkende"
+  Reward Paused: "Sat på pause"
+  Reward Sold Out: "Udsolgt for denne stream"
+  Reward Cooldown: "Nedkøling"
+  Reward Subscribers Only: "Kun for abonnenter"
+  Reward No Emotes: "Du har allerede alle emotes"
+  Reward Loading: "Indlæser…"
+  Reward Emotes Failed: "Dine emotes kunne ikke indlæses"
+  Reward Message: "Din besked"
+  Redeem for: "Indløs for {points}"
+  No Rewards: "Denne kanal tilbyder ingen belønninger for kanalpoint lige nu."
+  Rewards Failed: "Kunne ikke indlæse belønningerne: {error}"
+  Not Enough Points: "Du har ikke nok point til denne belønning."
+  Reward Changed: "Kanalen har ændret denne belønning. Tjek den, og prøv igen."
+  Redeem Failed: "Kunne ikke indløse belønningen: {error}"
+  Reward Redeemed: "Indløste {reward}"
+  Emote Unlocked: "Låste emoten {emote} op"
 Emote Picker:
   Emotes: Emotes
   Search Emotes: Søg i emotes

@@ -48,6 +48,8 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     autoplayVideos: true,
     // Pause and keep stream-failure recovery errors visible instead of a toast
     pauseOnStreamRecovery: false,
+    // Pause while the player or the device's media volume is muted, and resume once it isn't
+    pauseWhenMuted: false,
     // Combinable triggers for automatically entering Picture-in-Picture: 'tab', 'minimize', 'blur'
     autoPictureInPictureTriggers: [],
     mobileAutoPictureInPicture: true,
@@ -194,6 +196,7 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     // The Twitch account signed in through the TV device-code flow, or null.
     twitchAccount: null,
     twitchAccountSyncFollows: false,
+    twitchAccountEarnChannelPoints: false,
     twitchAccountSyncState: null,
     ytDlpPlaybackAuthMode: 'none',
     ytDlpPlaybackCookiesPath: '',
@@ -299,6 +302,7 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     hideVideoLikesAndDislikes: false,
     hideVideoViews: false,
     shortenViewCounts: true,
+    showWatchDates: false,
     hideWatchedSubs: false,
     hideWatchedInSearchAndRecommendations: false,
     hideUploader: false,
@@ -445,6 +449,8 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     modalBackdrop: isTelevision ? 'dim' : 'blur',
     showThumbnailPreviews: true,
     showVideoMenuButton: false,
+    showQueueMenuButtons: true,
+    showWatchPlaylistMenuButtons: true,
     thumbnailSize: DEFAULT_THUMBNAIL_SIZE,
     playlistThumbnailSize: DEFAULT_THUMBNAIL_SIZE,
     uiRoundness: 100,

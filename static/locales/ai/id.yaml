@@ -428,7 +428,7 @@ Settings:
   YouTube Account Settings:
     Watch Posted Comments: "Pantau balasan untuk komentar yang saya posting"
     YouTube Account Settings: "Akun YouTube"
-    Unofficial App Warning: "OpenTubeX bukan aplikasi resmi YouTube. Saat masuk, aktivitas Anda di sini terhubung ke akun Google Anda, dan Google dapat membatasi atau memblokir akun yang menggunakan aplikasi tidak resmi. Masuklah hanya dengan akun yang tidak masalah jika hilang."
+    Unofficial App Warning: "OpenTubeX bukan aplikasi resmi YouTube. Saat masuk, aktivitas Anda di sini terhubung ke akun Google Anda, dan Google dapat membatasi atau memblokir akun yang menggunakan aplikasi tidak resmi. Sejauh ini, belum ada kasus yang diketahui tentang akun yang diblokir hanya karena menggunakan aplikasi YouTube pihak ketiga. Jika kehilangan akun ini akan menjadi masalah serius bagi Anda, pertimbangkan untuk masuk dengan akun terpisah."
     Sign In Explanation: "OpenTubeX masuk seperti aplikasi TV: Anda menyetujuinya di situs web Google, dan OpenTubeX tidak pernah melihat kata sandi Anda. Sesi masuk tetap berada di perangkat ini dan tidak disinkronkan atau dicadangkan."
     Sign In: "Masuk"
     Sign In Anyway: "Tetap masuk"
@@ -599,7 +599,9 @@ Settings:
       Close to Tray: "Tutup ke baki sistem"
       Minimize to Tray: "Minimalkan ke baki sistem"
     Tray required for background refresh: "Ikon baki sistem diperlukan selama pembaruan langganan di latar belakang diaktifkan."
-    Show Video Menu Button: Tampilkan tombol menu video
+    Show Video Menu Button: "Tampilkan tombol menu pada video dan playlist"
+    Show Queue Menu Buttons: "Tampilkan tombol menu di antrean"
+    Show Watch Playlist Menu Buttons: "Tampilkan tombol menu di panel playlist"
     Swipe to refresh: Geser untuk menyegarkan
     Blur Thumbnails: Buramkan gambar mini
     Navigation:
@@ -968,6 +970,7 @@ Settings:
     Default Media Format:
       Default Media Format: 'Format Media Bawaan'
     Pause on Stream Recovery: "Jeda saat pemulihan streaming"
+    Pause When Muted: "Jeda saat dibisukan"
     Buffering:
       Buffering: Buffering
       Description: Pilih seberapa banyak video yang dimuat pemutar lebih dahulu dan tetap dimuat.
@@ -1252,6 +1255,7 @@ Settings:
       System: Sistem (PATH atau jalur khusus)
       Managed: Dikelola oleh OpenTubeX
     Detected Version Template: 'Versi yt-dlp yang terdeteksi: {version}'
+    Outdated yt-dlp Template: 'yt-dlp {version} sudah usang. Perbarui ke {minimum} atau yang lebih baru, jika tidak video YouTube mungkin tidak dapat diputar.'
     Managed Not Downloaded: yt-dlp belum diunduh. Klik tombol di bawah untuk mengunduhnya.
     System yt-dlp Missing Warning: yt-dlp tidak ditemukan di sistem Anda. Pasang yt-dlp, tentukan jalur khusus di bawah, atau ubah sumber ke "Dikelola oleh OpenTubeX".
     Download yt-dlp: Unduh yt-dlp
@@ -1547,6 +1551,7 @@ Settings:
       Paid Promotion Badge: Lencana promosi berbayar
       A-B Repeat: Pengulangan A-B
       Full Screen Video Title: Judul video dalam jendela penuh dan layar penuh
+    Show Watch Dates: Tampilkan Tanggal Ditonton
   Data Settings:
     Backup separate profile data: "Cadangan ini juga berisi data {count} profil terpisah, yang dipulihkan ke profil tersebut."
     Subscription cache file: "File ini hanya menyimpan cache video dari langganan Anda, bukan salurannya. Pilih profiles.db atau ekspor langganan sebagai gantinya."
@@ -1613,6 +1618,7 @@ Settings:
     Individual data: "Data individual"
     Import: "Impor"
     Export: "Ekspor"
+    Import backup formats: "Format yang didukung: OpenTubeX (.zip), cadangan NewPipe (.zip)"
   Sync Settings:
     Signed Out After Restore: 'Sinkronisasi dikeluarkan karena data aplikasi ini dipulihkan dari cadangan atau perangkat lain. Masuk lagi untuk menyinkronkan perangkat ini.'
     Revoke Session Tabs Warning: "Kumpulan tab tersinkronisasi perangkat ini juga akan dihapus."
@@ -1868,6 +1874,7 @@ Settings:
     Revoke Failed: Anda telah keluar dari Twitch, tetapi Twitch tidak mengonfirmasi bahwa sesi masuk telah berakhir. Anda dapat memutuskannya di bagian Koneksi pada pengaturan Twitch Anda.
     Signed out by Twitch: Twitch mengakhiri sesi masuk. Masuk lagi di Pengaturan untuk terus menggunakan akun Anda.
     Sync Follows: Selaraskan kanal yang diikuti dengan Twitch
+    Earn Channel Points: "Dapatkan poin kanal dan rentetan tontonan"
     Synced: Diselaraskan dengan Twitch
     Sync Failed: "Tidak dapat menyelaraskan dengan Twitch: {error}"
 Tutorial:
@@ -1991,6 +1998,8 @@ Channel:
   Show refresh errors: "Tampilkan galat penyegaran"
   Track removed videos: Lacak video yang hilang
 Video:
+  RegionRestricted: 'Video ini tidak tersedia di negara Anda.'
+  RegionRestrictedAvailableIn: 'Video ini tidak tersedia di negara Anda. Video ini hanya tersedia di {countries}.'
   Live videos cannot be marked as watched: 'Siaran langsung dan video mendatang baru dapat ditandai sebagai sudah ditonton setelah selesai'
   Play in Background: "Putar di Latar Belakang"
   Info panel source: 'Sumber: {source}'
@@ -2381,6 +2390,7 @@ Video:
   Save Thumbnail: Simpan Thumbnail
   IP block account hint: OpenTubeX juga dapat memutar video ini dengan akun YouTube Anda. Masuk di Pengaturan > Akun & Sinkronisasi.
   Retry With YouTube Account: Coba lagi dengan akun YouTube
+  Watched On: Ditonton pada {date}
 Playlist:
   Playlist Already Preloaded: "Semua video dalam daftar putar sudah dimuat sebelumnya"
   Playlist Preload Progress: "Memuat video terlebih dahulu: {completed} dari {requested}"
@@ -2415,7 +2425,6 @@ Change Format:
     Legacy: Satu berkas yang menggabungkan video dan audio, terbatas pada resolusi rendah
     Audio: Hanya audio, berguna untuk menghemat lebar pita atau mendengarkan di latar belakang
   yt-dlp Fallback Template: 'yt-dlp tidak dapat menyediakan stream, menggunakan mesin bawaan sebagai gantinya: {error}'
-  yt-dlp Default Clients Fallback: Klien yt-dlp pilihan tidak dapat menyediakan stream yang bisa diputar, mencoba klien bawaan yt-dlp sebagai gantinya
   Built-in Fallback Template: 'Mesin bawaan tidak dapat memutar stream, mencoba yt-dlp sebagai gantinya: {error}'
 Share:
   Shared YouTube Link: "Tautan YouTube yang dibagikan"
@@ -2666,6 +2675,7 @@ Tooltips:
     Minimum Pause Before Rewinding: "Hanya mundur jika video dijeda setidaknya selama ini. Atur ke 0 untuk mundur setelah setiap jeda."
     Normalize Loudness: 'Mengecilkan volume video yang lebih keras daripada kebanyakan video agar volume tidak melonjak antarvideo. Video yang pelan tetap pada volumenya. Hanya berfungsi untuk video yang dimuat dengan API Lokal.'
     Pause on Stream Recovery: "Saat streaming video gagal dan pemutar memuatnya ulang atau beralih ke format atau mesin lain, pemutaran dijeda dan galat tetap ditampilkan di bagian atas pemutar sampai Anda menutupnya. Jika dinonaktifkan, pemutaran berlanjut dan galat muncul sebentar sebagai notifikasi."
+    Pause When Muted: "Menjeda video saat Anda membisukannya atau menurunkan volumenya ke 0, dan melanjutkannya saat Anda menaikkan volume lagi. Di Android dan iOS, ini juga berlaku untuk volume media perangkat."
     Continue Playback When Screen Is Locked: 'Menjaga audio tetap diputar di latar belakang dan menyediakan kontrol media Android. Nonaktifkan untuk menjeda saat aplikasi tidak lagi terlihat.'
     Switch to Audio in Background: 'Memutar format audio selama aplikasi berjalan di latar belakang atau layar mati, sehingga menghemat data dan baterai. Picture-in-Picture tetap menampilkan video. Video kembali saat Anda membuka aplikasi lagi. Memerlukan pemutaran yang berlanjut saat layar terkunci.'
     Ignore Headphone Controls: 'Mengabaikan perintah putar, jeda, dan lewati dari perangkat Bluetooth, headphone berkabel, dan tombol media pada keyboard, sehingga ketukan tidak sengaja pada earbud tidak mengganggu pemutaran. Kontrol di aplikasi dan di notifikasi media tetap berfungsi.'
@@ -2726,6 +2736,7 @@ Tooltips:
     Bedtime Reminder: "Menjeda video dan mengingatkan Anda untuk berhenti menonton antara waktu mulai dan waktu akhir."
     Shorten View Counts: Menampilkan jumlah penayangan, komentar dan suka komentar yang telah dibulatkan YouTube dalam bentuk singkat, misalnya 14 rb, bukan 14.000. Jumlah persis selalu ditampilkan penuh.
     Blocked Items: Sembunyikan menghapus video, daftar putar, dan saluran yang cocok dengan daftar di bawah. Buramkan menampilkannya secara buram hingga Anda membukanya. Tampilkan mengabaikan daftar tersebut.
+    Show Watch Dates: Menampilkan kapan terakhir kali Anda menonton video yang sudah ditonton di bawahnya dalam daftar video.
   Subscription Settings:
     Refresh These Feeds Together: "Saat Anda menyegarkan salah satu umpan yang dicentang, umpan lain yang dicentang langsung disegarkan setelahnya. Penyegaran otomatis tetap mengikuti interval masing-masing umpan."
     Fetch Feed on Startup: Jika diaktifkan, OpenTubeX otomatis mengambil umpan langganan saat aplikasi dimulai dan ketika jendela baru dibuka.
@@ -2764,6 +2775,7 @@ Tooltips:
     Always Show DeArrow Badge: Biarkan tombol DeArrow tetap terlihat pada video yang judul atau kelukunya diganti oleh DeArrow, bukan hanya saat kursor diarahkan ke atasnya.
   Twitch Account Settings:
     Sync Follows: Kanal yang Anda ikuti di Twitch juga diikuti di sini, dan kanal yang berhenti Anda ikuti di sana juga berhenti diikuti di sini. Mengikuti atau berhenti mengikuti kanal Twitch di sini juga melakukan hal yang sama di Twitch. Penyelarasan pertama hanya menambahkan kanal.
+    Earn Channel Points: "Saat Anda menonton siaran langsung, OpenTubeX memberi tahu Twitch setiap menit bahwa Anda sedang menonton, seperti yang dilakukan situs web Twitch, sehingga Anda mendapatkan poin kanal dan mempertahankan rentetan tontonan. Poin bonus diklaim untuk Anda. Tab penyamaran tidak melaporkan apa yang Anda tonton."
 The playlist is at the beginning. Enable loop to continue playing: Daftar putar berada di awal. Aktifkan pengulangan untuk melanjutkan pemutaran
 External link opening has been disabled in Settings → Privacy: Pembukaan tautan eksternal telah dinonaktifkan di Pengaturan → Privasi
 KeyboardShortcutPrompt:
@@ -3163,6 +3175,7 @@ Yattee Server:
     HTTPS required: Android hanya dapat memutar video dari server Yattee yang menggunakan HTTPS.
     Streams unavailable: Tidak dapat memuat stream video ini dari server Yattee. Gunakan “Uji Koneksi” di Pengaturan → Lanjutan untuk memeriksa server.
     Unreachable: Tidak dapat menghubungi server Yattee ({instance}). Periksa URL dan apakah server berjalan di Pengaturan → Lanjutan.
+    Invalid response: Server Yattee ({instance}) mengirim halaman web atau respons lain yang tidak dapat dibaca, bukan data yang diminta. Periksa URL di Pengaturan → Lanjutan dan apakah proksi di depan server memblokir permintaan tersebut.
 Yattee Fallback Warning: Permintaan ini melewati server Yattee yang Anda konfigurasi dan terhubung langsung ke YouTube, sehingga mengungkap alamat IP Anda.
 Update With Package Manager: 'Perbarui dengan {packageManager}:'
 Update Command Copied: 'Perintah pembaruan disalin'
@@ -3280,6 +3293,7 @@ Invidious:
     Unreachable: Tidak dapat menghubungi instans Invidious ({instance}). Instans mungkin sedang mati atau memblokir koneksi Anda. Coba instans lain di Pengaturan → Lanjutan.
     Unreachable Web: Tidak dapat menghubungi instans Invidious ({instance}). Instans mungkin sedang mati, memblokir koneksi Anda (misalnya VPN), atau tidak memiliki header CORS. Coba instans lain di Pengaturan → Lanjutan.
     Server error: Instans Invidious ({instance}) mengembalikan kesalahan (HTTP {status}).
+    Invalid response: Instans Invidious ({instance}) mengirim halaman web atau respons lain yang tidak dapat dibaca, bukan data yang diminta. Instans mungkin sedang membatasi permintaan atau memeriksa bot. Coba lagi nanti atau pilih instans lain di Pengaturan → Lanjutan.
 Thumbnail Saved: Thumbnail disimpan
 Thumbnail Save Failed: Tidak dapat menyimpan thumbnail. {error}
 Thumbnail File Not Found: Thumbnail yang disimpan tidak dapat ditemukan.
@@ -3315,6 +3329,35 @@ Twitch Account:
   Follow Failed: "Tidak dapat mengikuti {name} di Twitch: {error}"
   Unfollow Failed: "Tidak dapat berhenti mengikuti {name} di Twitch: {error}"
   Follows Synced: "Kanal yang diikuti diselaraskan dari Twitch: {added} ditambahkan, {removed} dihapus"
+  Channel Points: "Poin kanal"
+  Points Balance: "{name}: {points}"
+  Highlight My Message: "Sorot pesan saya"
+  Send a Message in Sub-Only Mode: "Kirim pesan dalam mode khusus pelanggan"
+  Unlock a Random Sub Emote: "Buka emote pelanggan acak"
+  Choose an Emote to Unlock: "Pilih emote untuk dibuka"
+  Modify a Single Emote: "Ubah satu emote"
+  Emote Modifiers:
+    Black and White: "Hitam putih"
+    Horizontal Flip: "Dibalik horizontal"
+    Sunglasses: "Kacamata hitam"
+    Squished: "Gepeng"
+    Thinking: "Berpikir"
+  Reward Paused: "Dijeda"
+  Reward Sold Out: "Habis untuk siaran ini"
+  Reward Cooldown: "Masa tunggu"
+  Reward Subscribers Only: "Khusus pelanggan"
+  Reward No Emotes: "Anda sudah memiliki semua emote"
+  Reward Loading: "Memuat…"
+  Reward Emotes Failed: "Emote Anda tidak dapat dimuat"
+  Reward Message: "Pesan Anda"
+  Redeem for: "Tukar dengan {points}"
+  No Rewards: "Kanal ini sedang tidak menawarkan hadiah untuk poin kanal."
+  Rewards Failed: "Tidak dapat memuat hadiah: {error}"
+  Not Enough Points: "Poin Anda tidak cukup untuk hadiah ini."
+  Reward Changed: "Kanal mengubah hadiah ini. Periksa lalu coba lagi."
+  Redeem Failed: "Tidak dapat menukar hadiah: {error}"
+  Reward Redeemed: "{reward} ditukar"
+  Emote Unlocked: "Emote {emote} dibuka"
 Emote Picker:
   Emotes: Emote
   Search Emotes: Cari emote
