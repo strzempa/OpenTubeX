@@ -85,9 +85,9 @@ test.describe('Home navigation', () => {
         const shelf = document.querySelector('[data-home-section="newSinceLastVisit"] [data-home-shelf]')
         if (shelf == null) return
         const width = shelf.getBoundingClientRect().width
-        // Two full rows of 300 px cards are a conservative bound: paging
+        // Three full rows of 300 px cards are a conservative bound: paging
         // controls take extra space.
-        const capacity = 2 * Math.max(1, Math.floor((width + 12) / (300 + 12)))
+        const capacity = 3 * Math.max(1, Math.floor((width + 12) / (300 + 12)))
         const count = shelf.querySelectorAll('.mediaGrid li').length
         if (count > capacity) window.navigationHomeOverflow = { count, capacity, width }
       })

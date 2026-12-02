@@ -75,6 +75,23 @@ test('Home shelves with two rows page by two rows of cards', () => {
     columns: 2,
     showControls: true,
   })
+  // A column limit widens the cards instead of adding a fifth column.
+  assert.deepEqual(getHomeShelfLayout(1700, 12, 300, 12, 3, 4), {
+    pageSize: 12,
+    columns: 4,
+    showControls: false,
+  })
+  assert.deepEqual(getHomeShelfLayout(1700, 20, 300, 12, 3, 4), {
+    pageSize: 12,
+    columns: 4,
+    showControls: true,
+  })
+  // Narrow shelves still drop columns below the minimum card width.
+  assert.deepEqual(getHomeShelfLayout(900, 20, 300, 12, 3, 4), {
+    pageSize: 6,
+    columns: 2,
+    showControls: true,
+  })
 })
 
 test('Home shelves mount only one card before their width is measured', () => {

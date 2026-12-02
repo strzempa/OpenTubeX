@@ -9,11 +9,13 @@ const DEFAULT_CONTROL_GAP = 8
  * @param {number} itemMinWidth
  * @param {number} itemGap
  * @param {number} [rows] how many rows of cards a page shows
+ * @param {number} [maxColumns] the most cards a row shows; wider shelves make the cards wider instead
  * @returns {{ pageSize: number, columns: number, showControls: boolean }}
  */
-export function getHomeShelfLayout(containerWidth, itemCount, itemMinWidth, itemGap, rows = 1) {
+export function getHomeShelfLayout(containerWidth, itemCount, itemMinWidth, itemGap, rows = 1, maxColumns = Infinity) {
   const normalizedItemCount = Math.max(0, Math.floor(itemCount))
   const normalizedRows = Math.max(1, Math.floor(rows))
+  const columnLimit = Math.max(1, Math.floor(maxColumns))
 
   if (!Number.isFinite(containerWidth) || containerWidth <= 0) {
     return {
@@ -25,7 +27,7 @@ export function getHomeShelfLayout(containerWidth, itemCount, itemMinWidth, item
     }
   }
 
-  const fullWidthCapacity = getCapacity(containerWidth, itemMinWidth, itemGap)
+  const fullWidthCapacity = Math.min(columnLimit, getCapacity(containerWidth, itemMinWidth, itemGap))
   if (normalizedItemCount <= fullWidthCapacity * normalizedRows) {
     return {
       pageSize: Math.max(1, normalizedItemCount),
@@ -35,7 +37,7 @@ export function getHomeShelfLayout(containerWidth, itemCount, itemMinWidth, item
   }
 
   const pageWidth = containerWidth - 2 * DEFAULT_CONTROL_SIZE - 2 * DEFAULT_CONTROL_GAP
-  const columns = getCapacity(pageWidth, itemMinWidth, itemGap)
+  const columns = Math.min(columnLimit, getCapacity(pageWidth, itemMinWidth, itemGap))
   return {
     pageSize: columns * normalizedRows,
     columns,

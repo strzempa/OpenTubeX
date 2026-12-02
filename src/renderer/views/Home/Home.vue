@@ -268,10 +268,11 @@
             :items="recommendations"
             :label="sectionLabel(section.id)"
             :item-min-width="MEDIA_CARD_MIN_WIDTH"
-            :rows="2"
+            :rows="LARGE_MEDIA_ROWS"
+            :max-columns="LARGE_MEDIA_COLUMNS"
           >
             <template #default="{ items }">
-              <ul class="mediaGrid">
+              <ul class="mediaGrid largeMedia">
                 <li
                   v-for="video in items"
                   :key="video.videoId"
@@ -340,10 +341,11 @@
           :items="newSubscriptionVideos"
           :label="sectionLabel(section.id)"
           :item-min-width="MEDIA_CARD_MIN_WIDTH"
-          :rows="2"
+          :rows="LARGE_MEDIA_ROWS"
+          :max-columns="LARGE_MEDIA_COLUMNS"
         >
           <template #default="{ items }">
-            <ul class="mediaGrid">
+            <ul class="mediaGrid largeMedia">
               <li
                 v-for="item in items"
                 :key="item.entry.videoId"
@@ -994,6 +996,9 @@ function recordRecommendationClick(video, event) {
 
 // Wide enough for the thumbnail and two lines of title beside it
 const MEDIA_CARD_MIN_WIDTH = 300
+// New videos and recommendations show fewer, bigger cards, three rows of at most four.
+const LARGE_MEDIA_ROWS = 3
+const LARGE_MEDIA_COLUMNS = 4
 // Keep the list bounded; older removals fall out of history long before this.
 const MAX_HIDDEN_CONTINUE_WATCHING_VIDEOS = 1000
 

@@ -110,6 +110,11 @@ const props = defineProps({
     type: Number,
     default: 1,
   },
+  /** The most cards a row shows; a wider shelf widens the cards instead. */
+  maxColumns: {
+    type: Number,
+    default: Infinity,
+  },
 })
 
 const { t } = useI18n()
@@ -124,7 +129,7 @@ let resizeObserver = null
 const tvLayout = computed(() => store.getters.getTvLayout)
 const layout = computed(() => tvLayout.value
   ? { pageSize: Math.max(1, props.items.length), columns: Math.max(1, props.items.length), showControls: false }
-  : getHomeShelfLayout(shelfWidth.value, props.items.length, props.itemMinWidth, props.itemGap, props.rows))
+  : getHomeShelfLayout(shelfWidth.value, props.items.length, props.itemMinWidth, props.itemGap, props.rows, props.maxColumns))
 const pageCount = computed(() => Math.max(1, Math.ceil(props.items.length / layout.value.pageSize)))
 const slideTransitionName = computed(() => `shelf-${slideDirection.value}`)
 const transitionDuration = computed(() => {

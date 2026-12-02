@@ -125,7 +125,7 @@ const homeSeed = {
     _id: HOME_CHANNEL_ID,
     videos: [
       subscriptionVideo('homefeed001', 'New Home video', { published: now - 3_600_000 }),
-      ...Array.from({ length: 11 }, (_, index) => subscriptionVideo(
+      ...Array.from({ length: 15 }, (_, index) => subscriptionVideo(
           `homeold${String(index + 1).padStart(4, '0')}`,
           `Older Home video ${index + 1}`,
           { published: now - (index + 2) * 3_600_000 }

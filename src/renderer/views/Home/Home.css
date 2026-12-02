@@ -161,6 +161,11 @@
   transition: background-color var(--motion-fast-effects), color var(--motion-fast-effects), border-radius var(--motion-fast-spatial);
 }
 
+/* Bigger cards give the thumbnail most of the extra width. */
+.largeMedia a {
+  grid-template-columns: minmax(144px, 1fr) minmax(0, 1fr);
+}
+
 .mediaGrid a:active {
   border-radius: var(--shape-corner-small);
 }
@@ -289,6 +294,10 @@
   aspect-ratio: 16 / 9;
   border-radius: var(--shape-corner-small);
   background-color: var(--card-bg-color);
+}
+
+.largeMedia .mediaThumbnail {
+  inline-size: 100%;
 }
 
 .mediaThumbnail img,
