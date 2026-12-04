@@ -1,8 +1,8 @@
 // @ts-check
 import { app } from 'electron'
 import { spawn } from 'node:child_process'
-import { existsSync } from 'node:fs'
-import { open, readFile } from 'node:fs/promises'
+import { existsSync, rmSync, writeFileSync } from 'node:fs'
+import { open, readFile, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
 
@@ -16,14 +16,19 @@ const STATE_DIR = path.join(homedir(), '.local', 'share', 'opentubex-updater')
 const LOG = path.join(homedir(), 'Library', 'Logs', 'opentubex-update.log')
 const LOG_LINE = /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d (.+)$/
 const INSTALLED_APP = '/Applications/OpenTubeX.app'
+// The exit code of the last run this app started
+const RUN_STATUS = path.join(STATE_DIR, 'last-run.status')
+// Makes the run after the app quits open it again
+const REOPEN_MARKER = path.join(STATE_DIR, 'reopen-after-install')
 // Starting the app checks for a new commit once it has settled, so the build doesn't slow down its start.
 const LAUNCH_CHECK_DELAY_MS = 30_000
+// A run can take a moment to take the updater's lock after it starts.
+const LOCK_GRACE_MS = 10_000
 
-/** @type {import('node:child_process').ChildProcess | null} */
-let child = null
 let startedAt = 0
-let failed = false
 let installScheduled = false
+/** @type {ReturnType<typeof setInterval> | undefined} */
+let runWatcher
 
 function isAvailable() {
   return process.platform === 'darwin' && existsSync(SCRIPT)
@@ -40,6 +45,30 @@ function isInstalledApp() {
 
 function hasStagedBuild() {
   return existsSync(path.join(STATE_DIR, 'staged', 'OpenTubeX.app'))
+}
+
+/**
+ * Starts a shell script that keeps running on its own. The shell that starts it exits at once,
+ * so the app holds no child process: Node waits for its children when the app exits, which
+ * would keep the app from quitting and the updater from replacing it.
+ * @param {string} script
+ * @param {string[]} args the script's $0, $1 and so on
+ */
+function startDetached(script, args) {
+  spawn('/bin/bash', ['-c', 'nohup /bin/bash -c "$0" "$@" </dev/null >/dev/null 2>&1 &', script, ...args], {
+    stdio: 'ignore'
+  })
+}
+
+/** The exit code of the last run this app started, once it has ended */
+async function readRunExitCode() {
+  if (startedAt === 0) return null
+  try {
+    if ((await stat(RUN_STATUS)).mtimeMs < startedAt - 1000) return null
+    return Number((await readFile(RUN_STATUS, 'utf8')).trim())
+  } catch {
+    return null
+  }
 }
 
 /** @param {string} name */
@@ -92,18 +121,19 @@ async function readLastLogMessage() {
 
 async function getStatus() {
   if (!isAvailable()) return { available: false }
-  const [installedCommit, stagedCommit, repositoryUrl, lockHeld, lastLog] = await Promise.all([
+  const [installedCommit, stagedCommit, repositoryUrl, lockHeld, lastLog, exitCode] = await Promise.all([
     readState('installed.commit'),
     readState('staged.commit'),
     readRepositoryUrl(),
     isLockHeld(),
-    readLastLogMessage()
+    readLastLogMessage(),
+    readRunExitCode()
   ])
-  const running = child !== null || lockHeld
+  const running = lockHeld || (exitCode === null && startedAt > 0 && Date.now() - startedAt < LOCK_GRACE_MS)
   return {
     available: true,
     running,
-    failed: !running && failed,
+    failed: !running && exitCode !== null && exitCode !== 0,
     installedCommit,
     stagedCommit: hasStagedBuild() ? stagedCommit : '',
     repositoryUrl,
@@ -116,63 +146,60 @@ async function broadcastStatus() {
   sendToAppWindows(IpcChannels.FORK_UPDATE_STATUS_CHANGED, await getStatus())
 }
 
-async function startUpdate() {
-  if (!isAvailable() || child !== null || await isLockHeld()) return getStatus()
-  // The run writes to the updater's log, and keeps going when the app quits meanwhile.
-  const log = await open(LOG, 'a')
-  try {
-    startedAt = Date.now()
-    failed = false
-    // At a low priority, so a build doesn't make playback stutter
-    child = spawn('/usr/bin/nice', ['-n', '10', '/bin/bash', SCRIPT], { detached: true, stdio: ['ignore', log.fd, log.fd] })
-  } finally {
-    await log.close()
-  }
-  child.once('error', () => { failed = true })
-  child.once('exit', (code) => {
-    failed ||= code !== 0
-    child = null
+/** Tells the windows when a run ends, as nothing else reports it */
+function watchRun() {
+  clearInterval(runWatcher)
+  runWatcher = setInterval(async () => {
+    if ((await getStatus()).running) return
+    clearInterval(runWatcher)
     broadcastStatus()
-  })
-  child.unref()
+  }, 3000)
+  runWatcher.unref()
+}
+
+async function startUpdate() {
+  if (!isAvailable() || (await getStatus()).running) return getStatus()
+  startedAt = Date.now()
+  // At a low priority, so a build doesn't make playback stutter. The run writes to the updater's
+  // log and keeps going when the app quits meanwhile, then installs its build itself.
+  startDetached('/usr/bin/nice -n 10 /bin/bash "$0" >> "$1" 2>&1; echo $? > "$2"', [SCRIPT, LOG, RUN_STATUS])
+  watchRun()
   return getStatus()
 }
 
 /**
- * Runs the updater once this app has quit, which installs a finished build then.
- * @param {boolean} reopen whether to open the app again afterwards
+ * Runs the updater once this app has quit, which installs a finished build then, or gets
+ * and builds a newer commit first. It starts now because the app can't start it while quitting.
  */
-function installAfterQuit(reopen) {
+function installAfterQuit() {
   if (installScheduled) return
   installScheduled = true
-  // Waits for every OpenTubeX process to end, as the updater installs only then.
-  const script = 'while kill -0 "$3" 2>/dev/null; do sleep 1; done; sleep 2; "$0" >> "$1" 2>&1; [ "$4" = 1 ] && open "$2"'
-  spawn('/bin/bash', ['-c', script, SCRIPT, LOG, appBundlePath(), String(process.pid), reopen ? '1' : '0'], {
-    detached: true,
-    stdio: 'ignore'
-  }).unref()
+  // Waits for the app's main process to end, as the updater installs only after that.
+  const waiter = 'while kill -0 "$3" 2>/dev/null; do sleep 1; done; sleep 2; ' +
+    '/usr/bin/nice -n 10 /bin/bash "$0" >> "$1" 2>&1; if [ -f "$4" ]; then rm -f "$4"; open "$2"; fi'
+  startDetached(waiter, [SCRIPT, LOG, appBundlePath(), String(process.pid), REOPEN_MARKER])
 }
 
 /** Quits so the updater can replace the app, which then opens again */
 function installAndRestart() {
   if (!isAvailable()) return
-  installAfterQuit(true)
+  writeFileSync(REOPEN_MARKER, '')
+  installAfterQuit()
   app.quit()
 }
 
 /**
  * Checks the fork for a new commit after the app starts and builds it in the background.
- * A finished build is installed when the app quits, so the next start runs it. A run that
- * is still building when the app quits installs its build itself.
+ * A finished build replaces the app after it quits, so the next start runs it.
  */
 export function startForkUpdateOnLaunch() {
   if (!isInstalledApp()) return
+  // Left by a restart that didn't happen, it would reopen the app after a quit.
+  rmSync(REOPEN_MARKER, { force: true })
+  installAfterQuit()
   setTimeout(() => {
     startUpdate().catch(error => console.error('Failed to start the fork updater', error))
   }, LAUNCH_CHECK_DELAY_MS).unref()
-  app.on('quit', () => {
-    if (hasStagedBuild()) installAfterQuit(false)
-  })
 }
 
 export function setupForkUpdaterIpc() {
