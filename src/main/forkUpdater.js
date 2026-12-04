@@ -15,14 +15,31 @@ const SCRIPT = path.join(homedir(), '.local', 'bin', 'opentubex-update')
 const STATE_DIR = path.join(homedir(), '.local', 'share', 'opentubex-updater')
 const LOG = path.join(homedir(), 'Library', 'Logs', 'opentubex-update.log')
 const LOG_LINE = /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d (.+)$/
+const INSTALLED_APP = '/Applications/OpenTubeX.app'
+// Starting the app checks for a new commit once it has settled, so the build doesn't slow down its start.
+const LAUNCH_CHECK_DELAY_MS = 30_000
 
 /** @type {import('node:child_process').ChildProcess | null} */
 let child = null
 let startedAt = 0
 let failed = false
+let installScheduled = false
 
 function isAvailable() {
   return process.platform === 'darwin' && existsSync(SCRIPT)
+}
+
+function appBundlePath() {
+  return path.resolve(app.getPath('exe'), '..', '..', '..')
+}
+
+/** Only the app the updater installs updates itself, not development or E2E builds */
+function isInstalledApp() {
+  return isAvailable() && appBundlePath() === INSTALLED_APP && !process.env.OPENTUBEX_E2E_USER_DATA_DIR
+}
+
+function hasStagedBuild() {
+  return existsSync(path.join(STATE_DIR, 'staged', 'OpenTubeX.app'))
 }
 
 /** @param {string} name */
@@ -88,7 +105,7 @@ async function getStatus() {
     running,
     failed: !running && failed,
     installedCommit,
-    stagedCommit: existsSync(path.join(STATE_DIR, 'staged', 'OpenTubeX.app')) ? stagedCommit : '',
+    stagedCommit: hasStagedBuild() ? stagedCommit : '',
     repositoryUrl,
     // Only messages from this run, so an old one doesn't read as its progress
     message: !running || lastLog.loggedAt >= startedAt - 1000 ? lastLog.message : ''
@@ -106,7 +123,8 @@ async function startUpdate() {
   try {
     startedAt = Date.now()
     failed = false
-    child = spawn('/bin/bash', [SCRIPT], { detached: true, stdio: ['ignore', log.fd, log.fd] })
+    // At a low priority, so a build doesn't make playback stutter
+    child = spawn('/usr/bin/nice', ['-n', '10', '/bin/bash', SCRIPT], { detached: true, stdio: ['ignore', log.fd, log.fd] })
   } finally {
     await log.close()
   }
@@ -120,14 +138,41 @@ async function startUpdate() {
   return getStatus()
 }
 
+/**
+ * Runs the updater once this app has quit, which installs a finished build then.
+ * @param {boolean} reopen whether to open the app again afterwards
+ */
+function installAfterQuit(reopen) {
+  if (installScheduled) return
+  installScheduled = true
+  // Waits for every OpenTubeX process to end, as the updater installs only then.
+  const script = 'while kill -0 "$3" 2>/dev/null; do sleep 1; done; sleep 2; "$0" >> "$1" 2>&1; [ "$4" = 1 ] && open "$2"'
+  spawn('/bin/bash', ['-c', script, SCRIPT, LOG, appBundlePath(), String(process.pid), reopen ? '1' : '0'], {
+    detached: true,
+    stdio: 'ignore'
+  }).unref()
+}
+
 /** Quits so the updater can replace the app, which then opens again */
 function installAndRestart() {
   if (!isAvailable()) return
-  const appBundle = path.resolve(app.getPath('exe'), '..', '..', '..')
-  // Waits for every OpenTubeX process to end, as the updater installs only then.
-  const script = 'while kill -0 "$3" 2>/dev/null; do sleep 1; done; sleep 2; "$0" >> "$1" 2>&1; open "$2"'
-  spawn('/bin/bash', ['-c', script, SCRIPT, LOG, appBundle, String(process.pid)], { detached: true, stdio: 'ignore' }).unref()
+  installAfterQuit(true)
   app.quit()
+}
+
+/**
+ * Checks the fork for a new commit after the app starts and builds it in the background.
+ * A finished build is installed when the app quits, so the next start runs it. A run that
+ * is still building when the app quits installs its build itself.
+ */
+export function startForkUpdateOnLaunch() {
+  if (!isInstalledApp()) return
+  setTimeout(() => {
+    startUpdate().catch(error => console.error('Failed to start the fork updater', error))
+  }, LAUNCH_CHECK_DELAY_MS).unref()
+  app.on('quit', () => {
+    if (hasStagedBuild()) installAfterQuit(false)
+  })
 }
 
 export function setupForkUpdaterIpc() {

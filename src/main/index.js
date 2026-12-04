@@ -124,7 +124,7 @@ import { setupPowerSaveBlockerIpc } from './powerSaveBlockerIpc'
 import { setupScreenshotFolderIpc } from './screenshotFolderIpc'
 import { saveClosedAppThumbnails, setupThumbnailSavingIpc } from './thumbnailSavingIpc'
 import { setupBackupIpc } from './backupIpc'
-import { setupForkUpdaterIpc } from './forkUpdater'
+import { setupForkUpdaterIpc, startForkUpdateOnLaunch } from './forkUpdater'
 import { setupLibraryNotices } from './libraryNotices'
 import { setupLiveReminderIpc } from './liveReminderIpc'
 import { getSystemAccentColor, setupSystemInfoIpc } from './systemInfoIpc'
@@ -2840,6 +2840,7 @@ function runApp() {
 
   setupBackupIpc({ createBackupArchive, updateSettingFromMain, checkScheduledBackup })
   setupForkUpdaterIpc()
+  startForkUpdateOnLaunch()
 
   setupScreenshotFolderIpc()
   setupThumbnailSavingIpc()
