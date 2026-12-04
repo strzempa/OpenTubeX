@@ -6,8 +6,8 @@
   align-items: center;
   background-color: var(--tab-bar-color);
   box-shadow: none;
-  block-size: var(--top-tab-bar-height, 32px);
-  min-block-size: var(--top-tab-bar-height, 32px);
+  block-size: var(--top-tab-bar-height, 38px);
+  min-block-size: var(--top-tab-bar-height, 38px);
   padding-inline: var(--tab-bar-inline-padding);
   gap: 2px;
   user-select: none;
@@ -103,7 +103,7 @@
   gap: 6px;
   min-inline-size: var(--fixed-tab-width, 100px);
   max-inline-size: var(--fixed-tab-width, 200px);
-  block-size: 30px;
+  block-size: 36px;
   padding-inline: 10px;
   padding-block: 0;
   border: 1px solid transparent;
@@ -157,13 +157,13 @@
 
 .collapsedTabGroup svg {
   flex: 0 0 auto;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .collapsedTabGroupName {
   color: var(--primary-text-color);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 20px;
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -218,7 +218,7 @@
 }
 
 .newTabIcon {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .tabBarActions {
@@ -238,8 +238,8 @@
   --tab-bar-block-gap: 2px;
 
   box-shadow: none;
-  block-size: var(--bottom-tab-bar-height, 34px);
-  min-block-size: var(--bottom-tab-bar-height, 34px);
+  block-size: var(--bottom-tab-bar-height, 40px);
+  min-block-size: var(--bottom-tab-bar-height, 40px);
   position: fixed;
   inset-block: auto 0;
 }

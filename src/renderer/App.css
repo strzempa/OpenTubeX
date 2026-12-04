@@ -86,8 +86,10 @@
   /* Reserve the scrollbar's room even without one, so the gaps around the tabs
      and the bar's height stay the same. */
   --horizontal-tab-scrollbar-space: var(--scrollbar-track-width);
-  --top-tab-bar-height: calc(32px + var(--horizontal-tab-scrollbar-space));
-  --bottom-tab-bar-height: calc(34px + var(--horizontal-tab-scrollbar-space));
+
+  /* Tabs are 36px tall with 14px titles, so they stay readable */
+  --top-tab-bar-height: calc(38px + var(--horizontal-tab-scrollbar-space));
+  --bottom-tab-bar-height: calc(40px + var(--horizontal-tab-scrollbar-space));
   --top-nav-height: 60px;
   --mobile-nav-content-height: 60px;
   --progress-bar-height: 10px;

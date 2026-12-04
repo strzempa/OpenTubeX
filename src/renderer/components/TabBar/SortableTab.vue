@@ -359,7 +359,7 @@ watch(tabAvatarUrl, (avatarUrl) => {
   background-color: var(--tab-background-color);
   border-radius: var(--shape-corner-large);
   cursor: pointer;
-  block-size: 30px;
+  block-size: 36px;
 
   /* Without a configured fixed width, tabs size to their content within these
      bounds. `--fixed-tab-width` (set by the tab bar) pins both ends together. */
@@ -455,11 +455,18 @@ watch(tabAvatarUrl, (avatarUrl) => {
   gap: 6px;
   flex: 1;
   min-inline-size: 0;
-  block-size: 16px;
+  block-size: 20px;
   white-space: nowrap;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--primary-text-color);
+}
+
+/* Vertical tabs have a height the user picks, which can be too low for the larger titles */
+.tab.vertical .tabTitle {
+  block-size: 16px;
   font-size: 12px;
   line-height: 16px;
-  color: var(--primary-text-color);
 }
 
 .tab.unloaded .tabTitle {
@@ -525,16 +532,16 @@ watch(tabAvatarUrl, (avatarUrl) => {
 }
 
 .tabAvatar {
-  inline-size: 16px;
-  block-size: 16px;
+  inline-size: 18px;
+  block-size: 18px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
 }
 
 .tabPageIcon {
-  inline-size: 13px;
-  font-size: 12px;
+  inline-size: 15px;
+  font-size: 14px;
   color: var(--secondary-text-color);
   flex-shrink: 0;
 }
