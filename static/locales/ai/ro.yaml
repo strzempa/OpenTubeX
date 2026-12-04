@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Mix"
   Recommendation topics: "Subiectele recomandărilor"
+  Remove from Home: "Elimină de pe pagina principală"
+  Removed from Home: "Eliminat de pe pagina principală. Este încă în Abonamente."
+  Will not recommend again: "Acest videoclip nu va mai fi recomandat"
   Keep disabled and hide this section: "Păstrează dezactivat și ascunde această secțiune"
   Familiar description: "Preferă videoclipuri nevizionate de la canale care îți plac deja."
   Balanced description: "Combină canale cunoscute cu unele noi care corespund intereselor tale."

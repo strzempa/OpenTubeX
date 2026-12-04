@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Mix"
   Recommendation topics: "Témata doporučení"
+  Remove from Home: "Odebrat z domovské stránky"
+  Removed from Home: "Odebráno z domovské stránky. Video zůstává v Odběrech."
+  Will not recommend again: "Toto video už nebude doporučováno"
   Keep disabled and hide this section: "Ponechat vypnuté a skrýt tuto sekci"
   Familiar description: "Upřednostnit nezhlédnutá videa z kanálů, které už máte rádi."
   Balanced description: "Kombinovat známé kanály s novými, které odpovídají vašim zájmům."

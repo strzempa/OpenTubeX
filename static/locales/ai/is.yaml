@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Blanda"
   Recommendation topics: "Efni meðmæla"
+  Remove from Home: "Fjarlægja af heimasíðu"
+  Removed from Home: "Fjarlægt af heimasíðu. Það er enn í Áskriftum."
+  Will not recommend again: "Þetta myndskeið verður ekki mælt með aftur"
   Keep disabled and hide this section: "Halda óvirku og fela þennan hluta"
   Familiar description: "Veldu frekar óséð myndskeið frá rásum sem þér líkar þegar við."
   Balanced description: "Blandaðu kunnuglegum rásum við nýjar sem passa við áhugamál þín."

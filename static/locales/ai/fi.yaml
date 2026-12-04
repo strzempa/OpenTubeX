@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Sekoitus"
   Recommendation topics: "Suositusten aiheet"
+  Remove from Home: "Poista etusivulta"
+  Removed from Home: "Poistettu etusivulta. Se on yhä Tilauksissa."
+  Will not recommend again: "Tätä videota ei enää suositella"
   Keep disabled and hide this section: "Pidä poissa käytöstä ja piilota tämä osio"
   Familiar description: "Suosi katsomattomia videoita kanavilta, joista jo pidät."
   Balanced description: "Yhdistä tuttuja kanavia uusiin, kiinnostuksenkohteitasi vastaaviin kanaviin."

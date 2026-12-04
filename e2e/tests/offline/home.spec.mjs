@@ -232,6 +232,20 @@ test('shows local activity and keeps Home customization after relaunch', async (
   await expect(newSinceLastVisit.locator('[aria-hidden="true"][data-home-shelf-page]')).toHaveCount(0)
   await expect(newSinceLastVisit.getByText('New Home video', { exact: true })).toBeVisible()
 
+  // Removing a new subscription video hides it from Home only, with Undo.
+  const savedHiddenSubscriptionIds = () => page.evaluate(async findAction => {
+    const settings = await window.ftElectron.dbSettings(findAction)
+    return settings.find(setting => setting._id === 'homeHiddenSubscriptionVideoIds')?.value ?? []
+  }, DBActions.GENERAL.FIND)
+  const newHomeVideo = newSinceLastVisit.getByRole('link', { name: /New Home video/ })
+  const removeNewHomeVideo = newSinceLastVisit.getByRole('button', { name: 'Remove from Home: New Home video', exact: true })
+  await removeNewHomeVideo.click()
+  await expect(newHomeVideo).toHaveCount(0)
+  await expect.poll(savedHiddenSubscriptionIds).toEqual(['homefeed001'])
+  await page.locator('.toast', { hasText: 'Removed from Home' }).getByRole('button', { name: 'Undo' }).click()
+  await expect(newHomeVideo).toBeVisible()
+  await expect.poll(savedHiddenSubscriptionIds).toEqual([])
+
   // Removing a video from Continue watching keeps keyboard focus in the shelf
   // and offers Undo.
   const savedHiddenVideoIds = () => page.evaluate(async findAction => {
@@ -315,6 +329,9 @@ test('opens the subscriptions New feed from its Home summary', async ({ page }) 
   await goTo(page, 'home')
 
   const section = page.locator('[data-home-section="newSinceLastVisit"]')
+  // A video removed from Home with its X stays in Subscriptions.
+  await section.getByRole('button', { name: 'Remove from Home: New Home video', exact: true }).click()
+  await expect(section.getByText('New Home video', { exact: true })).toHaveCount(0)
   await section.getByRole('link', { name: 'View all' }).click()
 
   await expect(page).toHaveURL(/#\/subscriptions\?tab=new$/)

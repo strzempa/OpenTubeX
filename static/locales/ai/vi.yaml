@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Kết hợp"
   Recommendation topics: "Chủ đề đề xuất"
+  Remove from Home: "Xóa khỏi Trang chủ"
+  Removed from Home: "Đã xóa khỏi Trang chủ. Video vẫn có trong Kênh đăng ký."
+  Will not recommend again: "Video này sẽ không được đề xuất nữa"
   Keep disabled and hide this section: "Giữ trạng thái tắt và ẩn mục này"
   Familiar description: "Ưu tiên video chưa xem từ các kênh bạn đã yêu thích."
   Balanced description: "Kết hợp các kênh quen thuộc với kênh mới phù hợp với sở thích của bạn."

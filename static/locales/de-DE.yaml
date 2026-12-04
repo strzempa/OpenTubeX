@@ -122,6 +122,9 @@ Search Filters:
 Home Page:
   Mix: "Mix"
   Recommendation topics: "Empfehlungsthemen"
+  Remove from Home: "Von der Startseite entfernen"
+  Removed from Home: "Von der Startseite entfernt. Es bleibt in den Abos."
+  Will not recommend again: "Dieses Video wird nicht mehr empfohlen"
   Keep disabled and hide this section: "Deaktiviert lassen und diesen Abschnitt ausblenden"
   Familiar description: "Bevorzuge ungesehene Videos von Kanälen, die du bereits magst."
   Balanced description: "Mische vertraute Kanäle mit neuen, die zu deinen Interessen passen."

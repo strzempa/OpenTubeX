@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Karışık"
   Recommendation topics: "Öneri konuları"
+  Remove from Home: "Ana sayfadan kaldır"
+  Removed from Home: "Ana sayfadan kaldırıldı. Abonelikler bölümünde hâlâ duruyor."
+  Will not recommend again: "Bu video bir daha önerilmeyecek"
   Keep disabled and hide this section: "Devre dışı bırakılmış olarak tut ve bu bölümü gizle"
   Familiar description: "Zaten sevdiğiniz kanallardan izlemediğiniz videolara öncelik verin."
   Balanced description: "Tanıdık kanalları ilgi alanlarınıza uyan yeni kanallarla harmanlayın."

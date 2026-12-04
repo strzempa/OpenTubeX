@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Mix"
   Recommendation topics: "Sujets des recommandations"
+  Remove from Home: "Retirer de l'accueil"
+  Removed from Home: "Retiré de l'accueil. La vidéo reste dans les abonnements."
+  Will not recommend again: "Cette vidéo ne sera plus recommandée"
   Keep disabled and hide this section: "Garder les recommandations désactivées et masquer cette section"
   Familiar description: "Privilégier les vidéos non vues de chaînes que vous appréciez déjà."
   Balanced description: "Mélanger des chaînes connues et de nouvelles chaînes correspondant à vos centres d’intérêt."

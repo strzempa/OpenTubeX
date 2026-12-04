@@ -146,6 +146,7 @@
                 :key="video.videoId"
                 :class="{ removableMedia: !tvLayout }"
                 :data-continue-watching-id="video.videoId"
+                :data-home-video-id="video.videoId"
               >
                 <RouterLink
                   :to="continueWatchingRoute(video)"
@@ -306,6 +307,8 @@
                     throttle: 1000,
                     throttleOptions: { leading: false },
                   }"
+                  :class="{ removableMedia: !tvLayout }"
+                  :data-home-video-id="video.videoId"
                 >
                   <RouterLink
                     :to="`/watch/${video.videoId}`"
@@ -333,6 +336,16 @@
                       <HomeMediaStats :video="video" />
                     </span>
                   </RouterLink>
+                  <FtIconButton
+                    v-if="!tvLayout"
+                    class="removeMediaButton"
+                    :title="t('Display Label', { label: t('Home Page.Not interested'), value: video.title })"
+                    :icon="['fas', 'xmark']"
+                    :size="14"
+                    :padding="7"
+                    theme="base-no-default"
+                    @click="dismissRecommendation(video)"
+                  />
                 </li>
               </ul>
             </template>
@@ -374,6 +387,8 @@
               <li
                 v-for="item in items"
                 :key="item.entry.videoId"
+                :class="{ removableMedia: !tvLayout }"
+                :data-home-video-id="item.entry.videoId"
               >
                 <FtBlockedItem
                   :blocked="isBlurredByBlockLists(item.entry, { useChannelsHidden: false })"
@@ -404,6 +419,16 @@
                     </span>
                   </RouterLink>
                 </FtBlockedItem>
+                <FtIconButton
+                  v-if="!tvLayout"
+                  class="removeMediaButton"
+                  :title="t('Display Label', { label: t('Home Page.Remove from Home'), value: item.entry.title })"
+                  :icon="['fas', 'xmark']"
+                  :size="14"
+                  :padding="7"
+                  theme="base-no-default"
+                  @click="hideNewSubscriptionVideo(item.entry)"
+                />
               </li>
             </ul>
           </template>
@@ -751,7 +776,10 @@ const recentDownloadEntries = computed(() => getRecentDownloads(store.getters.ge
   .map(download => ({ download, route: downloadRoute(download) })))
 const newSubscriptionEntries = useHomeNewSubscriptionEntries()
 // Home suggests videos to watch; Shorts, live streams and posts stay in Subscriptions.
-const newSubscriptionVideos = computed(() => newSubscriptionEntries.value.filter(item => item.category === 'videos'))
+// Videos removed from Home with their X stay in Subscriptions.
+const hiddenNewSubscriptionIds = computed(() => new Set(store.getters.getHomeHiddenSubscriptionVideoIds))
+const newSubscriptionVideos = computed(() => newSubscriptionEntries.value
+  .filter(item => item.category === 'videos' && !hiddenNewSubscriptionIds.value.has(item.entry.videoId)))
 const newSubscriptionFeedRoute = Object.freeze({
   path: '/subscriptions',
   query: { tab: 'new' },
@@ -1058,46 +1086,90 @@ const MEDIA_CARD_MIN_WIDTH = 300
 // New videos and recommendations show fewer, bigger cards, three rows of at most four.
 const LARGE_MEDIA_ROWS = 3
 const LARGE_MEDIA_COLUMNS = 4
-// Keep the list bounded; older removals fall out of history long before this.
-const MAX_HIDDEN_CONTINUE_WATCHING_VIDEOS = 1000
+// Keep the lists bounded; older removals fall out of history and the feed long before this.
+const MAX_HIDDEN_HOME_VIDEOS = 1000
+
+/** Adds a video ID to a hidden list setting, or removes it again for Undo. */
+function hiddenIdsUpdate(videoId, hide) {
+  return hiddenIds => {
+    if (hiddenIds.includes(videoId) === hide) return hiddenIds
+    return hide ? [...hiddenIds, videoId].slice(-MAX_HIDDEN_HOME_VIDEOS) : hiddenIds.filter(id => id !== videoId)
+  }
+}
 
 /**
- * Removes a video from Continue watching for good, with Undo.
+ * Removes a card from a Home shelf, with Undo.
  * Focus moves to the card that takes its place, so keyboard users stay in the shelf.
+ * @param {object} options
+ * @param {string} options.sectionId
+ * @param {string[]} options.videoIds the shelf's video IDs before the removal
+ * @param {string} options.videoId
+ * @param {() => Promise<boolean>} options.remove
+ * @param {() => unknown} options.undo
+ * @param {string} options.message
  */
-async function hideContinueWatchingVideo(video) {
-  const { videoId } = video
-  const ids = continueWatching.value.map(entry => entry.videoId)
-  const index = ids.indexOf(videoId)
-  const focusTarget = ids[index + 1] ?? ids[index - 1]
-
-  const saved = store.dispatch('updateContinueWatchingHiddenVideoIds', hiddenIds => (
-    hiddenIds.includes(videoId)
-      ? hiddenIds
-      : [...hiddenIds, videoId].slice(-MAX_HIDDEN_CONTINUE_WATCHING_VIDEOS)
-  ))
+async function removeHomeVideo({ sectionId, videoIds, videoId, remove, undo, message }) {
+  const index = videoIds.indexOf(videoId)
+  const focusTarget = videoIds[index + 1] ?? videoIds[index - 1]
+  const saved = remove()
 
   await nextTick()
-  const section = homePage.value?.querySelector('[data-home-section="continueWatching"]')
+  const section = homePage.value?.querySelector(`[data-home-section="${sectionId}"]`)
   const target = focusTarget != null
-    ? section?.querySelector(`[data-continue-watching-id="${CSS.escape(focusTarget)}"] a`)
+    ? section?.querySelector(`[data-home-video-id="${CSS.escape(focusTarget)}"] a`)
     : null
   // The last card leaves no shelf behind, so fall back to the page.
   ;(target ?? homePage.value?.querySelector('.homeIntro button, .homeSection a, .homeSection button'))?.focus()
 
   if (!await saved) return
   showToast({
-    message: t('Home Page.Removed from Continue watching'),
+    message,
     time: 5000,
     icon: ['fas', 'xmark'],
     buttons: [{
       label: t('Undo'),
       icon: ['fas', 'arrow-rotate-left'],
       primary: true,
-      action: () => store.dispatch('updateContinueWatchingHiddenVideoIds', hiddenIds => (
-        hiddenIds.includes(videoId) ? hiddenIds.filter(id => id !== videoId) : hiddenIds
-      )),
+      action: undo,
     }],
+  })
+}
+
+/** Removes a video from Continue watching for good. */
+function hideContinueWatchingVideo(video) {
+  const { videoId } = video
+  return removeHomeVideo({
+    sectionId: 'continueWatching',
+    videoIds: continueWatching.value.map(entry => entry.videoId),
+    videoId,
+    remove: () => store.dispatch('updateContinueWatchingHiddenVideoIds', hiddenIdsUpdate(videoId, true)),
+    undo: () => store.dispatch('updateContinueWatchingHiddenVideoIds', hiddenIdsUpdate(videoId, false)),
+    message: t('Home Page.Removed from Continue watching'),
+  })
+}
+
+/** Removes a new subscription video from Home; Subscriptions still lists it. */
+function hideNewSubscriptionVideo(video) {
+  const { videoId } = video
+  return removeHomeVideo({
+    sectionId: 'newSinceLastVisit',
+    videoIds: newSubscriptionVideos.value.map(item => item.entry.videoId),
+    videoId,
+    remove: () => store.dispatch('updateHomeHiddenSubscriptionVideoIds', hiddenIdsUpdate(videoId, true)),
+    undo: () => store.dispatch('updateHomeHiddenSubscriptionVideoIds', hiddenIdsUpdate(videoId, false)),
+    message: t('Home Page.Removed from Home'),
+  })
+}
+
+/** Hides a recommendation and keeps it out of later feeds. */
+function dismissRecommendation(video) {
+  return removeHomeVideo({
+    sectionId: 'recommendations',
+    videoIds: recommendations.value.map(entry => entry.videoId),
+    videoId: video.videoId,
+    remove: () => recommendationFeedback(video, 'dismiss'),
+    undo: () => recommendationFeedback(video, 'clearFeedback'),
+    message: t('Home Page.Will not recommend again'),
   })
 }
 

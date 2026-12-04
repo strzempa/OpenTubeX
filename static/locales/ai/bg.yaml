@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Микс"
   Recommendation topics: "Теми на препоръките"
+  Remove from Home: "Премахване от началната страница"
+  Removed from Home: "Премахнато от началната страница. Остава в Абонаменти."
+  Will not recommend again: "Този видеоклип няма да бъде препоръчван отново"
   Keep disabled and hide this section: "Оставяне изключено и скриване на този раздел"
   Familiar description: "Предпочитане на негледани видеоклипове от канали, които вече харесвате."
   Balanced description: "Смесване на познати канали с нови, които отговарят на интересите ви."

@@ -674,17 +674,28 @@ for (const change of ['clearing history', 'disabling recommendations']) {
   })
 }
 
-test('keeps saved feedback across restarts and lets the user reset recommendations', async ({ app, page }) => {
+test('keeps dismissed recommendations out across restarts and lets the user reset recommendations', async ({ app, page }) => {
   await mockCandidates(page)
   await goTo(page, 'home')
   await setEnabled(page, true)
-  await expect(recommendationLink(page, /Linux desktop shortcuts/)).toBeVisible()
-  // Earlier versions offered Not interested on each card. Its saved feedback
-  // still applies to the next feed, and a reset still clears it.
-  await page.evaluate(record => window.$store.dispatch('recordRecommendationEvent', { type: 'dismiss', video: record }), channelCandidate)
-  await expect(recommendationLink(page, /Linux desktop shortcuts/)).toBeVisible()
-  await expect.poll(() => page.evaluate(() => window.$store
-    .getters.getRecommendationRecords.find(record => record.videoId === 'recchan0001')?.feedback)).toBe('dismiss')
+  const shortcuts = recommendationLink(page, /Linux desktop shortcuts/)
+  await expect(shortcuts).toBeVisible()
+  const feedback = () => page.evaluate(() => window.$store
+    .getters.getRecommendationRecords.find(record => record.videoId === 'recchan0001')?.feedback ?? null)
+  const dismiss = recommendations(page).getByRole('button', { name: 'Not interested: Linux desktop shortcuts', exact: true })
+
+  // The X hides the card at once and offers Undo.
+  await dismiss.click()
+  await expect(shortcuts).toHaveCount(0)
+  await expect.poll(feedback).toBe('dismiss')
+  await page.locator('.toast', { hasText: "This video won't be recommended again" })
+    .getByRole('button', { name: 'Undo' }).click()
+  await expect(shortcuts).toBeVisible()
+  await expect.poll(feedback).toBe(null)
+
+  await dismiss.click()
+  await expect(shortcuts).toHaveCount(0)
+  await expect.poll(feedback).toBe('dismiss')
 
   const relaunched = await app.relaunch()
   page = relaunched.page

@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "מיקס"
   Recommendation topics: "נושאי המלצות"
+  Remove from Home: "הסרה מדף הבית"
+  Removed from Home: "הוסר מדף הבית. הסרטון עדיין במינויים."
+  Will not recommend again: "הסרטון הזה לא יומלץ שוב"
   Keep disabled and hide this section: "להשאיר מושבת ולהסתיר את המקטע הזה"
   Familiar description: "העדפת סרטונים שטרם נצפו מערוצים שכבר אהבת."
   Balanced description: "שילוב ערוצים מוכרים עם ערוצים חדשים שתואמים לתחומי העניין שלך."

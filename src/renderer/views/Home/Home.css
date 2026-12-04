@@ -438,7 +438,7 @@
   position: relative;
 }
 
-.mediaGrid .removableMedia > a {
+.mediaGrid .removableMedia a {
   padding-inline-end: 36px;
 }
 

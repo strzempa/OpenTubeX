@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Mestura"
   Recommendation topics: "Temas das recomendacións"
+  Remove from Home: "Quitar do inicio"
+  Removed from Home: "Quitouse do inicio. Segue en Subscricións."
+  Will not recommend again: "Este vídeo non se volverá recomendar"
   Keep disabled and hide this section: "Manter desactivadas e agochar esta sección"
   Familiar description: "Prioriza vídeos sen ver de canles que xa che gustan."
   Balanced description: "Combina canles coñecidas con outras novas que coincidan cos teus intereses."

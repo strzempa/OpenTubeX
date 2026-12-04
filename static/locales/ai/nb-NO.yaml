@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Miks"
   Recommendation topics: "Anbefalingsemner"
+  Remove from Home: "Fjern fra Hjem"
+  Removed from Home: "Fjernet fra Hjem. Den er fortsatt i Abonnementer."
+  Will not recommend again: "Denne videoen blir ikke anbefalt igjen"
   Keep disabled and hide this section: "Behold deaktivert og skjul denne delen"
   Familiar description: "Foretrekk videoer du ikke har sett, fra kanaler du allerede liker."
   Balanced description: "Bland kjente kanaler med nye som passer interessene dine."

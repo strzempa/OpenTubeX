@@ -189,6 +189,9 @@ Stats:
 Home Page:
   Mix: "Mišinys"
   Recommendation topics: "Rekomendacijų temos"
+  Remove from Home: "Pašalinti iš pradžios"
+  Removed from Home: "Pašalinta iš pradžios. Vaizdo įrašas vis dar yra Prenumeratose."
+  Will not recommend again: "Šis vaizdo įrašas daugiau nebus rekomenduojamas"
   Keep disabled and hide this section: "Palikti išjungtą ir slėpti šią skiltį"
   Familiar description: "Teikti pirmenybę nežiūrėtiems vaizdo įrašams iš jau mėgstamų kanalų."
   Balanced description: "Derinti pažįstamus kanalus su naujais, atitinkančiais jūsų pomėgius."

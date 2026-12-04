@@ -162,6 +162,9 @@ Stats:
 Home Page:
   Mix: "Микс"
   Recommendation topics: "Теме препорука"
+  Remove from Home: "Уклони са почетне"
+  Removed from Home: "Уклоњено са почетне. И даље је у Праћењима."
+  Will not recommend again: "Овај видео више неће бити препоручен"
   Keep disabled and hide this section: "Остави искључено и сакриј овај одељак"
   Familiar description: "Дај предност непогледаним видео-снимцима са канала које већ волиш."
   Balanced description: "Комбинуј познате канале са новим који одговарају твојим интересовањима."

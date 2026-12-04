@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Nahasketa"
   Recommendation topics: "Gomendioen gaiak"
+  Remove from Home: "Kendu hasieratik"
+  Removed from Home: "Hasieratik kendu da. Harpidetzetan jarraitzen du."
+  Will not recommend again: "Bideo hau ez da berriro gomendatuko"
   Keep disabled and hide this section: "Mantendu desgaituta eta ezkutatu atal hau"
   Familiar description: "Lehenetsi ikusi gabeko bideoak dagoeneko gustuko dituzun kanaletatik."
   Balanced description: "Nahastu kanal ezagunak zure interesekin bat datozen kanal berriekin."

@@ -316,6 +316,8 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     homeSectionLayout: DEFAULT_HOME_SECTION_LAYOUT.map(section => ({ ...section })),
     // Videos removed from Continue watching, newest last
     continueWatchingHiddenVideoIds: [],
+    // New subscription videos removed from Home, newest last; Subscriptions still lists them
+    homeHiddenSubscriptionVideoIds: [],
     enableHomeRecommendations: false,
     recommendationExploration: 0.2,
     hideSavedRecommendations: 'off',

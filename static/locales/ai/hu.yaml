@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Mix"
   Recommendation topics: "Ajánlási témák"
+  Remove from Home: "Eltávolítás a kezdőlapról"
+  Removed from Home: "Eltávolítva a kezdőlapról. Továbbra is a Feliratkozások között van."
+  Will not recommend again: "Ezt a videót többé nem ajánljuk"
   Keep disabled and hide this section: "Maradjon kikapcsolva, és rejtse el ezt a szakaszt"
   Familiar description: "Még nem látott videók előnyben részesítése már kedvelt csatornákról."
   Balanced description: "Ismert csatornák keverése az érdeklődésedhez illő újakkal."

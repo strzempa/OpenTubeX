@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "混合"
   Recommendation topics: "推荐主题"
+  Remove from Home: "从首页移除"
+  Removed from Home: "已从首页移除，仍会显示在订阅中。"
+  Will not recommend again: "不会再推荐此视频"
   Keep disabled and hide this section: "保持禁用并隐藏此部分"
   Familiar description: "优先推荐你已喜欢的频道中尚未观看的视频。"
   Balanced description: "混合推荐熟悉的频道和符合你兴趣的新频道。"

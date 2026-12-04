@@ -119,6 +119,9 @@ Stats:
 Home Page:
   Mix: "Микс"
   Recommendation topics: "Темы рекомендаций"
+  Remove from Home: "Убрать с главной"
+  Removed from Home: "Убрано с главной. Видео осталось в Подписках."
+  Will not recommend again: "Это видео больше не будет рекомендоваться"
   Keep disabled and hide this section: "Оставить выключенным и скрыть этот раздел"
   Familiar description: "Отдавайте предпочтение непросмотренным видео с каналов, которые вам уже нравятся."
   Balanced description: "Сочетайте знакомые каналы с новыми, соответствующими вашим интересам."

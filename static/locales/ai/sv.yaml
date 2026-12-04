@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Mix"
   Recommendation topics: "Rekommendationsämnen"
+  Remove from Home: "Ta bort från Hem"
+  Removed from Home: "Borttagen från Hem. Den finns kvar i Prenumerationer."
+  Will not recommend again: "Den här videon rekommenderas inte igen"
   Keep disabled and hide this section: "Behåll inaktiverat och dölj det här avsnittet"
   Familiar description: "Prioritera osedda videor från kanaler du redan gillar."
   Balanced description: "Blanda bekanta kanaler med nya som matchar dina intressen."

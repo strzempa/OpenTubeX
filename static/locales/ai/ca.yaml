@@ -200,6 +200,9 @@ Stats:
 Home Page:
   Mix: "Barreja"
   Recommendation topics: "Temes de les recomanacions"
+  Remove from Home: "Elimina de l'inici"
+  Removed from Home: "S'ha eliminat de l'inici. Continua a Subscripcions."
+  Will not recommend again: "Aquest vídeo ja no es recomanarà"
   Keep disabled and hide this section: "Mantén les recomanacions desactivades i amaga aquesta secció"
   Familiar description: "Prioritza vídeos no vistos de canals que ja t’agraden."
   Balanced description: "Combina canals coneguts amb altres de nous que coincideixin amb els teus interessos."

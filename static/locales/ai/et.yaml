@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Segu"
   Recommendation topics: "Soovituste teemad"
+  Remove from Home: "Eemalda avalehelt"
+  Removed from Home: "Avalehelt eemaldatud. See on endiselt tellimustes."
+  Will not recommend again: "Seda videot enam ei soovitata"
   Keep disabled and hide this section: "Jäta keelatuks ja peida see jaotis"
   Familiar description: "Eelista vaatamata videoid kanalitelt, mis sulle juba meeldivad."
   Balanced description: "Sega tuttavaid kanaleid uutega, mis vastavad sinu huvidele."

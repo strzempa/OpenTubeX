@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Mix"
   Recommendation topics: "Argomenti dei consigli"
+  Remove from Home: "Rimuovi dalla Home"
+  Removed from Home: "Rimosso dalla Home. È ancora nelle Iscrizioni."
+  Will not recommend again: "Questo video non verrà più consigliato"
   Keep disabled and hide this section: "Mantieni disattivati i consigli e nascondi questa sezione"
   Familiar description: "Preferisci video non ancora visti da canali che già ti piacciono."
   Balanced description: "Combina canali conosciuti con nuovi canali in linea con i tuoi interessi."

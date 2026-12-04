@@ -51,6 +51,7 @@ export const SYNC_SETTING_LABELS = {
   ],
   channelsHidden: 'Settings.Distraction Free Settings.Hide Channels',
   continueWatchingHiddenVideoIds: 'Home Page.Continue watching',
+  homeHiddenSubscriptionVideoIds: 'Home Page.New since last visit',
   blockedItemsMode: 'Settings.Distraction Free Settings.Blocked Items.Blocked Items',
   enableChannelSettings: 'Settings.Channel Settings.Enable Channel Playback Settings',
   closeWindowWithLastTab: 'Settings.General Settings.Close Window With Last Tab',

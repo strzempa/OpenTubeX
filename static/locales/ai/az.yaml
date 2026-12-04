@@ -160,6 +160,9 @@ Stats:
 Home Page:
   Mix: "Qarışıq"
   Recommendation topics: "Tövsiyə mövzuları"
+  Remove from Home: "Ana səhifədən sil"
+  Removed from Home: "Ana səhifədən silindi. Abunəliklərdə qalır."
+  Will not recommend again: "Bu video bir daha tövsiyə edilməyəcək"
   Keep disabled and hide this section: Qapalı saxla və bu bölməni gizlət
   Familiar description: Artıq bəyəndiyiniz kanalların baxılmamış videolarına üstünlük verin.
   Balanced description: Tanış kanalları maraqlarınıza uyğun yeni kanallarla qarışdırın.

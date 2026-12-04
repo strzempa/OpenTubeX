@@ -125,7 +125,7 @@ export function useHomeRecommendations(visible) {
     history.value.some(isVisible) || favorites.value.length > 0 || saved.value.length > 0 ||
     records.value.some(record => record.feedback === 'positive') || subscriptions.value.length > 0
   ))
-  // Dismissals affect the next ranking; channel blocks still hide cards immediately.
+  // Dismissed videos and blocked channels leave the feed at once; both also shape the next ranking.
   const blockedChannelIds = computed(() => new Set(records.value
     .filter(record => record.feedback === 'blockChannel').map(record => record.authorId)))
   const visibleRanked = computed(previous => {
@@ -149,7 +149,8 @@ export function useHomeRecommendations(visible) {
   }
   function isShownUnlessSaved(video) {
     const record = store.state.recommendations.recommendationRecords[video.videoId]
-    return isVisible(video) && record?.feedback !== 'blockChannel' && !blockedChannelIds.value.has(video.authorId)
+    return isVisible(video) && !['dismiss', 'blockChannel'].includes(record?.feedback) &&
+      !blockedChannelIds.value.has(video.authorId)
   }
   async function makeProfile(isCancelled) {
     // Snapshot only the bounded learning inputs. Do not track every field of

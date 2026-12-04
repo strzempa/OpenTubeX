@@ -1462,6 +1462,12 @@ const customActions = {
     'continueWatchingHiddenVideoIds',
     update
   ),
+  updateHomeHiddenSubscriptionVideoIds: ({ commit, state }, update) => updateSharedSetting(
+    commit,
+    state,
+    'homeHiddenSubscriptionVideoIds',
+    update
+  ),
   updateForbiddenTitles: ({ commit, state }, update) => updateSharedSetting(commit, state, 'forbiddenTitles', update),
   updateSponsorBlockChannelWhitelist: ({ commit, state }, update) => updateSharedSetting(
     commit, state, 'sponsorBlockChannelWhitelist', update

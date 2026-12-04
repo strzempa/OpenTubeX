@@ -159,6 +159,9 @@ Stats:
 Home Page:
   Mix: "Mix"
   Recommendation topics: "Recommendation topics"
+  Remove from Home: "Remove from Home"
+  Removed from Home: "Removed from Home. It's still in Subscriptions."
+  Will not recommend again: "This video won't be recommended again"
   Keep disabled and hide this section: "Keep disabled and hide this section"
   Familiar description: "Favour unwatched videos from channels you already enjoy."
   Balanced description: "Mix familiar channels with new ones that match your interests."
