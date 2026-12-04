@@ -94,6 +94,8 @@ after this folder changes.
   ```
 
   It builds only when the branch has a new commit. Add `--force` to rebuild anyway.
+- The app in `/Applications` also checks for a new commit 30 seconds after it starts and builds it in the
+  background. A finished build replaces the app when you quit it, so the next start runs it.
 - When OpenTubeX is open, a new build waits and is installed by the next run after you close the app.
 - The log is `~/Library/Logs/opentubex-update.log`. The build clone and its state are in
   `~/.local/share/opentubex-updater`.

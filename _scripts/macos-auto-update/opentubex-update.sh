@@ -53,7 +53,8 @@ fi
 echo $$ > "$LOCK/pid"
 trap 'rm -rf "$LOCK"' EXIT
 
-app_running() { pgrep -f "$INSTALLED/Contents/MacOS/" >/dev/null; }
+# -a also matches this script's ancestors, such as the app when it started the run.
+app_running() { pgrep -a -f "$INSTALLED/Contents/MacOS/" >/dev/null; }
 
 install_staged() {
   [ -d "$STAGED" ] || return 0
