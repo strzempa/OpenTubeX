@@ -4,21 +4,27 @@
     class="forkUpdate"
     :class="{ readyToRestart }"
   >
-    <!-- The commit this app runs and the newest one on the fork, with when each was made -->
-    <dl class="forkUpdateCommits">
-      <div
+    <!-- The commit this app runs and the newest one on the fork, with when each was made.
+         A newer commit turns them into a red button that builds it, or installs a finished build. -->
+    <component
+      :is="updateAvailable ? 'button' : 'div'"
+      class="forkUpdateCommits"
+      :class="{ updateAvailable }"
+      :type="updateAvailable ? 'button' : undefined"
+      :disabled="updateAvailable && status.running ? true : undefined"
+      :title="commitsTitle"
+      @click="updateAvailable && runUpdate()"
+    >
+      <span
         v-for="row in commitRows"
         :key="row.label"
-        :class="{ newer: row.newer }"
-        :title="row.commit"
+        class="forkUpdateCommitRow"
       >
-        <dt>{{ row.label }}</dt>
-        <dd>
-          <span class="forkUpdateCommit">{{ shortCommit(row.commit) || '—' }}</span>
-          <span v-if="row.date">{{ ` · ${row.date}` }}</span>
-        </dd>
-      </div>
-    </dl>
+        <span class="forkUpdateCommitLabel">{{ row.label }}</span>
+        <span class="forkUpdateCommit">{{ shortCommit(row.commit) || '—' }}</span>
+        <span v-if="row.date">{{ ` · ${row.date}` }}</span>
+      </span>
+    </component>
     <FtIconButton
       :title="buttonTitle"
       :icon="status.running ? ['fas', 'arrows-rotate'] : ['fab', 'github']"
@@ -143,18 +149,34 @@ const buttonTitle = computed(() => {
   return statusText.value ? `${build} · ${statusText.value}` : build
 })
 
-const commitRows = computed(() => {
+const commitRows = computed(() => [
+  { label: text('Build'), commit: buildCommit, date: formatCommitDate(buildCommitDate) },
+  {
+    label: text('Newest'),
+    commit: status.value.latestCommit ?? '',
+    date: formatCommitDate(status.value.latestCommitDate ?? '')
+  }
+])
+
+// The fork has a commit this app wasn't built from, or a finished build waits to be installed
+const updateAvailable = computed(() => {
   const latestCommit = status.value.latestCommit ?? ''
-  return [
-    { label: text('Build'), commit: buildCommit, date: formatCommitDate(buildCommitDate), newer: false },
-    {
-      label: text('Newest'),
-      commit: latestCommit,
-      date: formatCommitDate(status.value.latestCommitDate ?? ''),
-      newer: latestCommit !== '' && buildCommit !== '' && latestCommit !== buildCommit
-    }
-  ]
+  return readyToRestart.value || (latestCommit !== '' && buildCommit !== '' && latestCommit !== buildCommit)
 })
+
+const commitsTitle = computed(() => {
+  if (!updateAvailable.value) return ''
+  if (status.value.running) return text('Building')
+  return readyToRestart.value ? text('Restart to install') : text('Get the newest commit and build')
+})
+
+function runUpdate() {
+  if (readyToRestart.value) {
+    installAndRestart()
+  } else {
+    start()
+  }
+}
 
 /** @param {string} isoDate */
 function formatCommitDate(isoDate) {
@@ -219,28 +241,48 @@ onBeforeUnmount(() => {
 .forkUpdateCommits {
   display: grid;
   margin: 0;
+  padding-block: 2px;
+  padding-inline: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
   color: var(--secondary-text-color);
+  font: inherit;
   font-size: 11px;
   line-height: 1.3;
+  text-align: start;
   white-space: nowrap;
 }
 
-.forkUpdateCommits div {
+.forkUpdateCommits.updateAvailable {
+  border-color: var(--destructive-color);
+  background-color: color-mix(in srgb, var(--destructive-color) 14%, transparent);
+  color: var(--destructive-color);
+  cursor: pointer;
+}
+
+.forkUpdateCommits.updateAvailable:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.forkUpdateCommits.updateAvailable:focus-visible {
+  outline: 2px solid var(--destructive-color);
+  outline-offset: 2px;
+}
+
+.forkUpdateCommits.updateAvailable:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--destructive-color) 24%, transparent);
+}
+
+.forkUpdateCommitRow {
   display: flex;
   gap: 4px;
 }
 
-.forkUpdateCommits dt {
+.forkUpdateCommitLabel {
   min-inline-size: 5.5em;
   text-align: end;
-}
-
-.forkUpdateCommits dd {
-  margin: 0;
-}
-
-.forkUpdateCommits .newer {
-  color: var(--primary-color);
 }
 
 .forkUpdateCommit {
