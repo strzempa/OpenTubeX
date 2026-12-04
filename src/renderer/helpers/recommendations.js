@@ -27,6 +27,17 @@ const STOPWORDS = new Set(`
   wirst wo wollen wollte wurde wurden zu zum zur zwar zwischen neu neue folge
 `.trim().split(/\s+/u))
 
+// Words that name no topic, left out of the topic pills only, so ranking is unchanged:
+// Polish function words, which the list above lacks, and words that many YouTube titles share.
+const TOPIC_STOPWORDS = new Set(`
+  czy jak jest są nie się sie już juz tak ale lub oraz czyli gdy kiedy gdzie dlaczego czemu kto który która
+  które których jaki jaka jakie jego jej ich mnie nas was wam nam być był była było będzie mam mają może
+  można trzeba bardzo tylko jeszcze też tez teraz tutaj tam więc wiec przez przy pod nad bez przed między
+  jako nowy nowa nowe odc odcinek część czesc film wideo dla tego tej tym ten też ten
+  like subscribe live full best top review reaction shorts short highlights trailer today first last
+  really ever every get got make made way back thing things people world life year years day time
+`.trim().split(/\s+/u))
+
 function number(value) {
   return (typeof value === 'number' || typeof value === 'string') && Number.isFinite(Number(value))
     ? Math.max(0, Number(value))
@@ -364,14 +375,23 @@ function * scoreRecommendationCandidateSteps(candidates, profile, { exploration 
  * The order follows the long-term interests, so a new round keeps the pills in place.
  * @param {Map<string, number>} interests
  * @param {Map<string, number>} frequency how many learned videos use each term
- * @param {{ video: { author?: string } }[]} sources
+ * @param {{ video: { author?: string, title?: string } }[]} sources
  * @returns {string[]}
  */
 export function interestTopics(interests, frequency, sources, limit = 8) {
   const authorWords = new Set(sources.flatMap(source => recommendationTokens(source.video.author)))
+  // A topic has to name several videos in their titles; words seen only in descriptions,
+  // such as calls to like and subscribe, are not what the videos are about.
+  const titleFrequency = new Map()
+  for (const source of sources) {
+    for (const token of new Set(recommendationTokens(source.video.title))) {
+      titleFrequency.set(token, (titleFrequency.get(token) ?? 0) + 1)
+    }
+  }
   const terms = [...interests]
     .filter(([term, weight]) => weight > 0 && !term.includes(' ') && (frequency.get(term) ?? 0) >= 2 &&
-      !authorWords.has(term) && !/\p{N}/u.test(term))
+      (titleFrequency.get(term) ?? 0) >= 2 && !authorWords.has(term) && !TOPIC_STOPWORDS.has(term) &&
+      !/\p{N}/u.test(term))
     .sort((a, b) => b[1] - a[1] || tie(a[0], b[0]))
   const topics = []
   for (const [term] of terms) {

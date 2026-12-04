@@ -115,10 +115,14 @@ test('topic pills name shared interests without channel names, numbers or repeat
     watched('b', { title: 'Bass guitars for jazz groove', author: 'Groove School', authorId: 'groove' }),
     watched('c', { title: 'Jazz bass walking lines', author: 'Other Teacher', authorId: 'other' }),
     watched('d', { title: 'Sourdough bread at home', author: 'Baker', authorId: 'baker' }),
+    watched('e', { title: 'Jak grać jazz na basie', author: 'Lekcje', authorId: 'lekcje', description: 'Like and subscribe' }),
+    watched('f', { title: 'Czy jazz jest trudny? Jak zacząć', author: 'Lekcje', authorId: 'lekcje', description: 'Like and subscribe' }),
   ]
   const { topics } = profile(history)
   assert.ok(topics.includes('bass') && topics.includes('jazz'))
-  // Words of channel names, numbers, single-video words and other forms of a chosen word stay out
-  for (const word of ['groove', '2026', 'sourdough', 'guitars']) assert.ok(!topics.includes(word), word)
-  assert.ok(topics.indexOf('bass') < topics.indexOf('jazz'))
+  // Words of channel names, numbers, single-video words, other forms of a chosen word,
+  // function words and words found only in descriptions stay out
+  for (const word of ['groove', '2026', 'sourdough', 'guitars', 'jak', 'czy', 'like']) assert.ok(!topics.includes(word), word)
+  // Jazz names more of the videos, so it leads
+  assert.deepEqual(topics, ['jazz', 'bass'])
 })
