@@ -158,6 +158,8 @@ Stats:
   Hours: '{hours} awr'
   Hours and minutes: '{hours} awr {minutes} mun'
 Home Page:
+  Mix: "Cymysgedd"
+  Recommendation topics: "Pynciau argymhellion"
   Keep disabled and hide this section: "Cadw wedi ei analluogi a chuddio’r adran hon"
   Familiar description: "Ffafrio fideos heb eu gwylio o sianeli rydych eisoes yn eu mwynhau."
   Balanced description: "Cymysgu sianeli cyfarwydd â rhai newydd sy’n cyd-fynd â’ch diddordebau."

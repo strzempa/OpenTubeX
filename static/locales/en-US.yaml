@@ -300,6 +300,8 @@ Stats:
   Hours and minutes: '{hours} hr {minutes} min'
 
 Home Page:
+  Mix: "Mix"
+  Recommendation topics: "Recommendation topics"
   Keep disabled and hide this section: "Keep disabled and hide this section"
   Familiar description: "Favor unwatched videos from channels you already enjoy."
   Balanced description: "Mix familiar channels with new ones that match your interests."

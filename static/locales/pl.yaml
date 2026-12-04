@@ -2009,3 +2009,6 @@ Unload Multiple Tabs Confirmation:
   Unload Tabs: Uśpij {count} karty | Uśpij {count} kart
 SponsorBlock Disabled on Channel: Funkcja SponsorBlock została wyłączona na kanale {channel}
 SponsorBlock Enabled on Channel: Funkcja SponsorBlock została włączona na kanale {channel}
+Home Page:
+  Mix: "Mix"
+  Recommendation topics: "Tematy rekomendacji"

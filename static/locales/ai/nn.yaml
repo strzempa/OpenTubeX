@@ -158,6 +158,8 @@ Stats:
   Hours: '{hours} t'
   Hours and minutes: '{hours} t {minutes} min'
 Home Page:
+  Mix: "Miks"
+  Recommendation topics: "Tilrådingsemne"
   Keep disabled and hide this section: "Hald deaktivert og gøym denne delen"
   Familiar description: "Føretrekk videoar du ikkje har sett, frå kanalar du allereie likar."
   Balanced description: "Bland kjende kanalar med nye som passar interessene dine."

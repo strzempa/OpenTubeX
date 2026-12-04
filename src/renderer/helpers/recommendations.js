@@ -294,6 +294,7 @@ function * buildRecommendationProfileSteps(history, {
   return {
     channels,
     queries,
+    topics: interestTopics(interests, frequency, usable),
     // Engagement, not recency, sets graph weight: an old favorite's related videos still count.
     seeds: seeds.map(source => ({ videoId: source.video.videoId, title: source.video.title, authorId: source.video.authorId, weight: Math.min(1, source.weight) })),
     // Candidates fetched for an earlier round's seeds keep their graph evidence.
@@ -354,6 +355,32 @@ function * scoreRecommendationCandidateSteps(candidates, profile, { exploration 
     if (!scored.has(video.videoId) || score > scored.get(video.videoId).score) scored.set(video.videoId, item)
   }
   return [...scored.values()].sort((a, b) => b.score - a.score || tie(a.video.videoId, b.video.videoId))
+}
+
+/**
+ * Names the main interests for the topic pills on Home: the strongest single words
+ * that several learned videos share. Words from channel names stay out, as the
+ * channel requests already cover them, and so do numbers and near-duplicates.
+ * The order follows the long-term interests, so a new round keeps the pills in place.
+ * @param {Map<string, number>} interests
+ * @param {Map<string, number>} frequency how many learned videos use each term
+ * @param {{ video: { author?: string } }[]} sources
+ * @returns {string[]}
+ */
+export function interestTopics(interests, frequency, sources, limit = 8) {
+  const authorWords = new Set(sources.flatMap(source => recommendationTokens(source.video.author)))
+  const terms = [...interests]
+    .filter(([term, weight]) => weight > 0 && !term.includes(' ') && (frequency.get(term) ?? 0) >= 2 &&
+      !authorWords.has(term) && !/\p{N}/u.test(term))
+    .sort((a, b) => b[1] - a[1] || tie(a[0], b[0]))
+  const topics = []
+  for (const [term] of terms) {
+    // Inflected forms share their start, such as "guitar" and "guitars".
+    if (topics.some(topic => topic.slice(0, 5) === term.slice(0, 5))) continue
+    topics.push(term)
+    if (topics.length === limit) break
+  }
+  return topics
 }
 
 // Name the most specific word that clearly matches the interests. The most

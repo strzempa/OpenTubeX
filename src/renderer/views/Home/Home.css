@@ -29,6 +29,45 @@
 }
 
 .recommendationIntroduction,
+/* Topic pills above the recommendations; they wrap instead of scrolling */
+.recommendationTopics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 4px 12px;
+}
+
+.recommendationTopic {
+  padding-block: 6px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--secondary-card-bg-color);
+  color: var(--primary-text-color);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.recommendationTopic::first-letter {
+  text-transform: uppercase;
+}
+
+.recommendationTopic:hover {
+  background-color: color-mix(in srgb, var(--primary-text-color) 16%, var(--secondary-card-bg-color));
+}
+
+.recommendationTopic[aria-pressed='true'] {
+  background-color: var(--primary-text-color);
+  color: var(--card-bg-color);
+}
+
+.recommendationTopic:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
 .recommendationStatus {
   text-align: center;
 }

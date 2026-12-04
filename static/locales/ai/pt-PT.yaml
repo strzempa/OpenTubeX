@@ -110,6 +110,8 @@ Stats:
   Hours: '{hours} h'
   Hours and minutes: '{hours} h {minutes} min'
 Home Page:
+  Mix: "Mistura"
+  Recommendation topics: "Temas das recomendações"
   Keep disabled and hide this section: "Manter desativadas e ocultar esta secção"
   Familiar description: "Dá prioridade a vídeos por ver de canais de que já gostas."
   Balanced description: "Combina canais conhecidos com novos que correspondam aos teus interesses."

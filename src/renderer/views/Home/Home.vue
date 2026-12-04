@@ -255,6 +255,23 @@
           </div>
         </div>
         <template v-if="recommendationsEnabled">
+          <div
+            v-if="recommendationsHaveHistory && recommendationTopics.length > 0"
+            class="recommendationTopics"
+            role="group"
+            :aria-label="t('Home Page.Recommendation topics')"
+          >
+            <button
+              v-for="topic in ['', ...recommendationTopics]"
+              :key="topic"
+              type="button"
+              class="recommendationTopic"
+              :aria-pressed="selectedRecommendationTopic === topic"
+              @click="selectRecommendationTopic(topic)"
+            >
+              {{ topic || t('Home Page.Mix') }}
+            </button>
+          </div>
           <p
             v-if="!recommendationsHaveHistory"
             class="recommendationStatus"
@@ -715,6 +732,9 @@ const {
   reset: resetRecommendations,
   feedback: recommendationFeedback,
   recordImpression: recordRecommendationImpression,
+  topics: recommendationTopics,
+  selectedTopic: selectedRecommendationTopic,
+  selectTopic: selectRecommendationTopic,
 } = useHomeRecommendations(computed(() => visibleSections.value.some(section => section.id === 'recommendations')))
 
 const continueWatching = computed(() => store.getters.getContinueWatchingHistory())

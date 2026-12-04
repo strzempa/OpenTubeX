@@ -1,6 +1,6 @@
 import { computed, onBeforeUnmount, ref, shallowRef, toRaw, watch } from 'vue'
 import store from '../store/index'
-import { buildRecommendationProfileAsync, rankRecommendationCandidatesAsync, recommendationSubscriptionIds, getRecommendationLearningEntries } from '../helpers/recommendations'
+import { buildRecommendationProfileAsync, rankRecommendationCandidatesAsync, recommendationSubscriptionIds, getRecommendationLearningEntries, recommendationTokens } from '../helpers/recommendations'
 import { runCooperatively } from '../helpers/cooperativeTask'
 import { collectRecommendationCandidates, mergeRecommendationCandidates, requireRecommendationResponse } from '../helpers/recommendationCandidates'
 import { requestWithFallback } from '../helpers/api/fallback'
@@ -105,6 +105,15 @@ export function useHomeRecommendations(visible) {
   let feedId = crypto.randomUUID()
   const ranked = shallowRef([])
   const isLoading = ref(false)
+  // Topic pills: the profile's main interests. A chosen topic shows its own feed instead of the mix.
+  const topics = shallowRef([])
+  const selectedTopic = ref('')
+  const topicRanked = shallowRef([])
+  const topicLoading = ref(false)
+  const topicFeeds = new Map()
+  let topicGeneration = 0
+  let topicController = null
+  let lastProfile = null
   const feedVersion = ref(0)
   const hasError = ref(false)
   const { isTabPresented } = useTabContext()
@@ -130,7 +139,10 @@ export function useHomeRecommendations(visible) {
   // Keep an existing feed usable when feedback removes its last positive seed.
   const hasHistory = computed(() => store.getters.getRememberHistory &&
     (hasSeeds.value || visibleRanked.value.length > 0))
-  const recommendations = computed(() => enabled.value && hasHistory.value ? visibleRanked.value : [])
+  const visibleTopicRanked = computed(() => topicRanked.value.filter(isShown))
+  const recommendations = computed(() => enabled.value && hasHistory.value
+    ? (selectedTopic.value ? visibleTopicRanked.value : visibleRanked.value)
+    : [])
 
   function isShown(video) {
     return isShownUnlessSaved(video) && !isSavedHidden(video.videoId)
@@ -166,6 +178,7 @@ export function useHomeRecommendations(visible) {
     const isCancelled = () => currentRanking !== rankingGeneration
     profile ??= await makeProfile(isCancelled)
     if (!profile || isCancelled()) return
+    lastProfile = profile
     // An impression must affect the next feed, not remove a card under the pointer.
     const learned = {
       ...profile,
@@ -221,6 +234,7 @@ export function useHomeRecommendations(visible) {
       : null
     if (cache) {
       candidates = cache.videos; feedId = cache.feedId; round = cache.round; limit = cache.limit
+      topics.value = cache.topics ?? []
       if (cache.rankingContext === readLinked(rankingContext) && Date.now() < cache.nextVisibilityChange) {
         ranked.value = cache.ranked
         initialized = true
@@ -254,6 +268,12 @@ export function useHomeRecommendations(visible) {
     cachedCandidates = null
     const learned = await makeProfile(() => generation !== requestGeneration)
     if (!learned || generation !== requestGeneration) return
+    lastProfile = learned
+    if (!append) {
+      topicFeeds.clear()
+      topics.value = learned.topics ?? []
+      if (selectedTopic.value && !topics.value.includes(selectedTopic.value)) selectTopic('')
+    }
     if (!learned.channels.length) learned.channels = subscriptions.value.slice(0, 3)
     const subscriptionIds = new Set(subscriptions.value)
     candidates = mergeRecommendationCandidates([...candidates, ...Object.entries(store.getters.getVideoCache)
@@ -292,6 +312,8 @@ export function useHomeRecommendations(visible) {
     await rerank(learned, append ? ranked.value : [])
     if (generation !== requestGeneration) return
     initialized = true
+    // A chosen topic gets a feed for the new candidates too.
+    if (!append && selectedTopic.value) loadTopic(selectedTopic.value)
     hasError.value = result.failedSources > 0
     isLoading.value = false
     // Keep a feed that some sources failed to add to. Otherwise each return to
@@ -306,6 +328,7 @@ export function useHomeRecommendations(visible) {
         feedId,
         round,
         limit,
+        topics: topics.value,
         at: Date.now(),
         nextVisibilityChange: visibilityChange,
       }
@@ -345,6 +368,78 @@ export function useHomeRecommendations(visible) {
   function clearFeed() {
     initialized = false
     candidates = []; ranked.value = []; cachedCandidates = null
+    topics.value = []; topicFeeds.clear(); lastProfile = null
+    selectTopic('')
+  }
+  function cancelTopic() {
+    topicGeneration++
+    topicController?.abort()
+    topicController = null
+    topicLoading.value = false
+  }
+  function selectTopic(topic) {
+    selectedTopic.value = topic
+    if (topic) loadTopic(topic)
+    else {
+      cancelTopic()
+      topicRanked.value = []
+    }
+  }
+  /**
+   * Builds the feed of a topic pill: a search for the topic and the mix's candidates
+   * that name it, ranked with the same profile as the mix.
+   * @param {string} topic
+   */
+  async function loadTopic(topic) {
+    cancelTopic()
+    const current = topicGeneration
+    const isCancelled = () => current !== topicGeneration || selectedTopic.value !== topic
+    if (topicFeeds.has(topic)) {
+      topicRanked.value = topicFeeds.get(topic)
+      return
+    }
+    topicRanked.value = []
+    topicLoading.value = true
+    topicController = new AbortController()
+    const signal = topicController.signal
+    try {
+      const profile = lastProfile ?? await makeProfile(isCancelled)
+      if (!profile || isCancelled()) return
+      lastProfile = profile
+      let found = []
+      try {
+        found = await searchVideos(topic, signal) ?? []
+      } catch {
+        if (!isCancelled()) hasError.value = true
+      }
+      if (isCancelled()) return
+      const fromFeed = candidates.filter(video =>
+        recommendationTokens(`${video.title ?? ''} ${Array.isArray(video.keywords) ? video.keywords.join(' ') : ''}`).includes(topic))
+      const pool = mergeRecommendationCandidates([
+        ...found.filter(video => video?.videoId).slice(0, 40)
+          .map(video => ({ ...video, recommendationSources: [{ type: 'search', id: topic }] })),
+        ...fromFeed,
+      ]).filter(video => isShown(video) && !store.getters.getHistoryCacheById[video.videoId])
+      const result = await rankRecommendationCandidatesAsync(pool, profile, { limit: 24, exploration: exploration.value }, isCancelled)
+      if (!result || isCancelled()) return
+      const feed = result.map(item => ({ ...item.video, recommendationReason: item.reason }))
+      topicFeeds.set(topic, feed)
+      topicRanked.value = feed
+    } finally {
+      if (current === topicGeneration) {
+        topicLoading.value = false
+        topicController = null
+      }
+    }
+  }
+  async function searchVideos(query, signal) {
+    const familyFriendly = store.getters.getShowFamilyFriendlyOnly
+    const searchSettings = { type: 'video', time: '', duration: '', features: [], prioritize: 'relevance' }
+    const { result } = await requestWithFallback({
+      local: requireRecommendationResponse(async () => (await getLocalSearchResults(query, searchSettings, familyFriendly, signal)).results),
+      invidious: requireRecommendationResponse(async () => (await getInvidiousSearchResults(query, 1, searchSettings, signal)).results),
+    }, { backend: store.getters.getBackendPreference, fallback: store.getters.getBackendFallback, signal })
+    return result
   }
   // Load persisted feedback before deciding whether there are any seeds.
   const available = computed(() => visible.value && enabled.value && store.getters.getRememberHistory &&
@@ -406,12 +501,18 @@ export function useHomeRecommendations(visible) {
   }, ([scope], [previousScope]) => scope === previousScope ? backfillSaved() : updateRanking(), { deep: 2 })
   watch(() => store.getters.getBlockListsActive, updateRanking)
   watch([() => store.getters.getUseAiSlopList, () => store.getters.getAiSlopListFetchedAt], updateRanking)
-  onBeforeUnmount(cancelRequest)
+  onBeforeUnmount(() => {
+    cancelRequest()
+    cancelTopic()
+  })
   return {
     enabled,
     hasHistory,
     hasSeeds,
-    isLoading,
+    isLoading: computed(() => isLoading.value || topicLoading.value),
+    topics,
+    selectedTopic,
+    selectTopic,
     hasError,
     recommendations,
     exploration,

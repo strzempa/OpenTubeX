@@ -108,3 +108,17 @@ test('ignores malformed subscriptions while retaining channel strings and object
   const subscriptions = [null, undefined, {}, false, 42, { id: null }, '', 'string-channel', { id: 'object-channel' }]
   assert.deepEqual([...profile([], { subscriptions }).subscriptions], ['string-channel', 'object-channel'])
 })
+
+test('topic pills name shared interests without channel names, numbers or repeated word forms', () => {
+  const history = [
+    watched('a', { title: 'Bass guitar lesson 2026', author: 'Groove School', authorId: 'groove' }),
+    watched('b', { title: 'Bass guitars for jazz groove', author: 'Groove School', authorId: 'groove' }),
+    watched('c', { title: 'Jazz bass walking lines', author: 'Other Teacher', authorId: 'other' }),
+    watched('d', { title: 'Sourdough bread at home', author: 'Baker', authorId: 'baker' }),
+  ]
+  const { topics } = profile(history)
+  assert.ok(topics.includes('bass') && topics.includes('jazz'))
+  // Words of channel names, numbers, single-video words and other forms of a chosen word stay out
+  for (const word of ['groove', '2026', 'sourdough', 'guitars']) assert.ok(!topics.includes(word), word)
+  assert.ok(topics.indexOf('bass') < topics.indexOf('jazz'))
+})
