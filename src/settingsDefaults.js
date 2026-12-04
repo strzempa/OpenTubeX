@@ -73,7 +73,7 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     yatteeUsername: '',
     yatteePassword: '',
     yatteeProxyVideos: true,
-    checkForUpdates: true,
+    checkForUpdates: false,
     internetConnectivityChecks: true,
     capacitorLayoutMode: 'auto',
     // Large focusable rows, a navigation rail and fullscreen playback for a TV and its remote
@@ -325,7 +325,7 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     hideFullscreenVideoTitle: false,
     showFullscreenActionsWhenPaused: true,
     pausedInterfaceHideDelay: 2.5,
-    playingInterfaceHideDelay: 3,
+    playingInterfaceHideDelay: 5,
     showLiveChatTimestamps: false,
     // Each service learns the channel and the user's IP address, so all are opt-in.
     showTwitchChatEmotes: false,
