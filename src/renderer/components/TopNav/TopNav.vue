@@ -49,6 +49,15 @@
           :title="forwardText"
           @click="historyForward"
         />
+        <FtIconButton
+          v-if="!phoneLayout"
+          class="navIconButton navHomeButton"
+          :icon="['fas', 'house']"
+          :theme="null"
+          :size="20"
+          :title="t('Home Page.Home')"
+          @click="goHome"
+        />
         <RouterLink
           v-if="!hideHeaderLogo"
           class="logo"
@@ -563,6 +572,10 @@ function goToOffset(offset) {
   } else {
     router.go(offset)
   }
+}
+
+function goHome() {
+  if (route.path !== '/home') router.push('/home')
 }
 
 /**
