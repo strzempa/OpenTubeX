@@ -1,6 +1,6 @@
 // @ts-check
 import { app } from 'electron'
-import { spawn } from 'node:child_process'
+import { execFile, spawn } from 'node:child_process'
 import { existsSync, rmSync, writeFileSync } from 'node:fs'
 import { open, readFile, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
@@ -80,6 +80,19 @@ async function readState(name) {
   }
 }
 
+/** The newest commit of the built branch that the updater's clone has fetched, with its date */
+async function readLatestCommit() {
+  const branch = /^BRANCH=["']?([^"'\n]*)/m.exec(await readState('config'))?.[1] || 'development'
+  return new Promise((resolve) => {
+    execFile('git', ['-C', path.join(STATE_DIR, 'source'), 'log', '-1', '--format=%H%x09%cI', `origin/${branch}`],
+      { encoding: 'utf8', timeout: 5000 },
+      (error, stdout) => {
+        const [commit = '', date = ''] = error ? [] : stdout.trim().split('\t')
+        resolve({ commit, date })
+      })
+  })
+}
+
 async function readRepositoryUrl() {
   const repository = /^REPO_URL=["']?([^"'\n]*)/m.exec(await readState('config'))?.[1] ?? ''
   const github = /^(?:https:\/\/github\.com\/|git@[^:]+:)([^/]+\/[^/]+?)(?:\.git)?$/.exec(repository)
@@ -121,13 +134,14 @@ async function readLastLogMessage() {
 
 async function getStatus() {
   if (!isAvailable()) return { available: false }
-  const [installedCommit, stagedCommit, repositoryUrl, lockHeld, lastLog, exitCode] = await Promise.all([
+  const [installedCommit, stagedCommit, repositoryUrl, lockHeld, lastLog, exitCode, latest] = await Promise.all([
     readState('installed.commit'),
     readState('staged.commit'),
     readRepositoryUrl(),
     isLockHeld(),
     readLastLogMessage(),
-    readRunExitCode()
+    readRunExitCode(),
+    readLatestCommit()
   ])
   const running = lockHeld || (exitCode === null && startedAt > 0 && Date.now() - startedAt < LOCK_GRACE_MS)
   return {
@@ -136,6 +150,8 @@ async function getStatus() {
     failed: !running && exitCode !== null && exitCode !== 0,
     installedCommit,
     stagedCommit: hasStagedBuild() ? stagedCommit : '',
+    latestCommit: latest.commit,
+    latestCommitDate: latest.date,
     repositoryUrl,
     // Only messages from this run, so an old one doesn't read as its progress
     message: !running || lastLog.loggedAt >= startedAt - 1000 ? lastLog.message : ''

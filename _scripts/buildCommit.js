@@ -14,3 +14,16 @@ module.exports = function getBuildCommit() {
     return process.env.GITHUB_SHA ?? ''
   }
 }
+
+// When the checked-out commit was made, as an ISO 8601 date, or '' without Git
+module.exports.getBuildCommitDate = function getBuildCommitDate() {
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%cI', 'HEAD'], {
+      cwd: __dirname,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim()
+  } catch {
+    return ''
+  }
+}

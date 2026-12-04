@@ -1,56 +1,74 @@
 <template>
-  <FtIconButton
+  <div
     v-if="status.available"
     class="forkUpdate"
     :class="{ readyToRestart }"
-    :title="buttonTitle"
-    :icon="status.running ? ['fas', 'arrows-rotate'] : ['fab', 'github']"
-    :spin="status.running"
-    :theme="null"
-    :size="20"
-    force-dropdown
-    dropdown-portal
-    animated-dropdown
-    dropdown-position-x="left"
-    dropdown-class="forkUpdateDropdown"
-    @dropdown-open="refresh"
   >
-    <div class="forkUpdatePanel">
-      <p class="forkUpdateBuild">
-        <span>{{ text('Running build') }}</span>
-        <a
-          v-if="commitUrl(buildCommit)"
-          :href="commitUrl(buildCommit)"
-          :title="buildCommit"
-        >{{ shortCommit(buildCommit) }}</a>
-        <span v-else>{{ shortCommit(buildCommit) || text('Unknown commit') }}</span>
-      </p>
-      <p
-        class="forkUpdateStatus"
-        role="status"
+    <!-- The commit this app runs and the newest one on the fork, with when each was made -->
+    <dl class="forkUpdateCommits">
+      <div
+        v-for="row in commitRows"
+        :key="row.label"
+        :class="{ newer: row.newer }"
+        :title="row.commit"
       >
-        <strong v-if="statusText">{{ statusText }}</strong>
-        <span
-          v-if="status.message"
-          class="forkUpdateLog"
-        >{{ status.message }}</span>
-      </p>
-      <FtButton
-        v-if="readyToRestart && !status.running"
-        :label="text('Restart to install')"
-        :icon="['fas', 'power-off']"
-        @click="installAndRestart"
-      />
-      <FtButton
-        :label="text('Get the newest commit and build')"
-        :icon="['fas', 'download']"
-        :disabled="status.running"
-        background-color="var(--secondary-card-bg-color)"
-        text-color="var(--primary-text-color)"
-        @click="start"
-      />
-    </div>
-  </FtIconButton>
+        <dt>{{ row.label }}</dt>
+        <dd>
+          <span class="forkUpdateCommit">{{ shortCommit(row.commit) || '—' }}</span>
+          <span v-if="row.date">{{ ` · ${row.date}` }}</span>
+        </dd>
+      </div>
+    </dl>
+    <FtIconButton
+      :title="buttonTitle"
+      :icon="status.running ? ['fas', 'arrows-rotate'] : ['fab', 'github']"
+      :spin="status.running"
+      :theme="null"
+      :size="20"
+      force-dropdown
+      dropdown-portal
+      animated-dropdown
+      dropdown-position-x="left"
+      dropdown-class="forkUpdateDropdown"
+      @dropdown-open="refresh"
+    >
+      <div class="forkUpdatePanel">
+        <p class="forkUpdateBuild">
+          <span>{{ text('Running build') }}</span>
+          <a
+            v-if="commitUrl(buildCommit)"
+            :href="commitUrl(buildCommit)"
+            :title="buildCommit"
+          >{{ shortCommit(buildCommit) }}</a>
+          <span v-else>{{ shortCommit(buildCommit) || text('Unknown commit') }}</span>
+        </p>
+        <p
+          class="forkUpdateStatus"
+          role="status"
+        >
+          <strong v-if="statusText">{{ statusText }}</strong>
+          <span
+            v-if="status.message"
+            class="forkUpdateLog"
+          >{{ status.message }}</span>
+        </p>
+        <FtButton
+          v-if="readyToRestart && !status.running"
+          :label="text('Restart to install')"
+          :icon="['fas', 'power-off']"
+          @click="installAndRestart"
+        />
+        <FtButton
+          :label="text('Get the newest commit and build')"
+          :icon="['fas', 'download']"
+          :disabled="status.running"
+          background-color="var(--secondary-card-bg-color)"
+          text-color="var(--primary-text-color)"
+          @click="start"
+        />
+      </div>
+    </FtIconButton>
+  </div>
 </template>
 
 <script setup>
@@ -71,7 +89,9 @@ const TEXT = {
     Failed: 'The build failed. See ~/Library/Logs/opentubex-update.log.',
     Ready: 'Build {commit} is ready.',
     'Restart to install': 'Restart and install',
-    'Get the newest commit and build': 'Get the newest commit and build'
+    'Get the newest commit and build': 'Get the newest commit and build',
+    Build: 'Build',
+    Newest: 'Newest'
   },
   pl: {
     'Running build': 'Uruchomiony build',
@@ -80,7 +100,9 @@ const TEXT = {
     Failed: 'Budowanie się nie udało. Szczegóły są w ~/Library/Logs/opentubex-update.log.',
     Ready: 'Build {commit} jest gotowy.',
     'Restart to install': 'Uruchom ponownie i zainstaluj',
-    'Get the newest commit and build': 'Pobierz najnowszy commit i zbuduj'
+    'Get the newest commit and build': 'Pobierz najnowszy commit i zbuduj',
+    Build: 'Build',
+    Newest: 'Najnowszy'
   }
 }
 
@@ -95,6 +117,7 @@ function text(key, values = {}) {
 
 // The commit this app was built from, which the updater checks out before building
 const buildCommit = process.env.BUILD_COMMIT ?? ''
+const buildCommitDate = process.env.BUILD_COMMIT_DATE ?? ''
 const forkUpdate = process.env.IS_ELECTRON ? window.ftElectron?.forkUpdate : undefined
 
 const status = ref({ available: false })
@@ -119,6 +142,26 @@ const buttonTitle = computed(() => {
   const build = `${text('Running build')} ${shortCommit(buildCommit)}`
   return statusText.value ? `${build} · ${statusText.value}` : build
 })
+
+const commitRows = computed(() => {
+  const latestCommit = status.value.latestCommit ?? ''
+  return [
+    { label: text('Build'), commit: buildCommit, date: formatCommitDate(buildCommitDate), newer: false },
+    {
+      label: text('Newest'),
+      commit: latestCommit,
+      date: formatCommitDate(status.value.latestCommitDate ?? ''),
+      newer: latestCommit !== '' && buildCommit !== '' && latestCommit !== buildCommit
+    }
+  ]
+})
+
+/** @param {string} isoDate */
+function formatCommitDate(isoDate) {
+  const date = new Date(isoDate)
+  if (!isoDate || Number.isNaN(date.getTime())) return ''
+  return date.toLocaleString(locale.value, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+}
 
 /** @param {string} commit */
 function shortCommit(commit) {
@@ -163,8 +206,52 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.forkUpdate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .forkUpdate.readyToRestart :deep(.iconButton) {
   color: var(--primary-color);
+}
+
+.forkUpdateCommits {
+  display: grid;
+  margin: 0;
+  color: var(--secondary-text-color);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.forkUpdateCommits div {
+  display: flex;
+  gap: 4px;
+}
+
+.forkUpdateCommits dt {
+  min-inline-size: 5.5em;
+  text-align: end;
+}
+
+.forkUpdateCommits dd {
+  margin: 0;
+}
+
+.forkUpdateCommits .newer {
+  color: var(--primary-color);
+}
+
+.forkUpdateCommit {
+  font-family: monospace;
+}
+
+/* Narrow headers need the room for search */
+@media (width < 1100px) {
+  .forkUpdateCommits {
+    display: none;
+  }
 }
 </style>
 
