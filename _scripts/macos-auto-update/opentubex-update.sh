@@ -6,7 +6,8 @@
 # The build uses its own clone, so it never touches a working checkout. When OpenTubeX is open, the new build
 # waits and is installed by the next run after the app is closed.
 # With UPSTREAM_URL set, each run first merges that repository's branch, such as the official development branch,
-# into the built branch and sends the merge to PUSH_URL, so the build has both. A conflict skips the merge.
+# into the built branch and sends the merge to PUSH_URL, so the build has both. A conflict skips the merge;
+# the log in ~/Library/Logs/opentubex-update.log records it. The script shows no notifications.
 set -euo pipefail
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/share/pnpm:/usr/bin:/bin:/usr/sbin:/sbin"
@@ -32,7 +33,6 @@ FORCE=0
 [ "${1:-}" = "--force" ] && FORCE=1
 
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*"; }
-notify() { osascript -e "display notification \"$1\" with title \"OpenTubeX\"" >/dev/null 2>&1 || true; }
 
 if [ -z "$REPO_URL" ]; then
   log "No repository is set in $CONFIG; run install.sh from a checkout first"
@@ -67,7 +67,6 @@ install_staged() {
     rm -rf "$INSTALLED.old"
     cp "$STATE_DIR/staged.commit" "$STATE_DIR/installed.commit"
     log "Installed $(cat "$STATE_DIR/installed.commit")"
-    notify "Installed the newest build."
   else
     [ -d "$INSTALLED.old" ] && mv "$INSTALLED.old" "$INSTALLED"
     log "Could not install the new build"
@@ -116,7 +115,6 @@ merge_upstream() {
   else
     git merge --abort 2>/dev/null || true
     log "$UPSTREAM_BRANCH ${upstream:0:9} conflicts with $BRANCH; building $BRANCH without it"
-    notify "The newest official changes conflict with $BRANCH. Merge them by hand."
   fi
 }
 

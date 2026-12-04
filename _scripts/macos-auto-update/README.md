@@ -58,8 +58,8 @@ before running the installer:
 git -C ~/OpenTubeX remote set-url --push origin git@github-personal:<you>/OpenTubeX.git
 ```
 
-- When the official changes conflict with yours, the script builds your branch without them, shows a
-  notification and writes the conflict to the log. Merge them by hand in your checkout and push.
+- When the official changes conflict with yours, the script builds your branch without them and writes the
+  conflict to the log. Merge them by hand in your checkout and push.
 - When the push fails, for example on a Mac without your key, the script builds your fork as it is, so every Mac
   installs the same commit.
 - The merge commit uses the Mac's Git name and email (`git config --global user.name` and `user.email`). Without
