@@ -257,6 +257,16 @@
         }
       }
     },
+    "Change network storage address": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmień adres dysku sieciowego"
+          }
+        }
+      }
+    },
     "Channels": {
       "localizations": {
         "pl": {
@@ -819,6 +829,16 @@
         }
       }
     },
+    "Save": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz"
+          }
+        }
+      }
+    },
     "Search": {
       "localizations": {
         "pl": {
@@ -959,6 +979,16 @@
         }
       }
     },
+    "That isn't the smb:// address of a shared folder.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To nie jest adres smb:// udostępnionego folderu."
+          }
+        }
+      }
+    },
     "The PINs didn't match. Try again.": {
       "localizations": {
         "pl": {
@@ -975,6 +1005,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie udało się wczytać feedu"
+          }
+        }
+      }
+    },
+    "The shared folder with your profiles, for example smb://nas.local/share/OpenTubeX. Leave it empty to turn network storage off.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Udostępniony folder z twoimi profilami, na przykład smb://nas.local/share/OpenTubeX. Zostaw puste, aby wyłączyć dysk sieciowy."
           }
         }
       }
@@ -1357,6 +1397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "przed chwilą"
+          }
+        }
+      }
+    },
+    "smb://server/share/folder": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "smb://serwer/udział/folder"
           }
         }
       }

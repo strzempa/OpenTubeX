@@ -130,14 +130,17 @@ struct ProfileHome: View {
             ChannelNavigationStack { SearchView(permissions: profile.permissions) }
                 .tabItem { Label("Search", systemImage: "magnifyingglass") }
                 .tag("search")
-            ChannelNavigationStack { ChannelsView() }
-                .tabItem { Label("Channels", systemImage: "person.2") }
-                .tag("channels")
+            // The guest finds its channels through Search and Subscriptions, which keeps its tab bar short.
+            if !profile.isGuest {
+                ChannelNavigationStack { ChannelsView() }
+                    .tabItem { Label("Channels", systemImage: "person.2") }
+                    .tag("channels")
+            }
             ChannelNavigationStack { HistoryView() }
                 .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
                 .tag("history")
             if profile.permissions.opensSettings {
-                SettingsView()
+                SettingsView(isGuest: profile.isGuest)
                     .tabItem { Label("Settings", systemImage: "gearshape") }
                     .tag("settings")
             }

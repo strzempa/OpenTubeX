@@ -129,12 +129,18 @@ struct HistoryView: View {
 }
 
 struct SettingsView: View {
+    /// Whether the guest is watching. Without profiles there is no management page PIN to protect the network
+    /// storage address, and the guest may need to change it, so its Settings can.
+    var isGuest = false
     @EnvironmentObject private var library: LibraryStore
     @EnvironmentObject private var server: LibraryServer
     @EnvironmentObject private var storage: StorageSync
     @EnvironmentObject private var helper: VideoHelper
     @AppStorage(PlayerView.closeWhenFinishedKey) private var closeWhenFinished = true
     @AppStorage(AppSettings.translatesYouTubeKey) private var translatesYouTube = false
+    @State private var editingLocation = false
+    @State private var locationText = ""
+    @State private var locationError: String?
 
     private var storageStatus: String {
         switch storage.status {
@@ -173,6 +179,19 @@ struct SettingsView: View {
                     LabeledContent("Subscriptions", value: "\(library.subscriptions.count)")
                     LabeledContent("Videos in history", value: "\(library.history.count)")
                     LabeledContent("Network storage", value: storage.location.map { "\($0.description) · \(storageStatus)" } ?? storageStatus)
+                    if isGuest {
+                        Button {
+                            locationText = storage.location?.description ?? ""
+                            editingLocation = true
+                        } label: {
+                            Label("Change network storage address", systemImage: "externaldrive.connected.to.line.below")
+                        }
+                        if let locationError {
+                            Text(locationError)
+                                .font(.caption)
+                                .foregroundStyle(.red)
+                        }
+                    }
                     LabeledContent("Video helper", value: helper.configuration == nil ? helperStatus : "\(helper.address) · \(helperStatus)")
                     Divider()
                     Text("Playback").font(.headline)
@@ -205,6 +224,21 @@ struct SettingsView: View {
                 }
             }
             .padding(60)
+        }
+        .alert("Network storage", isPresented: $editingLocation) {
+            TextField("smb://server/share/folder", text: $locationText)
+                .keyboardType(.URL)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+            Button("Save") {
+                // Profiles found in the folder replace the guest once the sync finishes.
+                locationError = storage.setLocation(locationText)
+                    ? nil
+                    : String(localized: "That isn't the smb:// address of a shared folder.")
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("The shared folder with your profiles, for example smb://nas.local/share/OpenTubeX. Leave it empty to turn network storage off.")
         }
     }
 
