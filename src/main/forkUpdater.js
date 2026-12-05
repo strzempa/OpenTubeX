@@ -22,6 +22,9 @@ const RUN_STATUS = path.join(STATE_DIR, 'last-run.status')
 const REOPEN_MARKER = path.join(STATE_DIR, 'reopen-after-install')
 // Starting the app checks for a new commit once it has settled, so the build doesn't slow down its start.
 const LAUNCH_CHECK_DELAY_MS = 30_000
+// While the app stays open it checks again, so the header shows commits pushed meanwhile.
+// A check only fetches; it builds when the branch has a new commit.
+const PERIODIC_CHECK_MS = 15 * 60_000
 // A run can take a moment to take the updater's lock after it starts.
 const LOCK_GRACE_MS = 10_000
 
@@ -204,9 +207,14 @@ function installAndRestart() {
   app.quit()
 }
 
+function checkForUpdate() {
+  startUpdate().catch(error => console.error('Failed to start the fork updater', error))
+}
+
 /**
- * Checks the fork for a new commit after the app starts and builds it in the background.
- * A finished build replaces the app after it quits, so the next start runs it.
+ * Checks the fork for a new commit after the app starts, and every quarter hour while it runs,
+ * and builds it in the background. A finished build replaces the app after it quits, so the
+ * next start runs it.
  */
 export function startForkUpdateOnLaunch() {
   if (!isInstalledApp()) return
@@ -214,7 +222,8 @@ export function startForkUpdateOnLaunch() {
   rmSync(REOPEN_MARKER, { force: true })
   installAfterQuit()
   setTimeout(() => {
-    startUpdate().catch(error => console.error('Failed to start the fork updater', error))
+    checkForUpdate()
+    setInterval(checkForUpdate, PERIODIC_CHECK_MS).unref()
   }, LAUNCH_CHECK_DELAY_MS).unref()
 }
 
