@@ -56,6 +56,27 @@ final class StorageTests: XCTestCase {
         XCTAssertNil(StorageLocation("smb://nas"))
     }
 
+    func testGuestLibraryStaysOffNetworkStorage() async throws {
+        let folder = MemoryFolder()
+        let (app, sync) = make(folder)
+        XCTAssertEqual(app.current?.id, Profile.guestId)
+        app.library(for: Profile.guestId).subscribe(channelA)
+
+        XCTAssertTrue(sync.setLocation("smb://nas/share/OpenTubeX"))
+        await sync.waitForSync()
+        await sync.pushNow()
+        let empty = await folder.paths()
+        XCTAssertEqual(empty, [], "The guest is never written to the shared folder")
+
+        // Profiles in the folder replace the guest.
+        await folder.set("Kid/profile.json", Data(#"{"kind":"child"}"#.utf8))
+        sync.sync()
+        await sync.waitForSync()
+        XCTAssertEqual(app.current?.id, "Kid")
+        let paths = await folder.paths()
+        XCTAssertEqual(paths, ["Kid/profile.json"])
+    }
+
     func testEmptyFolderReceivesThisDevicesProfiles() async throws {
         let folder = MemoryFolder()
         let (app, sync) = make(folder)

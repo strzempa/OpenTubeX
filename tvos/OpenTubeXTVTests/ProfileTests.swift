@@ -39,6 +39,31 @@ final class ProfileTests: XCTestCase {
         XCTAssertNil(AppModel(defaults: defaults).current)
     }
 
+    func testGuestOpensWithoutProfilesAndKeepsItsLibraryOnThisDevice() {
+        let defaults = UserDefaults(suiteName: "Guest-\(UUID())")!
+        let channel = Channel(id: "UCaaaaaaaaaaaaaaaaaaaaaa", name: "A")
+        let app = AppModel(defaults: defaults)
+        XCTAssertEqual(app.current?.id, Profile.guestId)
+        XCTAssertTrue(app.current?.permissions.managesSubscriptions ?? false)
+        XCTAssertNil(app.profiles.validName(Profile.guestId), "No profile can take the guest's ID")
+        app.library(for: Profile.guestId).subscribe(channel)
+        app.setWatchedLast(false, for: Profile.guestId)
+
+        // The guest's subscriptions and settings stay after a restart.
+        let relaunched = AppModel(defaults: defaults)
+        XCTAssertEqual(relaunched.current?.id, Profile.guestId)
+        XCTAssertEqual(relaunched.library(for: Profile.guestId).subscriptions.map(\.id), [channel.id])
+        XCTAssertEqual(relaunched.current?.movesWatchedLast, false)
+
+        // Profiles arriving, for example from network storage, replace the guest, whose library stays for later.
+        relaunched.profiles.add(name: "Kid", kind: .child)
+        relaunched.profilesChanged()
+        XCTAssertEqual(relaunched.current?.id, "Kid")
+        XCTAssertEqual(relaunched.library(for: Profile.guestId).subscriptions.map(\.id), [channel.id])
+        relaunched.profiles.add(name: "Home", kind: .adult)
+        XCTAssertFalse(AppModel(defaults: defaults).current?.isGuest ?? false, "With profiles the app never opens the guest")
+    }
+
     func testChildOnlyWatchesSubscribedChannels() {
         let child = Permissions(kind: .child)
         XCTAssertTrue(child.allows(channelId: "UCa", subscribed: ["UCa"]))

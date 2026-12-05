@@ -268,7 +268,7 @@ struct PlayerView: View {
 extension PlayerView {
     /// Plays the channel's next video when the profile wants that, else closes if set to.
     private func finish() async {
-        let profile = app.profiles.profile(profileId)
+        let profile = app.profile(profileId)
         if profile?.kind == .child { await model.startChannelOverIfWatched() }
         if profile?.playsNextVideo == true, let next = await model.nextVideo() {
             upNext = next

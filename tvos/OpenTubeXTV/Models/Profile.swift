@@ -29,6 +29,20 @@ struct Profile: Codable, Hashable, Identifiable {
     var movesWatchedLast: Bool { watchedLast ?? true }
 }
 
+extension Profile {
+    /// The ID of the guest profile, which can't be a profile's name: names can't start with a dot. So the guest
+    /// never shares a library or a network folder with a profile.
+    static let guestId = ".guest"
+
+    /// The profile used while there are no profiles, for example on an Apple TV without network storage. It saves
+    /// subscriptions and history only on this Apple TV, may watch anything and has no PIN.
+    static func guest(autoplayNext: Bool? = nil, watchedLast: Bool? = nil) -> Profile {
+        Profile(id: guestId, name: String(localized: "Guest"), kind: .adult, autoplayNext: autoplayNext, watchedLast: watchedLast)
+    }
+
+    var isGuest: Bool { id == Self.guestId }
+}
+
 struct Permissions: Equatable {
     /// Search all of YouTube, rather than only subscribed channels.
     var searchesAllOfYouTube: Bool

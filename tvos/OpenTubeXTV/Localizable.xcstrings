@@ -337,6 +337,16 @@
         }
       }
     },
+    "Continue as guest": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontynuuj jako gość"
+          }
+        }
+      }
+    },
     "Continue watching": {
       "localizations": {
         "pl": {
@@ -413,6 +423,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Przejdź do kanału"
+          }
+        }
+      }
+    },
+    "Guest": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gość"
           }
         }
       }
@@ -1195,6 +1215,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kto ogląda?"
+          }
+        }
+      }
+    },
+    "Without profiles, subscriptions and history are saved only on this Apple TV. To use your profiles, connect a network folder or add a profile on the management page in Settings.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez profili subskrypcje i historia zapisują się tylko na tym Apple TV. Aby korzystać ze swoich profili, podłącz folder sieciowy albo dodaj profil na stronie zarządzania w Ustawieniach."
           }
         }
       }

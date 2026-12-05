@@ -12,6 +12,10 @@ final class AppModel: ObservableObject {
     /// Whether someone chose Switch profile, so the picker stays instead of the default profile opening.
     @Published private(set) var isChoosingProfile = false
 
+    /// The guest's settings, saved only on this Apple TV.
+    private(set) var guestProfile: Profile
+    private static let guestSettingsKey = "guestProfile.v1"
+
     private var libraries: [String: LibraryStore] = [:]
     private var feeds: [String: FeedModel] = [:]
     private let defaults: UserDefaults
@@ -20,12 +24,16 @@ final class AppModel: ObservableObject {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         profiles = ProfileStore(defaults: defaults)
+        let saved = defaults.data(forKey: Self.guestSettingsKey).flatMap { try? JSONDecoder().decode(GuestSettings.self, from: $0) }
+        guestProfile = .guest(autoplayNext: saved?.autoplayNext, watchedLast: saved?.watchedLast)
         openDefaultProfile()
     }
 
-    /// The profile the app opens with: the child profile, so a child never lands in an adult's profile.
-    /// With several child profiles it isn't clear whose it is, so the picker shows instead.
+    /// The profile the app opens with: the guest while there are no profiles, otherwise the child profile, so a
+    /// child never lands in an adult's profile. With several child profiles it isn't clear whose it is, so the
+    /// picker shows instead.
     var defaultProfile: Profile? {
+        if profiles.profiles.isEmpty { return guestProfile }
         let children = profiles.profiles.filter { $0.kind == .child }
         return children.count == 1 ? children[0] : nil
     }
@@ -89,10 +97,53 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// Keeps the current profile's name up to date and leaves it when it is removed.
+    /// A profile by ID, including the guest.
+    func profile(_ id: String) -> Profile? {
+        id == Profile.guestId ? guestProfile : profiles.profile(id)
+    }
+
+    func setAutoplayNext(_ value: Bool?, for id: String) {
+        if id == Profile.guestId {
+            guestProfile.autoplayNext = value
+            saveGuestSettings()
+        } else {
+            profiles.setAutoplayNext(value, for: id)
+        }
+    }
+
+    func setWatchedLast(_ value: Bool?, for id: String) {
+        if id == Profile.guestId {
+            guestProfile.watchedLast = value
+            saveGuestSettings()
+        } else {
+            profiles.setWatchedLast(value, for: id)
+        }
+    }
+
+    private struct GuestSettings: Codable {
+        var autoplayNext: Bool?
+        var watchedLast: Bool?
+    }
+
+    private func saveGuestSettings() {
+        let settings = GuestSettings(autoplayNext: guestProfile.autoplayNext, watchedLast: guestProfile.watchedLast)
+        if let data = try? JSONEncoder().encode(settings) { defaults.set(data, forKey: Self.guestSettingsKey) }
+    }
+
+    /// Keeps the current profile's name up to date and leaves it when it is removed. The guest is left once
+    /// profiles arrive, for example from network storage, so a child doesn't stay in a profile without limits.
     func profilesChanged() {
         if let current {
-            self.current = profiles.profile(current.id)
+            if current.isGuest {
+                if profiles.profiles.isEmpty {
+                    self.current = guestProfile
+                } else {
+                    library(for: current.id).saveHistoryNow()
+                    self.current = nil
+                }
+            } else {
+                self.current = profiles.profile(current.id)
+            }
         }
         // Profiles may arrive from network storage after launch.
         openDefaultProfile()

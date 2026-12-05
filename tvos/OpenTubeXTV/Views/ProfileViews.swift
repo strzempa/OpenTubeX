@@ -15,7 +15,10 @@ struct ProfilePickerView: View {
                 title: storage.status == .syncing ? "Loading profiles…" : "No profiles yet",
                 message: server.address.map {
                     String(localized: "Open \($0) in a browser on your computer or phone to connect the network folder with your profiles, or to add a profile.")
-                } ?? server.statusMessage
+                } ?? server.statusMessage,
+                actionTitle: "Continue as guest",
+                actionImage: "person.crop.circle",
+                action: { app.enter(app.guestProfile) }
             )
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
@@ -235,7 +238,9 @@ struct ProfileTab: View {
         VStack(spacing: 40) {
             ProfileAvatar(profile: profile, size: 200)
             Text(profile.name).font(.title.weight(.bold))
-            Text(profile.kind == .child
+            Text(profile.isGuest
+                 ? "Without profiles, subscriptions and history are saved only on this Apple TV. To use your profiles, connect a network folder or add a profile on the management page in Settings."
+                 : profile.kind == .child
                  ? "This profile shows only the channels an adult added to its subscriptions."
                  : "Adult profiles manage subscriptions and every profile on the management page in Settings.")
                 .foregroundStyle(.secondary)
@@ -247,7 +252,7 @@ struct ProfileTab: View {
                 } label: {
                     Label("Switch profile", systemImage: "person.2.circle")
                 }
-                if profile.kind == .adult {
+                if profile.kind == .adult, !profile.isGuest {
                     Button {
                         changingPin = PinRequest(profile: profile, mode: .change)
                     } label: {
@@ -261,15 +266,15 @@ struct ProfileTab: View {
                     Label("Autoplay the channel's next video", systemImage: "forward.end")
                 }
                 .frame(maxWidth: 900)
-                .onAppear { autoplayNext = app.profiles.profile(profile.id)?.playsNextVideo ?? false }
-                .onChange(of: autoplayNext) { _, value in app.profiles.setAutoplayNext(value, for: profile.id) }
+                .onAppear { autoplayNext = app.profile(profile.id)?.playsNextVideo ?? false }
+                .onChange(of: autoplayNext) { _, value in app.setAutoplayNext(value, for: profile.id) }
                 Toggle(isOn: $watchedLast) {
                     Label("Move watched videos to the end of Subscriptions", systemImage: "arrow.down.to.line")
                 }
                 .frame(maxWidth: 900)
-                .onAppear { watchedLast = app.profiles.profile(profile.id)?.movesWatchedLast ?? true }
+                .onAppear { watchedLast = app.profile(profile.id)?.movesWatchedLast ?? true }
                 .onChange(of: watchedLast) { _, value in
-                    app.profiles.setWatchedLast(value, for: profile.id)
+                    app.setWatchedLast(value, for: profile.id)
                     // Updates the current profile, which Subscriptions reads.
                     app.profilesChanged()
                 }
