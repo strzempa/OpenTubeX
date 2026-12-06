@@ -61,6 +61,7 @@ import { calculateColorLuminance } from '../../helpers/colors'
 import { createWatchLayoutAnimator, isTheatreLayoutAvailable } from '../../helpers/watchLayout'
 import { createShortsFeedNavigation } from './shortsFeedNavigation'
 import { reportLoadedPageTitle } from '../../helpers/loadedPageTitles'
+import { findSavedTitle } from '../../helpers/unloadedTabTitles'
 import { clampOverlayScrollTop, isOverlayScrollTopOutOfBounds, restoreOverlayScrollTop } from '../../helpers/overlayScrollbars'
 import { HISTORY_MIN_PLAYBACK_SECONDS, hasReachedWatchedThreshold, isHistoryEntryWatched, withoutWatchedDiscoveryVideos } from '../../helpers/history'
 import { normalizeRemoveWatchedVideosThreshold } from '../../helpers/playlist-preferences-sync'
@@ -153,6 +154,7 @@ import {
   selectYtDlpPreloadVideoIds,
 } from '../../helpers/player/ytDlpPlaybackPreload'
 import { getMusicTrackArtist, MUSIC_MEDIA_TYPE } from '../../helpers/player/musicMediaType'
+import { forgetPreviousIpAddress } from '../../helpers/ipBlockRecovery'
 import { getYatteeStoryboard, getYatteeStreamExpiry, isYatteeServerPlayableOnAndroid } from '../../helpers/api/yattee'
 import { createYatteeDashManifest } from '../../helpers/player/yatteePlayback'
 import { usesInvidiousApi } from '../../../apiBackends'
@@ -364,6 +366,7 @@ export default defineComponent({
       secondaryContentTimer: null,
       commentsDisabled: false,
       commentsLoaded: false,
+      commentsLoading: false,
       commentPreviews: [],
       liveChatLoaded: false,
       transcriptLoaded: false,
@@ -413,6 +416,7 @@ export default defineComponent({
       downloadedPlaybackFallbackTimer: null,
       removeLiveReminderUpdatedListener: null,
       removeVideoMetadataCacheClearedListener: null,
+      removeIpBlockRecoveryScriptFinishedListener: null,
       /** @type {'dash' | 'audio' | 'legacy'} */
       activeFormat: 'legacy',
       /** @type {'dash' | 'legacy' | null} */
@@ -636,6 +640,7 @@ export default defineComponent({
       /** @type {(() => Promise<import('youtubei.js').YT.VideoInfo | null>) | null} */
       refreshVisionOsStreams: null,
       visionOsStreamsRefreshPending: false,
+      visionOsRefusalRefreshAttemptedForCurrentVideo: false,
       /** @type {(() => Promise<import('youtubei.js').Misc.Format[]>) | null} */
       loadWebLegacyFormats: null,
       formatSelectionGeneration: 0,
@@ -662,6 +667,8 @@ export default defineComponent({
       youTubeAccountPlaybackVideoId: null,
       androidHttpErrorRecoveryAttemptedForCurrentVideo: false,
       streamErrorReloadAttemptedForCurrentVideo: false,
+      // Several recovery paths can apply the same yt-dlp source to one video
+      rateLimitFallbackNoticeShownForCurrentVideo: false,
       /** @type {string|null} the googlevideo origin the failed stream waits for */
       playbackNetworkWaitOrigin: null,
       // The stream was retried in place after its server became reachable,
@@ -1424,6 +1431,16 @@ export default defineComponent({
     commentsAvailable: function () {
       return areCommentsAvailable(this)
     },
+    commentSectionMounted: function () {
+      return !this.isLoading && this.secondaryContentReady && this.commentsAvailable &&
+        (!this.watchNextPending || this.commentsLoaded || this.commentsDisabled)
+    },
+    // The phone comments card keeps room for its preview until the automatic
+    // load settles, including while it waits for the late /next metadata.
+    commentPreviewsPending: function () {
+      return this.$store.getters.getAutoLoadComments && !this.commentsDisabled &&
+        this.commentPreviews.length === 0 && (this.commentsLoading || !this.commentSectionMounted)
+    },
     aiVideoSummaryMode: function () {
       return this.$store.getters.getAiVideoSummaryMode
     },
@@ -1655,11 +1672,12 @@ export default defineComponent({
       immediate: true
     },
     // Opening a link to a comment, as from a notification or the list of
-    // watched comments, keeps the comments watched in its thread watched longer.
+    // watched comments, keeps the comments watched in its thread watched longer,
+    // except in incognito tabs, which leave no trace.
     'tabRoute.query.commentId': {
       handler(commentId) {
         const videoId = this.tabRoute.params.id
-        if (typeof commentId !== 'string' || typeof videoId !== 'string') return
+        if (typeof commentId !== 'string' || typeof videoId !== 'string' || this.isIncognitoTab) return
         markWatchedThreadOpened(videoId, commentId)
           .catch(error => console.error('Failed to count opening a watched comment', error))
       },
@@ -1703,6 +1721,9 @@ export default defineComponent({
     },
     errorMessage(error) {
       if (error) {
+        // The route stands in for the title of a video that is still loading
+        if (this.videoTitle === this.tabRoute.fullPath) this.videoTitle = ''
+        if (!this.videoTitle) this.updateTitle()
         this.showSecondaryContent()
         console.error(`Showing error for ${this.videoId}: ${error}`)
         if (process.env.IS_ELECTRON) {
@@ -1959,6 +1980,10 @@ export default defineComponent({
     this.removeVideoMetadataCacheClearedListener = window.ftElectron?.videoMetadataCache?.onCleared?.(() => {
       this.videoMetadataHistory = null
     }) ?? null
+    // Cached Shorts have signed stream URLs that were issued to the previous IP address
+    this.removeIpBlockRecoveryScriptFinishedListener = window.ftElectron?.onIpBlockRecoveryScriptFinished?.(() => {
+      this.shortsPlaybackCache.clearEntries()
+    }) ?? null
     this.onMountedDependOnLocalStateLoading()
   },
   updated: function () {
@@ -1996,6 +2021,8 @@ export default defineComponent({
     this.removeLiveReminderUpdatedListener = null
     this.removeVideoMetadataCacheClearedListener?.()
     this.removeVideoMetadataCacheClearedListener = null
+    this.removeIpBlockRecoveryScriptFinishedListener?.()
+    this.removeIpBlockRecoveryScriptFinishedListener = null
     if ('mediaSession' in navigator) {
       tabMediaCoordinator.setActionHandlers(this.tabId ?? 'web', 'playlist', {})
     }
@@ -2094,7 +2121,10 @@ export default defineComponent({
           this.ytDlpPlaybackCacheKey,
           this.alwaysUseYtDlpPlaybackCookies,
           false,
-          true
+          true,
+          false,
+          false,
+          !this.isIncognitoTab
         )
       }).catch(error => {
         console.warn('Could not preload upcoming yt-dlp playback sources', error)
@@ -2959,6 +2989,8 @@ export default defineComponent({
           this.youTubeAccountPlaybackVideoId = null
           this.androidHttpErrorRecoveryAttemptedForCurrentVideo = false
           this.streamErrorReloadAttemptedForCurrentVideo = false
+          this.rateLimitFallbackNoticeShownForCurrentVideo = false
+          this.visionOsRefusalRefreshAttemptedForCurrentVideo = false
           this.playbackNetworkRetryPending = false
           this.streamRecoveryNotice = null
           this.playbackProgressedForCurrentVideo = false
@@ -4059,7 +4091,9 @@ export default defineComponent({
         })
 
         this.isFamilyFriendly = result.basic_info.is_family_safe
-        this.commentsDisabled = areLocalCommentsDisabled(result)
+        // Comments-disabled status comes from /next, so keep the current state
+        // during a /player-only pass while late /next metadata is pending.
+        if (result.page[1]) this.commentsDisabled = areLocalCommentsDisabled(result)
 
         // The settings can change the content language while the video loads
         this.recommendedVideos = parseInRequestLanguage(result, () => result.watch_next_feed
@@ -4811,6 +4845,9 @@ export default defineComponent({
         if (this.isCurrentVideoLoad(loadGeneration, videoInfo.info.basic_info.id)) this.videoMetadataIncomplete = true
         return null
       })
+      if (late?.watchNextFailed && this.isCurrentVideoLoad(loadGeneration, videoInfo.info.basic_info.id)) {
+        this.videoMetadataIncomplete = true
+      }
       // Rendering the rest of the page must not delay the first frames
       await afterPlaybackStarts()
       await this.getVideoInformationLocal(
@@ -5248,6 +5285,11 @@ export default defineComponent({
           showToastOnAllTabs(this.t('Settings.Proxy Settings.IP block recovery script failed', { exitCode: 'unknown' }), longToastDurationMs, ['fas', 'circle-exclamation'])
         }
       }
+
+      // The main process tells every window to do this too, but that message
+      // can arrive after the result, and the reload must not use the old state.
+      forgetPreviousIpAddress()
+      this.shortsPlaybackCache.clearEntries()
 
       if (!this.isCurrentVideoLoad(loadGeneration, videoId)) return false
 
@@ -5834,6 +5876,10 @@ export default defineComponent({
     handleVideoPause() {
       this.videoPlaying = false
       this.recommendationPlaybackSample = null
+      // A paused video won't produce playback ticks, so release any held late metadata now.
+      if (!this.isLoading && !this.playerTeardownInProgress && this.preparingVideoLoadGeneration === null && this.videoPlayerLoaded) {
+        this.playbackStartGate?.open()
+      }
       // A reload remembers whether the outgoing player was playing, but the
       // user can still pause it before the replacement starts loading. Do not
       // let that stale snapshot restart the replacement player. Ignore pauses
@@ -5871,7 +5917,7 @@ export default defineComponent({
       if (!supportsYtDlp || this.manifestMimeType !== MANIFEST_TYPE_SABR) return source
       try {
         const extracted = await getYtDlpPlaybackSource(this.videoId, this.ytDlpPlaybackCacheKey,
-          this.alwaysUseYtDlpPlaybackCookies, false, false)
+          this.alwaysUseYtDlpPlaybackCookies, false, false, false, false, !this.isIncognitoTab)
         return (extracted && selectCastSource(extracted.legacyFormats, extracted.manifestSrc, extracted.manifestMimeType)) ?? source
       } catch (error) {
         if (source) return source
@@ -6599,6 +6645,10 @@ export default defineComponent({
       }
 
       const nextVideoInterval = this.defaultInterval
+      // The video can end again during the countdown, as after seeking back.
+      // A second countdown would leave the first one's timers running.
+      clearTimeout(this.playNextTimeout)
+      clearInterval(this.playNextCountDownIntervalId)
       this.playNextTimeout = setTimeout(() => {
         // Bedtime or the daily limit can begin during the countdown.
         const getters = this.$store.getters
@@ -6877,11 +6927,13 @@ export default defineComponent({
     },
 
     /**
-     * Replaces expired visionOS streams in the current player. Unlike the WEB
-     * streams, they need neither a token nor the watch page, so the page stays.
+     * Replaces the visionOS streams of the current player after googlevideo
+     * refused them. Unlike the WEB streams, they need neither a token nor the
+     * watch page, so the page stays.
+     * @param {string} errorLabel why the streams were refused, for the notice
      * @returns {Promise<boolean>} whether the error was handled
      */
-    refreshExpiredVisionOsStreams: async function () {
+    refreshRefusedVisionOsStreams: async function (errorLabel) {
       const refresh = this.refreshVisionOsStreams
       if (refresh === null || this.manifestMimeType !== MANIFEST_TYPE_DASH || this.activeFormat === 'legacy') {
         return false
@@ -6892,8 +6944,12 @@ export default defineComponent({
       const player = this.$refs.player
       // Picking a downloaded file also replaces the source while the request runs
       const sourceKey = this.playbackSourceKey
+      // A format the user picks meanwhile, such as Legacy, which loads without changing the source yet, wins
+      const formatSelectionGeneration = this.formatSelectionGeneration
       const isCurrent = () => this.isCurrentVideoLoad(loadGeneration, videoId) && player === this.$refs.player &&
-        !this.isLoading && sourceKey === this.playbackSourceKey
+        !this.isLoading && sourceKey === this.playbackSourceKey && this.activeFormat !== 'legacy' &&
+        formatSelectionGeneration === this.formatSelectionGeneration
+      const expired = new Date() > this.streamingDataExpiryDate
       this.visionOsStreamsRefreshPending = true
       try {
         const videoInfo = await refresh()
@@ -6923,20 +6979,24 @@ export default defineComponent({
         this.captions = captions
         this.captionTranslations = captionTranslations
 
-        this.showStreamRecoveryNotice(`${this.t('Video.Reloading video after streaming URL error')}: [BAD_HTTP_STATUS: 403] YouTube watch session expired`)
+        this.showStreamRecoveryNotice(`${this.t('Video.Reloading video after streaming URL error')}: ${errorLabel}`)
         this.manifestSrc = manifestSrc
-        this.streamingDataExpiryDate = videoInfo.streaming_data.expires
-        // The WEB legacy formats expired with the old streams, and the new expiry would hide that
-        if (this.loadWebLegacyFormats !== null) {
-          this.loadWebLegacyFormats = null
-          this.legacyFormats = []
+        // The WEB legacy formats expired with the old streams, and the new expiry would hide that.
+        // Unexpired ones keep their expiry, which their own recovery checks.
+        if (expired) {
+          this.streamingDataExpiryDate = videoInfo.streaming_data.expires
+          if (this.loadWebLegacyFormats !== null) {
+            this.loadWebLegacyFormats = null
+            this.legacyFormats = []
+          }
         }
         this.playbackSourceKey++
-        console.warn(`Loaded fresh visionOS streams for ${videoId} after its streams expired`)
+        console.warn(`Loaded fresh visionOS streams for ${videoId} after googlevideo refused them: ${errorLabel}`)
         return true
       } catch (error) {
-        console.warn(`Could not refresh the expired visionOS streams of ${videoId}`, error)
-        return false
+        console.warn(`Could not refresh the refused visionOS streams of ${videoId}`, error)
+        // An error for a replaced source must not change the current one
+        return !isCurrent()
       } finally {
         // A later video's load resets the flag and may have its own refresh pending
         if (this.isCurrentVideoLoad(loadGeneration, videoId)) this.visionOsStreamsRefreshPending = false
@@ -7181,27 +7241,35 @@ export default defineComponent({
             // apart from the extra reload before them.
             {
               const sessionExpired = new Date() > this.streamingDataExpiryDate
-
-              if (sessionExpired && this.activePlaybackEngine !== 'yt-dlp' && isVisionOsStreamUrl(error.data[0])) {
-                // Audio and video segments can both fail before the new streams load
-                if (this.visionOsStreamsRefreshPending) return
-                if (await this.refreshExpiredVisionOsStreams()) return
-              }
-
-              // YouTube can stop serving these streams without a token, as it did
-              // for other clients, so the reload below uses the WEB streams.
-              // Expired streams say nothing about that, so they reload from visionOS.
-              if (!sessionExpired && this.activePlaybackEngine !== 'yt-dlp' && isVisionOsStreamUrl(error.data[0])) {
-                disableVisionOsStreams('googlevideo refused a visionOS stream with HTTP 403')
-                // Cached Shorts would reload with the same streams
-                this.shortsPlaybackCache.clearEntries()
-              }
-
               const specificError = sessionExpired
                 ? '[BAD_HTTP_STATUS: 403] YouTube watch session expired. Please reopen this video.'
                 : this.isMusicVideo
                   ? '[BAD_HTTP_STATUS: 403] Potential causes: IP block, streaming URL deciphering failed or music video geo-block'
                   : '[BAD_HTTP_STATUS: 403] Potential causes: IP block or streaming URL deciphering failed'
+
+              if (this.activePlaybackEngine !== 'yt-dlp' && isVisionOsStreamUrl(error.data[0])) {
+                // Audio and video segments can both fail before the new streams load
+                if (this.visionOsStreamsRefreshPending) return
+                // The page's expiry can be an older one, which the WEB legacy formats keep
+                const streamsExpired = new Date() > this.extractExpiryDateFromStreamingUrl(error.data[0])
+                if (streamsExpired && await this.refreshRefusedVisionOsStreams('[BAD_HTTP_STATUS: 403] YouTube watch session expired')) return
+
+                // googlevideo can refuse a stream once, such as around a network or VPN
+                // change, and still serve fresh visionOS streams, so those get a try first.
+                if (!streamsExpired && !this.visionOsRefusalRefreshAttemptedForCurrentVideo) {
+                  this.visionOsRefusalRefreshAttemptedForCurrentVideo = true
+                  if (await this.refreshRefusedVisionOsStreams(specificError)) return
+                }
+
+                // YouTube can stop serving these streams without a token, as it did
+                // for other clients, so the reload below uses the WEB streams.
+                // Expired streams say nothing about that, so they reload from visionOS.
+                if (!streamsExpired) {
+                  disableVisionOsStreams('googlevideo refused a visionOS stream with HTTP 403')
+                  // Cached Shorts would reload with the same streams
+                  this.shortsPlaybackCache.clearEntries()
+                }
+              }
 
               if (await this.reloadAfterStreamErrorOnce(specificError)) {
                 return
@@ -7618,7 +7686,7 @@ export default defineComponent({
         (source?.vrProjection === 'EQUIRECTANGULAR' && source.manifestMimeType === MANIFEST_TYPE_HLS))
       const vr180 = backendSources.some(source => source?.vrProjection === 'VR180')
       try {
-        source = await getYtDlpPlaybackSource(videoId, this.ytDlpPlaybackCacheKey, useAuthentication, cachedOnly, this.captions.length === 0, preferVrHls, vr180)
+        source = await getYtDlpPlaybackSource(videoId, this.ytDlpPlaybackCacheKey, useAuthentication, cachedOnly, this.captions.length === 0, preferVrHls, vr180, !this.isIncognitoTab)
       } catch (error) {
         if (
           !this.isCurrentVideoLoad(loadGeneration, videoId) ||
@@ -7660,6 +7728,15 @@ export default defineComponent({
           streamingDataExpiryDate: this.streamingDataExpiryDate,
           vrProjection: this.vrProjection
         }
+      }
+
+      if (source.rateLimitFallback && !this.rateLimitFallbackNoticeShownForCurrentVideo) {
+        this.rateLimitFallbackNoticeShownForCurrentVideo = true
+        this.showTabToast({
+          message: this.t('Video.yt-dlp Rate Limit Fallback'),
+          time: 7000,
+          icon: ['fas', 'circle-info'],
+        })
       }
 
       this.manifestSrc = source.manifestSrc
@@ -8078,9 +8155,16 @@ export default defineComponent({
     updateTitle: function () {
       if (this.hasResolvedVideoTitle) reportLoadedPageTitle(`video:${this.videoId}`, this.videoTitle)
       this.setTabTitle(
-        this.videoTitle || this.getPendingVideoTitle(),
+        this.videoTitle || (this.errorMessage ? this.getUnavailableVideoTitle() : this.getPendingVideoTitle()),
         { resolveHistoryEntry: this.hasResolvedVideoTitle }
       )
+    },
+
+    /** Names a video that failed to load without its metadata, rather than leaving its route as the title */
+    getUnavailableVideoTitle: function () {
+      const pendingTitle = this.getPendingVideoTitle()
+      if (pendingTitle !== this.tabRoute.fullPath) return pendingTitle
+      return findSavedTitle(this.tabRoute.path, this.tabRoute.query) ?? this.t('Video.Video Title Unavailable')
     },
 
     isHiddenVideo: function (video) {

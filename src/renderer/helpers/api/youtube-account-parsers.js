@@ -82,16 +82,6 @@ function encodeParams(fields) {
 }
 
 /**
- * The continuation that loads a video's comments with this thread first, like
- * youtubei.js builds it for a linked comment.
- * @param {string} videoId
- * @param {string} threadId
- */
-export function createLinkedCommentsContinuation(videoId, threadId) {
-  return encodeParams([[2, [[2, videoId]]], [3, 6], [6, [[4, [[4, videoId], [15, 2], [16, threadId]]], [8, 'comments-section']]]])
-}
-
-/**
  * What comments are on: a video, or a post, which YouTube identifies with its
  * channel.
  * @typedef {{ videoId: string } | { postId: string, channelId: string }} YouTubeCommentTarget
@@ -206,6 +196,14 @@ export function postRatingParams(action, postId, channelId) {
  */
 export function createPostPageParams(postId, channelId) {
   return decodeURIComponent(encodeParams([[56, [[2, channelId], [3, postId], [11, channelId]]]]))
+}
+
+/**
+ * The channel of a post, from the parameters of its page's link.
+ * @param {string} params like `createPostPageParams` makes them
+ */
+export function getPostPageChannelId(params) {
+  return atob(params).match(/UC[\w-]{22}/)?.[0] ?? null
 }
 
 /**

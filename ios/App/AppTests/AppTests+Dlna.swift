@@ -402,8 +402,16 @@ extension AppTests {
         var castUri: URL?
         var receivedVideo: Data?
         var seekTarget: String?
+        // What reached the fixtures, reported when the test fails.
+        let started = Date()
+        var events: [String] = []
+        func record(_ event: String) {
+            lock.lock(); defer { lock.unlock() }
+            events.append(String(format: "%.1f s: ", Date().timeIntervalSince(started)) + event)
+        }
         let transferred = expectation(description: "Local renderer receives MP4 from the iOS relay")
         let fixture = try await loopbackServer { header, connection in
+            record("HTTP " + (header.components(separatedBy: "\r\n").first ?? ""))
             let description = "<root><device><deviceType>urn:schemas-upnp-org:device:MediaRenderer:1</deviceType><friendlyName>iOS test TV</friendlyName><serviceList><service><serviceType>urn:schemas-upnp-org:service:AVTransport:1</serviceType><controlURL>/control</controlURL></service></serviceList></device></root>"
             func reply(_ body: Data, status: String = "200 OK", extra: String = "") {
                 let response = "HTTP/1.1 \(status)\r\nContent-Length: \(body.count)\r\nAccess-Control-Allow-Origin: *\r\n\(extra)Connection: close\r\n\r\n"
@@ -509,6 +517,14 @@ extension AppTests {
                             return status;
                         });
                     }
+                    if (plugin === 'Dlna' && (method === 'discover' || method === 'request')) {
+                        const label = method === 'discover' ? 'Discovery' : `${options.method ?? 'GET'} ${options.url}`;
+                        const note = text => (window.dlnaNativeEvents ??= []).push(`${label}: ${text}`);
+                        return dlnaOriginalNativePromise.call(this, plugin, method, options).then(result => {
+                            note(method === 'discover' ? `responses from ${JSON.stringify(result.responses.map(response => response.address))}` : `status ${result.status}`);
+                            return result;
+                        }, error => { note(`failed: ${error?.message} ${JSON.stringify(error?.data ?? null)}`); throw error; });
+                    }
                     if (plugin === 'Dlna' && method === 'startMediaServer') {
                         (window.dlnaStartAttempts ??= []).push(options);
                         if (window.dlnaStartupFailure && options.audioUrl) return Promise.reject(new Error('Fixture native mux startup failure'));
@@ -534,6 +550,7 @@ extension AppTests {
         window.dlnaKeyframeRecovery = keyframeRecovery;
         window.dlnaFailedBase = null;
         window.dlnaStartAttempts = [];
+        window.dlnaNativeEvents = [];
         window.dlnaExtractionFormats = merged ? [
             {url:videoSource, format_id:'299', protocol:'http', ext:'mp4', vcodec:'avc1.640028', acodec:'none', height:1080},
             {url:audioSource, format_id:'140', protocol:'http', ext:'m4a', vcodec:'none', acodec:'mp4a.40.2'}
@@ -596,26 +613,40 @@ extension AppTests {
             try await wait("!!document.querySelector('.dlnaCastControl button')")
             // Begin waiting only once the player is ready; CI startup can exceed the UDP timeout.
             DispatchQueue.global().async {
-                var buffer = [UInt8](repeating: 0, count: 8192)
-                var remote = sockaddr_in()
-                var length = socklen_t(MemoryLayout<sockaddr_in>.size)
-                let count = withUnsafeMutablePointer(to: &remote) { pointer in
-                    pointer.withMemoryRebound(to: sockaddr.self, capacity: 1) { recvfrom(fd, &buffer, buffer.count, 0, $0, &length) }
-                }
-                if count > 0 {
+                // Answer only searches for renderers, as a TV does. Other programs
+                // on the Mac search too, such as Tailscale for a router to map ports.
+                while true {
+                    var buffer = [UInt8](repeating: 0, count: 8192)
+                    var remote = sockaddr_in()
+                    var length = socklen_t(MemoryLayout<sockaddr_in>.size)
+                    let count = withUnsafeMutablePointer(to: &remote) { pointer in
+                        pointer.withMemoryRebound(to: sockaddr.self, capacity: 1) { recvfrom(fd, &buffer, buffer.count, 0, $0, &length) }
+                    }
+                    guard count > 0 else { record("No SSDP search, errno \(errno)"); break }
                     var ip = [CChar](repeating: 0, count: Int(INET_ADDRSTRLEN))
                     inet_ntop(AF_INET, &remote.sin_addr, &ip, socklen_t(ip.count))
+                    let search = String(decoding: buffer.prefix(count), as: UTF8.self)
+                    let target = search.components(separatedBy: "\r\n").first { $0.uppercased().hasPrefix("ST:") } ?? "no ST"
+                    guard target.contains("urn:schemas-upnp-org:device:MediaRenderer:1") else {
+                        record("Ignored SSDP search from \(String(cString: ip)) for \(target)")
+                        continue
+                    }
+                    record("SSDP search from \(String(cString: ip))")
+                    let remotePort = UInt16(bigEndian: remote.sin_port)
                     let response = Data("HTTP/1.1 200 OK\r\nLOCATION: http://\(String(cString: ip)):\(port)/otx-ios-dlna-test.xml\r\n\r\n".utf8)
                     response.withUnsafeBytes { bytes in
                         withUnsafePointer(to: &remote) { pointer in
                             pointer.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-                                _ = sendto(fd, bytes.baseAddress, bytes.count, 0, $0, length)
+                                let sent = sendto(fd, bytes.baseAddress, bytes.count, 0, $0, length)
+                                record(sent < 0 ? "SSDP response failed, errno \(errno)" : "SSDP response sent to port \(remotePort)")
                             }
                         }
                     }
+                    break
                 }
                 responded.fulfill()
             }
+            record("Opening the cast menu")
             _ = try await webView.callPageScript("document.querySelector('video').loop=true; await document.querySelector('video').play(); window.dlnaMenuOpened=true; window.dlnaMenuTracksRegistered=false; document.querySelector('.dlnaCastControl button').click()")
             try await wait("!!document.querySelector('.mobileLinkActions button[aria-label=\"iOS test TV\"]:not(:disabled)')")
             // The menu offers the TV before it has loaded yt-dlp's separate
@@ -648,7 +679,7 @@ extension AppTests {
             let paused = try await evaluate("document.querySelector('video').paused") as? Bool
             XCTAssertEqual(paused, true)
             try await waitForNative { UIApplication.shared.isIdleTimerDisabled }
-            let controller = try XCTUnwrap(webView.window?.rootViewController as? OpenTubeXViewController)
+            let controller = try XCTUnwrap(rootController as? OpenTubeXViewController)
             let nativeCast = try XCTUnwrap(controller.bridge?.plugin(withName: "Dlna") as? DlnaPlugin)
             XCTAssertNotEqual(nativeCast.castLifetime.task, .invalid, "A paused local video must leave a native cast background assertion")
             IOSNetwork.shared.expireExternal(audioId)
@@ -679,6 +710,12 @@ extension AppTests {
             try await waitForNative { !UIApplication.shared.isIdleTimerDisabled }
             print("DLNA UI \(merged ? "streaming merge" : "complete MP4"): discovered renderer, Play/Stop, decoded frame, resumed local playback, closed relay")
         } catch {
+            // And what the app's native discovery and requests returned.
+            let native = try? await evaluate("(window.dlnaNativeEvents ?? []).join('\\n')") as? String
+            let attachment = XCTAttachment(string: lock.withLock { events.joined(separator: "\n") } + "\nApp:\n" + (native ?? "unavailable"))
+            attachment.name = "DLNA fixture events"
+            attachment.lifetime = .keepAlways
+            add(attachment)
             // Show which sources and credentials each relay start received.
             let state = try? await evaluate("JSON.stringify({instance: testStore.getters.getCurrentInvidiousInstanceUrl, authorized: !!testStore.getters.getCurrentInvidiousInstanceAuthorization, starts: dlnaStartAttempts.map(({authorization, ...options}) => ({...options, authorization: authorization?.url ?? null}))})")
             print("DLNA cast state: \(state.map { String(describing: $0) } ?? "unavailable")")

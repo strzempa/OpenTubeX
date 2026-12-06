@@ -1,90 +1,22 @@
 # Optional AI-generated translations for keys missing from ../et.yaml.
 Color Picker:
-  Hue: Toon
-  Opacity: Läbipaistmatus
-  Backdrop Blur: Tausta hägustamine
   Hex Color: HEX-värv
-  Apply Color: Rakenda
-  Reset Color: Lähtesta
-  Copy Color: Kopeeri
-  Copy From Another Color: Kopeeri teiselt värvilt
-  Color Copied: Värv on kopeeritud
-  Invalid Color: Sisestage sobiv HEX-värv
-  Clipboard Unavailable: Lõikelaud pole saadaval
-  Saturation and Brightness: Küllastus ja heledus
-New Tab: Uus vahekaart
 Maximize: Maksimeeri
-Restore: Taasta
-Close Tab: Sulge vahekaart
 App Menu:
-  About App: '{appName} teave'
-  Services: Teenused
-  Hide App: Peida {appName}
-  Hide Others: Peida teised
-  Show All: Näita kõiki
-  Quit App: Sulge {appName}
-  Reopen Closed Window: Ava suletud aken uuesti
-  Paste and Match Style: Kleebi ja sobita stiil
-  View: Vaade
   Enter Inspect Element Mode: Elemendi uurimise režiim
-  GPU Internals: GPU siseteave (chrome://gpu)
   Navigate: Navigeeri
-  Next Tab: Järgmine kaart
-  Previous Tab: Eelmine kaart
-  Help: Abi
-Close Confirmation:
-  Background Sync Warning: Väljumisel peatub tellimuste taustal värskendamine.
-  Hide Window: Peida aken
-  Title: Kas väljuda OpenTubeXist?
-  Message: Kas soovite kindlasti OpenTubeXist väljuda?
-  Quit: Välju
-  Never Ask Again: Ära enam küsi
-Close Window Confirmation:
-  Title: Kas sulgeda aken?
-  Message: Selles aknas on {count} vahekaarti. Kas soovite selle kindlasti sulgeda?
-  Close Window: Sulge aken
 Confirmations:
   Never Ask Again: Ära enam küsi
   Settings Hint: Selle kinnituse saab uuesti sisse lülitada jaotises Seaded → Üldine → Küsi kinnitust enne…
-Close Multiple Tabs Confirmation:
-  Title: Kas sulgeda mitu vahekaarti?
-  Message: See sulgeb {count} vahekaarti.
-  Close Tabs: Sulge {count} vahekaarti
-Load Multiple Tabs Confirmation:
-  Title: Kas laadida mitu vahekaarti?
-  Message: See laadib {count} vahekaarti.
-  Load Tabs: Laadi {count} vahekaarti
-Unload Multiple Tabs Confirmation:
-  Title: Kas laadida mitu vahekaarti mälust välja?
-  Message: See laadib {count} vahekaarti mälust välja.
-  Unload Tabs: Laadi {count} vahekaarti mälust välja
 Tabs Unloaded To Free Memory: Mälu vabastamiseks laaditi välja {count} vahekaart, mida te pole hiljuti kasutanud | Mälu vabastamiseks laaditi välja {count} vahekaarti, mida te pole hiljuti kasutanud
 Resize Tab Bar: Muuda vahekaardiriba suurust
-Find in page: Otsi lehelt
-Previous match: Eelmine vaste
-Next match: Järgmine vaste
-Close find bar: Sulge otsinguriba
-No matches: Vasteid pole
-Version {versionNumber} is now available.: Versioon {versionNumber} on nüüd saadaval.
-See changes and update: Vaata muudatusi ja värskenda
-Dismiss: Peida
-Update to {version}: Värskenda versioonile {version}
 Global:
   Ambient Mode: Ümbrusrežiim
   Loading More: Laaditakse juurde
-  New: Uus
   Show Blocked Item: Näita blokeeritud üksust
-  Auto: Automaatne
-  'Off': Väljas
-  None: Puudub
-Search Listing:
-  Label:
-    Members Only: Ainult liikmetele
-    Possibly AI-generated: Võib olla tehisintellekti loodud
 Stats:
   Left of daily limit: "Sinu päevalimiidist ({limit}) on jäänud {duration}"
   Daily limit reached: "Päevalimiit ({limit}) on täis"
-  Replace old device: "Asenda vana seade"
   Replacement explanation: "Ühenda {device} selle seadmega ainult siis, kui mõlemad kirjed kuuluvad samale füüsilisele seadmele."
   Overlapping days: "Päevad mõlemas ajaloos: {count}"
   Overlapping watch time: "Kattuv vaatamisaeg"
@@ -324,6 +256,7 @@ Subscriptions:
     Refresh Errors: 1 kanalit ei õnnestunud värskendada. | {count} kanalit ei õnnestunud värskendada.
     Content Tabs: Platvormide sisu vahekaardid
     Unfollow: Lõpeta jälgimine
+    Invalid Channel On Platforms: Sisesta kanalilehe aadress platvormil {platforms}.
 Trending:
   Music: Muusika
   Load Error: Trende ei saanud laadida.
@@ -532,7 +465,7 @@ Settings:
     Appearance Description: Teema, paigutus, navigeerimine ja videoloendid
     Content appearance: Videoloendid ja pisipildid
     Layout: Paigutus
-    Playback Description: Pleieri vaikeseaded, subtiitrid ja kanalipõhised seaded
+    Playback Description: "Kvaliteet, puhverdamine, pleieri juhtnupud, subtiitrid ja kanalipõhised seaded"
     Subscriptions Description: Voogude värskendamine, uute videote teavitused ja RSS-vood
     Downloads Description: Allalaadimiskaust, mallid, automaatsed allalaadimised ja pisipildid
     Focus: Keskendumine
@@ -545,7 +478,7 @@ Settings:
     Accounts and Sync: "Kontod ja sünkroonimine"
     Accounts and Sync Description: "YouTube'i konto, sünkroonimisserveri konto ja seadmete sidumine"
     Advanced: Täpsemad seaded
-    Advanced Description: Taustateenused, puhverdamine, välised tööriistad, puhverserver ja diagnostika
+    Advanced Description: "Taustateenused, välised tööriistad, puhverserver ja diagnostika"
     Alternative providers: Video- ja metaandmete pakkujad
     Providers: Teenusepakkujad
     System: Süsteem
@@ -587,6 +520,7 @@ Settings:
     Title Lines:
       Title Lines: "Pealkirja read"
       Unlimited: "Piiramatu"
+    Switch to New Tabs: "Lülitu uutele vahekaartidele"
     Close Window With Last Tab: 'Sulge aken viimase vahekaardi sulgemisel'
     Preferred Video Codec: Eelistatud videokoodek
     Always Use Backup Media Server: "Kasuta alati varumeediaserverit"
@@ -602,6 +536,7 @@ Settings:
       Show Icon: "Kuva ikoon"
       Close to Tray: "Sulge süsteemisalve"
       Minimize to Tray: "Minimeeri süsteemisalve"
+    Taskbar Media Buttons: Meedianupud tegumiriba pisipildil
     Tray required for background refresh: "Süsteemisalve ikoon on vajalik, kui tellimuste taustal värskendamine on lubatud."
     Show Video Menu Button: "Kuva videotel ja esitusloenditel menüünupud"
     Show Queue Menu Buttons: "Kuva esitusjärjekorras menüünupud"
@@ -633,7 +568,7 @@ Settings:
       Loading Tabs: Mitme vahekaardi laadimist
       Unloading Tabs: Mitme vahekaardi mälust eemaldamist
       Refreshing All Feeds: Paljude tellimuste värskendamist
-    Remember Tab Navigation History: Jäta vahekaartidel liikumise ajalugu meelde
+    Remember Tab Navigation History: "Jäta vahekaartide edasi-tagasi liikumise ajalugu meelde"
     New Tab Position:
       New Tab Position: Ava uued vahekaardid
       At the end: Lõpus
@@ -677,10 +612,10 @@ Settings:
       All Languages: Kõik keeled
       Readable Languages: Keeled, mida loete
     Playlist View Type:
-      Playlist View Type: Esitusloendi vaate tüüp
+      Playlist View Type: "Esitusloendi paigutus"
     Show Thumbnail Previews: Kuva pisipiltide eelvaated
     Extra Thumbnail Action Button:
-      Extra Thumbnail Action Button: Pisipildi lisatoimingunupp
+      Extra Thumbnail Action Button: "Lisanupp pisipiltidel"
       None: Puudub
       Mark as Watched: Märgi vaadatuks
       Copy YouTube Link: Kopeeri YouTube'i link
@@ -692,7 +627,7 @@ Settings:
       Tablet: 'Tahvelarvuti'
     Video View Type:
       Full Width: Täislaius
-      Per-Page View Types: Vaated lehtede kaupa
+      Per-Page View Types: "Paigutused lehtede kaupa"
       Global Setting: Kasuta üldist seadistust ({viewType})
       For Page: Videote vaade lehel {page}
     Grid Columns:
@@ -732,6 +667,7 @@ Settings:
       Tooltip: Laadi kommentaarid lehe avamisel ja laadi kerimisel rohkem kommentaare.
     Haptic Feedback: Haptiline tagasiside
     Ignore System Haptics Setting: Eira süsteemi haptika seadet
+    Share Menu Playlist: Esitusloend jagatud videote jaoks
     Sections:
       Startup and Tabs: Käivitamine ja vahekaardid
       Language and Region: Keel ja piirkond
@@ -740,8 +676,9 @@ Settings:
     Content Language:
       Content Language: Sisu keel
       App Language: Rakenduse keel
+    Platforms You Use: Platvormid, mida kasutad
   Context Menu Search Settings:
-    Context Menu Search Settings: Kontekstimenüü otsing
+    Context Menu Search Settings: "Valitud teksti otsimine"
     Description: Valige otsingumootorid, mis kuvatakse valitud tekstil paremklõpsamisel. Otsingud avanevad vaikebrauseris.
     Icon Hint: Otsingumootori lubamisel võetakse faviconi laadimiseks ühendust selle veebisaidiga.
     Engine Name: Otsingumootori nimi
@@ -778,7 +715,7 @@ Settings:
       Bar: Riba
       Dot: Punkt (klassikaline)
     UI Density:
-      UI Density: "Liidese tihedus"
+      UI Density: "Vahed"
       Compact: "Kompaktne"
       Default: "Vaikimisi"
       Comfortable: "Avar"
@@ -804,7 +741,7 @@ Settings:
     Move Downloads to App Header: Teisalda allalaadimised rakenduse päisesse
     Move Settings to App Header: Teisalda seaded rakenduse päisesse
     Hide Side Bar on Watch Pages: Peida vaatamislehtedel külgriba
-    UI Roundness: Kasutajaliidese nurkade ümardus
+    UI Roundness: "Nurkade ümarus"
     Scrollbar Width: Kerimisriba laius
     Scroll Speed: Kerimiskiirus
     Animation Speed: Animatsiooni kiirus
@@ -825,13 +762,13 @@ Settings:
       Horizontal Bottom: Rõhtsalt all
       Vertical Left: Püstiselt vasakul
       Vertical Right: Püstiselt paremal
-    Show Toast Timeout Indicator: Kuva hüpikteate aegumise näidik
-    Use Grid Player Menu: Kuva pleieri menüü ruudustikuna
+    Show Toast Timeout Indicator: "Näita, kui kaua hüpikteated nähtavale jäävad"
+    Use Grid Player Menu: "Kuva pleieri menüü ruudustikuna"
     Show Progress as Notification: Kuva edenemine teavitusena
     Operation in Progress: Toiming on pooleli
     Toast Position:
-      Test Toast: Testteavitus
-      Toast Position: Hüpikteate asukoht
+      Test Toast: "Näita testteadet"
+      Toast Position: "Hüpikteadete asukoht"
       Bottom Left: All vasakul
       Bottom Center: All keskel
       Bottom Right: All paremal
@@ -971,7 +908,7 @@ Settings:
     Minimum Pause Before Rewinding: "Minimaalne paus enne tagasikerimist"
     Mono Audio: 'Monoheli'
     Normalize Loudness: 'Normaliseeri helitugevus'
-    Pause on Stream Recovery: "Peata voo taastamisel"
+    Pause on Stream Recovery: "Peata pärast esitusvigu"
     Pause When Muted: "Peata vaigistamisel"
     Buffering:
       Buffering: Puhverdamine
@@ -1070,8 +1007,8 @@ Settings:
     Keep Playing After Leaving Video: Jätka esitamist pärast videost lahkumist
     Keep Player Visible When Scrolling: Hoia mängija kerimisel nähtaval
     Keep Player Visible When Scrolling Tooltip: Mängija kinnitatakse ainult siis, kui see võtab enda alla kõige rohkem poole akna kõrgusest. Muul juhul, näiteks telefonides horisontaalpaigutuses või laiades akendes, kuvatakse selle asemel minimängija.
-    Multiply Seek Interval by Playback Rate: Korruta kerimissamm esituskiirusega
-    Show Playback Rate Adjusted Timestamp: Kuva esituskiiruse järgi kohandatud ajatähis
+    Multiply Seek Interval by Playback Rate: "Suurema kiiruse korral keri kaugemale"
+    Show Playback Rate Adjusted Timestamp: "Näita esituskiirusega kohandatud aegu"
     Use YouTube-style Shorts: Kasuta YouTube’i stiilis Shorts-videoid
     Loop Shorts: Korda Shorts-videoid
     Autoplay Next Short: Esita järgmine Shorts-video automaatselt
@@ -1079,7 +1016,7 @@ Settings:
     Skip Silence: Jäta vaikus vahele
     Enable Skip Silence by Default: Luba vaikuse vahelejätmine vaikimisi
     Enable Video Zoom: Luba video suurendamine
-    Enable Seek History: Luba kerimisajalugu
+    Enable Seek History: "Jäta meelde, kust sa edasi või tagasi kerisid"
     Voice-over Translation:
       Title: Pealelugemisega tõlge
       Attribution: (Yandexi toel)
@@ -1110,7 +1047,6 @@ Settings:
     Rotate Wide Videos to Landscape in Fullscreen: 'Pööra laiad videod täisekraanil rõhtpaigutusse'
     Swipe Up or Down to Enter or Exit Fullscreen: 'Täisekraanile minemiseks või sealt väljumiseks nipsa üles või alla'
     Upcoming Videos to Preload: "Eellaaditavate videote arv"
-    Concurrent Preloads: "Samaaegsed eellaadimised"
     Ignore System Rotation Lock for Fullscreen: Eira täisekraani jaoks süsteemi pööramislukku
     Keep Status Bar Hidden in Fullscreen: "Hoia olekuriba täisekraanil peidus"
     Swipe Left or Right to Seek in Fullscreen: Täisekraanil kerimiseks pühkige vasakule või paremale
@@ -1128,6 +1064,7 @@ Settings:
       Timestamp Notes: Ajatempliga märkmed
       Volume: Helitugevus
       Seeking: Kerimine
+      Video and Audio: "Video ja heli"
     Enable FCast: "Luba FCast"
     Screenshot:
       Legacy Formats: "Vanemad vormingud"
@@ -1164,6 +1101,13 @@ Settings:
       Cast To: Edasta seadmesse
       Hide Video Description: Muudab video mustaks, kuni see edasi mängib
     Auto Select Dubs: Esita videod, mille keelt te ei loe, dubleeritult
+    Data Saver:
+      Data Saver: "Andmesääst"
+      Description: "Kasutab vähem andmeid madalama videokvaliteedi, väiksemate pisipiltide ja väiksema puhverdamise abil."
+      Off: "Väljas"
+      Metered: "Mahupiiranguga võrkudes"
+      Always: "Alati"
+      Custom: "Kohandatud"
   Channel Settings:
     Channel Settings: Kanali seaded
     Channel Settings Description: Jäta iga kanali jaoks eraldi meelde vaatamise ajal valitud seaded, et need rakenduksid uuesti, kui vaatad järgmisel korral selle kanali videot.
@@ -1333,7 +1277,7 @@ Settings:
     Week Starts On: Nädala alguspäev
     Cache Video Metadata: Metaandmete ajalugu
     Cache Video Metadata Tooltip: Säilitab külastatud videote toetatud metaandmete kõik versioonid, sealhulgas pealkirjad, pisipildid ja kirjeldused. Säilitab ka tellimuste voogudes kuvatud pealkirjad. See on vaikimisi keelatud, sest metaandmete ajaloo säilitamine võtab kettal rohkem ruumi.
-    Watched Percentage Threshold: Vaadatuks märkimise lävend
+    Watched Percentage Threshold: "Loe video vaadatuks pärast"
     Watched Percentage Threshold Tooltip: Video märgitakse vaadatuks, kui valitud protsent videost on vaadatud ja lõpuni on jäänud kuni 2 minutit. Väärtuse 0% korral märgitakse video vaadatuks esitamise alguses. Väärtuse 100% korral märgitakse see vaadatuks esitamise lõpus.
     Clear Video Metadata Cache: Tühjenda video metaandmete vahemälu
     Are you sure you want to clear the video metadata cache?: Kas soovid kindlasti vahemällu salvestatud videote pealkirjad, pisipildid ja kirjeldused kustutada?
@@ -1356,7 +1300,7 @@ Settings:
     Clear Download History Confirmation: Kas tühjendada kõik lõpetatud allalaadimiste kirjed?
     Download Files Stay On Disk: Allalaaditud failid jäävad kettale, kuid neid ei kuvata enam allalaadimiste lehel.
     Clear Records: Tühjenda kirjed
-    Replaceable Caches: Taasloodavad vahemälud
+    Replaceable Caches: "Ajutised andmed"
     Application Caches: Rakenduse vahemälud
     Browser Caches: Brauseri vahemälud
     Browser Caches Hint: Chromiumi HTTP-, GPU-, koodi-, varjutaja-, service worker’i ja sõnastikuvahemälud.
@@ -1370,17 +1314,17 @@ Settings:
     Clear Subscription Feed Cache: Tühjenda tellimuste ja voo vahemälu
     Clear Subscription Feed Cache Confirmation: Kas tühjendada tellimuste ja voo vahemälu?
     Subscription Feed Cache Effect: Tellimuste vood võivad olla kuni värskendamiseni tühjad. Teie tellimusi ja profiile ei muudeta.
-    Session Search Cache: Seansi otsinguvahemälu
+    Session Search Cache: "Hiljutised otsingutulemused"
     In Memory: Mälus
     Session Search Cache Description: '{count} otsing on kiirema tagasiliikumise jaoks mällu puhverdatud. OpenTubeXi sulgemisel see vahemälu kustutatakse. | {count} otsingut on kiirema tagasiliikumise jaoks mällu puhverdatud. OpenTubeXi sulgemisel see vahemälu kustutatakse.'
     Clear Session Search Cache: Tühjenda seansi otsinguvahemälu
     Clear Session Search Cache Confirmation: Kas tühjendada seansi otsinguvahemälu?
     Session Search Cache Effect: Vahemällu salvestatud tulemuste lehed eemaldatakse. Salvestatud otsinguajalugu ei muudeta.
-    HTTP Cache: HTTP-vahemälu
+    HTTP Cache: "Võrgu vahemälu"
     HTTP Cache Description: Electron salvestab võrguvastused kettale, et korduvad päringud saaks laadida samu andmeid uuesti alla laadimata. OpenTubeX loob selle vahemälu vajaduse korral uuesti.
     Managed By Electron: Electroni hallatav
-    Clear HTTP Cache: Tühjenda HTTP-vahemälu
-    Clear HTTP Cache Confirmation: Kas tühjendada Electroni HTTP-vahemälu?
+    Clear HTTP Cache: "Tühjenda võrgu vahemälu"
+    Clear HTTP Cache Confirmation: "Kas tühjendada võrgu vahemälu?"
     HTTP Cache Effect: Piltide ja muude võrguressursside laadimine võib vahemälu taasloomise ajal ühe korra kauem aega võtta.
     Tab Image Cache: Vahekaartide pisipildid ja kanalite avatarid
     Tab Image Cache Description: Salvestab avatud ja taastatud vahekaartide eelvaatepildid ning kanalite avatarid. OpenTubeX loob need vahekaartide kasutamisel uuesti.
@@ -1425,10 +1369,11 @@ Settings:
   Subscription Settings:
     Open Profile Manager: Ava profiilihaldur
     Refresh These Feeds Together: "Värskenda neid vooge koos"
+    Show in New Content Feed: "Näita uue sisu voos"
     Fetch Feed on Startup: Hangi voog käivitamisel
     Show New Content Feed: Kuva uue sisu voog
     RSS Feeds: RSS-vood
-    Enable RSS Feeds: Kasuta RSS-vooge teiste platvormide jaoks
+    Enable RSS Feeds: "Jälgi teiste veebisaitide RSS-vooge"
     Manage RSS Feeds: Halda RSS-vooge
     Show New Content Indicators: Kuva uue sisu tähised
     Show Scheduled Live Streams / Premieres First: Kuva ajastatud otseülekanded ja esilinastused esimesena
@@ -1499,7 +1444,7 @@ Settings:
       Hide: Peida
       Collapsed: Ahendatud
       Expanded: Laiendatud
-    Playing Interface Hide Delay: Liidese peitmise viivitus esitamise ajal
+    Playing Interface Hide Delay: "Peida juhtnupud esitamise ajal pärast"
     Hide Startup Splash: Peida käivituskuva
     Hide Header Sync Indicator: Peida rakenduse päise sünkroonimisnäidik
     Hide Repeat Stats: Peida korduste statistika
@@ -1518,8 +1463,8 @@ Settings:
     Hide Paid Promotion Badge: Peida tasulise reklaami märk
     Show Player Controls: Kuva mängija juhtnupud
     Show Video Title: Kuva video pealkiri
-    Show Bottom Right Actions Dock: Kuva all paremal toiminguriba
-    Paused Interface Hide Delay: Liidese peitmise viivitus pausi ajal
+    Show Bottom Right Actions Dock: "Kuva toimingud all paremal"
+    Paused Interface Hide Delay: "Peida juhtnupud pausi ajal pärast"
     Rows:
       Video Lists: Videoloendid
       Video Lists Description: Vood, otsingutulemused, kanalite vaated ja Järgmisena
@@ -1538,7 +1483,7 @@ Settings:
       Watched in Subscriptions: Vaadatud videod tellimustes
       Watched in Search and Recommendations: Vaadatud videod otsingus ja soovitustes
       Startup Splash: Käivituskuva
-      Header Sync Indicator: Päise sünkroonimisnäidik
+      Header Sync Indicator: "Sünkroonimise olek"
       Featured Channels: Soovitatud kanalid
       Likes and Dislikes: Meeldimised ja mittemeeldimised
       Comment Likes: Kommentaaride meeldimised
@@ -1553,6 +1498,14 @@ Settings:
       A-B Repeat: A-B-kordus
       Full Screen Video Title: Video pealkiri täisaknas ja täisekraanil
     Show Watch Dates: Näita vaatamise kuupäevi
+    Minimum Views in Search Results: Minimaalne vaatamiste arv otsingutulemustes
+    Level:
+      Level: "Peida segavad elemendid"
+      Description: "Kerge peidab soovitused. Range peidab lisaks kommentaarid, otsevestluse, vaatamiste, meeldimiste ja tellijate arvu ning Shortsid."
+      Off: "Väljas"
+      Light: "Kerge"
+      Strict: "Range"
+      Custom: "Kohandatud"
   Data Settings:
     Backup separate profile data: "See varukoopia sisaldab ka {count} eraldi profiili andmeid, mis taastatakse sellesse profiili. | See varukoopia sisaldab ka {count} eraldi profiili andmeid, mis taastatakse neisse profiilidesse."
     Subscription cache file: "See fail puhverdab ainult sinu tellimuste videoid, mitte kanaleid. Vali selle asemel profiles.db või tellimuste eksport."
@@ -1620,6 +1573,21 @@ Settings:
     Export: "Ekspordi"
     Import backup formats: "Toetatud vormingud: OpenTubeX (.zip), NewPipe’i varukoopia (.zip)"
   Sync Settings:
+    Unsupported Sync Data: 'Toetamata või kehtetud krüpteeritud sünkroonimisandmed'
+    Incorrect Privacy Passphrase: 'Vale privaatsuse salafraas või rikutud sünkroonimisandmed'
+    Session Expired: 'Sünkroonimisserveri seanss aegus. Sünkroonimise jätkamiseks logi uuesti sisse.'
+    Privacy Passphrase Too Short: 'Privaatsuse salafraas peab olema vähemalt 12 märki pikk'
+    Privacy Passphrase Matches Password: 'Privaatsuse salafraas peab erinema konto paroolist'
+    Recovery Phrase Typo: 'See näib olevat trükiveaga taastefraas. Kontrolli iga sõna ja nende järjekorda.'
+    Server Temporarily Unavailable: 'Sünkroonimisserver pole ajutiselt saadaval (HTTP {status}). Sünkroonimist proovitakse hiljem uuesti.'
+    Server Timed Out: 'Sünkroonimisserveri päring aegus'
+    Changed During Sync:
+      Subscriptions: 'Tellimused muutusid sünkroonimise ajal. Proovi uuesti.'
+      Subscription Settings: 'Tellimuste seaded muutusid sünkroonimise ajal. Proovi uuesti.'
+      Profiles: 'Profiilid muutusid sünkroonimise ajal. Proovi uuesti.'
+      Playlist: 'Esitusloend muutus sünkroonimise ajal. Proovi uuesti.'
+      Watch History: 'Vaatamisajalugu muutus sünkroonimise ajal. Proovi uuesti.'
+    Newer Sync Data: 'Sünkroonimisandmed salvestas OpenTubeX’i uuem versioon. Sünkroonimiseks uuenda selles seadmes OpenTubeX’i.'
     Signed Out After Restore: 'Sünkroonimisest logiti välja, sest need rakenduse andmed taastati varukoopiast või teisest seadmest. Selle seadme sünkroonimiseks logi uuesti sisse.'
     Revoke Session Tabs Warning: "Samuti kustutatakse selle seadme sünkroonitud vahelehtede komplektid."
     Revoke Session Partial Failure: "Sünkroonitud vahekaartide komplektid kustutati, kuid juurdepääsu tühistamist ei saanud kinnitada. Proovi juurdepääs uuesti tühistada."
@@ -1824,10 +1792,13 @@ Settings:
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Näita DeArrow märki alati
     Segment Categories: Segmendikategooriad
+    Enable SponsorBlock Description: "Jätab vahele sponsorlõigud, sissejuhatused ja muud videoosad, mille SponsorBlocki kogukond on märkinud."
+    Enable SponsorBlock Submission Description: "Võimaldab pleieris lõike märkida, et neid teiste vaatajatega jagada."
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Luba Return YouTube Dislike
     Return YouTube Dislike Url: API URL
+    Enable Return YouTube Dislike Description: "Näitab projekti Return YouTube Dislike hinnangulist mittemeeldimiste arvu."
   Password Dialog:
     Incorrect Password: Vale parool
     Unlock: Ava
@@ -1847,7 +1818,7 @@ Settings:
     Off: "Väljas"
   AiSList Settings:
     AiSList Settings: AiSList
-    Hide AI Slop Channels: Peida tehisintellekti rämpssisuga kanalid
+    Hide AI Slop Channels: "Peida kanalid, mis postitavad vähese vaevaga tehtud tehisintellekti videoid"
     Hide AI Slop Channels Tooltip: Peidab kogukonna hallatavas AiSListi blokeerimisloendis (aisloplist.com) olevad kanalid otsingutulemustest, populaarsust koguvate videote hulgast ja soovitustest ning märgistab videod, mis pärinevad selle hoiatusloendis olevatelt kanalitelt. Tellimusi see ei mõjuta. Loendid laaditakse GitHubist alla kord päevas ja need kehtivad ainult kohaliku API kaudu laaditud tulemustele.
     Downloading: Loendite allalaadimine…
     Failed to Download: Loendeid ei õnnestunud alla laadida
@@ -1873,6 +1844,69 @@ Settings:
     Earn Channel Points: "Teeni kanalipunkte ja vaatamisseeriaid"
     Synced: Twitchiga sünkroonitud
     Sync Failed: "Twitchiga sünkroonimine nurjus: {error}"
+  Advanced Options: "Täpsemad valikud"
+  Related Settings: "Seotud seaded"
+  Turn Off Elsewhere: "Selle muutmiseks lülita jaotises {location} välja „{setting}“."
+  Turn On Elsewhere: "Selle muutmiseks lülita jaotises {location} sisse „{setting}“."
+  Search Keywords:
+    SponsorBlock Settings:
+      Enable SponsorBlock: "reklaamid, sponsorid, sponsorite vahelejätmine, intro, outro, enesereklaam"
+      UseDeArrowTitles: "klikimagnet, clickbait, eksitavad pealkirjad"
+      UseDeArrowThumbnails: "klikimagnet, clickbait, eksitavad pisipildid"
+    Return YouTube Dislike Settings:
+      Enable Return YouTube Dislike: "mittemeeldimised, dislike, pöidlad alla, hinnangud"
+    Theme Settings:
+      Theme and Colors: "tume režiim, hele režiim, öörežiim, värvid, teema"
+      Font Size: "teksti suurus, suurem tekst, väiksem tekst, font"
+      UI Scale: "suum, suurus, suurem, väiksem, suurendus"
+      TV Layout: "televiisor, teler, pult, kaugjuhtimispult, diivan"
+    Parental Control Settings:
+      Show Family Friendly Only: "lapsed, pere, laste turvalisus, vanemlik järelevalve"
+    General Settings:
+      Locale Preference: "keel, kuvakeel, liidese keel"
+      Reduced Motion:
+        Reduced Motion: "animatsioonid, liikumine, liikumishaigus"
+      Data Saver Thumbnails: "mobiilne andmeside, andmete säästmine, mahupiiranguga ühendus"
+      Check for Updates: "uuendus, värskendus, uus versioon"
+      Default Landing Page: "avaleht, kodulehekülg, alguslehekülg"
+    Player Settings:
+      Default Quality:
+        Default Quality: "eraldusvõime, kvaliteet, HD, 1080p, 4K"
+      Data Saver:
+        Data Saver: "mobiilne andmeside, mahupiirang, ribalaius, andmete säästmine, aeglane internet"
+      Buffering:
+        Preset: "hakkimine, jõnksutamine, viivitus, sujuv esitus, mobiilne andmeside"
+      Turn on Subtitles by Default: "subtiitrid, tiitrid, CC"
+      Play Next Video: "automaatne esitus, järgmine video, järgmisena"
+      Autoplay Videos: "automaatne esitus, esitamise alustamine"
+      Use YouTube-style Shorts: "reels, lühivideod, püstvideod"
+      Default Playback Rate: "kiirus, kiiremini, aeglasemalt"
+      Auto Picture in Picture:
+        Auto Picture in Picture: "PiP, hõljuv aken, pilt pildis, minipleier"
+      Normalize Loudness: "helitugevus, vali, vaikne, heli"
+    Privacy Settings:
+      Remember History: "vaatamisajalugu, jälgimine, privaatsus"
+    Proxy Settings:
+      Enable Tor / Proxy: "VPN, Tor, tsensuur, puhverserver"
+    Download Settings:
+      Enable Downloads: "võrguühenduseta, videote salvestamine, allalaadimine"
+    Password Settings:
+      Set Password: "lukk, PIN, parool, seadete kaitsmine"
+    Distraction Free Settings:
+      Level:
+        Level: "keskendumisrežiim, minimaalne, soovitused, kommentaarid"
+      Digital Wellbeing:
+        Grayscale: "mustvalge, hallskaala"
+        Daily Watch Time Limit: "ekraaniaeg, ajapiirang"
+        Take a Break Reminder: "ekraaniaeg, paus, puhkus"
+        Bedtime Reminder: "uni, öö, magamaminek"
+      Blocked Items:
+        Blocked Items: "blokeerimine, blokeerimisloend"
+      Hide Channels: "kanalite blokeerimine, blokeerimisloend"
+    Sync Settings:
+      Enable Sync: "teised seadmed, telefon, arvuti"
+    Data Settings:
+      Export backup: "uude seadmesse kolimine, varukoopia, andmete salvestamine"
 Tutorial:
   Skip: Jäta vahele
   Next: Edasi
@@ -1903,6 +1937,9 @@ Tutorial:
     Description: Teie profiilimenüüs on kiirseaded, allalaadimised ja kõik muud seaded. Profiili vahetamiseks paremklõpsake sellel.
     Touch Description: Teie profiilimenüüs on kiirseaded, allalaadimised ja kõik muud seaded. Profiili vahetamiseks puudutage seda pikalt.
     Remote Description: Teie profiilimenüüs on kiirseaded, allalaadimised ja kõik muud seaded. Profiili vahetamiseks vajutage seda ja hoidke all.
+  Platforms:
+    Title: Milliseid platvorme sa kasutad?
+    Description: Lisaks YouTube'ile saab OpenTubeX otsida ja kanaleid jälgida nendel platvormidel. Eemalda märge nendelt, mida sa ei kasuta, et need ei segaks. Saad seda igal ajal seadetes muuta.
 About:
   Project: Projekt
   Community: Kogukond
@@ -1980,12 +2017,15 @@ Channel:
   All Results: Kõik
   Posts:
     Original post unavailable: "Algne postitus pole saadaval"
+    Post unavailable: "See postitus on kustutatud või seda pole olemas"
     Members-only video hidden by OpenTubeX: "OpenTubeX peitis ainult liikmetele mõeldud video"
     Video hidden by OpenTubeX because of its title: "OpenTubeX peitis video, sest selle pealkiri sisaldab peidetud teksti"
     Correct: "Õige"
     Incorrect: "Vale"
+    Post Load Error: Postitust ei õnnestunud laadida.
   Show refresh errors: "Kuva värskendamise vead"
   Track removed videos: Jälgi eemaldatud videoid
+  Tab Load Error: Seda vahekaarti ei õnnestunud laadida.
 Video:
   RegionRestricted: 'See video pole sinu riigis saadaval.'
   RegionRestrictedAvailableIn: 'See video pole sinu riigis saadaval. See on saadaval ainult järgmistes riikides: {countries}.'
@@ -2027,6 +2067,7 @@ Video:
     Previous Version: Eelmine {number}
     Empty: (tühi)
   Fetching Streams: Voogude hankimine yt-dlp abil…
+  yt-dlp Rate Limit Fallback: "YouTube piirab sinu ühenduse päringuid, seega laadis yt-dlp selle video teisiti, võib-olla madalama kvaliteediga."
   Waiting For Connection: "Serveriga ei õnnestunud ühendust saada. Proovin automaatselt uuesti…"
   Retry Now: "Proovi kohe uuesti"
   Transcript:
@@ -2083,6 +2124,7 @@ Video:
   Close Live Chat Replay: Sulge otsevestluse kordus
   Live Chat Settings: Otsevestluse seaded
   Show Live Chat Timestamps: Näita ajatempleid
+  Show Chat Badges: Näita märke
   Chat Emotes:
     Twitch: Twitch emotikonid
     BetterTTV: BetterTTV emotikonid
@@ -2371,6 +2413,9 @@ Video:
   IP block account hint: OpenTubeX saab neid videoid esitada ka sinu YouTube'i kontoga. Logi sisse jaotises Seadistused > Kontod ja sünkroonimine.
   Retry With YouTube Account: Proovi uuesti YouTube'i kontoga
   Watched On: Vaadatud {date}
+  Expires: Aegub {time}
+  Muted Duration: 'Vaigistatud: {duration}'
+  Video Title Unavailable: Video pealkiri pole saadaval
 Playlist:
   Playlist Already Preloaded: "Kõik esitusloendi videod on juba eellaaditud"
   Playlist Preload Progress: "Videote eellaadimine: {completed}/{requested}"
@@ -2386,6 +2431,7 @@ Playlist:
   Playlist Added to Queue: "Esitusloend lisati esitusjärjekorda"
   Sort By:
     Default: Vaikimisi
+  Playlist Title Unavailable: Esitusloendi pealkiri pole saadaval
 Change Format:
   yt-dlp Error Template: "yt-dlp ei saanud vooge hankida: {error}"
   Local Video File: Kohalik videofail
@@ -2412,6 +2458,8 @@ Share:
   No YouTube Link: "Jagatud tekst ei sisalda toetatud YouTube’i linki."
   Loading Video Information: "Video teabe laadimine…"
   Video Information Failed: "Video teavet ei saanud laadida. Proovi uuesti või ava link."
+  No YouTube Video: Jagatud tekst ei sisalda YouTube’i video linki.
+  Playlist Not Found: Loo esitusloend, kuhu jagatud videod salvestada.
   Share Link: "Jaga linki"
   Share failed: "Linki ei õnnestunud jagada"
   Timestamp Link Copied: Ajatempliga link kopeeriti lõikelauale
@@ -2640,6 +2688,7 @@ Tooltips:
       Automaatne esitab enamikku videoid YouTube'i visionOS-i kliendi kaudu, mis käivitub kiiremini ja toetab automaatset kvaliteeti. Otseülekanded ja videod, mida see esitada ei saa, kasutavad SABR-i.
       Ainult SABR kasutab alati YouTube'i veebiklienti, mis käivitub aeglasemalt ja millel pole automaatset kvaliteeti.
     Title Lines: "Lühendab loendites ja ruudustikes videote ja esitusloendite pealkirjad kolmikpunktiga valitud arvule ridadele, et kaardid oleksid ühtlasemad. Täispealkirja nägemiseks hoia kursorit pealkirja kohal."
+    Switch to New Tabs: "„Ava uuel vahekaardil“ lülitub uuele vahekaardile, selle asemel et avada see taustal. Lingil keskmise nupuga klõpsamine avab selle endiselt taustal."
     Close Window With Last Tab: 'Kui see on välja lülitatud, avab viimase vahekaardi sulgemine hoopis uue vahekaardi ja aken jääb avatuks, kuni selle sulgete.'
     Preferred Video Codec: |
       Automaatrežiim eelistab koodekeid, mida su seade saab riistvaraliselt dekodeerida.
@@ -2672,8 +2721,10 @@ Tooltips:
     Proxy Videos Through Yattee Server: Edastab video- ja helivood serveri kaudu. Jäta see sisse lülitatuks, kui server just ei kasuta sinuga sama internetiühendust, sest YouTube edastab vooge ainult aadressile, mis neid küsis. Pisipildid laaditakse alati otse YouTube'ist.
     Notifications: Vali, kuidas OpenTubeX sind otseülekannetest, uutest üleslaadimistest ja automaatsetest allalaadimistest teavitab. Valikuga Süsteem ja rakenduses ilmuvad teavitused OpenTubeXis selle kasutamise ajal, muidu süsteemiteavitustena, ja kell hoiab neid alles. Väljas peidab ka teavituste valikud.
     Ignore System Haptics Setting: Vibreeri pikkadel vajutustel ja žestidel isegi siis, kui puutetagasiside on Androidi seadetes välja lülitatud.
+    Share Menu Playlist: Süsteemi jagamismenüü esitusloendi kirje salvestab videod sellesse esitusloendisse.
     Content Language: Keel, millesse YouTube tõlgib videote pealkirjad ja kirjeldused, kui neil on tõlge, ning mida see kasutab kuupäevade ja arvude jaoks. Kehtib ainult kohaliku API puhul.
     Untranslated Languages: Valik „Keeled, mida loete“ säilitab YouTube'i tõlked muukeelsete videote pealkirjadele, kirjeldustele ja peatükkidele ning muukeelsete kanalite kirjeldustele. Te loete rakenduse keelt, sisu keelt ja jaotises „Tõlkimine“ lisatud keeli. Video keel võetakse selle helist, kui YouTube selle nimetab, muidu tuvastatakse see tekstist. Kanalite nimed säilitavad alati oma algse teksti.
+    Platforms You Use: OpenTubeX pakub otsingut, kanalilehti ja jälgimist ainult märgitud platvormidel. Teistel jälgitavad kanalid jäävad salvestatuks ja tulevad tagasi, kui märgid nende platvormi uuesti. YouTube jääb alati sisse.
   Proxy Settings:
     IP Block Recovery Script Path: Skriptifaili asukoht, mida kasutatakse IP-blokeeringu tuvastamisel. OpenTubeX ootab skripti lõppemist ja laadib seejärel video uuesti. Kui varumeetod on lubatud, käivitatakse skript ainult siis, kui ka varumeetod nurjub.
   Player Settings:
@@ -2697,7 +2748,6 @@ Tooltips:
     Voice-over Translation: Tõlkepäringu tegemisel saadab video ID, kestuse ja valitud keele mitteametlikule Yandexi pealelugemise tõlketeenusele. Vaikimisi välja lülitatud.
     Hold to Speed Up: Praeguse esituskiiruse ajutiseks korrutamiseks valitud väärtusega hoia pleieri kohal all tühikuklahvi või hiire vasakut nuppu.
     Ambient Mode: Sulandab video värvid pleieri ümbrusega.
-    Default Volume: Pole kasutatav, kui helitugevuse meeldejätmine on lubatud. Iga video kindla algse helitugevuse määramiseks lülita helitugevuse meeldejätmine välja.
     Parallel Segment Loading: |
       Mitu video- ja helisegmenti enne esitamist korraga laadida.
       Suuremad väärtused võivad aidata aeglase või ebastabiilse ühenduse korral, kuid kasutavad rohkem ribalaiust ja mälu.
@@ -2743,8 +2793,10 @@ Tooltips:
     Shorten View Counts: Kuvab YouTube'i juba ümardatud vaatamiste arvu, kommentaaride arvu ja kommentaaride meeldimiste arvu lühendatud kujul, näiteks 14 000 asemel 14 tuh. Täpsed arvud kuvatakse alati täielikult.
     Blocked Items: Peida eemaldab videod, esitusloendid ja kanalid, mis vastavad allolevatele loenditele. Hägusta näitab neid hägusana, kuni sa need avad. Näita eirab loendeid.
     Show Watch Dates: Näitab videoloendites vaadatud videote all, millal sa neid viimati vaatasid.
+    Minimum Views in Search Results: Peidab otsingutulemustest vähemate vaatamistega videod ja laadib nende asemele rohkem tulemusi. Vaatamiste arvuta videod, otseülekanded, eelseisvad esilinastused, kanalid ja esitusloendid jäävad nähtavaks.
   Subscription Settings:
     Refresh These Feeds Together: "Kui värskendad üht märgitud voogu, värskendatakse teisi märgitud vooge kohe pärast seda. Automaatsed värskendused järgivad endiselt iga voo enda intervalli."
+    Show in New Content Feed: "Vahekaart Uus ja avalehe jaotis Uus pärast viimast külastust näitavad ainult märgitud sisutüüpe."
     Fetch Feed on Startup: Kui see on lubatud, hangib OpenTubeX tellimuste voo automaatselt käivitumisel ja uue akna avamisel.
     Show New Content Feed: Kuvab vahelehe Uus, mis sisaldab tellimuste voo üksusi, mida eelmise hankimise ajal polnud.
     Enable RSS Feeds: Kuvab tellimuste lehel RSS-vahekaardi RSS- või Atom-voogude üksustega, et saaksid jälgida teiste platvormide sisuloojaid. Selle üksused avatakse yt-dlp abil.
@@ -2767,8 +2819,8 @@ Tooltips:
     Only Show Important Notifications: Peidab rakendusesisesed teavitused, mis ainult kinnitavad toimingut või teatavad olekust, sealhulgas need, mis pakuvad valikut Võta tagasi. Vead, hoiatused, teie seadistatud meeldetuletused ja otsust nõudvad teavitused, nagu värskendusviibad, kuvatakse endiselt. Taustatoimingute edenemine, näiteks tellimuste värskendamine, kuvatakse teavituse asemel üldisel edenemisribal. Süsteemiteavitusi see ei mõjuta.
     Visible Search Suggestions: "Määrab, mitu otsinguajaloo kirjet ja soovitust otsinguriba näitab, enne kui selle loendit tuleb kerida. Loend ei ulatu kunagi akna alumisest servast kaugemale."
     Tab Width: Annab horisontaalsel vaheleheribal igale vahelehele sama laiuse. Automaatne sobitab iga vahelehe laiuse selle pealkirjaga.
-    Thumbnail Size: "Muudab videote pisipiltide suurust ruudustikes ja loendites. Fikseeritud veergude arvuga või täislaiuse vaatega ruudustikud täidavad selle asemel iga rea, seega muudab see seal ainult loendite pisipilte ja Shortse. Telefonisuurustes akendes on ruudustiku pisipildid piiratud 100%-ga."
-    Playlist Thumbnail Size: "Muudab videote pisipiltide suurust esitusloendite lehtedel. Fikseeritud veergude arvuga või täislaiuse vaatega ruudustikud täidavad selle asemel iga rea, seega muudab see seal ainult loendite pisipilte ja Shortse. Telefonisuurustes akendes on ruudustiku pisipildid piiratud 100%-ga."
+    Thumbnail Size: "Muudab videote pisipiltide suurust ruudustikes ja loendites. Fikseeritud veergude arvuga või täislaiuse paigutusega ruudustikud täidavad selle asemel iga rea, seega muudab see seal ainult loendite pisipilte ja Shortse. Telefonisuurustes akendes on ruudustiku pisipildid piiratud 100%-ga."
+    Playlist Thumbnail Size: "Muudab videote pisipiltide suurust esitusloendite lehtedel. Fikseeritud veergude arvuga või täislaiuse paigutusega ruudustikud täidavad selle asemel iga rea, seega muudab see seal ainult loendite pisipilte ja Shortse. Telefonisuurustes akendes on ruudustiku pisipildid piiratud 100%-ga."
     UI Density: "Muudab vahesid loendites, menüüdes, külgribal ja seadetes."
     Show Progress as Notification: Kuvab üldise edenemisriba asemel taustatoimingute, näiteks tellimuste värskendamise ja hallatavate tööriistade allalaadimise, reaalajas edenemisega püsiva teavituse.
     Always Show Scrollbars: Hoiab kerimisribad alati nähtaval. Kui see on välja lülitatud, kaovad need veidi pärast hiire liigutamise lõpetamist ja ilmuvad uuesti kohe, kui hiirt taas liigutad.
@@ -3079,7 +3131,6 @@ Form Inputs:
   Default Value: "Vaikimisi: {value}"
 
 Search Filters:
-  Possible Age Restriction Hint: "YouTube võib olla sellele otsingupäringule vanusepiirangu kehtestanud."
   Cookie Search Failed: "Otsing seadistatud küpsistega ebaõnnestus."
   Showing results for: "Kuvatakse tulemused päringule {query}"
   Search instead for: "Otsi hoopis {query}"
@@ -3096,14 +3147,23 @@ Storage Startup Error:
   In Use Title: "OpenTubeX on avatud teisel vahekaardil"
   In Use Message: "OpenTubeXi saab korraga kasutada ainult ühel vahekaardil. Kui kasutad seda siin, suletakse see teisel vahekaardil."
   Use Here: "Kasuta siin"
-Search Bar:
-  Use Suggestion: Kasuta soovitust
-  Video Link: "Video: {title}"
-  Channel Link: "Kanal: {title}"
 
 Native Permissions:
   Local Network Denied: "Läheduses olevate seadmete luba keelati."
   Local Network: "Leia seadmeid kohalikust võrgust ja edasta neisse videoid ning sünkrooni seadeid ja andmeid seadmete vahel."
+
+# Entries of the Android share menu and the iOS share extension; they follow the system language.
+Share Menu:
+  Save to Favorites: Salvesta lemmikutesse
+  Save to Watch Later: Salvesta loendisse Vaata hiljem
+  Save to Playlist: Salvesta esitusloendisse
+  Save to Named Playlist: Salvesta loendisse {playlistName}
+  Add to Queue: Lisa järjekorda
+  Download: Laadi alla
+  Open: Ava rakenduses OpenTubeX
+  Cancel: Katkesta
+  No Link: See jagamine ei sisalda linki.
+  Queued: OpenTubeX lõpetab selle, kui sa rakenduse järgmine kord avad.
 
 # Short, single-line bottom-navigation labels; keep them readable in 64px slots.
 Mobile Navigation:
@@ -3121,12 +3181,10 @@ Mobile Navigation:
 Installer:
   Create Desktop Shortcut: Loo töölauale otsetee
 Older Version Changes:
-  Title: "Muudatused vanemast versioonist"
   Message: "OpenTubeXi vanemas versioonis tehtud muudatused rakendati sinu kogule."
   Detail: "Kui üksust muudeti mõlemas versioonis, säilitati vanema versiooni muudatus. Sinu varasema kogu varukoopia on sinu profiilikaustas."
 Library Format Changed:
   Title: "Kogu viidi uude vormingusse"
-  Message: "Sinu kogu kasutab nüüd uut salvestusvormingut."
   Detail: "OpenTubeXi vanemad versioonid saavad sinu kogu endiselt avada, kuid näitavad seda sellisena, nagu see oli enne seda uuendust. Vanemas versioonis tehtud muudatused lisatakse, kui naased selle versiooni juurde."
 Invidious Fallback Warning: "See päring läheb sinu seadistatud Invidiousi serverist mööda ja ühendub otse YouTube’iga, avaldades sinu IP-aadressi."
 Automatically unloaded to free memory: "Mälu vabastamiseks automaatselt maha laaditud"
@@ -3186,7 +3244,6 @@ Yattee Fallback Warning: See päring läheb sinu seadistatud Yattee serverist m�
 Update With Package Manager: 'Uuenda {packageManager} abil:'
 Update Command Copied: 'Uuenduskäsk kopeeriti'
 Intel Build on Apple Silicon: 'Kasutad Apple silicon’iga Macis Inteli versiooni, seega töötab rakendus aeglasemalt. Paigalda selle asemel Apple siliconi versioon.'
-Download for Apple Silicon: 'Laadi alla Apple siliconi jaoks'
 x64 Build on Windows on Arm: 'Kasutad Arm-protsessoriga Windowsi arvutis x64 versiooni, seega töötab rakendus aeglasemalt. Paigalda selle asemel Arm64 versioon.'
 Download for Arm64: 'Laadi alla Arm64 jaoks'
 Digital Wellbeing:
@@ -3253,6 +3310,7 @@ Platforms:
     Highlight: "Esiletõstetud hetked"
     Upload: "Üleslaaditud"
   Anonymous: "Anonüümne"
+  Category Name Unavailable: Kategooria nimi pole saadaval
 YouTube Account:
   "{author} replied to {commentAuthor}": "{author} vastas kasutajale {commentAuthor}"
   Like: "Meeldib"
@@ -3288,8 +3346,10 @@ Twitch Page:
   Twitch: "Twitch"
   Search: "Otsi Twitchist"
   Search Placeholder: "Kategooriad ja kanalid"
-New Incognito Tab: Uus inkognito vahekaart
-Incognito Tab: Inkognito vahekaart
+  Following: "Jälgitavad"
+  Offline: "Võrguühenduseta"
+  No Followed Channels: "Sa ei jälgi veel ühtegi Twitchi kanalit."
+  No Followed Channels Live: "Ükski sinu jälgitavatest kanalitest pole praegu otse-eetris."
 Text Translation:
   Translating, please wait: Tõlkimine, palun oota
   Translation failed: Tõlge nurjus
@@ -3370,3 +3430,5 @@ Emote Picker:
   No Emotes Found: Emotikone ei leitud
   Subscriber Emote: "{name}, {tier}. taseme tellijatele"
   Follower Emote: "{name}, jälgijatele"
+Hashtag:
+  Load Error: Selle teemaviite videoid ei õnnestunud laadida.

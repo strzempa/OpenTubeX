@@ -170,7 +170,7 @@ E2E_USE_FIXTURES=1 pnpm run test:e2e:network
 `.github/workflows/e2e.yml`:
 
 - **Pull requests** → browser tests, changed network tests, and changed offline tests repeated without retries.
-- **Pushes to `development`** → offline tests at 100% UI scale and browser tests, skipped when a push only changes `static/locales/`, as Weblate PRs do.
+- **Pushes to `development`** → offline tests at 100% UI scale and browser tests, skipped when a push only changes `static/locales/` or `browser-extension/_locales/`, as Crowdin PRs do.
 - **Nightly** → full offline, scaled, performance, browser, and network suites.
 - **Manual dispatch** → all suites by default, or an individual suite.
 
@@ -207,7 +207,8 @@ else directly. The `youtube-proxy` environment holds the Tailscale federated
 identity, which only accepts that environment on `development`, and the
 tailnet policy lets `tag:ci` reach nothing but the proxy port. When the proxy
 is unreachable, the tests talk to YouTube directly. Set `E2E_YOUTUBE_PROXY`
-(host:port) locally to use another proxy.
+(host:port) locally to use another proxy. Manual iOS runs with `playback` on
+`development` reach YouTube through the same proxy.
 
 The browser job also runs `tests/android/mobile-performance.test.mjs`
 (`pnpm run test:mobile-performance`) on every PR and push to `development`. These source-level storage and list checks use `node:test` with

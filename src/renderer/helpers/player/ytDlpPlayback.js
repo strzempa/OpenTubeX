@@ -46,6 +46,7 @@ import { probeHlsManifest as probeYtDlpHlsManifest, probeVrHlsManifest } from '.
  * @property {import('../../../main/ytDlp').YtDlpPlaybackCaption[]} captionTranslations
  * @property {boolean} subtitlesIncluded whether yt-dlp checked for automatic subtitles
  * @property {string | null} version the yt-dlp version that extracted the streams
+ * @property {boolean} [rateLimitFallback] whether YouTube rate-limited yt-dlp's default clients, so fallback clients with lower quality provided the streams
  */
 
 // yt-dlp appends the audio track or a suffix like "-drc" to the itag for some formats
@@ -171,13 +172,21 @@ export function reserveYtDlpPlaybackSourceCache(entries) {
   playbackSourceCache.ensureCapacity(entries)
 }
 
-async function cacheYtDlpPlaybackSource(videoId, cacheKey, source) {
-  if (source.isLive) return
+/**
+ * @param {string} videoId
+ * @param {string} cacheKey
+ * @param {YtDlpPlaybackSource} source
+ * @param {boolean} persist
+ * @param {{ generation: number, startedAt: number }} extraction
+ */
+async function cacheYtDlpPlaybackSource(videoId, cacheKey, source, persist, extraction) {
+  // The cache was cleared since the extraction started
+  if (source.isLive || extraction.generation !== playbackSourceCache.generation) return
 
   if (playbackSourceCache.set(videoId, cacheKey, source)) {
     notifyPlaybackSourceCacheChanged()
   }
-  if (source.expiryDate === null) return
+  if (source.expiryDate === null || !persist) return
 
   // Playback does not wait for the main process to serialize and write the
   // cache file. The in-memory cache above already serves this source.
@@ -186,7 +195,9 @@ async function cacheYtDlpPlaybackSource(videoId, cacheKey, source) {
       videoId,
       cacheKey,
       source.expiryDate.getTime(),
-      source
+      source,
+      // The main process refuses it if the stored sources were cleared since
+      extraction.startedAt
     ))
     .catch(error => {
       console.warn('Could not save the persistent yt-dlp playback cache', error)
@@ -206,6 +217,17 @@ export function invalidateYtDlpPlaybackSource(videoId) {
     .then(notifyPlaybackSourceCacheChanged, error => {
       console.warn('Could not remove an entry from the persistent yt-dlp playback cache', error)
     })
+}
+
+/**
+ * Forgets the sources in memory and the extractions still running, after the
+ * main process removed the stored sources of an IP address that changed.
+ */
+export function forgetYtDlpPlaybackSourcesOfPreviousIpAddress() {
+  pendingPlaybackSourceLoads.clear()
+  playbackSourceCache.clear()
+  // Listeners also check the stored sources
+  notifyPlaybackSourceCacheChanged()
 }
 
 export function invalidateAllYtDlpPlaybackSources() {
@@ -1006,6 +1028,8 @@ async function createLiveDashManifestSrc(formats) {
  * @param {boolean} [vr180] whether the backend identified a VR180 video. yt-dlp's
  *   mesh formats of those pack both eyes and mix with flat ones, so only the flat
  *   view is used.
+ * @param {boolean} [persist] whether a new extraction may be saved to the disk
+ *   cache, which incognito tabs leave alone
  * @returns {Promise<YtDlpPlaybackSource | null>}
  */
 export function getYtDlpPlaybackSource(
@@ -1015,17 +1039,18 @@ export function getYtDlpPlaybackSource(
   cachedOnly = false,
   includeSubtitles = true,
   preferVrHls = false,
-  vr180 = false
+  vr180 = false,
+  persist = true
 ) {
   if (cachedOnly) {
-    return loadYtDlpPlaybackSource(videoId, cacheKey, useAuthentication, true, includeSubtitles, preferVrHls, vr180)
+    return loadYtDlpPlaybackSource(videoId, cacheKey, useAuthentication, true, includeSubtitles, preferVrHls, vr180, persist)
   }
 
   const requestKey = JSON.stringify([videoId, cacheKey, useAuthentication, includeSubtitles, preferVrHls, vr180])
   const pendingLoad = pendingPlaybackSourceLoads.get(requestKey)
   if (pendingLoad !== undefined) return pendingLoad
 
-  const promise = loadYtDlpPlaybackSource(videoId, cacheKey, useAuthentication, false, includeSubtitles, preferVrHls, vr180)
+  const promise = loadYtDlpPlaybackSource(videoId, cacheKey, useAuthentication, false, includeSubtitles, preferVrHls, vr180, persist)
     .finally(() => {
       if (pendingPlaybackSourceLoads.get(requestKey) === promise) {
         pendingPlaybackSourceLoads.delete(requestKey)
@@ -1042,16 +1067,19 @@ async function loadYtDlpPlaybackSource(
   cachedOnly,
   includeSubtitles,
   preferVrHls,
-  vr180
+  vr180,
+  persist
 ) {
   preferVrHls &&= !vr180
+  const extraction = { generation: playbackSourceCache.generation, startedAt: Date.now() }
   const effectiveCacheKey = effectivePlaybackSourceCacheKey(cacheKey, useAuthentication, preferVrHls, vr180)
   let cachedSource = playbackSourceCache.get(videoId, effectiveCacheKey)
 
   if (cachedSource === null) {
     try {
       const entry = await ytDlp.ytDlpPlaybackCacheGet(videoId, effectiveCacheKey)
-      if (entry !== null) {
+      // An IP block recovery may have removed the stored source meanwhile
+      if (entry !== null && extraction.generation === playbackSourceCache.generation) {
         const source = {
           ...entry.source,
           captions: entry.source.captions ?? [],
@@ -1090,6 +1118,7 @@ async function loadYtDlpPlaybackSource(
   let incompleteSource = null
   let incompleteSourceHeight = -1
   let flatVrSource = null
+  let rateLimitFallback = false
 
   // iOS only proxies progressive googlevideo URLs, not live segments
   let liveFromStart = !process.env.IS_IOS
@@ -1097,6 +1126,9 @@ async function loadYtDlpPlaybackSource(
   // extraction returned URLs that respond with 403. Give yt-dlp one bounded
   // retry before falling back to the built-in source.
   for (let attemptIndex = 0; attemptIndex < 2; attemptIndex++) {
+    // The fallback clients already ran because YouTube rate-limited the
+    // default ones. Another attempt would only add to the rate limit.
+    if (rateLimitFallback) break
     let info = await ytDlp.ytDlpGetPlaybackInfo(
       videoId,
       // Retry a public DVR stream whose authenticated extraction only exposed a
@@ -1113,6 +1145,7 @@ async function loadYtDlpPlaybackSource(
       break
     }
 
+    rateLimitFallback = info.rateLimitFallback === true
     if ('error' in info) {
       if (info.error === 'ENOENT') {
         extractionError = new Error('yt-dlp could not be found')
@@ -1163,7 +1196,8 @@ async function loadYtDlpPlaybackSource(
           captions: info.captions ?? [],
           captionTranslations: info.captionTranslations ?? [],
           subtitlesIncluded: includeSubtitles,
-          version: info.version
+          version: info.version,
+          rateLimitFallback: info.rateLimitFallback === true
         }
 
         if (deferIncompleteSource(source, live.localFormats)) continue
@@ -1215,11 +1249,12 @@ async function loadYtDlpPlaybackSource(
           captions: info.captions ?? [],
           captionTranslations: info.captionTranslations ?? [],
           subtitlesIncluded: includeSubtitles,
-          version: info.version
+          version: info.version,
+          rateLimitFallback: info.rateLimitFallback === true
         }
 
         if (deferIncompleteSource(source, localFormats)) continue
-        await cacheYtDlpPlaybackSource(videoId, effectiveCacheKey, source)
+        await cacheYtDlpPlaybackSource(videoId, effectiveCacheKey, source, persist, extraction)
         return source
       }
     }
@@ -1260,14 +1295,15 @@ async function loadYtDlpPlaybackSource(
           captions: info.captions ?? [],
           captionTranslations: info.captionTranslations ?? [],
           subtitlesIncluded: includeSubtitles,
-          version: info.version
+          version: info.version,
+          rateLimitFallback: info.rateLimitFallback === true
         }
 
         if (deferIncompleteSource(source, [...localFormats, ...legacyFormats]) && !usePanoramicHls) continue
         if (needsPanorama) {
           if (!source.incomplete) flatVrSource = source
         } else {
-          await cacheYtDlpPlaybackSource(videoId, effectiveCacheKey, source)
+          await cacheYtDlpPlaybackSource(videoId, effectiveCacheKey, source, persist, extraction)
           return source
         }
       }
@@ -1298,7 +1334,8 @@ async function loadYtDlpPlaybackSource(
         captions: info.captions ?? [],
         captionTranslations: info.captionTranslations ?? [],
         subtitlesIncluded: includeSubtitles,
-        version: info.version
+        version: info.version,
+        rateLimitFallback: info.rateLimitFallback === true
       }
 
       // Web clients, including yt-dlp's authenticated defaults, can expose only
@@ -1318,7 +1355,7 @@ async function loadYtDlpPlaybackSource(
         format.url === info.hlsManifestUrl || format.manifestUrl === info.hlsManifestUrl
       )
       if (deferIncompleteSource(source, [...manifestFormats, ...source.legacyFormats])) continue
-      await cacheYtDlpPlaybackSource(videoId, effectiveCacheKey, source)
+      await cacheYtDlpPlaybackSource(videoId, effectiveCacheKey, source, persist, extraction)
       return source
     }
 
@@ -1341,7 +1378,8 @@ async function loadYtDlpPlaybackSource(
           captions: info.captions ?? [],
           captionTranslations: info.captionTranslations ?? [],
           subtitlesIncluded: includeSubtitles,
-          version: info.version
+          version: info.version,
+          rateLimitFallback: info.rateLimitFallback === true
         }
 
         if (deferIncompleteSource(source, legacyFormats)) continue
@@ -1349,7 +1387,7 @@ async function loadYtDlpPlaybackSource(
           flatVrSource ??= source
           continue
         }
-        await cacheYtDlpPlaybackSource(videoId, effectiveCacheKey, source)
+        await cacheYtDlpPlaybackSource(videoId, effectiveCacheKey, source, persist, extraction)
         return source
       }
     }

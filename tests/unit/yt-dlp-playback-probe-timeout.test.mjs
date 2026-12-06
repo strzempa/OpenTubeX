@@ -14,7 +14,7 @@ const code = (await readFile(new URL('../../src/renderer/helpers/player/ytDlpPla
   .replace(/^import .+$/gm, '')
   .replace(/^export /gm, '')
 
-function playbackLoader({ audioSampleRate = 44_100, timeoutAttempts = Infinity, timeoutFormatId = '137', probeError = new DOMException('signal timed out', 'TimeoutError'), panorama = false, hlsProbeResult = () => true, incompleteAfterAttempt = Infinity, legacyProbeGate, legacyUrl } = {}) {
+function playbackLoader({ audioSampleRate = 44_100, timeoutAttempts = Infinity, timeoutFormatId = '137', probeError = new DOMException('signal timed out', 'TimeoutError'), panorama = false, hlsProbeResult = () => true, incompleteAfterAttempt = Infinity, legacyProbeGate, legacyUrl, rateLimited = null } = {}) {
   const extractions = []
   const saved = []
   const hlsProbes = []
@@ -24,6 +24,10 @@ function playbackLoader({ audioSampleRate = 44_100, timeoutAttempts = Infinity, 
       ytDlpPlaybackCacheSet: async (videoId, _key, _expiry, source) => saved.push({ videoId, source }),
       ytDlpGetPlaybackInfo: async videoId => {
         extractions.push(videoId)
+        if (rateLimited !== null) {
+          // The fallback clients also returned only storyboards
+          return { isLive: rateLimited.isLive, liveStatus: rateLimited.isLive ? 'is_live' : 'not_live', duration: 60, storyboardVtt: null, hlsManifestUrl: null, incomplete: false, formats: [], rateLimitFallback: true }
+        }
         const incomplete = extractions.filter(id => id === videoId).length > incompleteAfterAttempt
         return {
           isLive: false,
@@ -86,8 +90,11 @@ function playbackLoader({ audioSampleRate = 44_100, timeoutAttempts = Infinity, 
       throw probeError
     }
   }
-  const getSource = compileFunction(`${code}\nreturn getYtDlpPlaybackSource`, Object.keys(dependencies))(...Object.values(dependencies))
-  return { getSource, extractions, saved, hlsProbes }
+  const { getYtDlpPlaybackSource: getSource, forgetYtDlpPlaybackSourcesOfPreviousIpAddress: forgetPreviousIpAddress } = compileFunction(
+    `${code}\nreturn { getYtDlpPlaybackSource, forgetYtDlpPlaybackSourcesOfPreviousIpAddress }`,
+    Object.keys(dependencies)
+  )(...Object.values(dependencies))
+  return { getSource, forgetPreviousIpAddress, extractions, saved, hlsProbes }
 }
 
 test('cached progressive formats use the current backup server setting', async t => {
@@ -109,6 +116,24 @@ test('cached progressive formats use the current backup server setting', async t
   assert.equal(avoidUnreachableGoogleVideoHost(cached.legacyFormats[0].url), legacyUrl)
 })
 
+test('an extraction from before the IP block recovery is neither reused nor cached', async () => {
+  let finishProbe
+  const { getSource, forgetPreviousIpAddress, extractions, saved } = playbackLoader({
+    timeoutAttempts: 0,
+    legacyProbeGate: new Promise(resolve => { finishProbe = resolve }),
+  })
+  // Such as a playlist preload that is still running on the previous route
+  const preload = getSource('video000001')
+  await new Promise(resolve => setImmediate(resolve))
+  forgetPreviousIpAddress()
+  const reload = getSource('video000001')
+  assert.notEqual(reload, preload)
+  finishProbe()
+  await Promise.all([preload, reload])
+  assert.deepEqual(extractions, ['video000001', 'video000001'])
+  assert.equal(saved.length, 1, 'Only the extraction after the recovery is stored')
+})
+
 for (const [kind, timeoutFormatId] of [['adaptive', '137'], ['progressive', '18']]) {
   test(`does not cache a partial source after ${kind} format probe timeouts`, async () => {
     const { getSource, saved } = playbackLoader({ timeoutFormatId })
@@ -117,6 +142,14 @@ for (const [kind, timeoutFormatId] of [['adaptive', '137'], ['progressive', '18'
     assert.equal(source.incomplete, true)
     assert.equal(isYtDlpPlaybackSourceCacheable(source), false)
     assert.equal(saved.length, 0)
+  })
+}
+
+for (const isLive of [false, true]) {
+  test(`does not extract again after the rate-limit fallback clients returned no ${isLive ? 'live ' : ''}media`, async () => {
+    const { getSource, extractions } = playbackLoader({ rateLimited: { isLive } })
+    await assert.rejects(getSource('video000001'), /playable formats/)
+    assert.deepEqual(extractions, ['video000001'])
   })
 }
 

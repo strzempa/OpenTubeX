@@ -36,7 +36,7 @@ test.describe('mobile search and settings', { tag: '@scale' }, () => {
     await expect(buttons.first()).toBeVisible()
     expect(await buttons.evaluateAll(elements => Math.min(...elements.map(el => el.getBoundingClientRect().height)))).toBeGreaterThanOrEqual(47.99)
     expect(await buttons.evaluateAll(elements => elements.every(el => el.scrollWidth <= el.clientWidth + 1))).toBe(true)
-    const longLabel = page.locator('.settingsSearchResultMatch').filter({ hasText: 'Display Titles Without Excessive Capitalization And Punctuation' })
+    const longLabel = page.locator('.settingsSearchResultMatch').filter({ hasText: 'Display titles without excessive capitalization and punctuation' })
     await expect(longLabel).toHaveCount(1)
     expect(await longLabel.evaluate(element => {
       const range = document.createRange()
@@ -56,7 +56,8 @@ test.describe('mobile search and settings', { tag: '@scale' }, () => {
       })
       store.commit('addToSessionSearchHistory', {
         query: 'touch',
-        data: [{ type: 'video', videoId: 'touch-video', title: 'Short title', author: 'Channel', authorId: 'UCtouch', lengthSeconds: 60, viewCount: 1, publishedText: 'Today', videoThumbnails: [] }],
+        // A right-to-left author name takes the other direction from its content (`dir="auto"`).
+        data: [{ type: 'video', videoId: 'touch-video', title: 'Short title', author: 'قناة تجريبية', authorId: 'UCtouch', lengthSeconds: 60, viewCount: 1, publishedText: 'Today', videoThumbnails: [] }],
         searchSettings: { prioritize: 'relevance', time: '', type: 'all', duration: '', features: [] },
         nextPageRef: null,
         hasMoreResults: false,
@@ -99,7 +100,11 @@ test.describe('mobile search and settings', { tag: '@scale' }, () => {
       }))).toBe(true)
       expect(await page.locator('.ft-list-item .title, .ft-list-item a.channelName').evaluateAll(elements => elements.every(element => {
         const target = getComputedStyle(element, '::before')
-        return parseFloat(target.width) >= 47.99 && parseFloat(target.height) >= 47.99
+        // Pseudo-elements have no bounding box, so add up the rendered offset, translation and half width.
+        const bounds = element.getBoundingClientRect()
+        const center = parseFloat(target.left) + new DOMMatrix(target.transform).m41 + parseFloat(target.width) / 2
+        const centered = Math.abs(center - bounds.width / 2) <= 1
+        return parseFloat(target.width) >= 47.99 && parseFloat(target.height) >= 47.99 && centered
       }))).toBe(true)
     }
     await expect(page.locator('.playlistIcons')).toBeHidden()

@@ -38,8 +38,9 @@
   box-shadow: none;
 }
 
-/* Without the header's border, the space above an error banner starts at the sub-tabs, so it repeats below the banner */
-.subscriptionsHeader.tabbedNewFeed + * {
+/* Without the header's border, the space above an error banner starts at the sub-tabs, so it repeats below the banner.
+   Not `+ *`, see FtInlineMetadata.css. */
+.subscriptionsHeader.tabbedNewFeed + [role='tabpanel'] {
   --subscriptions-error-banner-margin-block-end: var(--subscriptions-header-padding-block-end);
 }
 
@@ -340,6 +341,36 @@
   }
 }
 
+@media only screen and (width > 680px) {
+  /* At the end of their line, with Mark all as seen first, so that nothing
+     moves once it goes */
+  .subscriptionsHeader:not(.singleRow) .headerActions {
+    margin-inline-start: auto;
+    reading-flow: flex-visual;
+  }
+
+  .subscriptionsHeader:not(.singleRow) .headerActions > .markAllSeenButton {
+    order: -1;
+  }
+
+  /* The actions, or Mark all as seen alone, share the title's line
+     (`updateActionsBesideTitle`), at their natural widths */
+  .subscriptionsHeader:is(.actionsBesideTitle, .markAllSeenBesideTitle) .pageTitle {
+    flex-shrink: 0;
+  }
+
+  .subscriptionsHeader:is(.actionsBesideTitle, .markAllSeenBesideTitle) .titleActions {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  /* The other actions fill a row of their own below the tabs, the sort
+     control taking the space */
+  .subscriptionsHeader.markAllSeenBesideTitle .headerActions {
+    flex: 1 1 100%;
+  }
+}
+
 .newFeedTab {
   position: relative;
   display: inline-flex;
@@ -405,8 +436,9 @@
     inline-size: 100%;
   }
 
-  /* Mark all as seen shares the title's line while both fit onto it */
-  .subscriptionsHeader.markAllSeenBesideTitle .pageTitle {
+  /* Mark all as seen and a bare refresh button share the title's line while
+     they fit onto it */
+  .subscriptionsHeader:is(.markAllSeenBesideTitle, .refreshBesideTitle) .pageTitle {
     flex: 1 1 0;
     min-inline-size: 0;
 
@@ -417,6 +449,8 @@
   .titleActions {
     display: flex;
     align-self: center;
+    align-items: center;
+    gap: 8px;
   }
 
   .tabsRow {
@@ -434,21 +468,16 @@
     gap: 0;
   }
 
+  /* Sized by their labels, which only shorten once all of them have to, down
+     to the minimum target size */
   .tab,
   .newFeedTab {
-    flex: 1 1 0;
-    min-inline-size: 0;
+    flex: 1 1 auto;
+    min-inline-size: 24px;
     min-block-size: 44px;
     padding-block: 4px;
     padding-inline: 4px;
     font-size: 0.9em;
-  }
-
-  /* Sized by their labels, which only shorten once all of them have to, down
-     to the minimum target size */
-  .tab {
-    flex-basis: auto;
-    min-inline-size: 24px;
   }
 
   .tabLabel {
@@ -472,6 +501,11 @@
     flex-wrap: wrap;
     gap: 6px;
     inline-size: 100%;
+  }
+
+  /* Empty once its actions moved beside the title */
+  .headerActions:empty {
+    display: none;
   }
 
   .headerActions .headerRefreshWidget:has(> .lastRefreshTimestamp) {
@@ -538,6 +572,11 @@
     order: 2;
   }
 
+  /* Before the refresh button, whose actions have order 2 */
+  .titleActions > .markAllSeenButton.markAllSeenButton {
+    order: 1;
+  }
+
   .headerActions.hasAutoRefreshStatus:has(> .markAllSeenButton) .markAllSeenButton {
     grid-column: 1;
     grid-row: 3;
@@ -595,19 +634,27 @@
   }
 }
 
-@media only screen and (width <= 480px) {
-  .tabs .subscriptionIcon,
-  .newFeedTabs .subscriptionIcon,
-  .tabIcon:not(.loading) {
-    display: none;
-  }
+/* Tabs whose labels don't fit beside their icons show only the labels, and
+   only the icons once the labels don't fit either (`fitTabLabels`) */
+:is(.tabs, .newFeedTabs)[data-label-mode='labels'] :is(.subscriptionIcon, .tabIcon:not(.loading)) {
+  display: none;
+}
 
-  /* Without icons, the spinner sits in a corner so labels keep their space. */
-  .tabIcon.loading {
-    position: absolute;
-    inset-block-start: 2px;
-    inset-inline-end: 2px;
-  }
+/* Without icons, the spinner sits in a corner so labels keep their space. */
+:is(.tabs, .newFeedTabs)[data-label-mode='labels'] .tabIcon.loading {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+}
+
+/* Still named for screen readers */
+:is(.tabs, .newFeedTabs)[data-label-mode='icons'] .tabLabel {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Tabs that don't fit onto one line at their full size take the compact layout

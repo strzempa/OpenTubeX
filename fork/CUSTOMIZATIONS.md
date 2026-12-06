@@ -1,0 +1,111 @@
+# Fork customizations
+
+This fork (`strzempa/OpenTubeX`) builds on the official `OpenTubeX/OpenTubeX` `development` branch. This file lists what the fork changes, so official changes can be merged in without losing any of it. Each entry names the files that carry it and what to keep when a merge conflicts there.
+
+- Add an entry here, and a line to [CHANGELOG.md](CHANGELOG.md), with every new customization (the `fork-customization` skill does both).
+- Merge official changes with the `fork-sync-upstream` skill, which checks every entry below after the merge.
+- An entry that the official repository has adopted moves to the "Adopted upstream" section at the end, with the official commit.
+
+## Home
+
+### Compact, personalized Home is the landing page
+Home opens with Continue watching, New since last visit and Recommended for you as compact cards (title, channel, views, age). Installations that never chose a landing page open Home, older ones too, and a saved layout that still matches the former default moves to the new one.
+- Files: `src/renderer/views/Home/Home.vue`, `Home.css`, `HomeMediaStats.vue`, `HomeShelf.vue`, `HomeSectionHeading.vue`, `src/renderer/helpers/homeSections.js`, `src/datastores/settingsMigrations.js`, `src/renderer/helpers/settings-migrations.js`, `src/settingsDefaults.js` (`resolveDefaultLandingPage`), `src/main/tabs/tabPreferences.js`, `src/main/backupArchiveWorker.js`.
+- Keep: the fork's `HomeShelf` card grids (official Home uses `FtAutoGrid` lists of `ft-list-video`); `isFormerDefaultHomeSectionLayout` in the migrations; Home as the default for every installation (no `LEGACY_DEFAULT_LANDING_PAGE`). Official improvements to Home's status messages, loaders and buttons can be taken around the fork's cards.
+
+### Three rows of four bigger cards
+New since last visit and Recommended for you page by three rows of at most four cards; wider windows make cards bigger instead of adding columns.
+- Files: `src/renderer/helpers/homeShelfPagination.js` (`maxColumns`), `HomeShelf.vue` (`maxColumns` prop), `Home.vue` (`LARGE_MEDIA_ROWS`, `LARGE_MEDIA_COLUMNS`, `.largeMedia`), `Home.css`.
+
+### No page title or description, small one-line section headings
+- Files: `Home.vue` (visually hidden `h1`), `Home.css` (`.sectionHeading`), `HomeSectionHeading.vue`.
+
+### Customize Home is a header icon
+While Home is on screen, a sliders icon beside search opens the section customizer. Phone and TV layouts keep the in-page button.
+- Files: `src/renderer/helpers/homeCustomizer.js`, `src/renderer/components/TopNav/TopNav.vue` and `TopNav.scss` (`homeCustomizeButton`), `Home.vue` (`presentedHomePage`, `showsCustomizeButton`).
+
+### Remove items from Home with an X, with Undo
+Continue watching, new subscription videos and recommendations each have an X. Removed subscription videos stay in Subscriptions; removed recommendations are not recommended again.
+- Files: `Home.vue`, `src/settingsDefaults.js` (`continueWatchingHiddenVideoIds`, `homeHiddenSubscriptionVideoIds`), `src/renderer/store/modules/settings.js`, `src/renderer/store/modules/history.js`, `src/renderer/helpers/sync-setting-labels.js`.
+
+### Topic pills above Recommended for you
+Pills name the main interests of the watch history (Mix first); a topic searches for it and ranks results with the same profile.
+- Files: `Home.vue` (`.recommendationTopics`), `Home.css`, `src/renderer/composables/useHomeRecommendations.js`, `src/renderer/helpers/recommendations.js`, `static/locales/en-US.yaml` and `pl.yaml` (`Home Page.Mix`, `Home Page.Recommendation topics`) with their AI completions.
+
+### Recommendation details setting removed
+Compact cards have no recommendation reasons, so `hideRecommendationDetails` is gone.
+- Files: `src/settingsDefaults.js`, `src/datastores/settingsMigrations.js` (`REMOVED_SETTINGS`), `src/renderer/components/Settings/Focus/DistractionSettings.vue`, `src/renderer/helpers/settingPresets.js` (`LIGHT_FOCUS_KEYS`), `tests/unit/setting-presets.test.mjs`.
+- Keep: official changes may bring the setting back, for example in new presets or chips; remove `hideRecommendationDetails` and its `Hide Recommendation Details` and `Chips.Recommendation Details` strings (en-US and every `static/locales/ai` file) again.
+
+### Original titles and channel names on Home cards
+When untranslated text is preferred in the entire app, Home cards look up the creator's title and channel name through oEmbed, like the other video lists.
+- Files: `src/renderer/views/Home/HomeMediaText.vue`, `Home.vue`.
+
+## Subscriptions
+
+### Refresh-interval picker, hourly refresh by default
+The refresh widget in the Subscriptions header has a picker for how often the open feed refreshes, and the feeds refresh every hour by default.
+- Files: `src/renderer/views/Subscriptions/Subscriptions.vue` (`AUTO_REFRESH_INTERVAL_SETTINGS`, `autoRefreshIntervalOptions`, `updateCurrentAutoRefreshInterval` and the three `FtRefreshWidget` attributes), `src/renderer/components/FtRefreshWidget/FtRefreshWidget.vue` and `.scss`, `src/settingsDefaults.js` (`subscription*AutoRefreshInterval: '3600000'`).
+- Keep: when the official header is restructured, add the `auto-refresh-interval-options`, `auto-refresh-interval-value` and `@change-auto-refresh-interval` attributes to its `FtRefreshWidget` again.
+
+## Header and tabs
+
+### Home button beside back and forward
+- Files: `src/renderer/components/TopNav/TopNav.vue`, `TopNav.scss`.
+
+### Taller horizontal tab bars with 14px titles
+Tabs are 36px tall; the top bar is 38px and the bottom bar 40px. Vertical tabs keep 12px titles.
+- Files: `src/renderer/App.css` (`--top-tab-bar-height`, `--bottom-tab-bar-height`), `src/renderer/components/TabBar/TabBar.css`, `SortableTab.vue`.
+
+## Player
+
+### Phone menu shows quality and speed, the rest under More
+- Files: `src/renderer/components/FtShakaVideoPlayer/FtShakaVideoPlayer.vue`, `player-components/MoreSettingsGroup.js`, `player-components/CaptionSelection.js`, `src/renderer/components/Settings/Appearance/InterfaceCustomizer/PlayerPreview.vue`, `tests/unit/player-ui-configure.test.mjs`.
+
+### Controls hide after 5 seconds of playback
+- Files: `src/settingsDefaults.js` (`playingInterfaceHideDelay: 5`).
+
+## Updates and the macOS build
+
+### Official release checks are off by default
+The fork is installed from its own builds, so official release notices only get in the way.
+- Files: `src/settingsDefaults.js` (`checkForUpdates: false`).
+
+### Automatic macOS build of the fork
+A launchd agent builds `development` daily in its own clone, first merging the official `development` and pushing the merge to the fork, and replaces `/Applications/OpenTubeX.app` once the app is closed. A conflict builds the fork as it is and is logged.
+- Files: `_scripts/macos-auto-update/` (`install.sh`, `opentubex-update.sh`, `README.md`).
+
+### Fork update button and build commit in the header
+On Macs set up with the script above, the header shows the build's commit and the fork's newest commit with their dates; a red button builds the newest commit or restarts to install a ready build. The app checks the fork once a day while open and installs a finished build when it quits.
+- Files: `src/main/forkUpdater.js`, `src/main/index.js` (`setupForkUpdaterIpc`), `src/preload/interface.js` (`forkUpdate`), `src/constants.js` (`FORK_UPDATE_*` channels), `src/renderer/components/FtForkUpdate/FtForkUpdate.vue`, `TopNav.vue`, `_scripts/buildCommit.js`, `_scripts/createRendererConfig.js`.
+- Keep: the component's own English and Polish strings (fork-only, not in `static/locales`).
+
+## iOS and Xcode
+
+### One workspace with clear scheme names
+`OpenTubeX.xcworkspace` holds the iOS and Apple TV projects; the iOS scheme is `OpenTubeX iPhone & iPad` instead of `App`.
+- Files: `OpenTubeX.xcworkspace/`, `ios/App/App.xcodeproj/xcshareddata/xcschemes/OpenTubeX iPhone & iPad.xcscheme`, `.github/workflows/ios.yml` and `package-ios.yml` (`-scheme 'OpenTubeX iPhone & iPad'`).
+- Keep: official workflow changes that use `-scheme App` take the fork's scheme name.
+
+### Signing from Git-ignored xcconfigs
+The signing team, dev bundle identifier and entitlements come from `ios/Signing.xcconfig`, which includes `tvos/Local.xcconfig` and an optional `ios/Local.xcconfig`.
+- Files: `ios/Signing.xcconfig`, `ios/debug.xcconfig`, `ios/.gitignore`, `ios/App/App.xcodeproj/project.pbxproj`, `tests/unit/ios-build-identity.test.mjs`.
+- Keep: `project.pbxproj` uses the `kintsugi` merge driver, which this Mac does not have; merge it with `git merge-file` and keep the markers `prepareIos.mjs` needs. Never save it from Xcode's own rewrite.
+
+### Xcode builds the web app
+A Build Web App phase runs `pack:ios` and `cap copy` before the iOS app's sources. CI and `OPENTUBEX_SKIP_WEB_BUILD=YES` skip it.
+- Files: `_scripts/buildIosWeb.sh`, `ios/App/App.xcodeproj/project.pbxproj`.
+
+## Apple TV app
+
+A native SwiftUI app in `tvos/OpenTubeXTV` (project `tvos/OpenTubeXTV.xcodeproj`, scheme `OpenTubeX Apple TV`), beside the official repository's own Apple TV app in `tvos/OpenTubeX`, which official merges update and the fork leaves as it is. Its features: profiles (adult with PIN, child, Guest saved on the Apple TV), subscriptions from RSS with a Videos-tab fallback, Favorites of channels and videos, Only unwatched and watched-last ordering, Recommended and Continue watching for adults, autoplay of the channel's next video, a bigger child layout, original titles and audio unless translation is on, playback through a video helper (`tvos/homeassistant`), a local management page, and network storage on an SMB share synced with a three-way merge.
+- Files: `tvos/OpenTubeXTV`, `tvos/OpenTubeXTVTests`, `tvos/OpenTubeXTV.xcodeproj`, `tvos/homeassistant`, `tvos/Signing.xcconfig`, `tvos/Local.xcconfig.example`, `tvos/.gitignore`, `tvos/TODO.md`.
+- Check after a merge: `xcodebuild build-for-testing -project tvos/OpenTubeXTV.xcodeproj -scheme "OpenTubeX Apple TV" -sdk appletvsimulator CODE_SIGNING_ALLOWED=NO`.
+
+## Tests the fork changed
+
+The fork's E2E and unit tests follow its behavior: `e2e/tests/offline/home.spec.mjs`, `home-recommendations.spec.mjs`, `navigation-latency.spec.mjs`, `navigation-responsiveness.spec.mjs`, `offline-downloads.spec.mjs`, `player-time-display.spec.mjs`, `scheduled-backups.spec.mjs`, `subscriptions-header-layout.spec.mjs`, `e2e/helpers/app.mjs`, `e2e/helpers/player.mjs`, and `tests/unit/home-*.test.mjs`, `recommendations.test.mjs`, `scheduled-backups.test.mjs`, `settings-migrations.test.mjs`, `setting-presets.test.mjs`, `player-ui-configure.test.mjs`, `ios-build-identity.test.mjs`. When an official change conflicts with them, keep the fork's expectations and take the official ones everywhere else.
+
+## Adopted upstream
+
+None yet.

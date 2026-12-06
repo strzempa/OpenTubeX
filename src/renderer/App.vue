@@ -821,7 +821,9 @@ import { useRssFeedAutoRefresh } from './composables/useRssFeedAutoRefresh'
 import { usePlatformFeedAutoRefresh } from './composables/usePlatformFeedAutoRefresh'
 import { requestSubscriptionFeedRefresh } from './helpers/subscriptionFeedRefreshRequest'
 import { startTwitchLiveNotifications } from './helpers/platformFeed'
-import { findPlatformChannel, getPlatformChannelRoute } from '../platforms/index'
+import { getTabLink } from './helpers/platformPageLinks'
+import { getPlatformChannelRoute } from '../platforms/index'
+import { findEnabledPlatformChannel } from './helpers/enabledPlatforms'
 import { startAndroidNotificationSuppressions } from './helpers/androidNotificationSuppressions'
 import { translateWindowTitle } from './helpers/strings'
 import { normalizeScrollbarThumbWidth } from './constants/scrollbar'
@@ -856,7 +858,7 @@ import { initializeCapacitorTabAvatars } from './tabs/capacitorTabAvatars'
 import { initializeCapacitorTabService } from './tabs/CapacitorTabService'
 import { tabMediaCoordinator } from './tabs/TabMediaCoordinator'
 import { tabRuntimeRegistry } from './tabs/TabRuntimeRegistry'
-import { getTabAvatarUrl, getTabPageIcon, getTabPreviewFallbackUrl, isPageCapture } from './tabs/tabPreview'
+import { getTabAvatarUrl, getTabPageIcon, getTabPreviewFallbackUrl, getTabVideoThumbnailUrl, isPageCapture } from './tabs/tabPreview'
 import { tabPreviewFilter } from './tabs/tabPreviewFilter'
 import { preloadResolvedRoute, preloadUtilityRoutes, SettingsWindow } from './router/index'
 import { installRoutePreloadIntent } from './helpers/routePreloadIntent'
@@ -1556,10 +1558,12 @@ let stopPlayerScriptRefresh = null
 let removeFocusClearance = null
 let removeCapacitorIntegrationListeners = null
 let removeAndroidIncomingShare = null
+let removeShareActions = null
 let capacitorPullToRefreshSetup = null
 let removeCapacitorTabPreviews = null
 let removeCapacitorTabAvatars = null
 let removeYtDlpBinaryUpdatedListener = null
+let removeIpBlockRecoveryScriptFinishedListener = null
 let removeAndroidYtDlpSettingsListener = null
 let removeOpenTabOrganizerListener = null
 let removeGamepadNavigation = () => {}
@@ -2106,6 +2110,12 @@ onMounted(async () => {
   }
 
   if (isElectron) {
+    // Another window's recovery run may have changed the IP address too
+    removeIpBlockRecoveryScriptFinishedListener = window.ftElectron.onIpBlockRecoveryScriptFinished(() => {
+      import('./helpers/ipBlockRecovery')
+        .then(({ forgetPreviousIpAddress }) => forgetPreviousIpAddress())
+        .catch(error => console.error('Failed to forget the state of the previous IP address', error))
+    })
     window.addEventListener(MANAGED_TOOLS_UPDATE_PREVIEW_EVENT, previewManagedExternalSoftwareUpdatePrompt)
     tabsReady = store.dispatch('initializeTabs').then((removeListener) => {
       removeTabsStateListener = removeListener
@@ -2334,7 +2344,13 @@ onMounted(async () => {
     await nextTick()
     // Startup prompts teleport into .app, which only exists after dataReady renders.
     if (isCapacitor) {
-      removeAndroidIncomingShare = await initializeAndroidIncomingShare(handleAndroidSharedText)
+      removeAndroidIncomingShare = await initializeAndroidIncomingShare(handleSharedText)
+      // Loaded later, as it includes the link parsers and the playlist and download code.
+      const removeActions = appUnmounted
+        ? null
+        : await import('./helpers/appShareActions').then(({ initializeAppShareActions }) => initializeAppShareActions(handleSharedText))
+      if (appUnmounted) removeActions?.()
+      else removeShareActions = removeActions
     }
     if (showAutoSyncNotice) {
       showAutoSyncNoticeOnce(release => {
@@ -2496,8 +2512,10 @@ onBeforeUnmount(() => {
   removeFocusClearance?.()
   removeCapacitorIntegrationListeners?.()
   removeAndroidIncomingShare?.()
+  removeShareActions?.()
   capacitorPullToRefreshSetup?.then(remove => remove?.())
   removeYtDlpBinaryUpdatedListener?.()
+  removeIpBlockRecoveryScriptFinishedListener?.()
   removeAndroidYtDlpSettingsListener?.()
   removeOpenTabOrganizerListener?.()
 })
@@ -3739,12 +3757,11 @@ function handleKeyboardShortcuts(event) {
 
   if (matchesKeyboardShortcut(event, shortcuts.COPY_CURRENT_URL)) {
     event.preventDefault()
-    const appUrl = window.location.href.split('#')[0]
-    const publicUrl = resolveMobileContextLinkCopyUrl(window.location.href, appUrl)
-    if (publicUrl) {
-      copyToClipboard(publicUrl, {
-        messageOnSuccess: t('Share.YouTube URL copied to clipboard')
-      })
+    const link = getTabLink(new URL(window.location.href).hash.slice(1))
+    if (link) {
+      copyToClipboard(link.url, link.isYouTube
+        ? { messageOnSuccess: t('Share.YouTube URL copied to clipboard') }
+        : undefined)
     }
     return
   }
@@ -4206,9 +4223,12 @@ function loadTabSwitcherPreviews() {
       return
     }
 
-    tabSwitcherPreviewUrls.value = Object.fromEntries(
-      Object.entries(previews).filter(([, dataUrl]) => typeof dataUrl === 'string' && dataUrl.length > 0)
-    )
+    tabSwitcherPreviewUrls.value = Object.fromEntries(tabSwitcherTabs.value
+      .map(tab => {
+        const dataUrl = previews[tab.id]
+        return [tab.id, typeof dataUrl === 'string' && dataUrl.length > 0 ? dataUrl : getTabVideoThumbnailUrl(tab)]
+      })
+      .filter(([, url]) => url !== null))
   }).catch(() => {}).finally(() => {
     if (requestId === tabSwitcherPreviewRequestId && tabSwitcherVisible.value) {
       tabSwitcherPreviewPending.value = {}
@@ -4641,6 +4661,7 @@ function handleInternalLinkShortcut(event, link) {
     path: destination.path,
     query: destination.query,
     title: link.dataset.tabTitle || undefined,
+    avatar: link.dataset.tabAvatar || null,
     doCreateNewWindow: event.shiftKey,
     doCreateNewTab: !event.shiftKey,
     makeActive: isCtrlOrCmdClick,
@@ -4812,6 +4833,7 @@ async function openMobileContextLink(newTab) {
       path: destination.path,
       query: destination.query,
       title: link.dataset.tabTitle || undefined,
+      avatar: link.dataset.tabAvatar || null,
       doCreateNewTab: newTab,
       makeActive: true
     })
@@ -4945,13 +4967,13 @@ function handleLinkClick(event, link) {
 }
 
 /**
- * Links to channels of supported platforms, e.g. in a channel's About tab,
- * open their channel page like YouTube links do. PeerTube channel paths are
+ * Links to channels of the platforms the user uses, e.g. in a channel's About
+ * tab, open their channel page like YouTube links do. PeerTube channel paths are
  * left to the browser, as other sites use them too.
  * @param {string} href
  */
 function getLinkedPlatformChannel(href) {
-  return supportsYtDlp ? findPlatformChannel(href, { anyHost: false }) : null
+  return findEnabledPlatformChannel(href, { anyHost: false })
 }
 
 async function handleYoutubeLink(href, {
@@ -5108,7 +5130,7 @@ function enableOpenUrl() {
     if (!url) return
     // other sites must not reach the YouTube parser, which reads e.g. facebook.com/watch?v= as a video
     if (supportsYtDlp && shouldOpenExternalMediaUrl(url, store.getters.getCurrentInvidiousInstanceUrl)) {
-      const route = getExternalUrlRoute(url)
+      const route = getExternalUrlRoute(url, store.getters.getDisabledPlatforms)
       if (tabId) navigation.push(tabId, route)
       else openInternalPath(route)
       return
@@ -5129,13 +5151,13 @@ function enableOpenUrl() {
  * @param {boolean} [doCreateNewTab]
  */
 function openExternalMedia(url, doCreateNewTab = false) {
-  return openInternalPath({ ...getExternalUrlRoute(url), doCreateNewTab })
+  return openInternalPath({ ...getExternalUrlRoute(url, store.getters.getDisabledPlatforms), doCreateNewTab })
 }
 
 // Autolinker, which finds the links, would otherwise load with the app's startup bundle.
 const loadSharedLinkParsers = () => import('./helpers/sharedYoutubeLink')
 
-async function handleAndroidSharedText(text) {
+async function handleSharedText(text) {
   const id = ++sharedYoutubeLinkId
   const { extractSharedMediaLink, extractSharedYoutubeLink } = await loadSharedLinkParsers()
   const url = extractSharedYoutubeLink(text)
@@ -5180,6 +5202,9 @@ async function enableCapacitorIntegrations() {
       store.dispatch('receiveSyncServerOidcCallback', url)
       return
     }
+    // The iOS share extension opens the app to run the actions it queued,
+    // which the app reads when it becomes active, see appShareActions.
+    if (/^opentubex(?:-nightly)?:\/\/share\/?$/.test(url)) return
     const widgetPage = getHomeWidgetPage(url)
     if (widgetPage) {
       if (widgetPage.route?.settings) {

@@ -13,24 +13,23 @@
       v-if="isLoading"
       :fullscreen="true"
     />
-    <FtFlexBox
+    <FtStatusMessage
       v-else-if="playlistError"
+      card
       class="playlistErrorState"
+      :tone="playlistErrorRetryable ? 'error' : 'neutral'"
+      :icon="playlistErrorRetryable ? ['fas', 'circle-exclamation'] : ['fas', 'link-slash']"
+      :message="playlistError"
     >
-      <div class="errorStateContent">
-        <p class="message">
-          {{ playlistError }}
-        </p>
-        <FtButton
-          v-if="playlistErrorRetryable"
-          :label="t('User Playlists.SinglePlaylistView.Retry')"
-          :icon="['fas', 'arrows-rotate']"
-          background-color="var(--primary-color)"
-          text-color="var(--text-with-main-color)"
-          @click="getPlaylistInfo"
-        />
-      </div>
-    </FtFlexBox>
+      <FtButton
+        v-if="playlistErrorRetryable"
+        :label="t('User Playlists.SinglePlaylistView.Retry')"
+        :icon="['fas', 'arrows-rotate']"
+        variant="filled"
+        theme="primary"
+        @click="getPlaylistInfo"
+      />
+    </FtStatusMessage>
     <div
       v-if="!isLoading && !playlistError"
       class="playlistInfoContainer"
@@ -185,30 +184,26 @@
             />
           </TransitionGroup>
         </template>
-        <FtFlexBox
+        <FtStatusMessage
           v-else-if="playlistInVideoSearchMode && !moreVideoDataAvailable"
-        >
-          <p class="message">
-            {{ t("User Playlists['Empty Search Message']") }}
-          </p>
-        </FtFlexBox>
-        <FtFlexBox
+          tone="neutral"
+          :icon="['fas', 'magnifying-glass']"
+          :message="t(&quot;User Playlists['Empty Search Message']&quot;)"
+        />
+        <FtStatusMessage
           v-if="nextPageError && moreVideoDataAvailable && !isLoadingMore"
+          compact
           class="paginationErrorState"
+          :message="nextPageError"
         >
-          <div class="errorStateContent">
-            <p class="message">
-              {{ nextPageError }}
-            </p>
-            <FtButton
-              :label="t('User Playlists.SinglePlaylistView.Retry')"
-              :icon="['fas', 'arrows-rotate']"
-              background-color="var(--primary-color)"
-              text-color="var(--text-with-main-color)"
-              @click="getNextPage"
-            />
-          </div>
-        </FtFlexBox>
+          <FtButton
+            :label="t('User Playlists.SinglePlaylistView.Retry')"
+            :icon="['fas', 'arrows-rotate']"
+            variant="filled"
+            theme="primary"
+            @click="getNextPage"
+          />
+        </FtStatusMessage>
         <FtAutoLoadNextPageWrapper
           v-else-if="moreVideoDataAvailable && !isLoadingMore && !loadingPagesForSearch && !loadingPagesForSort"
           @load-next-page="getNextPage"
@@ -230,13 +225,12 @@
           <FtLoader />
         </div>
       </template>
-      <FtFlexBox
+      <FtStatusMessage
         v-else
-      >
-        <p class="message">
-          {{ t("User Playlists['This playlist currently has no videos.']") }}
-        </p>
-      </FtFlexBox>
+        tone="neutral"
+        :icon="['fas', 'list']"
+        :message="t(&quot;User Playlists['This playlist currently has no videos.']&quot;)"
+      />
     </FtCard>
   </div>
 </template>
@@ -255,6 +249,7 @@ import FtListVideoNumbered from '../../components/FtListVideoNumbered/FtListVide
 import FtFlexBox from '../../components/ft-flex-box/ft-flex-box.vue'
 import FtButton from '../../components/FtButton/FtButton.vue'
 import FtElementList from '../../components/FtElementList/FtElementList.vue'
+import FtStatusMessage from '../../components/FtStatusMessage/FtStatusMessage.vue'
 import FtSelect from '../../components/FtSelect/FtSelect.vue'
 import FtAutoLoadNextPageWrapper from '../../components/FtAutoLoadNextPageWrapper.vue'
 
@@ -306,7 +301,7 @@ import {
 import { buildYtDlpPlaybackCacheKey, preloadYtDlpPlaybackSources } from '../../helpers/player/ytDlpPlaybackPreload'
 import { startProgressBarOperation } from '../../helpers/progressBar'
 import { MOBILE_WIDTH_THRESHOLD, PLAYLIST_HEIGHT_COMPACT_THRESHOLD, PLAYLIST_PRELOAD_CONFIRM_THRESHOLD } from '../../../constants'
-import { useTabContext, useTabLifecycle, useTabTitle } from '../../tabs/TabContext'
+import { useIncognitoTab, useTabContext, useTabLifecycle, useTabTitle } from '../../tabs/TabContext'
 import { keepTabLoaded } from '../../tabs/TabResidency'
 import { useTabToast } from '../../composables/useTabToast'
 import { droppedIndex, useGridReorder } from '../../composables/useGridReorder'
@@ -325,6 +320,7 @@ const { locale, t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const { tabId } = useTabContext()
+const isIncognitoTab = useIncognitoTab()
 const playlistCacheTabId = tabId ?? 'web'
 const setTabTitle = useTabTitle()
 const showTabToast = useTabToast()
@@ -718,7 +714,10 @@ async function preloadPlaylist() {
         cacheKey,
         ytDlpPlaybackUseAuthentication.value,
         false,
-        true
+        true,
+        false,
+        false,
+        !isIncognitoTab.value
       ),
       onProgress: preloadProgress => {
         if (requestGeneration !== playlistRequestGeneration) return
@@ -1686,8 +1685,13 @@ function updatePageTitle() {
     }
   }
 
-  setTabTitle(titleText)
+  // Not the route, which tabs show until a page names itself
+  setTabTitle(titleText || (playlistError.value ? t('Playlist.Playlist Title Unavailable') : titleText))
 }
+
+watch(playlistError, error => {
+  if (error) updatePageTitle()
+})
 
 /**
  * @param {string} value

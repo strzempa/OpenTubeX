@@ -2,7 +2,8 @@ import { shallowRef } from 'vue'
 
 import store from '../store/index'
 import { usesInvidiousInstance } from '../../apiBackends'
-import { findPlatformChannel, getPlatformChannelRoute } from '../../platforms/index'
+import { getPlatformChannelRoute } from '../../platforms/index'
+import { findEnabledPlatformChannel } from './enabledPlatforms'
 import { getDataScope } from '../../datastores/handlers/dataScope.js'
 import { canMarkHistoryEntryAsWatched, isHistoryEntryWatched } from './history'
 import { getSyncServerDeviceIcon } from './sync-server-sessions'
@@ -54,7 +55,7 @@ export function getAppLinkUrl(href) {
  */
 function getAppLinkRoute(href) {
   // Like `handleLinkClick` in `App.vue`, which opens these channels in the app
-  const platformChannel = supportsYtDlp && !YOUTUBE_URL_PATTERN.test(href) ? findPlatformChannel(href, { anyHost: false }) : null
+  const platformChannel = !YOUTUBE_URL_PATTERN.test(href) ? findEnabledPlatformChannel(href, { anyHost: false }) : null
   if (platformChannel) {
     const { path, query } = getPlatformChannelRoute(platformChannel.platform, platformChannel.id)
     return `${path}?${new URLSearchParams(query)}`
@@ -201,8 +202,7 @@ export function getVideoLinkMenuItems({ videoId, title, query }, { t, locale }, 
       shortLabel: t('New Tab'),
       quickAction: true,
       icon: ['fas', 'arrow-up-right-from-square'],
-      // Like in browsers, desktop keeps the current tab in front
-      run: () => open({ doCreateNewTab: true, makeActive: !process.env.IS_ELECTRON, morphFrom })
+      run: () => open({ doCreateNewTab: true, makeActive: !store.getters.getOpenNewTabsInBackground, morphFrom })
     })
   }
   if (process.env.IS_ELECTRON) {

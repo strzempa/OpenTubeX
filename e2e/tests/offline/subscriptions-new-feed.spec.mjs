@@ -337,22 +337,31 @@ test.describe('new subscriptions feed', () => {
       expect(layout.container.right).toBeLessThanOrEqual(layout.viewportWidth + 1)
 
       // Both rows keep their icons in roomy layouts and restore them when
-      // growing back from a narrow phone layout. Icons hide at CSS widths
-      // of 480px and below.
-      const hasRoomForIcons = width * 100 / uiScale > 480
+      // growing back from a narrow phone layout. Narrower rows drop their
+      // icons before shortening labels, and show only icons once the labels
+      // don't fit either, so no visible label is cut off.
       for (const row of ['.tabs', '.newFeedTabs']) {
-        for (const icon of await page.locator(`${row} .subscriptionIcon`).all()) {
-          if (hasRoomForIcons) {
-            await expect(icon).toBeVisible()
-          } else {
-            await expect(icon).toBeHidden()
+        const state = await page.locator(row).evaluate(element => {
+          const icons = [...element.querySelectorAll('.subscriptionIcon')].filter(icon => !icon.closest('.loading'))
+          return {
+            mode: element.dataset.labelMode,
+            iconsShown: icons.every(icon => icon.getClientRects().length > 0),
+            iconsHidden: icons.every(icon => icon.getClientRects().length === 0),
+            labelsFit: [...element.querySelectorAll('.tabLabel')].every(label => label.scrollWidth <= label.clientWidth)
           }
+        })
+        if (width === 640) {
+          expect(state.mode).toBe('full')
         }
-        if (hasRoomForIcons) {
-          const labelsFit = await page.locator(`${row} .tabLabel > span`).evaluateAll(labels => {
-            return labels.every(label => label.scrollWidth <= label.clientWidth + 1)
-          })
-          expect(labelsFit).toBe(true)
+        if (state.mode === 'full') {
+          expect(state.iconsShown).toBe(true)
+          expect(state.labelsFit).toBe(true)
+        } else if (state.mode === 'labels') {
+          expect(state.iconsHidden).toBe(true)
+          expect(state.labelsFit).toBe(true)
+        } else {
+          expect(state.mode).toBe('icons')
+          expect(state.iconsShown).toBe(true)
         }
       }
 
@@ -371,17 +380,18 @@ test.describe('new subscriptions feed', () => {
       element.dataset.label = 'Sehr lange übersetzte Beiträge'
       element.querySelector('span').textContent = element.dataset.label
     })
-    const labelLayout = await label.evaluate(element => {
-      const text = element.querySelector('span')
-      return {
-        right: element.getBoundingClientRect().right,
-        tabRight: element.closest('[data-new-feed-tab]').getBoundingClientRect().right,
-        width: text.clientWidth,
-        fullWidth: text.scrollWidth
-      }
-    })
-    expect(labelLayout.right).toBeLessThanOrEqual(labelLayout.tabRight)
-    expect(labelLayout.fullWidth).toBeGreaterThan(labelLayout.width)
+    // The label fits inside its tab, or the row shows only its icons
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    const labelLayout = await label.evaluate(element => ({
+      mode: element.closest('.newFeedTabs').dataset.labelMode,
+      right: element.getBoundingClientRect().right,
+      tabRight: element.closest('[data-new-feed-tab]').getBoundingClientRect().right,
+      fits: element.scrollWidth <= element.clientWidth
+    }))
+    if (labelLayout.mode !== 'icons') {
+      expect(labelLayout.fits).toBe(true)
+      expect(labelLayout.right).toBeLessThanOrEqual(labelLayout.tabRight)
+    }
 
     await page.locator('[data-new-feed-tab="videos"]').focus()
     await page.locator('[data-new-feed-tab="videos"]').press('End')
@@ -1506,6 +1516,52 @@ test.describe('independent new feed setting', () => {
     await expect(page.locator('[data-subscription-feed-tab="all"]')).toHaveCount(0)
     await expect(page.locator('.newContentDot')).toHaveCount(1)
     await expect(page.getByRole('button', { name: 'Mark all as seen' })).toBeVisible()
+  })
+})
+
+test.describe('new feed content types', () => {
+  test.use({
+    seed: {
+      settings: {
+        ...commonSettings,
+        newSubscriptionFeedExcludedTypes: ['shorts', 'posts']
+      },
+      profiles: [profile()],
+      history: watchedHistory,
+      subscriptionCache: populatedCache
+    }
+  })
+
+  test('leaves out excluded types, their tabs and their seen marks', async ({ page }) => {
+    await goTo(page, 'subscriptions')
+    await page.locator('[data-subscription-feed-tab="all"]').click()
+
+    await expect(page.getByText('New video', { exact: true })).toBeVisible()
+    await expect(page.getByText('New live stream', { exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Shorts', exact: true })).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Posts', exact: true })).toHaveCount(0)
+    await expect(page.getByText('New short', { exact: true })).toHaveCount(0)
+    await expect(page.getByText('New community post', { exact: true })).toHaveCount(0)
+
+    await page.getByRole('button', { name: 'Show tabbed view' }).click()
+    const newContentTabs = page.getByRole('tablist', { name: 'New content tabs' })
+    await expect(newContentTabs.locator('[data-new-feed-tab]')).toHaveCount(2)
+    await expect(newContentTabs.locator('[data-new-feed-tab="videos"]')).toBeVisible()
+    await expect(newContentTabs.locator('[data-new-feed-tab="live"]')).toBeVisible()
+
+    // Marking the combined feed as seen leaves the excluded types new
+    await page.getByRole('button', { name: 'Show combined view' }).click()
+    await expect(newContentTabs).toHaveCount(0)
+    await page.getByRole('button', { name: 'Mark all as seen' }).click()
+    await expect(page.getByText('There is no new content.')).toBeVisible()
+    await expect.poll(() => page.evaluate((channelId) => {
+      const getters = window.$store.getters
+      return {
+        video: getters.getVideoCache[channelId].videos.find(entry => entry.videoId === 'new-video-1').isNewInSubscriptionFeed,
+        short: getters.getShortsCache[channelId].videos[0].isNewInSubscriptionFeed,
+        post: getters.getPostsCache[channelId].posts[0].isNewInSubscriptionFeed
+      }
+    }, CHANNEL_ID)).toEqual({ video: false, short: true, post: true })
   })
 })
 

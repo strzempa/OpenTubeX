@@ -3,8 +3,13 @@
     :title="$t('Settings.Experimental Settings.Experimental Settings')"
     :icon="['fas', 'flask']"
   >
-    <p class="experimental-warning">
-      {{ $t('Settings.Experimental Settings.Warning') }}
+    <p class="settingsNotice">
+      <FtIcon
+        :icon="['fas', 'triangle-exclamation']"
+        class="settingsNoticeIcon"
+        aria-hidden="true"
+      />
+      <span>{{ $t('Settings.Experimental Settings.Warning') }}</span>
     </p>
     <div class="settingsRows">
       <FtSettingsRow
@@ -18,7 +23,9 @@
           :default-value="replaceHttpCache"
           :disabled="replaceHttpCacheLoading"
           performance-impact-key="replaceHttpCache"
+          :is-changed="replaceHttpCache"
           @change="handleToggleReplaceHttpCache"
+          @reset="handleToggleReplaceHttpCache(false)"
         />
       </FtSettingsRow>
       <FtSettingsRow
@@ -32,7 +39,9 @@
           :default-value="disableHardwareAcceleration"
           :disabled="disableHardwareAccelerationLoading"
           performance-impact-key="disableHardwareAcceleration"
+          :is-changed="disableHardwareAcceleration"
           @change="handleToggleDisableHardwareAcceleration"
+          @reset="handleToggleDisableHardwareAcceleration(false)"
         />
       </FtSettingsRow>
     </div>
@@ -50,6 +59,7 @@
 </template>
 
 <script setup>
+import { FtIcon } from '@opentubex/icons'
 import { onMounted, ref } from 'vue'
 
 import FtSettingsSection from '../../FtSettingsSection/FtSettingsSection.vue'
@@ -115,5 +125,3 @@ function handleRestartPrompt(value) {
   }
 }
 </script>
-
-<style scoped src="./ExperimentalSettings.css" />

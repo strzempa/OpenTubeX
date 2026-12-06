@@ -36,11 +36,22 @@
  *   isUpcoming?: true,
  *   isAudio?: true,
  *   archiveId?: string,
+ *   chapters?: PlatformChapter[],
+ *   mutedSeconds?: number,
+ *   expires?: number,
+ *   previewStrip?: string,
  *   isNew?: boolean
  * }} PlatformItem A video, track, clip or live stream. `url` is the page that
  * yt-dlp plays. `channelId` is the `id` of its PlatformChannel, or empty when
  * unknown. `authorAvatar` is the channel's avatar, where the response that
  * lists the item includes it. `published` is in milliseconds, `duration` in seconds.
+ * `chapters` are in order, and only listed when there are several.
+ * `mutedSeconds` is how much of it is muted, `expires` when the platform
+ * deletes it, in milliseconds. `previewStrip` is an image of 16:9 frames
+ * from across the video, stacked from top to bottom.
+ *
+ * @typedef {{ title: string, startSeconds: number, image?: string }} PlatformChapter
+ * A part of a video, like the game a stream played then. `image` is portrait box art.
  *
  * @typedef {{
  *   platform: string,
@@ -98,7 +109,7 @@
  *   getLatestItems: (fetch: PlatformFetch, channel: PlatformChannel, signal?: AbortSignal) => Promise<PlatformItem[]>,
  *   search: (fetch: PlatformFetch, query: string, type: PlatformSearchType, continuation: string | null, signal?: AbortSignal) => Promise<PlatformPage>,
  *   getPlaylist: (fetch: PlatformFetch, id: string, continuation: string | null, signal?: AbortSignal) => Promise<{ playlist: PlatformPlaylist | null, page: PlatformPage }>,
- *   getFeed?: (fetch: PlatformFetch, channels: PlatformChannel[], signal?: AbortSignal) => Promise<{ channels: PlatformChannel[], items: PlatformItem[], clips: PlatformItem[] }>,
+ *   getFeed?: (fetch: PlatformFetch, channels: PlatformChannel[], signal?: AbortSignal) => Promise<{ channels: PlatformChannel[], items: PlatformItem[], clips: PlatformItem[], failed?: string[], failedClips?: string[] }>,
  *   getCategory?: (fetch: PlatformFetch, id: string, tab: PlatformCategoryTab, filters?: PlatformFilters, signal?: AbortSignal) => Promise<{ category: PlatformCategory, items: PlatformItem[] } | null>,
  *   categoryTabs?: Partial<Record<PlatformCategoryTab, PlatformFilterOptions>>,
  *   getTopCategories?: (fetch: PlatformFetch, signal?: AbortSignal) => Promise<PlatformCategory[]>,
@@ -121,6 +132,8 @@
  *   newest first, a page of them, and the live stream first where the platform has one.
  * - `getFeed`, where a platform has it, loads the feed of many channels in a
  *   few requests, with their current details, instead of `getLatestItems`.
+ *   `failed` lists the IDs of channels whose items didn't load, and
+ *   `failedClips` those of the others whose clips didn't.
  * - `getCategory`, where a platform has categories, loads one by the `id` of
  *   a PlatformCategory with the items of one of its `categoryTabs`, or
  *   returns null for unknown categories.

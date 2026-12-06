@@ -3,6 +3,15 @@
     :title="t('Settings.Distraction Free Settings.Distraction Free Settings')"
     hide-title
   >
+    <div class="settingsRows">
+      <FtSettingPresetRow
+        :title="t('Settings.Distraction Free Settings.Level.Level')"
+        :description="t('Settings.Distraction Free Settings.Level.Description')"
+        :icon="['fas', 'eye-slash']"
+        :presets="focusPresets"
+        :names="focusLevelNames"
+      />
+    </div>
     <h4 class="groupTitle">
       {{ t('Settings.Distraction Free Settings.Sections.General') }}
     </h4>
@@ -21,6 +30,21 @@
         />
       </FtSettingsRow>
       <FtSettingsRow
+        :description="t('Tooltips.Distraction Free Settings.Minimum Views in Search Results')"
+        :title="t('Settings.Distraction Free Settings.Minimum Views in Search Results')"
+        :icon="['fas', 'filter']"
+      >
+        <FtSelect
+          hide-label
+          :placeholder="t('Settings.Distraction Free Settings.Minimum Views in Search Results')"
+          :value="store.getters.getSearchMinimumViews"
+          setting-key="searchMinimumViews"
+          :select-names="searchMinimumViewsNames"
+          :select-values="SEARCH_MINIMUM_VIEWS_VALUES"
+          @change="store.dispatch('updateSearchMinimumViews', Number($event))"
+        />
+      </FtSettingsRow>
+      <FtSettingsRow
         v-slot="{ titleId }"
         :title="t('Settings.Distraction Free Settings.Rows.App Interface')"
         :icon="['fas', 'display']"
@@ -32,45 +56,8 @@
           @change="updateChip"
         />
       </FtSettingsRow>
-      <FtSettingsRow
-        :description="t('Tooltips.Distraction Free Settings.Shorten View Counts')"
-        :title="t('Settings.Distraction Free Settings.Shorten View Counts')"
-        :icon="['fas', 'hashtag']"
-      >
-        <FtToggleSwitch
-          :label="t('Settings.Distraction Free Settings.Shorten View Counts')"
-          hide-label
-          :default-value="store.getters.getShortenViewCounts"
-          setting-key="shortenViewCounts"
-          @change="store.dispatch('updateShortenViewCounts', $event)"
-        />
-      </FtSettingsRow>
-      <FtSettingsRow
-        :description="t('Tooltips.Distraction Free Settings.Show Watch Dates')"
-        :title="t('Settings.Distraction Free Settings.Show Watch Dates')"
-        :icon="['fas', 'clock-rotate-left']"
-      >
-        <FtToggleSwitch
-          :label="t('Settings.Distraction Free Settings.Show Watch Dates')"
-          hide-label
-          :default-value="store.getters.getShowWatchDates"
-          setting-key="showWatchDates"
-          @change="store.dispatch('updateShowWatchDates', $event)"
-        />
-      </FtSettingsRow>
-      <FtSettingsRow
-        :title="t('Settings.Distraction Free Settings.Display Titles Without Excessive Capitalisation')"
-        :icon="['fas', 'font']"
-      >
-        <FtToggleSwitch
-          :label="t('Settings.Distraction Free Settings.Display Titles Without Excessive Capitalisation')"
-          hide-label
-          :default-value="store.getters.getShowDistractionFreeTitles"
-          setting-key="showDistractionFreeTitles"
-          @change="store.dispatch('updateShowDistractionFreeTitles', $event)"
-        />
-      </FtSettingsRow>
     </div>
+    <FtRelatedSettings topic="videoListDisplay" />
     <h4 class="groupTitle">
       {{ t('Settings.Distraction Free Settings.Sections.Subscriptions and Channels') }}
     </h4>
@@ -227,17 +214,21 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import FtRelatedSettings from '../../FtRelatedSettings/FtRelatedSettings.vue'
+import FtSettingPresetRow from '../../FtSettingPresetRow/FtSettingPresetRow.vue'
 import FtSettingsSection from '../../FtSettingsSection/FtSettingsSection.vue'
 import FtSettingsRow from '../../FtSettingsRow/FtSettingsRow.vue'
 import FtSettingChips from '../../FtSettingChips/FtSettingChips.vue'
-import FtToggleSwitch from '../../FtToggleSwitch/FtToggleSwitch.vue'
 import FtSelect from '../../FtSelect/FtSelect.vue'
 import FtInputTags from '../../FtInputTags/FtInputTags.vue'
 import FtFlexBox from '../../ft-flex-box/ft-flex-box.vue'
 
 import store from '../../../store/index'
+import { DEFAULT_SETTINGS } from '../../../store/modules/settings'
+import { getFocusPresets } from '../../../helpers/settingPresets'
 
-import { showToast } from '../../../helpers/utils'
+import { formatNumber, showToast } from '../../../helpers/utils'
+import { SEARCH_MINIMUM_VIEWS_VALUES } from '../../../helpers/search-minimum-views'
 import { BLOCKED_ITEMS_MODE_ICONS, getOptionIcons, VISIBILITY_MODE_ICONS } from '../../../helpers/settingOptionIcons'
 import { checkYoutubeChannelId, findChannelTagInfo } from '../../../helpers/channels'
 
@@ -336,7 +327,8 @@ const watchPageRows = computed(() => [{
   icon: ['fas', 'thumbs-up'],
   chips: [
     chip('hideVideoLikesAndDislikes', t('Settings.Distraction Free Settings.Hide Video Likes And Dislikes'), t('Settings.Distraction Free Settings.Chips.Likes and Dislikes')),
-    chip('hideCommentLikes', t('Settings.Distraction Free Settings.Hide Comment Likes'), t('Settings.Distraction Free Settings.Chips.Comment Likes'), { disabled: hideComments.value }),
+    // Hidden comments hide their likes and profile pictures too.
+    ...(hideComments.value ? [] : [chip('hideCommentLikes', t('Settings.Distraction Free Settings.Hide Comment Likes'), t('Settings.Distraction Free Settings.Chips.Comment Likes'))]),
     chip('hidePopularityGraph', t('Settings.Distraction Free Settings.Hide Popularity Graph'), t('Settings.Distraction Free Settings.Chips.Popularity Graph')),
     chip('hideRepeatStats', t('Settings.Distraction Free Settings.Hide Repeat Stats'), t('Settings.Distraction Free Settings.Chips.Repeat Stats'))
   ]
@@ -345,7 +337,7 @@ const watchPageRows = computed(() => [{
   icon: ['fas', 'comment'],
   chips: [
     chip('hideComments', t('Settings.Distraction Free Settings.Hide Comments'), t('Comments.Comments')),
-    chip('hideCommentPhotos', t('Settings.Distraction Free Settings.Hide Profile Pictures in Comments'), t('Settings.Distraction Free Settings.Chips.Profile Pictures in Comments'), { disabled: hideComments.value }),
+    ...(hideComments.value ? [] : [chip('hideCommentPhotos', t('Settings.Distraction Free Settings.Hide Profile Pictures in Comments'), t('Settings.Distraction Free Settings.Chips.Profile Pictures in Comments'))]),
     chip('hideLiveChat', t('Settings.Distraction Free Settings.Hide Live Chat'), t('Settings.Distraction Free Settings.Chips.Live Chat')),
     chip('hideLiveChatReplay', t('Settings.Distraction Free Settings.Hide Live Chat Replay'), t('Settings.Distraction Free Settings.Chips.Live Chat Replay'))
   ]
@@ -354,9 +346,8 @@ const watchPageRows = computed(() => [{
   icon: ['fas', 'play-next'],
   chips: [
     chip('hideRecommendedVideos', t('Settings.Distraction Free Settings.Hide Recommended Videos'), t('Up Next')),
-    chip('hideEndScreenRecommendations', t('Settings.Distraction Free Settings.Hide End-Screen Recommendations'), t('Settings.Distraction Free Settings.Chips.End-Screen Recommendations'), hideRecommendedVideos.value
-      ? { value: true, disabled: true }
-      : {}),
+    // Hiding Up Next hides the end-screen recommendations too.
+    ...(hideRecommendedVideos.value ? [] : [chip('hideEndScreenRecommendations', t('Settings.Distraction Free Settings.Hide End-Screen Recommendations'), t('Settings.Distraction Free Settings.Chips.End-Screen Recommendations'))]),
     chip('hideEndScreenAnnotations', t('Settings.Distraction Free Settings.Hide End-Screen Annotations'), t('Settings.Distraction Free Settings.Chips.End-Screen Annotations')),
     chip('hidePaidPromotion', t('Settings.Distraction Free Settings.Hide Paid Promotion Badge'), t('Settings.Distraction Free Settings.Chips.Paid Promotion Badge'))
   ]
@@ -370,6 +361,14 @@ const watchPageRows = computed(() => [{
   ]
 }])
 
+const focusPresets = getFocusPresets(DEFAULT_SETTINGS)
+const focusLevelNames = computed(() => ({
+  off: t('Settings.Distraction Free Settings.Level.Off'),
+  light: t('Settings.Distraction Free Settings.Level.Light'),
+  strict: t('Settings.Distraction Free Settings.Level.Strict'),
+  custom: t('Settings.Distraction Free Settings.Level.Custom')
+}))
+
 /**
  * @param {{ settingKey: string }} item
  * @param {boolean} value
@@ -381,6 +380,10 @@ function updateChip({ settingKey }, value) {
   }
   store.dispatch(`update${upperFirst(settingKey)}`, value)
 }
+
+const searchMinimumViewsNames = computed(() => SEARCH_MINIMUM_VIEWS_VALUES.map(value => value === 0
+  ? t('Global.Off')
+  : t('Global.Counts.View Count', { count: formatNumber(value) }, value)))
 
 const visibilityModeNames = computed(() => [
   t('Settings.Distraction Free Settings.Hide'),

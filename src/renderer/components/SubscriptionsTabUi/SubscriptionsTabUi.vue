@@ -4,21 +4,19 @@
       v-if="channelErrorFeeds.length > 0"
       :feeds="channelErrorFeeds"
     />
-    <FtFlexBox
+    <FtStatusMessage
       v-if="subscriptionCacheLoadFailed"
-      class="cacheLoadError"
+      :icon="['fas', 'database']"
+      :message="$t('Subscriptions.Cache Load Error')"
     >
-      <p class="message">
-        {{ $t('Subscriptions.Cache Load Error') }}
-      </p>
       <FtButton
         :label="$t('User Playlists.SinglePlaylistView.Retry')"
         :icon="['fas', 'arrows-rotate']"
-        background-color="var(--primary-color)"
-        text-color="var(--text-with-main-color)"
+        variant="filled"
+        theme="primary"
         @click="retrySubscriptionCacheLoad"
       />
-    </FtFlexBox>
+    </FtStatusMessage>
     <FtLoader
       v-else-if="showsLoadingPlaceholder && isCommunity"
     />
@@ -26,84 +24,57 @@
       v-else-if="showsLoadingPlaceholder && !isCommunity"
       :youtube-style-shorts="youtubeStyleShorts"
     />
-    <FtFlexBox
+    <FtStatusMessage
       v-if="showsEmptyState"
-    >
-      <p
-        v-if="!activeProfileHasSubscriptions"
-        class="message"
-      >
-        {{ $t("Subscriptions['Your Subscription list is currently empty. Start adding subscriptions to see them here.']") }}
-      </p>
-      <p
-        v-else-if="activeGroupIsEmpty"
-        class="message"
-      >
-        {{ $t('Subscription Groups.Empty Group') }}
-      </p>
-      <p
-        v-else-if="allFeedHiddenByGroups"
-        class="message"
-      >
-        {{ $t('Subscription Groups.All Hidden From All') }}
-      </p>
-      <p
-        v-else-if="onlyShowNew"
-        class="message"
-      >
-        {{ $t("Subscriptions.No New Content") }}
-      </p>
-      <p
-        v-else-if="!fetchSubscriptionsAutomatically && !attemptedFetch"
-        class="message"
-      >
-        {{ $t("Subscriptions.Disabled Automatic Fetching") }}
-      </p>
-      <p
-        v-else
-        class="message"
-      >
-        {{ isCommunity ? $t("Subscriptions.Empty Posts") : $t("Subscriptions.Empty Channels") }}
-      </p>
-    </FtFlexBox>
-    <slot
-      name="before-list"
-      :has-visible-content="activeVideoList.length > 0"
+      tone="neutral"
+      :icon="emptyState.icon"
+      :message="emptyState.message"
     />
-    <FtElementList
-      :data="activeVideoList"
-      :data-overrides="dataOverrides"
-      :subscription-feed-type="subscriptionFeedType ?? refreshTab"
-      :use-channels-hidden-preference="false"
-      :display="isCommunity ? 'list' : ''"
-      :stable-item-keys="stableItemKeys"
-      :render-all-items-lazily="isElectron"
-      :youtube-style-shorts="youtubeStyleShorts"
-    />
-    <slot />
-    <FtAutoLoadNextPageWrapper
-      v-if="activeVideoList.length > 0 && filteredVideoList.length > dataLimit"
-      @load-next-page="increaseLimit"
-    >
-      <FtFlexBox>
-        <FtButton
-          :label="isCommunity ? $t('Subscriptions.Load More Posts') : $t('Subscriptions.Load More Videos')"
-          :icon="['fas', 'arrow-down']"
-          background-color="var(--primary-color)"
-          text-color="var(--text-with-main-color)"
-          @click="increaseLimit"
-        />
-      </FtFlexBox>
-    </FtAutoLoadNextPageWrapper>
+    <template v-if="!hideEntries">
+      <slot
+        name="before-list"
+        :has-visible-content="activeVideoList.length > 0"
+      />
+      <!-- Another category is another list, so its cards replace the previous
+      ones instead of fading out below the new category's content -->
+      <FtElementList
+        :key="subscriptionFeedType ?? refreshTab"
+        :data="activeVideoList"
+        :data-overrides="dataOverrides"
+        :subscription-feed-type="subscriptionFeedType ?? refreshTab"
+        :use-channels-hidden-preference="false"
+        :display="isCommunity ? 'list' : ''"
+        :stable-item-keys="stableItemKeys"
+        :render-all-items-lazily="isElectron"
+        :youtube-style-shorts="youtubeStyleShorts"
+      />
+      <slot />
+      <FtAutoLoadNextPageWrapper
+        v-if="activeVideoList.length > 0 && filteredVideoList.length > dataLimit"
+        @load-next-page="increaseLimit"
+      >
+        <FtFlexBox>
+          <FtButton
+            :label="isCommunity ? $t('Subscriptions.Load More Posts') : $t('Subscriptions.Load More Videos')"
+            :icon="['fas', 'arrow-down']"
+            background-color="var(--primary-color)"
+            text-color="var(--text-with-main-color)"
+            @click="increaseLimit"
+          />
+        </FtFlexBox>
+      </FtAutoLoadNextPageWrapper>
+    </template>
   </div>
 </template>
 
 <script setup>
 import { computed, reactive, ref, toRaw } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import FtAutoLoadNextPageWrapper from '../FtAutoLoadNextPageWrapper.vue'
 import FtButton from '../FtButton/FtButton.vue'
 import FtElementList from '../FtElementList/FtElementList.vue'
+import FtStatusMessage from '../FtStatusMessage/FtStatusMessage.vue'
 import FtFlexBox from '../ft-flex-box/ft-flex-box.vue'
 import FtLoader from '../FtLoader/FtLoader.vue'
 import FtSkeletonGrid from '../FtSkeletonGrid/FtSkeletonGrid.vue'
@@ -126,6 +97,8 @@ import { useTabContext } from '../../tabs/TabContext'
 const { tabId } = useTabContext()
 const isElectron = process.env.IS_ELECTRON
 useKeepAliveEffectScope()
+
+const { t } = useI18n()
 
 const props = defineProps({
   dataOverrides: {
@@ -187,6 +160,15 @@ const props = defineProps({
     default: false
   },
   youtubeStyleShorts: {
+    type: Boolean,
+    default: false
+  },
+  /**
+   * Removes the entries and slot content at once and shows the empty state,
+   * such as while the entries are marked as seen. Removing the whole list
+   * skips the leave transition of each card.
+   */
+  hideEntries: {
     type: Boolean,
     default: false
   },
@@ -266,12 +248,31 @@ const showsLoadingPlaceholder = computed(() => {
   return props.showLoadingPlaceholder && displayIsLoading.value && activeVideoList.value.length === 0
 })
 
+/** Why the feed is empty */
+const emptyState = computed(() => {
+  if (!activeProfileHasSubscriptions.value) {
+    return { icon: ['fas', 'users'], message: t("Subscriptions['Your Subscription list is currently empty. Start adding subscriptions to see them here.']") }
+  } else if (activeGroupIsEmpty.value) {
+    return { icon: ['fas', 'layer-group'], message: t('Subscription Groups.Empty Group') }
+  } else if (allFeedHiddenByGroups.value) {
+    return { icon: ['fas', 'eye-slash'], message: t('Subscription Groups.All Hidden From All') }
+  } else if (props.onlyShowNew) {
+    return { icon: ['fas', 'check'], message: t('Subscriptions.No New Content') }
+  } else if (!fetchSubscriptionsAutomatically.value && !props.attemptedFetch) {
+    return { icon: ['fas', 'arrows-rotate'], message: t('Subscriptions.Disabled Automatic Fetching') }
+  }
+  return props.isCommunity
+    ? { icon: ['fas', 'rss'], message: t('Subscriptions.Empty Posts') }
+    : { icon: ['fas', 'video'], message: t('Subscriptions.Empty Channels') }
+})
+
 const showsEmptyState = computed(() => {
   // A failed cache load says nothing about whether the channels have content
-  return !subscriptionCacheLoadFailed.value &&
+  return !subscriptionCacheLoadFailed.value && (props.hideEntries || (
     activeVideoList.value.length === 0 &&
     !props.hasAdditionalContent &&
     (props.showLoadingPlaceholder ? !displayIsLoading.value : store.getters.getSubscriptionCacheReady)
+  ))
 })
 
 /** @type {import('vue').ComputedRef<boolean>} */
@@ -377,5 +378,3 @@ function refresh() {
 
 defineExpose({ hasNewContent })
 </script>
-
-<style scoped src="./SubscriptionsTabUi.css" />

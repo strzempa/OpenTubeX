@@ -5,7 +5,7 @@ import { normalizeYtDlpPlaybackCacheMaxEntrySize } from '../../ytDlpPlaybackCach
 import store from '../store/index'
 import { getDownloadTemplateOptions } from './downloadTemplates'
 import { normalizeAutomaticDownloadRule, parseAutomaticDownloadRules } from './automaticDownloadRules'
-import { buildYtDlpDownloadArguments, playbackClientArguments, playbackSubtitleArguments, playlistDownloadPartLimit, ytDlpMediaInput } from '../../ytDlpArguments'
+import { buildYtDlpDownloadArguments, extractWithRateLimitFallback, isRateLimitedExtraction, playbackClientArguments, playbackSubtitleArguments, playlistDownloadPartLimit, ytDlpMediaInput } from '../../ytDlpArguments'
 import { EXTERNAL_PLAYBACK_FORMAT_SELECTOR, PLAYBACK_INFO_OUTPUT_TEMPLATE, EXTERNAL_PLAYBACK_INFO_OUTPUT_TEMPLATE, parseYtDlpPlaybackInfo, mapPlaybackFormat, mapPlaybackCaptions, getOriginalAudioLanguage, mapExternalPlaybackMetadata, toFiniteNumber, toNonEmptyString } from '../../ytDlpMetadata'
 import { buildYtDlpStoryboardVtt } from '../../main/ytDlpStoryboard'
 import { getCreatorUrl, resolveYtDlpCreatorAvatarUrl } from '../../main/ytDlpCreatorAvatar'
@@ -83,10 +83,16 @@ const capacitor = {
   isBundledIosRuntime: !!process.env.IS_IOS,
   ytDlpRegisterTwitchVod: urls => native.registerTwitchVod({ urls }),
   ytDlpUnregisterTwitchVod: id => native.unregisterTwitchVod({ id }),
-  async ytDlpDownload(payload, retryDownloadId) {
+  /**
+   * @param {object} payload
+   * @param {number} [retryDownloadId]
+   * @param {{ askNotificationPermission?: boolean }} [options] Downloads started out of
+   *   view, such as from the system share menu, cannot ask for the permission.
+   */
+  async ytDlpDownload(payload, retryDownloadId, { askNotificationPermission = true } = {}) {
     try {
       if (!store.getters.getEnableDownloads) return { error: 'downloads-disabled' }
-      if (!payload.automatic && !process.env.IS_IOS) {
+      if (!payload.automatic && !process.env.IS_IOS && askNotificationPermission) {
         const permission = await LocalNotifications.checkPermissions()
         if (permission.display === 'prompt' || permission.display === 'prompt-with-rationale') await LocalNotifications.requestPermissions()
       }
@@ -216,13 +222,24 @@ const capacitor = {
         if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || videoId.length > 8192) return null
       } catch { return null }
     }
+    let rateLimitFallback = false
     try {
-      const args = ['--no-playlist', '--no-progress', '--socket-timeout', '15', '--ignore-no-formats-error', '--format', isYouTubeVideo ? 'sb0/sb1/sb2/sb3' : EXTERNAL_PLAYBACK_FORMAT_SELECTOR, '--print', isYouTubeVideo ? PLAYBACK_INFO_OUTPUT_TEMPLATE : EXTERNAL_PLAYBACK_INFO_OUTPUT_TEMPLATE]
-      if (includeSubtitles) args.push(...playbackSubtitleArguments(isYouTubeVideo))
-      if (isYouTubeVideo && liveFromStart) args.push('--live-from-start')
-      if (isYouTubeVideo) args.push(...playbackClientArguments(useAuthentication, preferHls))
-      args.push(isYouTubeVideo ? `https://www.youtube.com/watch?v=${videoId}` : ytDlpMediaInput(videoId))
-      const [info, binaries] = await Promise.all([extract(args, useAuthentication, !isYouTubeVideo, parseYtDlpPlaybackInfo, true), native.info()])
+      const extractWithClients = (clientArguments) => {
+        const args = ['--no-playlist', '--no-progress', '--socket-timeout', '15', '--ignore-no-formats-error', '--format', isYouTubeVideo ? 'sb0/sb1/sb2/sb3' : EXTERNAL_PLAYBACK_FORMAT_SELECTOR, '--print', isYouTubeVideo ? PLAYBACK_INFO_OUTPUT_TEMPLATE : EXTERNAL_PLAYBACK_INFO_OUTPUT_TEMPLATE]
+        if (includeSubtitles) args.push(...playbackSubtitleArguments(isYouTubeVideo))
+        if (isYouTubeVideo && liveFromStart) args.push('--live-from-start')
+        args.push(...clientArguments, isYouTubeVideo ? `https://www.youtube.com/watch?v=${videoId}` : ytDlpMediaInput(videoId))
+        return extract(args, useAuthentication, !isYouTubeVideo, (stdout, stderr) => ({ ...parseYtDlpPlaybackInfo(stdout, stderr), stderr }), true)
+      }
+      // Extractions keep yt-dlp's warnings in `stderr`, and the native plugins
+      // fail with its error output as the message.
+      const isRateLimited = result => isYouTubeVideo && (typeof result?.stderr === 'string'
+        ? isRateLimitedExtraction(result.stderr, result.formats)
+        : isRateLimitedExtraction(String(result?.message ?? ''), null))
+      const extractPlaybackInfo = () => extractWithRateLimitFallback(extractWithClients, isYouTubeVideo ? playbackClientArguments(useAuthentication, preferHls) : [], isRateLimited)
+      const [extraction, binaries] = await Promise.all([extractPlaybackInfo(), native.info()])
+      const info = extraction.result
+      rateLimitFallback = extraction.rateLimitFallback
       const playbackCaptions = mapPlaybackCaptions(info.requested_subtitles, info.subtitles, !isYouTubeVideo, isYouTubeVideo ? getOriginalAudioLanguage(info.formats) : null)
       let formats = Array.isArray(info.formats) ? info.formats : []
       if (process.env.IS_IOS) {
@@ -258,6 +275,7 @@ const capacitor = {
       const creatorAvatarUrl = isYouTubeVideo ? null : await resolveYtDlpCreatorAvatarUrl(info, appFetch)
       return {
         version: binaries.ytDlp.version,
+        rateLimitFallback,
         incomplete: info.incomplete === true,
         noFormatsReason: toNonEmptyString(info.noFormatsReason),
         title: toNonEmptyString(info.title),
@@ -282,7 +300,7 @@ const capacitor = {
         formats: formats.filter(format => format.protocol !== 'mhtml').map(mapPlaybackFormat),
       }
     } catch (error) {
-      return { error: error.message }
+      return { error: error.message, ...(rateLimitFallback || error.rateLimitFallback ? { rateLimitFallback: true } : {}) }
     }
   },
   async ytDlpGetRecommendations(currentVideoId) {
@@ -326,6 +344,16 @@ export function fetchMobileRumblePage(url) {
  */
 export async function passMobileRumbleChallenge(url) {
   await native.passRumbleChallenge({ url })
+}
+
+/**
+ * Serves HTTPS media from the app's native media scheme on iOS, with the
+ * given request headers, for media elements that cannot load it directly.
+ * @param {{ url: string, http_headers?: Record<string, string> }[]} formats
+ * @returns {Promise<string[]>} the local URL of each format
+ */
+export async function registerIOSMedia(formats) {
+  return (await native.registerMedia({ formats })).urls
 }
 
 export function initializeCapacitorYtDlp() {

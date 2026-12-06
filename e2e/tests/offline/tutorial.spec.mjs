@@ -129,8 +129,8 @@ test('keeps the tutorial actions reachable in a short window', async ({ app, pag
 
   // Short windows open long selects as a modal picker inside the card, which keeps Tab to itself
   await tutorial.getByRole('button', { name: 'Start fresh' }).click()
-  await page.locator('.tutorialCard').getByRole('combobox', { name: 'Region for Trending' }).click()
-  const picker = page.getByRole('listbox', { name: 'Region for Trending' })
+  await page.locator('.tutorialCard').getByRole('combobox', { name: 'Region for trending' }).click()
+  const picker = page.getByRole('listbox', { name: 'Region for trending' })
   await expect(picker).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(picker.getByRole('option').first()).toBeFocused()
@@ -191,6 +191,7 @@ test('resets the managed content viewport after a shorter step replaces it', asy
   const tutorial = page.locator('.tutorialCard')
   await tutorial.getByRole('button', { name: 'Start fresh' }).click()
   await tutorial.getByRole('button', { name: 'Next' }).click()
+  await tutorial.getByRole('button', { name: 'Next' }).click()
   await expect(tutorial).toHaveAccessibleName('Playback and privacy')
 
   const scrollViewport = tutorial.locator('.tutorialScroll')
@@ -214,7 +215,7 @@ test('walks new users through setup and the essential controls', async ({ page }
 
   const tutorial = page.locator('.tutorialCard')
   await expect(tutorial).toHaveAccessibleName('Welcome to OpenTubeX')
-  await expect(tutorial.locator('.tutorialProgress span')).toHaveCount(7)
+  await expect(tutorial.locator('.tutorialProgress span')).toHaveCount(8)
   await expect(tutorial.getByRole('button', { name: 'Import data' })).toBeVisible()
   await expect(tutorial.getByRole('button', { name: 'Back' })).toHaveCount(0)
 
@@ -236,22 +237,37 @@ test('walks new users through setup and the essential controls', async ({ page }
   await expect(themeModes.getByRole('radio', { name: 'Light' })).toBeChecked()
   await expect(page.locator('body')).toHaveClass(defaultThemeClass('light'))
 
-  await expect(tutorial.getByRole('combobox', { name: 'Default Landing Page' })).toBeVisible()
-  await expect(tutorial.getByRole('combobox', { name: 'Region for Trending' })).toBeVisible()
+  await expect(tutorial.getByRole('combobox', { name: 'Default landing page' })).toBeVisible()
+  await expect(tutorial.getByRole('combobox', { name: 'Region for trending' })).toBeVisible()
+
+  await tutorial.getByRole('button', { name: 'Next' }).click()
+  await expect(tutorial).toHaveAccessibleName('Which platforms do you use?')
+  const platforms = tutorial.getByRole('group', { name: 'Platforms you use' })
+  // Every platform starts out used; leaving one out hides its pages, like the Twitch page
+  await expect(platforms.getByRole('checkbox')).toHaveCount(7)
+  await expect(platforms.getByRole('checkbox', { checked: false })).toHaveCount(0)
+  await expect(page.locator('.sideNav [href="#/twitch"]')).toBeVisible()
+  await platforms.getByText('Twitch', { exact: true }).click()
+  await expect(platforms.getByRole('checkbox', { name: 'Twitch' })).not.toBeChecked()
+  await expect(page.locator('.sideNav [href="#/twitch"]')).toHaveCount(0)
+  await expect.poll(() => page.evaluate(async () => {
+    const settings = await window.ftElectron.dbSettings(1)
+    return settings.find(({ _id }) => _id === 'disabledPlatforms')?.value
+  })).toEqual(['twitch'])
 
   await tutorial.getByRole('button', { name: 'Next' }).click()
   await expect(tutorial).toHaveAccessibleName('Playback and privacy')
-  const quality = tutorial.getByRole('combobox', { name: 'Default Quality' })
+  const quality = tutorial.getByRole('combobox', { name: 'Default quality' })
   await quality.click()
   await page.locator(`#${await quality.getAttribute('aria-controls')}`)
     .getByRole('option', { name: '480p', exact: true }).click()
   await expect(quality).toHaveText('480p')
   const toggles = {
-    playNextVideo: 'Autoplay Recommended Videos',
-    enableSubtitlesByDefault: 'Enable Subtitles by Default',
-    rememberHistory: 'Remember Watch History',
+    playNextVideo: 'Autoplay recommended videos',
+    enableSubtitlesByDefault: 'Enable subtitles by default',
+    rememberHistory: 'Remember watch history',
     useSponsorBlock: 'Enable SponsorBlock',
-    useDeArrowTitles: 'Use DeArrow Video Titles',
+    useDeArrowTitles: 'Use DeArrow video titles',
     useDeArrowThumbnails: 'Use DeArrow for thumbnails'
   }
   for (const label of Object.values(toggles)) {
@@ -289,7 +305,7 @@ test('walks new users through setup and the essential controls', async ({ page }
 
   await tutorial.getByRole('button', { name: 'Next' }).click()
   await expect(tutorial).toHaveAccessibleName('Keep pages open in tabs')
-  const layout = tutorial.getByRole('combobox', { name: 'Tab Layout' })
+  const layout = tutorial.getByRole('combobox', { name: 'Tab layout' })
   await layout.focus()
   await page.keyboard.press('Enter')
   await expect(layout).toHaveAttribute('aria-expanded', 'true')
@@ -390,6 +406,7 @@ test('repositions the navigation highlight after crossing the mobile breakpoint'
   await tutorial.getByRole('button', { name: 'Start fresh' }).click()
   await tutorial.getByRole('button', { name: 'Next' }).click()
   await tutorial.getByRole('button', { name: 'Next' }).click()
+  await tutorial.getByRole('button', { name: 'Next' }).click()
   await expect(tutorial).toHaveAccessibleName('Your library is always nearby')
   await expectHighlightCenteredOn(page, '[data-tutorial="navigation"]')
 
@@ -407,7 +424,7 @@ test.describe('watch pages that hide the side bar', () => {
     await expect(page.locator('.app')).toHaveClass(/watchSideNavOverlay/)
     await expect(page.locator('.sideNav')).toBeHidden()
 
-    await page.evaluate(() => window.$store.commit('setTutorialStep', 3))
+    await page.evaluate(() => window.$store.commit('setTutorialStep', 4))
     await expectHighlightCenteredOn(page, '.menuButton')
   })
 })

@@ -324,6 +324,7 @@ Subscriptions:
     Refresh Errors: '{count} 个频道无法刷新。'
     Content Tabs: 平台内容标签页
     Unfollow: 取消关注
+    Invalid Channel On Platforms: 请输入 {platforms} 上的频道页面地址。
 Trending:
   Music: 音乐
   Load Error: 无法加载热门内容。
@@ -532,7 +533,7 @@ Settings:
     Appearance Description: 主题、布局、导航和视频列表
     Content appearance: 视频列表和缩略图
     Layout: 布局
-    Playback Description: 播放器默认设置、字幕和按频道设置
+    Playback Description: "画质、缓冲、播放器控件、字幕和按频道设置"
     Subscriptions Description: 订阅源刷新、新视频通知和 RSS 订阅源
     Downloads Description: 下载文件夹、模板、自动下载和缩略图
     Focus: 专注
@@ -545,7 +546,7 @@ Settings:
     Accounts and Sync: "账号和同步"
     Accounts and Sync Description: "YouTube 账号、同步服务器账号和设备配对"
     Advanced: 高级
-    Advanced Description: 后端、缓冲、外部工具、代理和诊断
+    Advanced Description: "后端、外部工具、代理和诊断"
     Alternative providers: 视频和元数据提供方
     Providers: 提供方
     System: 系统
@@ -587,6 +588,7 @@ Settings:
     Title Lines:
       Title Lines: "标题行数"
       Unlimited: "不限"
+    Switch to New Tabs: "切换到新标签页"
     Close Window With Last Tab: '关闭最后一个标签页时关闭窗口'
     Preferred Video Codec: 首选视频编解码器
     Always Use Backup Media Server: "始终使用备用媒体服务器"
@@ -602,6 +604,7 @@ Settings:
       Show Icon: "显示图标"
       Close to Tray: "关闭时最小化到托盘"
       Minimize to Tray: "最小化到托盘"
+    Taskbar Media Buttons: 任务栏缩略图上的媒体按钮
     Tray required for background refresh: "启用后台刷新订阅时，必须显示托盘图标。"
     Show Video Menu Button: "在视频和播放列表上显示菜单按钮"
     Show Queue Menu Buttons: "在队列中显示菜单按钮"
@@ -633,7 +636,7 @@ Settings:
       Loading Tabs: 加载多个标签页
       Unloading Tabs: 卸载多个标签页
       Refreshing All Feeds: 刷新大量订阅
-    Remember Tab Navigation History: 记住标签页导航历史记录
+    Remember Tab Navigation History: "记住标签页的后退和前进历史"
     New Tab Position:
       New Tab Position: 新标签页打开位置
       At the end: 末尾
@@ -677,10 +680,10 @@ Settings:
       All Languages: 所有语言
       Readable Languages: 您能读懂的语言
     Playlist View Type:
-      Playlist View Type: 播放列表视图类型
+      Playlist View Type: "播放列表布局"
     Show Thumbnail Previews: 显示缩略图预览
     Extra Thumbnail Action Button:
-      Extra Thumbnail Action Button: 额外的缩略图操作按钮
+      Extra Thumbnail Action Button: "缩略图上的额外按钮"
       None: 无
       Mark as Watched: 标记为已观看
       Copy YouTube Link: 复制 YouTube 链接
@@ -692,7 +695,7 @@ Settings:
       Tablet: '平板电脑'
     Video View Type:
       Full Width: 全宽
-      Per-Page View Types: 按页面设置视图类型
+      Per-Page View Types: "各页面布局"
       Global Setting: 使用全局设置（{viewType}）
       For Page: "{page}的视频观看类型"
     Grid Columns:
@@ -732,6 +735,7 @@ Settings:
       Tooltip: 打开页面时加载评论，并在滚动时加载更多评论。
     Haptic Feedback: 触感反馈
     Ignore System Haptics Setting: 忽略系统触感设置
+    Share Menu Playlist: 用于分享视频的播放列表
     Sections:
       Startup and Tabs: 启动和标签页
       Language and Region: 语言和地区
@@ -740,8 +744,9 @@ Settings:
     Content Language:
       Content Language: 内容语言
       App Language: 应用语言
+    Platforms You Use: 你使用的平台
   Context Menu Search Settings:
-    Context Menu Search Settings: 右键菜单搜索
+    Context Menu Search Settings: "搜索所选文字"
     Description: 选择右键单击所选文本时显示的搜索引擎。搜索结果会在默认浏览器中打开。
     Icon Hint: 启用搜索引擎后，应用会连接其网站以加载网站图标。
     Engine Name: 搜索引擎名称
@@ -778,7 +783,7 @@ Settings:
       Bar: 进度条
       Dot: 圆点（经典）
     UI Density:
-      UI Density: "界面密度"
+      UI Density: "间距"
       Compact: "紧凑"
       Default: "默认"
       Comfortable: "宽松"
@@ -804,7 +809,7 @@ Settings:
     Move Downloads to App Header: 将下载移到应用顶部栏
     Move Settings to App Header: 将设置移到应用顶部栏
     Hide Side Bar on Watch Pages: 在视频播放页面隐藏侧边栏
-    UI Roundness: 界面圆角程度
+    UI Roundness: "圆角程度"
     Scrollbar Width: 滚动条宽度
     Scroll Speed: 滚动速度
     Animation Speed: 动画速度
@@ -825,13 +830,13 @@ Settings:
       Horizontal Bottom: 底部水平排列
       Vertical Left: 左侧垂直排列
       Vertical Right: 右侧垂直排列
-    Show Toast Timeout Indicator: 显示提示消息倒计时指示器
-    Use Grid Player Menu: 使用网格播放器菜单
+    Show Toast Timeout Indicator: "显示弹出消息的停留时长"
+    Use Grid Player Menu: "以网格形式显示播放器菜单"
     Show Progress as Notification: 以通知形式显示进度
     Operation in Progress: 操作正在进行
     Toast Position:
-      Test Toast: 测试通知
-      Toast Position: 提示消息位置
+      Test Toast: "显示测试消息"
+      Toast Position: "弹出消息位置"
       Bottom Left: 左下角
       Bottom Center: 底部居中
       Bottom Right: 右下角
@@ -971,7 +976,7 @@ Settings:
     Minimum Pause Before Rewinding: "后退前的最短暂停时间"
     Mono Audio: '单声道音频'
     Normalize Loudness: '响度标准化'
-    Pause on Stream Recovery: "流恢复时暂停"
+    Pause on Stream Recovery: "播放出错后暂停"
     Pause When Muted: "静音时暂停"
     Buffering:
       Buffering: 缓冲
@@ -1070,8 +1075,8 @@ Settings:
     Keep Playing After Leaving Video: 离开视频后继续播放
     Keep Player Visible When Scrolling: 滚动时保持播放器可见
     Keep Player Visible When Scrolling Tooltip: 仅当播放器高度不超过窗口高度的一半时才会固定。否则（例如横屏手机或宽窗口），将改为显示迷你播放器。
-    Multiply Seek Interval by Playback Rate: 按播放速度倍增快进快退间隔
-    Show Playback Rate Adjusted Timestamp: 显示按播放速度调整后的时间戳
+    Multiply Seek Interval by Playback Rate: "高倍速时跳得更远"
+    Show Playback Rate Adjusted Timestamp: "显示按播放速度调整后的时间"
     Use YouTube-style Shorts: 使用 YouTube 风格的短视频
     Loop Shorts: 循环播放短视频
     Autoplay Next Short: 自动播放下一个短视频
@@ -1079,7 +1084,7 @@ Settings:
     Skip Silence: 跳过静音片段
     Enable Skip Silence by Default: 默认启用“跳过静音片段”
     Enable Video Zoom: 启用视频缩放
-    Enable Seek History: 启用跳转历史
+    Enable Seek History: "记住跳转前的位置"
     Voice-over Translation:
       Title: 旁白翻译
       Attribution: （由 Yandex 提供支持）
@@ -1128,6 +1133,7 @@ Settings:
       Timestamp Notes: 时间戳笔记
       Volume: 音量
       Seeking: 跳转
+      Video and Audio: "视频和音频"
     Enable FCast: "启用 FCast"
     Screenshot:
       Legacy Formats: "传统格式"
@@ -1164,6 +1170,13 @@ Settings:
       Cast To: 投屏到
       Hide Video Description: 在视频继续播放时将画面变黑
     Auto Select Dubs: 以配音播放您读不懂的语言的视频
+    Data Saver:
+      Data Saver: "省流量"
+      Description: "通过降低视频质量、使用更小的缩略图和减少缓冲来节省流量。"
+      Off: "关闭"
+      Metered: "在按流量计费的网络上"
+      Always: "始终"
+      Custom: "自定义"
   Channel Settings:
     Channel Settings: 频道设置
     Channel Settings Description: 分别记住观看各频道时选择的设置，以便下次观看该频道的视频时再次应用。
@@ -1333,7 +1346,7 @@ Settings:
     Week Starts On: 每周起始日
     Cache Video Metadata: 元数据历史记录
     Cache Video Metadata Tooltip: 为访问过的视频保留各个版本的受支持视频元数据，包括标题、缩略图和说明。还会保留订阅源中显示的标题。存储元数据历史记录会占用更多磁盘空间，因此默认禁用。
-    Watched Percentage Threshold: 已观看百分比阈值
+    Watched Percentage Threshold: "视频观看到以下进度后计为已看"
     Watched Percentage Threshold Tooltip: 播放进度达到所选百分比且剩余时长不超过 2 分钟后，视频会标记为已观看。设为 0% 时，开始播放即会标记；设为 100% 时，播放结束才会标记。
     Clear Video Metadata Cache: 清除视频元数据缓存
     Are you sure you want to clear the video metadata cache?: 确定要清除缓存的视频标题、缩略图和说明吗？
@@ -1356,7 +1369,7 @@ Settings:
     Clear Download History Confirmation: 清除所有已完成的下载记录吗？
     Download Files Stay On Disk: 已下载的文件将保留在磁盘上，但不会再显示在“下载”页面中。
     Clear Records: 清除记录
-    Replaceable Caches: 可重新生成的缓存
+    Replaceable Caches: "临时数据"
     Application Caches: 应用缓存
     Browser Caches: 浏览器缓存
     Browser Caches Hint: Chromium 的 HTTP、GPU、代码、着色器、Service Worker 和字典缓存。
@@ -1370,17 +1383,17 @@ Settings:
     Clear Subscription Feed Cache: 清除订阅和动态缓存
     Clear Subscription Feed Cache Confirmation: 清除订阅和动态缓存吗？
     Subscription Feed Cache Effect: 刷新前，订阅动态可能显示为空。你的订阅和配置文件不会更改。
-    Session Search Cache: 会话搜索缓存
+    Session Search Cache: "最近的搜索结果"
     In Memory: 位于内存中
     Session Search Cache Description: '内存中缓存了 {count} 次搜索，以便更快地返回上一页。关闭 OpenTubeX 时会丢弃此缓存。'
     Clear Session Search Cache: 清除会话搜索缓存
     Clear Session Search Cache Confirmation: 清除会话搜索缓存吗？
     Session Search Cache Effect: 缓存的结果页面将被丢弃。已保存的搜索历史记录不会更改。
-    HTTP Cache: HTTP 缓存
+    HTTP Cache: "网络缓存"
     HTTP Cache Description: Electron 会将网络响应存储在磁盘上，这样重复请求时无需再次下载相同数据。OpenTubeX 会根据需要重新创建此缓存。
     Managed By Electron: 由 Electron 管理
-    Clear HTTP Cache: 清除 HTTP 缓存
-    Clear HTTP Cache Confirmation: 清除 Electron 的 HTTP 缓存吗？
+    Clear HTTP Cache: "清除网络缓存"
+    Clear HTTP Cache Confirmation: "要清除网络缓存吗？"
     HTTP Cache Effect: 重建缓存时，图片和其他网络资源首次加载可能会变慢。
     Tab Image Cache: 标签页缩略图和频道头像
     Tab Image Cache Description: 存储已打开和已恢复标签页的预览图及频道头像。使用标签页时，OpenTubeX 会重新创建这些图片。
@@ -1425,10 +1438,11 @@ Settings:
   Subscription Settings:
     Open Profile Manager: 打开配置文件管理器
     Refresh These Feeds Together: "同时刷新这些订阅源"
+    Show in New Content Feed: "在新内容订阅源中显示"
     Fetch Feed on Startup: 启动时获取动态
     Show New Content Feed: 显示新内容动态
     RSS Feeds: RSS 订阅源
-    Enable RSS Feeds: 为其他平台启用 RSS 订阅源
+    Enable RSS Feeds: "关注其他网站的 RSS 订阅源"
     Manage RSS Feeds: 管理 RSS 订阅源
     Show New Content Indicators: 显示新内容标记
     Show Scheduled Live Streams / Premieres First: 优先显示已安排的直播和首映
@@ -1499,7 +1513,7 @@ Settings:
       Hide: 隐藏
       Collapsed: 折叠
       Expanded: 展开
-    Playing Interface Hide Delay: 播放时界面隐藏延迟
+    Playing Interface Hide Delay: "播放时在以下时间后隐藏控件"
     Hide Startup Splash: 隐藏启动画面
     Hide Header Sync Indicator: 隐藏应用标题栏中的同步指示器
     Hide Repeat Stats: 隐藏循环统计
@@ -1518,8 +1532,8 @@ Settings:
     Hide Paid Promotion Badge: 隐藏付费推广徽章
     Show Player Controls: 显示播放器控件
     Show Video Title: 显示视频标题
-    Show Bottom Right Actions Dock: 显示右下角操作栏
-    Paused Interface Hide Delay: 暂停界面隐藏延迟
+    Show Bottom Right Actions Dock: "显示右下角的操作按钮"
+    Paused Interface Hide Delay: "暂停时在以下时间后隐藏控件"
     Rows:
       Video Lists: 视频列表
       Video Lists Description: 订阅源、搜索结果、频道页和接下来播放
@@ -1538,7 +1552,7 @@ Settings:
       Watched in Subscriptions: 订阅中已观看的视频
       Watched in Search and Recommendations: 搜索和推荐中已观看的视频
       Startup Splash: 启动画面
-      Header Sync Indicator: 标题栏同步指示器
+      Header Sync Indicator: "同步状态"
       Featured Channels: 精选频道
       Likes and Dislikes: 喜欢与不喜欢
       Comment Likes: 评论点赞
@@ -1553,6 +1567,14 @@ Settings:
       A-B Repeat: A-B 循环
       Full Screen Video Title: 全窗口和全屏时的视频标题
     Show Watch Dates: 显示观看日期
+    Minimum Views in Search Results: 搜索结果的最低观看次数
+    Level:
+      Level: "隐藏干扰内容"
+      Description: "轻度会隐藏推荐内容。严格还会隐藏评论、在线聊天、观看数、点赞数、订阅者数以及短视频。"
+      Off: "关闭"
+      Light: "轻度"
+      Strict: "严格"
+      Custom: "自定义"
   Data Settings:
     Backup separate profile data: "此备份还包含 {count} 个独立个人资料的数据，这些数据将恢复到对应的个人资料中。"
     Subscription cache file: "此文件只缓存了你订阅中的视频，不包含频道本身。请改为选择 profiles.db 或订阅导出文件。"
@@ -1620,6 +1642,21 @@ Settings:
     Export: "导出"
     Import backup formats: 支持的格式：OpenTubeX (.zip)、NewPipe 备份 (.zip)
   Sync Settings:
+    Unsupported Sync Data: '不支持或无效的加密同步数据'
+    Incorrect Privacy Passphrase: '隐私口令不正确或同步数据已损坏'
+    Session Expired: '同步服务器会话已过期。请重新登录以继续同步。'
+    Privacy Passphrase Too Short: '隐私口令必须至少包含 12 个字符'
+    Privacy Passphrase Matches Password: '隐私口令必须与账户密码不同'
+    Recovery Phrase Typo: '这看起来像是有拼写错误的恢复短语。请检查每个单词及其顺序。'
+    Server Temporarily Unavailable: '同步服务器暂时不可用（HTTP {status}）。稍后将重试同步。'
+    Server Timed Out: '同步服务器请求超时'
+    Changed During Sync:
+      Subscriptions: '同步期间订阅已更改。请重试。'
+      Subscription Settings: '同步期间订阅设置已更改。请重试。'
+      Profiles: '同步期间配置文件已更改。请重试。'
+      Playlist: '同步期间播放列表已更改。请重试。'
+      Watch History: '同步期间观看历史已更改。请重试。'
+    Newer Sync Data: '同步数据由较新版本的 OpenTubeX 保存。请在此设备上更新 OpenTubeX 以进行同步。'
     Signed Out After Restore: '由于此应用数据是从备份或其他设备恢复的，同步已退出登录。请重新登录以同步此设备。'
     Revoke Session Tabs Warning: "此设备已同步的标签页集合也将被删除。"
     Revoke Session Partial Failure: "已删除同步的标签页组，但无法确认访问权限是否已撤销。请重试撤销访问权限。"
@@ -1824,10 +1861,13 @@ Settings:
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: 始终显示 DeArrow 标记
     Segment Categories: 片段类别
+    Enable SponsorBlock Description: "跳过 SponsorBlock 社区标记的赞助片段、片头以及视频中的其他部分。"
+    Enable SponsorBlock Submission Description: "允许你在播放器中标记片段，与其他观众分享。"
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: 启用 Return YouTube Dislike
     Return YouTube Dislike Url: API URL
+    Enable Return YouTube Dislike Description: "显示来自 Return YouTube Dislike 项目的估计点踩数。"
   Password Dialog:
     Incorrect Password: 密码错误
     Unlock: 解锁
@@ -1847,7 +1887,7 @@ Settings:
     Off: "关闭"
   AiSList Settings:
     AiSList Settings: AiSList
-    Hide AI Slop Channels: 隐藏 AI 垃圾内容频道
+    Hide AI Slop Channels: "隐藏发布低质量 AI 视频的频道"
     Hide AI Slop Channels Tooltip: 在搜索结果、热门和推荐中隐藏社区维护的 AiSList 屏蔽列表（aisloplist.com）中的频道，并为其警告列表中频道的视频添加标签。不影响订阅。列表每天从 GitHub 下载一次，仅适用于通过本地API加载的结果。
     Downloading: 正在下载列表…
     Failed to Download: 无法下载列表
@@ -1873,6 +1913,69 @@ Settings:
     Earn Channel Points: "赚取频道积分和观看连胜"
     Synced: 已与 Twitch 同步
     Sync Failed: 无法与 Twitch 同步：{error}
+  Advanced Options: "高级选项"
+  Related Settings: "相关设置"
+  Turn Off Elsewhere: "在{location}中关闭“{setting}”即可更改此项。"
+  Turn On Elsewhere: "在{location}中开启“{setting}”即可更改此项。"
+  Search Keywords:
+    SponsorBlock Settings:
+      Enable SponsorBlock: "广告, 赞助, 跳过赞助, 片头, 片尾, 自我推广, 恰饭"
+      UseDeArrowTitles: "标题党, 误导性标题, 震惊体"
+      UseDeArrowThumbnails: "标题党, 封面党, 误导性封面"
+    Return YouTube Dislike Settings:
+      Enable Return YouTube Dislike: "踩, 点踩数, 不喜欢, 评分"
+    Theme Settings:
+      Theme and Colors: "深色模式, 浅色模式, 夜间模式, 暗黑模式, 颜色, 主题"
+      Font Size: "文字大小, 字号, 放大文字, 缩小文字"
+      UI Scale: "缩放, 大小, 放大, 缩小"
+      TV Layout: "电视, 遥控器, 沙发, 大屏"
+    Parental Control Settings:
+      Show Family Friendly Only: "儿童, 孩子, 家庭, 儿童安全, 青少年模式"
+    General Settings:
+      Locale Preference: "语言, 显示语言, 中文"
+      Reduced Motion:
+        Reduced Motion: "动画, 动效, 晕动症"
+      Data Saver Thumbnails: "移动数据, 流量, 省流量, 按流量计费"
+      Check for Updates: "更新, 新版本, 升级"
+      Default Landing Page: "首页, 主页, 起始页"
+    Player Settings:
+      Default Quality:
+        Default Quality: "分辨率, 清晰度, 画质, HD, 1080p, 4K"
+      Data Saver:
+        Data Saver: "移动数据, 流量, 带宽, 省流量, 网速慢"
+      Buffering:
+        Preset: "卡顿, 延迟, 流畅播放, 移动数据, 缓冲"
+      Turn on Subtitles by Default: "字幕, CC"
+      Play Next Video: "自动播放, 下一个视频, 连播"
+      Autoplay Videos: "自动播放, 开始播放"
+      Use YouTube-style Shorts: "reels, 短视频, 竖屏视频"
+      Default Playback Rate: "速度, 倍速, 加速, 减速"
+      Auto Picture in Picture:
+        Auto Picture in Picture: "PiP, 悬浮窗, 小窗, 迷你播放器, 画中画"
+      Normalize Loudness: "音量, 响度, 太响, 太小声"
+    Privacy Settings:
+      Remember History: "观看记录, 历史记录, 追踪, 隐私"
+    Proxy Settings:
+      Enable Tor / Proxy: "VPN, Tor, 审查, 代理"
+    Download Settings:
+      Enable Downloads: "离线, 保存视频, 下载"
+    Password Settings:
+      Set Password: "锁定, PIN, 密码, 保护设置"
+    Distraction Free Settings:
+      Level:
+        Level: "专注模式, 极简, 推荐, 评论"
+      Digital Wellbeing:
+        Grayscale: "黑白, 灰色"
+        Daily Watch Time Limit: "屏幕使用时间, 时间限制, 防沉迷"
+        Take a Break Reminder: "屏幕使用时间, 休息, 暂停"
+        Bedtime Reminder: "睡觉, 夜间, 就寝"
+      Blocked Items:
+        Blocked Items: "屏蔽, 黑名单"
+      Hide Channels: "屏蔽频道, 黑名单"
+    Sync Settings:
+      Enable Sync: "其他设备, 手机, 电脑"
+    Data Settings:
+      Export backup: "迁移到新设备, 换机, 保存数据, 备份"
 Tutorial:
   Skip: 跳过
   Next: 下一步
@@ -1903,6 +2006,9 @@ Tutorial:
     Description: 个人资料菜单包含快速设置、下载以及所有其他设置。右键单击即可切换个人资料。
     Touch Description: 个人资料菜单包含快速设置、下载以及所有其他设置。长按即可切换个人资料。
     Remote Description: 个人资料菜单包含快速设置、下载以及所有其他设置。长按即可切换个人资料。
+  Platforms:
+    Title: 你使用哪些平台？
+    Description: 除了 YouTube，OpenTubeX 还可以在这些平台上搜索和关注频道。取消勾选你不使用的平台，让它们不再碍事。你可以随时在设置中更改。
 About:
   Project: 项目
   Community: 社区
@@ -1980,12 +2086,15 @@ Channel:
   All Results: 全部
   Posts:
     Original post unavailable: "原帖不可用"
+    Post unavailable: "此帖子已被删除或不存在"
     Members-only video hidden by OpenTubeX: "OpenTubeX 已隐藏仅限会员的视频"
     Video hidden by OpenTubeX because of its title: "OpenTubeX 已隐藏此视频，因为其标题包含隐藏文本"
     Correct: "正确"
     Incorrect: "错误"
+    Post Load Error: 无法加载该帖子。
   Show refresh errors: "显示刷新错误"
   Track removed videos: 跟踪已移除的视频
+  Tab Load Error: 无法加载此标签页。
 Video:
   RegionRestricted: '此视频在你所在的国家/地区不可用。'
   RegionRestrictedAvailableIn: '此视频在你所在的国家/地区不可用。仅在以下国家/地区可用：{countries}。'
@@ -2027,6 +2136,7 @@ Video:
     Previous Version: 上一个版本 {number}
     Empty: （空）
   Fetching Streams: 正在使用 yt-dlp 获取视频流…
+  yt-dlp Rate Limit Fallback: "YouTube 正在限制来自你的连接的请求，因此 yt-dlp 改用其他方式加载了此视频，画质可能较低。"
   Waiting For Connection: "无法连接到服务器。正在自动重试…"
   Retry Now: "立即重试"
   Transcript:
@@ -2083,6 +2193,7 @@ Video:
   Close Live Chat Replay: 关闭实时聊天回放
   Live Chat Settings: 实时聊天设置
   Show Live Chat Timestamps: 显示时间戳
+  Show Chat Badges: 显示徽章
   Chat Emotes:
     Twitch: Twitch 表情
     BetterTTV: BetterTTV 表情
@@ -2369,6 +2480,9 @@ Video:
   IP block account hint: OpenTubeX 也可以使用你的 YouTube 账号播放这些视频。请在 设置 > 账号和同步 中登录。
   Retry With YouTube Account: 使用 YouTube 账号重试
   Watched On: 观看于 {date}
+  Expires: '{time}过期'
+  Muted Duration: 静音：{duration}
+  Video Title Unavailable: 视频标题不可用
 Playlist:
   Playlist Already Preloaded: "播放列表中的所有视频均已预加载"
   Playlist Preload Progress: "正在预加载视频：{completed}/{requested}"
@@ -2384,6 +2498,7 @@ Playlist:
   Playlist Added to Queue: "播放列表已添加到队列"
   Sort By:
     Default: 默认
+  Playlist Title Unavailable: 播放列表标题不可用
 Change Format:
   yt-dlp Error Template: "yt-dlp 无法提供流：{error}"
   Local Video File: 本地视频文件
@@ -2410,6 +2525,8 @@ Share:
   No YouTube Link: "分享的文本中没有受支持的 YouTube 链接。"
   Loading Video Information: "正在加载视频信息…"
   Video Information Failed: "无法加载视频信息。请重试或打开链接。"
+  No YouTube Video: 分享的文本中没有 YouTube 视频链接。
+  Playlist Not Found: 请创建一个播放列表来保存分享的视频。
   Share Link: "分享链接"
   Share failed: "无法分享链接"
   Timestamp Link Copied: 已将带时间戳的链接复制到剪贴板
@@ -2637,6 +2754,7 @@ Tooltips:
       自动模式通过 YouTube 的 visionOS 客户端播放大多数视频，启动更快并支持自动画质。直播和它无法播放的视频使用 SABR。
       仅 SABR 始终使用 YouTube 的网页客户端，启动较慢且没有自动画质。
     Title Lines: "将列表和网格中的视频与播放列表标题缩短为所选行数并以省略号结尾，使卡片更整齐。将指针悬停在标题上可查看完整标题。"
+    Switch to New Tabs: "“在新标签页中打开”会切换到新标签页，而不是在后台打开它。用鼠标中键点击链接仍会在后台打开。"
     Close Window With Last Tab: '关闭后，关闭最后一个标签页会改为打开一个新标签页，窗口会一直保持打开，直到你关闭它。'
     Preferred Video Codec: |
       自动模式优先使用设备可以硬件解码的编解码器。
@@ -2669,8 +2787,10 @@ Tooltips:
     Proxy Videos Through Yattee Server: 通过服务器中转视频和音频流。除非服务器与你使用同一个互联网连接，否则请保持开启，因为 YouTube 只向请求流的地址提供流。缩略图始终直接从 YouTube 加载。
     Notifications: 选择 OpenTubeX 如何通知你直播、新上传内容和自动下载。选择“系统和应用内”时，使用 OpenTubeX 期间通知显示在应用内，其他时候显示为系统通知，并保存在铃铛中。“关闭”还会隐藏通知选项。
     Ignore System Haptics Setting: 即使在 Android 设置中关闭了触摸反馈，长按和手势时也会振动。
+    Share Menu Playlist: 系统分享菜单中的播放列表选项会将视频保存到此播放列表。
     Content Language: YouTube 将视频标题和说明翻译成的语言（如有翻译），也用于日期和数量。仅适用于本地 API。
     Untranslated Languages: “您能读懂的语言”会对其他语言的视频标题、简介和章节以及频道简介保留 YouTube 的翻译。您能读懂的语言包括应用语言、内容语言以及在“翻译”中添加的语言。YouTube 标明音频语言时，视频语言取自音频，否则根据文本检测。频道名称始终保留原文。
+    Platforms You Use: OpenTubeX 仅为勾选的平台提供搜索、频道页面和关注功能。你在其他平台上关注的频道会保留，重新勾选其平台后即可恢复。YouTube 始终保持开启。
   Proxy Settings:
     IP Block Recovery Script Path: 检测到 IP 被封锁时要运行的脚本文件路径。OpenTubeX 会等待脚本运行完毕，然后重新加载视频。如果启用了备用方案，则仅在备用方案也失败时运行脚本。
   Player Settings:
@@ -2694,7 +2814,6 @@ Tooltips:
     Voice-over Translation: 请求翻译时，将视频 ID、时长和所选语言发送到非官方 Yandex 配音翻译服务。默认禁用。
     Hold to Speed Up: 将鼠标指针置于播放器上并按住空格键或鼠标左键，可暂时将当前播放速度乘以所选倍数。
     Ambient Mode: 将视频色彩融合到播放器周围区域。
-    Default Volume: 启用“记住音量”时，此项不可用。关闭“记住音量”可为每个视频设置固定的初始音量。
     Parallel Segment Loading: |
       播放前同时预加载的视频和音频分段数量。
       较高的值可能有助于改善缓慢或不稳定的连接，但会占用更多带宽和内存。
@@ -2740,8 +2859,10 @@ Tooltips:
     Shorten View Counts: 以缩写形式显示 YouTube 已取整的观看次数、评论数和评论点赞数，例如显示 14K 而不是 14,000。精确计数始终完整显示。
     Blocked Items: “隐藏”会移除与下方列表匹配的视频、播放列表和频道。“模糊”会将它们模糊显示，直到你点开查看。“显示”会忽略这些列表。
     Show Watch Dates: 在视频列表中已观看的视频下方显示你上次观看它们的时间。
+    Minimum Views in Search Results: 从搜索结果中隐藏观看次数较少的视频，并加载更多结果予以补充。观看次数未知的视频、直播、即将首播的视频、频道和播放列表仍会显示。
   Subscription Settings:
     Refresh These Feeds Together: "刷新任一已勾选的订阅源时，其他已勾选的订阅源会紧接着刷新。自动刷新仍按各订阅源自己的间隔进行。"
+    Show in New Content Feed: "“新内容”标签页和首页的“自上次访问以来的新内容”部分只显示勾选的内容类型。"
     Fetch Feed on Startup: 启用后，OpenTubeX 会在启动时和打开新窗口时自动获取订阅动态。
     Show New Content Feed: 显示“新内容”标签页，其中包含上次获取时尚未出现的订阅动态项目。
     Enable RSS Feeds: 在订阅页面显示一个包含 RSS 或 Atom 订阅源项目的 RSS 标签页，方便你关注其他平台的创作者。这些项目使用 yt-dlp 打开。
@@ -2764,8 +2885,8 @@ Tooltips:
     Only Show Important Notifications: 隐藏仅用于确认操作或报告状态的应用内通知，包括提供撤销的通知。错误、警告、你设置的提醒以及需要你做出决定的通知（如更新提示）仍会显示。后台操作（如刷新订阅）的进度会显示在全局进度条中，而不是通知中。系统通知不受影响。
     Visible Search Suggestions: "设置搜索栏在列表需要滚动之前显示的搜索历史记录和建议数量。列表绝不会超出窗口底部。"
     Tab Width: 让水平标签栏中的所有标签页宽度相同。“自动”会根据标题调整每个标签页的宽度。
-    Thumbnail Size: "缩放网格和列表中的视频缩略图。列数固定的网格或“全宽”视图会改为填满每一行，因此在这些情况下只会改变列表缩略图和 Shorts。在手机大小的窗口中，网格缩略图最大为 100%。"
-    Playlist Thumbnail Size: "缩放播放列表页面中的视频缩略图。列数固定的网格或“全宽”视图会改为填满每一行，因此在这些情况下只会改变列表缩略图和 Shorts。在手机大小的窗口中，网格缩略图最大为 100%。"
+    Thumbnail Size: "缩放网格和列表中的视频缩略图。列数固定的网格或“全宽”布局会改为填满每一行，因此在这些情况下只会改变列表缩略图和短视频。在手机大小的窗口中，网格缩略图最大为 100%。"
+    Playlist Thumbnail Size: "缩放播放列表页面中的视频缩略图。列数固定的网格或“全宽”布局会改为填满每一行，因此在这些情况下只会改变列表缩略图和短视频。在手机大小的窗口中，网格缩略图最大为 100%。"
     UI Density: "更改列表、菜单、侧边栏和设置中的间距。"
     Show Progress as Notification: 以持续通知实时显示后台操作的进度（例如刷新订阅动态和下载托管工具），而不使用全局进度条。
     Always Show Scrollbars: 始终显示滚动条。禁用后，停止移动鼠标不久，滚动条便会淡出；再次移动鼠标时会立即重新出现。
@@ -3102,6 +3223,19 @@ Native Permissions:
   Local Network Denied: "附近设备权限已被拒绝。"
   Local Network: "发现本地网络中的设备并向其投放视频，同时在设备之间同步设置和数据。"
 
+# Entries of the Android share menu and the iOS share extension; they follow the system language.
+Share Menu:
+  Save to Favorites: 保存到收藏
+  Save to Watch Later: 保存到稍后观看
+  Save to Playlist: 保存到播放列表
+  Save to Named Playlist: 保存到 {playlistName}
+  Add to Queue: 添加到队列
+  Download: 下载
+  Open: 在 OpenTubeX 中打开
+  Cancel: 取消
+  No Link: 此分享内容不包含链接。
+  Queued: OpenTubeX 将在你下次打开时完成此操作。
+
 # Short, single-line bottom-navigation labels; keep them readable in 64px slots.
 Mobile Navigation:
   home: "首页"
@@ -3250,6 +3384,7 @@ Platforms:
     Highlight: "精彩片段"
     Upload: "上传"
   Anonymous: "匿名"
+  Category Name Unavailable: 分类名称不可用
 YouTube Account:
   "{author} replied to {commentAuthor}": "{author} 回复了 {commentAuthor}"
   Like: "喜欢"
@@ -3285,6 +3420,10 @@ Twitch Page:
   Twitch: "Twitch"
   Search: "搜索 Twitch"
   Search Placeholder: "分类和频道"
+  Following: "已关注"
+  Offline: "离线"
+  No Followed Channels: "你还没有关注任何 Twitch 频道。"
+  No Followed Channels Live: "你关注的频道目前都没有在直播。"
 New Incognito Tab: 新建无痕标签页
 Incognito Tab: 无痕标签页
 Text Translation:
@@ -3367,3 +3506,5 @@ Emote Picker:
   No Emotes Found: 未找到表情
   Subscriber Emote: "{name}，{tier} 级订阅者专用"
   Follower Emote: "{name}，关注者专用"
+Hashtag:
+  Load Error: 无法加载此话题标签的视频。

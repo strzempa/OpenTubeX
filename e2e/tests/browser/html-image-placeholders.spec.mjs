@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { test, expect } from '@playwright/test'
 
 async function installPlaceholderHelper(page) {
+  const firstVisible = await readFile(new URL('../../../src/renderer/helpers/firstVisible.js', import.meta.url), 'utf8')
   const source = await readFile(new URL('../../../src/renderer/helpers/htmlImagePlaceholder.js', import.meta.url), 'utf8')
   const svg = await readFile(new URL('../../../src/renderer/assets/img/thumbnail_placeholder.svg', import.meta.url), 'utf8')
   const skeleton = await readFile(new URL('../../../src/renderer/assets/img/image_skeleton.svg', import.meta.url), 'utf8')
@@ -11,7 +12,8 @@ async function installPlaceholderHelper(page) {
     content: `
     const thumbnailPlaceholder = ${JSON.stringify(`data:image/svg+xml,${encodeURIComponent(svg)}`)};
     const imageSkeleton = ${JSON.stringify(`data:image/svg+xml,${encodeURIComponent(skeleton)}`)};
-    ${source.replace(/^import .*\n/gm, '').replace('export function', 'function')}
+    ${firstVisible.replace(/^export /gm, '')}
+    ${source.replace(/^import .*\n/gm, '').replace(/^export /gm, '')}
   `
   })
   return svg
@@ -97,4 +99,35 @@ test('lazy inline images keep their skeleton offscreen, then time out and recove
   const image = page.locator('#lazy-inline-images img')
   await expect(image).toBeVisible()
   await expect(image).toHaveAttribute('style', 'vertical-align: middle')
+})
+
+test('cleanup cancels lazy observers and loading deadlines for removed inline images', async ({ page }) => {
+  await page.clock.install()
+  await installPlaceholderHelper(page)
+  await page.route('https://cleanup-inline-images.test/**', () => {})
+  const activeAfterCleanup = await page.evaluate(() => {
+    let observed = 0
+    const NativeObserver = window.IntersectionObserver
+    window.IntersectionObserver = class extends NativeObserver {
+      observe(target) {
+        observed++
+        return super.observe(target)
+      }
+
+      unobserve(target) {
+        observed--
+        return super.unobserve(target)
+      }
+    }
+    const container = document.createElement('div')
+    container.style.marginTop = '10000px'
+    container.innerHTML = '<img src="https://cleanup-inline-images.test/emoji" loading="lazy" width="24" height="24" alt="Emoji">'
+    document.body.append(container)
+    window.addHtmlImagePlaceholders(container)
+    const before = observed
+    window.cleanupHtmlImagePlaceholders(container)
+    container.remove()
+    return { before, after: observed }
+  })
+  expect(activeAfterCleanup).toEqual({ before: 1, after: 0 })
 })

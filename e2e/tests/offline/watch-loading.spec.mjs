@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
-import { test, expect, goTo, sel, repoRoot } from '../../helpers/app.mjs'
+import { test, expect, goTo, sel, repoRoot, setWindowSize } from '../../helpers/app.mjs'
 import { activeTab, openCaptionLanguages, openMockedVideo, openPlayerOptions, waitForPlayback } from '../../helpers/player.mjs'
 import { DEMO_MEDIA_MIME_TYPE, DEMO_MEDIA_URL, POST_LIVE_AUDIO_URL, POST_LIVE_VIDEO_URL, demoPlayerResponse, routePostLiveMedia } from '../../helpers/media.mjs'
 import { mockPlayableWatchPage, watchHistoryEntry, watchViewHandle } from '../../helpers/watch.mjs'
@@ -352,6 +352,77 @@ test.describe('local player request concurrency', () => {
     })
   }
 
+  test('waits for late /next data before loading comments so turned-off comments do not error', async ({ app, page }) => {
+    await mockPlayableWatchPage(app, page)
+    await stubAttestation(app.electronApp)
+    await routeDirectPlayer(page, id => {
+      const response = demoPlayerResponse(id)
+      response.streamingData.serverAbrStreamingUrl = 'https://rr1---sn-test.googlevideo.com/videoplayback?expire=4102444800'
+      Object.assign(response.videoDetails, {
+        title: `Player title ${id}`,
+        author: 'Test Channel',
+        channelId: 'UC-test-channel-id',
+      })
+      return response
+    })
+
+    let finishNext
+    const nextResponse = new Promise(resolve => { finishNext = resolve })
+    let nextPending = false
+    let commentRequests = 0
+    await page.route('**/youtubei/v1/next**', async route => {
+      const body = route.request().postDataJSON()
+      if (body.continuation) {
+        commentRequests++
+        // YouTube omits onResponseReceivedEndpoints when comments are turned off.
+        return route.fulfill({ json: { responseContext: {}, trackingParams: '' } })
+      }
+      nextPending = true
+      await nextResponse
+      return route.fulfill({
+        json: {
+          contents: {
+            twoColumnWatchNextResults: {
+              results: {
+                results: {
+                  contents: [
+                    {
+                      itemSectionRenderer: {
+                        targetId: 'comment-item-section',
+                        contents: [
+                          { messageRenderer: { text: { simpleText: 'Comments are turned off.' } } }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      })
+    })
+
+    try {
+      await page.evaluate(() => window.$store.commit('setAutoLoadComments', true))
+      await openMockedVideo(page)
+      expect(nextPending).toBe(true)
+      const watch = await watchViewHandle(page)
+      expect(await watch.evaluate(vm => [vm.isLoading, vm.watchNextPending])).toEqual([false, true])
+      await expect(page.locator('.commentsSkeleton')).toBeVisible()
+      expect(commentRequests).toBe(0)
+
+      finishNext()
+      await expect.poll(() => watch.evaluate(vm => vm.watchNextPending)).toBe(false)
+      await expect(page.locator('.commentsArea .noCommentMsg')).toHaveText('Comments are turned off')
+      expect(commentRequests).toBe(0)
+      await expect(page.locator('.toast', { hasText: 'Local API Error' })).toHaveCount(0)
+      await watch.dispose()
+    } finally {
+      finishNext()
+    }
+  })
+
   test('loads the watch page instead when YouTube refuses the direct request, for the rest of the session', async ({ app, page }) => {
     await mockPlayableWatchPage(app, page)
     await stubAttestation(app.electronApp)
@@ -438,7 +509,8 @@ test.describe('local player request concurrency', () => {
     await openMockedVideo(page)
     expect(refusedStreams).toBeGreaterThan(0)
     await openMockedVideo(page, 'dQw4w9WgXc')
-    expect(visionOsRequests).toEqual(['jNQXAC9IVRw'])
+    // Fresh streams were refused too before the WEB streams took over
+    expect(visionOsRequests).toEqual(['jNQXAC9IVRw', 'jNQXAC9IVRw'])
   })
 
   /**
@@ -463,7 +535,8 @@ test.describe('local player request concurrency', () => {
     }
     const visionOsRequests = await routeVisionOsPlayer(page, (videoId, request) => {
       const { expiresInSeconds = '21540', ...rest } = response(videoId, request)
-      const url = (itag, kind) => `https://rr1---sn-opentubex-visionos.googlevideo.com/videoplayback?id=${videoId}&itag=${itag}&kind=${kind}&c=VISIONOS&request=${request}`
+      const expire = Math.floor(Date.now() / 1000) + Number(expiresInSeconds)
+      const url = (itag, kind) => `https://rr1---sn-opentubex-visionos.googlevideo.com/videoplayback?id=${videoId}&itag=${itag}&kind=${kind}&c=VISIONOS&expire=${expire}&request=${request}`
       const format = { lastModified: '1700000000000000', approxDurationMs: '6000' }
       // Both video qualities serve the same file
       const video = (itag, width, height) => ({
@@ -533,6 +606,37 @@ test.describe('local player request concurrency', () => {
     await expect.poll(() => video.evaluate(element => !element.paused && element.readyState >= 2)).toBe(true)
   })
 
+  test('keeps the visionOS streams when fresh ones play after googlevideo refused a stream', async ({ app, page }) => {
+    await mockPlayableWatchPage(app, page)
+    const visionOsRequests = await routePlayableVisionOsStreams(page)
+    const mediaRequests = []
+    page.on('request', request => {
+      const url = new URL(request.url())
+      if (url.hostname === 'rr1---sn-opentubex-visionos.googlevideo.com') mediaRequests.push(url.searchParams.get('request'))
+    })
+
+    const video = await openMockedVideo(page)
+    await expect.poll(() => video.evaluate(element => !element.paused && element.readyState >= 2)).toBe(true)
+    const watch = await watchViewHandle(page)
+    // The WEB legacy formats come with the late metadata
+    await expect.poll(() => watch.evaluate(view => view.legacyFormatAvailable)).toBe(true)
+    // A single refusal, such as around a network or VPN change
+    await watch.evaluate(view => view.handlePlayerError({
+      code: 1001,
+      data: [new URL(decodeURIComponent(view.manifestSrc).match(/<BaseURL>([^<]+)</)[1].replaceAll('&amp;', '&')).toString(), 403],
+    }))
+
+    // The player streams from the fresh URLs
+    await expect.poll(() => mediaRequests.includes('1')).toBe(true)
+    await expect.poll(() => video.evaluate(element => !element.paused && element.readyState >= 2)).toBe(true)
+    expect(visionOsRequests).toEqual(['jNQXAC9IVRw', 'jNQXAC9IVRw'])
+    expect(await watch.evaluate(view => view.streamErrorReloadAttemptedForCurrentVideo)).toBe(false)
+    // Unlike after expired streams, the WEB legacy formats are still valid
+    expect(await watch.evaluate(view => view.legacyFormatAvailable)).toBe(true)
+    // Later videos keep using the visionOS streams
+    expect(await page.evaluate(() => sessionStorage.getItem('visionOsStreamsFallback'))).toBeNull()
+  })
+
   test('plays the visionOS streams before the watch page arrives and fills in its metadata afterwards', async ({ app, page }) => {
     await mockPlayableWatchPage(app, page)
     await routePlayableVisionOsStreams(page)
@@ -574,6 +678,208 @@ test.describe('local player request concurrency', () => {
       finishWatchPage()
     }
   })
+
+  for (const hasCollaborators of [false, true]) {
+    test(
+      hasCollaborators
+        ? 'keeps the details card steady while late collaborator metadata loads'
+        : 'keeps the details card steady while late channel metadata loads',
+      async ({ app, page }) => {
+        const avatarSvg = color => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="32" fill="${color}"/></svg>`)}`
+        await mockPlayableWatchPage(app, page)
+        await routePlayableVisionOsStreams(page, () => ({
+          videoDetails: {
+            videoId,
+            title: 'Sample Video Title',
+            author: 'Channel Alpha',
+            channelId: 'UC-channel-alpha',
+            viewCount: '123456',
+            shortDescription: 'Sample video description line one.\nSample video description line two.',
+            lengthSeconds: '30',
+          }
+        }))
+        let finishWatchPage
+        const watchPage = new Promise(resolve => { finishWatchPage = resolve })
+        await page.route('https://www.youtube.com/watch?**', async route => {
+          await watchPage
+          return route.fallback()
+        })
+        if (hasCollaborators) {
+          await page.route('**/youtubei/v1/player**', route => {
+            const { context } = route.request().postDataJSON()
+            if (context.client.clientName !== 'WEB') return route.fallback()
+            const response = demoPlayerResponse(videoId)
+            Object.assign(response.videoDetails, {
+              title: 'Sample Video Title',
+              author: 'Channel Alpha Engineering Workshop HQ',
+              channelId: 'UC-channel-alpha',
+              viewCount: '123456',
+              shortDescription: 'Sample video description line one.\nSample video description line two.',
+            })
+            return route.fulfill({ json: response })
+          })
+          await page.route('**/youtubei/v1/next**', route => {
+            const body = route.request().postDataJSON()
+            if (body.continuation) return route.fallback()
+            return route.fulfill({
+              json: {
+                contents: {
+                  twoColumnWatchNextResults: {
+                    results: {
+                      results: {
+                        contents: [
+                          {
+                            videoPrimaryInfoRenderer: {
+                              title: { runs: [{ text: 'Sample Video Title' }] },
+                              viewCount: { videoViewCountRenderer: { viewCount: { simpleText: '123,456 views' } } },
+                              dateText: { simpleText: 'Nov 1, 2026' },
+                              videoActions: {
+                                menuRenderer: {
+                                  topLevelButtons: [{
+                                    segmentedLikeDislikeButtonViewModel: {
+                                      likeButtonViewModel: {
+                                        likeButtonViewModel: {
+                                          toggleButtonViewModel: {
+                                            toggleButtonViewModel: {
+                                              defaultButtonViewModel: {
+                                                buttonViewModel: { title: '4.2K' }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            videoSecondaryInfoRenderer: {
+                              attributedDescription: { content: 'Sample video description line one.\nSample video description line two.' },
+                              owner: {
+                                videoOwnerRenderer: {
+                                  navigationEndpoint: {
+                                    showDialogCommand: {
+                                      panelLoadingStrategy: {
+                                        inlineContent: {
+                                          dialogViewModel: {
+                                            customContent: {
+                                              listViewModel: {
+                                                listItems: [
+                                                  {
+                                                    listItemViewModel: {
+                                                      title: { content: 'Channel Alpha Engineering Workshop HQ' },
+                                                      subtitle: { content: '@channelalpha • 10K subscribers' },
+                                                      leadingAccessory: {
+                                                        avatarViewModel: {
+                                                          image: { sources: [{ url: avatarSvg('#e05a47') }] }
+                                                        }
+                                                      },
+                                                      rendererContext: {
+                                                        commandContext: {
+                                                          onTap: { innertubeCommand: { browseEndpoint: { browseId: 'UC-channel-alpha' } } }
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  {
+                                                    listItemViewModel: {
+                                                      title: { content: 'Channel Beta Experiments Studio TV' },
+                                                      subtitle: { content: '@channelbeta • 25K subscribers' },
+                                                      leadingAccessory: {
+                                                        avatarViewModel: {
+                                                          image: { sources: [{ url: avatarSvg('#4a90d9') }] }
+                                                        }
+                                                      },
+                                                      rendererContext: {
+                                                        commandContext: {
+                                                          onTap: { innertubeCommand: { browseEndpoint: { browseId: 'UC-channel-beta' } } }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            })
+          })
+        }
+        try {
+          await openMockedVideo(page)
+          const watch = await watchViewHandle(page)
+          const infoCard = page.locator(`${activeTab} .watchVideoInfo`)
+          // The card right below the details. On phones that is the Comments
+          // button, which grows on its own once its preview comments load.
+          const cardBelow = page.locator(`${activeTab} :is(.phoneCommentsButton, .videoDescription, .phoneDescriptionPreview):visible`).first()
+          await expect(infoCard.locator('.profileRowSkeleton')).toBeVisible()
+          await expect(infoCard.locator('.metadataLineSkeleton')).toBeVisible()
+          await expect(infoCard.locator('.likesSkeleton')).toBeVisible()
+          await expect(infoCard.locator('.ftSubscribeButton')).toHaveCount(0)
+          await expect(infoCard.locator('.collaboratorSummary')).toHaveCount(0)
+          await expect(infoCard.locator('[data-icon="circle-user"]')).toHaveCount(0)
+          await expect(cardBelow).toBeVisible()
+
+          let currentSize = null
+          const measureAtSize = async ([width, height]) => {
+            if (!currentSize || currentSize[0] !== width || currentSize[1] !== height) {
+              await setWindowSize(app, page, { width, height })
+              currentSize = [width, height]
+            }
+            const [infoBox, belowBox] = await Promise.all([
+              infoCard.boundingBox(),
+              cardBelow.boundingBox(),
+            ])
+            return { infoHeight: infoBox.height, belowY: belowBox.y }
+          }
+          // Vary height alongside width so setWindowSize sees both dimensions change.
+          const sizes = hasCollaborators
+            ? [[1280, 820], [700, 840], [481, 860], [400, 880], [390, 900]]
+            : [[1280, 820], [400, 860], [390, 880]]
+          const beforeByWidth = new Map()
+          for (const size of sizes) beforeByWidth.set(size[0], await measureAtSize(size))
+
+          finishWatchPage()
+          await expect.poll(() => watch.evaluate(vm => vm.watchNextPending)).toBe(false)
+          await expect(infoCard.locator('.profileRowSkeleton')).toHaveCount(0)
+          if (hasCollaborators) {
+            await expect(infoCard.locator('.collaboratorSummaryName')).toHaveText('Channel Alpha Engineering Workshop HQ and Channel Beta Experiments Studio TV')
+            await expect(infoCard.locator('.publishedDate')).toBeVisible()
+            await expect(infoCard.locator('.publishedTimeAgo')).toBeVisible()
+            await expect(infoCard.locator('.videoViews')).toBeVisible()
+            await expect(infoCard.locator('.videoCategory')).toBeVisible()
+            await expect(infoCard.locator('.ftSubscribeButton')).toHaveCount(0)
+          } else {
+            await expect(infoCard.locator('.ftSubscribeButton')).toBeVisible()
+          }
+          for (const size of [...sizes].reverse()) {
+            const before = beforeByWidth.get(size[0])
+            const after = await measureAtSize(size)
+            expect(Math.abs(after.infoHeight - before.infoHeight), `info height at ${size[0]}px`).toBeLessThanOrEqual(1)
+            expect(Math.abs(after.belowY - before.belowY), `below card Y at ${size[0]}px`).toBeLessThanOrEqual(1)
+          }
+          await watch.dispose()
+        } finally {
+          finishWatchPage()
+        }
+      }
+    )
+  }
 
   test.describe('opened from a list', () => {
     test.use({

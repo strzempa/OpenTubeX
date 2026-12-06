@@ -7,6 +7,7 @@ import {
   normalizeNavigationItems,
 } from '../../navigationItems.js'
 import { filterAvailableNavigationItems } from '../../navigationAvailability.js'
+import { isTwitchPageEnabled } from '../../disabledPlatforms.js'
 import * as baseHandlers from '../../datastores/handlers/base.js'
 import { canHaveOwnSettings, isPlainObject, profileSettingsId } from '../../profileSettings.js'
 import { normalizeRoutePath } from './tabRoutes.js'
@@ -157,6 +158,7 @@ export async function getStoredLandingRoute(profileSettings = {}) {
       rememberHistorySetting,
       enableWatchStatsSetting,
       enableTwitchPageSetting,
+      disabledPlatformsSetting,
     ] = await Promise.all([
       findSetting('landingPage'),
       findSetting('navigationItems'),
@@ -166,6 +168,7 @@ export async function getStoredLandingRoute(profileSettings = {}) {
       findSetting('rememberHistory'),
       findSetting('enableWatchStats'),
       findSetting('enableTwitchPage'),
+      findSetting('disabledPlatforms'),
     ])
 
     // Installations that never chose a landing page open Home, older ones too.
@@ -186,7 +189,7 @@ export async function getStoredLandingRoute(profileSettings = {}) {
         (enableWatchStatsSetting?.value ?? true),
       // Electron always has yt-dlp
       supportsYtDlp: true,
-      enableTwitchPage: enableTwitchPageSetting?.value ?? true,
+      enableTwitchPage: isTwitchPageEnabled(enableTwitchPageSetting?.value, disabledPlatformsSetting?.value),
     })
 
     return normalizeRoutePath(resolveLandingPage(landingPage, availablePages))
@@ -205,6 +208,18 @@ export async function getStoredCloseWindowWithLastTab() {
   } catch (error) {
     console.error('Failed to load last tab close preference:', error)
     return true
+  }
+}
+
+/**
+ * @returns {Promise<boolean>} whether "Open in a New Tab" switches to the new tab
+ */
+export async function getStoredSwitchToNewTabs() {
+  try {
+    return (await baseHandlers.settings._findOne('switchToNewTabs'))?.value === true
+  } catch (error) {
+    console.error('Failed to load new tab switch preference:', error)
+    return false
   }
 }
 

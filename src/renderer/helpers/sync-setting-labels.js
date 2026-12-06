@@ -221,6 +221,7 @@ export const SYNC_SETTING_LABELS = {
   moveSettingsToAppHeader: 'Settings.Theme Settings.Move Settings to App Header',
   musicVisualizer: 'Settings.Player Settings.Music Visualizer',
   navigationItems: 'Settings.General Settings.Navigation.Navigation',
+  newSubscriptionFeedExcludedTypes: 'Settings.Subscription Settings.Show in New Content Feed',
   newSubscriptionFeedSortBy: [
     'Subscriptions.New Content',
     'Global.Sort By'
@@ -258,6 +259,7 @@ export const SYNC_SETTING_LABELS = {
   playlistGridColumns: 'Settings.General Settings.Grid Columns.Playlist Grid Columns',
   preferredCaptionLocale: 'Settings.Player Settings.Caption Appearance.Preferred Language',
   quickBookmarkTargetPlaylistId: 'User Playlists.Quick Bookmark Icon',
+  sharePlaylistId: 'Settings.General Settings.Share Menu Playlist',
   quickPlaybackSpeedBarOptions: 'Settings.Player Settings.Quick Playback Speed Bar Manager',
   fullscreenActions: 'Settings.Fullscreen Actions.Title',
   subscriptionTabs: 'Settings.Subscription Tabs.Title',
@@ -294,6 +296,7 @@ export const SYNC_SETTING_LABELS = {
   scrollbarThumbWidth: 'Settings.Theme Settings.Scrollbar Width',
   scrollbarTrackClicks: 'Settings.Theme Settings.Click Scrollbar Track to Scroll',
   searchHistoryRetentionDays: ['Settings.Privacy Settings.Automatic History Deletion', 'Settings.Privacy Settings.Search History Retention'],
+  searchMinimumViews: 'Settings.Distraction Free Settings.Minimum Views in Search Results',
   secColor: 'Settings.Theme Settings.Secondary Color Theme',
   seekIntervalMultiplyByPlaybackRate: 'Settings.Player Settings.Multiply Seek Interval by Playback Rate',
   segmentPrefetchLimit: 'Settings.Player Settings.Parallel Segment Loading',
@@ -339,6 +342,7 @@ export const SYNC_SETTING_LABELS = {
   showBttvChatEmotes: 'Video.Chat Emotes.BetterTTV',
   showFfzChatEmotes: 'Video.Chat Emotes.FrankerFaceZ',
   show7tvChatEmotes: 'Video.Chat Emotes.SevenTV',
+  showTwitchChatBadges: 'Video.Show Chat Badges',
   showMusicModeToggle: [
     'Settings.Player Settings.Sections.Player Controls',
     'Video.Player.Music Mode'
@@ -438,6 +442,7 @@ export const SYNC_SETTING_LABELS = {
   subscriptionLiveAutoRefreshInterval: 'Settings.Subscription Settings.Live Auto Refresh Interval',
   subscriptionPostsAutoRefreshInterval: 'Settings.Subscription Settings.Posts Auto Refresh Interval',
   subscriptionShortsAutoRefreshInterval: 'Settings.Subscription Settings.Shorts Auto Refresh Interval',
+  switchToNewTabs: 'Settings.General Settings.Switch to New Tabs',
   systemDarkTheme: 'Settings.Theme Settings.Dark Theme',
   systemLightTheme: 'Settings.Theme Settings.Light Theme',
   tabBarPosition: 'Settings.Theme Settings.Tab Layout.Tab Layout',
@@ -451,6 +456,7 @@ export const SYNC_SETTING_LABELS = {
   toastPosition: 'Settings.Theme Settings.Toast Position.Toast Position',
   twitchLiveNotifications: 'Settings.Subscription Settings.Platforms.Notify When Live',
   enableTwitchPage: 'Settings.Subscription Settings.Platforms.Enable Twitch Page',
+  disabledPlatforms: 'Settings.General Settings.Platforms You Use',
   uiDensity: 'Settings.Theme Settings.UI Density.UI Density',
   uiRoundness: 'Settings.Theme Settings.UI Roundness',
   unsubscriptionPopupStatus: 'Settings.Subscription Settings.Confirm Before Unsubscribing',
@@ -594,6 +600,7 @@ export const SYNC_SETTING_VALUE_LABELS = {
   notificationMode: { both: `${general}Notifications.System and In-App`, system: `${general}Notifications.System Only`, off: `${general}Notifications.Off` },
   reducedMotion: { system: `${general}Reduced Motion.System`, on: `${general}Reduced Motion.Force On`, off: `${general}Reduced Motion.Force Off` },
   screenshotMode: { prompt_folder: `${player}Screenshot.Modes.Ask Path`, default_folder: `${player}Screenshot.Modes.Save To Folder`, clipboard: `${player}Screenshot.Modes.Clipboard` },
+  searchMinimumViews: { 0: 'Global.Off' },
   startupBehavior: {
     loadAllTabs: `${general}Startup Behavior.Load all tabs`,
     restoreTabLoadState: `${general}Startup Behavior.Load previously loaded tabs`,

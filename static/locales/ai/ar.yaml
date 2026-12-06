@@ -326,6 +326,7 @@ Subscriptions:
     Refresh Errors: تعذّر تحديث {count} قناة. | تعذّر تحديث قناة واحدة. | تعذّر تحديث قناتين ({count}). | تعذّر تحديث {count} قنوات. | تعذّر تحديث {count} قناةً. | تعذّر تحديث {count} قناة.
     Content Tabs: علامات تبويب محتوى المنصات
     Unfollow: إلغاء المتابعة
+    Invalid Channel On Platforms: أدخل عنوان صفحة قناة على {platforms}.
 Trending:
   Music: موسيقى
   Load Error: تعذر تحميل العناصر الشائعة.
@@ -537,7 +538,7 @@ Settings:
     Appearance Description: السمة والتخطيط والتنقل وقوائم الفيديو
     Content appearance: قوائم الفيديو والصور المصغرة
     Layout: تَخطِيط
-    Playback Description: إعدادات المشغل الافتراضية والتسميات التوضيحية وإعدادات كل قناة
+    Playback Description: "الجودة والتخزين المؤقت وعناصر التحكم في المشغل والتسميات التوضيحية وإعدادات كل قناة"
     Subscriptions Description: تحديث الخلاصات وإشعارات المقاطع الجديدة وخلاصات RSS
     Downloads Description: مجلد التنزيل والقوالب والتنزيلات التلقائية والصور المصغرة
     Focus: التركيز
@@ -550,7 +551,7 @@ Settings:
     Accounts and Sync: "الحسابات والمزامنة"
     Accounts and Sync Description: "حساب YouTube وحساب خادم المزامنة وإقران الأجهزة"
     Advanced: متقدم
-    Advanced Description: الواجهات الخلفية والتخزين المؤقت والأدوات الخارجية والوكيل والتشخيص
+    Advanced Description: "الواجهات الخلفية والأدوات الخارجية والوكيل والتشخيص"
     Alternative providers: موفري الفيديو والبيانات الوصفية
     Providers: المزوّدون
     System: النظام
@@ -592,6 +593,7 @@ Settings:
     Title Lines:
       Title Lines: "أسطر العنوان"
       Unlimited: "غير محدود"
+    Switch to New Tabs: "الانتقال إلى علامات التبويب الجديدة"
     Close Window With Last Tab: 'إغلاق النافذة عند إغلاق آخر علامة تبويب'
     Preferred Video Codec: ترميز الفيديو المفضل
     Always Use Backup Media Server: "استخدام خادم الوسائط الاحتياطي دائمًا"
@@ -607,6 +609,7 @@ Settings:
       Show Icon: "إظهار الأيقونة"
       Close to Tray: "الإغلاق إلى علبة النظام"
       Minimize to Tray: "التصغير إلى علبة النظام"
+    Taskbar Media Buttons: أزرار الوسائط في الصورة المصغرة لشريط المهام
     Tray required for background refresh: "أيقونة علبة النظام مطلوبة أثناء تفعيل تحديث الاشتراكات في الخلفية."
     Show Video Menu Button: "إظهار أزرار القائمة على مقاطع الفيديو وقوائم التشغيل"
     Show Queue Menu Buttons: "إظهار أزرار القائمة في الطابور"
@@ -638,7 +641,7 @@ Settings:
       Loading Tabs: تحميل علامات تبويب متعددة
       Unloading Tabs: تفريغ علامات تبويب متعددة
       Refreshing All Feeds: تحديث عدد كبير من الاشتراكات
-    Remember Tab Navigation History: تذكر تاريخ التنقل في علامة التبويب
+    Remember Tab Navigation History: "تذكّر سجل الرجوع والتقدم في علامات التبويب"
     New Tab Position:
       New Tab Position: فتح علامات التبويب الجديدة
       At the end: في نهايةالمطاف
@@ -682,10 +685,10 @@ Settings:
       All Languages: جميع اللغات
       Readable Languages: اللغات التي تقرؤها
     Playlist View Type:
-      Playlist View Type: نوع عرض قائمة التشغيل
+      Playlist View Type: "تخطيط قائمة التشغيل"
     Show Thumbnail Previews: عرض معاينات الصور المصغرة
     Extra Thumbnail Action Button:
-      Extra Thumbnail Action Button: زر إجراء إضافي للصورة المصغرة
+      Extra Thumbnail Action Button: "زر إضافي على الصور المصغرة"
       None: لا شيء
       Mark as Watched: وضع علامة "تمت مشاهدته".
       Copy YouTube Link: انسخ رابط اليوتيوب
@@ -697,7 +700,7 @@ Settings:
       Tablet: 'جهاز لوحي'
     Video View Type:
       Full Width: عرض كامل
-      Per-Page View Types: أشكال العرض لكل صفحة
+      Per-Page View Types: "التخطيط لكل صفحة"
       Global Setting: استخدام الإعداد العام ({viewType})
       For Page: شكل عرض الفيديو في {page}
     Grid Columns:
@@ -737,6 +740,7 @@ Settings:
       Tooltip: حمّل التعليقات عند فتح الصفحة وحمّل المزيد منها أثناء التمرير.
     Haptic Feedback: الاهتزاز اللمسي
     Ignore System Haptics Setting: تجاهل إعداد الاهتزاز اللمسي في النظام
+    Share Menu Playlist: قائمة التشغيل للفيديوهات المشتركة
     Sections:
       Startup and Tabs: بدء التشغيل وعلامات التبويب
       Language and Region: اللغة والمنطقة
@@ -745,8 +749,9 @@ Settings:
     Content Language:
       Content Language: لغة المحتوى
       App Language: لغة التطبيق
+    Platforms You Use: المنصات التي تستخدمها
   Context Menu Search Settings:
-    Context Menu Search Settings: البحث في قائمة السياق
+    Context Menu Search Settings: "البحث عن النص المحدد"
     Description: اختر محركات البحث التي تظهر عند النقر بزر الماوس الأيمن فوق النص المحدد. عمليات البحث مفتوحة في المتصفح الافتراضي الخاص بك.
     Icon Hint: تمكين المحرك من الاتصال بموقعه على الويب لتحميل الرمز المفضل.
     Engine Name: اسم المحرك
@@ -783,7 +788,7 @@ Settings:
       Bar: شريط
       Dot: نقطة (كلاسيكي)
     UI Density:
-      UI Density: "كثافة الواجهة"
+      UI Density: "التباعد"
       Compact: "مضغوطة"
       Default: "افتراضية"
       Comfortable: "مريحة"
@@ -809,7 +814,7 @@ Settings:
     Move Downloads to App Header: انقل التنزيلات إلى رأس التطبيق
     Move Settings to App Header: انقل الإعدادات إلى رأس التطبيق
     Hide Side Bar on Watch Pages: إخفاء الشريط الجانبي في صفحات المشاهدة
-    UI Roundness: استدارة واجهة المستخدم
+    UI Roundness: "استدارة الزوايا"
     Scrollbar Width: عرض شريط التمرير
     Scroll Speed: سرعة التمرير
     Animation Speed: سرعة الرسوم المتحركة
@@ -830,13 +835,13 @@ Settings:
       Horizontal Bottom: أفقي في الأسفل
       Vertical Left: عمودي على اليسار
       Vertical Right: عمودي على اليمين
-    Show Toast Timeout Indicator: إظهار مؤشر مهلة الإشعار
-    Use Grid Player Menu: استخدم قائمة مشغل الشبكة
+    Show Toast Timeout Indicator: "إظهار مدة بقاء الرسائل المنبثقة"
+    Use Grid Player Menu: "عرض قائمة المشغل كشبكة"
     Show Progress as Notification: إظهار التقدم كإخطار
     Operation in Progress: العملية قيد التقدم
     Toast Position:
-      Test Toast: إشعار تجريبي
-      Toast Position: موضع الإشعار
+      Test Toast: "عرض رسالة تجريبية"
+      Toast Position: "موضع الرسائل المنبثقة"
       Bottom Left: أسفل اليسار
       Bottom Center: المركز السفلي
       Bottom Right: أسفل اليمين
@@ -978,7 +983,7 @@ Settings:
     Normalize Loudness: 'توحيد مستوى الصوت'
     Default Media Format:
       Default Media Format: 'تنسيق الوسائط الافتراضي'
-    Pause on Stream Recovery: "الإيقاف المؤقت عند استعادة البث"
+    Pause on Stream Recovery: "الإيقاف المؤقت بعد أخطاء التشغيل"
     Pause When Muted: "الإيقاف المؤقت عند كتم الصوت"
     Buffering:
       Buffering: التخزين المؤقت
@@ -1081,8 +1086,8 @@ Settings:
     Keep Playing After Leaving Video: متابعة التشغيل بعد مغادرة فيديو
     Keep Player Visible When Scrolling: إبقاء المشغّل ظاهرًا عند التمرير
     Keep Player Visible When Scrolling Tooltip: يُثبَّت المشغل فقط ما دام لا يشغل أكثر من نصف ارتفاع النافذة. وإلا، كما في الهواتف بالوضع الأفقي أو في النوافذ العريضة، يظهر المشغل المصغر بدلًا من ذلك.
-    Multiply Seek Interval by Playback Rate: اضرب الفاصل الزمني للبحث بمعدل التشغيل
-    Show Playback Rate Adjusted Timestamp: عرض الطابع الزمني المعدل لمعدل التشغيل
+    Multiply Seek Interval by Playback Rate: "التخطي لمسافة أبعد عند السرعات الأعلى"
+    Show Playback Rate Adjusted Timestamp: "عرض الأوقات معدّلة حسب سرعة التشغيل"
     Use YouTube-style Shorts: استخدم فيديوهات قصيرة بأسلوب YouTube
     Loop Shorts: 'تكرار الفيديوهات القصيرة'
     Autoplay Next Short: التشغيل التلقائي للفيديو القصير التالي
@@ -1090,7 +1095,7 @@ Settings:
     Skip Silence: تخطي الصمت
     Enable Skip Silence by Default: تمكين تخطي الصمت بشكل افتراضي
     Enable Video Zoom: تمكين تكبير الفيديو
-    Enable Seek History: تمكين سجل التنقل
+    Enable Seek History: "تذكّر الموضع الذي تخطيت منه"
     Voice-over Translation:
       Title: الترجمة الصوتية
       Attribution: (مدعوم من ياندكس)
@@ -1139,6 +1144,7 @@ Settings:
       Timestamp Notes: ملاحظات الطوابع الزمنية
       Volume: مستوى الصوت
       Seeking: التقديم والإرجاع
+      Video and Audio: "الفيديو والصوت"
     Enable FCast: "تفعيل FCast"
     Screenshot:
       Legacy Formats: "صيغ قديمة"
@@ -1175,6 +1181,13 @@ Settings:
       Cast To: البث إلى
       Hide Video Description: يجعل الفيديو أسود مع استمرار تشغيله
     Auto Select Dubs: دبلجة الفيديوهات الناطقة بلغات لا تقرؤها
+    Data Saver:
+      Data Saver: "توفير البيانات"
+      Description: "يستهلك بيانات أقل عبر جودة فيديو أدنى وصور مصغرة أصغر وتخزين مؤقت أقل."
+      Off: "إيقاف"
+      Metered: "على الشبكات محدودة البيانات"
+      Always: "دائمًا"
+      Custom: "مخصص"
   Channel Settings:
     Channel Settings: إعدادات القناة
     Channel Settings Description: تذكر الإعدادات التي تختارها أثناء المشاهدة لكل قناة على حدة، بحيث يتم تطبيقها مرة أخرى في المرة التالية التي تشاهد فيها أحد مقاطع الفيديو الخاصة بها.
@@ -1344,7 +1357,7 @@ Settings:
     Week Starts On: يبدأ الأسبوع في
     Cache Video Metadata: تخزين بيانات الفيديو الوصفية مؤقتًا
     Cache Video Metadata Tooltip: يحتفظ بكل إصدار من البيانات الوصفية للفيديو المدعومة لمقاطع الفيديو التي تزورها، بما في ذلك العناوين والصور المصغرة والأوصاف. ويحتفظ أيضًا بالعناوين المعروضة في خلاصات اشتراكاتك. يتم تعطيله افتراضيًا لأن تخزين سجل بيانات التعريف يزيد من استخدام القرص.
-    Watched Percentage Threshold: عتبة النسبة المئوية المشاهدة
+    Watched Percentage Threshold: "احتساب الفيديو كمُشاهَد بعد"
     Watched Percentage Threshold Tooltip: يتم وضع علامة على مقاطع الفيديو على أنها تمت مشاهدتها بعد الوصول إلى النسبة المئوية المحددة وعدم ترك أكثر من دقيقتين. عند 0%، يتم وضع علامة عليها عند بدء التشغيل. عند 100%، يتم وضع علامة عليها عند انتهاء التشغيل.
     Clear Video Metadata Cache: مسح ذاكرة التخزين المؤقت لبيانات تعريف الفيديو
     Are you sure you want to clear the video metadata cache?: هل أنت متأكد أنك تريد مسح عناوين الفيديو والصور المصغرة والأوصاف المخزنة مؤقتًا؟
@@ -1367,7 +1380,7 @@ Settings:
     Clear Download History Confirmation: هل تريد مسح جميع سجلات التنزيل النهائية؟
     Download Files Stay On Disk: ستبقى الملفات التي تم تنزيلها على القرص، لكنها لن تظهر بعد ذلك على صفحة التنزيلات.
     Clear Records: مسح السجلات
-    Replaceable Caches: ذاكرات تخزين مؤقت قابلة للاستبدال
+    Replaceable Caches: "بيانات مؤقتة"
     Application Caches: ذاكرات التخزين المؤقت للتطبيق
     Browser Caches: ذاكرات التخزين المؤقت للمتصفح
     Browser Caches Hint: ذاكرات التخزين المؤقت لـ HTTP وGPU والرمز والتظليل وعامل الخدمة والقاموس في Chromium.
@@ -1381,17 +1394,17 @@ Settings:
     Clear Subscription Feed Cache: مسح الاشتراك وذاكرة التخزين المؤقت للخلاصة
     Clear Subscription Feed Cache Confirmation: هل تريد مسح الاشتراك وذاكرة التخزين المؤقت للخلاصة؟
     Subscription Feed Cache Effect: قد تظهر خلاصات الاشتراك فارغة حتى يتم تحديثها. لن يتم تغيير اشتراكاتك وملفاتك الشخصية.
-    Session Search Cache: ذاكرة التخزين المؤقت للبحث عن الجلسة
+    Session Search Cache: "نتائج البحث الأخيرة"
     In Memory: في الذاكرة
     Session Search Cache Description: 'لا توجد عمليات بحث مخزنة مؤقتًا في الذاكرة ({count}). تُحذف ذاكرة التخزين المؤقت عند إغلاق OpenTubeX. | توجد عملية بحث واحدة مخزنة مؤقتًا في الذاكرة ({count}) لتسريع الرجوع. تُحذف ذاكرة التخزين المؤقت عند إغلاق OpenTubeX. | توجد عمليتا بحث مخزنتان مؤقتًا في الذاكرة ({count}) لتسريع الرجوع. تُحذف ذاكرة التخزين المؤقت عند إغلاق OpenTubeX. | توجد {count} عمليات بحث مخزنة مؤقتًا في الذاكرة لتسريع الرجوع. تُحذف ذاكرة التخزين المؤقت عند إغلاق OpenTubeX. | توجد {count} عملية بحث مخزنة مؤقتًا في الذاكرة لتسريع الرجوع. تُحذف ذاكرة التخزين المؤقت عند إغلاق OpenTubeX. | توجد {count} عملية بحث مخزنة مؤقتًا في الذاكرة لتسريع الرجوع. تُحذف ذاكرة التخزين المؤقت عند إغلاق OpenTubeX.'
     Clear Session Search Cache: مسح ذاكرة التخزين المؤقت للبحث عن الجلسة
     Clear Session Search Cache Confirmation: هل تريد مسح ذاكرة التخزين المؤقت للبحث في الجلسة؟
     Session Search Cache Effect: سيتم تجاهل صفحات النتائج المخزنة مؤقتًا. لن يتم تغيير سجل البحث المحفوظ.
-    HTTP Cache: ذاكرة التخزين المؤقت HTTP
+    HTTP Cache: "ذاكرة التخزين المؤقت للشبكة"
     HTTP Cache Description: يقوم Electron بتخزين استجابات الشبكة على القرص بحيث يمكن تحميل الطلبات المتكررة دون تنزيل نفس البيانات مرة أخرى. يقوم OpenTubeX بإعادة إنشاء ذاكرة التخزين المؤقت هذه حسب الحاجة.
     Managed By Electron: تدار بواسطة الإلكترون
-    Clear HTTP Cache: امسح ذاكرة التخزين المؤقت لـ HTTP
-    Clear HTTP Cache Confirmation: مسح ذاكرة التخزين المؤقت HTTP الخاصة بـ Electron؟
+    Clear HTTP Cache: "مسح ذاكرة التخزين المؤقت للشبكة"
+    Clear HTTP Cache Confirmation: "هل تريد مسح ذاكرة التخزين المؤقت للشبكة؟"
     HTTP Cache Effect: قد يتم تحميل الصور وموارد الشبكة الأخرى بشكل أبطأ مرة واحدة أثناء إعادة إنشاء ذاكرة التخزين المؤقت.
     Tab Image Cache: الصور المصغرة للصور والصور الرمزية للقناة
     Tab Image Cache Description: يقوم بتخزين معاينة الصور والصور الرمزية للقناة لعلامات التبويب المفتوحة والمستعادة. يقوم OpenTubeX بإعادة إنشائها أثناء استخدام علامات التبويب.
@@ -1436,10 +1449,11 @@ Settings:
   Subscription Settings:
     Open Profile Manager: فتح مدير الملف الشخصي
     Refresh These Feeds Together: "تحديث هذه الخلاصات معًا"
+    Show in New Content Feed: "إظهار في موجز المحتوى الجديد"
     Fetch Feed on Startup: جلب التغذية عند بدء التشغيل
     Show New Content Feed: إظهار خلاصة المحتوى الجديد
     RSS Feeds: خلاصات RSS
-    Enable RSS Feeds: تفعيل خلاصات RSS للمنصات الأخرى
+    Enable RSS Feeds: "متابعة خلاصات RSS من مواقع أخرى"
     Manage RSS Feeds: إدارة خلاصات RSS
     Show New Content Indicators: إظهار مؤشرات المحتوى الجديدة
     Show Scheduled Live Streams / Premieres First: عرض مجموعات البث المباشر / العروض الأولى المجدولة أولاً
@@ -1510,7 +1524,7 @@ Settings:
       Hide: إخفاء
       Collapsed: مطوية
       Expanded: موسعة
-    Playing Interface Hide Delay: مهلة إخفاء الواجهة أثناء التشغيل
+    Playing Interface Hide Delay: "إخفاء عناصر التحكم أثناء التشغيل بعد"
     Hide Startup Splash: إخفاء شاشة بدء التشغيل
     Hide Header Sync Indicator: إخفاء مؤشر المزامنة في ترويسة التطبيق
     Hide Repeat Stats: إخفاء إحصاءات التكرار
@@ -1529,8 +1543,8 @@ Settings:
     Hide Paid Promotion Badge: إخفاء شارة الترويج المدفوعة
     Show Player Controls: إظهار عناصر التحكم في المشغل
     Show Video Title: إظهار عنوان الفيديو
-    Show Bottom Right Actions Dock: إظهار إرساء الإجراءات اليمنى السفلية
-    Paused Interface Hide Delay: واجهة متوقفة مؤقتًا إخفاء التأخير
+    Show Bottom Right Actions Dock: "إظهار الإجراءات في أسفل اليمين"
+    Paused Interface Hide Delay: "إخفاء عناصر التحكم أثناء الإيقاف المؤقت بعد"
     Add: إضافة
     Remove: إزالة
     Hide Channel Shows: إخفاء علامة التبويب "العروض" في القناة
@@ -1552,7 +1566,7 @@ Settings:
       Watched in Subscriptions: الفيديوهات التي شاهدتها في الاشتراكات
       Watched in Search and Recommendations: الفيديوهات التي شاهدتها في البحث والتوصيات
       Startup Splash: شاشة بدء التشغيل
-      Header Sync Indicator: مؤشر المزامنة في الترويسة
+      Header Sync Indicator: "حالة المزامنة"
       Featured Channels: القنوات المميزة
       Likes and Dislikes: الإعجاب وعدم الإعجاب
       Comment Likes: إعجابات التعليقات
@@ -1567,6 +1581,14 @@ Settings:
       A-B Repeat: تكرار A-B
       Full Screen Video Title: عنوان الفيديو في النافذة الكاملة والشاشة الكاملة
     Show Watch Dates: إظهار تواريخ المشاهدة
+    Minimum Views in Search Results: الحد الأدنى للمشاهدات في نتائج البحث
+    Level:
+      Level: "إخفاء المشتتات"
+      Description: "الخفيف يخفي التوصيات. الصارم يخفي أيضًا التعليقات والدردشة المباشرة وأعداد المشاهدات والإعجابات والمشتركين والمقاطع القصيرة."
+      Off: "إيقاف"
+      Light: "خفيف"
+      Strict: "صارم"
+      Custom: "مخصص"
   Data Settings:
     Backup separate profile data: "تحتوي هذه النسخة الاحتياطية أيضًا على بيانات {count} ملف شخصي منفصل، وستُستعاد إلى تلك الملفات الشخصية. | تحتوي هذه النسخة الاحتياطية أيضًا على بيانات ملف شخصي منفصل واحد ({count})، وستُستعاد إلى ذلك الملف الشخصي. | تحتوي هذه النسخة الاحتياطية أيضًا على بيانات ملفين شخصيين منفصلين ({count})، وستُستعاد إلى هذين الملفين الشخصيين. | تحتوي هذه النسخة الاحتياطية أيضًا على بيانات {count} ملفات شخصية منفصلة، وستُستعاد إلى تلك الملفات الشخصية. | تحتوي هذه النسخة الاحتياطية أيضًا على بيانات {count} ملفًا شخصيًا منفصلًا، وستُستعاد إلى تلك الملفات الشخصية. | تحتوي هذه النسخة الاحتياطية أيضًا على بيانات {count} ملف شخصي منفصل، وستُستعاد إلى تلك الملفات الشخصية."
     Subscription cache file: "يخزّن هذا الملف مقاطع الفيديو من اشتراكاتك مؤقتًا فقط، وليس القنوات. اختر profiles.db أو ملف تصدير للاشتراكات بدلًا منه."
@@ -1644,6 +1666,21 @@ Settings:
     Export: "تصدير"
     Import backup formats: "التنسيقات المدعومة: OpenTubeX (.zip)، النسخ الاحتياطي NewPipe (.zip)"
   Sync Settings:
+    Unsupported Sync Data: 'بيانات مزامنة مشفرة غير مدعومة أو غير صالحة'
+    Incorrect Privacy Passphrase: 'عبارة مرور الخصوصية غير صحيحة أو بيانات المزامنة تالفة'
+    Session Expired: 'انتهت جلسة خادم المزامنة. سجّل الدخول مجددًا لاستئناف المزامنة.'
+    Privacy Passphrase Too Short: 'يجب أن تتكون عبارة مرور الخصوصية من 12 حرفًا على الأقل'
+    Privacy Passphrase Matches Password: 'يجب أن تختلف عبارة مرور الخصوصية عن كلمة مرور الحساب'
+    Recovery Phrase Typo: 'يبدو أن هذه عبارة استرداد بها خطأ إملائي. تحقق من كل كلمة ومن ترتيبها.'
+    Server Temporarily Unavailable: 'خادم المزامنة غير متاح مؤقتًا (HTTP {status}). ستُعاد محاولة المزامنة لاحقًا.'
+    Server Timed Out: 'انتهت مهلة طلب خادم المزامنة'
+    Changed During Sync:
+      Subscriptions: 'تغيّرت الاشتراكات أثناء المزامنة. حاول مرة أخرى.'
+      Subscription Settings: 'تغيّرت إعدادات الاشتراكات أثناء المزامنة. حاول مرة أخرى.'
+      Profiles: 'تغيّرت الملفات الشخصية أثناء المزامنة. حاول مرة أخرى.'
+      Playlist: 'تغيّرت قائمة التشغيل أثناء المزامنة. حاول مرة أخرى.'
+      Watch History: 'تغيّر سجل المشاهدة أثناء المزامنة. حاول مرة أخرى.'
+    Newer Sync Data: 'حُفظت بيانات المزامنة بإصدار أحدث من OpenTubeX. حدّث OpenTubeX على هذا الجهاز للمزامنة.'
     Signed Out After Restore: 'تم تسجيل الخروج من المزامنة لأن بيانات التطبيق هذه استُعيدت من نسخة احتياطية أو من جهاز آخر. سجّل الدخول مجددًا لمزامنة هذا الجهاز.'
     Revoke Session Tabs Warning: "ستُحذف أيضًا مجموعات علامات التبويب المتزامنة لهذا الجهاز."
     Revoke Session Partial Failure: "حُذفت مجموعات علامات التبويب المتزامنة، لكن تعذر تأكيد إلغاء الوصول. أعد المحاولة لإلغاء الوصول."
@@ -1851,10 +1888,13 @@ Settings:
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: إظهار شارة DeArrow دائمًا
     Segment Categories: فئات المقاطع
+    Enable SponsorBlock Description: "يتخطى مقاطع الرعاة والمقدمات وأجزاء أخرى من الفيديوهات حدّدها مجتمع SponsorBlock."
+    Enable SponsorBlock Submission Description: "يتيح لك تحديد المقاطع في المشغل لمشاركتها مع المشاهدين الآخرين."
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: إرجاع عدم الإعجاب على YouTube
     Enable Return YouTube Dislike: تمكين إرجاع عدم الإعجاب على YouTube
     Return YouTube Dislike Url: رابط API
+    Enable Return YouTube Dislike Description: "يعرض أعداد عدم الإعجاب التقديرية من مشروع Return YouTube Dislike."
   Parental Control Settings:
     Disable Channel Links: تعطيل روابط القنوات
   Password Dialog:
@@ -1879,7 +1919,7 @@ Settings:
     Off: "إيقاف"
   AiSList Settings:
     AiSList Settings: AiSList
-    Hide AI Slop Channels: إخفاء قنوات المحتوى الرديء المُنشأ بالذكاء الاصطناعي
+    Hide AI Slop Channels: "إخفاء القنوات التي تنشر فيديوهات رديئة مصنوعة بالذكاء الاصطناعي"
     Hide AI Slop Channels Tooltip: يُخفي القنوات المدرجة في قائمة الحظر AiSList التي يديرها المجتمع (aisloplist.com) من نتائج البحث والمحتوى الرائج والمقترحات، ويضع تسمية على الفيديوهات من القنوات المدرجة في قائمة التحذير الخاصة بها. لا تتأثر الاشتراكات. تُنزَّل القوائم من GitHub مرة واحدة يوميًا ولا تنطبق إلا على النتائج المحمّلة باستخدام واجهة البرمجة المحلية.
     Downloading: جارٍ تنزيل القوائم…
     Failed to Download: تعذّر تنزيل القوائم
@@ -1905,6 +1945,69 @@ Settings:
     Earn Channel Points: "اكسب نقاط القناة وسلاسل المشاهدة"
     Synced: تمت المزامنة مع Twitch
     Sync Failed: "تعذّرت المزامنة مع Twitch: {error}"
+  Advanced Options: "خيارات متقدمة"
+  Related Settings: "إعدادات ذات صلة"
+  Turn Off Elsewhere: "أوقف «{setting}» في {location} لتغيير هذا الإعداد."
+  Turn On Elsewhere: "فعّل «{setting}» في {location} لتغيير هذا الإعداد."
+  Search Keywords:
+    SponsorBlock Settings:
+      Enable SponsorBlock: "إعلانات, رعاة, تخطي الرعاة, مقدمات, خاتمات, ترويج ذاتي"
+      UseDeArrowTitles: "طعم النقرات, كليك بيت, عناوين مضللة"
+      UseDeArrowThumbnails: "طعم النقرات, كليك بيت, صور مصغرة مضللة"
+    Return YouTube Dislike Settings:
+      Enable Return YouTube Dislike: "عدم الإعجاب, ديسلايك, عدد عدم الإعجاب, تقييمات"
+    Theme Settings:
+      Theme and Colors: "الوضع الداكن, الوضع الفاتح, الوضع الليلي, ألوان"
+      Font Size: "حجم النص, تكبير النص, تصغير النص, الخط"
+      UI Scale: "تكبير, زوم, الحجم, أكبر, أصغر"
+      TV Layout: "تلفاز, تلفزيون, جهاز التحكم عن بعد, ريموت"
+    Parental Control Settings:
+      Show Family Friendly Only: "أطفال, عائلة, سلامة الأطفال, رقابة أبوية"
+    General Settings:
+      Locale Preference: "اللغة, لغة العرض, لغة التطبيق"
+      Reduced Motion:
+        Reduced Motion: "رسوم متحركة, حركة, دوار الحركة"
+      Data Saver Thumbnails: "بيانات الجوال, توفير البيانات, باقة محدودة"
+      Check for Updates: "تحديث, إصدار جديد"
+      Default Landing Page: "الصفحة الرئيسية, صفحة البداية"
+    Player Settings:
+      Default Quality:
+        Default Quality: "الدقة, HD, 1080p, 4K, الجودة"
+      Data Saver:
+        Data Saver: "بيانات الجوال, باقة محدودة, عرض النطاق, توفير البيانات, إنترنت بطيء"
+      Buffering:
+        Preset: "تقطيع, تأخير, لاغ, تشغيل سلس, بيانات الجوال"
+      Turn on Subtitles by Default: "ترجمة, تسميات توضيحية, CC"
+      Play Next Video: "تشغيل تلقائي, الفيديو التالي, التالي"
+      Autoplay Videos: "تشغيل تلقائي, بدء التشغيل"
+      Use YouTube-style Shorts: "ريلز, فيديوهات قصيرة, فيديوهات عمودية"
+      Default Playback Rate: "السرعة, أسرع, أبطأ"
+      Auto Picture in Picture:
+        Auto Picture in Picture: "PiP, صورة داخل صورة, نافذة عائمة, مشغل مصغر"
+      Normalize Loudness: "مستوى الصوت, صوت عال, صوت منخفض"
+    Privacy Settings:
+      Remember History: "سجل المشاهدة, تتبع, الخصوصية"
+    Proxy Settings:
+      Enable Tor / Proxy: "VPN, Tor, بروكسي, وكيل, حجب, رقابة"
+    Download Settings:
+      Enable Downloads: "بدون إنترنت, أوفلاين, تنزيل, حفظ الفيديوهات"
+    Password Settings:
+      Set Password: "قفل, PIN, كلمة مرور, حماية الإعدادات"
+    Distraction Free Settings:
+      Level:
+        Level: "وضع التركيز, بسيط, التوصيات, التعليقات, مشتتات"
+      Digital Wellbeing:
+        Grayscale: "أبيض وأسود, تدرج الرمادي"
+        Daily Watch Time Limit: "وقت الشاشة, حد الوقت, مدة المشاهدة"
+        Take a Break Reminder: "وقت الشاشة, استراحة, توقف"
+        Bedtime Reminder: "نوم, وقت النوم, ليل"
+      Blocked Items:
+        Blocked Items: "حظر, قائمة الحظر"
+      Hide Channels: "حظر القنوات, قائمة الحظر, إخفاء القنوات"
+    Sync Settings:
+      Enable Sync: "أجهزة أخرى, هاتف, جوال, كمبيوتر"
+    Data Settings:
+      Export backup: "النقل إلى جهاز جديد, حفظ البيانات, نسخة احتياطية"
 Tutorial:
   Skip: تخطي
   Next: التالي
@@ -1935,6 +2038,9 @@ Tutorial:
     Description: تضم قائمة ملفك الشخصي الإعدادات السريعة والتنزيلات وجميع الإعدادات الأخرى. انقر عليها بزر الفأرة الأيمن للتبديل بين الملفات الشخصية.
     Touch Description: تضم قائمة ملفك الشخصي الإعدادات السريعة والتنزيلات وجميع الإعدادات الأخرى. المسها مطولًا للتبديل بين الملفات الشخصية.
     Remote Description: تضم قائمة ملفك الشخصي الإعدادات السريعة والتنزيلات وجميع الإعدادات الأخرى. اضغط عليها مع الاستمرار للتبديل بين الملفات الشخصية.
+  Platforms:
+    Title: ما المنصات التي تستخدمها؟
+    Description: إلى جانب YouTube، يمكن لـ OpenTubeX البحث في هذه المنصات ومتابعة القنوات عليها. ألغِ تحديد المنصات التي لا تستخدمها لإبعادها عن طريقك. يمكنك تغيير ذلك في الإعدادات في أي وقت.
 About:
   Project: المشروع
   Community: المجتمع
@@ -2018,15 +2124,18 @@ Channel:
     This channel has videos but none could be displayed, try fetching more: "تحتوي هذه القناة على فيديوهات، لكن تعذر عرض أي منها. حاول جلب المزيد"
   Posts:
     Original post unavailable: "المنشور الأصلي غير متاح"
+    Post unavailable: "تم حذف هذا المنشور أو أنه غير موجود"
     Members-only video hidden by OpenTubeX: "أخفى OpenTubeX فيديو مخصصًا للأعضاء فقط"
     Video hidden by OpenTubeX because of its title: "أخفى OpenTubeX الفيديو لأن عنوانه يحتوي على نص مخفي"
     Correct: "صحيح"
     Incorrect: "خطأ"
+    Post Load Error: تعذّر تحميل المنشور.
   Shows:
     Shows: العروض
     This channel does not currently have any shows: هذه القناة لا تحتوي حاليًا على أي عروض
   Show refresh errors: "إظهار أخطاء التحديث"
   Track removed videos: تتبّع الفيديوهات المُزالة
+  Tab Load Error: تعذّر تحميل علامة التبويب هذه.
 Video:
   RegionRestricted: 'هذا الفيديو غير متاح في بلدك.'
   RegionRestrictedAvailableIn: 'هذا الفيديو غير متاح في بلدك. وهو متاح فقط في: {countries}.'
@@ -2070,6 +2179,7 @@ Video:
     Previous Version: السابق {number}
     Empty: (فارغ)
   Fetching Streams: جارٍ جلب مجموعات البث باستخدام yt-dlp…
+  yt-dlp Rate Limit Fallback: "يحدّ YouTube من الطلبات الواردة من اتصالك، لذلك حمّل yt-dlp هذا الفيديو بطريقة أخرى، وربما بجودة أقل."
   Waiting For Connection: "تعذّر الوصول إلى الخادم. تجري إعادة المحاولة تلقائيًا…"
   Retry Now: "أعد المحاولة الآن"
   Transcript:
@@ -2130,6 +2240,7 @@ Video:
   Close Live Chat Replay: إغلاق إعادة تشغيل الدردشة المباشرة
   Live Chat Settings: إعدادات الدردشة المباشرة
   Show Live Chat Timestamps: إظهار الطوابع الزمنية
+  Show Chat Badges: إظهار الشارات
   Chat Emotes:
     Twitch: رموز Twitch التعبيرية
     BetterTTV: رموز BetterTTV التعبيرية
@@ -2420,6 +2531,9 @@ Video:
   IP block account hint: يمكن لـ OpenTubeX أيضًا تشغيل هذه الفيديوهات باستخدام حسابك على YouTube. سجّل الدخول من الإعدادات > الحسابات والمزامنة.
   Retry With YouTube Account: أعد المحاولة باستخدام حساب YouTube
   Watched On: شوهد في {date}
+  Expires: تنتهي صلاحيته {time}
+  Muted Duration: 'مكتوم: {duration}'
+  Video Title Unavailable: عنوان الفيديو غير متاح
 Playlist:
   Playlist Already Preloaded: "تم تحميل جميع فيديوهات قائمة التشغيل مسبقًا بالفعل"
   Playlist Preload Progress: "جارٍ تحميل الفيديوهات مسبقًا: {completed} من {requested}"
@@ -2436,6 +2550,7 @@ Playlist:
   Playlist Added to Queue: "تمت إضافة قائمة التشغيل إلى قائمة الانتظار"
   Sort By:
     Default: الافتراضي
+  Playlist Title Unavailable: عنوان قائمة التشغيل غير متاح
 Change Format:
   yt-dlp Error Template: "تعذّر على yt-dlp توفير التدفقات: {error}"
   Local Video File: ملف فيديو محلي
@@ -2462,6 +2577,8 @@ Share:
   No YouTube Link: "لا يحتوي النص المشترك على رابط YouTube مدعوم."
   Loading Video Information: "جارٍ تحميل معلومات الفيديو…"
   Video Information Failed: "تعذّر تحميل معلومات الفيديو. حاول مجددًا أو افتح الرابط."
+  No YouTube Video: لا يحتوي النص المشترك على رابط فيديو YouTube.
+  Playlist Not Found: أنشئ قائمة تشغيل لحفظ الفيديوهات المشتركة فيها.
   Share Link: "مشاركة الرابط"
   Share failed: "تعذرت مشاركة الرابط"
   Timestamp Link Copied: تم نسخ رابط الطابع الزمني إلى الحافظة
@@ -2690,6 +2807,7 @@ Tooltips:
       يشغّل الوضع التلقائي معظم الفيديوهات عبر عميل visionOS من YouTube، الذي يبدأ أسرع ويدعم الجودة التلقائية. تستخدم البثوث المباشرة والفيديوهات التي لا يستطيع تشغيلها SABR.
       يستخدم وضع SABR فقط دائمًا عميل الويب من YouTube، الذي يبدأ أبطأ ولا يدعم الجودة التلقائية.
     Title Lines: "يختصر عناوين الفيديوهات وقوائم التشغيل في القوائم والشبكات إلى عدد الأسطر المختار مع علامة حذف، لتبدو البطاقات أكثر تناسقًا. مرّر المؤشر فوق العنوان لرؤيته كاملًا."
+    Switch to New Tabs: "ينتقل «افتح في علامة تبويب جديدة» إلى علامة التبويب الجديدة بدلًا من فتحها في الخلفية. لا يزال النقر بالزر الأوسط على رابط يفتحه في الخلفية."
     Close Window With Last Tab: 'عند الإيقاف، يؤدي إغلاق آخر علامة تبويب إلى فتح علامة تبويب جديدة بدلًا من ذلك، فتبقى النافذة مفتوحة حتى تغلقها.'
     Preferred Video Codec: |
       يفضّل الوضع التلقائي الترميزات التي يستطيع جهازك فك ترميزها بالعتاد.
@@ -2727,8 +2845,10 @@ Tooltips:
     Proxy Videos Through Yattee Server: يمرّر تدفقات الفيديو والصوت عبر الخادم. أبقِ هذا الخيار مفعّلًا ما لم يكن الخادم يستخدم اتصالك بالإنترنت نفسه، لأن YouTube لا يقدّم التدفقات إلا للعنوان الذي طلبها. تُحمَّل الصور المصغّرة دائمًا مباشرةً من YouTube.
     Notifications: "اختر كيف يُعلمك OpenTubeX بالبث المباشر والفيديوهات الجديدة والتنزيلات التلقائية. مع خيار النظام وداخل التطبيق، تظهر الإشعارات داخل OpenTubeX أثناء استخدامه وكإشعارات نظام في غير ذلك، ويحتفظ بها الجرس. يُخفي خيار الإيقاف أيضًا خيارات الإشعارات."
     Ignore System Haptics Setting: الاهتزاز عند الضغط المطوّل والإيماءات حتى عند إيقاف ملاحظات اللمس في إعدادات Android.
+    Share Menu Playlist: يحفظ عنصر قائمة التشغيل في قائمة المشاركة بالنظام الفيديوهات في قائمة التشغيل هذه.
     Content Language: اللغة التي يترجم YouTube إليها عناوين الفيديوهات وأوصافها، إن توفرت ترجمة، ويستخدمها للتواريخ والأعداد. تنطبق على واجهة API المحلية فقط.
     Untranslated Languages: يُبقي خيار «اللغات التي تقرؤها» على ترجمات YouTube لعناوين الفيديوهات وأوصافها وفصولها، ولأوصاف القنوات، في اللغات الأخرى. تُعدّ لغة التطبيق ولغة المحتوى واللغات المضافة ضمن «الترجمة» لغاتٍ تقرؤها. تُؤخذ لغة الفيديو من صوته عندما يحددها YouTube، وإلا فتُكتشف من النص. تحتفظ أسماء القنوات دائمًا بنصها الأصلي.
+    Platforms You Use: يوفر OpenTubeX البحث وصفحات القنوات والمتابعة للمنصات المحددة فقط. تبقى القنوات التي تتابعها على المنصات الأخرى محفوظة وتعود بمجرد تحديد منصتها مجددًا. يبقى YouTube مفعّلًا دائمًا.
   Proxy Settings:
     IP Block Recovery Script Path: مسار ملف البرنامج النصي الذي سيتم تشغيله عند اكتشاف حظر IP. ينتظر OpenTubeX انتهاء الفيديو، ثم يعيد تحميله. إذا تم تمكين الإجراء الاحتياطي، فسيتم تشغيله فقط عند فشل الإجراء الاحتياطي أيضًا.
   Player Settings:
@@ -2752,7 +2872,6 @@ Tooltips:
     Voice-over Translation: يرسل معرف الفيديو ومدته واللغة المحددة إلى خدمة الترجمة الصوتية غير الرسمية لـ Yandex عندما تطلب ترجمة. معطل افتراضيا.
     Hold to Speed Up: اضغط باستمرار على مفتاح المسافة أو زر الماوس الأيسر فوق المشغل لضرب سرعة التشغيل الحالية مؤقتًا في القيمة المحددة.
     Ambient Mode: يمزج ألوان الفيديو في المنطقة المحيطة بالمشغل.
-    Default Volume: تم تعطيله أثناء تمكين تذكر مستوى الصوت. قم بإيقاف تشغيل تذكر مستوى الصوت لتعيين مستوى صوت ثابت لبدء التشغيل لكل فيديو.
     Parallel Segment Loading: "عدد مقاطع الفيديو والصوت التي سيتم تحميلها مرة واحدة قبل التشغيل.
 
       قد تساعد القيم الأعلى في الاتصالات البطيئة أو غير المستقرة، ولكنها تستخدم المزيد من النطاق الترددي والذاكرة.
@@ -2800,8 +2919,10 @@ Tooltips:
     Shorten View Counts: يعرض عدد المشاهدات والتعليقات والإعجابات بالتعليقات التي قام YouTube بتقريبها بالفعل في شكل مختصر، على سبيل المثال. 14 الف بدلاً من 14000. يتم عرض الأعداد الدقيقة دائمًا بالكامل.
     Blocked Items: يزيل الإخفاء الفيديوهات وقوائم التشغيل والقنوات المطابقة للقوائم أدناه. يعرضها التمويه مموّهة حتى تكشفها. يتجاهل الإظهار القوائم.
     Show Watch Dates: يعرض أسفل الفيديوهات المُشاهدة في قوائم الفيديو آخر مرة شاهدتها فيها.
+    Minimum Views in Search Results: يخفي الفيديوهات ذات المشاهدات الأقل من نتائج البحث ويحمّل نتائج إضافية لتعويضها. تبقى الفيديوهات التي لا يُعرف عدد مشاهداتها والبث المباشر والعروض الأولى القادمة والقنوات وقوائم التشغيل ظاهرة.
   Subscription Settings:
     Refresh These Feeds Together: "عند تحديث إحدى الخلاصات المحددة، تُحدَّث الخلاصات المحددة الأخرى بعدها مباشرةً. تظل التحديثات التلقائية تتبع الفاصل الزمني الخاص بكل خلاصة."
+    Show in New Content Feed: "لا تعرض علامة التبويب «جديد» وقسم «جديد منذ آخر زيارة» في الصفحة الرئيسية إلا أنواع المحتوى المحددة."
     Fetch Feed on Startup: عند تمكينه، سيقوم OpenTubeX تلقائيًا بجلب موجز اشتراكك عند بدء التشغيل وعند فتح نافذة جديدة.
     Show New Content Feed: تعرض علامة تبويب جديدة تحتوي على عناصر موجز الاشتراك التي لم تكن موجودة أثناء عملية الجلب السابقة.
     Enable RSS Feeds: تعرض علامة تبويب RSS في صفحة الاشتراكات تحتوي على عناصر خلاصات RSS أو Atom، لتتمكن من متابعة صنّاع المحتوى على منصات أخرى. تُفتح عناصرها باستخدام yt-dlp.
@@ -2824,8 +2945,8 @@ Tooltips:
     Only Show Important Notifications: يخفي الإشعارات داخل التطبيق التي تقتصر على تأكيد إجراء أو الإبلاغ عن حالة، بما فيها تلك التي توفر التراجع. تظل الأخطاء والتحذيرات والتذكيرات التي أعددتها والإشعارات التي تطلب منك اتخاذ قرار، مثل مطالبات التحديث، ظاهرة. يظهر تقدم العمليات في الخلفية، مثل تحديث الاشتراكات، في شريط التقدم العام بدلًا من إشعار. لا تتأثر إشعارات النظام.
     Visible Search Suggestions: "يحدد عدد إدخالات سجل البحث والاقتراحات التي يعرضها شريط البحث قبل أن تحتاج قائمته إلى التمرير. لا تمتد القائمة أبدًا إلى ما بعد أسفل النافذة."
     Tab Width: يمنح كل علامة تبويب في شريط علامات التبويب الأفقي نفس العرض. يضبط الخيار التلقائي حجم كل علامة تبويب حسب عنوانها.
-    Thumbnail Size: "يغيّر حجم الصور المصغرة للفيديوهات في الشبكات والقوائم. تملأ الشبكات ذات عدد الأعمدة الثابت أو نوع العرض «العرض الكامل» كل صف بدلاً من ذلك، لذا لا يغيّر هناك إلا الصور المصغرة في القوائم والمقاطع القصيرة. في النوافذ بحجم الهاتف تقتصر الصور المصغرة في الشبكة على 100%."
-    Playlist Thumbnail Size: "يغيّر حجم الصور المصغرة للفيديوهات في صفحات قوائم التشغيل. تملأ الشبكات ذات عدد الأعمدة الثابت أو نوع العرض «العرض الكامل» كل صف بدلاً من ذلك، لذا لا يغيّر هناك إلا الصور المصغرة في القوائم والمقاطع القصيرة. في النوافذ بحجم الهاتف تقتصر الصور المصغرة في الشبكة على 100%."
+    Thumbnail Size: "يغيّر حجم الصور المصغرة للفيديوهات في الشبكات والقوائم. الشبكات ذات عدد الأعمدة الثابت أو تخطيط «عرض كامل» تملأ كل صف بدلًا من ذلك، لذا لا يغيّر هناك سوى الصور المصغرة في القوائم والمقاطع القصيرة. النوافذ بحجم الهاتف تحدّ الصور المصغرة في الشبكات عند 100%."
+    Playlist Thumbnail Size: "يغيّر حجم الصور المصغرة للفيديوهات في صفحات قوائم التشغيل. الشبكات ذات عدد الأعمدة الثابت أو تخطيط «عرض كامل» تملأ كل صف بدلًا من ذلك، لذا لا يغيّر هناك سوى الصور المصغرة في القوائم والمقاطع القصيرة. النوافذ بحجم الهاتف تحدّ الصور المصغرة في الشبكات عند 100%."
     UI Density: "يغيّر المسافات في القوائم والقوائم المنسدلة والشريط الجانبي والإعدادات."
     Show Progress as Notification: يعرض إشعارًا مستمرًا بالتقدم المباشر لعمليات الخلفية، مثل تحديثات الاشتراك وتنزيلات الأدوات المُدارة، بدلاً من استخدام شريط التقدم العام.
     Always Show Scrollbars: يبقي أشرطة التمرير مرئية في جميع الأوقات. عند تعطيلها، فإنها تتلاشى بعد وقت قصير من التوقف عن تحريك الماوس وتعاود الظهور بمجرد تحريكه مرة أخرى.
@@ -3165,6 +3286,19 @@ Native Permissions:
   Local Network Denied: "تم رفض إذن الوصول إلى الأجهزة القريبة."
   Local Network: "اكتشاف الأجهزة على شبكتك المحلية وبث الفيديوهات إليها، ومزامنة الإعدادات والبيانات بين الأجهزة."
 
+# Entries of the Android share menu and the iOS share extension; they follow the system language.
+Share Menu:
+  Save to Favorites: حفظ في المفضلة
+  Save to Watch Later: حفظ في المشاهدة لاحقًا
+  Save to Playlist: حفظ في قائمة تشغيل
+  Save to Named Playlist: حفظ في {playlistName}
+  Add to Queue: إضافة إلى قائمة الانتظار
+  Download: تحميل
+  Open: فتح في OpenTubeX
+  Cancel: إلغاء
+  No Link: لا تحتوي هذه المشاركة على رابط.
+  Queued: سيُكمل OpenTubeX هذا في المرة القادمة التي تفتحه فيها.
+
 # Short, single-line bottom-navigation labels; keep them readable in 64px slots.
 Mobile Navigation:
   home: "الرئيسية"
@@ -3313,6 +3447,7 @@ Platforms:
     Highlight: "المقاطع البارزة"
     Upload: "الفيديوهات المرفوعة"
   Anonymous: "مجهول"
+  Category Name Unavailable: اسم الفئة غير متاح
 YouTube Account:
   "{author} replied to {commentAuthor}": "ردّ {author} على {commentAuthor}"
   Like: "إعجاب"
@@ -3348,6 +3483,10 @@ Twitch Page:
   Twitch: "Twitch"
   Search: "البحث في Twitch"
   Search Placeholder: "الفئات والقنوات"
+  Following: "المتابَعة"
+  Offline: "غير متصل"
+  No Followed Channels: "لا تتابع أي قنوات على Twitch بعد."
+  No Followed Channels Live: "لا توجد قناة من القنوات التي تتابعها تبث مباشرةً الآن."
 New Incognito Tab: علامة تبويب جديدة للتصفح المتخفي
 Incognito Tab: علامة تبويب للتصفح المتخفي
 Text Translation:
@@ -3430,3 +3569,5 @@ Emote Picker:
   No Emotes Found: لم يُعثر على رموز تعبيرية
   Subscriber Emote: "{name}، لمشتركي المستوى {tier}"
   Follower Emote: "{name}، للمتابعين"
+Hashtag:
+  Load Error: تعذّر تحميل فيديوهات هذا الوسم.

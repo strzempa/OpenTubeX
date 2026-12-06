@@ -1,4 +1,4 @@
-import { test, expect, goTo } from '../../helpers/app.mjs'
+import { test, expect, goTo, goToSettingsSection } from '../../helpers/app.mjs'
 import { mockCapacitorPhoneLayout } from '../../helpers/mobile.mjs'
 import { openMockedVideo, openPlayerOptions } from '../../helpers/player.mjs'
 import { expectImagesLoaded, fulfillVisualFixture } from '../../helpers/visual-fixtures.mjs'
@@ -117,7 +117,9 @@ test('class changes restyle only the changed element', async ({ page }) => {
 // A rule that matches content through a scrollbar's state, or state kept on
 // the scroller itself, would restyle all of the content on each update.
 test('scroller state changes restyle only the scroller', async ({ page }) => {
-  await openSettings(page)
+  // Playback is one of the longest Settings tabs, which makes a restyle of the
+  // scroller's content easy to tell apart from one of the scroller itself.
+  await goToSettingsSection(page, 'playback')
   const viewport = '.settingsContent[data-overlayscrollbars-viewport]'
   await expect(page.locator(`${viewport} > .os-scrollbar-vertical`)).toHaveClass(/os-scrollbar-visible/)
   await expectLocalRestyle(page, 'scrollbar state', viewport, { scrollbarState: true }, 30)
@@ -142,6 +144,51 @@ test('loading the player styles does not restyle the page', async ({ page }) => 
   console.log(`Loading the player styles restyled ${restyled} of ${documentSize} elements`)
   expect(documentSize, 'the page needs many elements').toBeGreaterThan(500)
   expect(restyled, 'loading the player styles restyled the page').toBeLessThan(documentSize / 10)
+})
+
+// A sibling combinator next to a universal selector, as in `* + *` or
+// `.a + *`, makes Chromium restyle all siblings of every removed element and
+// their contents, such as every notification when one is dismissed. Lazily
+// loaded views bring such rules too.
+test('removing a list item restyles only its neighbors', async ({ page }) => {
+  await page.evaluate(() => Promise.all(window.$router.getRoutes().map(route => route.components?.default?.__asyncLoader?.())))
+  const { result: listSize, events } = await traceBetweenStamps(page, 'list item removal', () => page.evaluate(() => {
+    const list = document.createElement('ul')
+    for (let i = 0; i < 100; i++) {
+      list.insertAdjacentHTML('beforeend', '<li><a href="#"><span><strong>Title</strong><span>Body</span><time>Time</time></span></a><button><span></span></button></li>')
+    }
+    document.body.append(list)
+    const flushStyles = () => getComputedStyle(list).getPropertyValue('color')
+    flushStyles()
+    console.timeStamp('list item removal start')
+    list.children[50].remove()
+    flushStyles()
+    console.timeStamp('list item removal end')
+    const size = list.querySelectorAll('*').length
+    list.remove()
+    return size
+  }))
+  const restyled = countRestyled(events)
+  console.log(`Removing a list item restyled ${restyled} of ${listSize} list elements`)
+  expect(restyled, 'removing a list item restyled its siblings').toBeLessThan(20)
+})
+
+// Anchored popups such as the notification center get their viewport limits
+// as custom properties whenever they are placed, which changes them while
+// notifications are dismissed. Inherited, each change restyled the popup's content.
+test('anchored popup placement restyles only the popup', async ({ page }) => {
+  await page.evaluate(async () => {
+    for (let index = 0; index < 60; index++) {
+      await window.ftElectron.notificationHistory.record({ kind: 'download-failed', title: `Download ${index}`, body: `Failed download ${index}`, path: '/downloads' })
+    }
+  })
+  await page.getByRole('button', { name: 'Notifications (60 unread)', exact: true }).click()
+  await expect(page.locator('.notificationCenterDropdown .notificationRow')).toHaveCount(60)
+  await expect(page.locator('.notificationCenterDropdown')).toHaveCSS('--anchor-max-top', /px$/)
+  // The popup itself and its scrollbars restyle: about 12 elements.
+  await expectLocalRestyle(page, 'anchored popup placement', '.notificationCenterDropdown', {
+    properties: ['--anchor-max-left', '--anchor-max-top']
+  }, 30)
 })
 
 test.describe('thumbnail grid', () => {

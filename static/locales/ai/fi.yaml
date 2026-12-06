@@ -324,6 +324,7 @@ Subscriptions:
     Refresh Errors: 1 kanavaa ei voitu päivittää. | {count} kanavaa ei voitu päivittää.
     Content Tabs: Alustojen sisällön välilehdet
     Unfollow: Lopeta seuraaminen
+    Invalid Channel On Platforms: Anna kanavasivun osoite palvelussa {platforms}.
 Trending:
   Music: Musiikki
   Load Error: Nousussa olevia videoita ei voitu ladata.
@@ -532,7 +533,7 @@ Settings:
     Appearance Description: Teema, asettelu, navigointi ja videoluettelot
     Content appearance: Videoluettelot ja pikkukuvat
     Layout: Asettelu
-    Playback Description: Soittimen oletukset, tekstitykset ja kanavakohtaiset asetukset
+    Playback Description: "Laatu, puskurointi, soittimen säätimet, tekstitykset ja kanavakohtaiset asetukset"
     Subscriptions Description: Syötteiden päivitys, ilmoitukset uusista videoista ja RSS-syötteet
     Downloads Description: Latauskansio, mallit, automaattiset lataukset ja pikkukuvat
     Focus: Keskittyminen
@@ -545,7 +546,7 @@ Settings:
     Accounts and Sync: "Tilit ja synkronointi"
     Accounts and Sync Description: "YouTube-tili, synkronointipalvelimen tili ja laitteiden yhdistäminen"
     Advanced: Lisäasetukset
-    Advanced Description: Taustapalvelut, puskurointi, ulkoiset työkalut, välityspalvelin ja vianmääritys
+    Advanced Description: "Taustapalvelut, ulkoiset työkalut, välityspalvelin ja vianmääritys"
     Alternative providers: Video- ja metatietojen palveluntarjoajat
     Providers: Palveluntarjoajat
     System: Järjestelmä
@@ -587,6 +588,7 @@ Settings:
     Title Lines:
       Title Lines: "Otsikon rivit"
       Unlimited: "Rajoittamaton"
+    Switch to New Tabs: "Siirry uusiin välilehtiin"
     Close Window With Last Tab: 'Sulje ikkuna, kun viimeinen välilehti suljetaan'
     Preferred Video Codec: Ensisijainen videokoodekki
     Always Use Backup Media Server: "Käytä aina varamediapalvelinta"
@@ -602,6 +604,7 @@ Settings:
       Show Icon: "Näytä kuvake"
       Close to Tray: "Sulje ilmoitusalueelle"
       Minimize to Tray: "Pienennä ilmoitusalueelle"
+    Taskbar Media Buttons: Mediapainikkeet tehtäväpalkin pikkukuvassa
     Tray required for background refresh: "Ilmoitusalueen kuvake tarvitaan, kun tilausten päivitys taustalla on käytössä."
     Show Video Menu Button: "Näytä valikkopainikkeet videoissa ja soittolistoissa"
     Show Queue Menu Buttons: "Näytä valikkopainikkeet jonossa"
@@ -633,7 +636,7 @@ Settings:
       Loading Tabs: Useiden välilehtien lataamista
       Unloading Tabs: Useiden välilehtien poistamista muistista
       Refreshing All Feeds: Monien tilausten päivittämistä
-    Remember Tab Navigation History: Muista välilehtien selaushistoria
+    Remember Tab Navigation History: "Muista välilehtien edellinen ja seuraava -historia"
     New Tab Position:
       New Tab Position: Avaa uudet välilehdet
       At the end: Lopussa
@@ -677,10 +680,10 @@ Settings:
       All Languages: Kaikki kielet
       Readable Languages: Kielet, joita osaat lukea
     Playlist View Type:
-      Playlist View Type: Soittolistan näkymätyyppi
+      Playlist View Type: "Soittolistan asettelu"
     Show Thumbnail Previews: Näytä pikkukuvien esikatselut
     Extra Thumbnail Action Button:
-      Extra Thumbnail Action Button: Pikkukuvan lisätoimintopainike
+      Extra Thumbnail Action Button: "Lisäpainike pikkukuvissa"
       None: Ei mitään
       Mark as Watched: Merkitse katsotuksi
       Copy YouTube Link: Kopioi YouTube-linkki
@@ -692,7 +695,7 @@ Settings:
       Tablet: 'Tabletti'
     Video View Type:
       Full Width: Koko leveys
-      Per-Page View Types: Sivukohtaiset asettelut
+      Per-Page View Types: "Sivukohtaiset asettelut"
       Global Setting: Käytä yleistä asetusta ({viewType})
       For Page: "Videonäkymän asettelu: {page}"
     Grid Columns:
@@ -732,6 +735,7 @@ Settings:
       Tooltip: Lataa kommentit sivun avautuessa ja lataa lisää vierittäessäsi.
     Haptic Feedback: Haptinen palaute
     Ignore System Haptics Setting: Ohita järjestelmän haptiikka-asetus
+    Share Menu Playlist: Soittolista jaetuille videoille
     Sections:
       Startup and Tabs: Käynnistys ja välilehdet
       Language and Region: Kieli ja alue
@@ -740,8 +744,9 @@ Settings:
     Content Language:
       Content Language: Sisällön kieli
       App Language: Sovelluksen kieli
+    Platforms You Use: Käyttämäsi alustat
   Context Menu Search Settings:
-    Context Menu Search Settings: Pikavalikon haku
+    Context Menu Search Settings: "Hae valitulla tekstillä"
     Description: Valitse hakukoneet, jotka näkyvät, kun napsautat valittua tekstiä hiiren kakkospainikkeella. Haut avautuvat oletusselaimessasi.
     Icon Hint: Hakukoneen käyttöönotto muodostaa yhteyden sen verkkosivustoon faviconin lataamista varten.
     Engine Name: Hakukoneen nimi
@@ -778,7 +783,7 @@ Settings:
       Bar: Palkki
       Dot: Piste (perinteinen)
     UI Density:
-      UI Density: "Käyttöliittymän tiheys"
+      UI Density: "Välistys"
       Compact: "Tiivis"
       Default: "Oletus"
       Comfortable: "Väljä"
@@ -804,7 +809,7 @@ Settings:
     Move Downloads to App Header: Siirrä lataukset sovelluksen yläpalkkiin
     Move Settings to App Header: Siirrä asetukset sovelluksen yläpalkkiin
     Hide Side Bar on Watch Pages: Piilota sivupalkki katselusivuilla
-    UI Roundness: Käyttöliittymän pyöristys
+    UI Roundness: "Kulmien pyöristys"
     Scrollbar Width: Vierityspalkin leveys
     Scroll Speed: Vieritysnopeus
     Animation Speed: Animaatioiden nopeus
@@ -825,13 +830,13 @@ Settings:
       Horizontal Bottom: Vaakasuuntaisesti alhaalla
       Vertical Left: Pystysuuntaisesti vasemmalla
       Vertical Right: Pystysuuntaisesti oikealla
-    Show Toast Timeout Indicator: Näytä ponnahdusilmoituksen jäljellä oleva aika
-    Use Grid Player Menu: Käytä soittimen ruudukkovalikkoa
+    Show Toast Timeout Indicator: "Näytä, kuinka kauan ponnahdusviestit pysyvät näkyvissä"
+    Use Grid Player Menu: "Näytä soittimen valikko ruudukkona"
     Show Progress as Notification: Näytä edistyminen ilmoituksena
     Operation in Progress: Toiminto on käynnissä
     Toast Position:
-      Test Toast: Testi-ilmoitus
-      Toast Position: Ponnahdusilmoituksen sijainti
+      Test Toast: "Näytä testiviesti"
+      Toast Position: "Ponnahdusviestien sijainti"
       Bottom Left: Alhaalla vasemmalla
       Bottom Center: Alhaalla keskellä
       Bottom Right: Alhaalla oikealla
@@ -971,7 +976,7 @@ Settings:
     Minimum Pause Before Rewinding: "Vähimmäistauko ennen kelausta"
     Mono Audio: 'Monoääni'
     Normalize Loudness: 'Normalisoi äänenvoimakkuus'
-    Pause on Stream Recovery: "Keskeytä striimin palautuksessa"
+    Pause on Stream Recovery: "Keskeytä toistovirheiden jälkeen"
     Pause When Muted: "Keskeytä mykistettäessä"
     Buffering:
       Buffering: Puskurointi
@@ -1070,8 +1075,8 @@ Settings:
     Keep Playing After Leaving Video: Jatka toistoa videosta poistumisen jälkeen
     Keep Player Visible When Scrolling: Pidä soitin näkyvissä vieritettäessä
     Keep Player Visible When Scrolling Tooltip: Soitin kiinnitetään vain, kun se vie enintään puolet ikkunan korkeudesta. Muuten, esimerkiksi puhelimissa vaakasuunnassa tai leveissä ikkunoissa, näytetään sen sijaan minisoitin.
-    Multiply Seek Interval by Playback Rate: Kerro siirtymisväli toistonopeudella
-    Show Playback Rate Adjusted Timestamp: Näytä toistonopeuteen mukautettu aikaleima
+    Multiply Seek Interval by Playback Rate: "Hyppää pidemmälle suuremmilla nopeuksilla"
+    Show Playback Rate Adjusted Timestamp: "Näytä toistonopeuden mukaan muutetut ajat"
     Use YouTube-style Shorts: Käytä YouTube-tyylisiä Shortseja
     Loop Shorts: Toista Shorts-videot jatkuvasti
     Autoplay Next Short: Toista seuraava Shorts-video automaattisesti
@@ -1079,7 +1084,7 @@ Settings:
     Skip Silence: Ohita hiljaisuus
     Enable Skip Silence by Default: Ota hiljaisuuden ohitus oletuksena käyttöön
     Enable Video Zoom: Ota videon zoomaus käyttöön
-    Enable Seek History: Ota siirtymähistoria käyttöön
+    Enable Seek History: "Muista, mistä kohdasta hyppäsit"
     Voice-over Translation:
       Title: Päällepuhuttu käännös
       Attribution: (Yandexin tarjoama)
@@ -1131,6 +1136,7 @@ Settings:
       Timestamp Notes: Aikaleimamuistiinpanot
       Volume: Äänenvoimakkuus
       Seeking: Kelaus
+      Video and Audio: "Video ja ääni"
     Enable FCast: "Ota FCast käyttöön"
     Ask Before Preloading Large Playlists: "Kysy ennen suurten soittolistojen esilatausta"
     Timestamp Notes:
@@ -1164,6 +1170,13 @@ Settings:
       Cast To: Suoratoista kohteeseen
       Hide Video Description: Muuttaa videon mustaksi sen toiston jatkuessa
     Auto Select Dubs: Toista jälkiäänitettyinä videot kielillä, joita et osaa lukea
+    Data Saver:
+      Data Saver: "Datansäästö"
+      Description: "Käyttää vähemmän dataa heikomman videolaadun, pienempien pikkukuvien ja vähäisemmän puskuroinnin avulla."
+      Off: "Pois"
+      Metered: "Käytön mukaan laskutettavissa verkoissa"
+      Always: "Aina"
+      Custom: "Mukautettu"
   Channel Settings:
     Channel Settings: Kanava-asetukset
     Channel Settings Description: Muista katselun aikana valitsemasi asetukset kanavakohtaisesti, jotta niitä käytetään uudelleen, kun katsot seuraavan kerran saman kanavan videota.
@@ -1333,7 +1346,7 @@ Settings:
     Week Starts On: Viikon ensimmäinen päivä
     Cache Video Metadata: Metatietohistoria
     Cache Video Metadata Tooltip: Säilyttää tuettujen videoiden metatietojen kaikki versiot, kuten nimet, pikkukuvat ja kuvaukset. Säilyttää myös tilausten syötteissä näkyvät nimet. Tämä on oletuksena poissa käytöstä, koska metatietohistoria vie enemmän levytilaa.
-    Watched Percentage Threshold: Katsotuksi merkitsemisen raja
+    Watched Percentage Threshold: "Merkitse video katsotuksi, kun katsottu"
     Watched Percentage Threshold Tooltip: Video merkitään katsotuksi, kun valittu prosenttiosuus on saavutettu ja videota on jäljellä enintään 2 minuuttia. Jos rajaksi valitaan 0 %, video merkitään katsotuksi toiston alkaessa. Jos rajaksi valitaan 100 %, video merkitään katsotuksi toiston päättyessä.
     Clear Video Metadata Cache: Tyhjennä videon metatietovälimuisti
     Are you sure you want to clear the video metadata cache?: Haluatko varmasti poistaa välimuistissa olevat videoiden nimet, pikkukuvat ja kuvaukset?
@@ -1356,7 +1369,7 @@ Settings:
     Clear Download History Confirmation: Tyhjennetäänkö kaikki valmistuneiden latausten tietueet?
     Download Files Stay On Disk: Ladatut tiedostot säilyvät levyllä, mutta ne eivät enää näy Lataukset-sivulla.
     Clear Records: Tyhjennä tietueet
-    Replaceable Caches: Korvattavat välimuistit
+    Replaceable Caches: "Väliaikaiset tiedot"
     Application Caches: Sovelluksen välimuistit
     Browser Caches: Selaimen välimuistit
     Browser Caches Hint: Chromiumin HTTP-, GPU-, koodi-, varjostin-, service worker- ja sanastovälimuistit.
@@ -1370,17 +1383,17 @@ Settings:
     Clear Subscription Feed Cache: Tyhjennä tilausten ja syötteiden välimuisti
     Clear Subscription Feed Cache Confirmation: Tyhjennetäänkö tilausten ja syötteiden välimuisti?
     Subscription Feed Cache Effect: Tilaussyötteet saattavat näyttää tyhjiltä seuraavaan päivitykseen asti. Tilaukset ja profiilit eivät muutu.
-    Session Search Cache: Istunnon hakuvälimuisti
+    Session Search Cache: "Viimeaikaiset hakutulokset"
     In Memory: Muistissa
     Session Search Cache Description: '{count} haku on tallennettu muistiin, jotta takaisin siirtyminen olisi nopeampaa. Välimuisti tyhjennetään, kun OpenTubeX suljetaan. | {count} hakua on tallennettu muistiin, jotta takaisin siirtyminen olisi nopeampaa. Välimuisti tyhjennetään, kun OpenTubeX suljetaan.'
     Clear Session Search Cache: Tyhjennä istunnon hakuvälimuisti
     Clear Session Search Cache Confirmation: Tyhjennetäänkö istunnon hakuvälimuisti?
     Session Search Cache Effect: Välimuistissa olevat tulossivut poistetaan. Tallennettu hakuhistoria säilyy ennallaan.
-    HTTP Cache: HTTP-välimuisti
+    HTTP Cache: "Verkon välimuisti"
     HTTP Cache Description: Electron tallentaa verkkovastaukset levylle, jotta toistuvat pyynnöt voidaan ladata lataamatta samoja tietoja uudelleen. OpenTubeX luo välimuistin tarvittaessa uudelleen.
     Managed By Electron: Electronin hallinnoima
-    Clear HTTP Cache: Tyhjennä HTTP-välimuisti
-    Clear HTTP Cache Confirmation: Tyhjennetäänkö Electronin HTTP-välimuisti?
+    Clear HTTP Cache: "Tyhjennä verkon välimuisti"
+    Clear HTTP Cache Confirmation: "Tyhjennetäänkö verkon välimuisti?"
     HTTP Cache Effect: Kuvat ja muut verkkoresurssit saattavat latautua kerran tavallista hitaammin, kun välimuisti luodaan uudelleen.
     Tab Image Cache: Välilehtien pikkukuvat ja kanavien profiilikuvat
     Tab Image Cache Description: Tallentaa avointen ja palautettujen välilehtien esikatselukuvat ja kanavien profiilikuvat. OpenTubeX luo ne uudelleen välilehtiä käytettäessä.
@@ -1425,10 +1438,11 @@ Settings:
   Subscription Settings:
     Open Profile Manager: Avaa profiilin hallinta
     Refresh These Feeds Together: "Päivitä nämä syötteet yhdessä"
+    Show in New Content Feed: "Näytä uuden sisällön syötteessä"
     Fetch Feed on Startup: Hae syöte käynnistettäessä
     Show New Content Feed: Näytä uuden sisällön syöte
     RSS Feeds: RSS-syötteet
-    Enable RSS Feeds: Ota RSS-syötteet käyttöön muille alustoille
+    Enable RSS Feeds: "Seuraa muiden verkkosivustojen RSS-syötteitä"
     Manage RSS Feeds: Hallitse RSS-syötteitä
     Show New Content Indicators: Näytä uuden sisällön ilmaisimet
     Show Scheduled Live Streams / Premieres First: Näytä ajastetut suorat lähetykset ja ensi-illat ensin
@@ -1499,7 +1513,7 @@ Settings:
       Hide: Piilota
       Collapsed: Supistettu
       Expanded: Laajennettu
-    Playing Interface Hide Delay: Käyttöliittymän piilotusviive toiston aikana
+    Playing Interface Hide Delay: "Piilota säätimet toiston aikana viiveellä"
     Hide Startup Splash: Piilota käynnistysruutu
     Hide Header Sync Indicator: Piilota sovelluksen otsakepalkin synkronoinnin ilmaisin
     Hide Repeat Stats: Piilota toistotilastot
@@ -1518,8 +1532,8 @@ Settings:
     Hide Paid Promotion Badge: Piilota maksetun mainonnan tunnus
     Show Player Controls: Näytä soittimen säätimet
     Show Video Title: Näytä videon nimi
-    Show Bottom Right Actions Dock: Näytä toimintopalkki oikeassa alakulmassa
-    Paused Interface Hide Delay: Keskeytetyn käyttöliittymän piilotusviive
+    Show Bottom Right Actions Dock: "Näytä toiminnot oikeassa alakulmassa"
+    Paused Interface Hide Delay: "Piilota säätimet tauon aikana viiveellä"
     Hide Channel Shows: Piilota kanavan Ohjelmat-välilehti
     Rows:
       Video Lists: Videoluettelot
@@ -1539,7 +1553,7 @@ Settings:
       Watched in Subscriptions: Katsotut videot tilauksissa
       Watched in Search and Recommendations: Katsotut videot haussa ja suosituksissa
       Startup Splash: Käynnistysruutu
-      Header Sync Indicator: Otsakepalkin synkronoinnin ilmaisin
+      Header Sync Indicator: "Synkronoinnin tila"
       Featured Channels: Esillä olevat kanavat
       Likes and Dislikes: Tykkäykset ja eitykkäykset
       Comment Likes: Kommenttien tykkäykset
@@ -1554,6 +1568,14 @@ Settings:
       A-B Repeat: A-B-toisto
       Full Screen Video Title: Videon nimi koko ikkunan ja koko näytön tilassa
     Show Watch Dates: Näytä katselupäivät
+    Minimum Views in Search Results: Hakutulosten vähimmäiskatselukerrat
+    Level:
+      Level: "Piilota häiriötekijät"
+      Description: "Kevyt piilottaa suositukset. Tiukka piilottaa lisäksi kommentit, live-keskustelun, katselu-, tykkäys- ja tilaajamäärät sekä Shortsit."
+      Off: "Pois"
+      Light: "Kevyt"
+      Strict: "Tiukka"
+      Custom: "Mukautettu"
   Data Settings:
     Backup separate profile data: "Tämä varmuuskopio sisältää myös {count} erillisen profiilin tiedot, jotka palautetaan kyseiseen profiiliin. | Tämä varmuuskopio sisältää myös {count} erillisen profiilin tiedot, jotka palautetaan kyseisiin profiileihin."
     Subscription cache file: "Tämä tiedosto tallentaa välimuistiin vain tilaustesi videot, ei kanavia. Valitse sen sijaan profiles.db tai tilausten vienti."
@@ -1622,6 +1644,21 @@ Settings:
     Export: "Vie"
     Import backup formats: "Tuetut muodot: OpenTubeX (.zip), NewPipe-varmuuskopio (.zip)"
   Sync Settings:
+    Unsupported Sync Data: 'Ei-tuettuja tai virheellisiä salattuja synkronointitietoja'
+    Incorrect Privacy Passphrase: 'Väärä tietosuojan tunnuslause tai vioittuneet synkronointitiedot'
+    Session Expired: 'Synkronointipalvelimen istunto on vanhentunut. Kirjaudu uudelleen sisään jatkaaksesi synkronointia.'
+    Privacy Passphrase Too Short: 'Tietosuojan tunnuslauseen on oltava vähintään 12 merkkiä pitkä'
+    Privacy Passphrase Matches Password: 'Tietosuojan tunnuslauseen on oltava eri kuin tilin salasana'
+    Recovery Phrase Typo: 'Tämä näyttää palautuslauseelta, jossa on kirjoitusvirhe. Tarkista jokainen sana ja niiden järjestys.'
+    Server Temporarily Unavailable: 'Synkronointipalvelin ei ole tilapäisesti käytettävissä (HTTP {status}). Synkronointia yritetään myöhemmin uudelleen.'
+    Server Timed Out: 'Synkronointipalvelimen pyyntö aikakatkaistiin'
+    Changed During Sync:
+      Subscriptions: 'Tilaukset muuttuivat synkronoinnin aikana. Yritä uudelleen.'
+      Subscription Settings: 'Tilausten asetukset muuttuivat synkronoinnin aikana. Yritä uudelleen.'
+      Profiles: 'Profiilit muuttuivat synkronoinnin aikana. Yritä uudelleen.'
+      Playlist: 'Soittolista muuttui synkronoinnin aikana. Yritä uudelleen.'
+      Watch History: 'Katseluhistoria muuttui synkronoinnin aikana. Yritä uudelleen.'
+    Newer Sync Data: 'Synkronointitiedot on tallentanut uudempi OpenTubeX-versio. Päivitä OpenTubeX tällä laitteella synkronoidaksesi.'
     Signed Out After Restore: 'Synkronoinnista kirjauduttiin ulos, koska nämä sovelluksen tiedot palautettiin varmuuskopiosta tai toisesta laitteesta. Kirjaudu uudelleen sisään synkronoidaksesi tämän laitteen.'
     Revoke Session Tabs Warning: "Myös tämän laitteen synkronoidut välilehtijoukot poistetaan."
     Revoke Session Partial Failure: "Synkronoidut välilehtijoukot poistettiin, mutta käyttöoikeuden peruuttamista ei voitu vahvistaa. Yritä peruuttaa käyttöoikeus uudelleen."
@@ -1826,10 +1863,13 @@ Settings:
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Näytä DeArrow-merkki aina
     Segment Categories: Segmenttiluokat
+    Enable SponsorBlock Description: "Ohittaa sponsoroidut osiot, introt ja muut videoiden osat, jotka SponsorBlock-yhteisö on merkinnyt."
+    Enable SponsorBlock Submission Description: "Voit merkitä soittimessa osioita ja jakaa ne muiden katsojien kanssa."
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Ota Return YouTube Dislike käyttöön
     Return YouTube Dislike Url: API-URL
+    Enable Return YouTube Dislike Description: "Näyttää arvioidut ei-tykkäysmäärät Return YouTube Dislike -projektista."
   Password Dialog:
     Incorrect Password: Virheellinen salasana
     Unlock: Avaa lukitus
@@ -1850,7 +1890,7 @@ Settings:
     Off: "Pois"
   AiSList Settings:
     AiSList Settings: AiSList
-    Hide AI Slop Channels: Piilota tekoälyroskaa julkaisevat kanavat
+    Hide AI Slop Channels: "Piilota kanavat, jotka julkaisevat hätäisesti tehtyjä tekoälyvideoita"
     Hide AI Slop Channels Tooltip: Piilottaa yhteisön ylläpitämällä AiSList-estolistalla (aisloplist.com) olevat kanavat hakutuloksista, Nousussa-osiosta ja suosituksista sekä merkitsee sen varoituslistalla olevien kanavien videot. Tilauksiin tämä ei vaikuta. Listat ladataan GitHubista kerran päivässä, ja ne koskevat vain paikallisella API:lla ladattuja tuloksia.
     Downloading: Ladataan listoja…
     Failed to Download: Listojen lataaminen epäonnistui
@@ -1876,6 +1916,69 @@ Settings:
     Earn Channel Points: "Ansaitse kanavapisteitä ja katseluputkia"
     Synced: Synkronoitu Twitchin kanssa
     Sync Failed: "Synkronointi Twitchin kanssa epäonnistui: {error}"
+  Advanced Options: "Lisäasetukset"
+  Related Settings: "Aiheeseen liittyvät asetukset"
+  Turn Off Elsewhere: "Voit muuttaa tätä, kun poistat asetuksen ”{setting}” käytöstä kohdassa {location}."
+  Turn On Elsewhere: "Voit muuttaa tätä, kun otat asetuksen ”{setting}” käyttöön kohdassa {location}."
+  Search Keywords:
+    SponsorBlock Settings:
+      Enable SponsorBlock: "mainokset, sponsorit, ohita sponsorit, introt, outrot, itsensä mainostaminen"
+      UseDeArrowTitles: "klikkiotsikot, clickbait, harhaanjohtavat otsikot"
+      UseDeArrowThumbnails: "klikkien kalastelu, clickbait, harhaanjohtavat pikkukuvat"
+    Return YouTube Dislike Settings:
+      Enable Return YouTube Dislike: "ei-tykkäykset, dislike, peukut alas, arviot"
+    Theme Settings:
+      Theme and Colors: "tumma tila, vaalea tila, yötila, värit, teema"
+      Font Size: "tekstin koko, isompi teksti, pienempi teksti, fontti"
+      UI Scale: "zoomaus, koko, suurenna, pienennä"
+      TV Layout: "televisio, telkkari, kaukosäädin, sohva"
+    Parental Control Settings:
+      Show Family Friendly Only: "lapset, perhe, lasten turvallisuus, lapsilukko"
+    General Settings:
+      Locale Preference: "kieli, näyttökieli, käyttöliittymän kieli"
+      Reduced Motion:
+        Reduced Motion: "animaatiot, liike, matkapahoinvointi"
+      Data Saver Thumbnails: "mobiilidata, datan säästö, käytön mukaan laskutettava"
+      Check for Updates: "päivitys, uusi versio"
+      Default Landing Page: "etusivu, aloitussivu, kotisivu"
+    Player Settings:
+      Default Quality:
+        Default Quality: "resoluutio, tarkkuus, laatu, HD, 1080p, 4K"
+      Data Saver:
+        Data Saver: "mobiilidata, käytön mukaan laskutettava, kaistanleveys, datan säästö, hidas netti"
+      Buffering:
+        Preset: "pätkiminen, nykiminen, viive, sujuva toisto, mobiilidata"
+      Turn on Subtitles by Default: "tekstitys, tekstit, CC"
+      Play Next Video: "automaattinen toisto, autoplay, seuraava video"
+      Autoplay Videos: "automaattinen toisto, autoplay, toiston aloitus"
+      Use YouTube-style Shorts: "reels, lyhyet videot, pystyvideot"
+      Default Playback Rate: "nopeus, nopeammin, hitaammin"
+      Auto Picture in Picture:
+        Auto Picture in Picture: "PiP, kelluva ikkuna, kuva kuvassa, minisoitin"
+      Normalize Loudness: "äänenvoimakkuus, kova, hiljainen, ääni"
+    Privacy Settings:
+      Remember History: "katseluhistoria, seuranta, yksityisyys"
+    Proxy Settings:
+      Enable Tor / Proxy: "VPN, Tor, sensuuri, välityspalvelin"
+    Download Settings:
+      Enable Downloads: "offline, ilman yhteyttä, tallenna videot, lataa"
+    Password Settings:
+      Set Password: "lukitus, PIN, salasana, suojaa asetukset"
+    Distraction Free Settings:
+      Level:
+        Level: "keskittymistila, minimalistinen, suositukset, kommentit"
+      Digital Wellbeing:
+        Grayscale: "mustavalkoinen, harmaasävy"
+        Daily Watch Time Limit: "ruutuaika, aikaraja"
+        Take a Break Reminder: "ruutuaika, tauko"
+        Bedtime Reminder: "uni, yö, nukkumaanmeno"
+      Blocked Items:
+        Blocked Items: "estä, estolista"
+      Hide Channels: "estä kanavat, estolista"
+    Sync Settings:
+      Enable Sync: "muut laitteet, puhelin, tietokone"
+    Data Settings:
+      Export backup: "siirto uuteen laitteeseen, varmuuskopio, tallenna tiedot"
 Tutorial:
   Skip: Ohita
   Next: Seuraava
@@ -1906,6 +2009,9 @@ Tutorial:
     Description: Profiilivalikosta löydät pika-asetukset, lataukset ja kaikki muut asetukset. Vaihda profiilia napsauttamalla sitä hiiren kakkospainikkeella.
     Touch Description: Profiilivalikosta löydät pika-asetukset, lataukset ja kaikki muut asetukset. Vaihda profiilia painamalla sitä pitkään.
     Remote Description: Profiilivalikosta löydät pika-asetukset, lataukset ja kaikki muut asetukset. Vaihda profiilia pitämällä sitä painettuna.
+  Platforms:
+    Title: Mitä alustoja käytät?
+    Description: YouTuben lisäksi OpenTubeX voi hakea ja seurata kanavia näillä alustoilla. Poista valinta niiltä, joita et käytä, jotta ne eivät ole tiellä. Voit muuttaa tätä asetuksissa milloin tahansa.
 About:
   Project: Projekti
   Community: Yhteisö
@@ -1983,15 +2089,18 @@ Channel:
   All Results: Kaikki
   Posts:
     Original post unavailable: "Alkuperäinen julkaisu ei ole saatavilla"
+    Post unavailable: "Tämä julkaisu on poistettu tai sitä ei ole olemassa"
     Members-only video hidden by OpenTubeX: "OpenTubeX piilotti vain jäsenille tarkoitetun videon"
     Video hidden by OpenTubeX because of its title: "OpenTubeX piilotti videon, koska sen otsikko sisältää piilotettua tekstiä"
     Correct: "Oikein"
     Incorrect: "Väärin"
+    Post Load Error: Julkaisua ei voitu ladata.
   Shows:
     Shows: Ohjelmat
     This channel does not currently have any shows: Tällä kanavalla ei ole tällä hetkellä ohjelmia
   Show refresh errors: "Näytä päivitysvirheet"
   Track removed videos: Seuraa kadonneita videoita
+  Tab Load Error: Tätä välilehteä ei voitu ladata.
 Video:
   RegionRestricted: 'Tämä video ei ole saatavilla maassasi.'
   RegionRestrictedAvailableIn: 'Tämä video ei ole saatavilla maassasi. Se on saatavilla vain seuraavissa maissa: {countries}.'
@@ -2033,6 +2142,7 @@ Video:
     Previous Version: Edellinen {number}
     Empty: (tyhjä)
   Fetching Streams: Haetaan mediavirtoja yt-dlp:llä…
+  yt-dlp Rate Limit Fallback: "YouTube rajoittaa yhteytesi pyyntöjä, joten yt-dlp latasi tämän videon toisella tavalla, mahdollisesti heikommalla laadulla."
   Waiting For Connection: "Palvelimeen ei saatu yhteyttä. Yritetään automaattisesti uudelleen…"
   Retry Now: "Yritä nyt uudelleen"
   Transcript:
@@ -2091,6 +2201,7 @@ Video:
   Close Live Chat Replay: Sulje livechatin tallenne
   Live Chat Settings: Livechatin asetukset
   Show Live Chat Timestamps: Näytä aikaleimat
+  Show Chat Badges: Näytä merkit
   Chat Emotes:
     Twitch: Twitch-hymiöt
     BetterTTV: BetterTTV-hymiöt
@@ -2378,6 +2489,9 @@ Video:
   IP block account hint: OpenTubeX voi toistaa nämä videot myös YouTube-tililläsi. Kirjaudu sisään kohdassa Asetukset > Tilit ja synkronointi.
   Retry With YouTube Account: Yritä uudelleen YouTube-tilillä
   Watched On: Katsottu {date}
+  Expires: Vanhenee {time}
+  Muted Duration: 'Mykistetty: {duration}'
+  Video Title Unavailable: Videon nimeä ei ole saatavilla
 Playlist:
   Playlist Already Preloaded: "Kaikki soittolistan videot on jo esiladattu"
   Playlist Preload Progress: "Esiladataan videoita: {completed}/{requested}"
@@ -2393,6 +2507,7 @@ Playlist:
   Playlist Added to Queue: "Soittolista lisättiin jonoon"
   Sort By:
     Default: Oletus
+  Playlist Title Unavailable: Soittolistan nimeä ei ole saatavilla
 Change Format:
   yt-dlp Error Template: "yt-dlp ei voinut toimittaa suoratoistovirtoja: {error}"
   Local Video File: Paikallinen videotiedosto
@@ -2419,6 +2534,8 @@ Share:
   No YouTube Link: "Jaettu teksti ei sisällä tuettua YouTube-linkkiä."
   Loading Video Information: "Ladataan videon tietoja…"
   Video Information Failed: "Videon tietoja ei voitu ladata. Yritä uudelleen tai avaa linkki."
+  No YouTube Video: Jaettu teksti ei sisällä YouTube-videon linkkiä.
+  Playlist Not Found: Luo soittolista, johon jaetut videot tallennetaan.
   Share Link: "Jaa linkki"
   Share failed: "Linkin jakaminen epäonnistui"
   Timestamp Link Copied: Aikaleiman sisältävä linkki kopioitiin leikepöydälle
@@ -2646,6 +2763,7 @@ Tooltips:
       Automaattinen toistaa useimmat videot YouTuben visionOS-asiakasohjelman kautta, joka käynnistyy nopeammin ja tukee automaattista laatua. Suorat lähetykset ja videot, joita se ei voi toistaa, käyttävät SABRia.
       Vain SABR käyttää aina YouTuben verkkoasiakasohjelmaa, joka käynnistyy hitaammin eikä tue automaattista laatua.
     Title Lines: "Lyhentää videoiden ja soittolistojen otsikot luetteloissa ja ruudukoissa valittuun rivimäärään kolmella pisteellä, jotta kortit ovat yhtenäisempiä. Näet koko otsikon viemällä osoittimen sen päälle."
+    Switch to New Tabs: "”Avaa uudessa välilehdessä” siirtyy uuteen välilehteen sen sijaan, että avaisi sen taustalle. Linkin keskipainikkeella napsauttaminen avaa sen edelleen taustalle."
     Close Window With Last Tab: 'Kun tämä on pois päältä, viimeisen välilehden sulkeminen avaa sen sijaan uuden välilehden, joten ikkuna pysyy auki, kunnes suljet sen.'
     Preferred Video Codec: |
       Automaattinen tila suosii koodekkeja, joita laitteesi voi purkaa laitteistolla.
@@ -2678,8 +2796,10 @@ Tooltips:
     Proxy Videos Through Yattee Server: Välittää video- ja äänivirrat palvelimen kautta. Pidä tämä päällä, ellei palvelin käytä samaa internetyhteyttä kuin sinä, sillä YouTube toimittaa mediavirrat vain osoitteeseen, joka pyysi niitä. Pikkukuvat ladataan aina suoraan YouTubesta.
     Notifications: Valitse, miten OpenTubeX ilmoittaa suoratoistoista, uusista latauksista ja automaattisista latauksista. Asetuksella Järjestelmä ja sovelluksessa ilmoitukset näkyvät OpenTubeXissa, kun käytät sitä, ja muuten järjestelmäilmoituksina, ja kello säilyttää ne. Pois piilottaa myös ilmoitusasetukset.
     Ignore System Haptics Setting: Värise pitkillä painalluksilla ja eleillä, vaikka kosketuspalaute olisi poistettu käytöstä Androidin asetuksista.
+    Share Menu Playlist: Järjestelmän jakovalikon soittolistakohta tallentaa videot tähän soittolistaan.
     Content Language: Kieli, jolle YouTube kääntää videoiden nimet ja kuvaukset, jos niille on käännös, ja jota se käyttää päivämäärissä ja määrissä. Koskee vain paikallista APIa.
     Untranslated Languages: ”Kielet, joita osaat lukea” säilyttää YouTuben käännökset muunkielisten videoiden nimistä, kuvauksista ja luvuista sekä muunkielisten kanavien kuvauksista. Osaat lukea sovelluksen kieltä, sisällön kieltä ja kieliä, jotka on lisätty kohdassa ”Kääntäminen”. Videon kieli saadaan sen äänestä, kun YouTube ilmoittaa sen, muuten se tunnistetaan tekstistä. Kanavien nimet näytetään aina alkuperäisinä.
+    Platforms You Use: OpenTubeX tarjoaa haun, kanavasivut ja seuraamisen vain valituille alustoille. Muilla alustoilla seuraamasi kanavat pysyvät tallessa ja palaavat, kun valitset niiden alustan uudelleen. YouTube on aina käytössä.
   Proxy Settings:
     IP Block Recovery Script Path: Komentosarjatiedosto, joka suoritetaan IP-eston havaitsemisen jälkeen. OpenTubeX odottaa suorituksen päättymistä ja lataa sitten videon uudelleen. Jos varamenetelmä on käytössä, komentosarja suoritetaan vain, jos myös varamenetelmä epäonnistuu.
   Player Settings:
@@ -2703,7 +2823,6 @@ Tooltips:
     Voice-over Translation: Lähettää videon tunnuksen, keston ja valitun kielen epäviralliseen Yandexin selostuskäännöspalveluun, kun pyydät käännöstä. Oletusarvoisesti pois käytöstä.
     Hold to Speed Up: Voit kertoa nykyisen toistonopeuden tilapäisesti valitulla arvolla pitämällä välilyöntiä tai hiiren ykköspainiketta painettuna soittimen päällä.
     Ambient Mode: Sulauttaa videon värit soitinta ympäröivään alueeseen.
-    Default Volume: Ei käytettävissä, kun äänenvoimakkuuden muistaminen on käytössä. Poista äänenvoimakkuuden muistaminen käytöstä, jos haluat määrittää videoille kiinteän aloitusäänenvoimakkuuden.
     Parallel Segment Loading: |
       Samanaikaisesti ennen toistoa ladattavien video- ja äänisegmenttien määrä.
       Suuremmat arvot voivat auttaa hitailla tai epävakailla yhteyksillä, mutta ne käyttävät enemmän kaistanleveyttä ja muistia.
@@ -2749,8 +2868,10 @@ Tooltips:
     Shorten View Counts: Näyttää katselu-, kommentti- ja kommenttien tykkäysmäärät YouTuben valmiiksi pyöristämässä lyhyessä muodossa, esimerkiksi 14 t. 14 000:n sijaan. Tarkat määrät näytetään aina kokonaisina.
     Blocked Items: Piilota poistaa alla olevia listoja vastaavat videot, soittolistat ja kanavat. Sumenna näyttää ne sumennettuina, kunnes paljastat ne. Näytä ohittaa listat.
     Show Watch Dates: Näyttää videoluetteloissa katsottujen videoiden alla, milloin katsoit ne viimeksi.
+    Minimum Views in Search Results: Piilottaa hakutuloksista videot, joilla on vähemmän katselukertoja, ja lataa lisää tuloksia niiden tilalle. Videot, joiden katselukertoja ei tiedetä, suorat lähetykset, tulevat ensiesitykset, kanavat ja soittolistat pysyvät näkyvissä.
   Subscription Settings:
     Refresh These Feeds Together: "Kun päivität yhden valituista syötteistä, muut valitut syötteet päivittyvät heti sen jälkeen. Automaattiset päivitykset noudattavat edelleen kunkin syötteen omaa väliä."
+    Show in New Content Feed: "Uudet-välilehti ja aloitussivun Uutta edellisen käynnin jälkeen -osio näyttävät vain valitut sisältötyypit."
     Fetch Feed on Startup: Kun asetus on käytössä, OpenTubeX hakee tilausnäkymän automaattisesti käynnistyessään ja uuden ikkunan avautuessa.
     Show New Content Feed: Näyttää Uudet-välilehden, joka sisältää tilausnäkymän kohteet, joita ei ollut edellisellä hakukerralla.
     Enable RSS Feeds: Näyttää Tilaukset-sivulla RSS-välilehden, jossa on RSS- tai Atom-syötteiden kohteet, jotta voit seurata sisällöntuottajia muilla alustoilla. Sen kohteet avataan yt-dlp:llä.
@@ -2773,8 +2894,8 @@ Tooltips:
     Only Show Important Notifications: Piilottaa sovelluksen sisäiset ilmoitukset, jotka vain vahvistavat toiminnon tai kertovat tilasta, mukaan lukien ilmoitukset, joissa on Kumoa-vaihtoehto. Virheet, varoitukset, asettamasi muistutukset ja päätöstä vaativat ilmoitukset, kuten päivityskehotteet, näytetään edelleen. Taustatoimintojen edistyminen, kuten tilausten päivitys, näytetään ilmoituksen sijaan yleisessä edistymispalkissa. Järjestelmäilmoituksiin tämä ei vaikuta.
     Visible Search Suggestions: "Määrittää, montako hakuhistorian merkintää ja ehdotusta hakupalkki näyttää ennen kuin sen luetteloa täytyy vierittää. Luettelo ei koskaan ulotu ikkunan alareunan yli."
     Tab Width: Tekee vaakasuuntaisen välilehtipalkin kaikista välilehdistä yhtä leveitä. Automaattinen sovittaa kunkin välilehden leveyden sen nimeen.
-    Thumbnail Size: "Muuttaa videoiden pikkukuvien kokoa ruudukoissa ja luetteloissa. Ruudukot, joissa on kiinteä sarakemäärä tai Koko leveys -näkymä, täyttävät sen sijaan jokaisen rivin, joten siellä se muuttaa vain luetteloiden pikkukuvia ja Shortseja. Puhelimen kokoisissa ikkunoissa ruudukon pikkukuvat rajoitetaan 100 %:iin."
-    Playlist Thumbnail Size: "Muuttaa videoiden pikkukuvien kokoa soittolistasivuilla. Ruudukot, joissa on kiinteä sarakemäärä tai Koko leveys -näkymä, täyttävät sen sijaan jokaisen rivin, joten siellä se muuttaa vain luetteloiden pikkukuvia ja Shortseja. Puhelimen kokoisissa ikkunoissa ruudukon pikkukuvat rajoitetaan 100 %:iin."
+    Thumbnail Size: "Muuttaa videoiden pikkukuvien kokoa ruudukoissa ja luetteloissa. Ruudukot, joissa on kiinteä sarakemäärä tai Koko leveys -asettelu, täyttävät sen sijaan jokaisen rivin, joten siellä se muuttaa vain luetteloiden pikkukuvia ja Shortseja. Puhelimen kokoisissa ikkunoissa ruudukon pikkukuvat rajoitetaan 100 %:iin."
+    Playlist Thumbnail Size: "Muuttaa videoiden pikkukuvien kokoa soittolistasivuilla. Ruudukot, joissa on kiinteä sarakemäärä tai Koko leveys -asettelu, täyttävät sen sijaan jokaisen rivin, joten siellä se muuttaa vain luetteloiden pikkukuvia ja Shortseja. Puhelimen kokoisissa ikkunoissa ruudukon pikkukuvat rajoitetaan 100 %:iin."
     UI Density: "Muuttaa välistystä luetteloissa, valikoissa, sivupalkissa ja asetuksissa."
     Show Progress as Notification: Näyttää taustatoimintojen, kuten tilausten päivityksen ja ylläpidettyjen työkalujen latausten, etenemisen jatkuvassa ilmoituksessa yleisen edistymispalkin sijaan.
     Always Show Scrollbars: Pitää vierityspalkit aina näkyvissä. Kun asetus on poistettu käytöstä, ne häipyvät pian hiiren liikkeen pysähdyttyä ja tulevat uudelleen näkyviin heti, kun hiirtä liikutetaan.
@@ -3111,6 +3232,19 @@ Native Permissions:
   Local Network Denied: "Lähellä olevien laitteiden käyttöoikeus evättiin."
   Local Network: "Etsi lähiverkon laitteita ja suoratoista niihin videoita sekä synkronoi asetukset ja tiedot laitteiden välillä."
 
+# Entries of the Android share menu and the iOS share extension; they follow the system language.
+Share Menu:
+  Save to Favorites: Tallenna suosikkeihin
+  Save to Watch Later: Tallenna Katso myöhemmin -listaan
+  Save to Playlist: Tallenna soittolistaan
+  Save to Named Playlist: Tallenna listaan {playlistName}
+  Add to Queue: Lisää jonoon
+  Download: Lataa
+  Open: Avaa OpenTubeX:ssä
+  Cancel: Peruuta
+  No Link: Tämä jako ei sisällä linkkiä.
+  Queued: OpenTubeX viimeistelee tämän, kun avaat sen seuraavan kerran.
+
 # Short, single-line bottom-navigation labels; keep them readable in 64px slots.
 Mobile Navigation:
   home: "Koti"
@@ -3259,6 +3393,7 @@ Platforms:
     Highlight: "Kohokohdat"
     Upload: "Lataukset"
   Anonymous: "Anonyymi"
+  Category Name Unavailable: Kategorian nimeä ei ole saatavilla
 YouTube Account:
   "{author} replied to {commentAuthor}": "{author} vastasi käyttäjälle {commentAuthor}"
   Like: "Tykkää"
@@ -3294,6 +3429,10 @@ Twitch Page:
   Twitch: "Twitch"
   Search: "Hae Twitchistä"
   Search Placeholder: "Kategoriat ja kanavat"
+  Following: "Seuratut"
+  Offline: "Offline"
+  No Followed Channels: "Et seuraa vielä yhtään Twitch-kanavaa."
+  No Followed Channels Live: "Yksikään seuraamistasi kanavista ei ole juuri nyt livenä."
 New Incognito Tab: Uusi incognito-välilehti
 Incognito Tab: Incognito-välilehti
 Text Translation:
@@ -3376,3 +3515,5 @@ Emote Picker:
   No Emotes Found: Hymiöitä ei löytynyt
   Subscriber Emote: "{name}, tason {tier} tilaajille"
   Follower Emote: "{name}, seuraajille"
+Hashtag:
+  Load Error: Tämän aihetunnisteen videoita ei voitu ladata.

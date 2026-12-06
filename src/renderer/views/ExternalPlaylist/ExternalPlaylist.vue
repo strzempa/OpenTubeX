@@ -4,21 +4,21 @@
       v-if="isLoading"
       :fullscreen="true"
     />
-    <FtCard
+    <FtStatusMessage
       v-else-if="!playlist"
+      card
       class="card"
+      v-bind="platformErrorAppearance(null, notFound)"
+      :message="notFound ? t('Platforms.Playlist Not Found') : t('Platforms.Load Error', { platform: platform?.name ?? '' })"
     >
-      <p class="message">
-        {{ notFound ? t('Platforms.Playlist Not Found') : t('Platforms.Load Error', { platform: platform?.name ?? '' }) }}
-      </p>
-      <FtFlexBox>
-        <FtButton
-          :label="t('User Playlists.SinglePlaylistView.Retry')"
-          :icon="['fas', 'arrows-rotate']"
-          @click="loadPlaylist"
-        />
-      </FtFlexBox>
-    </FtCard>
+      <FtButton
+        :label="t('User Playlists.SinglePlaylistView.Retry')"
+        :icon="['fas', 'arrows-rotate']"
+        variant="filled"
+        theme="primary"
+        @click="loadPlaylist"
+      />
+    </FtStatusMessage>
     <FtCard
       v-else
       class="card"
@@ -62,18 +62,18 @@
           @click="openExternalLink(playlist.url)"
         />
       </div>
-      <p
+      <!-- The next page button below tries again -->
+      <FtStatusMessage
         v-if="pageError"
-        class="message"
-      >
-        {{ t('Platforms.Load Error', { platform: platform.name }) }}
-      </p>
-      <p
+        compact
+        :message="t('Platforms.Load Error', { platform: platform.name })"
+      />
+      <FtStatusMessage
         v-else-if="results.length === 0"
-        class="message"
-      >
-        {{ t('Platforms.Empty Tab') }}
-      </p>
+        tone="neutral"
+        :icon="['fas', 'box-archive']"
+        :message="t('Platforms.Empty Tab')"
+      />
       <PlatformResultList
         appear
         :results="results"
@@ -109,13 +109,14 @@ import { FtIcon } from '@opentubex/icons'
 import FtAutoLoadNextPageWrapper from '../../components/FtAutoLoadNextPageWrapper.vue'
 import FtButton from '../../components/FtButton/FtButton.vue'
 import FtCard from '../../components/ft-card/ft-card.vue'
-import FtFlexBox from '../../components/ft-flex-box/ft-flex-box.vue'
+import FtStatusMessage from '../../components/FtStatusMessage/FtStatusMessage.vue'
 import FtIconButton from '../../components/FtIconButton/FtIconButton.vue'
 import FtLoader from '../../components/FtLoader/FtLoader.vue'
 import PlatformResultList from '../../components/PlatformResultList/PlatformResultList.vue'
 
-import { getPlatformFetch } from '../../helpers/platformFetch'
+import { getPlatformFetch, platformErrorAppearance } from '../../helpers/platformFetch'
 import { useAutoLoadRevision } from '../../composables/useAutoLoadRevision'
+import { rememberPlatformPageLink } from '../../helpers/platformPageLinks'
 import { openExternalLink } from '../../helpers/utils'
 import { useTabTitle } from '../../tabs/TabContext'
 import { getPlatform, getPlatformChannelRoute, PLATFORM_ICONS } from '../../../platforms/index'
@@ -154,10 +155,12 @@ async function loadPlaylist() {
   continuation.value = null
   if (!platform.value || !playlistId.value) {
     notFound.value = true
+    setTabTitle(platform.value?.name ?? t('Playlist.Playlist Title Unavailable'))
     isLoading.value = false
     return
   }
   setTabTitle(platform.value.name)
+  const pageRoute = route.fullPath
   try {
     const result = await platform.value.getPlaylist(getPlatformFetch(platform.value.id), playlistId.value, null)
     if (generation !== loadGeneration) return
@@ -165,7 +168,10 @@ async function loadPlaylist() {
     notFound.value = result.playlist === null
     results.value = result.page.results
     continuation.value = result.page.continuation
-    if (result.playlist) setTabTitle(result.playlist.title)
+    if (result.playlist) {
+      setTabTitle(result.playlist.title)
+      rememberPlatformPageLink(pageRoute, result.playlist.url)
+    }
   } catch (error) {
     if (generation !== loadGeneration) return
     console.error('Failed to load the playlist', error)

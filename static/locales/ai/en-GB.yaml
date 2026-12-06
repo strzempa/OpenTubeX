@@ -288,7 +288,7 @@ Subscriptions:
     Feeds Could Not Be Saved: The feeds could not be saved.
     Feeds Imported: 1 new feed imported. | {count} new feeds imported.
     All Feeds Already Followed: You already follow every feed in this file.
-    YouTube Channels Skipped: YouTube channels were skipped. To subscribe to them, import the file under Data & Storage.
+    YouTube Channels Skipped: "YouTube channels were skipped. To subscribe to them, import the file under Data & storage."
     Feeds Exported: Your RSS feeds have been exported.
     Podcasts:
       Open: Search Podcasts
@@ -323,6 +323,7 @@ Subscriptions:
     Refresh Errors: 1 channel could not be refreshed. | {count} channels could not be refreshed.
     Content Tabs: Platform content tabs
     Unfollow: Unfollow
+    Invalid Channel On Platforms: Enter the address of a channel page on {platforms}.
 Trending:
   Music: Music
   Load Error: Trending could not be loaded.
@@ -426,11 +427,11 @@ History:
   Custom: Custom
   History Older Than Days Removed: Watch history older than 1 day has been removed | Watch history older than {days} days has been removed
 Settings:
-  Restart Required: 'Restart Required'
+  Restart Required: "Restart required"
   Experimental Badge: Experimental
   YouTube Account Settings:
     Watch Posted Comments: "Watch comments I post for replies"
-    YouTube Account Settings: "YouTube Account"
+    YouTube Account Settings: "YouTube account"
     Unofficial App Warning: "OpenTubeX is not an official YouTube app. Signing in links what you do here to your Google account, and Google can restrict or ban accounts that use unofficial apps. So far, there are no known cases of an account being banned just for using a third-party YouTube app. If losing this account would be a serious problem for you, consider signing in with a separate one."
     Sign In Explanation: "OpenTubeX signs in like a TV app: you approve it on Google's website, and OpenTubeX never sees your password. The sign-in stays on this device and is not synced or backed up."
     Sign In: "Sign in"
@@ -531,7 +532,6 @@ Settings:
     Appearance Description: Theme, layout, navigation, and video lists
     Content appearance: Video lists and thumbnails
     Layout: Layout
-    Playback Description: Player defaults, captions, and per-channel settings
     Subscriptions Description: Feed refresh, upload notifications, and RSS feeds
     Downloads Description: Download folder, templates, automatic downloads and thumbnails
     Focus: Focus
@@ -541,10 +541,9 @@ Settings:
     Privacy Description: History, search suggestions, links, and app password
     Data And Storage Description: Backups, import and export, disk usage, and cleanup
     Sync Description: Sync server account, device pairing, and synced data
-    Accounts and Sync: "Accounts & Sync"
+    Accounts and Sync: "Accounts & sync"
     Accounts and Sync Description: "YouTube account, sync server account, and device pairing"
     Advanced: Advanced
-    Advanced Description: Backends, buffering, external tools, proxy, and diagnostics
     Alternative providers: Video and metadata providers
     Providers: Providers
     System: System
@@ -577,18 +576,19 @@ Settings:
       Automatic: "Automatic"
       SABR Only: "SABR only"
     Link Underlines:
-      Link Underlines: "Link Underlines"
+      Link Underlines: "Link underlines"
       On Hover: "Underline links on hover"
       Never: "Never underline links"
       Always: "Always underline links"
     Title Lines:
-      Title Lines: "Title Lines"
+      Title Lines: "Title lines"
       Unlimited: "Unlimited"
+    Switch to New Tabs: "Switch to new tabs"
     Close Window With Last Tab: 'Close window when closing the last tab'
     Preferred Video Codec: Preferred video codec
     Always Use Backup Media Server: "Always use backup media server"
     Automatically switch stream extraction methods: "Automatically switch stream extraction methods"
-    Enable Tabs: "Enable Tabs"
+    Enable Tabs: "Enable tabs"
     Thumbnail Swipe Gestures:
       Left: Swipe left on thumbnails
       Right: Swipe right on thumbnails
@@ -599,6 +599,7 @@ Settings:
       Show Icon: "Show icon"
       Close to Tray: "Close to tray"
       Minimize to Tray: "Minimise to tray"
+    Taskbar Media Buttons: Media buttons on the taskbar thumbnail
     Tray required for background refresh: "The tray icon is required while background subscription refresh is enabled."
     Show Video Menu Button: "Show menu buttons on videos and playlists"
     Show Queue Menu Buttons: "Show menu buttons in the queue"
@@ -631,9 +632,8 @@ Settings:
       Loading Tabs: Loading multiple tabs
       Unloading Tabs: Unloading multiple tabs
       Refreshing All Feeds: Refreshing many subscriptions
-    Remember Tab Navigation History: Remember Tab Navigation History
     New Tab Position:
-      New Tab Position: Open New Tabs
+      New Tab Position: "Open new tabs"
       At the end: At the end
       After current tab: After current tab
       After current tab in opened order: After current tab, in opened order
@@ -641,9 +641,9 @@ Settings:
       Last active tab: "Last active tab"
       Next tab in tab order: "Next tab in tab order"
       Previous tab in tab order: "Previous tab in tab order"
-      Tab Close Focus: After Closing the Active Tab
+      Tab Close Focus: "After closing the active tab"
     Startup Behavior:
-      Startup Behavior: On Startup
+      Startup Behavior: "On startup"
       Load all tabs: Load all tabs
       Load previously loaded tabs: Load previously loaded tabs
       Load last active tab: Load last active tab
@@ -663,13 +663,11 @@ Settings:
     Avoid translation:
       Avoid translation: Prefer untranslated video text
       Disabled: Disabled
-      Watch Only: Video UI Only
-      Entire App: Entire App
+      Watch Only: "Video UI only"
+      Entire App: "Entire app"
       Untranslated Languages: Untranslated languages
-      All Languages: All Languages
-      Readable Languages: Languages You Read
-    Playlist View Type:
-      Playlist View Type: Playlist View Type
+      All Languages: "All languages"
+      Readable Languages: "Languages you read"
     Show Thumbnail Previews: Show thumbnail previews
     Mobile Layout:
       Mobile Layout: 'Mobile layout'
@@ -677,13 +675,11 @@ Settings:
       Phone: 'Phone'
       Tablet: 'Tablet'
     Video View Type:
-      Full Width: Full Width
-      Per-Page View Types: Per-Page View Types
+      Full Width: "Full width"
       Global Setting: Use global setting ({viewType})
-      For Page: Video View Type for {page}
     Grid Columns:
-      Grid Columns: Grid Columns
-      Playlist Grid Columns: Playlist Grid Columns
+      Grid Columns: "Grid columns"
+      Playlist Grid Columns: "Playlist grid columns"
       Auto: Auto
     Preferred API Backend:
       Yattee Server: Yattee Server
@@ -694,7 +690,7 @@ Settings:
       Username: Username
       Password: Password
       Proxy Videos: Proxy videos through the Yattee server
-      Test Connection: Test Connection
+      Test Connection: "Test connection"
       Testing: Testing the connection…
       Connected: Connected to Yattee Server {version}
       Errors:
@@ -718,13 +714,14 @@ Settings:
       Tooltip: Load comments when the page opens and load more comments as you scroll.
     Haptic Feedback: Haptic feedback
     Ignore System Haptics Setting: Ignore system haptics setting
+    Share Menu Playlist: Playlist for shared videos
     Sections:
       Startup and Tabs: Startup and tabs
       Language and Region: Language and region
       System: System
       Browsing: Browsing
+    Platforms You Use: Platforms you use
   Context Menu Search Settings:
-    Context Menu Search Settings: Context Menu Search
     Description: Choose which search engines appear when you right-click selected text. Searches open in your default browser.
     Icon Hint: Enabling an engine contacts its website to load the favicon.
     Engine Name: Engine name
@@ -739,33 +736,32 @@ Settings:
     Engine Limit: You can add up to {count} custom search engines.
   Theme Settings:
     TV Layout: TV layout
-    Toggle Playback With Tab Icon: Play and Pause With the Tab Icon
-    Show New Tab Button Next to Tabs: Show New Tab Button Next to Tabs
+    Toggle Playback With Tab Icon: "Play and pause with the tab icon"
+    Show New Tab Button Next to Tabs: "Show new tab button next to tabs"
     Theme and Colors: "Theme and colours"
-    Font Size: Font Size
+    Font Size: "Font size"
     Sections:
       Interface: "Interface"
-      Side Bar and Header: "Side Bar & Header"
+      Side Bar and Header: "Side bar & header"
       Tabs: "Tabs"
       Player: "Player"
       Scrolling: "Scrolling"
       Notifications: "Notifications"
     Only Show Important Notifications: Only show important notifications
-    Visible Search Suggestions: "Visible Search Suggestions"
+    Visible Search Suggestions: "Visible search suggestions"
     Material Accent Color: "Material accent colour"
     Tally Accent Color: "Tally accent colour"
     Material Wallpaper Colors: "Wallpaper colours"
     Material System Accent Color: "System accent colour"
     Tab Loading Indicator:
-      Tab Loading Indicator: Tab Loading Style
+      Tab Loading Indicator: "Tab loading style"
       Bar: Bar
       Dot: Dot (classic)
     UI Density:
-      UI Density: "UI Density"
       Compact: "Compact"
       Default: "Default"
       Comfortable: "Comfortable"
-    Playlist Thumbnail Size: "Playlist Thumbnail Size"
+    Playlist Thumbnail Size: "Playlist thumbnail size"
     Compact Mobile Mini Player: "Compact mobile mini player"
     Always Show Mobile Search Bar: "Always show mobile search bar"
     Frosted Glass Player UI: "Frosted glass player UI"
@@ -784,36 +780,32 @@ Settings:
       Catppuccin Macchiato Sapphire: "Catppuccin Macchiato Sapphire"
       Catppuccin Macchiato Blue: "Catppuccin Macchiato Blue"
       Catppuccin Macchiato Lavender: "Catppuccin Macchiato Lavender"
-    Move Downloads to App Header: Move Downloads to App Header
-    Move Settings to App Header: Move Settings to App Header
-    Hide Side Bar on Watch Pages: Hide Side Bar on Watch Pages
-    Scrollbar Width: Scrollbar Width
-    Scroll Speed: Scroll Speed
-    Animation Speed: Animation Speed
-    Thumbnail Size: Thumbnail Size
-    Show Tab Icons: Show Tab Icons
-    Load Missing Tab Icons: Load Missing Tab Icons
-    Loading Missing Tab Icons: Loading Missing Tab Icons…
+    Move Downloads to App Header: "Move downloads to app header"
+    Move Settings to App Header: "Move settings to app header"
+    Hide Side Bar on Watch Pages: "Hide side bar on watch pages"
+    Scrollbar Width: "Scrollbar width"
+    Scroll Speed: "Scroll speed"
+    Animation Speed: "Animation speed"
+    Thumbnail Size: "Thumbnail size"
+    Show Tab Icons: "Show tab icons"
+    Load Missing Tab Icons: "Load missing tab icons"
+    Loading Missing Tab Icons: "Loading missing tab icons…"
     No Missing Tab Icons: All supported tab icons are already loaded
     Loaded Tab Icons: 'Missing tab icon loaded: {count} | Missing tab icons loaded: {count}'
     Loaded Tab Icons With Failures: Loaded {loaded} tab icons; {failed} could not be loaded
-    Show Tab Previews: Show Tab Previews
-    Use Custom Title Bar: Use Custom Title Bar
-    Tab Width: Tab Width
-    Vertical Tab Height: Vertical Tab Height
+    Show Tab Previews: "Show tab previews"
+    Use Custom Title Bar: "Use custom title bar"
+    Tab Width: "Tab width"
+    Vertical Tab Height: "Vertical tab height"
     Tab Layout:
-      Tab Layout: Tab Layout
+      Tab Layout: "Tab layout"
       Horizontal Top: Horizontal at top
       Horizontal Bottom: Horizontal at bottom
       Vertical Left: Vertical on left
       Vertical Right: Vertical on right
-    Show Toast Timeout Indicator: Show toast timeout indicator
-    Use Grid Player Menu: Use Grid Player Menu
     Show Progress as Notification: Show progress as notification
     Operation in Progress: Operation in progress
     Toast Position:
-      Test Toast: Test toast
-      Toast Position: Toast Position
       Bottom Left: Bottom left
       Bottom Center: Bottom centre
       Bottom Right: Bottom right
@@ -821,7 +813,7 @@ Settings:
       Top Center: Top centre
       Top Right: Top right
     Icon Pack:
-      Icon Pack: Icon Pack
+      Icon Pack: "Icon pack"
       Material Symbols: Material Symbols
       Remix Icon: Remix Icon
     Font:
@@ -830,7 +822,7 @@ Settings:
       Unable to Load: Unable to load installed system fonts
       Bundled Fonts: Bundled fonts
       System Fonts: System fonts
-    Always Show Scrollbars: Always Show Scrollbars
+    Always Show Scrollbars: "Always show scrollbars"
     Base Theme:
       Material Light: "Material Light"
       Material Dark: "Material Dark"
@@ -944,43 +936,42 @@ Settings:
         Destructive pressed: Destructive pressed
         Text and icons on destructive actions: Text and icons on destructive actions
     Modal Backdrop:
-      Modal Backdrop: "Dialogue Background"
+      Modal Backdrop: "Dialogue background"
       Dim and Blur: "Dim and blur"
       Dim Only: "Dim only"
-    Click Scrollbar Track to Scroll: "Click Scrollbar Track to Scroll"
+    Click Scrollbar Track to Scroll: "Click scrollbar track to scroll"
   Player Settings:
     Rewind on Resume: "Rewind on resume"
     Minimum Pause Before Rewinding: "Minimum pause before rewinding"
-    Mono Audio: 'Mono Audio'
-    Normalize Loudness: 'Normalise Loudness'
-    Pause on Stream Recovery: "Pause on Stream Recovery"
-    Pause When Muted: "Pause When Muted"
+    Mono Audio: "Mono audio"
+    Normalize Loudness: "Normalise loudness"
+    Pause When Muted: "Pause when muted"
     Buffering:
       Buffering: Buffering
       Description: Choose how much video the player loads in advance and keeps loaded.
       Buffer Ahead Hint: More buffer ahead keeps playback going through longer connection drops, but downloads video you might not watch.
       Rewind Buffer Hint: A larger rewind buffer lets you jump back without downloading again, but uses more memory.
       Buffer Before Playing Hint: Waiting for more video before playing prevents repeated stalls on unstable connections, but videos take longer to start and to resume after seeking.
-      Preset: Buffering Preset
+      Preset: "Buffering preset"
       Presets:
-        Data Saver: Data Saver
+        Data Saver: "Data saver"
         Default: Default
-        Smooth Playback: Smooth Playback
+        Smooth Playback: "Smooth playback"
         Custom: Custom
-      Buffer Ahead: Buffer Ahead
+      Buffer Ahead: "Buffer ahead"
       Buffer Ahead Tooltip: 'How far past the current position to load. At high qualities, memory limits may cap very high values. Default: {value}'
-      Rewind Buffer: Rewind Buffer
+      Rewind Buffer: "Rewind buffer"
       Rewind Buffer Tooltip: 'How much of the video you already watched stays loaded. Default: {value}'
-      Buffer Before Playing: Buffer Before Playing
+      Buffer Before Playing: "Buffer before playing"
       Buffer Before Playing Tooltip: 'How much video has to load before playback starts, or resumes after stalling. Default: {value}'
     Quality Limit on Metered Networks:
       Quality Limit on Metered Networks: "Quality limit on metered networks"
       No Limit: "No limit"
       Tooltip: "On mobile data and other metered networks, videos start at this quality or lower. You can still choose a higher quality in the player."
     Enable DLNA Casting: "Enable DLNA casting"
-    Skip Unavailable Playlist Videos: "Skip Unavailable Playlist Videos"
-    Lights Off: Lights Off
-    Mirror Video: "Mirror Video"
+    Skip Unavailable Playlist Videos: "Skip unavailable playlist videos"
+    Lights Off: "Lights off"
+    Mirror Video: "Mirror video"
     Swipe Gestures:
       Fullscreen Brightness: Full brightness in fullscreen
       Left: Left-side swipe
@@ -990,49 +981,49 @@ Settings:
       Volume: Volume
       Hint: Swipe up or down on either side of the video in fullscreen.
       Unavailable: Could not adjust playback controls.
-    yt-dlp Streaming: "yt-dlp Streaming"
+    yt-dlp Streaming: "yt-dlp streaming"
     Continue Playback When Screen Is Locked: 'Continue playback when the screen is locked'
     Switch to Audio in Background: 'Switch to audio formats in the background'
     Ignore Headphone Controls: 'Ignore headphone controls'
     Music Visualizer: Music visualiser
-    Automatically Open Chapters: Automatically Open Chapters
+    Automatically Open Chapters: "Automatically open chapters"
     Caption Appearance:
-      Caption Appearance: Caption Appearance
+      Caption Appearance: "Caption appearance"
       Captions: Captions
-      Preferred Language: Preferred Caption Language
-      Application Language: Application Language
-      Auto-select Translated Captions: Auto-select Translated Captions
-      Text Color: Text Colour
-      Background Color: Background Colour
-      Background Opacity: Background Opacity
-      Font Size: Font Size
+      Preferred Language: "Preferred caption language"
+      Application Language: "Application language"
+      Auto-select Translated Captions: "Auto-select translated captions"
+      Text Color: "Text colour"
+      Background Color: "Background colour"
+      Background Opacity: "Background opacity"
+      Font Size: "Font size"
       Anchor:
         Anchor: Position
-        Top Left: Top Left
-        Top Center: Top Centre
-        Top Right: Top Right
-        Bottom Left: Bottom Left
-        Bottom Center: Bottom Centre
-        Bottom Right: Bottom Right
-        Center Left: Centre Left
+        Top Left: "Top left"
+        Top Center: "Top centre"
+        Top Right: "Top right"
+        Bottom Left: "Bottom left"
+        Bottom Center: "Bottom centre"
+        Bottom Right: "Bottom right"
+        Center Left: "Centre left"
         Center: Centre
-        Center Right: Centre Right
+        Center Right: "Centre right"
       Edge Style:
-        Edge Style: Edge Style
+        Edge Style: "Edge style"
         None: None
         Outline: Outline
-        Drop Shadow: Drop Shadow
+        Drop Shadow: "Drop shadow"
         Raised: Raised
         Depressed: Depressed
-      Reset: Reset Caption Appearance
+      Reset: "Reset caption appearance"
       Default: Default
-      Text Opacity: Text Opacity
+      Text Opacity: "Text opacity"
       Font Family:
-        Font Family: Font Family
-        Monospaced Serif: Monospaced Serif
-        Proportional Serif: Proportional Serif
-        Monospaced Sans-Serif: Monospaced Sans-Serif
-        Proportional Sans-Serif: Proportional Sans-Serif
+        Font Family: "Font family"
+        Monospaced Serif: "Monospaced serif"
+        Proportional Serif: "Proportional serif"
+        Monospaced Sans-Serif: "Monospaced sans-serif"
+        Proportional Sans-Serif: "Proportional sans-serif"
       Colors:
         White: White
         Yellow: Yellow
@@ -1052,16 +1043,13 @@ Settings:
     Keep Playing After Leaving Video: Keep playing after leaving a video
     Keep Player Visible When Scrolling: Keep player visible when scrolling
     Keep Player Visible When Scrolling Tooltip: "The player is only pinned while it takes up at most half of the window's height. Otherwise, such as on phones in landscape or in wide windows, the mini player shows instead."
-    Multiply Seek Interval by Playback Rate: Multiply Seek Interval by Playback Rate
-    Show Playback Rate Adjusted Timestamp: Show Playback Rate Adjusted Timestamp
     Use YouTube-style Shorts: Use YouTube-style Shorts
     Loop Shorts: Loop Shorts
-    Autoplay Next Short: Autoplay Next Short
-    Remember Volume: Remember Volume
-    Skip Silence: Skip Silence
-    Enable Skip Silence by Default: Enable Skip Silence by Default
-    Enable Video Zoom: Enable Video Zoom
-    Enable Seek History: Enable Seek History
+    Autoplay Next Short: "Autoplay next Short"
+    Remember Volume: "Remember volume"
+    Skip Silence: "Skip silence"
+    Enable Skip Silence by Default: "Enable skip silence by default"
+    Enable Video Zoom: "Enable video zoom"
     Voice-over Translation:
       Title: Voice-over translation
       Attribution: "(powered by Yandex)"
@@ -1076,23 +1064,23 @@ Settings:
       English: English
       Kazakh: Kazakh
     Hold to Speed Up:
-      Hold to Speed Up: Hold to Speed Up
+      Hold to Speed Up: "Hold to speed up"
       Off: 'Off'
-    Use Quick Playback Speed Bar: Use Quick Playback Speed Bar
-    Customize Quick Playback Speed Bar: Customise Quick Playback Speed Bar
-    Quick Playback Speed Bar Manager: Quick Playback Speed Bar
-    Add Playback Speed: Add Playback Speed
-    Reset Quick Playback Speed Bar: Reset to Defaults
+    Use Quick Playback Speed Bar: "Use quick playback speed bar"
+    Customize Quick Playback Speed Bar: "Customise quick playback speed bar"
+    Quick Playback Speed Bar Manager: "Quick playback speed bar"
+    Add Playback Speed: "Add playback speed"
+    Reset Quick Playback Speed Bar: "Reset to defaults"
     Playback Speed Name: Name
     Edit Playback Speed Name: Edit playback speed name
     Use Automatic Playback Speed Name: Use automatic playback speed name
     Reorder Playback Speed: Drag to reorder playback speed
-    Playback Speed: Playback Speed
-    Parallel Segment Loading: Parallel Segment Loading
+    Playback Speed: "Playback speed"
+    Parallel Segment Loading: "Parallel segment loading"
     Rotate Wide Videos to Landscape in Fullscreen: 'Rotate wide videos to landscape in fullscreen'
     Swipe Up or Down to Enter or Exit Fullscreen: 'Swipe up or down to enter or exit fullscreen'
-    Upcoming Videos to Preload: "Upcoming Videos to Preload"
-    Concurrent Preloads: "Concurrent Preloads"
+    Upcoming Videos to Preload: "Upcoming videos to preload"
+    Concurrent Preloads: "Concurrent preloads"
     Ignore System Rotation Lock for Fullscreen: Ignore system rotation lock for fullscreen
     Keep Status Bar Hidden in Fullscreen: "Keep status bar hidden in fullscreen"
     Swipe Left or Right to Seek in Fullscreen: Swipe left or right to seek in fullscreen
@@ -1101,41 +1089,41 @@ Settings:
     Sections:
       Playback: Playback
       Autoplay: Autoplay
-      Playback Speed: Playback Speed
-      Player Controls: Player Controls
+      Playback Speed: "Playback speed"
+      Player Controls: "Player controls"
       Gestures: Gestures
-      Viewing Modes: Viewing Modes
+      Viewing Modes: "Viewing modes"
       Shorts: Shorts
       Screenshots: Screenshots
-      Timestamp Notes: Timestamp Notes
+      Timestamp Notes: "Timestamp notes"
       Volume: Volume
       Seeking: Seeking
     Enable FCast: "Enable FCast"
     Screenshot:
       Legacy Formats: "Legacy formats"
       Modern Formats: "Modern formats"
-    Ask Before Preloading Large Playlists: "Ask Before Preloading Large Playlists"
+    Ask Before Preloading Large Playlists: "Ask before preloading large playlists"
     Timestamp Notes:
-      Enable: "Enable Timestamp Notes"
-      Obsidian Vault: Obsidian Vault
+      Enable: "Enable timestamp notes"
+      Obsidian Vault: "Obsidian vault"
     Double-Tap With Two Fingers to Skip Chapters: "Double-tap with two fingers to skip chapters"
     Player Controls:
       Audio: Audio
       Video: Video
-      Seek Bar and Overlay: Seek Bar and Overlay
+      Seek Bar and Overlay: "Seek bar and overlay"
       Casting: Casting
       Volume Boost Description: Makes quiet videos louder
       Mono Audio Description: Plays both audio channels in each ear
       Music Mode Description: Plays at 1× and starts videos from the beginning
       Skip Silence Description: Jumps over silent parts
-      On by Default: On by Default
+      On by Default: "On by default"
       On by Default Description: Applies to new tabs
       Lights Off Description: Dims the page around the video
       Mirror Video Description: Flips the video horizontally
       Rotate Video Description: Turns videos recorded sideways or upside down
-      Seek Bar Filmstrip: Seek Bar Filmstrip
+      Seek Bar Filmstrip: "Seek bar filmstrip"
       Seek Bar Filmstrip Description: Shows frames around the knob while you drag it
-      Center Play Button: Centre Play Button
+      Center Play Button: "Centre play button"
       Center Play Button Description: Shows large playback buttons over the video
       Google Cast: Google Cast
       Google Cast Description: Chromecast and TVs with Google Cast built in
@@ -1143,20 +1131,20 @@ Settings:
       FCast Description: FCast receiver apps on your network
       DLNA: DLNA
       DLNA Description: Smart TVs and media players on your network
-      Cast To: Cast To
+      Cast To: "Cast to"
       Hide Video Description: Blacks out the video while it keeps playing
-    Auto Select Dubs: Dub Videos in Languages You Don't Read
+    Auto Select Dubs: "Dub videos in languages you don't read"
   Channel Settings:
-    Channel Settings: Channel Settings
+    Channel Settings: "Channel settings"
     Channel Settings Description: Remember the settings you pick while watching for each channel individually, so they are applied again the next time you watch one of its videos.
     Enable Channel Playback Settings: Enable channel playback settings
-    Auto Save Changes: Automatically Save Changes
+    Auto Save Changes: "Automatically save changes"
     Auto Save Playback Speed: Automatically save playback speed changes
     Auto Save Video Quality: Automatically save video quality changes
     Auto Save Subtitles State: Automatically save subtitle state changes
     Auto Save Volume: Automatically save volume changes
-    Manage Saved Channels: Manage Saved Channels ({channelCount})
-    Saved Channels: Saved Channel Settings
+    Manage Saved Channels: "Manage saved channels ({channelCount})"
+    Saved Channels: "Saved channel settings"
     Enable Saved Channel Settings Sync: Sync saved channel settings
     Disable Saved Channel Settings Sync: Stop syncing saved channel settings
     Search Channels: Search channels
@@ -1166,12 +1154,12 @@ Settings:
     Forget Value: Forget this setting
     Add Setting: Remember another setting for this channel
     Add Subscribed Channel: Add subscribed channel
-    Video Quality: Video Quality
-    Subtitles Enabled: Subtitles Enabled
+    Video Quality: "Video quality"
+    Subtitles Enabled: "Subtitles enabled"
     Volume: Volume
   Download Settings:
     Download Settings: Downloads
-    Enable Downloads: Enable Downloads
+    Enable Downloads: "Enable downloads"
     Managed Tools Download Started Template: 'Required external software was not found: {tools}. Downloading managed copies…'
     Managed Tools Download Finished Template: Finished downloading {tools}
     Managed Tools Update Started Template: An update was found for {tools}. Downloading…
@@ -1180,20 +1168,20 @@ Settings:
     Managed Tools Update Source Notice: "OpenTubeX downloads it directly from GitHub, so F-Droid and other app stores do not check it."
     Update Managed Tools: Update
     Managed Tools Download Error Template: 'Could not download the managed tools: {errors}'
-    Download Folder: Download Folder
+    Download Folder: "Download folder"
     Global Additional yt-dlp Arguments: Additional yt-dlp arguments
     Concurrent Downloads: Concurrent downloads
     Bandwidth Limit: Bandwidth limit (KiB/s)
-    Download Templates: Download Templates
-    Manage Download Templates: Manage Download Templates ({templateCount})
-    New Template: New Template
-    Template Source: Template to Edit or Use as a Base
-    Built-in Template: "{name} (Built-in)"
-    Custom Template Name: "{name} (Custom)"
-    Create Template Copy: Create Copy
-    Template Copy Name: "{name} Copy"
-    Automatic Downloads: Automatic Downloads
-    Manage Automatic Downloads: Manage Automatic Downloads ({channelCount})
+    Download Templates: "Download templates"
+    Manage Download Templates: "Manage download templates ({templateCount})"
+    New Template: "New template"
+    Template Source: "Template to edit or use as a base"
+    Built-in Template: "{name} (built-in)"
+    Custom Template Name: "{name} (custom)"
+    Create Template Copy: "Create copy"
+    Template Copy Name: "{name} copy"
+    Automatic Downloads: "Automatic downloads"
+    Manage Automatic Downloads: "Manage automatic downloads ({channelCount})"
     Automatic Downloads Description: Select a download template and filters for each subscribed channel. Matching videos download in the background when subscription feeds refresh.
     Automatic Downloads New Only: Enabling a channel starts with its next new upload. Existing videos and the channel backlog are not downloaded.
     Automatic Downloads No Channels: Subscribe to a channel before configuring automatic downloads.
@@ -1211,7 +1199,7 @@ Settings:
     Title Filter Hint: Separate multiple title terms with commas. A video must match at least one included term and no excluded terms.
     Automatic Downloads Require Charging: "Only while charging"
     Automatic Download Conditions:
-      Download Automatically Only: Download Automatically Only
+      Download Automatically Only: "Download automatically only"
       On Unmetered Networks: On unmetered networks
       While Charging: While charging
   Thumbnail Saving:
@@ -1222,7 +1210,7 @@ Settings:
     Ask Where To Save Description: This device asks where to save each thumbnail.
     File Name Label: Filename pattern
     File Name Tooltip: You can use variables below. %c Channel name. %v Video title. %i Video ID. %Y Year 4 digits. %M Month 2 digits. %D Day 2 digits. %H Hour 2 digits. %N Minute 2 digits. %S Second 2 digits. The date is when the video was published, or when the thumbnail was saved if that is unknown.
-    Automatic Saving Description: To save the thumbnails of new uploads automatically, turn on Save thumbnails for their channels under Manage Automatic Downloads. Automatic saving needs a thumbnail folder.
+    Automatic Saving Description: "To save the thumbnails of new uploads automatically, turn on Save thumbnails for their channels under Manage automatic downloads. Automatic saving needs a thumbnail folder."
     Example:
       Title: Video title
       Channel: Channel name
@@ -1232,9 +1220,9 @@ Settings:
     YouTube session failed: "Unable to save the YouTube session."
     Checking FFmpeg and FFprobe: Checking FFmpeg/FFprobe…
     FFmpeg and FFprobe Managed Not Downloaded: FFmpeg/FFprobe have not been downloaded yet. Click the button below to download them.
-    External Software Settings: External Software
-    yt-dlp Source: yt-dlp Source
-    yt-dlp Channel: yt-dlp Channel
+    External Software Settings: "External software"
+    yt-dlp Source: "yt-dlp source"
+    yt-dlp Channel: "yt-dlp channel"
     Sources:
       System: System (PATH or custom path)
       Managed: Managed by OpenTubeX
@@ -1248,7 +1236,7 @@ Settings:
     Downloading yt-dlp: Downloading yt-dlp…
     yt-dlp Downloaded Template: yt-dlp {version} has been downloaded
     yt-dlp Download Error Template: 'Downloading yt-dlp failed: {error}'
-    FFmpeg Source: FFmpeg Source
+    FFmpeg Source: "FFmpeg source"
     Detected FFmpeg Version Template: 'Detected FFmpeg version: {version}'
     Detected FFmpeg and FFprobe Version Template: 'Detected FFmpeg/FFprobe version: {version}'
     FFmpeg Managed Not Downloaded: FFmpeg has not been downloaded yet. Click the button below to download it.
@@ -1275,27 +1263,27 @@ Settings:
       Downgrade: 'The downloaded release is older than the installed one'
       Invalid Archive: 'The downloaded archive is invalid'
       Rollback Failed: 'The update failed and the previous version could not be fully restored'
-    Managed Tool Updates: Managed Tool Updates
+    Managed Tool Updates: "Managed tool updates"
     Update Modes:
       Automatic: Update automatically
       Ask: Ask before updating
       Manual: Only update manually
     yt-dlp Executable Path: yt-dlp executable
     FFmpeg Executable Path: FFmpeg executable
-    Restricted Playback Authentication: "yt-dlp Cookies"
-    Cookie Source: Cookie Source
+    Restricted Playback Authentication: "yt-dlp cookies"
+    Cookie Source: "Cookie source"
     Cookie Sources:
       None: None
       File: File
       Browser: Browser
-    Cookie File: Cookie File
-    Browser for Cookies: Browser for Cookies
-    Browser Profile: Browser Profile (Optional)
+    Cookie File: "Cookie file"
+    Browser for Cookies: "Browser for cookies"
+    Browser Profile: "Browser profile (optional)"
     Browser Profile Placeholder: Profile name or path
     Browser Profile Invalid: "Enter a profile name, or choose a profile folder with the folder button."
     Select Browser: Select a browser
     Cookie Uses:
-      Use Cookies For: Use Cookies For
+      Use Cookies For: "Use cookies for"
       Playback: Playback
       Downloads: Downloads
       Subtitles: Subtitles
@@ -1304,20 +1292,19 @@ Settings:
   Privacy Settings:
     Internet Connectivity Checks: "Internet connectivity checks"
     Internet Connectivity Checks Tooltip: "Sends small requests to a server hosted by GrapheneOS to check internet access."
-    Automatic History Deletion: Automatically Delete History After (Days)
-    Watch History Retention: Watch History
-    Search History Retention: Search History
+    Automatic History Deletion: "Automatically delete history after (days)"
+    Watch History Retention: "Watch history"
+    Search History Retention: "Search history"
     Keep Forever Placeholder: Keep forever
     Automatic History Retention Tooltip: Leave blank to keep history forever. Saving a number removes older entries now and automatically while the app is open.
     History Retention Saved: History retention has been saved
     Invalid History Retention Days: Enter a whole number of days greater than zero
-    Enable Watch Statistics: Enable Watch Statistics
-    Week Starts On: Week Starts On
+    Enable Watch Statistics: "Enable watch statistics"
+    Week Starts On: "Week starts on"
     Cache Video Metadata: Metadata history
     Cache Video Metadata Tooltip: Keeps every version of supported video metadata for videos you visit, including titles, thumbnails, and descriptions. Also keeps the titles shown in your subscription feeds. Disabled by default because storing metadata history increases disk usage.
-    Watched Percentage Threshold: Watched Percentage Threshold
     Watched Percentage Threshold Tooltip: Videos are marked as watched after reaching the selected percentage and having no more than 2 minutes remaining. At 0%, they are marked when playback begins. At 100%, they are marked when playback ends.
-    Clear Video Metadata Cache: Clear Video Metadata Cache
+    Clear Video Metadata Cache: "Clear video metadata cache"
     Are you sure you want to clear the video metadata cache?: Are you sure you want to clear the cached video titles, thumbnails, and descriptions?
     Failed to clear video metadata cache: Failed to clear video metadata cache
     Video Metadata Cache Size: 'Video metadata cache: {size}'
@@ -1338,7 +1325,6 @@ Settings:
     Clear Download History Confirmation: Clear all finished download records?
     Download Files Stay On Disk: Downloaded files will stay on disk, but they will no longer appear on the Downloads page.
     Clear Records: Clear records
-    Replaceable Caches: Replaceable caches
     Application Caches: Application caches
     Browser Caches: Browser caches
     Browser Caches Hint: Chromium’s HTTP, GPU, code, shader, service-worker, and dictionary caches.
@@ -1352,17 +1338,13 @@ Settings:
     Clear Subscription Feed Cache: Clear subscription and feed cache
     Clear Subscription Feed Cache Confirmation: Clear the subscription and feed cache?
     Subscription Feed Cache Effect: Subscription feeds may appear empty until they refresh. Your subscriptions and profiles will not be changed.
-    Session Search Cache: Session search cache
     In Memory: In memory
     Session Search Cache Description: "{count} search is cached in memory for faster back navigation. This cache is discarded when OpenTubeX closes. | {count} searches are cached in memory for faster back navigation. This cache is discarded when OpenTubeX closes."
     Clear Session Search Cache: Clear session search cache
     Clear Session Search Cache Confirmation: Clear the session search cache?
     Session Search Cache Effect: Cached result pages will be discarded. Saved search history will not be changed.
-    HTTP Cache: HTTP cache
     HTTP Cache Description: Electron stores network responses on disk so repeated requests can load without downloading the same data again. OpenTubeX recreates this cache as needed.
     Managed By Electron: Managed by Electron
-    Clear HTTP Cache: Clear HTTP cache
-    Clear HTTP Cache Confirmation: Clear Electron's HTTP cache?
     HTTP Cache Effect: Images and other network resources may load more slowly once while the cache is rebuilt.
     Tab Image Cache: Tab thumbnails and channel avatars
     Tab Image Cache Description: Stores preview images and channel avatars for open and restored tabs. OpenTubeX recreates them while tabs are used.
@@ -1405,72 +1387,72 @@ Settings:
     Cleanup Complete: Storage cleanup finished
     Cleanup Failed: Storage cleanup failed
   Subscription Settings:
-    Open Profile Manager: Open Profile Manager
-    Refresh These Feeds Together: "Refresh These Feeds Together"
-    Show New Content Feed: Show New Content Feed
+    Open Profile Manager: "Open profile manager"
+    Refresh These Feeds Together: "Refresh these feeds together"
+    Show in New Content Feed: "Show in new content feed"
+    Show New Content Feed: "Show new content feed"
     RSS Feeds: RSS feeds
-    Enable RSS Feeds: Enable RSS feeds for other platforms
     Manage RSS Feeds: Manage RSS feeds
-    Show New Content Indicators: Show New Content Indicators
-    Show Scheduled Live Streams / Premieres First: Show Scheduled Live Streams / Premieres First
-    Auto Refresh Interval: Auto Refresh Interval
-    Videos Auto Refresh Interval: Videos Auto Refresh Interval
-    Shorts Auto Refresh Interval: Shorts Auto Refresh Interval
-    Live Auto Refresh Interval: Live Auto Refresh Interval
-    Posts Auto Refresh Interval: Posts Auto Refresh Interval
-    Refresh Subscriptions While App Is Closed: "Refresh Subscriptions While App Is Closed"
-    Notify About New Uploads: Notify About New Uploads
-    RSS Feeds Auto Refresh Interval: RSS Feeds Auto Refresh Interval
-    Faster Subscription Refresh: "Faster Subscription Refresh"
-    Show Collaborations From Other Channels: "Show Collaborations From Other Channels"
+    Show New Content Indicators: "Show new content indicators"
+    Show Scheduled Live Streams / Premieres First: "Show scheduled live streams / premieres first"
+    Auto Refresh Interval: "Auto refresh interval"
+    Videos Auto Refresh Interval: "Videos auto refresh interval"
+    Shorts Auto Refresh Interval: "Shorts auto refresh interval"
+    Live Auto Refresh Interval: "Live auto refresh interval"
+    Posts Auto Refresh Interval: "Posts auto refresh interval"
+    Refresh Subscriptions While App Is Closed: "Refresh subscriptions while app is closed"
+    Notify About New Uploads: "Notify about new uploads"
+    RSS Feeds Auto Refresh Interval: "RSS feeds auto refresh interval"
+    Faster Subscription Refresh: "Faster subscription refresh"
+    Show Collaborations From Other Channels: "Show collaborations from other channels"
     Platforms:
       Other Platforms: Other platforms
       Enable Twitch Page: Enable Twitch page
       Notify When Live: Notify when followed Twitch channels go live
       Auto Refresh Interval: Other platforms auto refresh interval
-    Track Removed Videos: Track Removed Videos
-    Notify About Removed Videos: Notify About Removed Videos
-    Keep Removed Videos For: Keep Removed Videos For
-    Show Removed Videos: Show Removed Videos
-    Check Older Videos: Check Older Videos
+    Track Removed Videos: "Track removed videos"
+    Notify About Removed Videos: "Notify about removed videos"
+    Keep Removed Videos For: "Keep removed videos for"
+    Show Removed Videos: "Show removed videos"
+    Check Older Videos: "Check older videos"
   Distraction Free Settings:
-    Hide Watched in Search and Recommendations: "Hide Watched Videos in Search and Recommendations"
-    Hide Full Screen Video Title: Hide Video Title in Full Window / Full Screen
+    Hide Watched in Search and Recommendations: "Hide watched videos in search and recommendations"
+    Hide Full Screen Video Title: "Hide video title in full window / full screen"
     Blocked Items:
-      Blocked Items: Blocked Items
+      Blocked Items: "Blocked items"
       Hide: Hide
       Blur: Blur
       Show: Show
     Digital Wellbeing:
-      Count Watch Time From: "Count Watch Time From"
-      Break Reminder Action: "When It's Time for a Break"
+      Count Watch Time From: "Count watch time from"
+      Break Reminder Action: "When it's time for a break"
       Grayscale: "Greyscale"
-      Apply Grayscale To: "Apply Greyscale To"
+      Apply Grayscale To: "Apply greyscale to"
       Off: "Off"
       Always: "Always"
-      During Bedtime: "During Bedtime"
-      After the Daily Limit: "After the Daily Limit"
-      Whole App: "Whole App"
-      Videos and Images: "Videos and Images"
-      Videos and Images Not Downloaded: "Videos and Images Not Downloaded"
-      Daily Watch Time Limit: "Daily Watch Time Limit"
-      Daily Shorts Limit: "Daily Shorts Limit"
-      When a Limit Is Reached: "When a Limit Is Reached"
-      Remind Me: "Remind Me"
-      Pause Playback: "Pause Playback"
-      Take a Break Reminder: "Take a Break Reminder"
+      During Bedtime: "During bedtime"
+      After the Daily Limit: "After the daily limit"
+      Whole App: "Whole app"
+      Videos and Images: "Videos and images"
+      Videos and Images Not Downloaded: "Videos and images not downloaded"
+      Daily Watch Time Limit: "Daily watch time limit"
+      Daily Shorts Limit: "Daily Shorts limit"
+      When a Limit Is Reached: "When a limit is reached"
+      Remind Me: "Remind me"
+      Pause Playback: "Pause playback"
+      Take a Break Reminder: "Take a break reminder"
       Every: "Every {duration}"
-      Bedtime Reminder: "Bedtime Reminder"
-      Bedtime Start: "Bedtime Start"
-      Bedtime End: "Bedtime End"
-      Wait Until the Video Ends: "Wait Until the Video Ends"
-      Silence Upload Notifications at Bedtime: "Silence Upload Notifications at Bedtime"
-      Stop Autoplay at Bedtime and After the Daily Limit: "Stop Autoplay at Bedtime and After the Daily Limit"
+      Bedtime Reminder: "Bedtime reminder"
+      Bedtime Start: "Bedtime start"
+      Bedtime End: "Bedtime end"
+      Wait Until the Video Ends: "Wait until the video ends"
+      Silence Upload Notifications at Bedtime: "Silence upload notifications at bedtime"
+      Stop Autoplay at Bedtime and After the Daily Limit: "Stop autoplay at bedtime and after the daily limit"
     Sections:
-      Digital Wellbeing: "Digital Wellbeing"
+      Digital Wellbeing: "Digital wellbeing"
       Subscriptions and Channels: Subscriptions and channels
       Blocked Content: Blocked content
-    Hide Popularity Graph: "Hide Popularity Graph"
+    Hide Popularity Graph: "Hide popularity graph"
     AI Video Summaries: AI video summaries
     Video Card AI Summaries:
       Video Card AI Summaries: "AI summaries on video cards"
@@ -1484,21 +1466,20 @@ Settings:
       Hide: Hide
       Collapsed: Collapsed
       Expanded: Expanded
-    Playing Interface Hide Delay: Playing Interface Hide Delay
-    Hide Startup Splash: Hide Startup Splash
-    Hide Header Sync Indicator: Hide Header Sync Indicator
-    Hide Repeat Stats: Hide Repeat Stats
-    Hide Playlist Stats: Hide Playlist Stats
-    Hide Channel Avatars: Hide Channel Avatars
-    Shorten View Counts: Shorten View, Comment and Comment Like Counts
-    Hide Live Chat Replay: Hide Live Chat Replay
-    Disable A-B Repeat: Disable A-B Repeat
-    Hide End-Screen Annotations: Hide End-Screen Annotations
-    Hide End-Screen Recommendations: "Hide End-Screen Recommendations"
-    Hide Paid Promotion Badge: Hide Paid Promotion Badge
+    Hide Startup Splash: "Hide startup splash"
+    Hide Header Sync Indicator: "Hide header sync indicator"
+    Hide Repeat Stats: "Hide repeat stats"
+    Hide Playlist Stats: "Hide playlist stats"
+    Hide Channel Avatars: "Hide channel avatars"
+    Shorten View Counts: "Shorten view, comment and comment like counts"
+    Hide Live Chat Replay: "Hide live chat replay"
+    Disable A-B Repeat: "Disable A-B repeat"
+    Hide End-Screen Annotations: "Hide end-screen annotations"
+    Hide End-Screen Recommendations: "Hide end-screen recommendations"
+    Hide Paid Promotion Badge: "Hide paid promotion badge"
     Add: Add
     Remove: Remove
-    Hide Channel Shows: Hide Channel "Shows" Tab
+    Hide Channel Shows: "Hide channel \"Shows\" tab"
     Rows:
       Video Lists: Video lists
       Video Lists Description: Feeds, search results, channel pages and Up Next
@@ -1517,7 +1498,6 @@ Settings:
       Watched in Subscriptions: Watched videos in subscriptions
       Watched in Search and Recommendations: Watched videos in search and recommendations
       Startup Splash: Startup splash
-      Header Sync Indicator: Header sync indicator
       Featured Channels: Featured channels
       Likes and Dislikes: Likes and dislikes
       Comment Likes: Comment likes
@@ -1531,7 +1511,8 @@ Settings:
       Paid Promotion Badge: Paid promotion badge
       A-B Repeat: A-B repeat
       Full Screen Video Title: Video title in full window and full screen
-    Show Watch Dates: Show Watch Dates
+    Show Watch Dates: "Show watch dates"
+    Minimum Views in Search Results: "Minimum views in search results"
   Data Settings:
     Backup separate profile data: "This backup also contains the data of {count} separate profile, which is restored into that profile. | This backup also contains the data of {count} separate profiles, which is restored into those profiles."
     Subscription cache file: "This file only caches the videos from your subscriptions, not the channels. Choose profiles.db or a subscriptions export instead."
@@ -1577,7 +1558,7 @@ Settings:
     Select Takeout data: "Select the data to import"
     Import selected data: "Import selected data"
     No supported Takeout data: "No supported YouTube data was found in this ZIP."
-    Data And Storage: Data & Storage
+    Data And Storage: "Data & storage"
     Profile Directory: Profile directory
     Open Profile Directory: Open profile directory
     Import subscriptions formats: 'Supported formats: OpenTubeX / FreeTube (.db), YouTube Takeout (.csv, .json, .opml), NewPipe (.json), NewPipe backup (.zip), LibreTube backup or FreeTube export (.json)'
@@ -1599,6 +1580,21 @@ Settings:
     Export: "Export"
     Import backup formats: "Supported formats: OpenTubeX (.zip), NewPipe backup (.zip)"
   Sync Settings:
+    Unsupported Sync Data: 'Unsupported or invalid encrypted sync data'
+    Incorrect Privacy Passphrase: 'Incorrect privacy passphrase or corrupted sync data'
+    Session Expired: 'Sync server session expired. Sign in again to resume syncing.'
+    Privacy Passphrase Too Short: 'The privacy passphrase must be at least 12 characters'
+    Privacy Passphrase Matches Password: 'The privacy passphrase must be different from the account password'
+    Recovery Phrase Typo: 'This looks like a recovery phrase with a typo. Check each word and its order.'
+    Server Temporarily Unavailable: 'Sync server is temporarily unavailable (HTTP {status}). Sync will try again later.'
+    Server Timed Out: 'Sync server request timed out'
+    Changed During Sync:
+      Subscriptions: 'Subscriptions changed during sync. Try again.'
+      Subscription Settings: 'Subscription settings changed during sync. Try again.'
+      Profiles: 'Profiles changed during sync. Try again.'
+      Playlist: 'Playlist changed during sync. Try again.'
+      Watch History: 'Watch history changed during sync. Try again.'
+    Newer Sync Data: 'Sync data was saved by a newer OpenTubeX version. Update OpenTubeX on this device to sync.'
     Signed Out After Restore: 'Sync was signed out because this app data was restored from a backup or another device. Sign in again to sync this device.'
     Revoke Session Tabs Warning: "This device's synced tab sets will also be deleted."
     Revoke Session Partial Failure: "Synced tab sets were deleted, but revocation could not be confirmed. Retry to revoke access."
@@ -1654,7 +1650,7 @@ Settings:
     Password Changed: "Password changed. Other devices have been signed out."
     Sync Settings: Sync
     Watch stats: "Watch stats"
-    Enable Sync: Enable Sync
+    Enable Sync: "Enable sync"
     Privacy Passphrase: Privacy passphrase
     Privacy Passphrase Hint: Use a separate passphrase from your account password. It never leaves this device and is required on every device; losing it makes encrypted sync data unrecoverable.
     Generate Recovery Phrase: Generate recovery phrase
@@ -1793,12 +1789,12 @@ Settings:
     Excluded Channels:
       Excluded Channels: "Excluded channels"
       Tooltip: "Enter a channel ID to stop SponsorBlock skipping segments in its videos. IDs must match exactly and are case-sensitive."
-    Enable SponsorBlock Submission: Enable SponsorBlock Submission
+    Enable SponsorBlock Submission: "Enable SponsorBlock submission"
     SponsorBlock Private User ID (optional): Private user ID (optional)
     SponsorBlock Private User ID Tooltip: Paste the private SponsorBlock user ID from the browser extension. Leave this empty to use an app-generated ID.
-    Generated SponsorBlock User ID: Generated SponsorBlock User ID
+    Generated SponsorBlock User ID: "Generated SponsorBlock user ID"
     Generated SponsorBlock User ID Tooltip: This app-generated SponsorBlock user ID can be used in the browser extension or if you use the app on another computer.
-    Reveal Generated User ID: Reveal Generated User ID
+    Reveal Generated User ID: "Reveal generated user ID"
     Generated SponsorBlock User ID Copy Button: Copy generated SponsorBlock user ID
     Generated SponsorBlock User ID Copied: Generated SponsorBlock user ID copied to clipboard
     Custom Color: Custom colour
@@ -1815,7 +1811,7 @@ Settings:
     Unlocking: Unlocking…
   No Settings Found: No settings found
   Experimental Settings:
-    Disable Hardware Acceleration: Disable Hardware Acceleration
+    Disable Hardware Acceleration: "Disable hardware acceleration"
   Interface Customizer:
     Customize Interface: "Customise interface"
     Preview: "Preview"
@@ -1830,7 +1826,6 @@ Settings:
     Off: "Off"
   AiSList Settings:
     AiSList Settings: AiSList
-    Hide AI Slop Channels: Hide AI slop channels
     Hide AI Slop Channels Tooltip: Hides channels on the community-maintained AiSList blocklist (aisloplist.com) from search results, trending and recommendations, and labels videos from channels on its warnlist. Subscriptions aren't affected. The lists are downloaded from GitHub once a day and only apply to results loaded with the Local API.
     Downloading: Downloading the lists…
     Failed to Download: Couldn't download the lists
@@ -1842,7 +1837,7 @@ Settings:
     Hidden: "(hidden)"
   Profile Setting: "Only used by {profile}. Select to use the shared value instead."
   Twitch Account Settings:
-    Twitch Account Settings: Twitch Account
+    Twitch Account Settings: "Twitch account"
     Unofficial App Warning: OpenTubeX is not an official Twitch app. Signing in links what you do here to your Twitch account, and Twitch can restrict accounts that use unofficial apps.
     Sign In Explanation: "OpenTubeX signs in like Twitch's TV app: you approve it on Twitch's website, and OpenTubeX never sees your password. The sign-in stays on this device and is not synced or backed up. Signed in, you can chat, sync the channels you follow, and watch streams and videos in qualities Twitch only offers signed-in viewers, such as 1440p, where this device can play them."
     Sign In Instructions: Open the sign-in page, sign in to Twitch, and enter the code below.
@@ -1886,6 +1881,9 @@ Tutorial:
     Description: Your profile menu holds quick settings, downloads, and all other settings. Right-click it to switch profiles.
     Touch Description: Your profile menu holds quick settings, downloads, and all other settings. Tap and hold it to switch profiles.
     Remote Description: Your profile menu holds quick settings, downloads, and all other settings. Press and hold it to switch profiles.
+  Platforms:
+    Title: Which platforms do you use?
+    Description: Besides YouTube, OpenTubeX can search and follow channels on these platforms. Uncheck the ones you don't use to keep them out of your way. You can change this in Settings at any time.
 About:
   Project: Project
   Community: Community
@@ -1968,15 +1966,18 @@ Channel:
     This channel has videos but none could be displayed, try fetching more: "This channel has videos but none could be displayed, try fetching more"
   Posts:
     Original post unavailable: "Original post unavailable"
+    Post unavailable: "This post was deleted or does not exist"
     Members-only video hidden by OpenTubeX: "Members-only video hidden by OpenTubeX"
     Video hidden by OpenTubeX because of its title: "Video hidden by OpenTubeX because its title contains hidden text"
     Correct: "Correct"
     Incorrect: "Incorrect"
+    Post Load Error: The post could not be loaded.
   Shows:
     Shows: Shows
     This channel does not currently have any shows: This channel does not currently have any shows
   Show refresh errors: "Show refresh errors"
   Track removed videos: Track removed videos
+  Tab Load Error: This tab could not be loaded.
 Video:
   RegionRestricted: 'This video is not available in your country.'
   RegionRestrictedAvailableIn: 'This video is not available in your country. It is only available in {countries}.'
@@ -2020,6 +2021,7 @@ Video:
     Previous Version: Previous {number}
     Empty: "(empty)"
   Fetching Streams: Fetching streams with yt-dlp…
+  yt-dlp Rate Limit Fallback: "YouTube is limiting requests from your connection, so yt-dlp loaded this video another way, possibly in lower quality."
   Waiting For Connection: "Couldn't reach the server. Trying again automatically…"
   Retry Now: "Retry now"
   Transcript:
@@ -2041,7 +2043,7 @@ Video:
   Retry With Built-in Extraction: Retry with built-in extraction
   Retry With yt-dlp Extraction: Retry with yt-dlp extraction
   Reloading video after streaming URL error: Reloading video after streaming URL error
-  Configure Restricted Playback Cookies Hint: "Configure cookies in Settings → Advanced → External Software → yt-dlp Cookies."
+  Configure Restricted Playback Cookies Hint: "Configure cookies in Settings → Advanced → External software → yt-dlp cookies."
   Try With Configured Cookies: Try with configured cookies
   Restricted Playback Authentication Failed Template: 'yt-dlp could not access this video with the configured cookies: {error}'
   Save Channel Playback Speed: Save Channel Playback Speed
@@ -2070,6 +2072,7 @@ Video:
   Close Live Chat Replay: Close Live Chat Replay
   Live Chat Settings: Live chat settings
   Show Live Chat Timestamps: Show timestamps
+  Show Chat Badges: Show badges
   Chat Emotes:
     Twitch: Twitch emotes
     BetterTTV: BetterTTV emotes
@@ -2357,9 +2360,12 @@ Video:
     Run: "Run"
     LaunchCanceledTemplate: "Did not open {externalPlayer}"
   Save Thumbnail: Save thumbnail
-  IP block account hint: OpenTubeX can also play these videos with your YouTube account. Sign in under Settings > Accounts & Sync.
+  IP block account hint: "OpenTubeX can also play these videos with your YouTube account. Sign in under Settings > Accounts & sync."
   Retry With YouTube Account: Retry with YouTube account
   Watched On: Watched on {date}
+  Expires: Expires {time}
+  Muted Duration: '{duration} muted'
+  Video Title Unavailable: Video title unavailable
 Playlist:
   Playlist Already Preloaded: "All playlist videos are already preloaded"
   Playlist Preload Progress: "Preloading videos: {completed} of {requested}"
@@ -2376,6 +2382,7 @@ Playlist:
   Playlist Added to Queue: "Playlist added to queue"
   Sort By:
     Default: Default
+  Playlist Title Unavailable: Playlist title unavailable
 Change Format:
   yt-dlp Error Template: "yt-dlp could not provide the streams: {error}"
   Local Video File: Local video file
@@ -2402,6 +2409,8 @@ Share:
   No YouTube Link: "The shared text does not contain a supported YouTube link."
   Loading Video Information: "Loading video information…"
   Video Information Failed: "Could not load video information. Try again or open the link."
+  No YouTube Video: The shared text does not contain a YouTube video link.
+  Playlist Not Found: Create a playlist to save shared videos to.
   Share Link: "Share Link"
   Share failed: "Could not share the link"
   Timestamp Link Copied: Timestamp link copied to clipboard
@@ -2630,6 +2639,7 @@ Tooltips:
       Automatic plays most videos through YouTube's visionOS client, which starts faster and supports automatic quality. Live streams and videos it can't play use SABR.
       SABR only always uses YouTube's web client, which starts slower and has no automatic quality.
     Title Lines: "Shortens video and playlist titles in lists and grids to the chosen number of lines with an ellipsis, for more uniform cards. Hover over a title to see it in full."
+    Switch to New Tabs: "\"Open in a New Tab\" switches to the new tab instead of opening it in the background. Middle-clicking a link still opens it in the background."
     Close Window With Last Tab: 'When off, closing the last tab opens a new tab instead, so the window stays open until you close it.'
     Preferred Video Codec: |
       Auto prefers codecs that your device can decode in hardware.
@@ -2645,11 +2655,7 @@ Tooltips:
     Stream Extraction Method: |
       Choose how OpenTubeX obtains video streams. yt-dlp must be available when selected.
       Videos may take longer to start when using yt-dlp.
-    Avoid translation: |
-      Disable YouTube's autotranslation of video titles, descriptions and chapters.
-      Entire App also shows channel names and descriptions in their original language.
-      Too many requests, such as fetching video titles across lists, may temporarily
-      impact app reliability.
+    Avoid translation: "Disable YouTube's autotranslation of video titles, descriptions and chapters.\nEntire app also shows channel names and descriptions in their original language.\nToo many requests, such as fetching video titles across lists, may temporarily\nimpact app reliability.\n"
     Show Thumbnail Previews: Show animated previews when hovering over video thumbnails.
     Startup Behavior: |
       Choose what OpenTubeX does when it starts.
@@ -2662,7 +2668,9 @@ Tooltips:
     Proxy Videos Through Yattee Server: Relays video and audio streams through the server. Leave this on unless the server shares your internet connection, because YouTube only serves streams to the address that requested them. Thumbnails always load directly from YouTube.
     Notifications: Choose how OpenTubeX notifies you about live streams, new uploads, and automatic downloads. With System and in-app, notifications appear inside OpenTubeX while you use it and as system notifications otherwise, and the bell keeps them. Off also hides the notification options.
     Ignore System Haptics Setting: Vibrate on long presses and gestures even when touch feedback is turned off in Android's settings.
-    Untranslated Languages: Languages You Read keeps YouTube's translations of video titles, descriptions and chapters, and of channel descriptions, in other languages. You read the app and content languages and the languages added under Translation. A video's language comes from its audio when YouTube names it, otherwise it is detected from the text. Channel names always keep their original text.
+    Share Menu Playlist: The playlist entry of the system share menu saves videos to this playlist.
+    Untranslated Languages: "Languages you read keeps YouTube's translations of video titles, descriptions and chapters, and of channel descriptions, in other languages. You read the app and content languages and the languages added under Translation. A video's language comes from its audio when YouTube names it, otherwise it is detected from the text. Channel names always keep their original text."
+    Platforms You Use: OpenTubeX offers search, channel pages, and following only for the checked platforms. Channels you follow on the others stay saved and come back once you check their platform again. YouTube always stays on.
   Proxy Settings:
     IP Block Recovery Script Path: Script file path to run when an IP block is detected. OpenTubeX waits for it to finish, then reloads the video. If fallback is enabled, it runs only when fallback also fails.
   Player Settings:
@@ -2686,7 +2694,6 @@ Tooltips:
     Voice-over Translation: Sends the video ID, duration, and selected language to the unofficial Yandex voice-over translation service when you request a translation. Disabled by default.
     Hold to Speed Up: Hold the Spacebar or left mouse button over the player to temporarily multiply the current playback speed by the selected amount.
     Ambient Mode: Blends the video's colours into the area around the player.
-    Default Volume: Disabled while Remember Volume is enabled. Turn off Remember Volume to set a fixed startup volume for each video.
     Parallel Segment Loading: |
       How many video and audio segments to load at once ahead of playback.
       Higher values may help on slow or unstable connections, but use more bandwidth and memory.
@@ -2722,9 +2729,9 @@ Tooltips:
     Hide Watched in Search and Recommendations: "Hides watched videos from search results, Up Next on the watch page, and YouTube recommendations on Home. Autoplay skips them as well."
     Hide Playlist Stats: Hides the video count, view count, last updated date and total duration on playlist pages.
     Count Watch Time From: "All devices counts every device that syncs watch statistics. This device counts only what you watch here."
-    When a Limit Is Reached: "Pause Playback lets you add 15 minutes or ignore the limit for today. With a settings password, you can only raise a limit in Settings."
-    Grayscale: "Shows the app in shades of grey, so it draws less attention. During Bedtime follows the bedtime reminder's schedule."
-    Apply Grayscale To: "Videos and Images keeps the interface in colour and turns content such as videos, thumbnails, and avatars grey. Videos and Images Not Downloaded also keeps downloaded videos in colour."
+    When a Limit Is Reached: "Pause playback lets you add 15 minutes or ignore the limit for today. With a settings password, you can only raise a limit in Settings."
+    Grayscale: "Shows the app in shades of grey, so it draws less attention. During bedtime follows the bedtime reminder's schedule."
+    Apply Grayscale To: "Videos and images keeps the interface in colour and turns content such as videos, thumbnails, and avatars grey. Videos and images not downloaded also keeps downloaded videos in colour."
     Daily Watch Time Limit: "Counts what you watched today on all devices that sync watch statistics, including Shorts."
     Daily Shorts Limit: "Counts the Shorts you watched on this device today."
     Take a Break Reminder: "Pauses the video after this much watching. A pause of 10 minutes or more starts the count again."
@@ -2732,8 +2739,10 @@ Tooltips:
     Shorten View Counts: Shows view, comment and comment like counts that YouTube has already rounded in a shortened form, e.g. 14K instead of 14,000. Exact counts are always shown in full.
     Blocked Items: Hide removes videos, playlists and channels that match the lists below. Blur shows them blurred until you reveal them. Show ignores the lists.
     Show Watch Dates: Shows below watched videos in video lists when you last watched them.
+    Minimum Views in Search Results: Hides videos with fewer views from search results and loads more results to make up for them. Videos with an unknown view count, live streams, upcoming premieres, channels and playlists stay visible.
   Subscription Settings:
     Refresh These Feeds Together: "When you refresh one of the ticked feeds, the other ticked feeds refresh right after it. Automatic refreshes still follow each feed's own interval."
+    Show in New Content Feed: "The New tab and the New since last visit section on Home only show the checked types of content."
     Show New Content Feed: Shows a New tab containing subscription feed items that were not present during the previous fetch.
     Enable RSS Feeds: Shows an RSS tab on the Subscriptions page with the items of RSS or Atom feeds, so you can follow creators on other platforms. Its items open with yt-dlp.
     Show New Content Indicators: Shows a small dot beside subscription feed items that were not present during the previous fetch.
@@ -2755,8 +2764,6 @@ Tooltips:
     Only Show Important Notifications: Hides in-app notifications that only confirm an action or report a status, including ones that offer Undo. Errors, warnings, reminders you set up, and notifications that ask for a decision, such as update prompts, still appear. Background progress, such as subscription refreshes, shows in the global progress bar instead of a notification. System notifications are not affected.
     Visible Search Suggestions: "Sets how many search history entries and suggestions the search bar shows before its list scrolls. The list never extends past the bottom of the window."
     Tab Width: Gives every tab in the horizontal tab bar the same width. Auto sizes each tab to its title.
-    Thumbnail Size: "Scales video thumbnails in grids and lists. Grids with a fixed column count or the Full Width view type fill each row instead, so there it only changes list thumbnails and Shorts. Phone-sized windows limit grid thumbnails to 100%."
-    Playlist Thumbnail Size: "Scales video thumbnails on playlist pages. Grids with a fixed column count or the Full Width view type fill each row instead, so there it only changes list thumbnails and Shorts. Phone-sized windows limit grid thumbnails to 100%."
     UI Density: "Changes the spacing in lists, menus, the side bar, and Settings."
     Show Progress as Notification: Shows a persistent notification with live progress for background operations, such as subscription refreshes and managed tool downloads, instead of using the global progress bar.
     Always Show Scrollbars: Keeps the scrollbars visible at all times. When disabled, they fade out shortly after you stop moving the mouse and reappear as soon as you move it again.
@@ -2961,7 +2968,7 @@ Downloads:
   Insufficient Disk Space: Not enough disk space. About {required} is needed and {available} is available.
   Unknown Download Size: Download size is unknown. {available} is available on the destination filesystem.
   Disk Space Check Unavailable: Available disk space could not be checked before starting this download.
-  Download Failure Hint: Check {issuesLink}, then try switching the yt-dlp channel to Nightly or Master in Settings → Advanced → External Software.
+  Download Failure Hint: "Check {issuesLink}, then try switching the yt-dlp channel to Nightly or Master in Settings → Advanced → External software."
   yt-dlp YouTube Issues: recent yt-dlp issues for YouTube
   Automatic Download Started: Automatic download started
   Automatic Download Started Body: Downloading "{title}" from {channel} in the background.
@@ -2970,7 +2977,7 @@ Downloads:
   Automatic Download Could Not Start: Could not start the automatic download of "{title}".
   Automatic Download Skipped: Skipped by automatic download filters
   Cancel Download: Cancel Download
-  yt-dlp Not Found: yt-dlp was not found. Install it or set its path in Settings → Advanced → External Software.
+  yt-dlp Not Found: "yt-dlp was not found. Install it or set its path in Settings → Advanced → External software."
   Download Complete Template: Download of "{title}" has finished
   Download Failed Template: Download of "{title}" has failed
   Templates:
@@ -3092,6 +3099,19 @@ Native Permissions:
   Local Network Denied: "Nearby devices permission was denied."
   Local Network: "Discover and cast videos to devices on your local network, and sync settings and data across devices."
 
+# Entries of the Android share menu and the iOS share extension; they follow the system language.
+Share Menu:
+  Save to Favorites: Save to Favourites
+  Save to Watch Later: Save to Watch Later
+  Save to Playlist: Save to playlist
+  Save to Named Playlist: Save to {playlistName}
+  Add to Queue: Add to queue
+  Download: Download
+  Open: Open in OpenTubeX
+  Cancel: Cancel
+  No Link: This share does not contain a link.
+  Queued: OpenTubeX finishes this the next time you open it.
+
 # Short, single-line bottom-navigation labels; keep them readable in 64px slots.
 Mobile Navigation:
   home: "Home"
@@ -3166,7 +3186,7 @@ Yattee Server:
     Streams not relayed: The Yattee server did not relay the streams of this video. While videos are proxied through the server, OpenTubeX does not connect to YouTube directly.
     Not configured: Enter the URL of your Yattee server in Settings → Advanced.
     HTTPS required: Android can only play videos from Yattee servers that use HTTPS.
-    Streams unavailable: Could not load the streams of this video from the Yattee server. Use Test Connection in Settings → Advanced to check the server.
+    Streams unavailable: "Could not load the streams of this video from the Yattee server. Use Test connection in Settings → Advanced to check the server."
     Unreachable: Could not reach the Yattee server ({instance}). Check the URL and whether the server is running in Settings → Advanced.
     Invalid response: The Yattee server ({instance}) sent a web page or another unreadable response instead of the requested data. Check the URL in Settings → Advanced and whether a proxy in front of the server blocks the request.
 Yattee Fallback Warning: This request bypasses your configured Yattee server and connects directly to YouTube, exposing your IP address.
@@ -3240,6 +3260,7 @@ Platforms:
     Highlight: "Highlights"
     Upload: "Uploads"
   Anonymous: "Anonymous"
+  Category Name Unavailable: Category name unavailable
 YouTube Account:
   "{author} replied to {commentAuthor}": "{author} replied to {commentAuthor}"
   Like: "Like"
@@ -3275,6 +3296,10 @@ Twitch Page:
   Twitch: "Twitch"
   Search: "Search Twitch"
   Search Placeholder: "Categories and channels"
+  Following: "Following"
+  Offline: "Offline"
+  No Followed Channels: "You don't follow any Twitch channels yet."
+  No Followed Channels Live: "None of the channels you follow are live right now."
 New Incognito Tab: New Incognito Tab
 Incognito Tab: Incognito tab
 Text Translation:
@@ -3357,3 +3382,5 @@ Emote Picker:
   No Emotes Found: No emotes found
   Subscriber Emote: "{name}, for tier {tier} subscribers"
   Follower Emote: "{name}, for followers"
+Hashtag:
+  Load Error: The videos of this hashtag could not be loaded.

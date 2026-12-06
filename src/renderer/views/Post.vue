@@ -1,13 +1,35 @@
 <template>
   <div>
     <FtLoader v-if="isLoading" />
-    <FtCard v-else-if="unsupported">
-      <p class="message">
-        {{ $t('Yattee Server.Unsupported page', { fallbackSetting: $t('Settings.General Settings.Fallback to Non-Preferred Backend on Failure') }) }}
-      </p>
-    </FtCard>
+    <FtStatusMessage
+      v-else-if="unsupported"
+      card
+      tone="neutral"
+      :icon="['fas', 'server']"
+      :message="$t('Yattee Server.Unsupported page', { fallbackSetting: $t('Settings.General Settings.Fallback to Non-Preferred Backend on Failure') })"
+    />
+    <FtStatusMessage
+      v-else-if="notFound"
+      card
+      tone="neutral"
+      :icon="['fas', 'comment-exclamation']"
+      :message="$t('Channel.Posts.Post unavailable')"
+    />
+    <FtStatusMessage
+      v-else-if="loadFailed"
+      card
+      :message="$t('Channel.Posts.Post Load Error')"
+    >
+      <FtButton
+        :label="$t('User Playlists.SinglePlaylistView.Retry')"
+        :icon="['fas', 'arrows-rotate']"
+        variant="filled"
+        theme="primary"
+        @click="loadPost"
+      />
+    </FtStatusMessage>
     <template
-      v-else
+      v-else-if="post"
     >
       <FtCard class="postCard">
         <FtCommunityPost
@@ -38,7 +60,9 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
+import FtButton from '../components/FtButton/FtButton.vue'
 import FtCard from '../components/ft-card/ft-card.vue'
+import FtStatusMessage from '../components/FtStatusMessage/FtStatusMessage.vue'
 import FtCommunityPost from '../components/FtCommunityPost/FtCommunityPost.vue'
 import FtLoader from '../components/FtLoader/FtLoader.vue'
 import CommentSection from '../components/CommentSection/CommentSection.vue'
@@ -53,6 +77,7 @@ import { getInvidiousApiErrorMessage, showInvidiousFallbackToast, showApiErrorTo
 import { markWatchedThreadOpened } from '../helpers/commentReplyNotifications'
 import { markPostNotificationsRead } from '../helpers/notificationHistory'
 import { getPostTabTitle } from '../helpers/tabTitles'
+import { findSavedTitle } from '../helpers/unloadedTabTitles'
 import { useIncognitoTab, useTabContext, useTabTitle } from '../tabs/TabContext'
 
 const { t } = useI18n()
@@ -66,6 +91,8 @@ const authorId = ref('')
 const post = shallowRef(null)
 const isLoading = ref(true)
 const unsupported = ref(false)
+const notFound = ref(false)
+const loadFailed = ref(false)
 
 /** @type {import('vue').ComputedRef<'local' | 'invidious' | 'yattee'>} */
 const backendPreference = computed(() => {
@@ -98,6 +125,8 @@ async function loadPost() {
   post.value = null
   isLoading.value = true
   unsupported.value = false
+  notFound.value = false
+  loadFailed.value = false
 
   if (!process.env.SUPPORTS_LOCAL_API || usesInvidiousApi(backendPreference.value)) {
     await loadDataInvidiousAsync(generation)
@@ -106,8 +135,17 @@ async function loadPost() {
   }
 }
 
-function updateTitleAndRoute() {
-  setTabTitle(getPostTabTitle(post.value.author))
+function showLoadedPost(loadedPost) {
+  if (loadedPost === null) {
+    notFound.value = true
+    setUnloadedPostTitle()
+    isLoading.value = false
+    return
+  }
+
+  post.value = loadedPost
+  authorId.value = loadedPost.authorId
+  setTabTitle(getPostTabTitle(loadedPost.author))
   isLoading.value = false
 
   // If the authorId is missing from the URL we should add it,
@@ -125,13 +163,26 @@ function updateTitleAndRoute() {
   }
 }
 
+/** Names a post that is not shown with its saved author, rather than leaving its route as the title */
+function setUnloadedPostTitle() {
+  setTabTitle(findSavedTitle(route.path, route.query) ?? getPostTabTitle())
+}
+
+/**
+ * @param {boolean} isUnsupported whether the backend cannot show posts
+ */
+function showLoadError(isUnsupported) {
+  unsupported.value = isUnsupported
+  loadFailed.value = !isUnsupported
+  setUnloadedPostTitle()
+  isLoading.value = false
+}
+
 async function loadDataLocalAsync(generation) {
   try {
     const loadedPost = await getLocalCommunityPost(id.value, authorId.value)
     if (generation !== postLoadGeneration) return
-    post.value = loadedPost
-    authorId.value = post.value.authorId
-    updateTitleAndRoute()
+    showLoadedPost(loadedPost)
   } catch (error) {
     if (generation !== postLoadGeneration) return
     console.error(error)
@@ -141,7 +192,7 @@ async function loadDataLocalAsync(generation) {
       showToast({ message: t('Falling back to Invidious API'), icon: ['fas', 'right-left'] })
       await loadDataInvidiousAsync(generation)
     } else {
-      isLoading.value = false
+      showLoadError(false)
     }
   }
 }
@@ -150,9 +201,7 @@ async function loadDataInvidiousAsync(generation) {
   try {
     const loadedPost = await getInvidiousCommunityPost(id.value, authorId.value)
     if (generation !== postLoadGeneration) return
-    post.value = loadedPost
-    authorId.value = post.value.authorId
-    updateTitleAndRoute()
+    showLoadedPost(loadedPost)
   } catch (error) {
     if (generation !== postLoadGeneration) return
     console.error(error)
@@ -165,8 +214,7 @@ async function loadDataInvidiousAsync(generation) {
       showInvidiousFallbackToast(backendPreference.value)
       await loadDataLocalAsync(generation)
     } else {
-      unsupported.value = isUnsupported
-      isLoading.value = false
+      showLoadError(isUnsupported)
     }
   }
 }
@@ -175,14 +223,15 @@ async function loadDataInvidiousAsync(generation) {
 // loadPost resets the route-derived state (id, authorId, post, isLoading)
 // before loading either backend.
 watch(() => route.params.id, loadPost, { immediate: true })
+const isIncognitoTab = useIncognitoTab()
 // Opening a link to a comment, as from a notification or the list of
-// watched comments, keeps the comments watched in its thread watched longer.
+// watched comments, keeps the comments watched in its thread watched longer,
+// except in incognito tabs, which leave no trace.
 watch([() => route.params.id, highlightedCommentId], ([postId, commentId]) => {
-  if (typeof postId !== 'string' || commentId === null) return
+  if (typeof postId !== 'string' || commentId === null || isIncognitoTab.value) return
   markWatchedThreadOpened(postId, commentId)
     .catch(error => console.error('Failed to count opening a watched comment', error))
 }, { immediate: true })
-const isIncognitoTab = useIncognitoTab()
 const { isTabPresented } = useTabContext()
 // Opening the post in a visible tab shows its notification's news, except in
 // incognito tabs, which leave no trace.
@@ -197,8 +246,8 @@ watch([() => route.params.id, subscriptionCacheReady], ([postId, cacheReady]) =>
 </script>
 
 <style scoped>
-/* The card's 3px top padding suits headings with their own margin; the post
-   starts at the card's edge, so pad it like the bottom. */
+/* The card's 3px top padding suits headings with their own margin; posts
+   start at the card's edge, so pad them like the bottom. */
 .ft-card.postCard {
   padding-block-start: calc(16px * var(--ui-density));
 }

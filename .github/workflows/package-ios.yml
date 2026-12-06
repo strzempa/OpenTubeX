@@ -23,9 +23,9 @@ cache-mode: none
 jobs:
   archive:
     name: Build unsigned iOS IPA
-    # Hosted macOS arm64 runners are sometimes unavailable, so reruns (see
-    # retry-unscheduled-jobs.yml) use Intel, which has the same Xcode.
-    runs-on: ${{ github.run_attempt > 1 && 'macos-15-intel' || 'macos-15' }}
+    # Hosted macOS arm64 runners are rarely available, so this builds on
+    # Intel, which has the same Xcode.
+    runs-on: macos-15-intel
     timeout-minutes: 30
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
@@ -84,7 +84,7 @@ jobs:
         mkdir -p ios/Payload
         ditto ios/OpenTubeX.xcarchive/Products/Applications/App.app ios/Payload/App.app
         # SideStore re-signs with the entitlements embedded in each binary, so
-        # ad-hoc sign inside out to keep the App Group the widgets share.
+        # ad-hoc sign inside out to keep the App Group the extensions share.
         app=ios/Payload/App.app
         group="$(/usr/libexec/PlistBuddy -c 'Print :OpenTubeXAppGroup' "$app/Info.plist")"
         sign() {
@@ -93,6 +93,7 @@ jobs:
         }
         for framework in "$app"/Frameworks/*.framework; do codesign --force --sign - "$framework"; done
         sign "$app/PlugIns/OpenTubeXWidgets.appex" ios/App/OpenTubeXWidgets/OpenTubeXWidgets.entitlements
+        sign "$app/PlugIns/OpenTubeXShare.appex" ios/App/OpenTubeXShare/OpenTubeXShare.entitlements
         sign "$app" ios/App/App/App.entitlements
         cd ios
         ditto -c -k --keepParent Payload "$IPA_NAME"

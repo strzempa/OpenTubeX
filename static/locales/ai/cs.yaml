@@ -324,6 +324,7 @@ Subscriptions:
     Refresh Errors: 1 kanál se nepodařilo obnovit. | {count} kanály se nepodařilo obnovit. | {count} kanálů se nepodařilo obnovit.
     Content Tabs: Karty s obsahem platforem
     Unfollow: Přestat sledovat
+    Invalid Channel On Platforms: Zadejte adresu stránky kanálu na {platforms}.
 Trending:
   Music: Hudba
   Load Error: Trendy se nepodařilo načíst.
@@ -532,7 +533,7 @@ Settings:
     Appearance Description: Motiv, rozložení, navigace a seznamy videí
     Content appearance: Seznamy videí a náhledy
     Layout: Rozvržení
-    Playback Description: Výchozí nastavení přehrávače, titulky a nastavení pro jednotlivé kanály
+    Playback Description: "Kvalita, vyrovnávací paměť, ovládání přehrávače, titulky a nastavení pro jednotlivé kanály"
     Subscriptions Description: Obnovování kanálů, oznámení o nových videích a kanály RSS
     Downloads Description: Složka pro stahování, šablony, automatické stahování a miniatury
     Focus: Soustředění
@@ -545,7 +546,7 @@ Settings:
     Accounts and Sync: "Účty a synchronizace"
     Accounts and Sync Description: "Účet YouTube, účet synchronizačního serveru a párování zařízení"
     Advanced: Pokročilé
-    Advanced Description: Backendy, vyrovnávací paměť, externí nástroje, proxy a diagnostika
+    Advanced Description: "Backendy, externí nástroje, proxy a diagnostika"
     Alternative providers: Poskytovatelé videí a metadat
     Providers: Poskytovatelé
     System: Systém
@@ -587,6 +588,7 @@ Settings:
     Title Lines:
       Title Lines: "Řádky názvu"
       Unlimited: "Neomezeno"
+    Switch to New Tabs: "Přepnout na nové karty"
     Close Window With Last Tab: 'Zavřít okno při zavření poslední karty'
     Preferred Video Codec: Preferovaný videokodek
     Always Use Backup Media Server: "Vždy používat záložní mediální server"
@@ -602,6 +604,7 @@ Settings:
       Show Icon: "Zobrazit ikonu"
       Close to Tray: "Při zavření skrýt do oznamovací oblasti"
       Minimize to Tray: "Minimalizovat do oznamovací oblasti"
+    Taskbar Media Buttons: Tlačítka médií v náhledu na hlavním panelu
     Tray required for background refresh: "Ikona v oznamovací oblasti je nutná, pokud je zapnutá aktualizace odběrů na pozadí."
     Show Video Menu Button: "Zobrazit tlačítka nabídky u videí a playlistů"
     Show Queue Menu Buttons: "Zobrazit tlačítka nabídky ve frontě"
@@ -633,7 +636,7 @@ Settings:
       Loading Tabs: Načtením více karet
       Unloading Tabs: Uvolněním více karet
       Refreshing All Feeds: Obnovením mnoha odběrů
-    Remember Tab Navigation History: Pamatovat si historii procházení karet
+    Remember Tab Navigation History: "Pamatovat si historii zpět a vpřed v kartách"
     New Tab Position:
       New Tab Position: Otevírat nové karty
       At the end: Na konci
@@ -677,10 +680,10 @@ Settings:
       All Languages: Všechny jazyky
       Readable Languages: Jazyky, které čtete
     Playlist View Type:
-      Playlist View Type: Zobrazení playlistu
+      Playlist View Type: "Rozvržení playlistu"
     Show Thumbnail Previews: Zobrazovat náhledy miniatur
     Extra Thumbnail Action Button:
-      Extra Thumbnail Action Button: Další tlačítko akce u miniatury
+      Extra Thumbnail Action Button: "Další tlačítko na miniaturách"
       None: Žádné
       Mark as Watched: Označit jako zhlédnuté
       Copy YouTube Link: Kopírovat odkaz na YouTube
@@ -692,7 +695,7 @@ Settings:
       Tablet: 'Tablet'
     Video View Type:
       Full Width: Celá šířka
-      Per-Page View Types: Typy zobrazení podle stránky
+      Per-Page View Types: "Rozvržení podle stránky"
       Global Setting: Použít globální nastavení ({viewType})
       For Page: Typ zobrazení videí pro {page}
     Grid Columns:
@@ -732,6 +735,7 @@ Settings:
       Tooltip: Načítat komentáře při otevření stránky a při posouvání načítat další.
     Haptic Feedback: Haptická odezva
     Ignore System Haptics Setting: Ignorovat systémové nastavení haptiky
+    Share Menu Playlist: Playlist pro sdílená videa
     Sections:
       Startup and Tabs: Spuštění a karty
       Language and Region: Jazyk a oblast
@@ -740,8 +744,9 @@ Settings:
     Content Language:
       Content Language: Jazyk obsahu
       App Language: Jazyk aplikace
+    Platforms You Use: Platformy, které používáte
   Context Menu Search Settings:
-    Context Menu Search Settings: Hledání z místní nabídky
+    Context Menu Search Settings: "Hledat vybraný text"
     Description: Vyberte vyhledávače, které se zobrazí po kliknutí pravým tlačítkem na vybraný text. Výsledky se otevřou ve výchozím prohlížeči.
     Icon Hint: Po povolení vyhledávače se aplikace spojí s jeho webem a načte ikonu.
     Engine Name: Název vyhledávače
@@ -778,7 +783,7 @@ Settings:
       Bar: Pruh
       Dot: Tečka (klasická)
     UI Density:
-      UI Density: "Hustota rozhraní"
+      UI Density: "Rozestupy"
       Compact: "Kompaktní"
       Default: "Výchozí"
       Comfortable: "Prostorná"
@@ -804,7 +809,7 @@ Settings:
     Move Downloads to App Header: Přesunout stahování do záhlaví aplikace
     Move Settings to App Header: Přesunout nastavení do záhlaví aplikace
     Hide Side Bar on Watch Pages: Skrýt postranní panel na stránkách sledování
-    UI Roundness: Zaoblení rozhraní
+    UI Roundness: "Zaoblení rohů"
     Scrollbar Width: Šířka posuvníku
     Scroll Speed: Rychlost posouvání
     Animation Speed: Rychlost animací
@@ -825,13 +830,13 @@ Settings:
       Horizontal Bottom: Vodorovně dole
       Vertical Left: Svisle vlevo
       Vertical Right: Svisle vpravo
-    Show Toast Timeout Indicator: Zobrazovat ukazatel zbývající doby oznámení
-    Use Grid Player Menu: Používat mřížkovou nabídku přehrávače
+    Show Toast Timeout Indicator: "Zobrazovat, jak dlouho vyskakovací zprávy zůstanou"
+    Use Grid Player Menu: "Zobrazovat nabídku přehrávače jako mřížku"
     Show Progress as Notification: Zobrazovat průběh jako oznámení
     Operation in Progress: Probíhá operace
     Toast Position:
-      Test Toast: Testovací oznámení
-      Toast Position: Umístění oznámení
+      Test Toast: "Zobrazit testovací zprávu"
+      Toast Position: "Umístění vyskakovacích zpráv"
       Bottom Left: Vlevo dole
       Bottom Center: Uprostřed dole
       Bottom Right: Vpravo dole
@@ -971,7 +976,7 @@ Settings:
     Minimum Pause Before Rewinding: "Minimální pauza před přetočením"
     Mono Audio: 'Mono zvuk'
     Normalize Loudness: 'Normalizovat hlasitost'
-    Pause on Stream Recovery: "Pozastavit při obnově streamu"
+    Pause on Stream Recovery: "Pozastavit po chybách přehrávání"
     Pause When Muted: "Pozastavit při ztlumení"
     Buffering:
       Buffering: Vyrovnávací paměť
@@ -1070,8 +1075,8 @@ Settings:
     Keep Playing After Leaving Video: Po opuštění videa pokračovat v přehrávání
     Keep Player Visible When Scrolling: Při posouvání ponechat přehrávač viditelný
     Keep Player Visible When Scrolling Tooltip: Přehrávač se připne jen tehdy, když zabírá nejvýše polovinu výšky okna. Jinak, například na telefonech na šířku nebo v širokých oknech, se místo toho zobrazí miniaturní přehrávač.
-    Multiply Seek Interval by Playback Rate: Násobit interval posunu rychlostí přehrávání
-    Show Playback Rate Adjusted Timestamp: Zobrazovat čas upravený podle rychlosti přehrávání
+    Multiply Seek Interval by Playback Rate: "Při vyšší rychlosti přeskakovat dál"
+    Show Playback Rate Adjusted Timestamp: "Zobrazovat časy upravené podle rychlosti přehrávání"
     Use YouTube-style Shorts: Používat krátká videa ve stylu YouTube
     Loop Shorts: Opakovat krátká videa
     Autoplay Next Short: Automaticky přehrát další krátké video
@@ -1079,7 +1084,7 @@ Settings:
     Skip Silence: Přeskakovat ticho
     Enable Skip Silence by Default: Ve výchozím nastavení přeskakovat ticho
     Enable Video Zoom: Povolit přiblížení videa
-    Enable Seek History: Povolit historii přeskoků
+    Enable Seek History: "Pamatovat si, odkud jste přeskočili"
     Voice-over Translation:
       Title: Překlad dabingu
       Attribution: (používá Yandex)
@@ -1128,6 +1133,7 @@ Settings:
       Timestamp Notes: Poznámky s časovými značkami
       Volume: Hlasitost
       Seeking: Přetáčení
+      Video and Audio: "Video a zvuk"
     Enable FCast: "Povolit FCast"
     Screenshot:
       Legacy Formats: "Starší formáty"
@@ -1164,6 +1170,13 @@ Settings:
       Cast To: Vysílat do
       Hide Video Description: Začerní video, zatímco se dál přehrává
     Auto Select Dubs: Přehrávat dabing u videí v jazycích, které nečtete
+    Data Saver:
+      Data Saver: "Úspora dat"
+      Description: "Šetří data díky nižší kvalitě videa, menším miniaturám a menší vyrovnávací paměti."
+      Off: "Vypnuto"
+      Metered: "V měřených sítích"
+      Always: "Vždy"
+      Custom: "Vlastní"
   Channel Settings:
     Channel Settings: Nastavení kanálů
     Channel Settings Description: Zapamatuje nastavení zvolená při sledování pro každý kanál zvlášť a znovu je použije při příštím sledování některého z jeho videí.
@@ -1333,7 +1346,7 @@ Settings:
     Week Starts On: Začátek týdne
     Cache Video Metadata: Historie metadat
     Cache Video Metadata Tooltip: Uchovává všechny verze podporovaných metadat navštívených videí, včetně názvů, miniatur a popisů. Uchovává také názvy zobrazené ve vašich odběrech. Ve výchozím nastavení je vypnutá, protože ukládání historie metadat zabírá více místa na disku.
-    Watched Percentage Threshold: Hranice označení za zhlédnuté
+    Watched Percentage Threshold: "Považovat videa za zhlédnutá po"
     Watched Percentage Threshold Tooltip: Videa se označí jako zhlédnutá po dosažení vybraného procenta, pokud do konce nezbývají více než 2 minuty. Při 0 % se označí na začátku přehrávání. Při 100 % se označí po skončení přehrávání.
     Clear Video Metadata Cache: Vymazat mezipaměť metadat videí
     Are you sure you want to clear the video metadata cache?: Opravdu chcete vymazat uložené názvy, miniatury a popisy videí?
@@ -1356,7 +1369,7 @@ Settings:
     Clear Download History Confirmation: Vymazat všechny záznamy dokončených stahování?
     Download Files Stay On Disk: Stažené soubory zůstanou na disku, ale už se nezobrazí na stránce Stahování.
     Clear Records: Vymazat záznamy
-    Replaceable Caches: Obnovitelné mezipaměti
+    Replaceable Caches: "Dočasná data"
     Application Caches: Mezipaměti aplikace
     Browser Caches: Mezipaměti prohlížeče
     Browser Caches Hint: Mezipaměti Chromia pro HTTP, GPU, kód, shadery, service workery a slovníky.
@@ -1370,17 +1383,17 @@ Settings:
     Clear Subscription Feed Cache: Vymazat mezipaměť odběrů a kanálu
     Clear Subscription Feed Cache Confirmation: Vymazat mezipaměť odběrů a kanálu?
     Subscription Feed Cache Effect: Kanály odběrů mohou být až do obnovení prázdné. Odběry ani profily se nezmění.
-    Session Search Cache: Mezipaměť vyhledávání relace
+    Session Search Cache: "Nedávné výsledky vyhledávání"
     In Memory: V paměti
     Session Search Cache Description: '{count} hledání je uloženo v paměti pro rychlejší návrat. Tato mezipaměť se při ukončení aplikace OpenTubeX zahodí. | {count} hledání jsou uložena v paměti pro rychlejší návrat. Tato mezipaměť se při ukončení aplikace OpenTubeX zahodí. | {count} hledání je uloženo v paměti pro rychlejší návrat. Tato mezipaměť se při ukončení aplikace OpenTubeX zahodí.'
     Clear Session Search Cache: Vymazat mezipaměť vyhledávání relace
     Clear Session Search Cache Confirmation: Vymazat mezipaměť vyhledávání relace?
     Session Search Cache Effect: Stránky výsledků uložené v mezipaměti se zahodí. Uložená historie vyhledávání se nezmění.
-    HTTP Cache: Mezipaměť HTTP
+    HTTP Cache: "Síťová mezipaměť"
     HTTP Cache Description: Electron ukládá síťové odpovědi na disk, aby je při opakovaném požadavku nemusel znovu stahovat. OpenTubeX tuto mezipaměť vytváří podle potřeby.
     Managed By Electron: Spravováno aplikací Electron
-    Clear HTTP Cache: Vymazat mezipaměť HTTP
-    Clear HTTP Cache Confirmation: Vymazat mezipaměť HTTP aplikace Electron?
+    Clear HTTP Cache: "Vymazat síťovou mezipaměť"
+    Clear HTTP Cache Confirmation: "Vymazat síťovou mezipaměť?"
     HTTP Cache Effect: Obrázky a další síťové prostředky se mohou při prvním načtení zpomalit, než se mezipaměť znovu vytvoří.
     Tab Image Cache: Miniatury karet a avatary kanálů
     Tab Image Cache Description: Uchovává náhledové obrázky a avatary kanálů pro otevřené a obnovené karty. OpenTubeX je při používání karet znovu vytváří.
@@ -1425,10 +1438,11 @@ Settings:
   Subscription Settings:
     Open Profile Manager: Otevřít správce profilů
     Refresh These Feeds Together: "Obnovovat tyto kanály společně"
+    Show in New Content Feed: "Zobrazit v kanálu nového obsahu"
     Fetch Feed on Startup: Načíst kanál při spuštění
     Show New Content Feed: Zobrazovat kanál s novým obsahem
     RSS Feeds: RSS kanály
-    Enable RSS Feeds: Zapnout RSS kanály pro jiné platformy
+    Enable RSS Feeds: "Sledovat RSS kanály z jiných webů"
     Manage RSS Feeds: Spravovat RSS kanály
     Show New Content Indicators: Zobrazovat ukazatele nového obsahu
     Show Scheduled Live Streams / Premieres First: Zobrazovat naplánované živé přenosy a premiéry jako první
@@ -1499,7 +1513,7 @@ Settings:
       Hide: Skrýt
       Collapsed: Sbalené
       Expanded: Rozbalené
-    Playing Interface Hide Delay: Prodleva skrytí rozhraní při přehrávání
+    Playing Interface Hide Delay: "Skrýt ovládání během přehrávání po"
     Hide Startup Splash: Skrýt úvodní obrazovku
     Hide Header Sync Indicator: Skrýt indikátor synchronizace v záhlaví aplikace
     Hide Repeat Stats: Skrýt statistiky opakování
@@ -1518,8 +1532,8 @@ Settings:
     Hide Paid Promotion Badge: Skrýt označení placené propagace
     Show Player Controls: Zobrazovat ovládací prvky přehrávače
     Show Video Title: Zobrazovat název videa
-    Show Bottom Right Actions Dock: Zobrazovat panel akcí vpravo dole
-    Paused Interface Hide Delay: Prodleva skrytí rozhraní při pozastavení
+    Show Bottom Right Actions Dock: "Zobrazovat akce vpravo dole"
+    Paused Interface Hide Delay: "Skrýt ovládání při pozastavení po"
     Rows:
       Video Lists: Seznamy videí
       Video Lists Description: Kanály, výsledky hledání, stránky kanálů a Další
@@ -1538,7 +1552,7 @@ Settings:
       Watched in Subscriptions: Zhlédnutá videa v odběrech
       Watched in Search and Recommendations: Zhlédnutá videa ve vyhledávání a doporučeních
       Startup Splash: Úvodní obrazovka
-      Header Sync Indicator: Indikátor synchronizace v záhlaví
+      Header Sync Indicator: "Stav synchronizace"
       Featured Channels: Doporučené kanály
       Likes and Dislikes: Hodnocení videa
       Comment Likes: Hodnocení komentářů
@@ -1553,6 +1567,14 @@ Settings:
       A-B Repeat: Opakování A-B
       Full Screen Video Title: Název videa v režimu celého okna a celé obrazovky
     Show Watch Dates: Zobrazovat data zhlédnutí
+    Minimum Views in Search Results: Minimální počet zhlédnutí ve výsledcích hledání
+    Level:
+      Level: "Skrýt rozptylující prvky"
+      Description: "Mírná skryje doporučení. Přísná navíc skryje komentáře, živý chat, počty zhlédnutí, lajků a odběratelů a Shorts."
+      Off: "Vypnuto"
+      Light: "Mírná"
+      Strict: "Přísná"
+      Custom: "Vlastní"
   Data Settings:
     Backup separate profile data: "Tato záloha obsahuje také data {count} samostatného profilu, která se obnoví do tohoto profilu. | Tato záloha obsahuje také data {count} samostatných profilů, která se obnoví do těchto profilů. | Tato záloha obsahuje také data {count} samostatných profilů, která se obnoví do těchto profilů."
     Subscription cache file: "Tento soubor obsahuje jen mezipaměť videí z vašich odběrů, ne samotné kanály. Vyberte místo něj profiles.db nebo export odběrů."
@@ -1620,6 +1642,21 @@ Settings:
     Export: "Exportovat"
     Import backup formats: "Podporované formáty: OpenTubeX (.zip), záloha NewPipe (.zip)"
   Sync Settings:
+    Unsupported Sync Data: 'Nepodporovaná nebo neplatná šifrovaná synchronizační data'
+    Incorrect Privacy Passphrase: 'Nesprávná přístupová fráze pro ochranu soukromí nebo poškozená synchronizační data'
+    Session Expired: 'Relace synchronizačního serveru vypršela. Pro pokračování v synchronizaci se znovu přihlaste.'
+    Privacy Passphrase Too Short: 'Přístupová fráze pro ochranu soukromí musí mít alespoň 12 znaků'
+    Privacy Passphrase Matches Password: 'Přístupová fráze pro ochranu soukromí se musí lišit od hesla účtu'
+    Recovery Phrase Typo: 'Vypadá to jako fráze pro obnovení s překlepem. Zkontrolujte každé slovo a jejich pořadí.'
+    Server Temporarily Unavailable: 'Synchronizační server je dočasně nedostupný (HTTP {status}). Synchronizace se zopakuje později.'
+    Server Timed Out: 'Požadavek na synchronizační server vypršel'
+    Changed During Sync:
+      Subscriptions: 'Odběry se během synchronizace změnily. Zkuste to znovu.'
+      Subscription Settings: 'Nastavení odběrů se během synchronizace změnilo. Zkuste to znovu.'
+      Profiles: 'Profily se během synchronizace změnily. Zkuste to znovu.'
+      Playlist: 'Playlist se během synchronizace změnil. Zkuste to znovu.'
+      Watch History: 'Historie sledování se během synchronizace změnila. Zkuste to znovu.'
+    Newer Sync Data: 'Synchronizační data uložila novější verze OpenTubeX. Pro synchronizaci aktualizujte OpenTubeX na tomto zařízení.'
     Signed Out After Restore: 'Synchronizace byla odhlášena, protože tato data aplikace byla obnovena ze zálohy nebo z jiného zařízení. Přihlaste se znovu, abyste toto zařízení synchronizovali.'
     Revoke Session Tabs Warning: "Synchronizované sady karet tohoto zařízení budou také odstraněny."
     Revoke Session Partial Failure: "Synchronizované sady karet byly smazány, ale odebrání přístupu se nepodařilo potvrdit. Zkuste přístup odebrat znovu."
@@ -1824,10 +1861,13 @@ Settings:
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Vždy zobrazovat štítek DeArrow
     Segment Categories: Kategorie segmentů
+    Enable SponsorBlock Description: "Přeskakuje sponzorované úseky, intra a další části videí, které označila komunita SponsorBlock."
+    Enable SponsorBlock Submission Description: "Umožňuje označovat úseky v přehrávači a sdílet je s ostatními diváky."
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Povolit Return YouTube Dislike
     Return YouTube Dislike Url: URL API
+    Enable Return YouTube Dislike Description: "Zobrazuje odhadovaný počet hodnocení Nelíbí se z projektu Return YouTube Dislike."
   Password Dialog:
     Incorrect Password: Nesprávné heslo
     Unlock: Odemknout
@@ -1847,7 +1887,7 @@ Settings:
     Off: "Vypnuto"
   AiSList Settings:
     AiSList Settings: AiSList
-    Hide AI Slop Channels: Skrýt kanály s nekvalitním obsahem od AI
+    Hide AI Slop Channels: "Skrýt kanály, které zveřejňují nekvalitní AI videa"
     Hide AI Slop Channels Tooltip: Skryje kanály z komunitně spravovaného blokovacího seznamu AiSList (aisloplist.com) ve výsledcích hledání, trendech a doporučeních a označí videa z kanálů na jeho seznamu varování. Odběry nejsou ovlivněny. Seznamy se stahují z GitHubu jednou denně a platí pouze pro výsledky načtené pomocí lokálního API.
     Downloading: Stahování seznamů…
     Failed to Download: Seznamy se nepodařilo stáhnout
@@ -1873,6 +1913,69 @@ Settings:
     Earn Channel Points: "Získávat body kanálu a série sledování"
     Synced: Synchronizováno s Twitchem
     Sync Failed: "Synchronizace s Twitchem se nezdařila: {error}"
+  Advanced Options: "Pokročilé možnosti"
+  Related Settings: "Související nastavení"
+  Turn Off Elsewhere: "Chcete-li to změnit, vypněte „{setting}“ v sekci {location}."
+  Turn On Elsewhere: "Chcete-li to změnit, zapněte „{setting}“ v sekci {location}."
+  Search Keywords:
+    SponsorBlock Settings:
+      Enable SponsorBlock: "reklamy, sponzoři, přeskočit sponzory, intro, outro, sebepropagace"
+      UseDeArrowTitles: "clickbait, zavádějící názvy"
+      UseDeArrowThumbnails: "clickbait, zavádějící miniatury"
+    Return YouTube Dislike Settings:
+      Enable Return YouTube Dislike: "nelíbí se, dislajky, počet nelíbí se, hodnocení"
+    Theme Settings:
+      Theme and Colors: "tmavý režim, světlý režim, noční režim, barvy"
+      Font Size: "velikost textu, větší text, menší text, písmo"
+      UI Scale: "zoom, přiblížení, velikost, větší, menší"
+      TV Layout: "televize, dálkové ovládání, gauč"
+    Parental Control Settings:
+      Show Family Friendly Only: "děti, rodina, bezpečnost dětí, rodičovská kontrola"
+    General Settings:
+      Locale Preference: "jazyk, jazyk rozhraní, jazyk aplikace"
+      Reduced Motion:
+        Reduced Motion: "animace, pohyb, nevolnost"
+      Data Saver Thumbnails: "mobilní data, úspora dat, datový limit"
+      Check for Updates: "aktualizace, nová verze"
+      Default Landing Page: "domovská stránka, úvodní stránka"
+    Player Settings:
+      Default Quality:
+        Default Quality: "rozlišení, HD, 1080p, 4K, kvalita"
+      Data Saver:
+        Data Saver: "mobilní data, datový limit, šířka pásma, úspora dat, pomalý internet"
+      Buffering:
+        Preset: "sekání, zasekávání, lag, plynulé přehrávání, mobilní data"
+      Turn on Subtitles by Default: "titulky, skryté titulky, CC"
+      Play Next Video: "automatické přehrávání, další video, následuje"
+      Autoplay Videos: "automatické přehrávání, spustit přehrávání"
+      Use YouTube-style Shorts: "reels, krátká videa, vertikální videa"
+      Default Playback Rate: "rychlost, rychleji, pomaleji, zrychlení"
+      Auto Picture in Picture:
+        Auto Picture in Picture: "PiP, obraz v obraze, plovoucí okno, mini přehrávač"
+      Normalize Loudness: "hlasitost, nahlas, potichu"
+    Privacy Settings:
+      Remember History: "historie sledování, sledování, soukromí"
+    Proxy Settings:
+      Enable Tor / Proxy: "VPN, Tor, proxy, cenzura"
+    Download Settings:
+      Enable Downloads: "offline, stáhnout, uložit videa"
+    Password Settings:
+      Set Password: "zámek, PIN, heslo, ochrana nastavení"
+    Distraction Free Settings:
+      Level:
+        Level: "režim soustředění, minimalistický, doporučení, komentáře"
+      Digital Wellbeing:
+        Grayscale: "černobílé, odstíny šedi"
+        Daily Watch Time Limit: "čas u obrazovky, časový limit"
+        Take a Break Reminder: "čas u obrazovky, pauza, přestávka"
+        Bedtime Reminder: "spánek, noc, večerka"
+      Blocked Items:
+        Blocked Items: "blokovat, seznam blokovaných, černá listina"
+      Hide Channels: "blokovat kanály, seznam blokovaných"
+    Sync Settings:
+      Enable Sync: "jiná zařízení, telefon, mobil, počítač"
+    Data Settings:
+      Export backup: "přesun na nové zařízení, uložit data, záloha"
 Tutorial:
   Skip: Přeskočit
   Next: Další
@@ -1903,6 +2006,9 @@ Tutorial:
     Description: Nabídka profilu obsahuje rychlé nastavení, stahování a všechna ostatní nastavení. Kliknutím pravým tlačítkem na ni přepnete profil.
     Touch Description: Nabídka profilu obsahuje rychlé nastavení, stahování a všechna ostatní nastavení. Klepnutím a podržením přepnete profil.
     Remote Description: Nabídka profilu obsahuje rychlé nastavení, stahování a všechna ostatní nastavení. Stisknutím a podržením přepnete profil.
+  Platforms:
+    Title: Které platformy používáte?
+    Description: Kromě YouTube umí OpenTubeX vyhledávat a sledovat kanály na těchto platformách. Zrušte zaškrtnutí těch, které nepoužíváte, aby vám nepřekážely. Kdykoli to můžete změnit v Nastavení.
 About:
   Project: Projekt
   Community: Komunita
@@ -1980,12 +2086,15 @@ Channel:
   All Results: Vše
   Posts:
     Original post unavailable: "Původní příspěvek není k dispozici"
+    Post unavailable: "Tento příspěvek byl smazán nebo neexistuje"
     Members-only video hidden by OpenTubeX: "OpenTubeX skryl video pouze pro členy"
     Video hidden by OpenTubeX because of its title: "OpenTubeX skryl video, protože jeho název obsahuje skrytý text"
     Correct: "Správně"
     Incorrect: "Špatně"
+    Post Load Error: Příspěvek se nepodařilo načíst.
   Show refresh errors: "Zobrazovat chyby obnovení"
   Track removed videos: Sledovat odstraněná videa
+  Tab Load Error: Tuto kartu se nepodařilo načíst.
 Video:
   RegionRestricted: 'Toto video není ve vaší zemi dostupné.'
   RegionRestrictedAvailableIn: 'Toto video není ve vaší zemi dostupné. Je dostupné pouze v těchto zemích: {countries}.'
@@ -2027,6 +2136,7 @@ Video:
     Previous Version: Předchozí {number}
     Empty: (prázdné)
   Fetching Streams: Získávání streamů pomocí yt-dlp…
+  yt-dlp Rate Limit Fallback: "YouTube omezuje požadavky z vašeho připojení, proto yt-dlp načetl toto video jiným způsobem, možná v nižší kvalitě."
   Waiting For Connection: "Server se nepodařilo kontaktovat. Automaticky se zkouší znovu…"
   Retry Now: "Zkusit znovu nyní"
   Transcript:
@@ -2083,6 +2193,7 @@ Video:
   Close Live Chat Replay: Zavřít záznam živého chatu
   Live Chat Settings: Nastavení živého chatu
   Show Live Chat Timestamps: Zobrazovat časové údaje
+  Show Chat Badges: Zobrazit odznaky
   Chat Emotes:
     Twitch: Emoty Twitch
     BetterTTV: Emoty BetterTTV
@@ -2369,6 +2480,9 @@ Video:
   IP block account hint: OpenTubeX může tato videa přehrávat také s vaším účtem YouTube. Přihlaste se v sekci Nastavení > Účty a synchronizace.
   Retry With YouTube Account: Zkusit znovu pomocí účtu YouTube
   Watched On: Zhlédnuto {date}
+  Expires: Vyprší {time}
+  Muted Duration: 'Ztlumeno: {duration}'
+  Video Title Unavailable: Název videa není dostupný
 Playlist:
   Playlist Already Preloaded: "Všechna videa v playlistu jsou již přednačtena"
   Playlist Preload Progress: "Přednačítání videí: {completed} z {requested}"
@@ -2384,6 +2498,7 @@ Playlist:
   Playlist Added to Queue: "Playlist byl přidán do fronty"
   Sort By:
     Default: Výchozí
+  Playlist Title Unavailable: Název playlistu není dostupný
 Change Format:
   yt-dlp Error Template: "yt-dlp nemohl poskytnout streamy: {error}"
   Local Video File: Místní soubor videa
@@ -2410,6 +2525,8 @@ Share:
   No YouTube Link: "Sdílený text neobsahuje podporovaný odkaz na YouTube."
   Loading Video Information: "Načítání informací o videu…"
   Video Information Failed: "Informace o videu se nepodařilo načíst. Zkuste to znovu nebo otevřete odkaz."
+  No YouTube Video: Sdílený text neobsahuje odkaz na video na YouTube.
+  Playlist Not Found: Vytvořte playlist, do kterého se budou ukládat sdílená videa.
   Share Link: "Sdílet odkaz"
   Share failed: "Odkaz se nepodařilo sdílet"
   Timestamp Link Copied: Odkaz s časovým údajem byl zkopírován do schránky
@@ -2637,6 +2754,7 @@ Tooltips:
       Automatický režim přehrává většinu videí přes klienta visionOS od YouTube, který začíná rychleji a podporuje automatickou kvalitu. Živé přenosy a videa, která nedokáže přehrát, používají SABR.
       Pouze SABR vždy používá webového klienta YouTube, který začíná pomaleji a nemá automatickou kvalitu.
     Title Lines: "Zkracuje názvy videí a playlistů v seznamech a mřížkách na zvolený počet řádků s výpustkou, aby karty působily jednotněji. Celý název zobrazíte najetím kurzorem."
+    Switch to New Tabs: "„Otevřít na nové kartě“ přepne na novou kartu, místo aby ji otevřelo na pozadí. Kliknutí prostředním tlačítkem na odkaz jej stále otevře na pozadí."
     Close Window With Last Tab: 'Když je vypnuto, zavření poslední karty místo toho otevře novou kartu, takže okno zůstane otevřené, dokud ho nezavřete.'
     Preferred Video Codec: |
       Automatický režim upřednostňuje kodeky, které vaše zařízení umí dekódovat hardwarově.
@@ -2669,8 +2787,10 @@ Tooltips:
     Proxy Videos Through Yattee Server: Přenáší video a zvukové streamy přes server. Nechte tuto možnost zapnutou, pokud server nesdílí vaše internetové připojení, protože YouTube poskytuje streamy jen na adresu, která si je vyžádala. Náhledy se vždy načítají přímo z YouTube.
     Notifications: Vyberte, jak vás OpenTubeX upozorňuje na živé přenosy, nová videa a automatická stahování. S volbou Systém a v aplikaci se oznámení zobrazují v OpenTubeX, když ho používáte, jinak jako systémová oznámení, a zvonek je uchovává. Vypnuto skryje i možnosti oznámení.
     Ignore System Haptics Setting: Vibrovat při dlouhém stisknutí a gestech, i když je v nastavení Androidu vypnutá odezva při dotyku.
+    Share Menu Playlist: Položka playlistu v systémové nabídce sdílení ukládá videa do tohoto playlistu.
     Content Language: Jazyk, do kterého YouTube překládá názvy a popisy videí, pokud mají překlad, a který používá pro data a počty. Platí jen pro místní API.
     Untranslated Languages: Možnost „Jazyky, které čtete“ ponechá překlady názvů, popisů a kapitol videí a popisů kanálů od YouTube v ostatních jazycích. Čtete jazyk aplikace, jazyk obsahu a jazyky přidané v sekci „Překlad“. Jazyk videa se určuje podle jeho zvuku, pokud ho YouTube uvádí, jinak se rozpozná z textu. Názvy kanálů vždy zůstávají v původním znění.
+    Platforms You Use: OpenTubeX nabízí vyhledávání, stránky kanálů a sledování jen pro zaškrtnuté platformy. Kanály, které sledujete na ostatních, zůstanou uložené a vrátí se, jakmile jejich platformu znovu zaškrtnete. YouTube zůstává vždy zapnutý.
   Proxy Settings:
     IP Block Recovery Script Path: Cesta k souboru skriptu, který se spustí při zjištění blokování IP adresy. OpenTubeX počká na jeho dokončení a poté znovu načte video. Pokud je povolen záložní poskytovatel, skript se spustí až po jeho selhání.
   Player Settings:
@@ -2694,7 +2814,6 @@ Tooltips:
     Voice-over Translation: Při požadavku na překlad odešle ID videa, délku a vybraný jazyk neoficiální službě Yandex pro překlad dabingu. Ve výchozím nastavení je vypnuto.
     Hold to Speed Up: Podržením mezerníku nebo levého tlačítka myši nad přehrávačem dočasně vynásobíte aktuální rychlost přehrávání zvolenou hodnotou.
     Ambient Mode: Rozšíří barvy videa do prostoru kolem přehrávače.
-    Default Volume: Není dostupné, když je zapnutá možnost Pamatovat si hlasitost. Chcete-li nastavit pevnou počáteční hlasitost každého videa, tuto možnost vypněte.
     Parallel Segment Loading: |
       Počet úseků obrazu a zvuku, které se mají načíst současně před přehráváním.
       Vyšší hodnoty mohou pomoci při pomalém nebo nestabilním připojení, ale spotřebují více přenosové rychlosti a paměti.
@@ -2740,8 +2859,10 @@ Tooltips:
     Shorten View Counts: Zobrazí počty zhlédnutí, komentářů a hodnocení komentářů, které YouTube již zaokrouhlil do zkrácené podoby, například 14K místo 14,000. Přesné počty se vždy zobrazují celé.
     Blocked Items: Skrýt odstraní videa, playlisty a kanály, které odpovídají seznamům níže. Rozmazat je zobrazí rozmazané, dokud je neodkryjete. Zobrazit seznamy ignoruje.
     Show Watch Dates: U zhlédnutých videí v seznamech videí zobrazuje, kdy jste je naposledy sledovali.
+    Minimum Views in Search Results: Skryje z výsledků hledání videa s menším počtem zhlédnutí a načte další výsledky, aby je nahradila. Videa bez počtu zhlédnutí, živé přenosy, nadcházející premiéry, kanály a playlisty zůstanou viditelné.
   Subscription Settings:
     Refresh These Feeds Together: "Když obnovíte jeden ze zaškrtnutých kanálů, ostatní zaškrtnuté kanály se obnoví hned po něm. Automatické obnovování se dál řídí vlastním intervalem každého kanálu."
+    Show in New Content Feed: "Karta Nové a sekce Nové od poslední návštěvy na domovské stránce zobrazují jen zaškrtnuté typy obsahu."
     Fetch Feed on Startup: Pokud je funkce zapnutá, OpenTubeX automaticky načte kanál odběrů při spuštění a při otevření nového okna.
     Show New Content Feed: Zobrazí kartu Nové s položkami kanálu odběrů, které při předchozím načtení nebyly dostupné.
     Enable RSS Feeds: Zobrazí na stránce Odběry kartu RSS s položkami kanálů RSS nebo Atom, abyste mohli sledovat tvůrce z jiných platforem. Její položky se otevírají pomocí yt-dlp.
@@ -2764,8 +2885,8 @@ Tooltips:
     Only Show Important Notifications: Skryje oznámení v aplikaci, která pouze potvrzují akci nebo hlásí stav, včetně těch s možností Zpět. Chyby, varování, nastavená připomenutí a oznámení vyžadující rozhodnutí, například výzvy k aktualizaci, se zobrazují i nadále. Průběh operací na pozadí, například obnovování odběrů, se místo oznámení zobrazuje v globálním ukazateli průběhu. Systémová oznámení nejsou ovlivněna.
     Visible Search Suggestions: "Určuje, kolik položek historie vyhledávání a návrhů zobrazí vyhledávací pole, než se jeho seznam začne posouvat. Seznam nikdy nepřesáhne spodní okraj okna."
     Tab Width: Nastaví všem kartám na vodorovném panelu stejnou šířku. Automaticky přizpůsobí šířku každé karty jejímu názvu.
-    Thumbnail Size: "Mění velikost miniatur videí v mřížkách a seznamech. Mřížky s pevným počtem sloupců nebo zobrazení Plná šířka místo toho vyplní každý řádek, takže tam mění jen miniatury v seznamech a Shorts. V oknech velikosti telefonu jsou miniatury v mřížce omezeny na 100 %."
-    Playlist Thumbnail Size: "Mění velikost miniatur videí na stránkách playlistů. Mřížky s pevným počtem sloupců nebo zobrazení Plná šířka místo toho vyplní každý řádek, takže tam mění jen miniatury v seznamech a Shorts. V oknech velikosti telefonu jsou miniatury v mřížce omezeny na 100 %."
+    Thumbnail Size: "Mění velikost miniatur videí v mřížkách a seznamech. Mřížky s pevným počtem sloupců nebo rozvržení Celá šířka místo toho vyplní každý řádek, takže tam mění jen miniatury v seznamech a Shorts. Okna o velikosti telefonu omezují miniatury v mřížce na 100 %."
+    Playlist Thumbnail Size: "Mění velikost miniatur videí na stránkách playlistů. Mřížky s pevným počtem sloupců nebo rozvržení Celá šířka místo toho vyplní každý řádek, takže tam mění jen miniatury v seznamech a Shorts. Okna o velikosti telefonu omezují miniatury v mřížce na 100 %."
     UI Density: "Mění rozestupy v seznamech, nabídkách, postranním panelu a Nastavení."
     Show Progress as Notification: Místo celkového ukazatele průběhu zobrazí trvalé oznámení s aktuálním průběhem operací na pozadí, například obnovování odběrů a stahování spravovaných nástrojů.
     Always Show Scrollbars: Ponechá posuvníky stále viditelné. Pokud je funkce vypnutá, krátce po zastavení pohybu myši zmizí a při dalším pohybu se znovu zobrazí.
@@ -3102,6 +3223,19 @@ Native Permissions:
   Local Network Denied: "Oprávnění k zařízením v okolí bylo zamítnuto."
   Local Network: "Vyhledávat zařízení v místní síti a přenášet do nich videa a synchronizovat nastavení a data mezi zařízeními."
 
+# Entries of the Android share menu and the iOS share extension; they follow the system language.
+Share Menu:
+  Save to Favorites: Uložit do Oblíbených
+  Save to Watch Later: Uložit do „Zhlédnout později“
+  Save to Playlist: Uložit do playlistu
+  Save to Named Playlist: Uložit do {playlistName}
+  Add to Queue: Přidat do fronty
+  Download: Stáhnout
+  Open: Otevřít v OpenTubeX
+  Cancel: Zrušit
+  No Link: Toto sdílení neobsahuje odkaz.
+  Queued: OpenTubeX to dokončí, až ho příště otevřete.
+
 # Short, single-line bottom-navigation labels; keep them readable in 64px slots.
 Mobile Navigation:
   home: "Domů"
@@ -3250,6 +3384,7 @@ Platforms:
     Highlight: "Nejzajímavější momenty"
     Upload: "Nahraná videa"
   Anonymous: "Anonymní"
+  Category Name Unavailable: Název kategorie není dostupný
 YouTube Account:
   "{author} replied to {commentAuthor}": "{author} odpověděl(a) uživateli {commentAuthor}"
   Like: "Líbí se mi"
@@ -3285,6 +3420,10 @@ Twitch Page:
   Twitch: "Twitch"
   Search: "Hledat na Twitchi"
   Search Placeholder: "Kategorie a kanály"
+  Following: "Sledované"
+  Offline: "Offline"
+  No Followed Channels: "Zatím nesledujete žádné kanály na Twitchi."
+  No Followed Channels Live: "Žádný ze sledovaných kanálů právě nevysílá živě."
 New Incognito Tab: Nová anonymní karta
 Incognito Tab: Anonymní karta
 Text Translation:
@@ -3367,3 +3506,5 @@ Emote Picker:
   No Emotes Found: Nebyly nalezeny žádné emoty
   Subscriber Emote: "{name}, pro odběratele úrovně {tier}"
   Follower Emote: "{name}, pro sledující"
+Hashtag:
+  Load Error: Videa s tímto hashtagem se nepodařilo načíst.

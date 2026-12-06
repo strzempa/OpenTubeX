@@ -64,6 +64,7 @@ import { RequestErrors } from './requestErrors'
 import { TabManager } from './tabs/TabManager'
 import { tabPreviewStorage } from './tabs/TabPreviewStorage'
 import { setupTabsIPC } from './tabs/tabIpc'
+import { getStoredSwitchToNewTabs } from './tabs/tabPreferences.js'
 import { clearAllTabSessions, loadAllTabSessions } from './tabs/TabSessionStore'
 import { isShareableOpenTubeXRoute, transformOpenTubeXRouteUrl } from '../renderer/helpers/share'
 import { DEFAULT_SEARCH_ENGINES_SETTING } from '../searchEngines'
@@ -91,7 +92,7 @@ import { createUploadNotifier } from './uploadNotifications'
 import { createNotificationHistory, createNotifier, createSystemNotificationLinks } from './notificationHistory'
 import { loadNotificationImage, setNotificationImagesAllowed } from './notificationImage'
 import { setAutomaticDownloadNotifier } from './ytDlpAutomaticDownloads'
-import { getDownloadTarget, getLiveReminderTarget, parseRecordedNotification } from '../notificationHistory'
+import { getDownloadTarget, getLiveReminderTarget, isNotificationAboutRoute, parseRecordedNotification } from '../notificationHistory'
 import { getCommentNotificationTarget, getCommentWebUrl } from '../commentReplyTracking'
 import { supportsNativeNotifications } from './nativeNotifications'
 import { getTrayMenuIcon } from './trayMenuIcons'
@@ -265,6 +266,7 @@ function runApp() {
   }
 
   const thumbarSignatures = new Map()
+  let showTaskbarMediaButtons = true
 
   // The thumbnail toolbar in the Windows taskbar controls the media of its own window.
   function updateThumbarButtons() {
@@ -281,7 +283,8 @@ function runApp() {
         click: () => requestDockMediaAction(action, windowId, { seekOffset: 10 })
       })
       const items = []
-      if (actions.has('play') || actions.has('pause')) {
+      // Without items, the buttons that a window already shows are removed.
+      if (showTaskbarMediaButtons && (actions.has('play') || actions.has('pause'))) {
         const [previous, toggle, next] = createMediaMenuItems(iconFor, windowId)
         items.push(
           previous,
@@ -502,17 +505,26 @@ function runApp() {
           // Only show the option for in-app URLs and not external ones
           visible: isInAppUrl,
           // Resolves with the tab, which the link morphs into
-          click: () => {
+          click: async () => {
             const manager = TabManager.getFromWebContents(webContents)
-            // Like in browsers, the current tab stays in front
+            const openerTabId = manager?.contextMenuTabId ?? manager?.presentedTabId ?? manager?.activeTabId
+            // Read before waiting, so the link stays incognito even if its tab closes in the meantime
+            const isIncognito = isContextMenuTabIncognito(webContents)
+            // Like in browsers, the current tab stays in front unless the user chose to switch to new tabs
+            const makeActive = await getStoredSwitchToNewTabs()
             return manager?.createTabWithPreferenceFromOpener(
               {
                 url: parameters.linkURL,
-                makeActive: false,
-                preloadInBackground: parameters.linkURL.split('#')[1]?.startsWith('/watch/') === true
+                makeActive,
+                isIncognito,
+                preloadInBackground: !makeActive && parameters.linkURL.split('#')[1]?.startsWith('/watch/') === true
               },
-              manager.contextMenuTabId ?? manager.presentedTabId ?? manager.activeTabId
-            ).catch(error => {
+              openerTabId
+            ).then(tab => {
+              // As in the app: opening a page in a background tab sees its news, except in incognito tabs, which leave no trace.
+              if (tab && !makeActive && !tab.isIncognito) markBackgroundTabNotificationsRead(tab.route)
+              return tab
+            }).catch(error => {
               console.error('Failed to open link in a new tab:', error)
             })
           }
@@ -785,6 +797,20 @@ function runApp() {
     onDismissalsChange: () => sendToAppWindows(IpcChannels.NOTIFICATION_DISMISSALS_UPDATED),
     onStale: entries => systemNotificationLinks.close(entries)
   })
+  /**
+   * Marks the news about what a new background tab shows read, which its page
+   * leaves for when the tab is selected.
+   * @param {{ path: string, query?: Record<string, unknown> }} route
+   */
+  async function markBackgroundTabNotificationsRead({ path, query }) {
+    try {
+      const entries = await notificationHistory.list()
+      await Promise.all(entries.filter(entry => !entry.read && isNotificationAboutRoute(entry, path, query))
+        .map(entry => notificationHistory.markRead(entry.id)))
+    } catch (error) {
+      console.error('Failed to mark the news of a background tab read', error)
+    }
+  }
   /** @type {import('./notificationHistory').NotificationMode} */
   let notificationMode = 'both'
   let thumbnailPreference = ''
@@ -1508,6 +1534,9 @@ function runApp() {
             break
           case 'iconPack':
             trayMenuIconPack = doc.value
+            break
+          case 'showTaskbarMediaButtons':
+            showTaskbarMediaButtons = doc.value !== false
             break
           case 'notificationMode':
             if (['both', 'system', 'off'].includes(doc.value)) notificationMode = doc.value
@@ -3100,6 +3129,10 @@ function runApp() {
       case 'iconPack':
         trayMenuIconPack = data.value
         updateDockMenu()
+        break
+      case 'showTaskbarMediaButtons':
+        showTaskbarMediaButtons = data.value !== false
+        updateThumbarButtons()
         break
       case 'notificationMode':
         if (['both', 'system', 'off'].includes(data.value)) notificationMode = data.value

@@ -2,7 +2,7 @@ import {
   buildYtDlpDownloadArguments, ID_REGEX, PLAYLIST_ID_REGEX, DOWNLOAD_TITLE_FILENAME_BYTE_LIMIT,
   SUBTITLE_FORMATS, MAX_LOCAL_PLAYLIST_VIDEOS, isDeniedCustomArgument, splitArguments, isYtDlpMediaUrl,
   isSafeDownloadFilenameTemplate, DOT_FIELD_PATTERN, playlistDownloadPartLimit, splitDownloadArguments,
-  expectedDownloadDuration,
+  expectedDownloadDuration, YT_DLP_UTF8_OUTPUT_ARGUMENTS,
 } from '../ytDlpArguments'
 import { execFile, spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
@@ -622,6 +622,7 @@ async function startYtDlpDownload(
   // anything that saves there can write, and run its `--exec` commands.
   const args = [
     '--ignore-config',
+    ...YT_DLP_UTF8_OUTPUT_ARGUMENTS,
     '--newline',
     '--progress',
     '--print',
@@ -1747,7 +1748,7 @@ export async function handleYtDlpListDownloads(event) {
   if (!isTrustedSender(event)) return []
   await loadDownloadRecords()
   await restorePersistedDownloadQueue(event)
-  return Promise.all([...downloadRecords.values()].map(async record => {
+  const records = await Promise.all([...downloadRecords.values()].map(async record => {
     if (record.status !== 'completed') return record
 
     const destinations = Array.isArray(record.destinations) && record.destinations.length > 0
@@ -1787,6 +1788,9 @@ export async function handleYtDlpListDownloads(event) {
       })))
     }
   }))
+  // Downloads removed while their files were checked would come back, as the
+  // renderer applies the list after their removal events.
+  return records.filter(record => downloadRecords.get(record.id) !== undefined)
 }
 
 /**

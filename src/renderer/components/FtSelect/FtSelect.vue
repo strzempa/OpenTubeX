@@ -262,7 +262,6 @@
                 :aria-selected="isSelectedValue(selectValues[index])"
                 :aria-disabled="disabledValues.includes(selectValues[index]) || null"
                 :aria-describedby="optionGroupLabels[optionGroups[index]] ? `${id}-group-${optionGroups[index]}` : null"
-                :dir="isLocaleSelector ? 'auto' : null"
                 :lang="isLocaleSelector && selectValues[index] !== 'system' && selectValues[index] !== '' ? selectValues[index] : null"
                 @mousedown.prevent
                 @pointermove="activeIndex = index"
@@ -289,7 +288,11 @@
                   :style="optionColors[index] == null ? null : { '--option-color': optionColors[index] }"
                   aria-hidden="true"
                 />
-                <span class="optionName">
+                <!-- Only the name takes its direction from its content, so the radio and icon stay on the UI's side. -->
+                <span
+                  class="optionName"
+                  :dir="isLocaleSelector ? 'auto' : null"
+                >
                   <slot
                     name="option"
                     :label="name"
@@ -653,7 +656,10 @@ const hasOptionVisuals = computed(() =>
   props.optionIcons.some(icon => Array.isArray(icon))
 )
 const selectedOptionColor = computed(() => props.optionColors[selectedIndex.value])
-const selectedOptionIcon = computed(() => props.optionIcons[selectedIndex.value] ?? null)
+// The field lists several chosen options by name, so no single one's icon leads it
+const selectedOptionIcon = computed(() => props.multiple && selectedIndices.value.length !== 1
+  ? null
+  : props.optionIcons[selectedIndex.value] ?? null)
 const selectedLocale = computed(() => {
   if (!props.isLocaleSelector || props.value === 'system' || props.value === '') {
     return null

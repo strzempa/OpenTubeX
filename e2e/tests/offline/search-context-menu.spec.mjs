@@ -1,4 +1,4 @@
-import { test, expect, goTo, goToSettingsSection, sel } from '../../helpers/app.mjs'
+import { test, expect, goTo, goToSettingsSection, openAdvancedSettings, sel } from '../../helpers/app.mjs'
 import { DEFAULT_SEARCH_ENGINES } from '../../../src/searchEngines.js'
 
 const allExternalSearchEnginesEnabled = JSON.stringify(
@@ -32,25 +32,41 @@ test('searching selected text in a new tab uses the default filters', async ({ p
   await expect(page.locator('.searchFilterGroup', { hasText: 'Duration' }).locator('input[value=""]')).toBeChecked()
 })
 
-test('opens in-app links in a new tab behind the current one', async ({ page }) => {
-  await goTo(page, 'history')
-  const pageURL = page.url()
-  const { activeTabId } = await page.evaluate(() => window.ftElectron.tabs.getState())
-  const contextMenu = await page.evaluate(parameters => window.ftElectron.contextMenu.open(parameters), {
-    pageURL,
-    linkURL: `${pageURL.split('#')[0]}#/settings`
-  })
-  const newTab = contextMenu.items.find(item => item.label === 'Open in a New Tab')
+test('opens in-app links in a new tab behind the current one unless set to switch to new tabs', async ({ page }) => {
+  async function openLinkInNewTab(route) {
+    const pageURL = page.url()
+    const contextMenu = await page.evaluate(parameters => window.ftElectron.contextMenu.open(parameters), {
+      pageURL,
+      linkURL: `${pageURL.split('#')[0]}#${route}`
+    })
+    const newTab = contextMenu.items.find(item => item.label === 'Open in a New Tab')
+    await page.evaluate(({ sessionId, actionId }) => {
+      return window.ftElectron.contextMenu.execute(sessionId, actionId)
+    }, { sessionId: contextMenu.sessionId, actionId: newTab.actionId })
+  }
 
-  await page.evaluate(({ sessionId, actionId }) => {
-    return window.ftElectron.contextMenu.execute(sessionId, actionId)
-  }, { sessionId: contextMenu.sessionId, actionId: newTab.actionId })
+  await goTo(page, 'history')
+  const { activeTabId } = await page.evaluate(() => window.ftElectron.tabs.getState())
+  await openLinkInNewTab('/settings')
 
   await expect(page.locator(sel.tabs)).toHaveCount(2)
   const state = await page.evaluate(() => window.ftElectron.tabs.getState())
   expect(state.activeTabId).toBe(activeTabId)
   expect(state.tabs.find(tab => tab.id !== activeTabId).route.path).toBe('/settings')
   await expect(page).toHaveURL(/#\/history$/)
+
+  const general = await goToSettingsSection(page, 'general')
+  const switchToNewTabs = general.locator('[data-setting-key="switchToNewTabs"]')
+  await expect(switchToNewTabs.locator('input')).not.toBeChecked()
+  await switchToNewTabs.locator('.switch-label').click()
+  await expect(switchToNewTabs.locator('input')).toBeChecked()
+  await goTo(page, 'history')
+  await openLinkInNewTab('/userplaylists')
+
+  await expect(page.locator(sel.tabs)).toHaveCount(3)
+  await expect(page).toHaveURL(/#\/userplaylists$/)
+  const switched = await page.evaluate(() => window.ftElectron.tabs.getState())
+  expect(switched.tabs.find(tab => tab.id === switched.activeTabId).route.path).toBe('/userplaylists')
 })
 
 test('truncates long selections so the rest of the label is never cut off', async ({ page }) => {
@@ -257,10 +273,11 @@ test('keeps the newest overlapping context menu session executable', async ({ pa
 })
 
 test('adds a custom search engine from settings', async ({ page }) => {
-  const general = await goToSettingsSection(page, 'general')
+  const general = await goToSettingsSection(page, 'general-system')
   const section = general.locator('.settingsSection').filter({
-    has: page.getByRole('heading', { name: 'Context Menu Search', exact: true })
+    has: page.getByRole('heading', { name: 'Search selected text', exact: true })
   })
+  await openAdvancedSettings(section)
   await section.getByLabel('Engine name').fill('Example Search')
   await section.getByLabel('Search URL').fill('https://example.com/search?q=%s')
   const addButton = section.getByRole('button', { name: 'Add engine' })

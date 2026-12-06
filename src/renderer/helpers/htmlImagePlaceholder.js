@@ -1,10 +1,31 @@
 import thumbnailPlaceholder from '../assets/img/thumbnail_placeholder.svg'
 import imageSkeleton from '../assets/img/image_skeleton.svg'
+import { observeFirstVisible } from './firstVisible.js'
+
+/** @type {WeakMap<Element, Set<() => void>>} */
+const elementCleanups = new WeakMap()
+
+/**
+ * Cancels pending placeholder deadlines and visibility observers attached to
+ * images inside `element` (for example before replacing HTML or on unmount).
+ * @param {Element} element
+ */
+export function cleanupHtmlImagePlaceholders(element) {
+  const cleanups = elementCleanups.get(element)
+  if (!cleanups) return
+  elementCleanups.delete(element)
+  for (const cleanup of cleanups) cleanup()
+}
 
 // Sanitized HTML cannot mount Vue components, so keep its images hidden until
 // decoded and reserve their original slot with the shared loading skeleton.
 export function addHtmlImagePlaceholders(element) {
+  cleanupHtmlImagePlaceholders(element)
+  /** @type {Set<() => void> | null} */
+  let cleanups = null
   for (const image of element.querySelectorAll('img')) {
+    // Cached images are already decoded; skip placeholder DOM and style reads.
+    if (image.complete && image.naturalWidth > 0) continue
     const placeholder = document.createElement('span')
     const sizingImage = image.cloneNode()
     for (const attribute of ['srcset', 'sizes', 'id', 'title']) sizingImage.removeAttribute(attribute)
@@ -43,10 +64,20 @@ export function addHtmlImagePlaceholders(element) {
       placeholder.classList.remove('ft-shimmer')
     }
     let skeletonTimeout
-    let visibilityObserver
+    let stopObservingVisibility
     const clearLoadingDeadline = () => {
       clearTimeout(skeletonTimeout)
-      visibilityObserver?.disconnect()
+      skeletonTimeout = undefined
+      stopObservingVisibility?.()
+      stopObservingVisibility = undefined
+      cleanups?.delete(clearLoadingDeadline)
+    }
+    const registerCleanup = () => {
+      if (cleanups === null) {
+        cleanups = new Set()
+        elementCleanups.set(element, cleanups)
+      }
+      cleanups.add(clearLoadingDeadline)
     }
 
     image.addEventListener('load', () => {
@@ -74,14 +105,15 @@ export function addHtmlImagePlaceholders(element) {
     if (image.complete) {
       image.dispatchEvent(new Event(image.naturalWidth ? 'load' : 'error'))
     } else if (image.loading === 'lazy') {
-      // Offscreen lazy images may not have started their request yet.
-      visibilityObserver = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return
-        visibilityObserver.disconnect()
+      // Offscreen lazy images may not have started their request yet. Share
+      // one observer so busy chats with many emojis don't spawn one per image.
+      registerCleanup()
+      stopObservingVisibility = observeFirstVisible(image, () => {
+        stopObservingVisibility = undefined
         skeletonTimeout = setTimeout(showFallback, 10_000)
       })
-      visibilityObserver.observe(image)
     } else {
+      registerCleanup()
       skeletonTimeout = setTimeout(showFallback, 10_000)
     }
   }

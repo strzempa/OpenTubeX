@@ -15,6 +15,8 @@
           singleRow: headerFitsOneRow,
           compactTabs,
           markAllSeenBesideTitle,
+          refreshBesideTitle,
+          actionsBesideTitle,
           scrollHidden: headerScrollHidden,
           tabbedNewFeed: (currentTab === 'new' && newFeedView === 'tabbed') || (currentTab === 'platforms' && platformFeedView === 'tabbed'),
           groupsBesideNewFeedTabs
@@ -33,7 +35,7 @@
             {{ $t("Subscriptions.Subscriptions") }}
           </h2>
           <div
-            v-show="markAllSeenBesideTitle"
+            v-show="markAllSeenBesideTitle || refreshBesideTitle || actionsBesideTitle"
             ref="titleActionsRef"
             class="titleActions"
           />
@@ -98,105 +100,117 @@
                 </div>
               </FtTabs>
             </div>
-            <div
+            <!-- Wide headers that need a second line keep the actions beside the title -->
+            <Teleport
               v-if="currentTabPanel !== null"
-              class="headerActions"
-              :class="{
-                newFeedActions: currentTab === 'new',
-                hasAutoRefreshStatus: currentTabPanel.lastRefreshTimestamp && currentTabPanel.nextAutoRefreshTimestamp
-              }"
+              :to="titleActionsRef"
+              :disabled="!actionsBesideTitle"
             >
-              <!-- One row on phones -->
               <div
-                v-if="currentTab === 'new' || currentTab === 'feeds' || currentTab === 'platforms'"
-                class="headerControls"
+                class="headerActions"
+                :class="{
+                  newFeedActions: currentTab === 'new',
+                  hasAutoRefreshStatus: currentTabPanel.lastRefreshTimestamp && currentTabPanel.nextAutoRefreshTimestamp
+                }"
               >
-                <FtIconButton
-                  v-if="currentTab === 'new' || currentTab === 'platforms'"
-                  class="headerViewToggle"
-                  :title="currentTabView === 'tabbed'
-                    ? $t('Subscriptions.Show Combined View')
-                    : $t('Subscriptions.Show Tabbed View')"
-                  :icon="currentTabView === 'tabbed' ? ['fas', 'layer-group'] : ['fac', 'horizontal-tabs']"
-                  :aria-pressed="currentTabView === 'tabbed'"
-                  :padding="8"
-                  :size="20"
-                  theme="base-no-default"
-                  @click="currentTab === 'new' ? toggleNewFeedView() : togglePlatformFeedView()"
-                />
-                <FtIconButton
-                  v-if="currentTab === 'feeds' || currentNewFeedRssTab"
-                  class="headerViewToggle headerManageFeeds"
-                  :title="$t('Settings.Subscription Settings.Manage RSS Feeds')"
-                  :icon="['fas', 'pen-to-square']"
-                  :padding="8"
-                  :size="20"
-                  theme="base-no-default"
-                  @click="openRssFeedManager"
-                />
-                <FtSelect
-                  v-if="currentTab === 'new'"
-                  class="headerSortSelect"
-                  :placeholder="$t('Global.Sort By')"
-                  :value="newFeedSortBy"
-                  :select-names="newFeedSortByNames"
-                  :select-values="NEW_FEED_SORT_BY_VALUES"
-                  :icon="newFeedSortByIcon"
-                  @change="updateNewFeedSortBy"
-                />
-                <FtSelect
-                  v-if="currentTab === 'platforms' && followedPlatforms.length > 1"
-                  class="headerSortSelect headerFilterSelect"
-                  :placeholder="$t('Subscriptions.Platforms.Platform')"
-                  :value="activePlatformFeedFilter"
-                  :select-names="platformFilterOptions.map(option => option.label)"
-                  :select-values="platformFilterOptions.map(option => option.id)"
-                  :option-icons="platformFilterOptions.map(option => option.icon)"
-                  :icon="['fas', 'filter']"
-                  @change="setPlatformFeedFilter"
-                />
-              </div>
-              <Teleport
-                v-if="currentTabHasNewContent"
-                :to="headerFitsOneRow ? tabsRowRef : titleActionsRef"
-                :disabled="!headerFitsOneRow && !markAllSeenBesideTitle"
-              >
-                <FtButton
-                  class="markAllSeenButton"
-                  type="button"
-                  theme="primary"
-                  variant="outlined"
-                  size="extra-small"
-                  :disabled="markingSeenTab !== null || currentTabRefreshing"
-                  @click="markAllAsSeen(currentTab)"
+                <!-- One row on phones -->
+                <div
+                  v-if="currentTab === 'new' || currentTab === 'feeds' || currentTab === 'platforms'"
+                  class="headerControls"
                 >
-                  <FtIcon
-                    :icon="['fas', 'check-double']"
-                    aria-hidden="true"
+                  <FtIconButton
+                    v-if="currentTab === 'new' || currentTab === 'platforms'"
+                    class="headerViewToggle"
+                    :title="currentTabView === 'tabbed'
+                      ? $t('Subscriptions.Show Combined View')
+                      : $t('Subscriptions.Show Tabbed View')"
+                    :icon="currentTabView === 'tabbed' ? ['fas', 'layer-group'] : ['fac', 'horizontal-tabs']"
+                    :aria-pressed="currentTabView === 'tabbed'"
+                    :padding="8"
+                    :size="20"
+                    theme="base-no-default"
+                    @click="currentTab === 'new' ? toggleNewFeedView() : togglePlatformFeedView()"
                   />
-                  <span class="markAllSeenLabel">
-                    {{ $t('Subscriptions.Mark All as Seen') }}
-                  </span>
-                </FtButton>
-              </Teleport>
-              <FtRefreshWidget
-                embedded
-                class="headerRefreshWidget subscriptionsHeaderRefreshWidget"
-                :disable-refresh="refreshDisabled"
-                :last-refresh-timestamp="currentTabPanel.lastRefreshTimestamp"
-                :next-auto-refresh-timestamp="currentTabPanel.nextAutoRefreshTimestamp"
-                :next-auto-refresh-tooltip="currentTabPanel.nextAutoRefreshTooltip"
-                :next-auto-refresh-at="currentAutoRefresh.timestamp"
-                :auto-refresh-interval="currentAutoRefresh.interval"
-                :auto-refresh-interval-options="currentAutoRefreshIntervalSetting ? autoRefreshIntervalOptions : []"
-                :auto-refresh-interval-value="currentAutoRefreshIntervalSetting ? String(store.getters[currentAutoRefreshIntervalSetting.getter]) : ''"
-                :title="currentTabPanel.refreshTitle"
-                :refresh-in-progress="currentTabRefreshInProgress"
-                @click="refreshCurrentTab"
-                @cancel="cancelRefresh"
-                @change-auto-refresh-interval="updateCurrentAutoRefreshInterval"
-              />
-            </div>
+                  <FtIconButton
+                    v-if="currentTab === 'feeds' || currentNewFeedRssTab"
+                    class="headerViewToggle headerManageFeeds"
+                    :title="$t('Settings.Subscription Settings.Manage RSS Feeds')"
+                    :icon="['fas', 'pen-to-square']"
+                    :padding="8"
+                    :size="20"
+                    theme="base-no-default"
+                    @click="openRssFeedManager"
+                  />
+                  <FtSelect
+                    v-if="currentTab === 'new'"
+                    class="headerSortSelect"
+                    :placeholder="$t('Global.Sort By')"
+                    :value="newFeedSortBy"
+                    :select-names="newFeedSortByNames"
+                    :select-values="NEW_FEED_SORT_BY_VALUES"
+                    :icon="newFeedSortByIcon"
+                    @change="updateNewFeedSortBy"
+                  />
+                  <FtSelect
+                    v-if="currentTab === 'platforms' && followedPlatforms.length > 1"
+                    class="headerSortSelect headerFilterSelect"
+                    :placeholder="$t('Subscriptions.Platforms.Platform')"
+                    :value="activePlatformFeedFilter"
+                    :select-names="platformFilterOptions.map(option => option.label)"
+                    :select-values="platformFilterOptions.map(option => option.id)"
+                    :option-icons="platformFilterOptions.map(option => option.icon)"
+                    :icon="['fas', 'filter']"
+                    @change="setPlatformFeedFilter"
+                  />
+                </div>
+                <Teleport
+                  v-if="currentTabHasNewContent"
+                  :to="markAllSeenBesideTabs ? tabsRowRef : titleActionsRef"
+                  :disabled="!headerFitsOneRow && !markAllSeenBesideTitle"
+                >
+                  <FtButton
+                    class="markAllSeenButton"
+                    type="button"
+                    theme="primary"
+                    variant="outlined"
+                    size="extra-small"
+                    :disabled="markingSeenTab !== null || currentTabRefreshing"
+                    @click="markAllAsSeen(currentTab)"
+                  >
+                    <FtIcon
+                      :icon="['fas', 'check-double']"
+                      aria-hidden="true"
+                    />
+                    <span class="markAllSeenLabel">
+                      {{ $t('Subscriptions.Mark All as Seen') }}
+                    </span>
+                  </FtButton>
+                </Teleport>
+                <!-- A bare refresh button takes no row of its own on phones -->
+                <Teleport
+                  :to="titleActionsRef"
+                  :disabled="!refreshBesideTitle"
+                >
+                  <FtRefreshWidget
+                    embedded
+                    class="headerRefreshWidget subscriptionsHeaderRefreshWidget"
+                    :disable-refresh="refreshDisabled"
+                    :last-refresh-timestamp="currentTabPanel.lastRefreshTimestamp"
+                    :next-auto-refresh-timestamp="currentTabPanel.nextAutoRefreshTimestamp"
+                    :next-auto-refresh-tooltip="currentTabPanel.nextAutoRefreshTooltip"
+                    :next-auto-refresh-at="currentAutoRefresh.timestamp"
+                    :auto-refresh-interval="currentAutoRefresh.interval"
+                    :auto-refresh-interval-options="currentAutoRefreshIntervalSetting ? autoRefreshIntervalOptions : []"
+                    :auto-refresh-interval-value="currentAutoRefreshIntervalSetting ? String(store.getters[currentAutoRefreshIntervalSetting.getter]) : ''"
+                    :title="currentTabPanel.refreshTitle"
+                    :refresh-in-progress="currentTabRefreshInProgress"
+                    @click="refreshCurrentTab"
+                    @cancel="cancelRefresh"
+                    @change-auto-refresh-interval="updateCurrentAutoRefreshInterval"
+                  />
+                </Teleport>
+              </div>
+            </Teleport>
           </div>
         </div>
         <FtTabs
@@ -414,7 +428,7 @@ import { useSubscriptionPremiereUpdates } from '../../composables/useSubscriptio
 import { requestSubscriptionRefreshCancellation } from '../../helpers/subscriptions'
 import { refreshSubscriptionFeed } from '../../helpers/subscriptionFeedRefresh'
 import { getSubscriptionsForFeed } from '../../helpers/subscription-channels'
-import { getEnabledSubscriptionFeedSources } from '../../helpers/newSubscriptionFeed'
+import { getEnabledSubscriptionFeedSources, isNewSubscriptionFeedContentType } from '../../helpers/newSubscriptionFeed'
 import { AUTO_REFRESH_INTERVAL_VALUES, getAutoRefreshIntervalNames } from '../../helpers/autoRefreshIntervals'
 import {
   cancelRssFeedsRefresh,
@@ -918,10 +932,12 @@ const newFeedTabDefinitions = computed(() => [
   { id: 'feeds', icon: ['fas', 'rss'], label: t('Subscriptions.RSS Feeds.Tab') }
 ])
 
-// The New feed's tabs follow the order of the page's tabs.
+// The New feed's tabs follow the order of the page's tabs, without the types it leaves out.
+// It has no posts with YouTube's RSS feeds.
 const visibleNewFeedTabs = computed(() => visibleTabs.value
   .map(tab => newFeedTabDefinitions.value.find(definition => definition.id === (TAB_FEEDS[tab] ?? tab)))
-  .filter(tab => tab != null))
+  .filter(tab => tab != null && isNewSubscriptionFeedContentType(store.getters, tab.id) &&
+    (tab.id !== 'posts' || !store.getters.getUseRssFeeds)))
 
 const storedNewFeedTab = localStorage.getItem(currentNewFeedTabStorageKey)
 /** @type {import('vue').Ref<'videos' | 'shorts' | 'live' | 'posts' | 'feeds' | 'platforms'>} */
@@ -957,6 +973,7 @@ const currentNewFeedRssTab = computed(() => {
   // The same check as the New feed, which leaves out posts with YouTube's RSS feeds
   return newFeedView.value === 'tabbed'
     ? currentNewFeedTab.value === 'feeds'
+    // The header still refreshes every feed when the user leaves the others out of the New feed
     : enableRssFeeds.value && getEnabledSubscriptionFeedSources(store.getters).length === 0 &&
       followedChannels.value.length === 0
 })
@@ -1230,7 +1247,7 @@ async function markAllAsSeen(tab, newFeedTab = currentNewFeedTab.value) {
     const feedTabs = tab === 'new'
       ? newFeedView.value === 'tabbed'
         ? [newFeedTab]
-        : visibleTabs.value.filter(visibleTab => visibleTab !== 'new')
+        : visibleNewFeedTabs.value.map(newFeedTabDefinition => newFeedTabDefinition.id)
       : [tab]
     const marksRssFeeds = feedTabs.includes('feeds')
     const marksPlatforms = feedTabs.includes('platforms')
@@ -1263,11 +1280,15 @@ async function markAllAsSeen(tab, newFeedTab = currentNewFeedTab.value) {
 
     const rssItems = marksRssFeeds ? rssFeedItems.value.filter(item => item.isNew === true) : []
     // The Platforms tab marks what it shows, with its filter and tab
+    // The cache keeps the items of platforms the user stopped using, which stay new until they show again
+    const followedKeys = new Set(followedChannels.value.map(getPlatformChannelKey))
     const platformItems = !marksPlatforms
       ? []
       : tab === 'platforms' && currentTab.value === 'platforms' && platformsPanel.value
         ? platformsPanel.value.shownNewItems
-        : [...platformFeed.value.live, ...platformFeed.value.videos].filter(item => item.isNew === true)
+        : [...platformFeed.value.live, ...platformFeed.value.videos].filter(item => (
+            item.isNew === true && followedKeys.has(getPlatformChannelKey({ platform: item.platform, id: item.channelId }))
+          ))
     const markSeen = async () => {
       markRssFeedItemsAsSeen(rssItems)
       markPlatformItemsAsSeen(platformItems)
@@ -1568,6 +1589,36 @@ const headerFitsOneRow = ref(false)
  */
 const markAllSeenBesideTitle = ref(false)
 /**
+ * Whether Mark all as seen last moved beside the feed tabs rather than the
+ * title. It only changes while the button moves to one of them: a Teleport
+ * that gets disabled while its target changes keeps the old target, and would
+ * return there once enabled again.
+ * @type {import('vue').Ref<boolean>}
+ */
+const markAllSeenBesideTabs = ref(false)
+watch([headerFitsOneRow, markAllSeenBesideTitle], ([fitsOneRow, besideTitle]) => {
+  if (fitsOneRow || besideTitle) markAllSeenBesideTabs.value = fitsOneRow
+}, { flush: 'sync' })
+/**
+ * Whether the refresh button fits beside the page title on phones too.
+ * @type {import('vue').Ref<boolean>}
+ */
+const refreshFitsBesideTitle = ref(false)
+/**
+ * A refresh widget without a status or controls beside it is a single button,
+ * which phones put beside the title instead of on a row of its own.
+ */
+const refreshCanSitBesideTitle = computed(() => currentTabPanel.value !== null &&
+  !['new', 'feeds', 'platforms'].includes(currentTab.value) &&
+  !currentTabPanel.value.lastRefreshTimestamp && !currentTabPanel.value.nextAutoRefreshTimestamp)
+const refreshBesideTitle = computed(() => refreshCanSitBesideTitle.value && refreshFitsBesideTitle.value)
+/**
+ * Whether the actions share the title's line on wide screens, above the tabs,
+ * when the header doesn't fit onto one line.
+ * @type {import('vue').Ref<boolean>}
+ */
+const actionsBesideTitle = ref(false)
+/**
  * Whether the tabs take the compact layout of phones below the title, as they
  * would wrap onto a second line at their full size.
  * @type {import('vue').Ref<boolean>}
@@ -1630,12 +1681,17 @@ function updateHeaderFitsOneRow() {
     return
   }
 
-  if (!compactTabs.value) fullTabsWidth = singleLineWidth(tabs)
+  if (!compactTabs.value) {
+    // At their full size, with icons and labels
+    tabs.dataset.labelMode = 'full'
+    fullTabsWidth = singleLineWidth(tabs)
+  }
   const tabsRowWidth = singleLineWidth(tabsRow, child => {
     return child === tabs ? fullTabsWidth : child.getBoundingClientRect().width
   })
   const feedTabsControlsRowWidth = singleLineWidth(feedTabsControlsRow, child => {
-    return child === tabsRow ? tabsRowWidth : child.getBoundingClientRect().width
+    if (child === tabsRow) return tabsRowWidth
+    return child.matches('.headerActions') ? actionsNaturalWidth(child) : child.getBoundingClientRect().width
   })
   const requiredWidth = singleLineWidth(row, child => {
     // The grouped row stretches across the header in the split layout
@@ -1652,20 +1708,67 @@ function updateHeaderFitsOneRow() {
   compactTabs.value = window.matchMedia(WIDE_HEADER_QUERY).matches && !headerFitsOneRow.value &&
     tabsRowWidth > contentBoxWidth(feedTabsControlsRow)
 
+  updateActionsBesideTitle(row)
   updateMarkAllSeenBesideTitle(row)
 }
 
 /**
- * The title fills its line on phones, so its content is measured instead of
- * its box, which also keeps the measurement the same while it shares the line.
+ * How wide the actions are at their natural sizes. A select that fills a row
+ * of its own counts with its flex basis instead.
+ * @param {HTMLElement} actions
+ */
+function actionsNaturalWidth(actions) {
+  const items = Array.from(actions.children)
+    .flatMap(child => getComputedStyle(child).display === 'contents' ? Array.from(child.children) : [child])
+    .filter(child => child.getClientRects().length > 0 && getComputedStyle(child).position !== 'absolute')
+  const columnGap = Number.parseFloat(getComputedStyle(actions).columnGap) || 0
+
+  return items.reduce((total, item) => {
+    const style = getComputedStyle(item)
+    const basis = Number.parseFloat(style.flexBasis)
+    return total + (Number.parseFloat(style.flexGrow) > 0 && Number.isFinite(basis) ? basis : item.getBoundingClientRect().width)
+  }, 0) + columnGap * Math.max(items.length - 1, 0)
+}
+
+/**
+ * The title and actions keep their natural widths beside each other, so they
+ * measure the same in both layouts. Mark all as seen counts wherever it is.
+ * @param {HTMLElement} row
+ */
+function updateActionsBesideTitle(row) {
+  const title = row.querySelector('.pageTitle')
+  const actions = row.querySelector('.headerActions')
+
+  if (headerFitsOneRow.value || !window.matchMedia(WIDE_HEADER_QUERY).matches || title === null || actions === null) {
+    actionsBesideTitle.value = false
+    return
+  }
+
+  const columnGap = Number.parseFloat(getComputedStyle(row).columnGap) || 0
+  let actionsWidth = actionsNaturalWidth(actions)
+  const markAllSeen = row.querySelector('.markAllSeenButton')
+  if (markAllSeen !== null && !actions.contains(markAllSeen)) {
+    actionsWidth += markAllSeen.getBoundingClientRect().width + (Number.parseFloat(getComputedStyle(actions).columnGap) || 0)
+  }
+  actionsBesideTitle.value = title.getBoundingClientRect().width + columnGap + actionsWidth <= contentBoxWidth(row)
+}
+
+/**
+ * Mark all as seen moves beside the title when the actions don't fit there
+ * together, on phones and wide screens. The title fills its line on phones, so
+ * its content is measured instead of its box, which also keeps the measurement
+ * the same while it shares the line.
  * @param {HTMLElement} row
  */
 function updateMarkAllSeenBesideTitle(row) {
   const title = row.querySelector('.pageTitle')
   const button = row.querySelector('.markAllSeenButton')
+  // The bare widget itself is display: contents on phones, so its button is measured
+  const refresh = row.querySelector('.subscriptionsHeaderRefreshWidget .refreshButton')
 
-  if (headerFitsOneRow.value || window.matchMedia(WIDE_HEADER_QUERY).matches || title === null || button === null) {
+  if (headerFitsOneRow.value || actionsBesideTitle.value || title === null) {
     markAllSeenBesideTitle.value = false
+    refreshFitsBesideTitle.value = false
     return
   }
 
@@ -1677,8 +1780,15 @@ function updateMarkAllSeenBesideTitle(row) {
   const titleWraps = titleBoxes.some(box => titleBoxes.some(other => other.top >= box.bottom))
   const columnGap = Number.parseFloat(getComputedStyle(row).columnGap) || 0
 
-  markAllSeenBesideTitle.value = !titleWraps && titleContent.getBoundingClientRect().width + columnGap +
-    button.getBoundingClientRect().width <= contentBoxWidth(row)
+  const titleActionsGap = Number.parseFloat(getComputedStyle(titleActionsRef.value).columnGap) || 0
+  let freeWidth = titleWraps ? -1 : contentBoxWidth(row) - titleContent.getBoundingClientRect().width - columnGap
+
+  markAllSeenBesideTitle.value = button !== null && button.getBoundingClientRect().width <= freeWidth
+  if (markAllSeenBesideTitle.value) freeWidth -= button.getBoundingClientRect().width + titleActionsGap
+
+  // Wide screens show the refresh button with the other actions
+  refreshFitsBesideTitle.value = !window.matchMedia(WIDE_HEADER_QUERY).matches && refresh !== null &&
+    refresh.getBoundingClientRect().width <= freeWidth
 }
 
 const newFeedTabsRef = useTemplateRef('newFeedTabsRef')
@@ -1725,10 +1835,35 @@ function updateGroupsBesideNewFeedTabs() {
   groupsBesideNewFeedTabs.value = groupsWidth + columnGap <= (contentBoxWidth(header) - singleLineWidth(tabs)) / 2
 }
 
+/**
+ * Tabs keep their icons and labels while both fit, drop the icons before
+ * shortening the labels, and show only the icons once the labels don't fit
+ * either. Each layout is tried in turn before the page paints. A label also
+ * needs room for its bold hover style, which its hidden copy reserves.
+ * @param {HTMLElement} tabs
+ */
+function fitTabLabels(tabs) {
+  const labelsTruncated = () => Array.from(tabs.querySelectorAll('.tabLabel'))
+    .some(label => label.getClientRects().length > 0 && label.scrollWidth > label.clientWidth)
+
+  for (const mode of ['full', 'labels', 'icons']) {
+    tabs.dataset.labelMode = mode
+    if (mode === 'icons' || !labelsTruncated()) return
+  }
+}
+
 function updateHeaderLayout() {
   updateHeaderFitsOneRow()
   updateGroupsBesideNewFeedTabs()
+  for (const tabs of headerRef.value?.querySelectorAll('.tabs, .newFeedTabs') ?? []) {
+    fitTabLabels(tabs)
+  }
 }
+
+// Labels can change without resizing tabs whose labels are shortened
+watch(() => [...pageTabs.value, ...visibleNewFeedTabs.value, ...platformFeedTabs.value].map(tab => tab.label).join('\n'), () => {
+  nextTick(updateHeaderLayout)
+})
 
 function observeHeaderRow() {
   const row = headerRowRef.value
@@ -1795,20 +1930,23 @@ watch([
   currentTabHasNewContent,
   headerFitsOneRow,
   markAllSeenBesideTitle,
+  refreshBesideTitle,
+  actionsBesideTitle,
   newFeedView,
   visibleNewFeedTabs,
   currentNewFeedRssTab,
   currentPlatformsView,
   () => store.getters.getSubscriptionGroupList
 ], () => {
-  const restoreFocus = headerRowRef.value?.querySelector('.markAllSeenButton') === document.activeElement
+  // The actions move between rows as the same elements
+  const focused = headerRowRef.value?.contains(document.activeElement) ? document.activeElement : null
   nextTick(() => {
     // Observing the elements again measures them once the page is laid out.
     observeHeaderRow()
     if (headerResizeObserver === null) updateHeaderLayout()
-    // Moving the button between rows must preserve keyboard focus.
-    if (restoreFocus) {
-      headerRowRef.value?.querySelector('.markAllSeenButton')?.focus({ preventScroll: true })
+    // Moving the buttons between rows must preserve keyboard focus.
+    if (focused instanceof HTMLElement && focused.isConnected && document.activeElement !== focused) {
+      focused.focus({ preventScroll: true })
     }
   })
 })

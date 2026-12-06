@@ -506,7 +506,10 @@
             <div class="shortsSkeletonChannelRow">
               <span class="shortsSkeletonAvatar ft-shimmer" />
               <span class="shortsSkeletonChannel ft-shimmer" />
-              <span class="shortsSkeletonSubscribe ft-shimmer" />
+              <span
+                v-if="!hideUnsubscribeButton"
+                class="shortsSkeletonSubscribe ft-shimmer"
+              />
             </div>
             <span class="shortsSkeletonTitle ft-shimmer" />
           </template>
@@ -516,6 +519,19 @@
               class="shortsPaidPromotion"
             />
             <div
+              v-if="watchNextPending && !channelThumbnail && !hideUploader"
+              class="shortsSkeletonChannelRow"
+              aria-hidden="true"
+            >
+              <span class="shortsSkeletonAvatar ft-shimmer" />
+              <span class="shortsSkeletonChannel ft-shimmer" />
+              <span
+                v-if="!hideUnsubscribeButton"
+                class="shortsSkeletonSubscribe ft-shimmer"
+              />
+            </div>
+            <div
+              v-else
               class="shortsChannelRow"
             >
               <component
@@ -794,6 +810,7 @@
               :channel-verified-artist="channelVerifiedArtist"
               :channel-thumbnail="channelThumbnail"
               :channel-collaborators="channelCollaborators"
+              :metadata-pending="watchNextPending"
               :published="videoPublished"
               :premiere-date="premiereDate"
               :subscription-count-text="channelSubscriptionCountText"
@@ -952,6 +969,7 @@
           :channel-verified-artist="channelVerifiedArtist"
           :channel-thumbnail="channelThumbnail"
           :channel-collaborators="channelCollaborators"
+          :metadata-pending="watchNextPending"
           :published="videoPublished"
           :premiere-date="premiereDate"
           :subscription-count-text="channelSubscriptionCountText"
@@ -1078,6 +1096,7 @@
           v-if="phonePanelsEnabled && commentsAvailable && !isLoading"
           :key="videoId"
           :comments="commentPreviews"
+          :loading="commentPreviewsPending"
           :panel-open="mobilePanel === 'comments'"
           :video-playing="videoPlaying"
           class="watchVideo"
@@ -1388,7 +1407,7 @@
           @close="shortsPhonePanelsEnabled ? closeShortsPhonePanel() : mobilePanel = null"
         >
           <div
-            v-if="(isLoading || !secondaryContentReady) && commentsAvailable"
+            v-if="(isLoading || !secondaryContentReady || (watchNextPending && !commentsLoaded && !commentsDisabled)) && commentsAvailable"
             class="watchVideo commentsSkeleton"
             :class="{ theatreWatchVideo: useTheatreMode }"
             aria-hidden="true"
@@ -1408,7 +1427,7 @@
             </div>
           </div>
           <CommentSection
-            v-if="!isLoading && secondaryContentReady && commentsAvailable"
+            v-if="commentSectionMounted"
             :id="videoId"
             class="watchVideo"
             :class="{ theatreWatchVideo: useTheatreMode }"
@@ -1421,6 +1440,7 @@
             :highlighted-comment-id="tabRoute.query.commentId"
             :current-time="isLive || isUpcoming ? null : getLiveChatCurrentTime"
             @loaded="commentsLoaded = $event"
+            @loading="commentsLoading = $event"
             @preview-comments="commentPreviews = $event"
             @close-comments="closeFullscreenComments"
             @timestamp-event="changeTimestamp"

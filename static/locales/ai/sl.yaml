@@ -354,6 +354,7 @@ Subscriptions:
     Refresh Errors: '{count} kanala ni bilo mogoče osvežiti. | {count} kanalov ni bilo mogoče osvežiti. | {count} kanalov ni bilo mogoče osvežiti. | {count} kanalov ni bilo mogoče osvežiti.'
     Content Tabs: Zavihki vsebine platform
     Unfollow: Prenehaj spremljati
+    Invalid Channel On Platforms: Vnesite naslov strani kanala na {platforms}.
 Trending:
   Music: Glasba
   Trending Tabs: Zavihki priljubljene vsebine
@@ -642,7 +643,7 @@ Settings:
     Appearance Description: Tema, postavitev, navigacija in seznami videoposnetkov
     Content appearance: Seznami videoposnetkov in sličice
     Layout: Postavitev
-    Playback Description: Privzete nastavitve predvajalnika, podnapisi in nastavitve za posamezne kanale
+    Playback Description: "Kakovost, medpomnjenje, kontrolniki predvajalnika, podnapisi in nastavitve za posamezne kanale"
     Subscriptions Description: Osveževanje virov, obvestila o novih videoposnetkih in viri RSS
     Downloads Description: Mapa za prenose, predloge, samodejni prenosi in sličice
     Focus: Osredotočenost
@@ -655,7 +656,7 @@ Settings:
     Accounts and Sync: "Računi in sinhronizacija"
     Accounts and Sync Description: "Račun YouTube, račun strežnika za sinhronizacijo in seznanjanje naprav"
     Advanced: Napredno
-    Advanced Description: Zaledja, medpomnjenje, zunanja orodja, posredniški strežnik in diagnostika
+    Advanced Description: "Zaledja, zunanja orodja, posredniški strežnik in diagnostika"
     Alternative providers: Ponudniki videoposnetkov in metapodatkov
     Providers: Ponudniki
     System: Sistem
@@ -699,6 +700,7 @@ Settings:
     Title Lines:
       Title Lines: "Vrstice naslova"
       Unlimited: "Neomejeno"
+    Switch to New Tabs: "Preklopi na nove zavihke"
     Close Window With Last Tab: 'Zapri okno ob zaprtju zadnjega zavihka'
     Preferred Video Codec: Prednostni video kodek
     Always Use Backup Media Server: "Vedno uporabi rezervni predstavnostni strežnik"
@@ -714,6 +716,7 @@ Settings:
       Show Icon: "Prikaži ikono"
       Close to Tray: "Zapri v sistemsko vrstico"
       Minimize to Tray: "Pomanjšaj v sistemsko vrstico"
+    Taskbar Media Buttons: Predstavnostni gumbi na sličici v opravilni vrstici
     Tray required for background refresh: "Ikona v sistemski vrstici je potrebna, dokler je omogočeno osveževanje naročnin v ozadju."
     Show Video Menu Button: "Prikaži gumbe menija pri videoposnetkih in seznamih predvajanja"
     Show Queue Menu Buttons: "Prikaži gumbe menija v čakalni vrsti"
@@ -746,7 +749,7 @@ Settings:
       Unloading Tabs: sproščanjem več zavihkov
       Refreshing All Feeds: osveževanjem številnih naročnin
     Open Deep Links In New Window: Odpri URL-je, posredovane aplikaciji OpenTubeX, v novem oknu
-    Remember Tab Navigation History: Zapomni si zgodovino krmarjenja po zavihkih
+    Remember Tab Navigation History: "Zapomni si zgodovino premikanja nazaj in naprej v zavihkih"
     Auto Load Next Page:
       Label: Samodejno naloži naslednjo stran
       Lists Tooltip: Samodejno naloži dodatne strani virov, rezultatov iskanja in drugih seznamov.
@@ -793,13 +796,13 @@ Settings:
       All Languages: Vsi jeziki
       Readable Languages: Jeziki, ki jih razumete
     Playlist View Type:
-      Playlist View Type: Vrsta pogleda seznama predvajanja
+      Playlist View Type: "Postavitev seznama predvajanja"
     Thumbnail Preference:
       Hidden: Skrito
       Blur: Zamegljeno
     Show Thumbnail Previews: Prikaži predoglede sličic
     Extra Thumbnail Action Button:
-      Extra Thumbnail Action Button: Dodatni akcijski gumb na sličici
+      Extra Thumbnail Action Button: "Dodaten gumb na sličicah"
       None: Brez
       Mark as Watched: Označi kot ogledano
       Copy YouTube Link: Kopiraj povezavo YouTube
@@ -811,7 +814,7 @@ Settings:
       Tablet: 'Tablični računalnik'
     Video View Type:
       Full Width: Polna širina
-      Per-Page View Types: Vrste prikaza po straneh
+      Per-Page View Types: "Postavitve po straneh"
       Global Setting: Uporabi splošno nastavitev ({viewType})
       For Page: Vrsta prikaza videoposnetkov za {page}
     Grid Columns:
@@ -849,6 +852,7 @@ Settings:
       Tooltip: Naloži komentarje ob odprtju strani in med pomikanjem naloži več komentarjev.
     Haptic Feedback: Haptični odziv
     Ignore System Haptics Setting: Prezri sistemsko nastavitev haptike
+    Share Menu Playlist: Seznam predvajanja za deljene videoposnetke
     Sections:
       Startup and Tabs: Zagon in zavihki
       Language and Region: Jezik in regija
@@ -857,8 +861,9 @@ Settings:
     Content Language:
       Content Language: Jezik vsebine
       App Language: Jezik aplikacije
+    Platforms You Use: Platforme, ki jih uporabljate
   Context Menu Search Settings:
-    Context Menu Search Settings: Iskanje v kontekstnem meniju
+    Context Menu Search Settings: "Iskanje izbranega besedila"
     Description: Izberite iskalnike, ki se prikažejo, ko z desno tipko miške kliknete izbrano besedilo. Iskanja se odprejo v privzetem brskalniku.
     Icon Hint: Ko omogočite iskalnik, aplikacija vzpostavi stik z njegovim spletnim mestom in naloži ikono strani.
     Engine Name: Ime iskalnika
@@ -895,7 +900,7 @@ Settings:
       Bar: Vrstica
       Dot: Pika (klasična)
     UI Density:
-      UI Density: "Gostota vmesnika"
+      UI Density: "Razmik"
       Compact: "Strnjena"
       Default: "Privzeta"
       Comfortable: "Prostorna"
@@ -906,7 +911,7 @@ Settings:
     Move Downloads to App Header: Premakni prenose v glavo aplikacije
     Move Settings to App Header: Premakni nastavitve v glavo aplikacije
     Hide Side Bar on Watch Pages: Skrij stransko vrstico na straneh za ogled
-    UI Roundness: Zaobljenost uporabniškega vmesnika
+    UI Roundness: "Zaobljenost vogalov"
     Scrollbar Width: Širina drsnega traku
     Scroll Speed: Hitrost pomikanja
     Animation Speed: Hitrost animacij
@@ -927,13 +932,13 @@ Settings:
       Horizontal Bottom: Vodoravno na dnu
       Vertical Left: Navpično na levi
       Vertical Right: Navpično na desni
-    Show Toast Timeout Indicator: Prikaži kazalnik časa do izginotja obvestila
-    Use Grid Player Menu: Uporabi mrežni meni predvajalnika
+    Show Toast Timeout Indicator: "Prikaži, kako dolgo ostanejo pojavna sporočila"
+    Use Grid Player Menu: "Prikaži meni predvajalnika kot mrežo"
     Show Progress as Notification: Prikaži napredek kot obvestilo
     Operation in Progress: Opravilo poteka
     Toast Position:
-      Test Toast: Preskusno obvestilo
-      Toast Position: Položaj obvestila
+      Test Toast: "Prikaži preskusno sporočilo"
+      Toast Position: "Položaj pojavnih sporočil"
       Bottom Left: Spodaj levo
       Bottom Center: Spodaj na sredini
       Bottom Right: Spodaj desno
@@ -1153,7 +1158,7 @@ Settings:
     Normalize Loudness: 'Normaliziraj glasnost'
     Default Media Format:
       Default Media Format: 'Prevzeta oblika predstavnosti'
-    Pause on Stream Recovery: "Začasno ustavi ob obnovitvi pretoka"
+    Pause on Stream Recovery: "Začasno ustavi po napakah pri predvajanju"
     Pause When Muted: "Začasno ustavi ob utišanju"
     Buffering:
       Buffering: Medpomnjenje
@@ -1264,8 +1269,8 @@ Settings:
     Scroll Volume Over Video Player: Spreminjaj glasnost s pomikanjem nad predvajalnikom videoposnetkov
     Scroll Playback Rate Over Video Player: Spreminjaj hitrost predvajanja s pomikanjem nad predvajalnikom videoposnetkov
     Skip by Scrolling Over Video Player: Preskakuj s pomikanjem nad predvajalnikom videoposnetkov
-    Multiply Seek Interval by Playback Rate: Pomnoži interval iskanja s hitrostjo predvajanja
-    Show Playback Rate Adjusted Timestamp: Prikaži časovni žig, prilagojen hitrosti predvajanja
+    Multiply Seek Interval by Playback Rate: "Pri višjih hitrostih preskoči dlje"
+    Show Playback Rate Adjusted Timestamp: "Prikaži čase, prilagojene hitrosti predvajanja"
     Use YouTube-style Shorts: Uporabi videoposnetke Shorts v slogu YouTuba
     Loop Shorts: Ponavljaj videoposnetke Shorts
     Autoplay Next Short: Samodejno predvajaj naslednji videoposnetek Shorts
@@ -1274,7 +1279,7 @@ Settings:
     Skip Silence: Preskoči tišino
     Enable Skip Silence by Default: Privzeto omogoči preskok tišine
     Enable Video Zoom: Omogoči povečavo videoposnetka
-    Enable Seek History: Omogoči zgodovino skokov
+    Enable Seek History: "Zapomni si, od kod ste preskočili"
     Voice-over Translation:
       Title: Glasovni prevod
       Attribution: (zagotavlja Yandex)
@@ -1301,7 +1306,7 @@ Settings:
     Use Automatic Playback Speed Name: Uporabi samodejno ime hitrosti predvajanja
     Reorder Playback Speed: Povlecite za prerazporeditev hitrosti predvajanja
     Playback Speed: Hitrost predvajanja
-    Max Video Playback Rate: Največja hitrost predvajanja videoposnetka
+    Max Video Playback Rate: "Največja hitrost predvajanja"
     Parallel Segment Loading: Vzporedno nalaganje segmentov
     Screenshot:
       Mode: Način zajema zaslona
@@ -1332,6 +1337,7 @@ Settings:
       Timestamp Notes: Opombe s časovnimi oznakami
       Volume: Glasnost
       Seeking: Previjanje
+      Video and Audio: "Video in zvok"
     Enable FCast: "Omogoči FCast"
     Ask Before Preloading Large Playlists: "Vprašaj pred prednalaganjem velikih seznamov predvajanja"
     Timestamp Notes:
@@ -1365,6 +1371,13 @@ Settings:
       Cast To: Predvajaj v
       Hide Video Description: Počrni videoposnetek, medtem ko se še naprej predvaja
     Auto Select Dubs: Predvajaj sinhronizirane videoposnetke v jezikih, ki jih ne razumete
+    Data Saver:
+      Data Saver: "Varčevanje s podatki"
+      Description: "Porabi manj podatkov z nižjo kakovostjo videa, manjšimi sličicami in manj medpomnjenja."
+      Off: "Izklopljeno"
+      Metered: "V omrežjih z omejenim prenosom"
+      Always: "Vedno"
+      Custom: "Po meri"
   Channel Settings:
     Channel Settings: Nastavitve kanalov
     Channel Settings Description: Zapomni si nastavitve, ki jih med gledanjem izberete za vsak kanal posebej, in jih znova uporabi ob naslednjem ogledu enega od njegovih videoposnetkov.
@@ -1539,7 +1552,7 @@ Settings:
     Remember Search History: Zapomni si zgodovino iskanja
     Cache Video Metadata: Zgodovina metapodatkov
     Cache Video Metadata Tooltip: Ohrani vse različice podprtih metapodatkov obiskanih videoposnetkov, vključno z naslovi, sličicami in opisi. Ohrani tudi naslove, prikazane v virih naročnin. Privzeto je onemogočeno, ker shranjevanje zgodovine metapodatkov poveča porabo prostora na disku.
-    Watched Percentage Threshold: Odstotni prag za ogledano
+    Watched Percentage Threshold: "Štej videoposnetke kot ogledane po"
     Watched Percentage Threshold Tooltip: Videoposnetki so označeni kot ogledani, ko dosežejo izbrani odstotek in do konca ostaneta največ 2 minuti. Pri 0 % so označeni ob začetku predvajanja. Pri 100 % so označeni ob koncu predvajanja.
     Watched Progress Saving Mode:
       Modes:
@@ -1574,7 +1587,7 @@ Settings:
     Clear Download History Confirmation: Želite počistiti vse zapise o končanih prenosih?
     Download Files Stay On Disk: Prenesene datoteke bodo ostale na disku, vendar ne bodo več prikazane na strani Prenosi.
     Clear Records: Počisti zapise
-    Replaceable Caches: Nadomestljivi predpomnilniki
+    Replaceable Caches: "Začasni podatki"
     Application Caches: Predpomnilniki aplikacije
     Browser Caches: Predpomnilniki brskalnika
     Browser Caches Hint: Chromiumovi predpomnilniki HTTP, GPU, kode, senčilnikov, service-workerjev in slovarjev.
@@ -1588,17 +1601,17 @@ Settings:
     Clear Subscription Feed Cache: Počisti predpomnilnik naročnin in virov
     Clear Subscription Feed Cache Confirmation: Želite počistiti predpomnilnik naročnin in virov?
     Subscription Feed Cache Effect: Viri naročnin bodo morda videti prazni, dokler se ne osvežijo. Naročnine in profili se ne bodo spremenili.
-    Session Search Cache: Predpomnilnik iskanja v seji
+    Session Search Cache: "Nedavni rezultati iskanja"
     In Memory: V pomnilniku
     Session Search Cache Description: '{count} iskanje je predpomnjeno v pomnilniku za hitrejše krmarjenje nazaj. Ta predpomnilnik se ob zaprtju aplikacije OpenTubeX zavrže. | {count} iskanji sta predpomnjeni v pomnilniku za hitrejše krmarjenje nazaj. Ta predpomnilnik se ob zaprtju aplikacije OpenTubeX zavrže. | {count} iskanja so predpomnjena v pomnilniku za hitrejše krmarjenje nazaj. Ta predpomnilnik se ob zaprtju aplikacije OpenTubeX zavrže. | {count} iskanj je predpomnjenih v pomnilniku za hitrejše krmarjenje nazaj. Ta predpomnilnik se ob zaprtju aplikacije OpenTubeX zavrže.'
     Clear Session Search Cache: Počisti predpomnilnik iskanja v seji
     Clear Session Search Cache Confirmation: Želite počistiti predpomnilnik iskanja v seji?
     Session Search Cache Effect: Predpomnjene strani z rezultati bodo zavržene. Shranjena zgodovina iskanja se ne bo spremenila.
-    HTTP Cache: Predpomnilnik HTTP
+    HTTP Cache: "Omrežni predpomnilnik"
     HTTP Cache Description: Electron shranjuje omrežne odgovore na disk, da se lahko ponovljene zahteve naložijo brez vnovičnega prenosa istih podatkov. OpenTubeX po potrebi znova ustvari ta predpomnilnik.
     Managed By Electron: Upravlja Electron
-    Clear HTTP Cache: Počisti predpomnilnik HTTP
-    Clear HTTP Cache Confirmation: Želite počistiti Electronov predpomnilnik HTTP?
+    Clear HTTP Cache: "Počisti omrežni predpomnilnik"
+    Clear HTTP Cache Confirmation: "Želite počistiti omrežni predpomnilnik?"
     HTTP Cache Effect: Slike in drugi omrežni viri se bodo med vnovično izdelavo predpomnilnika morda enkrat nalagali počasneje.
     Tab Image Cache: Sličice zavihkov in avatarji kanalov
     Tab Image Cache Description: Shranjuje predogledne slike in avatarje kanalov za odprte in obnovljene zavihke. OpenTubeX jih znova ustvari med uporabo zavihkov.
@@ -1643,10 +1656,11 @@ Settings:
   Subscription Settings:
     Open Profile Manager: Odpri upravitelja profilov
     Refresh These Feeds Together: "Osveži te vire skupaj"
+    Show in New Content Feed: "Prikaži v viru nove vsebine"
     Fetch Feed on Startup: Pridobi vir ob zagonu
     Show New Content Feed: Prikaži vir novih vsebin
     RSS Feeds: Viri RSS
-    Enable RSS Feeds: Vklopi vire RSS za druge platforme
+    Enable RSS Feeds: "Spremljaj vire RSS z drugih spletnih mest"
     Manage RSS Feeds: Upravljaj z viri RSS
     Show New Content Indicators: Prikaži oznake novih vsebin
     Show Scheduled Live Streams / Premieres First: Najprej prikaži načrtovane prenose v živo/premiere
@@ -1720,7 +1734,7 @@ Settings:
       Hide: Skrij
       Collapsed: Strnjeni
       Expanded: Razširjeni
-    Playing Interface Hide Delay: Zakasnitev skrivanja vmesnika med predvajanjem
+    Playing Interface Hide Delay: "Skrij kontrolnike med predvajanjem po"
     Hide Startup Splash: Skrij začetni zaslon
     Hide Header Sync Indicator: Skrij kazalnik sinhronizacije v glavi aplikacije
     Hide Repeat Stats: Skrij statistiko ponavljanja
@@ -1767,8 +1781,8 @@ Settings:
     Show Added Items: Prikaži dodane elemente
     Show Player Controls: Prikaži kontrolnike predvajalnika
     Show Video Title: Prikaži naslov videoposnetka
-    Show Bottom Right Actions Dock: Prikaži vrstico z dejanji spodaj desno
-    Paused Interface Hide Delay: Zakasnitev skrivanja vmesnika med premorom
+    Show Bottom Right Actions Dock: "Prikaži dejanja spodaj desno"
+    Paused Interface Hide Delay: "Skrij kontrolnike med premorom po"
     Add: Dodaj
     Remove: Odstrani
     Rows:
@@ -1789,7 +1803,7 @@ Settings:
       Watched in Subscriptions: Gledani videoposnetki v naročninah
       Watched in Search and Recommendations: Gledani videoposnetki v iskanju in priporočilih
       Startup Splash: Začetni zaslon
-      Header Sync Indicator: Kazalnik sinhronizacije v glavi
+      Header Sync Indicator: "Stanje sinhronizacije"
       Featured Channels: Izpostavljeni kanali
       Likes and Dislikes: Všečki in nevšečki
       Comment Likes: Všečki komentarjev
@@ -1804,6 +1818,14 @@ Settings:
       A-B Repeat: Ponavljanje A-B
       Full Screen Video Title: Naslov videoposnetka v celotnem oknu in celozaslonskem načinu
     Show Watch Dates: Prikaži datume ogleda
+    Minimum Views in Search Results: Najmanjše število ogledov v rezultatih iskanja
+    Level:
+      Level: "Skrij moteče elemente"
+      Description: "Blago skrije priporočila. Strogo skrije tudi komentarje, klepet v živo, število ogledov, všečkov in naročnikov ter Shorts."
+      Off: "Izklopljeno"
+      Light: "Blago"
+      Strict: "Strogo"
+      Custom: "Po meri"
   Data Settings:
     Backup separate profile data: "Ta varnostna kopija vsebuje tudi podatke {count} ločenega profila, ki se obnovijo v ta profil. | Ta varnostna kopija vsebuje tudi podatke {count} ločenih profilov, ki se obnovijo v ta profila. | Ta varnostna kopija vsebuje tudi podatke {count} ločenih profilov, ki se obnovijo v te profile. | Ta varnostna kopija vsebuje tudi podatke {count} ločenih profilov, ki se obnovijo v te profile."
     Subscription cache file: "Ta datoteka hrani v predpomnilniku samo videoposnetke iz vaših naročnin, ne kanalov. Namesto nje izberite profiles.db ali izvoz naročnin."
@@ -1894,6 +1916,21 @@ Settings:
     Export: "Izvozi"
     Import backup formats: "Podprte oblike: OpenTubeX (.zip), varnostna kopija NewPipe (.zip)"
   Sync Settings:
+    Unsupported Sync Data: 'Nepodprti ali neveljavni šifrirani podatki za sinhronizacijo'
+    Incorrect Privacy Passphrase: 'Napačno šifrirno geslo za zasebnost ali poškodovani podatki za sinhronizacijo'
+    Session Expired: 'Seja strežnika za sinhronizacijo je potekla. Za nadaljevanje sinhronizacije se znova prijavite.'
+    Privacy Passphrase Too Short: 'Šifrirno geslo za zasebnost mora imeti vsaj 12 znakov'
+    Privacy Passphrase Matches Password: 'Šifrirno geslo za zasebnost se mora razlikovati od gesla računa'
+    Recovery Phrase Typo: 'To je videti kot obnovitvena fraza s tipkarsko napako. Preverite vsako besedo in njihov vrstni red.'
+    Server Temporarily Unavailable: 'Strežnik za sinhronizacijo je začasno nedosegljiv (HTTP {status}). Sinhronizacija bo poskušena znova pozneje.'
+    Server Timed Out: 'Zahteva strežniku za sinhronizacijo je potekla'
+    Changed During Sync:
+      Subscriptions: 'Naročnine so se med sinhronizacijo spremenile. Poskusite znova.'
+      Subscription Settings: 'Nastavitve naročnin so se med sinhronizacijo spremenile. Poskusite znova.'
+      Profiles: 'Profili so se med sinhronizacijo spremenili. Poskusite znova.'
+      Playlist: 'Seznam predvajanja se je med sinhronizacijo spremenil. Poskusite znova.'
+      Watch History: 'Zgodovina ogledov se je med sinhronizacijo spremenila. Poskusite znova.'
+    Newer Sync Data: 'Podatke za sinhronizacijo je shranila novejša različica OpenTubeX. Za sinhronizacijo posodobite OpenTubeX v tej napravi.'
     Signed Out After Restore: 'Sinhronizacija je bila odjavljena, ker so bili ti podatki aplikacije obnovljeni iz varnostne kopije ali z druge naprave. Znova se prijavite, da sinhronizirate to napravo.'
     Revoke Session Tabs Warning: "Izbrisani bodo tudi sinhronizirani nabori zavihkov te naprave."
     Revoke Session Partial Failure: "Sinhronizirani nabori zavihkov so bili izbrisani, vendar preklica dostopa ni bilo mogoče potrditi. Poskusite ponovno preklicati dostop."
@@ -2118,10 +2155,13 @@ Settings:
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Vedno prikaži značko DeArrow
     Segment Categories: Kategorije segmentov
+    Enable SponsorBlock Description: "Preskoči sponzorirane dele, uvode in druge dele videoposnetkov, ki jih je označila skupnost SponsorBlock."
+    Enable SponsorBlock Submission Description: "Omogoča, da v predvajalniku označite dele in jih delite z drugimi gledalci."
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Omogoči Return YouTube Dislike
     Return YouTube Dislike Url: URL API-ja
+    Enable Return YouTube Dislike Description: "Prikaže ocenjeno število nevšečkov iz projekta Return YouTube Dislike."
   Parental Control Settings:
     Parental Control Settings: Starševski nadzor
     Hide Unsubscribe Button: Skrij gumb za odjavo
@@ -2164,7 +2204,7 @@ Settings:
     Off: "Izklopljeno"
   AiSList Settings:
     AiSList Settings: AiSList
-    Hide AI Slop Channels: Skrij kanale z nekakovostno vsebino UI
+    Hide AI Slop Channels: "Skrij kanale, ki objavljajo nizkokakovostne videoposnetke, ustvarjene z UI"
     Hide AI Slop Channels Tooltip: Skrije kanale s seznama blokiranih AiSList, ki ga vzdržuje skupnost (aisloplist.com), iz rezultatov iskanja, priljubljenih in priporočil ter označi videoposnetke kanalov z njegovega seznama opozoril. Naročnine niso prizadete. Seznami se z GitHuba prenesejo enkrat na dan in veljajo le za rezultate, naložene z lokalnim APV.
     Downloading: Prenašanje seznamov…
     Failed to Download: Seznamov ni bilo mogoče prenesti
@@ -2190,6 +2230,69 @@ Settings:
     Earn Channel Points: "Zbiraj točke kanala in nize ogledov"
     Synced: Sinhronizirano s storitvijo Twitch
     Sync Failed: "Sinhronizacija s storitvijo Twitch ni uspela: {error}"
+  Advanced Options: "Napredne možnosti"
+  Related Settings: "Sorodne nastavitve"
+  Turn Off Elsewhere: "Če želite to spremeniti, izklopite »{setting}« v razdelku {location}."
+  Turn On Elsewhere: "Če želite to spremeniti, vklopite »{setting}« v razdelku {location}."
+  Search Keywords:
+    SponsorBlock Settings:
+      Enable SponsorBlock: "oglasi, sponzorji, preskoči sponzorje, uvodi, odjave, samopromocija, reklame"
+      UseDeArrowTitles: "vaba za klike, clickbait, zavajajoči naslovi"
+      UseDeArrowThumbnails: "vaba za klike, clickbait, zavajajoče sličice"
+    Return YouTube Dislike Settings:
+      Enable Return YouTube Dislike: "nevšečki, število nevšečkov, ocene, dislike"
+    Theme Settings:
+      Theme and Colors: "temni način, svetli način, nočni način, barve, tema"
+      Font Size: "velikost besedila, večje besedilo, manjše besedilo, pisava"
+      UI Scale: "povečava, zoom, velikost, večje, manjše"
+      TV Layout: "televizija, televizor, daljinec, kavč"
+    Parental Control Settings:
+      Show Family Friendly Only: "otroci, družina, varnost otrok, starševski nadzor"
+    General Settings:
+      Locale Preference: "jezik, jezik prikaza, slovenščina"
+      Reduced Motion:
+        Reduced Motion: "animacije, slabost ob gibanju, gibanje"
+      Data Saver Thumbnails: "mobilni podatki, varčevanje s podatki, omejen prenos"
+      Check for Updates: "posodobitev, nova različica"
+      Default Landing Page: "domača stran, začetna stran"
+    Player Settings:
+      Default Quality:
+        Default Quality: "ločljivost, kakovost, HD, 1080p, 4K"
+      Data Saver:
+        Data Saver: "mobilni podatki, omejen prenos, pasovna širina, varčevanje s podatki, počasen internet"
+      Buffering:
+        Preset: "zatikanje, zaostajanje, tekoče predvajanje, mobilni podatki, nalaganje"
+      Turn on Subtitles by Default: "podnapisi, napisi, CC"
+      Play Next Video: "samodejno predvajanje, naslednji videoposnetek, sledi"
+      Autoplay Videos: "samodejno predvajanje, začni predvajati"
+      Use YouTube-style Shorts: "reels, kratki videi, navpični videi"
+      Default Playback Rate: "hitrost, hitreje, počasneje"
+      Auto Picture in Picture:
+        Auto Picture in Picture: "PiP, plavajoče okno, mini predvajalnik, slika v sliki"
+      Normalize Loudness: "glasnost, glasno, tiho"
+    Privacy Settings:
+      Remember History: "zgodovina ogledov, sledenje, zasebnost"
+    Proxy Settings:
+      Enable Tor / Proxy: "VPN, Tor, cenzura, proxy, posrednik"
+    Download Settings:
+      Enable Downloads: "brez povezave, shrani videe, prenos"
+    Password Settings:
+      Set Password: "zaklep, PIN, zaščiti nastavitve, geslo"
+    Distraction Free Settings:
+      Level:
+        Level: "način osredotočenosti, minimalno, priporočila, komentarji"
+      Digital Wellbeing:
+        Grayscale: "črno-belo, sivine"
+        Daily Watch Time Limit: "čas pred zaslonom, časovna omejitev"
+        Take a Break Reminder: "čas pred zaslonom, premor, odmor"
+        Bedtime Reminder: "spanje, noč, spanec"
+      Blocked Items:
+        Blocked Items: "blokiraj, seznam blokiranih"
+      Hide Channels: "blokiraj kanale, seznam blokiranih"
+    Sync Settings:
+      Enable Sync: "druge naprave, telefon, računalnik"
+    Data Settings:
+      Export backup: "prenos na novo napravo, shrani podatke, varnostna kopija"
 Tutorial:
   Skip: Preskoči
   Next: Naprej
@@ -2220,6 +2323,9 @@ Tutorial:
     Description: Meni profila vsebuje hitre nastavitve, prenose in vse druge nastavitve. Z desno tipko kliknite nanj, da zamenjate profil.
     Touch Description: Meni profila vsebuje hitre nastavitve, prenose in vse druge nastavitve. Pridržite ga, da zamenjate profil.
     Remote Description: Meni profila vsebuje hitre nastavitve, prenose in vse druge nastavitve. Pridržite ga, da zamenjate profil.
+  Platforms:
+    Title: Katere platforme uporabljate?
+    Description: Poleg YouTuba lahko OpenTubeX išče in sledi kanalom na teh platformah. Odznačite tiste, ki jih ne uporabljate, da vas ne bodo motile. To lahko kadar koli spremenite v Nastavitvah.
 About:
   Project: Projekt
   Community: Skupnost
@@ -2343,10 +2449,12 @@ Channel:
     Reveal Answers: Prikaži odgovore
     Hide Answers: Skrij odgovore
     Original post unavailable: "Izvirna objava ni na voljo"
+    Post unavailable: "Ta objava je bila izbrisana ali ne obstaja"
     Members-only video hidden by OpenTubeX: "OpenTubeX je skril videoposnetek samo za člane"
     Video hidden by OpenTubeX because of its title: "OpenTubeX je skril videoposnetek, ker njegov naslov vsebuje skrito besedilo"
     Correct: "Pravilno"
     Incorrect: "Napačno"
+    Post Load Error: Objave ni bilo mogoče naložiti.
   Videos:
     This channel has videos but none could be displayed, try fetching more: "Ta kanal ima videoposnetke, vendar nobenega ni bilo mogoče prikazati. Poskusite naložiti več"
   Shows:
@@ -2354,6 +2462,7 @@ Channel:
     This channel does not currently have any shows: Ta kanal trenutno nima oddaj
   Show refresh errors: "Prikaži napake osveževanja"
   Track removed videos: Sledi odstranjenim videoposnetkom
+  Tab Load Error: Tega zavihka ni bilo mogoče naložiti.
 Video:
   RegionRestricted: 'Ta videoposnetek ni na voljo v vaši državi.'
   RegionRestrictedAvailableIn: 'Ta videoposnetek ni na voljo v vaši državi. Na voljo je samo v naslednjih državah: {countries}.'
@@ -2395,6 +2504,7 @@ Video:
     Previous Version: Prejšnja različica {number}
     Empty: (prazno)
   Fetching Streams: Pridobivanje tokov z yt-dlp…
+  yt-dlp Rate Limit Fallback: "YouTube omejuje zahteve iz vaše povezave, zato je yt-dlp ta videoposnetek naložil na drug način, morda v slabši kakovosti."
   Waiting For Connection: "Strežnika ni mogoče doseči. Samodejno ponovno poskušanje…"
   Retry Now: "Poskusi znova zdaj"
   Transcript:
@@ -2469,6 +2579,7 @@ Video:
   Close Live Chat Replay: Zapri ponovitev klepeta v živo
   Live Chat Settings: Nastavitve klepeta v živo
   Show Live Chat Timestamps: Prikaži časovne oznake
+  Show Chat Badges: Prikaži značke
   Chat Emotes:
     Twitch: Emotikoni Twitch
     BetterTTV: Emotikoni BetterTTV
@@ -2827,6 +2938,9 @@ Video:
   IP block account hint: OpenTubeX lahko te videoposnetke predvaja tudi z vašim računom YouTube. Prijavite se v razdelku Nastavitve > Računi in sinhronizacija.
   Retry With YouTube Account: Poskusi znova z računom YouTube
   Watched On: Ogledano {date}
+  Expires: Poteče {time}
+  Muted Duration: 'Utišano: {duration}'
+  Video Title Unavailable: Naslov videoposnetka ni na voljo
 Playlist:
   Playlist Already Preloaded: "Vsi videoposnetki na seznamu so že prednaloženi"
   Playlist Preload Progress: "Prednalaganje videoposnetkov: {completed} od {requested}"
@@ -2854,6 +2968,7 @@ Playlist:
   Unavailable videos are hidden: Nedostopni videoposnetki so skriti
   Add Playlist to Queue: "Dodaj seznam predvajanja v čakalno vrsto"
   Playlist Added to Queue: "Seznam predvajanja je dodan v čakalno vrsto"
+  Playlist Title Unavailable: Naslov seznama predvajanja ni na voljo
 Change Format:
   yt-dlp Error Template: "yt-dlp ni mogel zagotoviti tokov: {error}"
   Local Video File: Lokalna videodatoteka
@@ -2881,6 +2996,8 @@ Share:
   No YouTube Link: "Deljeno besedilo ne vsebuje podprte povezave YouTube."
   Loading Video Information: "Nalaganje informacij o videoposnetku…"
   Video Information Failed: "Informacij o videoposnetku ni bilo mogoče naložiti. Poskusite znova ali odprite povezavo."
+  No YouTube Video: Deljeno besedilo ne vsebuje povezave do videoposnetka YouTube.
+  Playlist Not Found: Ustvarite seznam predvajanja, na katerega se bodo shranjevali deljeni videoposnetki.
   Share Link: "Deli povezavo"
   Share failed: "Povezave ni bilo mogoče deliti"
   Share Post: Deli objavo
@@ -3124,6 +3241,7 @@ Tooltips:
       Samodejni način predvaja večino videoposnetkov prek YouTubovega odjemalca visionOS, ki se zažene hitreje in podpira samodejno kakovost. Prenosi v živo in videoposnetki, ki jih ne more predvajati, uporabljajo SABR.
       Samo SABR vedno uporablja YouTubov spletni odjemalec, ki se zažene počasneje in nima samodejne kakovosti.
     Title Lines: "Skrajša naslove videoposnetkov in seznamov predvajanja na seznamih in v mrežah na izbrano število vrstic s tropičjem, za enotnejše kartice. Premaknite kazalec nad naslov, da ga vidite v celoti."
+    Switch to New Tabs: "»Odpri v novem zavihku« preklopi na novi zavihek, namesto da bi ga odprlo v ozadju. Klik s srednjim gumbom na povezavo jo še vedno odpre v ozadju."
     Close Window With Last Tab: 'Ko je izklopljeno, zaprtje zadnjega zavihka namesto tega odpre nov zavihek, zato okno ostane odprto, dokler ga ne zaprete.'
     Preferred Video Codec: |
       Samodejni način daje prednost kodekom, ki jih vaša naprava lahko dekodira strojno.
@@ -3164,8 +3282,10 @@ Tooltips:
     Proxy Videos Through Yattee Server: Video in zvočne tokove posreduje prek strežnika. To možnost pustite vklopljeno, razen če strežnik uporablja isto internetno povezavo kot vi, saj YouTube tokove pošilja samo naslovu, ki jih je zahteval. Sličice se vedno naložijo neposredno z YouTuba.
     Notifications: Izberite, kako vas OpenTubeX obvešča o prenosih v živo, novih posnetkih in samodejnih prenosih. Z možnostjo Sistem in v aplikaciji so obvestila prikazana v OpenTubeX, ko ga uporabljate, sicer kot sistemska obvestila, zvonec pa jih hrani. Izklopljeno skrije tudi možnosti obvestil.
     Ignore System Haptics Setting: Vibriraj ob dolgem pritisku in potezah, tudi ko je odziv na dotik v nastavitvah Androida izklopljen.
+    Share Menu Playlist: Vnos seznama predvajanja v sistemskem meniju za deljenje shrani videoposnetke na ta seznam predvajanja.
     Content Language: Jezik, v katerega YouTube prevaja naslove in opise videoposnetkov, če imajo prevod, in ki ga uporablja za datume in števila. Velja samo za lokalni API.
     Untranslated Languages: Možnost »Jeziki, ki jih razumete« ohrani YouTubove prevode naslovov, opisov in poglavij videoposnetkov ter opisov kanalov v drugih jezikih. Razumete jezik aplikacije, jezik vsebine in jezike, dodane v razdelku »Prevajanje«. Jezik videoposnetka se vzame iz zvoka, ko ga YouTube navede, sicer se zazna iz besedila. Imena kanalov vedno ohranijo izvirno besedilo.
+    Platforms You Use: OpenTubeX ponuja iskanje, strani kanalov in sledenje samo za označene platforme. Kanali, ki jim sledite na drugih, ostanejo shranjeni in se vrnejo, ko njihovo platformo znova označite. YouTube ostane vedno vklopljen.
   Proxy Settings:
     IP Block Recovery Script Path: Pot do skriptne datoteke, ki se zažene ob zaznani blokadi naslova IP. OpenTubeX počaka, da se izvajanje konča, nato znova naloži videoposnetek. Če je omogočen nadomestni način, se skript zažene le, kadar tudi ta ne uspe.
   Player Settings:
@@ -3192,7 +3312,6 @@ Tooltips:
     Voice-over Translation: Ob zahtevi za prevod pošlje ID videoposnetka, trajanje in izbrani jezik neuradni Yandexovi storitvi za glasovni prevod. Privzeto je onemogočeno.
     Hold to Speed Up: Pridržite preslednico ali levi miškin gumb nad predvajalnikom, da začasno pomnožite trenutno hitrost predvajanja z izbrano vrednostjo.
     Ambient Mode: Barve videoposnetka prelije v območje okoli predvajalnika.
-    Default Volume: Onemogočeno, dokler je omogočena možnost »Zapomni si glasnost«. Izklopite jo, da nastavite stalno začetno glasnost za vsak videoposnetek.
     Parallel Segment Loading: |
       Koliko video- in zvočnih segmentov naj se hkrati naloži vnaprej pred predvajanjem.
       Višje vrednosti lahko pomagajo pri počasnih ali nestabilnih povezavah, vendar porabijo več pasovne širine in pomnilnika.
@@ -3249,8 +3368,10 @@ Tooltips:
     Hide Videos, Playlists and Channels Containing Text: Vnesite besedo, del besede ali besedno zvezo ne glede na velikost črk, da po vsej aplikaciji OpenTubeX skrijete videoposnetke, sezname predvajanja in kanale, katerih izvirni naslovi jo vsebujejo. Izvzeti so le Zgodovina, Vaši seznami predvajanja in videoposnetki znotraj seznamov predvajanja.
     Hide Videos on Watch: Skrije ogledane videoposnetke z zavihkov Videoposnetki, Shorts in V živo na straneh naročnin in kanalov. To ne vpliva na zavihek Domov na straneh kanalov
     Show Watch Dates: Pod ogledanimi videoposnetki na seznamih videoposnetkov prikaže, kdaj ste si jih nazadnje ogledali.
+    Minimum Views in Search Results: Iz rezultatov iskanja skrije videoposnetke z manj ogledi in naloži več rezultatov kot nadomestilo. Videoposnetki brez števila ogledov, prenosi v živo, prihajajoče premiere, kanali in seznami predvajanja ostanejo vidni.
   Subscription Settings:
     Refresh These Feeds Together: "Ko osvežite enega od označenih virov, se drugi označeni viri osvežijo takoj za njim. Samodejne osvežitve še vedno sledijo intervalu posameznega vira."
+    Show in New Content Feed: "Zavihek Novo in razdelek Novo od zadnjega obiska na domači strani prikazujeta samo označene vrste vsebine."
     Fetch Feed on Startup: Ko je možnost omogočena, OpenTubeX samodejno pridobi vir naročnin ob zagonu in odprtju novega okna.
     Show New Content Feed: Prikaže zavihek Novo z elementi vira naročnin, ki ob prejšnjem pridobivanju še niso bili prisotni.
     Enable RSS Feeds: Prikaže zavihek RSS na strani Naročnine z elementi virov RSS ali Atom, da lahko spremljate ustvarjalce na drugih platformah. Njegovi elementi se odprejo z yt-dlp.
@@ -3273,8 +3394,8 @@ Tooltips:
     Only Show Important Notifications: Skrije obvestila v aplikaciji, ki le potrdijo dejanje ali sporočijo stanje, vključno s tistimi, ki ponujajo Razveljavi. Napake, opozorila, opomniki, ki ste jih nastavili, in obvestila, ki zahtevajo odločitev, na primer pozivi k posodobitvi, se še vedno prikažejo. Napredek opravil v ozadju, na primer osveževanja naročnin, je namesto v obvestilu prikazan v splošni vrstici napredka. Sistemska obvestila niso prizadeta.
     Visible Search Suggestions: "Določa, koliko vnosov zgodovine iskanja in predlogov prikaže iskalna vrstica, preden se njen seznam začne pomikati. Seznam nikoli ne sega čez spodnji rob okna."
     Tab Width: Vsi zavihki v vodoravni vrstici imajo enako širino. Samodejno prilagodi širino vsakega zavihka njegovemu naslovu.
-    Thumbnail Size: "Spremeni velikost sličic videoposnetkov v mrežah in seznamih. Mreže s fiksnim številom stolpcev ali pogled Polna širina namesto tega zapolnijo vsako vrstico, zato tam spremeni le sličice seznamov in Shorts. V oknih velikosti telefona so sličice mreže omejene na 100 %."
-    Playlist Thumbnail Size: "Spremeni velikost sličic videoposnetkov na straneh seznamov predvajanja. Mreže s fiksnim številom stolpcev ali pogled Polna širina namesto tega zapolnijo vsako vrstico, zato tam spremeni le sličice seznamov in Shorts. V oknih velikosti telefona so sličice mreže omejene na 100 %."
+    Thumbnail Size: "Spremeni velikost sličic videoposnetkov v mrežah in seznamih. Mreže s fiksnim številom stolpcev ali postavitev Polna širina namesto tega zapolnijo vsako vrstico, zato tam spremeni le sličice seznamov in Shorts. V oknih velikosti telefona so sličice mreže omejene na 100 %."
+    Playlist Thumbnail Size: "Spremeni velikost sličic videoposnetkov na straneh seznamov predvajanja. Mreže s fiksnim številom stolpcev ali postavitev Polna širina namesto tega zapolnijo vsako vrstico, zato tam spremeni le sličice seznamov in Shorts. V oknih velikosti telefona so sličice mreže omejene na 100 %."
     UI Density: "Spremeni razmike na seznamih, v menijih, stranski vrstici in nastavitvah."
     Show Progress as Notification: Namesto splošne vrstice napredka prikaže trajno obvestilo s sprotnim napredkom opravil v ozadju, kot sta osveževanje naročnin in prenos upravljanih orodij.
     Always Show Scrollbars: Drsniki so vedno vidni. Če je ta možnost onemogočena, izginejo kmalu po tem, ko nehate premikati miško, in se znova prikažejo, ko jo premaknete.
@@ -3317,6 +3438,7 @@ Tag already exists: Oznaka »{tagName}« že obstaja
 Hashtag:
   Hashtag: Ključnik
   This hashtag does not currently have any videos: Ta ključnik trenutno nima videoposnetkov
+  Load Error: Videoposnetkov s to oznako ni bilo mogoče naložiti.
 Moments Ago: pred nekaj trenutki
 Ok: V redu
 Yes, Delete: Da, izbriši
@@ -3387,8 +3509,8 @@ KeyboardShortcutPrompt:
   Play: Preklopi med predvajanjem in premorom
   Large Fast Forward: Previj 10 sekund naprej / Previj videoposnetek naprej glede na trenutno hitrost predvajanja
   Mute: Vklopi ali izklopi zvok
-  Decrease Video Speed: Zmanjšaj hitrost videoposnetka za interval hitrosti predvajanja
-  Increase Video Speed: Povečaj hitrost videoposnetka za interval hitrosti predvajanja
+  Decrease Video Speed: "Zmanjšaj hitrost videoposnetka glede na korake hitrosti predvajanja"
+  Increase Video Speed: "Povečaj hitrost videoposnetka glede na korake hitrosti predvajanja"
   Toggle Normal Playback Speed: Preklopi med hitrostjo 1x in prejšnjo hitrostjo predvajanja
   Toggle Skip Silence: Vklopi ali izklopi preskakovanje tišine
   Set A-B Repeat Point A: Nastavi točko A ponavljanja A-B
@@ -3687,6 +3809,19 @@ Native Permissions:
   Local Network Denied: "Dovoljenje za naprave v bližini je bilo zavrnjeno."
   Local Network: "Poiščite naprave v lokalnem omrežju in vanje predvajajte videoposnetke ter sinhronizirajte nastavitve in podatke med napravami."
 
+# Entries of the Android share menu and the iOS share extension; they follow the system language.
+Share Menu:
+  Save to Favorites: Shrani med priljubljene
+  Save to Watch Later: Shrani v Za poznejši ogled
+  Save to Playlist: Shrani na seznam predvajanja
+  Save to Named Playlist: Shrani v {playlistName}
+  Add to Queue: Dodaj v čakalno vrsto
+  Download: Prenesi
+  Open: Odpri v OpenTubeX
+  Cancel: Prekliči
+  No Link: Ta deljena vsebina ne vsebuje povezave.
+  Queued: OpenTubeX bo to dokončal, ko ga naslednjič odprete.
+
 # Short, single-line bottom-navigation labels; keep them readable in 64px slots.
 Mobile Navigation:
   home: "Domov"
@@ -3835,6 +3970,7 @@ Platforms:
     Highlight: "Poudarki"
     Upload: "Naloženi videoposnetki"
   Anonymous: "Anonimno"
+  Category Name Unavailable: Ime kategorije ni na voljo
 YouTube Account:
   "{author} replied to {commentAuthor}": "{author} je odgovoril(-a) uporabniku {commentAuthor}"
   Like: "Všeč mi je"
@@ -3870,6 +4006,10 @@ Twitch Page:
   Twitch: "Twitch"
   Search: "Iskanje po Twitchu"
   Search Placeholder: "Kategorije in kanali"
+  Following: "Sledeni"
+  Offline: "Brez povezave"
+  No Followed Channels: "Ne sledite še nobenemu kanalu Twitch."
+  No Followed Channels Live: "Noben od kanalov, ki jim sledite, trenutno ne oddaja v živo."
 Text Translation:
   Translating, please wait: Prevajanje. Počakajte …
   Translation failed: Prevajanje ni uspelo

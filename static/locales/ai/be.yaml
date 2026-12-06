@@ -339,6 +339,7 @@ Subscriptions:
     Refresh Errors: Не ўдалося абнавіць {count} канал. | Не ўдалося абнавіць {count} каналы. | Не ўдалося абнавіць {count} каналаў.
     Content Tabs: Укладкі змесціва платформ
     Unfollow: Перастаць адсочваць
+    Invalid Channel On Platforms: Увядзіце адрас старонкі канала на {platforms}.
 Trending:
   Music: Музыка
   Load Error: Не ўдалося загрузіць папулярнае.
@@ -555,7 +556,7 @@ Settings:
     Appearance Description: Тэма, макет, навігацыя і спісы відэа
     Content appearance: Спісы відэа і мініяцюры
     Layout: Кампаноўка
-    Playback Description: Прадвызначаныя налады прайгравальніка, субцітры і налады для кожнага канала
+    Playback Description: "Якасць, буферызацыя, кіраванне прайгравальнікам, субцітры і налады для кожнага канала"
     Subscriptions Description: Абнаўленне стужак, апавяшчэнні пра новыя відэа і RSS-стужкі
     Downloads Description: Папка спампоўвання, шаблоны, аўтаматычныя спампоўванні і мініяцюры
     Focus: Фокус
@@ -568,7 +569,7 @@ Settings:
     Accounts and Sync: "Уліковыя запісы і сінхранізацыя"
     Accounts and Sync Description: "Уліковы запіс YouTube, уліковы запіс сервера сінхранізацыі і спалучэнне прылад"
     Advanced: Пашыраныя
-    Advanced Description: Бэкенды, буферызацыя, знешнія інструменты, проксі і дыягностыка
+    Advanced Description: "Бэкенды, знешнія інструменты, проксі і дыягностыка"
     Alternative providers: Пастаўшчыкі відэа і метаданых
     Providers: Пастаўшчыкі
     System: Сістэма
@@ -610,6 +611,7 @@ Settings:
     Title Lines:
       Title Lines: "Радкі назвы"
       Unlimited: "Без абмежавання"
+    Switch to New Tabs: "Пераходзіць на новыя ўкладкі"
     Close Window With Last Tab: 'Закрываць акно пры закрыцці апошняй укладкі'
     Preferred Video Codec: Пераважны відэакодэк
     Always Use Backup Media Server: "Заўсёды выкарыстоўваць рэзервовы медыясервер"
@@ -625,6 +627,7 @@ Settings:
       Show Icon: "Паказваць значок"
       Close to Tray: "Згортваць у трэй пры закрыцці"
       Minimize to Tray: "Згортваць у трэй"
+    Taskbar Media Buttons: Кнопкі мультымедыя на мініяцюры ў панэлі задач
     Tray required for background refresh: "Значок у трэі неабходны, пакуль уключана фонавае абнаўленне падпісак."
     Show Video Menu Button: "Паказваць кнопкі меню на відэа і плэй-лістах"
     Show Queue Menu Buttons: "Паказваць кнопкі меню ў чарзе"
@@ -656,7 +659,7 @@ Settings:
       Loading Tabs: Загрузкай некалькіх укладак
       Unloading Tabs: Выгрузкай некалькіх укладак
       Refreshing All Feeds: Абнаўленнем мноства падпісак
-    Remember Tab Navigation History: Захоўваць гісторыю навігацыі па ўкладках
+    Remember Tab Navigation History: "Памятаць гісторыю пераходаў назад і наперад ва ўкладках"
     New Tab Position:
       New Tab Position: Адкрываць новыя ўкладкі
       At the end: У канцы
@@ -700,10 +703,10 @@ Settings:
       All Languages: Усе мовы
       Readable Languages: Мовы, якія вы чытаеце
     Playlist View Type:
-      Playlist View Type: Выгляд спіса прайгравання
+      Playlist View Type: "Выгляд плэй-ліста"
     Show Thumbnail Previews: Паказваць папярэдні прагляд мініяцюр
     Extra Thumbnail Action Button:
-      Extra Thumbnail Action Button: Дадатковая кнопка дзеяння на мініяцюры
+      Extra Thumbnail Action Button: "Дадатковая кнопка на мініяцюрах"
       None: Няма
       Mark as Watched: Пазначыць прагледжаным
       Copy YouTube Link: Скапіяваць спасылку YouTube
@@ -715,7 +718,7 @@ Settings:
       Tablet: 'Планшэт'
     Video View Type:
       Full Width: На ўсю шырыню
-      Per-Page View Types: Тыпы прагляду для старонак
+      Per-Page View Types: "Выгляд для кожнай старонкі"
       Global Setting: Выкарыстоўваць агульную наладу ({viewType})
       For Page: Тып прагляду відэа для «{page}»
     Grid Columns:
@@ -755,6 +758,7 @@ Settings:
       Tooltip: Загружаць каментарыі пры адкрыцці старонкі і дагружаць іх падчас прагорткі.
     Haptic Feedback: Тактыльны водгук
     Ignore System Haptics Setting: Ігнараваць сістэмную наладу тактыльнага водгуку
+    Share Menu Playlist: Плэй-ліст для абагуленых відэа
     Sections:
       Startup and Tabs: Запуск і ўкладкі
       Language and Region: Мова і рэгіён
@@ -763,8 +767,9 @@ Settings:
     Content Language:
       Content Language: Мова змесціва
       App Language: Мова праграмы
+    Platforms You Use: Платформы, якімі вы карыстаецеся
   Context Menu Search Settings:
-    Context Menu Search Settings: Пошук з кантэкстнага меню
+    Context Menu Search Settings: "Шукаць вылучаны тэкст"
     Description: Выберыце пошукавыя сістэмы, якія будуць паказвацца пасля націскання правай кнопкай мышы на вылучаным тэксце. Вынікі адкрываюцца ў прадвызначаным браўзеры.
     Icon Hint: Пры ўключэнні пошукавай сістэмы праграма звяртаецца да яе сайта, каб загрузіць favicon.
     Engine Name: Назва пошукавай сістэмы
@@ -801,7 +806,7 @@ Settings:
       Bar: Паласа
       Dot: Кропка (класічная)
     UI Density:
-      UI Density: "Шчыльнасць інтэрфейсу"
+      UI Density: "Інтэрвалы"
       Compact: "Кампактная"
       Default: "Стандартная"
       Comfortable: "Прасторная"
@@ -812,7 +817,7 @@ Settings:
     Move Downloads to App Header: Перамясціць спампоўванні ў загаловак праграмы
     Move Settings to App Header: Перамясціць налады ў загаловак праграмы
     Hide Side Bar on Watch Pages: Хаваць бакавую панэль на старонках прагляду
-    UI Roundness: Закругленне інтэрфейсу
+    UI Roundness: "Закругленне кутоў"
     Scrollbar Width: Шырыня паласы пракруткі
     Scroll Speed: Хуткасць пракруткі
     Animation Speed: Хуткасць анімацыі
@@ -833,13 +838,13 @@ Settings:
       Horizontal Bottom: Гарызантальна ўнізе
       Vertical Left: Вертыкальна злева
       Vertical Right: Вертыкальна справа
-    Show Toast Timeout Indicator: Паказваць індыкатар часу да знікнення апавяшчэння
-    Use Grid Player Menu: Паказваць меню прайгравальніка ў выглядзе сеткі
+    Show Toast Timeout Indicator: "Паказваць, колькі застаюцца ўсплывальныя паведамленні"
+    Use Grid Player Menu: "Паказваць меню прайгравальніка сеткай"
     Show Progress as Notification: Паказваць ход выканання як апавяшчэнне
     Operation in Progress: Аперацыя выконваецца
     Toast Position:
-      Test Toast: Тэставае апавяшчэнне
-      Toast Position: Размяшчэнне апавяшчэнняў
+      Test Toast: "Паказаць тэставае паведамленне"
+      Toast Position: "Размяшчэнне ўсплывальных паведамленняў"
       Bottom Left: Знізу злева
       Bottom Center: Знізу па цэнтры
       Bottom Right: Знізу справа
@@ -997,7 +1002,7 @@ Settings:
     Normalize Loudness: 'Нармалізаваць гучнасць'
     Default Media Format:
       Default Media Format: 'Фармат медыя па змаўчанні'
-    Pause on Stream Recovery: "Прыпыняць пры аднаўленні патоку"
+    Pause on Stream Recovery: "Прыпыняць пасля памылак прайгравання"
     Pause When Muted: "Прыпыняць пры выключэнні гуку"
     Buffering:
       Buffering: Буферызацыя
@@ -1100,8 +1105,8 @@ Settings:
     Keep Playing After Leaving Video: Працягваць прайграванне пасля выхаду з відэа
     Keep Player Visible When Scrolling: Пакідаць прайгравальнік бачным пры пракрутцы
     Keep Player Visible When Scrolling Tooltip: Прайгравальнік замацоўваецца, толькі пакуль займае не больш за палову вышыні акна. Інакш, напрыклад на тэлефонах у альбомнай арыентацыі або ў шырокіх вокнах, замест гэтага паказваецца міні-прайгравальнік.
-    Multiply Seek Interval by Playback Rate: Памнажаць інтэрвал перамотвання на хуткасць прайгравання
-    Show Playback Rate Adjusted Timestamp: Паказваць час з улікам хуткасці прайгравання
+    Multiply Seek Interval by Playback Rate: "Пераматваць далей на вялікай хуткасці"
+    Show Playback Rate Adjusted Timestamp: "Паказваць час з улікам хуткасці прайгравання"
     Use YouTube-style Shorts: Выкарыстоўваць Shorts у стылі YouTube
     Loop Shorts: Паўтараць Shorts
     Autoplay Next Short: Аўтапрайграванне наступнага Short
@@ -1109,7 +1114,7 @@ Settings:
     Skip Silence: Прапускаць цішыню
     Enable Skip Silence by Default: Прадвызначана прапускаць цішыню
     Enable Video Zoom: Уключыць маштабаванне відэа
-    Enable Seek History: Уключыць гісторыю перамотвання
+    Enable Seek History: "Памятаць, адкуль вы пераматалі"
     Voice-over Translation:
       Title: Закадравы пераклад
       Attribution: (працуе на аснове Yandex)
@@ -1165,6 +1170,7 @@ Settings:
       Timestamp Notes: Нататкі з адзнакамі часу
       Volume: Гучнасць
       Seeking: Перамотка
+      Video and Audio: "Відэа і аўдыя"
     Enable FCast: "Уключыць FCast"
     Ask Before Preloading Large Playlists: "Пытацца перад папярэдняй загрузкай вялікіх плэйлістоў"
     Timestamp Notes:
@@ -1198,6 +1204,13 @@ Settings:
       Cast To: Трансляваць на
       Hide Video Description: Робіць відэа чорным, пакуль яно працягвае прайграванне
     Auto Select Dubs: Уключаць дубляж відэа на мовах, якіх вы не чытаеце
+    Data Saver:
+      Data Saver: "Эканомія трафіку"
+      Description: "Выкарыстоўвае менш трафіку за кошт ніжэйшай якасці відэа, меншых мініяцюр і меншай буферызацыі."
+      Off: "Выкл."
+      Metered: "У лімітаваных сетках"
+      Always: "Заўсёды"
+      Custom: "Карыстальніцкі"
   Channel Settings:
     Channel Settings: Налады каналаў
     Channel Settings Description: Запамінаць асобныя налады, абраныя падчас прагляду кожнага канала, і ўжываць іх пры наступным праглядзе відэа з гэтага канала.
@@ -1367,7 +1380,7 @@ Settings:
     Week Starts On: Першы дзень тыдня
     Cache Video Metadata: Гісторыя метаданых
     Cache Video Metadata Tooltip: Захоўвае ўсе версіі метаданых наведаных вамі відэа, якія падтрымліваюцца, у тым ліку назвы, мініяцюры і апісанні. Таксама захоўвае назвы, якія паказваюцца ў стужках вашых падпісак. Прадвызначана адключана, бо захоўванне гісторыі метаданых займае больш месца на дыску.
-    Watched Percentage Threshold: Парог прагледжанага ў працэнтах
+    Watched Percentage Threshold: "Лічыць відэа прагледжаным пасля"
     Watched Percentage Threshold Tooltip: Відэа пазначаюцца прагледжанымі, калі дасягнуты выбраны працэнт і застаецца не больш за 2 хвіліны. Пры 0% яны пазначаюцца на пачатку прайгравання. Пры 100% яны пазначаюцца ў канцы прайгравання.
     Clear Video Metadata Cache: Ачысціць кэш метаданых відэа
     Are you sure you want to clear the video metadata cache?: Ачысціць кэшаваныя назвы, мініяцюры і апісанні відэа?
@@ -1390,7 +1403,7 @@ Settings:
     Clear Download History Confirmation: Ачысціць усе запісы завершаных спампоўванняў?
     Download Files Stay On Disk: Спампаваныя файлы застануцца на дыску, але больш не будуць паказвацца на старонцы «Спампоўванні».
     Clear Records: Ачысціць запісы
-    Replaceable Caches: Кэшы, якія можна аднавіць
+    Replaceable Caches: "Часовыя даныя"
     Application Caches: Кэшы праграмы
     Browser Caches: Кэшы браўзера
     Browser Caches Hint: Кэшы HTTP, GPU, кода, шэйдараў, сэрвіс-воркераў і слоўнікаў Chromium.
@@ -1404,17 +1417,17 @@ Settings:
     Clear Subscription Feed Cache: Ачысціць кэш падпісак і стужкі
     Clear Subscription Feed Cache Confirmation: Ачысціць кэш падпісак і стужкі?
     Subscription Feed Cache Effect: Стужкі падпісак могуць быць пустымі да абнаўлення. Вашы падпіскі і профілі не зменяцца.
-    Session Search Cache: Сеансавы кэш пошуку
+    Session Search Cache: "Нядаўнія вынікі пошуку"
     In Memory: У памяці
     Session Search Cache Description: '{count} пошукавы запыт кэшаваны ў памяці для хутчэйшага вяртання назад. Гэты кэш выдаляецца пры закрыцці OpenTubeX. | {count} пошукавыя запыты кэшаваны ў памяці для хутчэйшага вяртання назад. Гэты кэш выдаляецца пры закрыцці OpenTubeX. | {count} пошукавых запытаў кэшавана ў памяці для хутчэйшага вяртання назад. Гэты кэш выдаляецца пры закрыцці OpenTubeX.'
     Clear Session Search Cache: Ачысціць сеансавы кэш пошуку
     Clear Session Search Cache Confirmation: Ачысціць сеансавы кэш пошуку?
     Session Search Cache Effect: Кэшаваныя старонкі вынікаў будуць выдалены. Захаваная гісторыя пошуку не зменіцца.
-    HTTP Cache: Кэш HTTP
+    HTTP Cache: "Сеткавы кэш"
     HTTP Cache Description: Electron захоўвае сеткавыя адказы на дыску, каб паўторныя запыты маглі загружацца без новага спампоўвання тых самых даных. OpenTubeX пры патрэбе стварае гэты кэш нанова.
     Managed By Electron: Кіруецца Electron
-    Clear HTTP Cache: Ачысціць кэш HTTP
-    Clear HTTP Cache Confirmation: Ачысціць кэш HTTP Electron?
+    Clear HTTP Cache: "Ачысціць сеткавы кэш"
+    Clear HTTP Cache Confirmation: "Ачысціць сеткавы кэш?"
     HTTP Cache Effect: Падчас паўторнага стварэння кэша выявы і іншыя сеткавыя рэсурсы могуць адзін раз загрузіцца павольней.
     Tab Image Cache: Мініяцюры ўкладак і аватары каналаў
     Tab Image Cache Description: Захоўвае выявы перадпрагляду і аватары каналаў для адкрытых і адноўленых укладак. OpenTubeX стварае іх нанова падчас выкарыстання ўкладак.
@@ -1459,10 +1472,11 @@ Settings:
   Subscription Settings:
     Open Profile Manager: Адкрыць кіраванне профілямі
     Refresh These Feeds Together: "Абнаўляць гэтыя стужкі разам"
+    Show in New Content Feed: "Паказваць у стужцы новага змесціва"
     Fetch Feed on Startup: Атрымліваць стужку пры запуску
     Show New Content Feed: Паказваць стужку новага змесціва
     RSS Feeds: RSS-стужкі
-    Enable RSS Feeds: Уключыць RSS-стужкі для іншых платформ
+    Enable RSS Feeds: "Сачыць за RSS-стужкамі з іншых сайтаў"
     Manage RSS Feeds: Кіраванне RSS-стужкамі
     Show New Content Indicators: Паказваць індыкатары новага змесціва
     Show Scheduled Live Streams / Premieres First: Спачатку паказваць запланаваныя жывыя трансляцыі і прэм'еры
@@ -1533,7 +1547,7 @@ Settings:
       Hide: Хаваць
       Collapsed: Згорнутыя
       Expanded: Разгорнутыя
-    Playing Interface Hide Delay: Затрымка схавання інтэрфейсу падчас прайгравання
+    Playing Interface Hide Delay: "Хаваць элементы кіравання падчас прайгравання праз"
     Hide Startup Splash: Схаваць стартавы экран
     Hide Header Sync Indicator: Схаваць індыкатар сінхранізацыі ў загалоўку праграмы
     Hide Repeat Stats: Схаваць статыстыку паўтораў
@@ -1552,8 +1566,8 @@ Settings:
     Hide Paid Promotion Badge: Хаваць пазнаку платнай рэкламы
     Show Player Controls: Паказваць элементы кіравання прайгравальнікам
     Show Video Title: Паказваць назву відэа
-    Show Bottom Right Actions Dock: Паказваць панэль дзеянняў унізе справа
-    Paused Interface Hide Delay: Затрымка схавання інтэрфейсу падчас паўзы
+    Show Bottom Right Actions Dock: "Паказваць дзеянні ўнізе справа"
+    Paused Interface Hide Delay: "Хаваць элементы кіравання падчас паўзы праз"
     Add: Дадаць
     Remove: Выдаліць
     Hide Channel Shows: Схаваць укладку «Шоу» канала
@@ -1575,7 +1589,7 @@ Settings:
       Watched in Subscriptions: Прагледжаныя відэа ў падпісках
       Watched in Search and Recommendations: Прагледжаныя відэа ў пошуку і рэкамендацыях
       Startup Splash: Стартавы экран
-      Header Sync Indicator: Індыкатар сінхранізацыі ў загалоўку
+      Header Sync Indicator: "Стан сінхранізацыі"
       Featured Channels: Прапанаваныя каналы
       Likes and Dislikes: Лайкі і дызлайкі
       Comment Likes: Лайкі да каментарыяў
@@ -1590,6 +1604,14 @@ Settings:
       A-B Repeat: Паўтор A-B
       Full Screen Video Title: Назва відэа ў поўным акне і поўнаэкранным рэжыме
     Show Watch Dates: Паказваць даты прагляду
+    Minimum Views in Search Results: Мінімум праглядаў у выніках пошуку
+    Level:
+      Level: "Хаваць тое, што адцягвае ўвагу"
+      Description: "Лёгкі хавае рэкамендацыі. Строгі таксама хавае каментарыі, жывы чат, колькасць праглядаў, лайкаў і падпісчыкаў, а таксама кароткія відэа."
+      Off: "Выкл."
+      Light: "Лёгкі"
+      Strict: "Строгі"
+      Custom: "Карыстальніцкі"
   Data Settings:
     Backup separate profile data: "Гэтая рэзервовая копія таксама змяшчае даныя {count} асобнага профілю, якія будуць адноўлены ў гэты профіль. | Гэтая рэзервовая копія таксама змяшчае даныя {count} асобных профіляў, якія будуць адноўлены ў гэтыя профілі. | Гэтая рэзервовая копія таксама змяшчае даныя {count} асобных профіляў, якія будуць адноўлены ў гэтыя профілі."
     Subscription cache file: "Гэты файл толькі кэшуе відэа з вашых падпісак, а не самі каналы. Выберыце замест яго profiles.db або экспарт падпісак."
@@ -1673,6 +1695,21 @@ Settings:
     Export: "Экспартаваць"
     Import backup formats: "Фарматы, якія падтрымліваюцца: OpenTubeX (.zip), рэзервовая копія NewPipe (.zip)"
   Sync Settings:
+    Unsupported Sync Data: 'Непадтрымліваемыя або несапраўдныя зашыфраваныя даныя сінхранізацыі'
+    Incorrect Privacy Passphrase: 'Няправільная кодавая фраза прыватнасці або пашкоджаныя даныя сінхранізацыі'
+    Session Expired: 'Сеанс сервера сінхранізацыі скончыўся. Увайдзіце зноў, каб працягнуць сінхранізацыю.'
+    Privacy Passphrase Too Short: 'Кодавая фраза прыватнасці павінна мець не менш за 12 сімвалаў'
+    Privacy Passphrase Matches Password: 'Кодавая фраза прыватнасці павінна адрознівацца ад пароля ўліковага запісу'
+    Recovery Phrase Typo: 'Падобна, гэта фраза аднаўлення з памылкай. Праверце кожнае слова і іх парадак.'
+    Server Temporarily Unavailable: 'Сервер сінхранізацыі часова недаступны (HTTP {status}). Сінхранізацыя паўторыцца пазней.'
+    Server Timed Out: 'Час чакання запыту да сервера сінхранізацыі скончыўся'
+    Changed During Sync:
+      Subscriptions: 'Падпіскі змяніліся падчас сінхранізацыі. Паспрабуйце яшчэ раз.'
+      Subscription Settings: 'Налады падпісак змяніліся падчас сінхранізацыі. Паспрабуйце яшчэ раз.'
+      Profiles: 'Профілі змяніліся падчас сінхранізацыі. Паспрабуйце яшчэ раз.'
+      Playlist: 'Плэйліст змяніўся падчас сінхранізацыі. Паспрабуйце яшчэ раз.'
+      Watch History: 'Гісторыя праглядаў змянілася падчас сінхранізацыі. Паспрабуйце яшчэ раз.'
+    Newer Sync Data: 'Даныя сінхранізацыі захаваныя навейшай версіяй OpenTubeX. Абнавіце OpenTubeX на гэтай прыладзе, каб сінхранізаваць.'
     Signed Out After Restore: 'Сінхранізацыя выйшла з уліковага запісу, бо гэтыя даныя праграмы адноўлены з рэзервовай копіі або з іншай прылады. Увайдзіце зноў, каб сінхранізаваць гэту прыладу.'
     Revoke Session Tabs Warning: "Сінхранізаваныя наборы ўкладак гэтай прылады таксама будуць выдалены."
     Revoke Session Partial Failure: "Сінхранізаваныя наборы ўкладак выдалены, але адкліканне доступу не ўдалося пацвердзіць. Паўтарыце спробу адклікання доступу."
@@ -1882,10 +1919,13 @@ Settings:
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Заўсёды паказваць значок DeArrow
     Segment Categories: Катэгорыі фрагментаў
+    Enable SponsorBlock Description: "Прапускае спонсарскія фрагменты, уступы і іншыя часткі відэа, адзначаныя супольнасцю SponsorBlock."
+    Enable SponsorBlock Submission Description: "Дазваляе адзначаць фрагменты ў прайгравальніку, каб падзяліцца імі з іншымі гледачамі."
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Уключыць Return YouTube Dislike
     Return YouTube Dislike Url: URL API
+    Enable Return YouTube Dislike Description: "Паказвае прыблізную колькасць дызлайкаў з праекта Return YouTube Dislike."
   Parental Control Settings:
     Hide Uploader on Watch page: Хаваць аўтара на старонцы прагляду
     Disable Channel Links: Адключыць спасылкі на каналы
@@ -1911,7 +1951,7 @@ Settings:
     Off: "Выкл."
   AiSList Settings:
     AiSList Settings: AiSList
-    Hide AI Slop Channels: Хаваць каналы з нізкаякасным ШІ-кантэнтам
+    Hide AI Slop Channels: "Хаваць каналы з нізкаякаснымі ШІ-відэа"
     Hide AI Slop Channels Tooltip: Хавае каналы з падтрымліваемага супольнасцю блок-спіса AiSList (aisloplist.com) з вынікаў пошуку, трэндаў і рэкамендацый, а таксама пазначае відэа з каналаў з яго спіса папярэджанняў. Падпіскі не закранаюцца. Спісы спампоўваюцца з GitHub раз на дзень і прымяняюцца толькі да вынікаў, загружаных праз лакальны API.
     Downloading: Спампоўванне спісаў…
     Failed to Download: Не ўдалося спампаваць спісы
@@ -1937,6 +1977,69 @@ Settings:
     Earn Channel Points: "Зарабляць балы канала і серыі праглядаў"
     Synced: Сінхранізавана з Twitch
     Sync Failed: "Не ўдалося сінхранізаваць з Twitch: {error}"
+  Advanced Options: "Дадатковыя параметры"
+  Related Settings: "Звязаныя налады"
+  Turn Off Elsewhere: "Каб змяніць гэта, выключыце «{setting}» у раздзеле {location}."
+  Turn On Elsewhere: "Каб змяніць гэта, уключыце «{setting}» у раздзеле {location}."
+  Search Keywords:
+    SponsorBlock Settings:
+      Enable SponsorBlock: "рэклама, спонсары, прапусціць спонсараў, уступ, заканчэнне, самарэклама"
+      UseDeArrowTitles: "клікбэйт, зманлівыя назвы"
+      UseDeArrowThumbnails: "клікбэйт, зманлівыя мініяцюры"
+    Return YouTube Dislike Settings:
+      Enable Return YouTube Dislike: "дызлайкі, колькасць дызлайкаў, ацэнкі"
+    Theme Settings:
+      Theme and Colors: "цёмны рэжым, светлы рэжым, начны рэжым, колеры"
+      Font Size: "памер тэксту, большы тэкст, меншы тэкст, шрыфт"
+      UI Scale: "маштаб, павелічэнне, памер, больш, менш"
+      TV Layout: "тэлевізар, ТБ, пульт, канапа"
+    Parental Control Settings:
+      Show Family Friendly Only: "дзеці, сям’я, дзіцячая бяспека, бацькоўскі кантроль"
+    General Settings:
+      Locale Preference: "мова, мова інтэрфейсу, мова праграмы"
+      Reduced Motion:
+        Reduced Motion: "анімацыі, рух, укачванне"
+      Data Saver Thumbnails: "мабільны інтэрнэт, эканомія трафіку, ліміт трафіку"
+      Check for Updates: "абнаўленне, новая версія"
+      Default Landing Page: "галоўная старонка, пачатковая старонка"
+    Player Settings:
+      Default Quality:
+        Default Quality: "раздзяляльнасць, HD, 1080p, 4K, якасць"
+      Data Saver:
+        Data Saver: "мабільны інтэрнэт, ліміт трафіку, трафік, эканомія трафіку, павольны інтэрнэт"
+      Buffering:
+        Preset: "тармажэнне, заміранне, лагі, плаўнае прайграванне, мабільны інтэрнэт"
+      Turn on Subtitles by Default: "субцітры, подпісы, CC"
+      Play Next Video: "аўтапрайграванне, наступнае відэа, далей"
+      Autoplay Videos: "аўтапрайграванне, пачаць прайграванне"
+      Use YouTube-style Shorts: "reels, шортсы, кароткія відэа, вертыкальныя відэа"
+      Default Playback Rate: "хуткасць, хутчэй, павольней"
+      Auto Picture in Picture:
+        Auto Picture in Picture: "PiP, карцінка ў карцінцы, плаваючае акно, міні-прайгравальнік"
+      Normalize Loudness: "гучнасць, гучна, ціха"
+    Privacy Settings:
+      Remember History: "гісторыя праглядаў, сачэнне, прыватнасць"
+    Proxy Settings:
+      Enable Tor / Proxy: "VPN, Tor, проксі, цэнзура, блакіроўка"
+    Download Settings:
+      Enable Downloads: "афлайн, спампаваць, захаваць відэа"
+    Password Settings:
+      Set Password: "замок, PIN, пароль, абарона налад"
+    Distraction Free Settings:
+      Level:
+        Level: "рэжым засяроджанасці, мінімалізм, рэкамендацыі, каментарыі"
+      Digital Wellbeing:
+        Grayscale: "чорна-белы, шэры"
+        Daily Watch Time Limit: "экранны час, ліміт часу"
+        Take a Break Reminder: "экранны час, перапынак, паўза"
+        Bedtime Reminder: "сон, ноч"
+      Blocked Items:
+        Blocked Items: "блакіраваць, спіс блакіровак, чорны спіс"
+      Hide Channels: "блакіраваць каналы, чорны спіс"
+    Sync Settings:
+      Enable Sync: "іншыя прылады, тэлефон, камп’ютар"
+    Data Settings:
+      Export backup: "перанос на новую прыладу, захаваць даныя, рэзервовая копія"
 Tutorial:
   Skip: Прапусціць
   Next: Далей
@@ -1967,6 +2070,9 @@ Tutorial:
     Description: Меню профілю змяшчае хуткія налады, спампоўванні і ўсе астатнія налады. Каб пераключыць профіль, націсніце на яго правай кнопкай мышы.
     Touch Description: Меню профілю змяшчае хуткія налады, спампоўванні і ўсе астатнія налады. Каб пераключыць профіль, націсніце і ўтрымлівайце яго.
     Remote Description: Меню профілю змяшчае хуткія налады, спампоўванні і ўсе астатнія налады. Каб пераключыць профіль, націсніце і ўтрымлівайце яго.
+  Platforms:
+    Title: Якімі платформамі вы карыстаецеся?
+    Description: Акрамя YouTube, OpenTubeX можа шукаць і падпісвацца на каналы на гэтых платформах. Зніміце пазнакі з тых, якімі не карыстаецеся, каб яны не заміналі. Гэта можна змяніць у Наладах у любы час.
 About:
   Project: Праект
   Community: Супольнасць
@@ -2053,15 +2159,18 @@ Channel:
     This channel has videos but none could be displayed, try fetching more: "На гэтым канале ёсць відэа, але ніводнае не ўдалося паказаць. Паспрабуйце загрузіць больш"
   Posts:
     Original post unavailable: "Арыгінальны допіс недаступны"
+    Post unavailable: "Гэты допіс выдалены або не існуе"
     Members-only video hidden by OpenTubeX: "OpenTubeX схаваў відэа толькі для ўдзельнікаў"
     Video hidden by OpenTubeX because of its title: "OpenTubeX схаваў відэа, бо яго назва змяшчае схаваны тэкст"
     Correct: "Правільна"
     Incorrect: "Няправільна"
+    Post Load Error: Не ўдалося загрузіць допіс.
   Shows:
     Shows: Шоу
     This channel does not currently have any shows: Зараз на гэтым канале няма шоу
   Show refresh errors: "Паказваць памылкі абнаўлення"
   Track removed videos: Адсочваць выдаленыя відэа
+  Tab Load Error: Не ўдалося загрузіць гэтую ўкладку.
 Video:
   RegionRestricted: 'Гэта відэа недаступнае ў вашай краіне.'
   RegionRestrictedAvailableIn: 'Гэта відэа недаступнае ў вашай краіне. Яно даступнае толькі ў наступных краінах: {countries}.'
@@ -2103,6 +2212,7 @@ Video:
     Previous Version: Папярэдняя версія {number}
     Empty: (пуста)
   Fetching Streams: Атрыманне патокаў праз yt-dlp…
+  yt-dlp Rate Limit Fallback: "YouTube абмяжоўвае запыты з вашага злучэння, таму yt-dlp загрузіў гэта відэа іншым спосабам, магчыма ў ніжэйшай якасці."
   Waiting For Connection: "Не ўдалося звязацца з серверам. Аўтаматычная паўторная спроба…"
   Retry Now: "Паўтарыць зараз"
   Transcript:
@@ -2163,6 +2273,7 @@ Video:
   Close Live Chat Replay: Закрыць паўтор жывога чата
   Live Chat Settings: Налады жывога чата
   Show Live Chat Timestamps: Паказваць час паведамленняў
+  Show Chat Badges: Паказваць значкі
   Chat Emotes:
     Twitch: Эмоўты Twitch
     BetterTTV: Эмоўты BetterTTV
@@ -2466,6 +2577,9 @@ Video:
   IP block account hint: OpenTubeX таксама можа прайграваць такія відэа з вашым уліковым запісам YouTube. Увайдзіце ў раздзеле Налады > Уліковыя запісы і сінхранізацыя.
   Retry With YouTube Account: Паўтарыць з уліковым запісам YouTube
   Watched On: Прагледжана {date}
+  Expires: Тэрмін мінае {time}
+  Muted Duration: 'Без гуку: {duration}'
+  Video Title Unavailable: Назва відэа недаступная
 Playlist:
   Playlist Already Preloaded: "Усе відэа плэйліста ўжо папярэдне загружаны"
   Playlist Preload Progress: "Папярэдняя загрузка відэа: {completed} з {requested}"
@@ -2482,6 +2596,7 @@ Playlist:
   Playlist Added to Queue: "Плэй-ліст дададзены ў чаргу"
   Sort By:
     Default: Па змаўчанні
+  Playlist Title Unavailable: Назва плэй-ліста недаступная
 Change Format:
   yt-dlp Error Template: "yt-dlp не змог атрымаць патокі: {error}"
   Local Video File: Лакальны відэафайл
@@ -2508,6 +2623,8 @@ Share:
   No YouTube Link: "Абагулены тэкст не змяшчае спасылкі YouTube, якая падтрымліваецца."
   Loading Video Information: "Загрузка звестак пра відэа…"
   Video Information Failed: "Не ўдалося загрузіць звесткі пра відэа. Паспрабуйце зноў або адкрыйце спасылку."
+  No YouTube Video: Абагулены тэкст не змяшчае спасылкі на відэа YouTube.
+  Playlist Not Found: Стварыце плэй-ліст, каб захоўваць у яго абагуленыя відэа.
   Share Link: "Падзяліцца спасылкай"
   Share failed: "Не ўдалося падзяліцца спасылкай"
   Share Post: Абагуліць допіс
@@ -2740,6 +2857,7 @@ Tooltips:
       Аўтаматычны рэжым прайгравае большасць відэа праз кліент visionOS ад YouTube, які запускаецца хутчэй і падтрымлівае аўтаматычную якасць. Прамыя трансляцыі і відэа, якія ён не можа прайграць, выкарыстоўваюць SABR.
       Рэжым «Толькі SABR» заўсёды выкарыстоўвае вэб-кліент YouTube, які запускаецца павольней і не мае аўтаматычнай якасці.
     Title Lines: "Скарачае назвы відэа і плэйлістоў у спісах і сетках да выбранай колькасці радкоў з шматкроп'ем, каб карткі выглядалі больш аднастайна. Навядзіце курсор на назву, каб убачыць яе цалкам."
+    Switch to New Tabs: "«Адкрыць у новай укладцы» пераходзіць на новую ўкладку замест таго, каб адкрываць яе ў фоне. Націск сярэдняй кнопкай на спасылку па-ранейшаму адкрывае яе ў фоне."
     Close Window With Last Tab: 'Калі выключана, закрыццё апошняй укладкі адкрывае новую ўкладку, таму акно застаецца адкрытым, пакуль вы яго не закрыеце.'
     Preferred Video Codec: |
       Аўтаматычны рэжым аддае перавагу кодэкам, якія ваша прылада можа дэкадаваць апаратна.
@@ -2772,8 +2890,10 @@ Tooltips:
     Proxy Videos Through Yattee Server: Перадае відэа- і аўдыяструмені праз сервер. Пакіньце гэта ўключаным, калі толькі сервер не карыстаецца тым жа інтэрнэт-злучэннем, што і вы, бо YouTube аддае струмені толькі на адрас, які іх запытаў. Эскізы заўсёды загружаюцца непасрэдна з YouTube.
     Notifications: Выберыце, як OpenTubeX апавяшчае пра трансляцыі, новыя відэа і аўтаматычныя спампоўванні. У рэжыме «Сістэма і ў праграме» апавяшчэнні з’яўляюцца ў OpenTubeX, пакуль вы ім карыстаецеся, інакш — як сістэмныя, і званочак захоўвае іх. «Выключана» таксама хавае налады апавяшчэнняў.
     Ignore System Haptics Setting: Вібраваць пры доўгім націсканні і жэстах, нават калі тактыльны водгук выключаны ў наладах Android.
+    Share Menu Playlist: Пункт плэй-ліста ў сістэмным меню абагульвання захоўвае відэа ў гэты плэй-ліст.
     Content Language: Мова, на якую YouTube перакладае назвы і апісанні відэа, калі ёсць пераклад, і якую выкарыстоўвае для дат і лічбаў. Дзейнічае толькі для лакальнага API.
     Untranslated Languages: «Мовы, якія вы чытаеце» пакідае пераклады YouTube для назваў, апісанняў і раздзелаў відэа, а таксама для апісанняў каналаў, на іншых мовах. Мовамі, якія вы чытаеце, лічацца мова праграмы, мова змесціва і мовы, дададзеныя ў раздзеле «Пераклад». Мова відэа бярэцца з яго гуку, калі YouTube яе называе, інакш яна вызначаецца па тэксце. Назвы каналаў заўсёды захоўваюць арыгінальны тэкст.
+    Platforms You Use: OpenTubeX прапануе пошук, старонкі каналаў і падпіску толькі для пазначаных платформ. Каналы, на якія вы падпісаны на іншых, захоўваюцца і вяртаюцца, калі вы зноў пазначыце іх платформу. YouTube заўсёды застаецца ўключаным.
   Proxy Settings:
     IP Block Recovery Script Path: Шлях да файла сцэнарыя, які запускаецца пры выяўленні блакавання IP. OpenTubeX чакае яго завяршэння, а потым перазагружае відэа. Калі ўключаны рэзервовы метад, сцэнарый запускаецца толькі тады, калі гэты метад таксама не спрацаваў.
   Player Settings:
@@ -2797,7 +2917,6 @@ Tooltips:
     Voice-over Translation: Пасля запыту перакладу адпраўляе ідэнтыфікатар відэа, працягласць і выбраную мову неафіцыйнаму сэрвісу закадравага перакладу Yandex. Прадвызначана адключана.
     Hold to Speed Up: Утрымлівайце прабел або левую кнопку мышы над прайгравальнікам, каб часова памножыць бягучую хуткасць прайгравання на выбранае значэнне.
     Ambient Mode: Пашырае колеры відэа на прастору вакол прайгравальніка.
-    Default Volume: Недаступна, пакуль уключана «Запамінаць гучнасць». Адключыце «Запамінаць гучнасць», каб задаць фіксаваную пачатковую гучнасць для кожнага відэа.
     Parallel Segment Loading: |
       Колькі сегментаў відэа і аўдыя загадзя загружаць адначасова.
       Большыя значэнні могуць дапамагчы пры павольным або нестабільным злучэнні, але патрабуюць больш прапускной здольнасці і памяці.
@@ -2844,8 +2963,10 @@ Tooltips:
     Blocked Items: «Хаваць» прыбірае відэа, плэйлісты і каналы, што адпавядаюць спісам ніжэй. «Размываць» паказвае іх размытымі, пакуль вы іх не адкрыеце. «Паказваць» ігнаруе спісы.
     Hide Videos on Watch: Хавае прагледжаныя відэа ва ўкладках «Відэа», Shorts і «Ужывую» на старонках падпісак і каналаў. Гэта не ўплывае на ўкладку «Галоўная» на старонках каналаў
     Show Watch Dates: Паказвае пад праглядзенымі відэа ў спісах відэа, калі вы апошні раз іх глядзелі.
+    Minimum Views in Search Results: Хавае з вынікаў пошуку відэа з меншай колькасцю праглядаў і загружае больш вынікаў узамен. Відэа без колькасці праглядаў, трансляцыі, будучыя прэм'еры, каналы і плэйлісты застаюцца бачнымі.
   Subscription Settings:
     Refresh These Feeds Together: "Калі вы абнаўляеце адну з адзначаных стужак, астатнія адзначаныя стужкі абнаўляюцца адразу пасля яе. Аўтаматычныя абнаўленні па-ранейшаму ідуць з інтэрвалам кожнай стужкі."
+    Show in New Content Feed: "Укладка «Новае» і раздзел «Новае з апошняга наведвання» на галоўнай старонцы паказваюць толькі адзначаныя тыпы змесціва."
     Fetch Feed on Startup: Калі ўключана, OpenTubeX аўтаматычна атрымлівае стужку падпісак пры запуску і адкрыцці новага акна.
     Show New Content Feed: Паказвае ўкладку «Новае» з элементамі стужкі падпісак, якіх не было падчас папярэдняга атрымання.
     Enable RSS Feeds: Паказвае ўкладку RSS на старонцы падпісак з элементамі RSS- або Atom-стужак, каб вы маглі сачыць за аўтарамі на іншых платформах. Яе элементы адкрываюцца праз yt-dlp.
@@ -2868,8 +2989,8 @@ Tooltips:
     Only Show Important Notifications: Хавае апавяшчэнні ў праграме, якія толькі пацвярджаюць дзеянне або паведамляюць пра стан, у тым ліку тыя, што прапануюць «Адрабіць». Памылкі, папярэджанні, наладжаныя вамі напаміны і апавяшчэнні, якія патрабуюць рашэння, напрыклад прапановы абнаўлення, па-ранейшаму паказваюцца. Ход фонавых аперацый, такіх як абнаўленне падпісак, адлюстроўваецца ў агульнай паласе прагрэсу замест апавяшчэння. Сістэмныя апавяшчэнні не закранаюцца.
     Visible Search Suggestions: "Задае, колькі запісаў гісторыі пошуку і прапаноў паказвае радок пошуку, перш чым яго спіс пачне пракручвацца. Спіс ніколі не выходзіць за ніжні край акна."
     Tab Width: Задае ўсім укладкам на гарызантальнай панэлі аднолькавую шырыню. «Аўтаматычна» падбірае шырыню кожнай укладкі паводле назвы.
-    Thumbnail Size: "Змяняе памер мініяцюр відэа ў сетках і спісах. Сеткі з фіксаванай колькасцю слупкоў або з выглядам «На ўсю шырыню» замест гэтага запаўняюць кожны радок, таму там ён змяняе толькі мініяцюры спісаў і Shorts. У вокнах памерам з тэлефон мініяцюры сеткі абмежаваныя 100%."
-    Playlist Thumbnail Size: "Змяняе памер мініяцюр відэа на старонках плэйлістоў. Сеткі з фіксаванай колькасцю слупкоў або з выглядам «На ўсю шырыню» замест гэтага запаўняюць кожны радок, таму там ён змяняе толькі мініяцюры спісаў і Shorts. У вокнах памерам з тэлефон мініяцюры сеткі абмежаваныя 100%."
+    Thumbnail Size: "Змяняе памер мініяцюр відэа ў сетках і спісах. Сеткі з фіксаванай колькасцю слупкоў або выгляд «На ўсю шырыню» замест гэтага запаўняюць кожны радок, таму там змяняюцца толькі мініяцюры ў спісах і кароткія відэа. У вокнах памерам з тэлефон мініяцюры ў сетцы абмежаваны 100%."
+    Playlist Thumbnail Size: "Змяняе памер мініяцюр відэа на старонках плэй-лістоў. Сеткі з фіксаванай колькасцю слупкоў або выгляд «На ўсю шырыню» замест гэтага запаўняюць кожны радок, таму там змяняюцца толькі мініяцюры ў спісах і кароткія відэа. У вокнах памерам з тэлефон мініяцюры ў сетцы абмежаваны 100%."
     UI Density: "Змяняе адступы ў спісах, меню, на бакавой панэлі і ў Наладах."
     Show Progress as Notification: Замест агульнай панэлі ходу паказвае пастаяннае апавяшчэнне з бягучым ходам фонавых аперацый, напрыклад абнаўлення стужкі падпісак і спампоўвання кіраваных інструментаў.
     Always Show Scrollbars: Заўсёды пакідае палосы пракруткі бачнымі. Калі адключана, яны знікаюць неўзабаве пасля спынення руху мышы і зноў з'яўляюцца, як толькі вы яе паварушыце.
@@ -3204,6 +3325,19 @@ Native Permissions:
   Local Network Denied: "У дазволе на доступ да прылад паблізу адмоўлена."
   Local Network: "Знаходзіць прылады ў лакальнай сетцы і трансляваць на іх відэа, а таксама сінхранізаваць налады і даныя паміж прыладамі."
 
+# Entries of the Android share menu and the iOS share extension; they follow the system language.
+Share Menu:
+  Save to Favorites: Захаваць у Абранае
+  Save to Watch Later: Захаваць у «Паглядзець пазней»
+  Save to Playlist: Захаваць у плэй-ліст
+  Save to Named Playlist: Захаваць у {playlistName}
+  Add to Queue: Дадаць у чаргу
+  Download: Спампаваць
+  Open: Адкрыць у OpenTubeX
+  Cancel: Адмена
+  No Link: Гэта абагульванне не змяшчае спасылкі.
+  Queued: OpenTubeX завершыць гэта, калі вы наступны раз яго адкрыеце.
+
 # Short, single-line bottom-navigation labels; keep them readable in 64px slots.
 Mobile Navigation:
   home: "Галоўная"
@@ -3352,6 +3486,7 @@ Platforms:
     Highlight: "Лепшыя моманты"
     Upload: "Загрузкі"
   Anonymous: "Ананімна"
+  Category Name Unavailable: Назва катэгорыі недаступная
 YouTube Account:
   "{author} replied to {commentAuthor}": "{author} адказаў карыстальніку {commentAuthor}"
   Like: "Падабаецца"
@@ -3387,6 +3522,10 @@ Twitch Page:
   Twitch: "Twitch"
   Search: "Пошук у Twitch"
   Search Placeholder: "Катэгорыі і каналы"
+  Following: "Падпіскі"
+  Offline: "Не ў сетцы"
+  No Followed Channels: "Вы яшчэ не сочыце ні за адным каналам Twitch."
+  No Followed Channels Live: "Ніводзін з каналаў, за якімі вы сочыце, зараз не ў эфіры."
 New Incognito Tab: Новая ўкладка інкогніта
 Incognito Tab: Укладка інкогніта
 Text Translation:
@@ -3469,3 +3608,5 @@ Emote Picker:
   No Emotes Found: Эмоўтаў не знойдзена
   Subscriber Emote: "{name}, для падпісчыкаў узроўню {tier}"
   Follower Emote: "{name}, для падпісчыкаў канала"
+Hashtag:
+  Load Error: Не ўдалося загрузіць відэа з гэтым хэштэгам.

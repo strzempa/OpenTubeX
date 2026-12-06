@@ -1,5 +1,6 @@
 <template>
   <FtSettingsSection
+    v-if="tab === 'browsing'"
     :title="t('Settings.General Settings.Sections.Startup and Tabs')"
     :icon="['fas', 'clone']"
   >
@@ -50,6 +51,7 @@
           />
         </FtSettingsRow>
         <FtSettingsRow
+          v-if="store.getters.getTabsEnabled"
           :title="t('Settings.General Settings.New Tab Position.New Tab Position')"
           :icon="['fas', 'plus']"
         >
@@ -58,13 +60,13 @@
             :placeholder="t('Settings.General Settings.New Tab Position.New Tab Position')"
             :value="newTabPosition"
             setting-key="newTabPosition"
-            :disabled="!store.getters.getTabsEnabled"
             :select-names="newTabPositionNames"
             :select-values="NEW_TAB_POSITION_VALUES"
             @change="updateNewTabPosition"
           />
         </FtSettingsRow>
         <FtSettingsRow
+          v-if="store.getters.getTabsEnabled"
           :title="t('Settings.General Settings.Tab Close Focus.Tab Close Focus')"
           :icon="['fas', 'xmark']"
         >
@@ -73,7 +75,6 @@
             :placeholder="t('Settings.General Settings.Tab Close Focus.Tab Close Focus')"
             :value="tabCloseFocus"
             setting-key="tabCloseFocus"
-            :disabled="!store.getters.getTabsEnabled"
             :select-names="tabCloseFocusNames"
             :select-values="TAB_CLOSE_FOCUS_VALUES"
             @change="updateTabCloseFocus"
@@ -81,6 +82,20 @@
         </FtSettingsRow>
       </template>
       <template v-if="USING_ELECTRON">
+        <FtSettingsRow
+          v-if="store.getters.getTabsEnabled"
+          :description="t('Tooltips.General Settings.Switch to New Tabs')"
+          :title="t('Settings.General Settings.Switch to New Tabs')"
+          :icon="['fas', 'arrow-up-right-from-square']"
+        >
+          <FtToggleSwitch
+            :label="t('Settings.General Settings.Switch to New Tabs')"
+            hide-label
+            :default-value="store.getters.getSwitchToNewTabs"
+            setting-key="switchToNewTabs"
+            @change="store.dispatch('updateSwitchToNewTabs', $event)"
+          />
+        </FtSettingsRow>
         <FtSettingsRow
           :description="t('Tooltips.General Settings.Open Deep Links In New Window')"
           :title="t('Settings.General Settings.Open Deep Links In New Window')"
@@ -109,8 +124,10 @@
         </FtSettingsRow>
       </template>
     </div>
+    <FtRelatedSettings topic="tabBehavior" />
   </FtSettingsSection>
   <FtSettingsSection
+    v-if="tab === 'language'"
     :title="t('Settings.General Settings.Sections.Language and Region')"
     :icon="['fas', 'language']"
   >
@@ -239,7 +256,7 @@
     </div>
   </FtSettingsSection>
   <FtSettingsSection
-    v-if="USING_ELECTRON || IS_CAPACITOR || !IS_SELF_HOSTED"
+    v-if="tab === 'system' && (USING_ELECTRON || IS_CAPACITOR || !IS_SELF_HOSTED)"
     :title="t('Settings.General Settings.Sections.System')"
     :icon="['fas', 'display']"
   >
@@ -282,6 +299,19 @@
           @reset="resetSystemTray"
         />
       </FtSettingsRow>
+      <FtSettingsRow
+        v-if="USING_ELECTRON && IS_WINDOWS"
+        :title="t('Settings.General Settings.Taskbar Media Buttons')"
+        :icon="['fas', 'circle-play']"
+      >
+        <FtToggleSwitch
+          :label="t('Settings.General Settings.Taskbar Media Buttons')"
+          hide-label
+          :default-value="store.getters.getShowTaskbarMediaButtons"
+          setting-key="showTaskbarMediaButtons"
+          @change="store.dispatch('updateShowTaskbarMediaButtons', $event)"
+        />
+      </FtSettingsRow>
       <!-- Self-hosted servers are updated by their admin -->
       <FtSettingsRow
         v-if="!IS_SELF_HOSTED"
@@ -310,7 +340,7 @@
           />
         </FtSettingsRow>
         <FtSettingsRow
-          v-if="!IS_IOS"
+          v-if="!IS_IOS && store.getters.getHapticFeedback"
           :description="t('Tooltips.General Settings.Ignore System Haptics Setting')"
           :title="t('Settings.General Settings.Ignore System Haptics Setting')"
           :icon="['fas', 'smartphone']"
@@ -318,7 +348,6 @@
           <FtToggleSwitch
             :label="t('Settings.General Settings.Ignore System Haptics Setting')"
             hide-label
-            :disabled="!store.getters.getHapticFeedback"
             :default-value="store.getters.getHapticFeedbackIgnoresSystemSetting"
             setting-key="hapticFeedbackIgnoresSystemSetting"
             @change="store.dispatch('updateHapticFeedbackIgnoresSystemSetting', $event)"
@@ -337,10 +366,27 @@
             @change="store.dispatch('updateEnablePullToRefresh', $event)"
           />
         </FtSettingsRow>
+        <FtSettingsRow
+          :description="t('Tooltips.General Settings.Share Menu Playlist')"
+          :title="t('Settings.General Settings.Share Menu Playlist')"
+          :icon="['fas', 'share-nodes']"
+        >
+          <FtSelect
+            hide-label
+            :placeholder="t('Settings.General Settings.Share Menu Playlist')"
+            :value="sharePlaylistId"
+            setting-key="sharePlaylistId"
+            :select-names="sharePlaylists.map(playlist => playlist.playlistName)"
+            :select-values="sharePlaylists.map(playlist => playlist._id)"
+            @change="store.dispatch('updateSharePlaylistId', $event)"
+          />
+        </FtSettingsRow>
       </template>
     </div>
+    <FtRelatedSettings topic="notifications" />
   </FtSettingsSection>
   <FtSettingsSection
+    v-if="tab === 'browsing'"
     :title="t('Settings.General Settings.Sections.Browsing')"
     :icon="['fas', 'list']"
   >
@@ -394,6 +440,26 @@
           />
         </FtSettingsRow>
       </template>
+      <!-- Other platforms play through yt-dlp. With none, only YouTube is used. -->
+      <FtSettingsRow
+        v-if="supportsYtDlp"
+        :tooltip="t('Tooltips.General Settings.Platforms You Use')"
+        :title="t('Settings.General Settings.Platforms You Use')"
+        :icon="['fas', 'globe']"
+      >
+        <FtSelect
+          hide-label
+          multiple
+          :placeholder="t('Settings.General Settings.Platforms You Use')"
+          :empty-label="t('Global.None')"
+          :value="usedPlatforms"
+          setting-key="disabledPlatforms"
+          :select-names="PLATFORM_NAMES"
+          :select-values="PLATFORM_IDS"
+          :option-icons="PLATFORM_ICON_LIST"
+          @change="setEnabledPlatforms"
+        />
+      </FtSettingsRow>
     </div>
     <FtFlexBox class="confirmations">
       <FtCheckboxList
@@ -415,6 +481,7 @@ import { supportsYtDlp } from '../../../helpers/ytDlpCapabilities'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import FtRelatedSettings from '../../FtRelatedSettings/FtRelatedSettings.vue'
 import FtSettingsSection from '../../FtSettingsSection/FtSettingsSection.vue'
 import FtSettingsRow from '../../FtSettingsRow/FtSettingsRow.vue'
 import FtSelect from '../../FtSelect/FtSelect.vue'
@@ -430,7 +497,10 @@ import { getContentLanguageTag, resolveContentLanguage, YOUTUBE_CONTENT_LANGUAGE
 import allLocales from '../../../../../static/locales/activeLocales.json'
 import { initializePlatformInfo, supportsAutoPictureInPictureMinimize } from '../../../helpers/platform'
 import { usePhoneLayout } from '../../../composables/usePhoneLayout'
+import { getSharePlaylistId } from '../../../helpers/sharePlaylist'
 import { useLandingPageOptions } from '../../../composables/useLandingPageOptions'
+import { enabledPlatforms, setEnabledPlatforms } from '../../../helpers/enabledPlatforms'
+import { PLATFORM_ICONS, PLATFORMS } from '../../../../platforms/index'
 import {
   DATE_FORMAT_OPTIONS,
   TIME_FORMAT_OPTIONS,
@@ -444,9 +514,18 @@ const USING_ELECTRON = !!process.env.IS_ELECTRON
 const IS_SELF_HOSTED = !!process.env.IS_SELF_HOSTED
 const IS_IOS = !!process.env.IS_IOS
 const IS_CAPACITOR = !!process.env.IS_CAPACITOR
+const IS_WINDOWS = process.platform === 'win32'
 const phoneLayout = usePhoneLayout()
 const enablePullToRefresh = computed(() => store.getters.getEnablePullToRefresh)
 const SUPPORTS_LOCAL_API = !!process.env.SUPPORTS_LOCAL_API
+
+defineProps({
+  tab: {
+    type: String,
+    default: 'browsing',
+    validator: value => ['browsing', 'language', 'system'].includes(value)
+  }
+})
 
 const { locale, t } = useI18n()
 
@@ -457,12 +536,23 @@ initializePlatformInfo()
 /** @type {import('vue').ComputedRef<boolean>} */
 const checkForUpdates = computed(() => store.getters.getCheckForUpdates)
 
+// Favorites has its own entry in the share menu.
+const sharePlaylists = computed(() => store.getters.getAllPlaylists
+  .filter(playlist => playlist._id !== 'favorites')
+  .toSorted((a, b) => a.playlistName.localeCompare(b.playlistName, locale.value)))
+const sharePlaylistId = computed(() => getSharePlaylistId() ?? '')
+
 /**
  * @param {boolean} value
  */
 function updateCheckForUpdates(value) {
   store.dispatch('updateCheckForUpdates', value)
 }
+
+const PLATFORM_IDS = PLATFORMS.map(platform => platform.id)
+const PLATFORM_NAMES = PLATFORMS.map(platform => platform.name)
+const PLATFORM_ICON_LIST = PLATFORMS.map(platform => PLATFORM_ICONS[platform.id])
+const usedPlatforms = computed(() => enabledPlatforms.value.map(platform => platform.id))
 
 const CONFIRMATION_OPTIONS = [
   {

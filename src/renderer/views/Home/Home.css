@@ -26,6 +26,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
 }
 
 .recommendationIntroduction,
@@ -68,10 +69,6 @@
   outline-offset: 2px;
 }
 
-.recommendationStatus {
-  text-align: center;
-}
-
 .recommendationIntroduction :deep(.ft-icon) {
   font-size: 1.25rem;
 }
@@ -97,6 +94,13 @@
 .homeSection,
 .emptyState {
   margin-block: 0 20px;
+  margin-inline: 0;
+}
+
+/* Spans the column like the section cards around it, instead of the narrower
+   width status cards take on pages of their own. */
+.ft-card.statusMessageCard.emptyState {
+  max-inline-size: none;
   margin-inline: 0;
 }
 
@@ -145,15 +149,10 @@
   flex-shrink: 0;
 }
 
-
 .sectionCustomizer > p,
 .emptyStateActions {
   justify-content: center;
   margin-block-start: 8px;
-}
-
-.emptyState p {
-  color: var(--tertiary-text-color);
 }
 
 .headingIcon,
@@ -291,29 +290,6 @@
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-}
-
-.emptyState {
-  text-align: center;
-  padding-block: 36px;
-}
-
-/* Tonal icon circle */
-.emptyState > :deep(.ft-icon) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 1em;
-  block-size: 1em;
-  padding: 0.5em;
-  border-radius: 50%;
-  background-color: color-mix(in srgb, var(--primary-color) 16%, var(--card-bg-color));
-  color: var(--primary-color);
-  font-size: 2.5rem;
-}
-
-.emptyState h2 {
-  letter-spacing: -0.01em;
 }
 
 .mediaGrid {

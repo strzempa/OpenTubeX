@@ -74,8 +74,18 @@
   line-height: 1.4;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  padding-inline-end: 40px;
+  /* stylelint-disable-next-line liberty/use-logical-spec */
+  padding-right: var(--description-actions-space, 40px);
 }
+
+/* The text takes its direction from its content (`dir="auto"`), so physical
+   padding keeps it clear of the buttons, which follow the UI's direction. */
+/* stylelint-disable liberty/use-logical-spec */
+:dir(rtl) > .description {
+  padding-right: 0;
+  padding-left: var(--description-actions-space, 40px);
+}
+/* stylelint-enable liberty/use-logical-spec */
 
 /* The collapsed card's `overflow: hidden` keeps an empty paragraph's margins from collapsing into one,
    so drop the bottom one to keep metadata at the same height in both states. */
@@ -102,8 +112,8 @@
 }
 
 /* Keep the text clear of the second button. */
-.videoDescription:has(.descriptionTranslationButton) .description {
-  padding-inline-end: 84px;
+.videoDescription:has(.descriptionTranslationButton) {
+  --description-actions-space: 84px;
 }
 
 .videoDescription.short {
@@ -160,8 +170,11 @@
   min-block-size: 0;
 }
 
-/* Without text, the empty paragraph's top margin spaces the first metadata section from the card edge. */
-.description:empty + * {
+/* Without text, the empty paragraph's top margin spaces the first metadata section from the card edge.
+   Not `+ *`: a universal selector after a sibling combinator is checked against every element, and
+   together with other sibling rules makes Chromium restyle all siblings of removed elements, such as
+   the rows of a long list. */
+.description:empty + :is(.contentDisclosureSection, .license, .gamesHeading, .musicHeading, .descriptionSectionHeading, .videoTags) {
   margin-block-start: 0;
 }
 

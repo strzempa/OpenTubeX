@@ -7,6 +7,7 @@ import i18n from '../i18n/index'
 import router from '../router/index'
 import { getCapacitorTabService } from '../tabs/CapacitorTabService'
 import { getTabNavigationService } from '../tabs/TabNavigationService'
+import { rememberOpenedTabAvatar } from '../tabs/openedTabAvatars'
 import { UnsupportedPlayerActions } from '../../constants'
 import { getSearchHistoryEntryKey } from '../../search-history'
 import { getPreferredShortThumbnailUrl } from './player/shorts'
@@ -483,11 +484,15 @@ export function isUnloadedBackgroundTabClick(event) {
  * @param {boolean} [params.incognito=false] set to true to open the new tab as an incognito tab
  * @param {string} [params.title] initial title for the destination
  * @param {string | null} [params.thumbnail] image for the Android background-tab confirmation
+ * @param {string | null} [params.avatar] creator avatar a video or media tab shows until its page loads
  * @param {object} [params.query] the query params to use (optional)
  * @param {string} [params.searchQueryText] the text to show in the search bar in the new window (optional)
  * @param {EventTarget | null} [params.morphFrom] the clicked element, which morphs into the new tab
  */
-export function openInternalPath({ path, query = undefined, doCreateNewWindow = false, doCreateNewTab = false, makeActive = true, lazyLoad = false, incognito = false, title = undefined, thumbnail = null, searchQueryText = null, morphFrom = null }) {
+export function openInternalPath({ path, query = undefined, doCreateNewWindow = false, doCreateNewTab = false, makeActive = true, lazyLoad = false, incognito = false, title = undefined, thumbnail = null, avatar = null, searchQueryText = null, morphFrom = null }) {
+  // A new window has its own renderer, which loads the avatar with the page.
+  if (!doCreateNewWindow) rememberOpenedTabAvatar(path, query, avatar)
+
   if (process.env.IS_ELECTRON) {
     if (doCreateNewTab) {
       // Open in new tab
@@ -507,6 +512,17 @@ export function openInternalPath({ path, query = undefined, doCreateNewWindow = 
         preloadInBackground: !makeActive && !lazyLoad && path.startsWith('/watch/')
       })
       const creation = morphFrom ? morphIntoNewTab(morphFrom, createTab) : createTab()
+      if (!makeActive) {
+        // Opening it is seeing its news, though its page waits for the tab to be
+        // selected. Incognito tabs leave no trace.
+        creation
+          .then(async tab => {
+            if (!tab || tab.isIncognito) return
+            const { markBackgroundTabNotificationsRead } = await import('./notificationHistory')
+            await markBackgroundTabNotificationsRead(path, query)
+          })
+          .catch(error => console.error('Failed to mark the news of a background tab read', error))
+      }
       const videoId = /^\/watch\/([^/]+)/.exec(path)?.[1]
       if (lazyLoad && !makeActive && videoId) {
         // Its Watch page, which marks the video as seen, loads only once the
@@ -542,9 +558,18 @@ export function openInternalPath({ path, query = undefined, doCreateNewWindow = 
     }
   } else if (process.env.IS_CAPACITOR) {
     if ((doCreateNewTab || doCreateNewWindow) && getCapacitorTabService().tabsEnabled) {
-      return getCapacitorTabService().createTab({ path, query }, title, makeActive, { incognito, fromLink: true }).then(tabId => {
-        if (tabId && !makeActive && !process.env.IS_IOS) {
-          showToast({ message: i18n.global.t('Context Menu.Opened in a Background Tab'), image: thumbnail })
+      const service = getCapacitorTabService()
+      return service.createTab({ path, query }, title, makeActive, { incognito, fromLink: true }).then(tabId => {
+        if (tabId && !makeActive) {
+          if (!process.env.IS_IOS) {
+            showToast({ message: i18n.global.t('Context Menu.Opened in a Background Tab'), image: thumbnail })
+          }
+          // As in Electron. Incognito tabs, also those opened from one, leave no trace.
+          if (!service.store.getters.getTabIncognito(tabId)) {
+            import('./notificationHistory')
+              .then(({ markBackgroundTabNotificationsRead }) => markBackgroundTabNotificationsRead(path, query))
+              .catch(error => console.error('Failed to mark the news of a background tab read', error))
+          }
         }
         return tabId
       })
@@ -1535,6 +1560,10 @@ const OEMBED_CACHE_LIMIT = 500
 const oembedCache = new Map()
 /** @type {Map<string, Promise<{ title: string, author: string | null, fetchedAt: number } | null>>} */
 const oembedRequests = new Map()
+// Videos that can't be embedded, private and missing ones answer the same way
+// every time, so they are asked once per session, up to the same limit.
+/** @type {Set<string>} */
+const oembedUnavailable = new Set()
 
 /**
  * @param {string} videoId
@@ -1578,6 +1607,10 @@ export async function getOembedInfo(videoId, { refresh = false } = {}) {
     return cachedInfo
   }
 
+  if (oembedUnavailable.has(videoId)) {
+    return null
+  }
+
   if (oembedRequests.has(videoId)) {
     return oembedRequests.get(videoId)
   }
@@ -1587,7 +1620,19 @@ export async function getOembedInfo(videoId, { refresh = false } = {}) {
     // counts from when it started.
     const fetchedAt = Date.now()
     try {
-      const oembedInfo = await (await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}`)).json()
+      const response = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}`)
+      // 401, 403 and 404, as fetchOriginalTitle in the main process knows too
+      if (response.status >= 400 && response.status < 500 && response.status !== 408 && response.status !== 429) {
+        if (oembedUnavailable.size >= OEMBED_CACHE_LIMIT) {
+          oembedUnavailable.delete(oembedUnavailable.values().next().value)
+        }
+        oembedUnavailable.add(videoId)
+        return null
+      }
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`)
+      }
+      const oembedInfo = await response.json()
       if (typeof oembedInfo.title === 'string' && oembedInfo.title.length > 0) {
         const info = {
           title: oembedInfo.title,

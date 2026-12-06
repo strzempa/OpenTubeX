@@ -1,4 +1,4 @@
-import { test, expect, goToSettingsSection } from '../../helpers/app.mjs'
+import { test, expect, goToSettingsSection, openAdvancedSettings } from '../../helpers/app.mjs'
 
 async function openCategories(page) {
   const addOns = await goToSettingsSection(page, 'sponsor-block')
@@ -11,7 +11,7 @@ test.describe('SponsorBlock settings', () => {
   test.use({ seed: { settings: { baseTheme: 'dark', currentLocale: 'en-US', useSponsorBlock: true, sponsorBlockEnableSubmission: true, sponsorBlockUserId: 'test-private-id', alwaysShowScrollbars: true, quickSettings: ['mainColor'] } } })
 
   test('masks the private user ID while preserving edits', async ({ page }) => {
-    await goToSettingsSection(page, 'sponsor-block')
+    await openAdvancedSettings(await goToSettingsSection(page, 'sponsor-block'))
     const input = page.getByLabel('Private user ID (optional)', { exact: true })
     await expect(input).toHaveAttribute('type', 'password')
     await expect(input).toHaveValue('test-private-id')
@@ -67,7 +67,7 @@ test.describe('SponsorBlock settings', () => {
   test('widens narrow dropdowns around their select and keeps complete options inside viewport edges', { tag: '@scale' }, async ({ app, page, uiScale }, testInfo) => {
     await openCategories(page)
     const category = page.locator('.sponsorBlockCategory').first()
-    const select = category.getByRole('combobox', { name: 'Skip Option' })
+    const select = category.getByRole('combobox', { name: 'Skip option' })
     await select.evaluate(button => { button.style.inlineSize = '130px' })
     await select.click()
     const menu = page.locator('.selectDropdown:not(.phonePicker)')

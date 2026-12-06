@@ -8,7 +8,7 @@ test('focuses the selected tab when opening Data and Storage with the keyboard i
   await goTo(page, 'settings')
   await expect(page.locator('.settingsPage')).toContainClass('compactSettings')
   const link = page.locator('.settingsMenu [data-section="data"]')
-  const tabs = page.getByRole('tablist', { name: 'Data & Storage' })
+  const tabs = page.getByRole('tablist', { name: 'Data & storage' })
   const data = tabs.getByRole('tab', { name: 'Data', exact: true })
   const storage = tabs.getByRole('tab', { name: 'Storage', exact: true })
   const content = page.locator('.settingsContent')
@@ -37,7 +37,7 @@ test('focuses the selected tab when opening Data and Storage with the keyboard i
   await page.locator('.settingsBackButton').click()
   await page.locator('.settingsMenu [data-section="general"]').focus()
   await page.locator('.settingsMenu [data-section="general"]').press('Enter')
-  await expect(content).toBeFocused()
+  await expect(page.getByRole('tablist', { name: 'General' }).getByRole('tab', { name: 'Browsing', exact: true })).toBeFocused()
 })
 
 test('keeps both tabs above the scroller when scrolling, switching tabs and resizing', { tag: '@scale' }, async ({ app, page }, testInfo) => {
@@ -45,7 +45,7 @@ test('keeps both tabs above the scroller when scrolling, switching tabs and resi
   await setWindowSize(app, page, { width: 1100, height: 720 })
   await goToSettingsSection(page, 'data')
   const content = page.locator('.settingsContent')
-  const tabs = page.getByRole('tablist', { name: 'Data & Storage' })
+  const tabs = page.getByRole('tablist', { name: 'Data & storage' })
   const expectFixedTabs = async () => {
     await expect.poll(() => tabs.evaluate(element => {
       const tabs = element.getBoundingClientRect()
@@ -113,9 +113,9 @@ test('keeps both tabs above the scroller when scrolling, switching tabs and resi
   await expectFixedTabs()
   await scrollToBottom()
   const search = page.getByRole('searchbox', { name: 'Search settings' })
-  await search.fill('UI Scale')
+  await search.fill('Interface scale')
   await expect(tabs).toBeHidden()
-  await expect(page.locator('.settingsSearchResultMatch')).toHaveText(['UI Scale'])
+  await expect(page.locator('.settingsSearchResultMatch')).toHaveText(['Interface scale'])
   await search.fill('')
   await goToSettingsSection(page, 'data')
   await expectFixedTabs()

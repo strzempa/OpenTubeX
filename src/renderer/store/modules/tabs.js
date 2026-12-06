@@ -45,6 +45,9 @@ const getters = {
   getTabsEnabled: (_state, getters) => !getters.getTvLayout &&
     (!process.env.IS_CAPACITOR || getters.getEnableMobileTabs !== false),
   // The web build opens links in browser tabs, which cannot keep the history out
+  // Like in browsers, desktop opens tabs from "Open in a New Tab" behind the
+  // current one unless the user chose to switch to them.
+  getOpenNewTabsInBackground: (_state, getters) => !!process.env.IS_ELECTRON && !getters.getSwitchToNewTabs,
   getIncognitoTabsEnabled: (_state, getters) => (process.env.IS_ELECTRON || process.env.IS_CAPACITOR) && getters.getTabsEnabled,
   getTabLightsOff: (state) => (tabId) => state.lightsOffByTabId[tabId] ?? false,
   getTabHideVideo: (state) => (tabId) => state.hideVideoByTabId[tabId] ?? false,
@@ -707,9 +710,11 @@ function routeFromUrl(url) {
     const parsed = new URL(url)
     const hashRoute = parsed.hash.startsWith('#') ? parsed.hash.slice(1) : parsed.hash
     const routeUrl = new URL(hashRoute || '/', parsed.origin)
+    // Like Vue Router, leave out bare keys such as `a` in `?a&b=1`
+    const search = routeUrl.search.slice(1).split('&').filter(part => part.includes('=')).join('&')
     return normalizeRoute({
       path: routeUrl.pathname,
-      query: searchParamsToQuery(routeUrl.searchParams),
+      query: searchParamsToQuery(new URLSearchParams(search)),
       hash: routeUrl.hash
     })
   } catch {

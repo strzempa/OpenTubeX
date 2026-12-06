@@ -149,7 +149,7 @@ extension AppTests {
 
     func testFilePickerRejectsOtherPresentedDialog() async throws {
         try await openApplication()
-        let controller = try XCTUnwrap(webView.window?.rootViewController as? OpenTubeXViewController)
+        let controller = try XCTUnwrap(rootController as? OpenTubeXViewController)
         let dialog = UIAlertController(title: "Native modal fixture", message: "Another dialog owns presentation", preferredStyle: .alert)
         try await waitForNative { controller.presentedViewController == nil }
         controller.present(dialog, animated: false)
@@ -179,7 +179,7 @@ extension AppTests {
     func testFileExportCancellation() async throws {
         try await openApplication()
         _ = try await evaluate("window.iosFileResult = null; Capacitor.Plugins.IOSStorage.saveFile({fileName: 'opentubex-test.json', data: btoa('{}')}).then(result => window.iosFileResult = result); true")
-        let controller = try XCTUnwrap(webView.window?.rootViewController)
+        let controller = try rootController
         try await waitForNative { controller.presentedViewController != nil }
         let picker = try XCTUnwrap(controller.presentedViewController as? UIDocumentPickerViewController)
         let files = try XCTUnwrap(FileManager.default.enumerator(at: FileManager.default.temporaryDirectory, includingPropertiesForKeys: nil))
@@ -194,7 +194,7 @@ extension AppTests {
     private func openDataSettings() async throws {
         try await openApplication()
         _ = try await webView.callPageScript("for (const video of document.querySelectorAll('video')) video.pause(); await testRouter.push('/subscriptions'); testStore.commit('setSettingsWindowSection', 'data'); await testStore.dispatch('showSettingsWindow')")
-        try await wait("!!\(settingsButton(named: "Import Settings"))")
+        try await wait("!!\(settingsButton(named: "Import settings"))")
     }
 
     /// A JavaScript expression for the button a user finds by this accessible name.
@@ -234,12 +234,12 @@ extension AppTests {
         do {
             _ = try await webView.callPageScript("await testStore.dispatch('updateRememberHistory', true)")
             let mixed = "\n{broken\n{\"_id\":\"rememberHistory\",\"value\":false}\nnull\n"
-            try await importFixture(Data(mixed.utf8), name: "settings.db", action: "Import Settings")
+            try await importFixture(Data(mixed.utf8), name: "settings.db", action: "Import settings")
             try await wait("testStore.getters.getRememberHistory === false && Array.from(document.querySelectorAll('.toast')).some(toast => toast.textContent.includes('Invalid JSON at row 2'))")
-            try await importFixture(Data("\u{FEFF}{\"rememberHistory\":true}".utf8), name: "settings.json", action: "Import Settings")
+            try await importFixture(Data("\u{FEFF}{\"rememberHistory\":true}".utf8), name: "settings.json", action: "Import settings")
             try await wait("testStore.getters.getRememberHistory === true")
             try await wait("!Array.from(document.querySelectorAll('.toast')).some(toast => toast.textContent.includes('All settings have been successfully imported'))")
-            try await importFixture(Data("{\"_id\":\"rememberHistory\"}".utf8), name: "invalid.db", action: "Import Settings")
+            try await importFixture(Data("{\"_id\":\"rememberHistory\"}".utf8), name: "invalid.db", action: "Import settings")
             try await wait("Array.from(document.querySelectorAll('.toast')).some(toast => toast.textContent.includes('Unable to read file'))")
             let unchanged = try await evaluate("testStore.getters.getRememberHistory === true && !Array.from(document.querySelectorAll('.toast')).some(toast => toast.textContent.includes('All settings have been successfully imported'))") as? Bool
             XCTAssertEqual(unchanged, true)
@@ -282,7 +282,7 @@ extension AppTests {
             let exportSelected = settingsButton(named: "Export selected data", in: ".settingsSubpageContent")
             try await wait("\(exportSelected)?.disabled === false")
             _ = try await evaluate("\(exportSelected).click(); true")
-            let controller = try XCTUnwrap(webView.window?.rootViewController)
+            let controller = try rootController
             try await waitForNative { controller.presentedViewController != nil }
             let picker = try XCTUnwrap(controller.presentedViewController as? UIDocumentPickerViewController)
             let files = try XCTUnwrap(FileManager.default.enumerator(at: FileManager.default.temporaryDirectory, includingPropertiesForKeys: nil))
@@ -345,7 +345,7 @@ extension AppTests {
         window.iosLargeFile = 'pending';
         Capacitor.Plugins.IOSStorage.saveFile({fileName: 'ios-large-export.txt', data}).then(result => iosLargeFile = result.saved).catch(error => iosLargeFile = error.message);
         """)
-        let controller = try XCTUnwrap(webView.window?.rootViewController)
+        let controller = try rootController
         try await waitForNative { controller.presentedViewController != nil }
         let picker = try XCTUnwrap(controller.presentedViewController as? UIDocumentPickerViewController)
         let files = try XCTUnwrap(FileManager.default.enumerator(at: FileManager.default.temporaryDirectory, includingPropertiesForKeys: nil))
@@ -377,7 +377,7 @@ extension AppTests {
         """) as? [Bool]
         XCTAssertEqual(errors, [true, true, true, true])
         _ = try await evaluate("window.iosDirectoryResult = 'pending'; Capacitor.Plugins.IOSStorage.chooseDirectory().then(result => iosDirectoryResult = result.path); true")
-        let controller = try XCTUnwrap(webView.window?.rootViewController)
+        let controller = try rootController
         try await waitForNative { controller.presentedViewController != nil }
         let picker = try XCTUnwrap(controller.presentedViewController as? UIDocumentPickerViewController)
         let busy = try await webView.callPageScript("try { await Capacitor.Plugins.IOSStorage.saveFile({fileName: 'busy.json', data: btoa('{}')}); return false; } catch (error) { return error.message.includes('already open'); }") as? Bool
@@ -391,7 +391,7 @@ extension AppTests {
     func testSharePresentationAndCancellation() async throws {
         try await openApplication()
         _ = try await evaluate("window.iosShareResult = 'pending'; Capacitor.Plugins.Share.share({title: 'OpenTubeX test', text: 'Native share test', url: 'https://www.youtube.com/watch?v=jNQXAC9IVRw'}).then(() => iosShareResult = 'shared').catch(error => iosShareResult = error.message); true")
-        let controller = try XCTUnwrap(webView.window?.rootViewController)
+        let controller = try rootController
         try await waitForNative { controller.presentedViewController != nil }
         let share = try XCTUnwrap(controller.presentedViewController as? UIActivityViewController)
         if UIDevice.current.userInterfaceIdiom == .pad {

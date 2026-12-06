@@ -5,8 +5,9 @@
     :icon="['fas', 'globe']"
   >
     <div class="settingsRows">
+      <!-- The Twitch settings only matter while Twitch is used -->
       <FtSettingsRow
-        v-if="supportsYtDlp"
+        v-if="usesTwitch"
         :description="t('Tooltips.Subscription Settings.Enable Twitch Page')"
         :title="t('Settings.Subscription Settings.Platforms.Enable Twitch Page')"
         :icon="['fab', 'twitch']"
@@ -19,7 +20,9 @@
           @change="value => store.dispatch('updateEnableTwitchPage', value)"
         />
       </FtSettingsRow>
+      <!-- Like the other upload notifications, hidden while notifications are off -->
       <FtSettingsRow
+        v-if="usesTwitch && store.getters.getNotificationMode !== 'off'"
         :description="t('Tooltips.Subscription Settings.Twitch Notify When Live')"
         :title="t('Settings.Subscription Settings.Platforms.Notify When Live')"
         :icon="['fas', 'bell']"
@@ -65,9 +68,11 @@ import FtToggleSwitch from '../../FtToggleSwitch/FtToggleSwitch.vue'
 import store from '../../../store/index'
 import { AUTO_REFRESH_INTERVAL_VALUES, getAutoRefreshIntervalNames } from '../../../helpers/autoRefreshIntervals'
 import { getFollowedChannels, requestCapacitorNotificationPermission } from '../../../helpers/platformFeed'
-import { supportsYtDlp } from '../../../helpers/ytDlpCapabilities'
+import { isPlatformEnabled } from '../../../helpers/enabledPlatforms'
 
 const { t } = useI18n()
+
+const usesTwitch = computed(() => isPlatformEnabled('twitch'))
 
 // The refresh select repeats another section's label, so it names its section.
 const titleId = useId()

@@ -324,6 +324,7 @@ Subscriptions:
     Refresh Errors: '{count} 件のチャンネルを更新できませんでした。'
     Content Tabs: プラットフォームのコンテンツのタブ
     Unfollow: フォローを解除
+    Invalid Channel On Platforms: "{platforms} のチャンネルページのアドレスを入力してください。"
 Trending:
   Music: 音楽
   Load Error: トレンドを読み込めませんでした。
@@ -532,7 +533,7 @@ Settings:
     Appearance Description: テーマ、レイアウト、ナビゲーション、動画リスト
     Content appearance: 動画一覧とサムネイル
     Layout: レイアウト
-    Playback Description: プレーヤーの既定値、字幕、チャンネルごとの設定
+    Playback Description: "画質、バッファリング、プレーヤーの操作、字幕、チャンネルごとの設定"
     Subscriptions Description: フィードの更新、新着動画の通知、RSS フィード
     Downloads Description: ダウンロード先フォルダー、テンプレート、自動ダウンロード、サムネイル
     Focus: 集中
@@ -545,7 +546,7 @@ Settings:
     Accounts and Sync: "アカウントと同期"
     Accounts and Sync Description: "YouTube アカウント、同期サーバーのアカウント、デバイスのペアリング"
     Advanced: 詳細設定
-    Advanced Description: バックエンド、バッファリング、外部ツール、プロキシ、診断
+    Advanced Description: "バックエンド、外部ツール、プロキシ、診断"
     Alternative providers: 動画とメタデータのプロバイダー
     Providers: プロバイダー
     System: システム
@@ -587,6 +588,7 @@ Settings:
     Title Lines:
       Title Lines: "タイトルの行数"
       Unlimited: "無制限"
+    Switch to New Tabs: "新しいタブに切り替える"
     Close Window With Last Tab: '最後のタブを閉じたときにウィンドウを閉じる'
     Preferred Video Codec: 優先する動画コーデック
     Always Use Backup Media Server: "常にバックアップのメディアサーバーを使用"
@@ -602,6 +604,7 @@ Settings:
       Show Icon: "アイコンを表示"
       Close to Tray: "閉じるときにトレイに格納"
       Minimize to Tray: "最小化時にトレイに格納"
+    Taskbar Media Buttons: タスクバーのサムネイルにメディアボタンを表示
     Tray required for background refresh: "バックグラウンドでの登録チャンネルの更新が有効な間は、トレイアイコンが必要です。"
     Show Video Menu Button: "動画と再生リストにメニューボタンを表示"
     Show Queue Menu Buttons: "キューにメニューボタンを表示"
@@ -633,7 +636,7 @@ Settings:
       Loading Tabs: 複数のタブを読み込むとき
       Unloading Tabs: 複数のタブを解放するとき
       Refreshing All Feeds: 多数の登録チャンネルを更新するとき
-    Remember Tab Navigation History: タブの移動履歴を記憶
+    Remember Tab Navigation History: "タブの「戻る」「進む」の履歴を記憶"
     New Tab Position:
       New Tab Position: 新しいタブを開く位置
       At the end: 末尾
@@ -677,10 +680,10 @@ Settings:
       All Languages: すべての言語
       Readable Languages: 読める言語
     Playlist View Type:
-      Playlist View Type: プレイリストの表示形式
+      Playlist View Type: "プレイリストのレイアウト"
     Show Thumbnail Previews: サムネイルのプレビューを表示
     Extra Thumbnail Action Button:
-      Extra Thumbnail Action Button: サムネイルの追加操作ボタン
+      Extra Thumbnail Action Button: "サムネイルの追加ボタン"
       None: なし
       Mark as Watched: 視聴済みにする
       Copy YouTube Link: YouTubeリンクをコピー
@@ -692,7 +695,7 @@ Settings:
       Tablet: 'タブレット'
     Video View Type:
       Full Width: 全幅
-      Per-Page View Types: ページごとの表示方法
+      Per-Page View Types: "ページごとのレイアウト"
       Global Setting: 全体の設定を使用 ({viewType})
       For Page: "{page}の動画一覧の表示方法"
     Grid Columns:
@@ -732,6 +735,7 @@ Settings:
       Tooltip: ページを開いたときにコメントを読み込み、スクロールに合わせてさらに読み込みます。
     Haptic Feedback: 触覚フィードバック
     Ignore System Haptics Setting: システムの触覚フィードバック設定を無視
+    Share Menu Playlist: 共有された動画の保存先再生リスト
     Sections:
       Startup and Tabs: 起動とタブ
       Language and Region: 言語と地域
@@ -740,8 +744,9 @@ Settings:
     Content Language:
       Content Language: コンテンツの言語
       App Language: アプリの言語
+    Platforms You Use: 使用するプラットフォーム
   Context Menu Search Settings:
-    Context Menu Search Settings: コンテキストメニュー検索
+    Context Menu Search Settings: "選択したテキストを検索"
     Description: 選択したテキストを右クリックしたときに表示する検索エンジンを選択します。検索結果は既定のブラウザーで開きます。
     Icon Hint: 検索エンジンを有効にすると、そのサイトに接続してファビコンを読み込みます。
     Engine Name: 検索エンジン名
@@ -778,7 +783,7 @@ Settings:
       Bar: バー
       Dot: ドット（従来）
     UI Density:
-      UI Density: "UI の密度"
+      UI Density: "間隔"
       Compact: "コンパクト"
       Default: "デフォルト"
       Comfortable: "ゆったり"
@@ -804,7 +809,7 @@ Settings:
     Move Downloads to App Header: ダウンロードをアプリのヘッダーに移動
     Move Settings to App Header: 設定をアプリのヘッダーに移動
     Hide Side Bar on Watch Pages: 動画再生ページでサイドバーを非表示
-    UI Roundness: UIの丸み
+    UI Roundness: "角の丸み"
     Scrollbar Width: スクロールバーの幅
     Scroll Speed: スクロール速度
     Animation Speed: アニメーション速度
@@ -825,13 +830,13 @@ Settings:
       Horizontal Bottom: 下部に横表示
       Vertical Left: 左側に縦表示
       Vertical Right: 右側に縦表示
-    Show Toast Timeout Indicator: トーストの表示残り時間を表示
-    Use Grid Player Menu: プレーヤーメニューをグリッド表示
+    Show Toast Timeout Indicator: "ポップアップメッセージの表示時間を表示"
+    Use Grid Player Menu: "プレーヤーメニューをグリッドで表示"
     Show Progress as Notification: 進行状況を通知として表示
     Operation in Progress: 処理中
     Toast Position:
-      Test Toast: テスト通知
-      Toast Position: トーストの位置
+      Test Toast: "テストメッセージを表示"
+      Toast Position: "ポップアップメッセージの位置"
       Bottom Left: 左下
       Bottom Center: 下中央
       Bottom Right: 右下
@@ -971,7 +976,7 @@ Settings:
     Minimum Pause Before Rewinding: "巻き戻しまでの最小一時停止時間"
     Mono Audio: 'モノラル音声'
     Normalize Loudness: 'ラウドネスを正規化'
-    Pause on Stream Recovery: "ストリーム復旧時に一時停止"
+    Pause on Stream Recovery: "再生エラーの後に一時停止"
     Pause When Muted: "ミュート時に一時停止"
     Buffering:
       Buffering: バッファリング
@@ -1070,8 +1075,8 @@ Settings:
     Keep Playing After Leaving Video: 動画を離れた後も再生を続ける
     Keep Player Visible When Scrolling: スクロールしてもプレーヤーを表示し続ける
     Keep Player Visible When Scrolling Tooltip: プレーヤーはウィンドウの高さの半分以下に収まる場合にのみ固定されます。それ以外の場合（横向きのスマートフォンや幅の広いウィンドウなど）は、代わりにミニプレーヤーが表示されます。
-    Multiply Seek Interval by Playback Rate: シーク間隔を再生速度に合わせる
-    Show Playback Rate Adjusted Timestamp: 再生速度を反映した時刻を表示
+    Multiply Seek Interval by Playback Rate: "高速再生時はスキップ幅を広げる"
+    Show Playback Rate Adjusted Timestamp: "再生速度に合わせた時間を表示"
     Use YouTube-style Shorts: YouTube形式のショート動画を使用
     Loop Shorts: ショート動画をループ再生
     Autoplay Next Short: 次のショート動画を自動再生
@@ -1079,7 +1084,7 @@ Settings:
     Skip Silence: 無音部分をスキップ
     Enable Skip Silence by Default: 無音スキップを既定で有効化
     Enable Video Zoom: 動画のズームを有効化
-    Enable Seek History: シーク履歴を有効化
+    Enable Seek History: "スキップ前の位置を記憶"
     Voice-over Translation:
       Title: 吹き替え翻訳
       Attribution: （Yandex提供）
@@ -1128,6 +1133,7 @@ Settings:
       Timestamp Notes: タイムスタンプメモ
       Volume: 音量
       Seeking: シーク
+      Video and Audio: "映像と音声"
     Enable FCast: "FCastを有効にする"
     Screenshot:
       Legacy Formats: "従来の形式"
@@ -1164,6 +1170,13 @@ Settings:
       Cast To: キャスト先
       Hide Video Description: 再生を続けたまま動画を黒く表示します
     Auto Select Dubs: 読めない言語の動画を吹き替えで再生
+    Data Saver:
+      Data Saver: "データセーバー"
+      Description: "画質を下げ、サムネイルを小さくし、バッファリングを減らしてデータ使用量を抑えます。"
+      Off: "オフ"
+      Metered: "従量制ネットワーク使用時"
+      Always: "常にオン"
+      Custom: "カスタム"
   Channel Settings:
     Channel Settings: チャンネル設定
     Channel Settings Description: 視聴中に選んだ設定をチャンネルごとに記憶し、次回そのチャンネルの動画を見るときに再度適用します。
@@ -1333,7 +1346,7 @@ Settings:
     Week Starts On: 週の開始曜日
     Cache Video Metadata: メタデータの履歴
     Cache Video Metadata Tooltip: 閲覧した動画について、対応している動画メタデータの各バージョンを保存します。対象にはタイトル、サムネイル、説明が含まれます。登録チャンネルのフィードに表示されたタイトルも保存します。ディスク使用量が増えるため、既定では無効です。
-    Watched Percentage Threshold: 視聴済みとする割合
+    Watched Percentage Threshold: "視聴済みとみなす再生割合"
     Watched Percentage Threshold Tooltip: 選択した割合に達し、残り時間が2分以下になると視聴済みになります。0%では再生開始時、100%では再生終了時に視聴済みになります。
     Clear Video Metadata Cache: 動画メタデータのキャッシュを消去
     Are you sure you want to clear the video metadata cache?: キャッシュした動画のタイトル、サムネイル、説明を消去してもよろしいですか？
@@ -1356,7 +1369,7 @@ Settings:
     Clear Download History Confirmation: 完了したダウンロードの記録をすべて消去しますか？
     Download Files Stay On Disk: ダウンロード済みファイルはディスクに残りますが、「ダウンロード」ページには表示されなくなります。
     Clear Records: 記録を消去
-    Replaceable Caches: 再作成可能なキャッシュ
+    Replaceable Caches: "一時データ"
     Application Caches: アプリのキャッシュ
     Browser Caches: ブラウザーのキャッシュ
     Browser Caches Hint: ChromiumのHTTP、GPU、コード、シェーダー、Service Worker、辞書の各キャッシュです。
@@ -1370,17 +1383,17 @@ Settings:
     Clear Subscription Feed Cache: 登録チャンネルとフィードのキャッシュを消去
     Clear Subscription Feed Cache Confirmation: 登録チャンネルとフィードのキャッシュを消去しますか？
     Subscription Feed Cache Effect: 更新されるまで登録チャンネルのフィードが空になる場合があります。登録チャンネルとプロフィールは変更されません。
-    Session Search Cache: セッションの検索キャッシュ
+    Session Search Cache: "最近の検索結果"
     In Memory: メモリ内
     Session Search Cache Description: '戻る操作を速くするため、{count}件の検索結果をメモリにキャッシュしています。このキャッシュはOpenTubeXを終了すると破棄されます。'
     Clear Session Search Cache: セッションの検索キャッシュを消去
     Clear Session Search Cache Confirmation: セッションの検索キャッシュを消去しますか？
     Session Search Cache Effect: キャッシュした検索結果ページは破棄されます。保存済みの検索履歴は変更されません。
-    HTTP Cache: HTTPキャッシュ
+    HTTP Cache: "ネットワークキャッシュ"
     HTTP Cache Description: Electronはネットワーク応答をディスクに保存し、同じデータを再ダウンロードせずに読み込めるようにします。このキャッシュは必要に応じてOpenTubeXが再作成します。
     Managed By Electron: Electronが管理
-    Clear HTTP Cache: HTTPキャッシュを消去
-    Clear HTTP Cache Confirmation: ElectronのHTTPキャッシュを消去しますか？
+    Clear HTTP Cache: "ネットワークキャッシュを消去"
+    Clear HTTP Cache Confirmation: "ネットワークキャッシュを消去しますか？"
     HTTP Cache Effect: キャッシュが再作成されるまで、画像などのネットワークリソースの初回読み込みが遅くなる場合があります。
     Tab Image Cache: タブのサムネイルとチャンネルのアバター
     Tab Image Cache Description: 開いているタブと復元したタブのプレビュー画像やチャンネルのアバターを保存します。タブの使用中にOpenTubeXが再作成します。
@@ -1425,10 +1438,11 @@ Settings:
   Subscription Settings:
     Open Profile Manager: プロファイル管理を開く
     Refresh These Feeds Together: "これらのフィードをまとめて更新"
+    Show in New Content Feed: "新着コンテンツのフィードに表示"
     Fetch Feed on Startup: 起動時にフィードを取得
     Show New Content Feed: 新着コンテンツのフィードを表示
     RSS Feeds: RSS フィード
-    Enable RSS Feeds: 他のプラットフォーム向け RSS フィードの有効化
+    Enable RSS Feeds: "他のウェブサイトの RSS フィードをフォロー"
     Manage RSS Feeds: RSS フィードの管理
     Show New Content Indicators: 新着コンテンツのマークを表示
     Show Scheduled Live Streams / Premieres First: 予定されているライブ配信とプレミア公開を先頭に表示
@@ -1499,7 +1513,7 @@ Settings:
       Hide: 非表示
       Collapsed: 折りたたむ
       Expanded: 展開する
-    Playing Interface Hide Delay: 再生中のインターフェースを非表示にするまでの時間
+    Playing Interface Hide Delay: "再生中にコントロールを隠すまでの時間"
     Hide Startup Splash: 起動画面を非表示
     Hide Header Sync Indicator: アプリヘッダーの同期インジケーターを非表示
     Hide Repeat Stats: リピート統計を非表示
@@ -1518,8 +1532,8 @@ Settings:
     Hide Paid Promotion Badge: 有料プロモーションのバッジを非表示
     Show Player Controls: プレーヤーの操作ボタンを表示
     Show Video Title: 動画タイトルを表示
-    Show Bottom Right Actions Dock: 右下の操作ドックを表示
-    Paused Interface Hide Delay: 一時停止中のインターフェースを隠すまでの時間
+    Show Bottom Right Actions Dock: "右下に操作ボタンを表示"
+    Paused Interface Hide Delay: "一時停止中にコントロールを隠すまでの時間"
     Rows:
       Video Lists: 動画リスト
       Video Lists Description: フィード、検索結果、チャンネル ページ、次の動画
@@ -1538,7 +1552,7 @@ Settings:
       Watched in Subscriptions: 登録チャンネルの視聴済み動画
       Watched in Search and Recommendations: 検索とおすすめの視聴済み動画
       Startup Splash: 起動画面
-      Header Sync Indicator: ヘッダーの同期インジケーター
+      Header Sync Indicator: "同期の状態"
       Featured Channels: おすすめチャンネル
       Likes and Dislikes: 高評価と低評価
       Comment Likes: コメントの高評価
@@ -1553,6 +1567,14 @@ Settings:
       A-B Repeat: A-Bリピート
       Full Screen Video Title: 全ウィンドウ表示・全画面表示での動画タイトル
     Show Watch Dates: 視聴日を表示
+    Minimum Views in Search Results: 検索結果の最低視聴回数
+    Level:
+      Level: "気が散る要素を非表示"
+      Description: "「弱」はおすすめを非表示にします。「強」はさらにコメント、ライブチャット、再生回数・高評価数・登録者数、ショート動画も非表示にします。"
+      Off: "オフ"
+      Light: "弱"
+      Strict: "強"
+      Custom: "カスタム"
   Data Settings:
     Backup separate profile data: "このバックアップには、独立した {count} 件のプロフィールのデータも含まれており、それぞれのプロフィールに復元されます。"
     Subscription cache file: "このファイルには登録チャンネルの動画のキャッシュだけが含まれ、チャンネル自体は含まれません。代わりに profiles.db または登録チャンネルのエクスポートを選択してください。"
@@ -1620,6 +1642,21 @@ Settings:
     Export: "エクスポート"
     Import backup formats: "対応形式: OpenTubeX（.zip）、NewPipeバックアップ（.zip）"
   Sync Settings:
+    Unsupported Sync Data: 'サポートされていないか無効な暗号化同期データです'
+    Incorrect Privacy Passphrase: 'プライバシーパスフレーズが正しくないか、同期データが破損しています'
+    Session Expired: '同期サーバーのセッションの有効期限が切れました。同期を再開するには、もう一度サインインしてください。'
+    Privacy Passphrase Too Short: 'プライバシーパスフレーズは 12 文字以上にする必要があります'
+    Privacy Passphrase Matches Password: 'プライバシーパスフレーズはアカウントのパスワードと異なる必要があります'
+    Recovery Phrase Typo: '入力ミスのあるリカバリーフレーズのようです。各単語とその順序を確認してください。'
+    Server Temporarily Unavailable: '同期サーバーは一時的に利用できません (HTTP {status})。後で同期を再試行します。'
+    Server Timed Out: '同期サーバーへのリクエストがタイムアウトしました'
+    Changed During Sync:
+      Subscriptions: '同期中に登録チャンネルが変更されました。もう一度お試しください。'
+      Subscription Settings: '同期中に登録チャンネルの設定が変更されました。もう一度お試しください。'
+      Profiles: '同期中にプロファイルが変更されました。もう一度お試しください。'
+      Playlist: '同期中に再生リストが変更されました。もう一度お試しください。'
+      Watch History: '同期中に視聴履歴が変更されました。もう一度お試しください。'
+    Newer Sync Data: '同期データは新しいバージョンの OpenTubeX で保存されています。同期するには、このデバイスの OpenTubeX を更新してください。'
     Signed Out After Restore: 'このアプリのデータがバックアップまたは別のデバイスから復元されたため、同期からサインアウトしました。このデバイスを同期するには、もう一度サインインしてください。'
     Revoke Session Tabs Warning: "このデバイスの同期されたタブセットも削除されます。"
     Revoke Session Partial Failure: "同期されたタブセットは削除されましたが、アクセスの取り消しを確認できませんでした。もう一度アクセスの取り消しを試してください。"
@@ -1824,10 +1861,13 @@ Settings:
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: DeArrow バッジを常に表示
     Segment Categories: セグメントのカテゴリ
+    Enable SponsorBlock Description: "SponsorBlock コミュニティがマークしたスポンサー区間、イントロ、その他の部分をスキップします。"
+    Enable SponsorBlock Submission Description: "プレーヤーで区間をマークして、他の視聴者と共有できます。"
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Return YouTube Dislikeを有効化
     Return YouTube Dislike Url: API URL
+    Enable Return YouTube Dislike Description: "Return YouTube Dislike プロジェクトによる推定低評価数を表示します。"
   Password Dialog:
     Incorrect Password: パスワードが正しくありません
     Unlock: ロック解除
@@ -1847,7 +1887,7 @@ Settings:
     Off: "オフ"
   AiSList Settings:
     AiSList Settings: AiSList
-    Hide AI Slop Channels: 低品質な AI 生成チャンネルを非表示
+    Hide AI Slop Channels: "手抜きの AI 動画を投稿するチャンネルを非表示"
     Hide AI Slop Channels Tooltip: コミュニティが管理する AiSList のブロックリスト (aisloplist.com) に掲載されているチャンネルを検索結果、急上昇、おすすめから非表示にし、警告リストに掲載されているチャンネルの動画にラベルを付けます。登録チャンネルには影響しません。リストは 1 日 1 回 GitHub からダウンロードされ、内部 API で読み込まれた結果にのみ適用されます。
     Downloading: リストをダウンロードしています…
     Failed to Download: リストをダウンロードできませんでした
@@ -1873,6 +1913,69 @@ Settings:
     Earn Channel Points: "チャンネルポイントと視聴ストリークを獲得する"
     Synced: Twitch と同期しました
     Sync Failed: "Twitch と同期できませんでした: {error}"
+  Advanced Options: "詳細オプション"
+  Related Settings: "関連する設定"
+  Turn Off Elsewhere: "変更するには、{location}の「{setting}」をオフにしてください。"
+  Turn On Elsewhere: "変更するには、{location}の「{setting}」をオンにしてください。"
+  Search Keywords:
+    SponsorBlock Settings:
+      Enable SponsorBlock: "広告, スポンサー, スポンサーをスキップ, イントロ, エンディング, 宣伝"
+      UseDeArrowTitles: "釣り, 釣りタイトル, 誤解を招くタイトル, クリックベイト"
+      UseDeArrowThumbnails: "釣り, 釣りサムネ, 誤解を招くサムネイル, クリックベイト"
+    Return YouTube Dislike Settings:
+      Enable Return YouTube Dislike: "低評価, よくないね, 低評価数, 評価"
+    Theme Settings:
+      Theme and Colors: "ダークモード, ライトモード, ナイトモード, 色, テーマ"
+      Font Size: "文字サイズ, 文字を大きく, 文字を小さく, フォント"
+      UI Scale: "ズーム, 拡大, 縮小, サイズ, 倍率"
+      TV Layout: "テレビ, TV, リモコン, ソファ"
+    Parental Control Settings:
+      Show Family Friendly Only: "子供, キッズ, 家族, ペアレンタルコントロール, 子供の安全"
+    General Settings:
+      Locale Preference: "言語, 表示言語, 日本語"
+      Reduced Motion:
+        Reduced Motion: "アニメーション, 動き, 視差効果, 酔い"
+      Data Saver Thumbnails: "モバイルデータ, データ節約, 通信量, 従量制"
+      Check for Updates: "アップデート, 更新, 新しいバージョン"
+      Default Landing Page: "ホーム, 起動時のページ, スタートページ"
+    Player Settings:
+      Default Quality:
+        Default Quality: "解像度, 画質, HD, 1080p, 4K"
+      Data Saver:
+        Data Saver: "モバイルデータ, 従量制, 通信量, ギガ, データ節約, 回線が遅い"
+      Buffering:
+        Preset: "カクつき, 途切れる, ラグ, なめらかな再生, モバイルデータ"
+      Turn on Subtitles by Default: "字幕, キャプション, CC"
+      Play Next Video: "自動再生, 次の動画, 次に再生"
+      Autoplay Videos: "自動再生, 再生開始"
+      Use YouTube-style Shorts: "リール, ショート, 短い動画, 縦型動画"
+      Default Playback Rate: "速度, 倍速, 速く, 遅く"
+      Auto Picture in Picture:
+        Auto Picture in Picture: "PiP, ピクチャーインピクチャー, フローティングウィンドウ, ミニプレーヤー"
+      Normalize Loudness: "音量, 大きい, 小さい, ボリューム"
+    Privacy Settings:
+      Remember History: "視聴履歴, トラッキング, プライバシー"
+    Proxy Settings:
+      Enable Tor / Proxy: "VPN, Tor, 検閲, プロキシ"
+    Download Settings:
+      Enable Downloads: "オフライン, 動画を保存, ダウンロード"
+    Password Settings:
+      Set Password: "ロック, PIN, 設定を保護, パスワード"
+    Distraction Free Settings:
+      Level:
+        Level: "集中モード, ミニマル, おすすめ, コメント"
+      Digital Wellbeing:
+        Grayscale: "白黒, モノクロ, グレースケール"
+        Daily Watch Time Limit: "スクリーンタイム, 時間制限, 視聴時間"
+        Take a Break Reminder: "スクリーンタイム, 休憩, 一時停止"
+        Bedtime Reminder: "睡眠, 夜, 就寝"
+      Blocked Items:
+        Blocked Items: "ブロック, ブロックリスト"
+      Hide Channels: "チャンネルをブロック, ブロックリスト"
+    Sync Settings:
+      Enable Sync: "他のデバイス, スマホ, パソコン"
+    Data Settings:
+      Export backup: "機種変更, 新しいデバイスに移行, データ保存, バックアップ"
 Tutorial:
   Skip: スキップ
   Next: 次へ
@@ -1903,6 +2006,9 @@ Tutorial:
     Description: プロファイルメニューには、クイック設定、ダウンロード、その他すべての設定がまとめられています。右クリックするとプロファイルを切り替えられます。
     Touch Description: プロファイルメニューには、クイック設定、ダウンロード、その他すべての設定がまとめられています。長押しするとプロファイルを切り替えられます。
     Remote Description: プロファイルメニューには、クイック設定、ダウンロード、その他すべての設定がまとめられています。長押しするとプロファイルを切り替えられます。
+  Platforms:
+    Title: どのプラットフォームを使いますか？
+    Description: OpenTubeX は YouTube のほかに、これらのプラットフォームで検索やチャンネルのフォローができます。使わないものはチェックを外すと表示されなくなります。設定からいつでも変更できます。
 About:
   Project: プロジェクト
   Community: コミュニティ
@@ -1980,12 +2086,15 @@ Channel:
   All Results: すべて
   Posts:
     Original post unavailable: "元の投稿は利用できません"
+    Post unavailable: "この投稿は削除されたか、存在しません"
     Members-only video hidden by OpenTubeX: "OpenTubeX がメンバー限定動画を非表示にしました"
     Video hidden by OpenTubeX because of its title: "タイトルに非表示のテキストが含まれているため、OpenTubeX が動画を非表示にしました"
     Correct: "正解"
     Incorrect: "不正解"
+    Post Load Error: 投稿を読み込めませんでした。
   Show refresh errors: "更新エラーを表示"
   Track removed videos: 消えた動画を追跡
+  Tab Load Error: このタブを読み込めませんでした。
 Video:
   RegionRestricted: 'この動画はお住まいの国では視聴できません。'
   RegionRestrictedAvailableIn: 'この動画はお住まいの国では視聴できません。視聴できる国：{countries}'
@@ -2027,6 +2136,7 @@ Video:
     Previous Version: '{number}個前'
     Empty: （空）
   Fetching Streams: yt-dlpでストリームを取得中…
+  yt-dlp Rate Limit Fallback: "YouTube がこの接続からのリクエストを制限しているため、yt-dlp は別の方法でこの動画を読み込みました。画質が低い可能性があります。"
   Waiting For Connection: "サーバーに接続できませんでした。自動的に再試行しています…"
   Retry Now: "今すぐ再試行"
   Transcript:
@@ -2083,6 +2193,7 @@ Video:
   Close Live Chat Replay: ライブチャットのリプレイを閉じる
   Live Chat Settings: ライブチャットの設定
   Show Live Chat Timestamps: 時刻を表示
+  Show Chat Badges: バッジを表示
   Chat Emotes:
     Twitch: Twitch のエモート
     BetterTTV: BetterTTV のエモート
@@ -2369,6 +2480,9 @@ Video:
   IP block account hint: OpenTubeX では、これらの動画を YouTube アカウントで再生することもできます。設定 > アカウントと同期 でログインしてください。
   Retry With YouTube Account: YouTube アカウントで再試行
   Watched On: '{date} に視聴'
+  Expires: '{time}に期限切れ'
+  Muted Duration: ミュート：{duration}
+  Video Title Unavailable: 動画のタイトルを取得できません
 Playlist:
   Playlist Already Preloaded: "プレイリストのすべての動画は先読み済みです"
   Playlist Preload Progress: "動画を先読み中: {requested} 本中 {completed} 本"
@@ -2384,6 +2498,7 @@ Playlist:
   Playlist Added to Queue: "再生リストをキューに追加しました"
   Sort By:
     Default: デフォルト
+  Playlist Title Unavailable: 再生リストのタイトルを取得できません
 Change Format:
   yt-dlp Error Template: "yt-dlpでストリームを取得できませんでした: {error}"
   Local Video File: ローカル動画ファイル
@@ -2410,6 +2525,8 @@ Share:
   No YouTube Link: "共有されたテキストに対応する YouTube リンクが含まれていません。"
   Loading Video Information: "動画情報を読み込み中…"
   Video Information Failed: "動画情報を読み込めませんでした。再試行するか、リンクを開いてください。"
+  No YouTube Video: 共有されたテキストに YouTube 動画のリンクが含まれていません。
+  Playlist Not Found: 共有された動画を保存する再生リストを作成してください。
   Share Link: "リンクを共有"
   Share failed: "リンクを共有できませんでした"
   Timestamp Link Copied: 再生時刻付きリンクをクリップボードにコピーしました
@@ -2637,6 +2754,7 @@ Tooltips:
       自動では、ほとんどの動画を YouTube の visionOS クライアントで再生します。起動が速く、自動画質に対応しています。ライブ配信や再生できない動画には SABR を使用します。
       SABR のみでは、常に YouTube のウェブクライアントを使用します。起動が遅く、自動画質はありません。
     Title Lines: "リストやグリッドの動画と再生リストのタイトルを省略記号付きで選択した行数までに短縮し、カードの見た目をそろえます。タイトルにカーソルを合わせると全文が表示されます。"
+    Switch to New Tabs: "「新しいタブで開く」で、新しいタブをバックグラウンドで開く代わりにそのタブに切り替えます。リンクの中クリックでは引き続きバックグラウンドで開きます。"
     Close Window With Last Tab: 'オフにすると、最後のタブを閉じたときに代わりに新しいタブが開き、ウィンドウを閉じるまで開いたままになります。'
     Preferred Video Codec: |
       自動では、デバイスがハードウェアでデコードできるコーデックを優先します。
@@ -2669,8 +2787,10 @@ Tooltips:
     Proxy Videos Through Yattee Server: 動画と音声のストリームをサーバー経由で中継します。YouTube はリクエスト元のアドレスにのみストリームを提供するため、サーバーとインターネット接続を共有している場合を除き、オンのままにしてください。サムネイルは常に YouTube から直接読み込まれます。
     Notifications: ライブ配信、新しいアップロード、自動ダウンロードを OpenTubeX がどのように通知するかを選択します。「システムとアプリ内」では、OpenTubeX を使用中はアプリ内に、それ以外はシステム通知として表示され、ベルに保存されます。「オフ」では通知の設定項目も非表示になります。
     Ignore System Haptics Setting: Android の設定でタッチ操作時のフィードバックがオフでも、長押しやジェスチャーで振動します。
+    Share Menu Playlist: システムの共有メニューの再生リスト項目は、動画をこの再生リストに保存します。
     Content Language: YouTube が動画のタイトルと説明を翻訳する言語（翻訳がある場合）で、日付や回数の表示にも使われます。ローカル API のみに適用されます。
     Untranslated Languages: 「読める言語」では、ほかの言語の動画のタイトル、説明、チャプターとチャンネルの説明はYouTubeの翻訳のまま表示します。読める言語とは、アプリの表示言語、コンテンツの言語、「翻訳」で追加した言語です。動画の言語は、YouTubeが示している場合は音声から判断し、それ以外の場合はテキストから検出します。チャンネル名は常に元のテキストのままです。
+    Platforms You Use: OpenTubeX は、チェックしたプラットフォームでのみ検索、チャンネルページ、フォローを提供します。ほかのプラットフォームでフォローしているチャンネルは保存されたままで、そのプラットフォームを再びチェックすると戻ります。YouTube は常にオンのままです。
   Proxy Settings:
     IP Block Recovery Script Path: IPブロックを検出したときに実行するスクリプトファイルのパスです。OpenTubeXは処理の完了を待ってから動画を再読み込みします。フォールバックが有効な場合は、フォールバックにも失敗したときだけ実行します。
   Player Settings:
@@ -2694,7 +2814,6 @@ Tooltips:
     Voice-over Translation: 翻訳を要求すると、動画ID、長さ、選択した言語を非公式のYandex吹き替え翻訳サービスへ送信します。既定では無効です。
     Hold to Speed Up: プレーヤー上でスペースキーまたはマウスの左ボタンを長押しすると、一時的に現在の再生速度に選択した倍率を掛けて再生します。
     Ambient Mode: 動画の色をプレーヤー周辺の領域になじませます。
-    Default Volume: 「音量を記憶」が有効な間は使用できません。動画ごとに起動時の音量を固定するには、「音量を記憶」をオフにしてください。
     Parallel Segment Loading: |
       再生に先立って同時に読み込む動画と音声のセグメント数です。
       値を大きくすると、低速または不安定な接続では改善する場合がありますが、帯域幅とメモリの使用量が増えます。
@@ -2740,8 +2859,10 @@ Tooltips:
     Shorten View Counts: YouTubeですでに丸められた視聴回数、コメント数、コメントの高評価数を、14,000ではなく14Kのように省略表示します。正確な数値は常に省略せず表示します。
     Blocked Items: 「非表示」は下のリストに一致する動画、再生リスト、チャンネルを取り除きます。「ぼかす」は表示するまでぼかして表示します。「表示」はリストを無視します。
     Show Watch Dates: 動画一覧で、視聴済みの動画の下に最後に視聴した日時を表示します。
+    Minimum Views in Search Results: 視聴回数がこれより少ない動画を検索結果から非表示にし、その分の結果を追加で読み込みます。視聴回数が不明な動画、ライブ配信、今後のプレミア公開、チャンネル、再生リストは表示されたままです。
   Subscription Settings:
     Refresh These Feeds Together: "チェックしたフィードのいずれかを更新すると、チェックした他のフィードもその直後に更新されます。自動更新は引き続き各フィードの間隔に従います。"
+    Show in New Content Feed: "新着タブとホームの「前回の訪問以降の新着」セクションには、チェックした種類のコンテンツだけが表示されます。"
     Fetch Feed on Startup: 有効にすると、OpenTubeXの起動時と新しいウィンドウを開いたときに登録チャンネルのフィードを自動取得します。
     Show New Content Feed: 前回の取得時にはなかった登録チャンネルのフィード項目を「新着」タブに表示します。
     Enable RSS Feeds: 登録チャンネルページに RSS または Atom フィードの項目を含む RSS タブを表示し、他のプラットフォームのクリエイターをフォローできるようにします。項目は yt-dlp で開きます。
@@ -2764,8 +2885,8 @@ Tooltips:
     Only Show Important Notifications: 操作の確認や状態を伝えるだけのアプリ内通知を非表示にします（「元に戻す」が表示されるものも含みます）。エラー、警告、設定したリマインダー、およびアップデートの確認など判断を求める通知は引き続き表示されます。登録チャンネルの更新などのバックグラウンド処理の進捗は、通知ではなく全体の進捗バーに表示されます。システム通知には影響しません。
     Visible Search Suggestions: "検索バーがスクロールなしで表示する検索履歴と候補の数を設定します。リストがウィンドウの下端を超えることはありません。"
     Tab Width: 横型タブバーの各タブを同じ幅にします。「自動」では各タブの幅をタイトルに合わせます。
-    Thumbnail Size: "グリッドとリストの動画サムネイルの大きさを変更します。列数を固定したグリッドや「全幅」表示では各行を埋めるため、そこではリストのサムネイルとショートだけが変わります。スマートフォンサイズのウィンドウでは、グリッドのサムネイルは 100% までに制限されます。"
-    Playlist Thumbnail Size: "再生リストのページの動画サムネイルの大きさを変更します。列数を固定したグリッドや「全幅」表示では各行を埋めるため、そこではリストのサムネイルとショートだけが変わります。スマートフォンサイズのウィンドウでは、グリッドのサムネイルは 100% までに制限されます。"
+    Thumbnail Size: "グリッドとリストの動画サムネイルの大きさを変更します。列数を固定したグリッドや「全幅」レイアウトでは各行いっぱいに表示されるため、リストのサムネイルとショート動画にのみ反映されます。スマートフォンサイズのウィンドウでは、グリッドのサムネイルは最大 100% になります。"
+    Playlist Thumbnail Size: "プレイリストページの動画サムネイルの大きさを変更します。列数を固定したグリッドや「全幅」レイアウトでは各行いっぱいに表示されるため、リストのサムネイルとショート動画にのみ反映されます。スマートフォンサイズのウィンドウでは、グリッドのサムネイルは最大 100% になります。"
     UI Density: "リスト、メニュー、サイドバー、設定の余白を変更します。"
     Show Progress as Notification: 登録チャンネルの更新や管理対象ツールのダウンロードなど、バックグラウンド処理の進行状況を共通の進行状況バーではなく、常に表示される通知で示します。
     Always Show Scrollbars: スクロールバーを常に表示します。無効にすると、マウスを止めてから少し後に消え、再び動かすとすぐに表示されます。
@@ -3102,6 +3223,19 @@ Native Permissions:
   Local Network Denied: "付近のデバイスへのアクセス権限が拒否されました。"
   Local Network: "ローカルネットワーク上のデバイスを検出して動画をキャストし、デバイス間で設定とデータを同期します。"
 
+# Entries of the Android share menu and the iOS share extension; they follow the system language.
+Share Menu:
+  Save to Favorites: お気に入りに保存
+  Save to Watch Later: 後で見るに保存
+  Save to Playlist: 再生リストに保存
+  Save to Named Playlist: '{playlistName} に保存'
+  Add to Queue: キューに追加
+  Download: ダウンロード
+  Open: OpenTubeX で開く
+  Cancel: キャンセル
+  No Link: この共有にはリンクが含まれていません。
+  Queued: 次回 OpenTubeX を開いたときに完了します。
+
 # Short, single-line bottom-navigation labels; keep them readable in 64px slots.
 Mobile Navigation:
   home: "ホーム"
@@ -3250,6 +3384,7 @@ Platforms:
     Highlight: "ハイライト"
     Upload: "アップロード"
   Anonymous: "匿名"
+  Category Name Unavailable: カテゴリー名を取得できません
 YouTube Account:
   "{author} replied to {commentAuthor}": "{author} さんが {commentAuthor} さんに返信しました"
   Like: "高く評価"
@@ -3285,6 +3420,10 @@ Twitch Page:
   Twitch: "Twitch"
   Search: "Twitch を検索"
   Search Placeholder: "カテゴリーとチャンネル"
+  Following: "フォロー中"
+  Offline: "オフライン"
+  No Followed Channels: "まだ Twitch チャンネルをフォローしていません。"
+  No Followed Channels Live: "フォロー中のチャンネルで現在ライブ配信中のものはありません。"
 New Incognito Tab: 新しいシークレット タブ
 Incognito Tab: シークレット タブ
 Text Translation:
@@ -3367,3 +3506,5 @@ Emote Picker:
   No Emotes Found: エモートが見つかりません
   Subscriber Emote: "{name}（ティア{tier}のサブスクライバー向け）"
   Follower Emote: "{name}（フォロワー向け）"
+Hashtag:
+  Load Error: このハッシュタグの動画を読み込めませんでした。

@@ -324,6 +324,7 @@ Subscriptions:
     Refresh Errors: 1 kanal kunne ikkje oppdaterast. | {count} kanalar kunne ikkje oppdaterast.
     Content Tabs: Faner for plattforminnhald
     Unfollow: Slutt å følgja
+    Invalid Channel On Platforms: Skriv inn adressa til ei kanalside på {platforms}.
 Trending:
   Music: Musikk
   Load Error: Klarte ikkje å laste inn populært innhald.
@@ -543,7 +544,7 @@ Settings:
     Appearance Description: Tema, oppsett, navigasjon og videolister
     Content appearance: Videolister og miniatyrbilete
     Layout: Oppsett
-    Playback Description: Standardinnstillingar for avspelaren, undertekstar og innstillingar per kanal
+    Playback Description: "Kvalitet, bufring, avspelarkontrollar, undertekstar og innstillingar per kanal"
     Subscriptions Description: Oppdatering av straumar, varsel om nye videoar og RSS-straumar
     Downloads Description: Nedlastingsmappe, malar, automatiske nedlastingar og miniatyrbilete
     Focus: Fokus
@@ -556,7 +557,7 @@ Settings:
     Accounts and Sync: "Kontoar og synkronisering"
     Accounts and Sync Description: "YouTube-konto, synkroniseringstenarkonto og samankopling av einingar"
     Advanced: Avansert
-    Advanced Description: Bakgrunnstenester, bufring, eksterne verktøy, mellomtenar og diagnostikk
+    Advanced Description: "Bakgrunnstenester, eksterne verktøy, mellomtenar og diagnostikk"
     Alternative providers: Tilbydarar av video og metadata
     Providers: Leverandørar
     System: System
@@ -600,6 +601,7 @@ Settings:
     Title Lines:
       Title Lines: "Tittellinjer"
       Unlimited: "Uavgrensa"
+    Switch to New Tabs: "Byt til nye faner"
     Close Window With Last Tab: 'Lukk vindauget når den siste fana vert lukka'
     Preferred Video Codec: Føretrekt videokodek
     Always Use Backup Media Server: "Bruk alltid reservemedietenaren"
@@ -615,6 +617,7 @@ Settings:
       Show Icon: "Vis ikon"
       Close to Tray: "Lukk til systemtrauet"
       Minimize to Tray: "Minimer til systemtrauet"
+    Taskbar Media Buttons: Medieknappar på miniatyrbiletet i oppgåvelinja
     Tray required for background refresh: "Ikonet i systemtrauet er påkravd medan oppdatering av abonnement i bakgrunnen er aktivert."
     Show Video Menu Button: "Vis menyknappar på videoar og spelelister"
     Show Queue Menu Buttons: "Vis menyknappar i køen"
@@ -647,7 +650,7 @@ Settings:
       Unloading Tabs: Utlasting av fleire faner
       Refreshing All Feeds: Oppdatering av mange abonnement
     Open Deep Links In New Window: Opne nettadresser sende til OpenTubeX i eit nytt vindauge
-    Remember Tab Navigation History: Hugs navigasjonshistorikken for faner
+    Remember Tab Navigation History: "Hugs fram- og tilbakehistorikken for faner"
     Auto Load Next Page:
       Label: Last inn neste side automatisk
       Lists Tooltip: Last inn fleire sider av straumar, søkjeresultat og andre lister automatisk.
@@ -694,13 +697,13 @@ Settings:
       All Languages: Alle språk
       Readable Languages: Språk du kan lese
     Playlist View Type:
-      Playlist View Type: Visningstype for speleliste
+      Playlist View Type: "Oppsett for spelelister"
     Thumbnail Preference:
       Hidden: Gøymd
       Blur: Uskarp
     Show Thumbnail Previews: Vis førehandsvisingar av miniatyrbilete
     Extra Thumbnail Action Button:
-      Extra Thumbnail Action Button: Ekstra handlingsknapp på miniatyrbilete
+      Extra Thumbnail Action Button: "Ekstra knapp på miniatyrbilete"
       None: Ingen
       Mark as Watched: Merk som sett
       Copy YouTube Link: Kopier YouTube-lenkje
@@ -712,7 +715,7 @@ Settings:
       Tablet: 'Nettbrett'
     Video View Type:
       Full Width: Full breidd
-      Per-Page View Types: Visingstypar per side
+      Per-Page View Types: "Oppsett per side"
       Global Setting: Bruk den globale innstillinga ({viewType})
       For Page: Videovisingstype for {page}
     Grid Columns:
@@ -750,6 +753,7 @@ Settings:
       Tooltip: Last inn kommentarar når sida opnar seg, og last inn fleire medan du blar.
     Haptic Feedback: Haptisk tilbakemelding
     Ignore System Haptics Setting: Ignorer systeminnstillinga for haptisk tilbakemelding
+    Share Menu Playlist: Speleliste for delte videoar
     Sections:
       Startup and Tabs: Oppstart og faner
       Language and Region: Språk og region
@@ -758,8 +762,9 @@ Settings:
     Content Language:
       Content Language: Innhaldsspråk
       App Language: Appspråk
+    Platforms You Use: Plattformer du brukar
   Context Menu Search Settings:
-    Context Menu Search Settings: Søk i høgreklikkmenyen
+    Context Menu Search Settings: "Søk etter markert tekst"
     Description: Vel kva søkjemotorar som skal visast når du høgreklikkar på merkt tekst. Søka blir opna i standardnettlesaren din.
     Icon Hint: Når du slår på ein søkjemotor, blir nettstaden kontakta for å laste inn nettstadikonet.
     Engine Name: Namn på søkjemotor
@@ -796,7 +801,7 @@ Settings:
       Bar: Linje
       Dot: Prikk (klassisk)
     UI Density:
-      UI Density: "Tettleik i grensesnittet"
+      UI Density: "Avstand"
       Compact: "Kompakt"
       Default: "Standard"
       Comfortable: "Luftig"
@@ -807,7 +812,7 @@ Settings:
     Move Downloads to App Header: Flytt nedlastingar til apphovudet
     Move Settings to App Header: Flytt innstillingar til apphovudet
     Hide Side Bar on Watch Pages: Gøym sidepanelet på videosider
-    UI Roundness: Avrunding i grensesnittet
+    UI Roundness: "Avrunding av hjørne"
     Scrollbar Width: Breidd på rullefelt
     Scroll Speed: Rullefart
     Animation Speed: Animasjonsfart
@@ -828,13 +833,13 @@ Settings:
       Horizontal Bottom: Vassrett nedst
       Vertical Left: Loddrett til venstre
       Vertical Right: Loddrett til høgre
-    Show Toast Timeout Indicator: Vis tidsindikator på varsel
-    Use Grid Player Menu: Bruk rutenettmeny for avspelaren
+    Show Toast Timeout Indicator: "Vis kor lenge varsel blir ståande"
+    Use Grid Player Menu: "Vis avspelarmenyen som rutenett"
     Show Progress as Notification: Vis framdrift som varsel
     Operation in Progress: Operasjonen er i gang
     Toast Position:
-      Test Toast: Testvarsel
-      Toast Position: Plassering av varsel
+      Test Toast: "Vis ei testmelding"
+      Toast Position: "Plassering av varsel"
       Bottom Left: Nede til venstre
       Bottom Center: Nede i midten
       Bottom Right: Nede til høgre
@@ -1054,7 +1059,7 @@ Settings:
     Normalize Loudness: 'Normaliser lydstyrke'
     Default Media Format:
       Default Media Format: 'Medieformat'
-    Pause on Stream Recovery: "Set på pause ved gjenoppretting av straum"
+    Pause on Stream Recovery: "Set på pause etter avspelingsfeil"
     Pause When Muted: "Set på pause ved demping"
     Buffering:
       Buffering: Bufring
@@ -1162,8 +1167,8 @@ Settings:
     Keep Playing After Leaving Video: Hald fram med avspeling etter at du forlèt ein video
     Keep Player Visible When Scrolling: Hald avspelaren synleg når du rullar
     Keep Player Visible When Scrolling Tooltip: Avspelaren vert berre festa så lenge han tek opp høgst halvparten av høgda til vindauget. Elles, til dømes på telefonar i liggjande modus eller i breie vindauge, vert miniavspelaren vist i staden.
-    Multiply Seek Interval by Playback Rate: Gang spoleintervallet med avspelingsfarten
-    Show Playback Rate Adjusted Timestamp: Vis tidsstempel justert for avspelingsfarten
+    Multiply Seek Interval by Playback Rate: "Hopp lenger ved høgare fart"
+    Show Playback Rate Adjusted Timestamp: "Vis tider justerte etter avspelingsfarten"
     Use YouTube-style Shorts: Bruk Shorts i YouTube-stil
     Loop Shorts: Spel Shorts om att
     Autoplay Next Short: Spel av neste Short automatisk
@@ -1172,7 +1177,7 @@ Settings:
     Skip Silence: Hopp over stille parti
     Enable Skip Silence by Default: Hopp over stille parti som standard
     Enable Video Zoom: Slå på videozoom
-    Enable Seek History: Slå på hopphistorikk
+    Enable Seek History: "Hugs kvar du hoppa frå"
     Voice-over Translation:
       Title: Taleomsetjing
       Attribution: (levert av Yandex)
@@ -1228,6 +1233,7 @@ Settings:
       Timestamp Notes: Tidsstempelnotat
       Volume: Lydstyrke
       Seeking: Spoling
+      Video and Audio: "Video og lyd"
     Enable FCast: "Aktiver FCast"
     Ask Before Preloading Large Playlists: "Spør før førehandslasting av store spelelister"
     Timestamp Notes:
@@ -1261,6 +1267,13 @@ Settings:
       Cast To: Kast til
       Hide Video Description: Gjer videoen svart medan han held fram med å spele
     Auto Select Dubs: Spel av videoar på språk du ikkje kan lese, med dubbing
+    Data Saver:
+      Data Saver: "Datasparing"
+      Description: "Brukar mindre data med lågare videokvalitet, mindre miniatyrbilete og mindre bufring."
+      Off: "Av"
+      Metered: "På nettverk med datamåling"
+      Always: "Alltid"
+      Custom: "Tilpassa"
   Channel Settings:
     Channel Settings: Kanalinnstillingar
     Channel Settings Description: Hugs innstillingane du vel medan du ser på kvar einskild kanal, slik at dei blir brukte att neste gong du ser ein av videoane til kanalen.
@@ -1433,7 +1446,7 @@ Settings:
     Remember Search History: Hugs søkjehistorikken
     Cache Video Metadata: Metadatahistorikk
     Cache Video Metadata Tooltip: Tek vare på alle versjonar av støtta videometadata for videoar du opnar, mellom anna titlar, miniatyrbilete og skildringar. Tek òg vare på titlane som blir viste i abonnementsfeedane dine. Dette er slått av som standard fordi lagring av metadatahistorikk bruker meir diskplass.
-    Watched Percentage Threshold: Grense for når videoar blir merkte som sette
+    Watched Percentage Threshold: "Rekn videoar som sette etter"
     Watched Percentage Threshold Tooltip: Videoar blir merkte som sette når dei har nådd den valde prosentdelen og det står att høgst 2 minutt. Ved 0 % blir dei merkte når avspelinga tek til. Ved 100 % blir dei merkte når avspelinga er ferdig.
     Watched Progress Saving Mode:
       Modes:
@@ -1441,7 +1454,7 @@ Settings:
         Semi-auto: Halvautomatisk
         Never: Aldri
       Tooltip: Automatisk = Lagrar annakvart sekund medan ein video blir spela, kvar gong du går ut av ei videoside, når videoen blir sett på pause eller sluttar, og når det oppstår ein feil (til dømes ved avgrensing av førespurnader eller når visingsøkta er utgått). Halvautomatisk = Som Automatisk, men lagrar ikkje annakvart sekund eller når du går ut av videosida. Du kan òg lagre framdrifta manuelt med knappen Lagre visingsframdrift under videospelaren.
-    Save Watched Videos With Last Viewed Playlist: Lagre sette videoar med den sist viste spelelista
+    Save Watched Videos With Last Viewed Playlist: "Hugs spelelista du såg ein video i"
     Clear Search History and Cache: Tøm søkjehistorikken og mellomlageret
     Clear Video Metadata Cache: Tøm mellomlageret for videometadata
     Are you sure you want to clear the video metadata cache?: Er du sikker på at du vil tømme mellomlageret for videotitlar, miniatyrbilete og skildringar?
@@ -1469,7 +1482,7 @@ Settings:
     Clear Download History Confirmation: Tømme alle oppføringar om fullførte nedlastingar?
     Download Files Stay On Disk: Nedlasta filer blir verande på disken, men blir ikkje lenger viste på sida Nedlastingar.
     Clear Records: Tøm oppføringar
-    Replaceable Caches: Mellomlager som kan byggjast opp att
+    Replaceable Caches: "Mellombelse data"
     Application Caches: Appmellomlager
     Browser Caches: Nettlesarmellomlager
     Browser Caches Hint: HTTP-, GPU-, kode-, shader-, service-worker- og ordbokmellomlagera til Chromium.
@@ -1483,17 +1496,17 @@ Settings:
     Clear Subscription Feed Cache: Tøm mellomlageret for abonnement og straumar
     Clear Subscription Feed Cache Confirmation: Tømme mellomlageret for abonnement og straumar?
     Subscription Feed Cache Effect: Abonnementsstraumane kan sjå tomme ut til dei blir oppdaterte. Abonnementa og profilane dine blir ikkje endra.
-    Session Search Cache: Søkjemellomlager for økta
+    Session Search Cache: "Nylege søkjeresultat"
     In Memory: I minnet
     Session Search Cache Description: '{count} søk er mellomlagra i minnet for raskare navigering tilbake. Dette mellomlageret blir forkasta når OpenTubeX blir lukka. | {count} søk er mellomlagra i minnet for raskare navigering tilbake. Dette mellomlageret blir forkasta når OpenTubeX blir lukka.'
     Clear Session Search Cache: Tøm søkjemellomlageret for økta
     Clear Session Search Cache Confirmation: Tømme søkjemellomlageret for økta?
     Session Search Cache Effect: Mellomlagra resultatsider blir forkasta. Den lagra søkjehistorikken blir ikkje endra.
-    HTTP Cache: HTTP-mellomlager
+    HTTP Cache: "Nettverksmellomlager"
     HTTP Cache Description: Electron lagrar nettverkssvar på disken, slik at gjentekne førespurnader kan lastast utan å laste ned dei same dataa på nytt. OpenTubeX byggjer opp att mellomlageret ved behov.
     Managed By Electron: Handsama av Electron
-    Clear HTTP Cache: Tøm HTTP-mellomlageret
-    Clear HTTP Cache Confirmation: Tømme HTTP-mellomlageret til Electron?
+    Clear HTTP Cache: "Tøm nettverksmellomlageret"
+    Clear HTTP Cache Confirmation: "Vil du tømme nettverksmellomlageret?"
     HTTP Cache Effect: Bilete og andre nettverksressursar kan bli lasta saktare éin gong medan mellomlageret blir bygd opp att.
     Tab Image Cache: Faneminiatyrar og kanalavatarar
     Tab Image Cache Description: Lagrar førehandsvisingsbilete og kanalavatarar for opne og gjenoppretta faner. OpenTubeX byggjer dei opp att når fanene blir brukte.
@@ -1538,10 +1551,11 @@ Settings:
   Subscription Settings:
     Open Profile Manager: Opne profilbehandlar
     Refresh These Feeds Together: "Oppdater desse straumane saman"
+    Show in New Content Feed: "Vis i straumen med nytt innhald"
     Fetch Feed on Startup: Hent straumen ved oppstart
     Show New Content Feed: Vis straumen med nytt innhald
     RSS Feeds: RSS-straumar
-    Enable RSS Feeds: Slå på RSS-straumar for andre plattformer
+    Enable RSS Feeds: "Følg RSS-straumar frå andre nettstader"
     Manage RSS Feeds: Behandle RSS-straumar
     Show New Content Indicators: Vis merke for nytt innhald
     Show Scheduled Live Streams / Premieres First: Vis planlagde direktesendingar og premièrar først
@@ -1615,7 +1629,7 @@ Settings:
       Hide: Gøym
       Collapsed: Samanfalda
       Expanded: Utvida
-    Playing Interface Hide Delay: Forseinking før grensesnittet vert skjult under avspeling
+    Playing Interface Hide Delay: "Gøym kontrollane under avspeling etter"
     Hide Startup Splash: Gøym oppstartsskjerm
     Hide Header Sync Indicator: Gøym synkroniseringsindikatoren i apphovudet
     Hide Repeat Stats: Skjul gjentakingsstatistikk
@@ -1660,8 +1674,8 @@ Settings:
     Show Added Items: Vis element som er lagde til
     Show Player Controls: Vis avspelarkontrollar
     Show Video Title: Vis videotittel
-    Show Bottom Right Actions Dock: Vis handlingsfeltet nede til høgre
-    Paused Interface Hide Delay: Forseinking før grensesnittet blir gøymt ved pause
+    Show Bottom Right Actions Dock: "Vis handlingane nede til høgre"
+    Paused Interface Hide Delay: "Gøym kontrollane ved pause etter"
     Add: Legg til
     Remove: Fjern
     Rows:
@@ -1682,7 +1696,7 @@ Settings:
       Watched in Subscriptions: Sette videoar i abonnement
       Watched in Search and Recommendations: Sette videoar i søk og tilrådingar
       Startup Splash: Oppstartsskjerm
-      Header Sync Indicator: Synkroniseringsindikator i apphovudet
+      Header Sync Indicator: "Synkroniseringsstatus"
       Featured Channels: Framheva kanalar
       Likes and Dislikes: Videogunst
       Comment Likes: Kommentargunst
@@ -1697,6 +1711,14 @@ Settings:
       A-B Repeat: A-B-gjentaking
       Full Screen Video Title: Videotittel i fullt vindauge og på fullskjerm
     Show Watch Dates: Vis sjådatoar
+    Minimum Views in Search Results: Minste tal på visingar i søkjeresultat
+    Level:
+      Level: "Gøym distraksjonar"
+      Description: "Lett gøymer tilrådingar. Streng gøymer òg kommentarar, direktechat, tal på visingar, likarklikk og abonnentar, og Shorts-videoar."
+      Off: "Av"
+      Light: "Lett"
+      Strict: "Streng"
+      Custom: "Tilpassa"
   Data Settings:
     Backup separate profile data: "Denne tryggingskopien inneheld også dataa til {count} separat profil, som blir gjenoppretta i den profilen. | Denne tryggingskopien inneheld også dataa til {count} separate profilar, som blir gjenoppretta i desse profilane."
     Subscription cache file: "Denne fila mellomlagrar berre videoane frå abonnementa dine, ikkje kanalane. Vel profiles.db eller ein eksport av abonnement i staden."
@@ -1780,6 +1802,21 @@ Settings:
     Export: "Eksporter"
     Import backup formats: "Støtta format: OpenTubeX (.zip), NewPipe-tryggleikskopi (.zip)"
   Sync Settings:
+    Unsupported Sync Data: 'Ikkje-støtta eller ugyldige krypterte synkroniseringsdata'
+    Incorrect Privacy Passphrase: 'Feil passfrase for personvern eller skadde synkroniseringsdata'
+    Session Expired: 'Økta hos synkroniseringstenaren har gått ut. Logg inn att for å halde fram med synkroniseringa.'
+    Privacy Passphrase Too Short: 'Passfrasen for personvern må vere minst 12 teikn'
+    Privacy Passphrase Matches Password: 'Passfrasen for personvern må vere ulik kontopassordet'
+    Recovery Phrase Typo: 'Dette ser ut som ein gjenopprettingsfrase med ein skrivefeil. Sjekk kvart ord og rekkjefølgja.'
+    Server Temporarily Unavailable: 'Synkroniseringstenaren er mellombels utilgjengeleg (HTTP {status}). Synkroniseringa prøver att seinare.'
+    Server Timed Out: 'Førespurnaden til synkroniseringstenaren fekk tidsavbrot'
+    Changed During Sync:
+      Subscriptions: 'Abonnementa endra seg under synkroniseringa. Prøv att.'
+      Subscription Settings: 'Abonnementsinnstillingane endra seg under synkroniseringa. Prøv att.'
+      Profiles: 'Profilane endra seg under synkroniseringa. Prøv att.'
+      Playlist: 'Spelelista endra seg under synkroniseringa. Prøv att.'
+      Watch History: 'Sjåloggen endra seg under synkroniseringa. Prøv att.'
+    Newer Sync Data: 'Synkroniseringsdataa vart lagra av ein nyare versjon av OpenTubeX. Oppdater OpenTubeX på denne eininga for å synkronisere.'
     Signed Out After Restore: 'Synkroniseringa vart logga ut fordi desse appdataa vart gjenoppretta frå ein tryggleikskopi eller ei anna eining. Logg på igjen for å synkronisere denne eininga.'
     Revoke Session Tabs Warning: "Dei synkroniserte fanesetta til denne eininga vert òg sletta."
     Revoke Session Partial Failure: "Synkroniserte fanesett vart sletta, men tilbakekallinga kunne ikkje stadfestast. Prøv å tilbakekalle tilgangen på nytt."
@@ -1993,10 +2030,13 @@ Settings:
     DeArrow Settings: DeArrow
     Always Show DeArrow Badge: Vis alltid DeArrow-merke
     Segment Categories: Segmentkategoriar
+    Enable SponsorBlock Description: "Hoppar over sponsorsegment, intro og andre delar av videoar som SponsorBlock-fellesskapet har merkt."
+    Enable SponsorBlock Submission Description: "Lèt deg merkje segment i avspelaren for å dele dei med andre sjåarar."
   Return YouTube Dislike Settings:
     Return YouTube Dislike Settings: Return YouTube Dislike
     Enable Return YouTube Dislike: Slå på Return YouTube Dislike
     Return YouTube Dislike Url: API-URL
+    Enable Return YouTube Dislike Description: "Viser estimert tal på mislikingar frå Return YouTube Dislike-prosjektet."
   Parental Control Settings:
     Hide Uploader on Watch page: Gøym opplastaren på avspelingssida
     Disable Channel Links: Slå av kanallenkjer
@@ -2022,7 +2062,7 @@ Settings:
     Off: "Av"
   AiSList Settings:
     AiSList Settings: AiSList
-    Hide AI Slop Channels: Gøym kanalar med KI-søppel
+    Hide AI Slop Channels: "Gøym kanalar som legg ut lettvinte KI-videoar"
     Hide AI Slop Channels Tooltip: Gøymer kanalar på den fellesskapsdrivne AiSList-blokkeringslista (aisloplist.com) frå søkeresultat, På veg opp og tilrådingar, og merkjer videoar frå kanalar på åtvaringslista. Abonnement vert ikkje påverka. Listene vert lasta ned frå GitHub éin gong om dagen og gjeld berre resultat som er lasta inn med det lokale API-et.
     Downloading: Lastar ned listene…
     Failed to Download: Klarte ikkje å laste ned listene
@@ -2048,6 +2088,69 @@ Settings:
     Earn Channel Points: "Tén kanalpoeng og sjåarrekkjer"
     Synced: Synkronisert med Twitch
     Sync Failed: "Klarte ikkje å synkronisere med Twitch: {error}"
+  Advanced Options: "Avanserte alternativ"
+  Related Settings: "Relaterte innstillingar"
+  Turn Off Elsewhere: "Slå av «{setting}» under {location} for å endre dette."
+  Turn On Elsewhere: "Slå på «{setting}» under {location} for å endre dette."
+  Search Keywords:
+    SponsorBlock Settings:
+      Enable SponsorBlock: "reklame, annonsar, sponsorar, hopp over sponsorar, intro, outro, sjølvpromotering"
+      UseDeArrowTitles: "clickbait, klikkagn, villeiande titlar"
+      UseDeArrowThumbnails: "clickbait, klikkagn, villeiande miniatyrbilete"
+    Return YouTube Dislike Settings:
+      Enable Return YouTube Dislike: "mislikingar, dislikes, tal på mislikingar, vurderingar, tommel ned"
+    Theme Settings:
+      Theme and Colors: "mørk modus, lys modus, nattmodus, fargar"
+      Font Size: "tekststorleik, større tekst, mindre tekst, skrift"
+      UI Scale: "zoom, storleik, større, mindre"
+      TV Layout: "fjernsyn, TV, fjernkontroll, sofa"
+    Parental Control Settings:
+      Show Family Friendly Only: "born, ungar, familie, barnesikring, foreldrekontroll"
+    General Settings:
+      Locale Preference: "språk, visingsspråk, appspråk"
+      Reduced Motion:
+        Reduced Motion: "animasjonar, rørsle, rørslesjuke, reisesjuke"
+      Data Saver Thumbnails: "mobildata, spar data, datamåling, datakvote"
+      Check for Updates: "oppdatering, oppdater, ny versjon"
+      Default Landing Page: "startside, heimeside, framside"
+    Player Settings:
+      Default Quality:
+        Default Quality: "oppløysing, biletkvalitet, HD, 1080p, 4K"
+      Data Saver:
+        Data Saver: "mobildata, datamåling, bandbreidd, spar data, tregt internett"
+      Buffering:
+        Preset: "hakking, lagging, forseinking, jamn avspeling, mobildata, bufring"
+      Turn on Subtitles by Default: "undertekstar, teksting, CC"
+      Play Next Video: "autoavspeling, automatisk avspeling, neste video"
+      Autoplay Videos: "autoavspeling, automatisk avspeling, start avspeling"
+      Use YouTube-style Shorts: "reels, korte videoar, loddrette videoar"
+      Default Playback Rate: "fart, hastigheit, raskare, saktare"
+      Auto Picture in Picture:
+        Auto Picture in Picture: "PiP, bilete-i-bilete, flytande vindauge, minispelar"
+      Normalize Loudness: "volum, lydstyrke, høgt, lågt"
+    Privacy Settings:
+      Remember History: "visingshistorikk, sporing, personvern"
+    Proxy Settings:
+      Enable Tor / Proxy: "VPN, Tor, sensur, proxy, mellomtenar"
+    Download Settings:
+      Enable Downloads: "fråkopla, offline, lagre videoar, last ned"
+    Password Settings:
+      Set Password: "lås, PIN-kode, verne innstillingar"
+    Distraction Free Settings:
+      Level:
+        Level: "fokusmodus, minimalistisk, distraksjonar, tilrådingar, kommentarar"
+      Digital Wellbeing:
+        Grayscale: "svart-kvitt, gråtonar"
+        Daily Watch Time Limit: "skjermtid, tidsgrense, sjåartid"
+        Take a Break Reminder: "skjermtid, pause, ta ein pause"
+        Bedtime Reminder: "søvn, natt, leggjetid"
+      Blocked Items:
+        Blocked Items: "blokker, blokkeringsliste, svarteliste"
+      Hide Channels: "blokker kanalar, blokkeringsliste, svarteliste"
+    Sync Settings:
+      Enable Sync: "andre einingar, telefon, datamaskin, synkronisere"
+    Data Settings:
+      Export backup: "flytte til ny eining, lagre data, tryggingskopi"
 Tutorial:
   Skip: Hopp over
   Next: Neste
@@ -2078,6 +2181,9 @@ Tutorial:
     Description: Profilmenyen inneheld snøgginnstillingar, nedlastingar og alle andre innstillingar. Høgreklikk på menyen for å byta profil.
     Touch Description: Profilmenyen inneheld snøgginnstillingar, nedlastingar og alle andre innstillingar. Trykk og hald på menyen for å byta profil.
     Remote Description: Profilmenyen inneheld snøgginnstillingar, nedlastingar og alle andre innstillingar. Trykk og hald på menyen for å byta profil.
+  Platforms:
+    Title: Kva plattformer brukar du?
+    Description: I tillegg til YouTube kan OpenTubeX søkje og følgje kanalar på desse plattformene. Fjern avkryssinga for dei du ikkje brukar, så dei ikkje er i vegen. Du kan endre dette i Innstillingar når som helst.
 About:
   Project: Prosjekt
   Community: Fellesskap
@@ -2202,10 +2308,12 @@ Channel:
     Reveal Answers: Vis svara
     Hide Answers: Gøym svar
     Original post unavailable: "Det opphavlege innlegget er ikkje tilgjengeleg"
+    Post unavailable: "Dette innlegget er sletta eller finst ikkje"
     Members-only video hidden by OpenTubeX: "Video berre for medlemmer er gøymd av OpenTubeX"
     Video hidden by OpenTubeX because of its title: "Videoen er gøymd av OpenTubeX fordi tittelen inneheld gøymd tekst"
     Correct: "Rett"
     Incorrect: "Feil"
+    Post Load Error: Innlegget kunne ikkje lastast inn.
   Videos:
     This channel has videos but none could be displayed, try fetching more: "Denne kanalen har videoar, men ingen kunne visast. Prøv å hente fleire"
   Shows:
@@ -2213,6 +2321,7 @@ Channel:
     This channel does not currently have any shows: Denne kanalen har ingen seriar enno
   Show refresh errors: "Vis oppdateringsfeil"
   Track removed videos: Spor fjerna videoar
+  Tab Load Error: Denne fana kunne ikkje lastast inn.
 Video:
   RegionRestricted: 'Denne videoen er ikkje tilgjengeleg i landet ditt.'
   RegionRestrictedAvailableIn: 'Denne videoen er ikkje tilgjengeleg i landet ditt. Videoen er berre tilgjengeleg i {countries}.'
@@ -2254,6 +2363,7 @@ Video:
     Previous Version: Tidlegare {number}
     Empty: (tom)
   Fetching Streams: Hentar straumar med yt-dlp…
+  yt-dlp Rate Limit Fallback: "YouTube avgrensar førespurnader frå tilkoplinga di, så yt-dlp lasta inn denne videoen på ein annan måte, kanskje i lågare kvalitet."
   Waiting For Connection: "Fekk ikkje kontakt med tenaren. Prøver automatisk på nytt…"
   Retry Now: "Prøv på nytt no"
   Transcript:
@@ -2326,6 +2436,7 @@ Video:
   Close Live Chat Replay: Lukk opptaket av direktepraten
   Live Chat Settings: Innstillingar for direkteprat
   Show Live Chat Timestamps: Vis tidsstempel
+  Show Chat Badges: Vis merke
   Chat Emotes:
     Twitch: Twitch-emotes
     BetterTTV: BetterTTV-emotes
@@ -2656,6 +2767,9 @@ Video:
   IP block account hint: OpenTubeX kan òg spele av desse videoane med YouTube-kontoen din. Logg inn under Innstillingar > Kontoar og synkronisering.
   Retry With YouTube Account: Prøv igjen med YouTube-konto
   Watched On: Sett {date}
+  Expires: Går ut {time}
+  Muted Duration: 'Dempa: {duration}'
+  Video Title Unavailable: Videotittelen er ikkje tilgjengeleg
 Playlist:
   Playlist Already Preloaded: "Alle videoane i spelelista er allereie førehandslasta"
   Playlist Preload Progress: "Førehandslastar videoar: {completed} av {requested}"
@@ -2683,6 +2797,7 @@ Playlist:
   Unavailable videos are hidden: Utilgjengelege videoar er gøymde
   Add Playlist to Queue: "Legg til spelelista i køen"
   Playlist Added to Queue: "Spelelista er lagd til i køen"
+  Playlist Title Unavailable: Spelelistetittelen er ikkje tilgjengeleg
 Change Format:
   yt-dlp Error Template: "yt-dlp kunne ikkje hente straumane: {error}"
   Local Video File: Lokal videofil
@@ -2710,6 +2825,8 @@ Share:
   No YouTube Link: "Den delte teksten inneheld inga støtta YouTube-lenkje."
   Loading Video Information: "Lastar videoinformasjon…"
   Video Information Failed: "Klarte ikkje å laste videoinformasjon. Prøv igjen eller opne lenkja."
+  No YouTube Video: Den delte teksten inneheld inga lenkje til ein YouTube-video.
+  Playlist Not Found: Lag ei speleliste som delte videoar kan lagrast i.
   Share Link: "Del lenkje"
   Share failed: "Klarte ikkje å dele lenkja"
   Share Post: Del innlegget
@@ -2947,6 +3064,7 @@ Tooltips:
       Automatisk spelar dei fleste videoane via visionOS-klienten til YouTube, som startar raskare og støttar automatisk kvalitet. Direktesendingar og videoar han ikkje kan spela av, brukar SABR.
       Berre SABR brukar alltid nettklienten til YouTube, som startar seinare og ikkje har automatisk kvalitet.
     Title Lines: "Kortar ned video- og spelelistetitlar i lister og rutenett til valt tal på linjer med ein ellipse, for meir einsarta kort. Hald peikaren over ein tittel for å sjå heile."
+    Switch to New Tabs: "«Opna i ei ny fane» byter til den nye fana i staden for å opna henne i bakgrunnen. Midtklikk på ei lenkje opnar henne framleis i bakgrunnen."
     Close Window With Last Tab: 'Når dette er av, opnar lukking av den siste fana ei ny fane i staden, slik at vindauget held seg ope til du lukkar det.'
     Preferred Video Codec: |
       Automatisk føretrekkjer kodekar som eininga di kan dekode med maskinvare.
@@ -2980,8 +3098,10 @@ Tooltips:
     Proxy Videos Through Yattee Server: Sender video- og lydstraumar vidare gjennom tenaren. La dette vere på med mindre tenaren deler internettilkoplinga di, fordi YouTube berre leverer straumar til adressa som bad om dei. Miniatyrbilete blir alltid lasta direkte frå YouTube.
     Notifications: Vel korleis OpenTubeX varslar deg om direktesendingar, nye opplastingar og automatiske nedlastingar. Med System og i appen blir varsel viste i OpenTubeX medan du brukar det, og elles som systemvarsel, og bjella tek vare på dei. Av gøymer òg varselvala.
     Ignore System Haptics Setting: Vibrer ved lange trykk og rørsler sjølv når berøringstilbakemelding er slått av i Android-innstillingane.
+    Share Menu Playlist: Spelelisteoppføringa i delingsmenyen til systemet lagrar videoar i denne spelelista.
     Content Language: Språket YouTube omset videotitlar og -skildringar til, om dei har ei omsetjing, og brukar for datoar og tal. Gjeld berre det lokale API-et.
     Untranslated Languages: «Språk du kan lese» held på YouTube-omsetjingane av videotitlar, skildringar og kapittel, og av kanalskildringar, på andre språk. Du kan lese appspråket, innhaldsspråket og språka som er lagde til under «Omsetjing». Språket i ein video vert henta frå lyden når YouTube oppgjev det, elles vert det kjent att ut frå teksten. Kanalnamn held alltid på originalteksten.
+    Platforms You Use: OpenTubeX tilbyr søk, kanalsider og følging berre for dei avkryssa plattformene. Kanalar du følgjer på dei andre, blir lagra og kjem tilbake når du kryssar av plattforma deira igjen. YouTube er alltid på.
   Proxy Settings:
     IP Block Recovery Script Path: Filstien til skriptet som skal køyrast når ei IP-sperre vert oppdaga. OpenTubeX ventar til det er ferdig og lastar deretter inn videoen på nytt. Dersom reserveløysinga er slått på, køyrer skriptet berre når ho òg slår feil.
   Player Settings:
@@ -3005,7 +3125,6 @@ Tooltips:
     Voice-over Translation: Sender video-ID-en, lengda og det valde språket til den uoffisielle Yandex-tenesta for stemmeomsetjing når du ber om ei omsetjing. Av som standard.
     Hold to Speed Up: Hald inne mellomromstasten eller venstre museknapp over spelaren for å gonge den gjeldande avspelingsfarten mellombels med den valde verdien.
     Ambient Mode: Tonar videofargane inn i området rundt spelaren.
-    Default Volume: Er slått av medan Hugs lydstyrke er slått på. Slå av Hugs lydstyrke for å velje ei fast lydstyrke ved starten av kvar video.
     Parallel Segment Loading: |
       Kor mange video- og lydsegment som skal lastast inn samstundes før avspeling.
       Høgare verdiar kan hjelpe på treige eller ustabile samband, men brukar meir bandbreidd og minne.
@@ -3056,8 +3175,10 @@ Tooltips:
     Hide Videos, Playlists and Channels Containing Text: Skriv inn eit ord, ein del av eit ord eller ei setning, utan skilnad på store og små bokstavar, for å gøyme alle videoar, spelelister og kanalar med ein originaltittel som inneheld teksten. Dette gjeld i heile OpenTubeX, bortsett frå Historikk, Dine spelelister og videoar i spelelister.
     Hide Videos on Watch: Gøymer videoar du har sett, frå fanene Videoar, Shorts og Direkte på abonnements- og kanalsidene. Dette påverkar ikkje Heim-fana på kanalsider
     Show Watch Dates: Viser under sette videoar i videolister når du sist såg dei.
+    Minimum Views in Search Results: Gøymer videoar med færre visingar frå søkjeresultata og lastar inn fleire resultat for å erstatte dei. Videoar utan visingstal, direktesendingar, komande premierar, kanalar og spelelister er framleis synlege.
   Subscription Settings:
     Refresh These Feeds Together: "Når du oppdaterer ein av dei avkryssa straumane, blir dei andre avkryssa straumane oppdaterte rett etterpå. Automatiske oppdateringar følgjer framleis intervallet til kvar straum."
+    Show in New Content Feed: "Fana Nytt og delen Nytt sidan førre besøk på startsida viser berre dei avkryssa innhaldstypane."
     Fetch Feed on Startup: Når dette er slått på, hentar OpenTubeX automatisk abonnementsstraumen ved oppstart og når eit nytt vindauge vert opna.
     Show New Content Feed: Viser fana Ny med element frå abonnementsstraumen som ikkje fanst ved førre henting.
     Enable RSS Feeds: Viser ei RSS-fane på Abonnement-sida med elementa frå RSS- eller Atom-straumar, slik at du kan følgje skaparar på andre plattformer. Elementa vert opna med yt-dlp.
@@ -3080,8 +3201,8 @@ Tooltips:
     Only Show Important Notifications: Gøymer varsel i appen som berre stadfestar ei handling eller melder ein status, inkludert dei som tilbyr Angre. Feil, åtvaringar, påminningar du har sett opp, og varsel som ber deg ta eit val, som oppdateringsførespurnader, blir framleis viste. Framdrift for bakgrunnsoperasjonar, som oppdatering av abonnement, blir vist i den globale framdriftslinja i staden for som eit varsel. Systemvarsel blir ikkje påverka.
     Visible Search Suggestions: "Set kor mange oppføringar frå søkjeloggen og forslag søkjefeltet viser før lista må rullast. Lista går aldri forbi nedkanten av vindauget."
     Tab Width: Gjev alle fanene i den vassrette fanelinja same breidd. Automatisk tilpassar breidda på kvar fane til tittelen.
-    Thumbnail Size: "Skalerer videominiatyrbilete i rutenett og lister. Rutenett med eit fast tal kolonnar eller visingstypen Full breidd fyller i staden kvar rad, så der endrar han berre listeminiatyrbilete og Shorts. I vindauge på storleik med ein telefon er rutenettminiatyrbilete avgrensa til 100 %."
-    Playlist Thumbnail Size: "Skalerer videominiatyrbilete på spelelistesider. Rutenett med eit fast tal kolonnar eller visingstypen Full breidd fyller i staden kvar rad, så der endrar han berre listeminiatyrbilete og Shorts. I vindauge på storleik med ein telefon er rutenettminiatyrbilete avgrensa til 100 %."
+    Thumbnail Size: "Skalerer videominiatyrbilete i rutenett og lister. Rutenett med eit fast tal kolonnar eller oppsettet Full breidd fyller i staden kvar rad, så der endrar han berre listeminiatyrbilete og Shorts-videoar. I vindauge på storleik med ein telefon er rutenettminiatyrbilete avgrensa til 100 %."
+    Playlist Thumbnail Size: "Skalerer videominiatyrbilete på spelelistesider. Rutenett med eit fast tal kolonnar eller oppsettet Full breidd fyller i staden kvar rad, så der endrar han berre listeminiatyrbilete og Shorts-videoar. I vindauge på storleik med ein telefon er rutenettminiatyrbilete avgrensa til 100 %."
     UI Density: "Endrar avstanden i lister, menyar, sidefeltet og Innstillingar."
     Show Progress as Notification: Viser eit vedvarande varsel med framdrift i sanntid for bakgrunnsoperasjonar, til dømes oppdatering av abonnementsstraumen og nedlasting av administrerte verktøy, i staden for den globale framdriftslinja.
     Always Show Scrollbars: Held rullefelta synlege heile tida. Når dette er slått av, tonar dei ut kort tid etter at du sluttar å flytte musa, og kjem fram att så snart du flyttar henne.
@@ -3114,6 +3235,7 @@ Tag already exists: 'Emneordet "{tagName}" finst frå før'
 Hashtag:
   Hashtag: Emneknagg
   This hashtag does not currently have any videos: Denne emneknaggen har ingen videoar enno
+  Load Error: Videoane med denne emneknaggen kunne ikkje lastast inn.
 Moments Ago: nett no
 Yes, Delete: Ja, slett
 Yes, Restart: Ja, start på nytt
@@ -3183,8 +3305,8 @@ KeyboardShortcutPrompt:
   Play: Byt mellom avspeling og pause
   Large Fast Forward: Spol 10 sekund fram / Spol videoen fram ut frå den gjeldande avspelingsfarten
   Mute: Slå lyden av eller på
-  Decrease Video Speed: Senk videofarten med intervallet for avspelingsfart
-  Increase Video Speed: Auk videofarten med intervallet for avspelingsfart
+  Decrease Video Speed: "Senk videofarten etter stega for avspelingsfart"
+  Increase Video Speed: "Auk videofarten etter stega for avspelingsfart"
   Toggle Normal Playback Speed: Byt mellom 1x-fart og den førre avspelingsfarten
   Toggle Skip Silence: Slå overhopping av stille parti av eller på
   Set A-B Repeat Point A: Set punkt A for A-B-gjentaking
@@ -3497,6 +3619,19 @@ Native Permissions:
   Local Network Denied: "Løyve til einingar i nærleiken vart avvist."
   Local Network: "Finn einingar på det lokale nettverket og cast videoar til dei, og synkroniser innstillingar og data mellom einingar."
 
+# Entries of the Android share menu and the iOS share extension; they follow the system language.
+Share Menu:
+  Save to Favorites: Lagre i Favorittar
+  Save to Watch Later: Lagre i Sjå seinare
+  Save to Playlist: Lagre i speleliste
+  Save to Named Playlist: Lagre i {playlistName}
+  Add to Queue: Legg til i køen
+  Download: Last ned
+  Open: Opne i OpenTubeX
+  Cancel: Avbryt
+  No Link: Denne delinga inneheld inga lenkje.
+  Queued: OpenTubeX fullfører dette neste gong du opnar appen.
+
 # Short, single-line bottom-navigation labels; keep them readable in 64px slots.
 Mobile Navigation:
   home: "Heim"
@@ -3645,6 +3780,7 @@ Platforms:
     Highlight: "Høgdepunkt"
     Upload: "Opplastingar"
   Anonymous: "Anonym"
+  Category Name Unavailable: Kategorinamnet er ikkje tilgjengeleg
 YouTube Account:
   "{author} replied to {commentAuthor}": "{author} svarte {commentAuthor}"
   Like: "Lik"
@@ -3680,6 +3816,10 @@ Twitch Page:
   Twitch: "Twitch"
   Search: "Søk på Twitch"
   Search Placeholder: "Kategoriar og kanalar"
+  Following: "Fylgjer"
+  Offline: "Fråkopla"
+  No Followed Channels: "Du fylgjer ingen Twitch-kanalar enno."
+  No Followed Channels Live: "Ingen av kanalane du fylgjer, er direkte akkurat no."
 New Incognito Tab: Ny inkognitofane
 Incognito Tab: Inkognitofane
 Text Translation:

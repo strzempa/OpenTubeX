@@ -678,7 +678,7 @@ import { useWatchDate } from '../../composables/useWatchDate.js'
 import { thumbnailSizeSettingKey } from '../../composables/useThumbnailSizeSlider'
 import { useListType, useViewType } from '../../composables/useListType'
 import { useHideSubscriptionFeedType } from '../../composables/useHideSubscriptionFeedType'
-import { useResultChannelAvatar } from '../../composables/useResultChannelAvatar.js'
+import { getKnownResultChannelThumbnail, useResultChannelAvatar } from '../../composables/useResultChannelAvatar.js'
 import { formatDate, formatDateTime } from '../../helpers/dateFormat.js'
 import { getYoutubeVideoShareUrl } from '../../helpers/share'
 import { isTileMarkShortcut, tileKeyboardShortcutsKey } from '../../helpers/tileNavigation'
@@ -1103,6 +1103,11 @@ const { channelThumbnails } = useResultChannelAvatar(
   channelId,
   showChannelAvatar
 )
+
+/** The avatar the video's tab shows until its Watch page loads it */
+function getTabAvatar() {
+  return channelThumbnails.value[0] ?? getKnownResultChannelThumbnail(props.data, channelId.value)
+}
 
 const showPlaylists = computed(() => !store.getters.getHidePlaylists)
 // One-tap removal takes the place of Add to Playlist, which moves to the row menu,
@@ -1724,8 +1729,8 @@ const useMobileThumbnailActions = computed(() => process.env.IS_CAPACITOR || pho
 const mobilePlaylistPickerOpen = ref(false)
 const mobileThumbnailActions = computed(() => {
   const actions = []
-  // Desktop opens new tabs in the background already
-  if (process.env.IS_CAPACITOR && store.getters.getTabsEnabled) {
+  // Unless "Open in a New Tab" opens tabs in the background already
+  if ((process.env.IS_ELECTRON || process.env.IS_CAPACITOR) && !store.getters.getOpenNewTabsInBackground && store.getters.getTabsEnabled) {
     actions.push({
       label: t('Context Menu.Open in a Background Tab'),
       shortLabel: t('Context Menu.Background Tab'),
@@ -1971,10 +1976,10 @@ function handleOptionsClick(option) {
         query: watchPageLinkQuery.value,
         title: title.value,
         thumbnail: toastThumbnail.value,
+        avatar: getTabAvatar(),
         doCreateNewTab: option !== 'openNewWindow',
         doCreateNewWindow: option === 'openNewWindow',
-        // Like in browsers, desktop keeps the current tab in front
-        makeActive: option === 'openNewTab' && !process.env.IS_ELECTRON,
+        makeActive: option === 'openNewTab' && !store.getters.getOpenNewTabsInBackground,
         morphFrom: card.value
       })
       break
@@ -1983,6 +1988,7 @@ function handleOptionsClick(option) {
         path: `/watch/${id.value}`,
         query: watchPageLinkQuery.value,
         title: title.value,
+        avatar: getTabAvatar(),
         doCreateNewTab: true,
         incognito: true,
         morphFrom: card.value
@@ -2429,6 +2435,7 @@ async function handleWatchPageLinkClick(event) {
       path: `/watch/${id.value}`,
       query: watchPageLinkQuery.value,
       title: title.value,
+      avatar: getTabAvatar(),
       doCreateNewTab: true
     })
     return
@@ -2442,6 +2449,7 @@ async function handleWatchPageLinkClick(event) {
         path: `/watch/${id.value}`,
         query: watchPageLinkQuery.value,
         title: title.value,
+        avatar: getTabAvatar(),
         doCreateNewWindow: event.shiftKey,
         doCreateNewTab: !event.shiftKey,
         makeActive: false,

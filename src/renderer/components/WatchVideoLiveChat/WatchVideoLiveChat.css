@@ -116,34 +116,11 @@
   background-color: rgb(255 255 255 / 20%);
 }
 
-.messageContainer {
-  inline-size: 100%;
-  block-size: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.messageContainer.hasError {
-  flex-direction: column;
-  row-gap: 16px;
-}
-
 .watchingCount {
   font-weight: normal;
   margin-inline-start: 5px;
   font-size: 15px;
   color: var(--tertiary-text-color);
-}
-
-.message {
-  font-size: 18px;
-  color: var(--tertiary-text-color);
-  padding: 0;
-  margin: 0;
-  overflow-wrap: anywhere;
 }
 
 :deep(.liveChatEmoji) {
@@ -152,17 +129,12 @@
   margin-inline: 2px;
 }
 
-.errorIcon {
-  inline-size: 100%;
-  color: var(--tertiary-text-color);
-  font-size: 100px;
-}
-
-.enableLiveChat {
-  display: flex;
+/* Centered in the chat's height */
+.liveChatError,
+.liveChatMessage {
+  box-sizing: border-box;
+  block-size: 100%;
   justify-content: center;
-  align-items: center;
-  text-align: center;
 }
 
 .superChatComments {
@@ -222,9 +194,19 @@
 .channelName {
   color: var(--tertiary-text-color);
   font-weight: bold;
-  padding-inline-end: 5px;
+  /* stylelint-disable-next-line liberty/use-logical-spec */
+  padding-right: 5px;
   text-decoration: none;
 }
+
+/* Names take their direction from their content (`dir="auto"`), so physical
+   spacing keeps the gap before the message on the UI's side when the two differ. */
+/* stylelint-disable liberty/use-logical-spec */
+:dir(rtl) > .channelName {
+  padding-right: 0;
+  padding-left: 5px;
+}
+/* stylelint-enable liberty/use-logical-spec */
 
 .liveChatTimestamp {
   color: var(--tertiary-text-color);
@@ -332,6 +314,7 @@
 }
 
 .comment {
+  contain: layout style;
   inline-size: 100%;
   min-inline-size: 0;
   padding-block: 5px 7px;
@@ -405,6 +388,7 @@
      keep their width. */
   --live-chat-scrollbar-bleed: min(var(--live-chat-scrollbar-reserve), 12px);
 
+  contain: layout style;
   inline-size: calc(100% + var(--live-chat-scrollbar-bleed));
   min-inline-size: 0;
   margin-inline-end: calc(-1 * var(--live-chat-scrollbar-bleed));
@@ -445,23 +429,9 @@
 }
 
 .liveChatCommentList {
+  contain: layout style;
   display: flow-root;
   padding-inline-end: var(--live-chat-scrollbar-reserve);
-}
-
-/* Stays within SCROLL_TO_LIVE_HOLD_MS in WatchVideoLiveChat.vue. */
-.live-chat-message-enter-active {
-  transition: opacity var(--motion-fast-effects), transform var(--motion-fast-effects);
-}
-
-.live-chat-message-enter-from {
-  opacity: 0;
-  transform: translateY(0.6em);
-}
-
-:root[data-reduced-motion='reduce'] .live-chat-message-enter-from {
-  opacity: 1;
-  transform: none;
 }
 
 .fullscreenChat .liveChatBody {
@@ -492,10 +462,20 @@
   color: #2196f3;
 }
 
+/* stylelint-disable liberty/use-logical-spec */
+.channelName.owner {
+  margin-right: 2px;
+  padding-inline: 5px;
+}
+
+:dir(rtl) > .channelName.owner {
+  margin-right: 0;
+  margin-left: 2px;
+}
+/* stylelint-enable liberty/use-logical-spec */
+
 .owner {
-  margin-inline-end: 2px;
   padding-block: 1px;
-  padding-inline-start: 5px;
   background-color: var(--primary-color);
   border-radius: var(--shape-corner-extra-small);
   color: var(--text-with-main-color);

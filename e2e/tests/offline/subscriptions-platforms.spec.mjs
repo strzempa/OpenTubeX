@@ -422,7 +422,11 @@ test.describe('Channels on other platforms', () => {
       await platformsTab.click()
       const videos = page.locator('#subscriptionsPanel [data-platform-section="videos"] .h3Title')
       await expect(videos).toHaveText(['Streamer newest VOD', 'Streamer older VOD'])
+      const clips = page.locator('#subscriptionsPanel [data-platform-section="clips"] .h3Title')
+      await expect(clips).toHaveText(['Streamer clip'])
       user.videos.edges.unshift({ node: { id: '10013', title: 'Streamer brand new VOD', publishedAt: new Date(now - 60000).toISOString(), lengthSeconds: 90, previewThumbnailURL: 'https://twitch.example.test/vod.jpg' } })
+      // Twitch's clip service fails now and then, also when the clips load again
+      user.clips = null
 
       const menu = page.getByRole('menu', { name: 'Context menu' })
       let requestCount = requests.length
@@ -431,6 +435,8 @@ test.describe('Channels on other platforms', () => {
       await menu.getByRole('menuitem', { name: 'Reload Platforms' }).click()
       await expect.poll(() => requests.length).toBeGreaterThan(requestCount)
       await expect(videos).toHaveText(['Streamer brand new VOD', 'Streamer newest VOD', 'Streamer older VOD'])
+      // The channel keeps the clips it had
+      await expect(clips).toHaveText(['Streamer clip'])
 
       // The Platforms tab of the New feed has the same menu
       await page.locator('[data-subscription-feed-tab="all"]').click()
@@ -680,6 +686,34 @@ test.describe('Channels on other platforms', () => {
     await expect(results).toHaveText(['Chess'])
   })
 
+  test.describe('with followed Twitch channels', () => {
+    const GONE_CHANNEL = { id: '1003', login: 'gone', name: 'Gone', avatar: AVATAR }
+    test.use({ seed: { settings: { ...SETTINGS, followedChannels: [followed(OTHER_CHANNEL), followed(CHANNEL), followed(GONE_CHANNEL)] } } })
+
+    test('lists the followed channels on the Twitch page, the live ones first', async ({ page }) => {
+      const liveStream = { id: 'stream-1', title: 'Live right now', createdAt: new Date(now - 600000).toISOString(), viewersCount: 42, previewImageURL: 'https://twitch.example.test/live.jpg' }
+      // Twitch no longer knows the third channel
+      const requests = await mockTwitch(page, { [CHANNEL.id]: twitchUser(CHANNEL, { stream: liveStream }), [OTHER_CHANNEL.id]: twitchUser(OTHER_CHANNEL) })
+      await goTo(page, 'twitch')
+      await page.getByRole('tab', { name: 'Following' }).click()
+      await expect(page.locator(`${activeTab} [data-twitch-following="live"] .h3Title`)).toHaveText(['Live right now'])
+      await expect(page.locator(`${activeTab} [data-twitch-following="offline"] .h3Title`)).toHaveText(['Gone', 'Other'])
+      expect(requests.some(variables => variables.ids?.length === 3)).toBe(true)
+
+      // A search covers all of Twitch, so it moves on to the channels
+      const search = page.getByRole('searchbox', { name: 'Search Twitch' })
+      await search.fill('Other')
+      await search.press('Enter')
+      await expect(page.getByRole('tab', { name: 'Channels' })).toHaveAttribute('aria-selected', 'true')
+      await expect(page.locator(`${activeTab} .platformSearch .ft-list-item .h3Title`)).toHaveText(['Other'])
+
+      // Going back to the followed channels clears it
+      await page.getByRole('tab', { name: 'Following' }).click()
+      await expect(search).toHaveValue('')
+      await expect(page.locator(`${activeTab} [data-twitch-following="live"] .h3Title`)).toHaveText(['Live right now'])
+    })
+  })
+
   test.describe('with a followed channel and every YouTube feed hidden', () => {
     test.use({
       seed: {
@@ -917,6 +951,27 @@ test.describe('Channels on other platforms', () => {
       await expect(page.locator('#subscriptionsPanel [data-platform-section] > h3')).toHaveCount(0)
       await header.getByRole('button', { name: 'Show combined view' }).click()
       await expect(page.locator('#subscriptionsPanel [data-platform-section] > h3')).toHaveText(['Videos', 'Clips'])
+
+      // Channels on a platform the user stops using leave the feed and the
+      // channels page, but stay saved for when they use it again
+      await page.evaluate(() => window.$store.dispatch('updateDisabledPlatforms', ['twitch']))
+      await expect(page.locator('#subscriptionsPanel [data-platform-section]')).toHaveAttribute('data-platform-section', 'videos')
+      await expect(shown).toHaveText(['Makers newest video', 'Makers older video'])
+      await goTo(page, 'subscribedchannels')
+      await expect(rows.locator('.channelName')).toHaveText(['Makers'])
+      await page.getByRole('combobox', { name: 'Platform' }).click()
+      await expect(page.getByRole('option', { name: 'Twitch' })).toHaveCount(0)
+      await page.keyboard.press('Escape')
+      // Its channels can't be added either, and the hint names the platforms in use
+      await input.fill('https://www.twitch.tv/Other')
+      await input.press('Enter')
+      const hint = page.locator('.toast', { hasText: 'PeerTube' })
+      await expect(hint).toBeVisible()
+      await expect(hint).not.toContainText('Twitch')
+      expect(await page.evaluate(() => window.$store.getters.getFollowedChannels.map(channel => channel.name))).toEqual(['Streamer', 'Makers'])
+
+      await page.evaluate(() => window.$store.dispatch('updateDisabledPlatforms', []))
+      await expect(rows.locator('.channelName')).toHaveText(['Makers', 'Streamer'])
     })
   })
 

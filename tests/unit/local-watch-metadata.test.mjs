@@ -45,7 +45,7 @@ async function loadMetadata(info, avoidTranslation = 'disabled', options = {}) {
     getOembedTitle: options.getOembedTitle ?? (async () => null),
     showsOriginalText: options.showsOriginalText ?? (() => true),
     getOriginalVideoLanguage: () => undefined,
-    areLocalCommentsDisabled: () => true,
+    areLocalCommentsDisabled: options.areLocalCommentsDisabled ?? (() => true),
     parseLocalEndscreen: () => [],
     parseLocalVideoGames,
     parseLocalVideoDescriptionSections,
@@ -481,7 +481,7 @@ for (const state of ['cached', 'in flight']) {
     })
     // The video list starts this lookup for the original-language preference.
     const listTitle = getOembedTitle('testVideo01')
-    const finish = () => respond({ json: async () => ({ title: 'Original title' }) })
+    const finish = () => respond({ ok: true, status: 200, json: async () => ({ title: 'Original title' }) })
     if (state === 'cached') { finish(); await listTitle }
     const watch = await loadMetadata({ playability_status: { status: 'OK' }, basic_info: {}, page: [] }, 'entire_app', { getOembedTitle })
     assert.equal(watch.isLoading, false)
@@ -654,4 +654,26 @@ test('recognizes original description text whose links show a label', () => {
   assert.equal(isOriginalLocalText([link, text('\nExample: '), link], 'https://example.com/@ExampleClips\nExample: https://example.com/@Example'), true)
   const links = Array.from({ length: 30 }, () => [link, text(',')]).flat()
   assert.equal(isOriginalLocalText([...links, text('Übersetzt')], `${'https://example.com,'.repeat(30)}Original`), false)
+})
+
+test('preserves commentsDisabled until /next arrives', async () => {
+  const withoutNext = await loadMetadata({
+    playability_status: { status: 'OK' },
+    basic_info: { title: 'Video title' },
+    page: [{}],
+  }, 'disabled', {
+    areLocalCommentsDisabled: () => false,
+    watch: { commentsDisabled: true },
+  })
+  assert.equal(withoutNext.commentsDisabled, true)
+
+  const withNext = await loadMetadata({
+    playability_status: { status: 'OK' },
+    basic_info: { title: 'Video title' },
+    page: [{}, {}],
+  }, 'disabled', {
+    areLocalCommentsDisabled: () => true,
+    watch: { commentsDisabled: false },
+  })
+  assert.equal(withNext.commentsDisabled, true)
 })

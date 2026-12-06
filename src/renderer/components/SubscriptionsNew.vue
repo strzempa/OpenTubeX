@@ -5,11 +5,12 @@
     ref="otherFeed"
     class="newFeed"
   >
-    <FtFlexBox v-if="clearingVisibleContent || shownOtherSections.length === 0">
-      <p class="message">
-        {{ t('Subscriptions.No New Content') }}
-      </p>
-    </FtFlexBox>
+    <FtStatusMessage
+      v-if="clearingVisibleContent || shownOtherSections.length === 0"
+      tone="neutral"
+      :icon="['fas', 'check']"
+      :message="t('Subscriptions.No New Content')"
+    />
     <template v-if="!clearingVisibleContent">
       <section
         v-for="section in shownOtherSections"
@@ -41,10 +42,11 @@
     </template>
   </div>
   <SubscriptionsTabUi
-    v-else-if="!clearingVisibleContent"
+    v-else
     ref="feed"
     v-bind="$attrs"
     class="newFeed"
+    :hide-entries="clearingVisibleContent"
     :is-loading="isLoading"
     :video-list="displayedEntries"
     :data-overrides="newFeedDataOverrides"
@@ -147,16 +149,6 @@
       </Transition>
     </template>
   </SubscriptionsTabUi>
-  <SubscriptionsTabUi
-    v-else
-    v-bind="$attrs"
-    class="newFeed"
-    :error-feeds="errorFeeds"
-    :only-show-new="true"
-    :track-global-refresh="false"
-    :show-loading-placeholder="false"
-    @refresh="refreshNewContent"
-  />
   <FtPrompt
     v-if="showRefreshWarning"
     theme="readable-width"
@@ -179,9 +171,9 @@ import { useI18n } from 'vue-i18n'
 
 import FtAutoGrid from './FtAutoGrid/FtAutoGrid.vue'
 import FtElementList from './FtElementList/FtElementList.vue'
-import FtFlexBox from './ft-flex-box/ft-flex-box.vue'
 import FtListFeedItem from './FtListFeedItem/FtListFeedItem.vue'
 import FtPrompt from './FtPrompt/FtPrompt.vue'
+import FtStatusMessage from './FtStatusMessage/FtStatusMessage.vue'
 import SubscriptionsTabUi from './SubscriptionsTabUi/SubscriptionsTabUi.vue'
 
 import store from '../store/index'
@@ -192,6 +184,7 @@ import { useFollowedRssFeedItems } from '../composables/useFollowedRssFeedItems'
 import { useKeepAliveEffectScope } from '../composables/useKeepAliveEffectScope'
 import { useSubscriptionChannelUpdates } from '../composables/useSubscriptionChannelUpdates'
 import { useRefreshAllSubscriptionFeeds } from '../composables/useRefreshAllSubscriptionFeeds'
+import { getNewSubscriptionFeedSources, isNewSubscriptionFeedContentType } from '../helpers/newSubscriptionFeed'
 import { getNewSubscriptionFeedOptions, useSubscriptionsNewFeedContent } from '../helpers/sharedNewSubscriptionFeed'
 import { MAX_INCREMENTAL_SUBSCRIPTION_FEED_ENTRIES } from '../helpers/subscription-channels'
 import { applyAnimationSpeed } from '../helpers/animationSpeed'
@@ -252,11 +245,14 @@ async function markAllAsSeen(markSeen) {
       // but the requested seen marks still need to be saved.
       if (removalAnimation === animation) {
         clearingVisibleContent.value = true
+        // The feed stays mounted to show the empty message, which would
+        // otherwise enter hidden and appear only after saving.
+        animation.cancel()
       }
     } else {
       clearingVisibleContent.value = true
     }
-    // Dispose the whole feed before updating its entries. Hundreds of
+    // Dispose the whole list before updating its entries. Hundreds of
     // individual Vue leave hooks otherwise each force their own reflow.
     await nextTick()
     await markSeen()
@@ -279,7 +275,11 @@ const {
   refresh,
   showRefreshWarning
 } = useRefreshAllSubscriptionFeeds()
-const errorFeeds = computed(() => enabledFeeds.value.map(feed => feed.category))
+/** The refresh covers every enabled feed, but the New feed shows only the types the user includes */
+const newFeedSources = computed(() => getNewSubscriptionFeedSources(store.getters))
+const errorFeeds = computed(() => newFeedSources.value.map(feed => feed.category))
+const includesRssFeeds = computed(() => isNewSubscriptionFeedContentType(store.getters, 'feeds'))
+const includesPlatforms = computed(() => isNewSubscriptionFeedContentType(store.getters, 'platforms'))
 
 const sortBy = computed(() => {
   return store.getters.getNewSubscriptionFeedSortBy === 'oldest' ? 'oldest' : 'newest'
@@ -333,7 +333,8 @@ watch([
     store.getters.getHideSubscriptionsShorts,
     store.getters.getHideSubscriptionsLive,
     store.getters.getHideSubscriptionsCommunity,
-    store.getters.getUseRssFeeds
+    store.getters.getUseRssFeeds,
+    store.getters.getNewSubscriptionFeedExcludedTypes
   ].join(',')
 ], () => {
   if (cachedContentDuringRefresh.value !== null) {
@@ -372,6 +373,7 @@ const displayedEntries = computed(() => {
 const enableRssFeeds = computed(() => supportsYtDlp && store.getters.getEnableRssFeeds)
 const { feeds: rssFeeds, feedAvatars: rssFeedAvatars, items: rssItems } = useFollowedRssFeedItems(() => enableRssFeeds.value)
 const newRssItems = computed(() => {
+  if (!includesRssFeeds.value) return []
   store.getters.getHistoryEntriesRevision // eslint-disable-line no-unused-expressions
   const historyCache = toRaw(store.getters.getHistoryCacheById)
   const items = rssItems.value.filter(item => item.isNew === true && !isExternalMediaWatched(item.url, historyCache))
@@ -383,6 +385,7 @@ const platformChannels = computed(() => getFollowedChannels())
 const platformAvatars = computed(() => new Map(platformChannels.value.map(channel => [getPlatformChannelKey(channel), channel.avatar ?? null])))
 // Clips come from viewers, so only live streams and uploads are new content
 const newPlatformItems = computed(() => {
+  if (!includesPlatforms.value) return []
   store.getters.getHistoryEntriesRevision // eslint-disable-line no-unused-expressions
   const historyCache = toRaw(store.getters.getHistoryCacheById)
   const keys = new Set(platformChannels.value.map(getPlatformChannelKey))
@@ -420,10 +423,11 @@ const otherSections = computed(() => [
     seenMarks: null
   }
 ])
-// The tab of another platform, or the combined feed while every subscription feed is hidden
+// The tab of another platform, or the combined feed while it includes no subscription feed
 const showsOnlyOtherItems = computed(() => {
   return props.activeCategory === 'feeds' || props.activeCategory === 'platforms' ||
-    (showCombinedView.value && (enableRssFeeds.value || platformChannels.value.length > 0) && enabledFeeds.value.length === 0)
+    (showCombinedView.value && newFeedSources.value.length === 0 &&
+      ((enableRssFeeds.value && includesRssFeeds.value) || (platformChannels.value.length > 0 && includesPlatforms.value)))
 })
 const shownOtherSections = computed(() => otherSections.value.filter(section => (
   section.items.length > 0 && (showCombinedView.value || section.id === props.activeCategory)
@@ -509,11 +513,6 @@ defineExpose({
 </script>
 
 <style scoped>
-.message {
-  margin-block: 16px 0;
-  color: var(--tertiary-text-color);
-}
-
 .mediaSection,
 .postsSection {
   margin-block-start: 8px;

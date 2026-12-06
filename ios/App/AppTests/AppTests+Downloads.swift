@@ -126,7 +126,7 @@ extension AppTests {
         _ = try await evaluate("(() => { const input=document.querySelector('.commandPalette input'); input.value='palette native fixture'; input.dispatchEvent(new Event('input',{bubbles:true})); return true })()")
         try await wait("document.querySelectorAll('.commandPalette [role=option]').length > 0 && Array.from(document.querySelectorAll('.commandPalette [role=option]')).some(option=>option.querySelector('small')?.textContent.includes('Downloads'))")
         _ = try await evaluate("Array.from(document.querySelectorAll('.commandPalette [role=option]')).find(option=>option.querySelector('small')?.textContent.includes('Downloads')).click(); true")
-        let controller = try XCTUnwrap(webView.window?.rootViewController)
+        let controller = try rootController
         var nativePlayer: AVPlayerViewController?
         for _ in 0..<60 {
             nativePlayer = controller.presentedViewController as? AVPlayerViewController
@@ -185,8 +185,8 @@ extension AppTests {
         _ = try await evaluate("testStore.dispatch('updateEnableDownloads', true); testStore.dispatch('showSettingsWindow'); true")
         try await wait("!!document.querySelector('.settingsMenu button[data-section=download]')")
         _ = try await evaluate("document.querySelector('.settingsMenu button[data-section=download]').click(); true")
-        try await wait("Array.from(document.querySelectorAll('.section[data-section=download] button')).some(button=>button.textContent.includes('Manage Download Templates'))")
-        _ = try await evaluate("Array.from(document.querySelectorAll('.section[data-section=download] button')).find(button=>button.textContent.includes('Manage Download Templates')).click(); true")
+        try await wait("Array.from(document.querySelectorAll('.section[data-section=download] button')).some(button=>button.textContent.includes('Manage download templates'))")
+        _ = try await evaluate("Array.from(document.querySelectorAll('.section[data-section=download] button')).find(button=>button.textContent.includes('Manage download templates')).click(); true")
         try await wait("!!document.querySelector('.templateManagerHeader select')")
         let options = try await evaluate("Array.from(document.querySelector('.templateManagerHeader select').options).map(option=>option.textContent).join(' ')") as? String
         XCTAssertTrue(options?.contains("MP3") == true)
@@ -798,7 +798,7 @@ extension AppTests {
             "return (await Capacitor.Plugins.YtDlp.share({id})).ok",
             arguments: ["id": id]) as? Bool
         XCTAssertEqual(shared, true)
-        let controller = try XCTUnwrap(webView.window?.rootViewController)
+        let controller = try rootController
         try await waitForNative { controller.presentedViewController is UIActivityViewController }
         if let activity = controller.presentedViewController { try await dismiss(activity) }
         let played = try await webView.callPageScript(
@@ -814,6 +814,10 @@ extension AppTests {
         XCTAssertGreaterThan(player.player?.currentTime().seconds ?? 0, 0.1)
         try await dismiss(player)
         _ = try await webView.callPageScript("await testStore.dispatch('showSettingsWindow', 'downloads')")
+        // On an iPad, the window would cover the pages of the following tests.
+        addTeardownBlock { @MainActor [weak self] in
+            _ = try? await self?.webView.callPageScript("await testStore.dispatch('hideSettingsWindow')")
+        }
         let playButton = "Array.from(document.querySelectorAll('.downloadRow')).find(row => row.querySelector('h3')?.textContent.trim() === 'Fixture')?.querySelector('button[title=\"Play download\"], button[title=\"Download wiedergeben\"]')"
         try await wait("(() => { const button = \(playButton); if (!button) return false; const rect = button.getBoundingClientRect(); return rect.width > 0 && rect.height > 0 && rect.left < innerWidth && rect.right > 0 && rect.top < innerHeight && rect.bottom > 0 && getComputedStyle(button).visibility === 'visible' && Number(getComputedStyle(button.closest('.settingsWindow')).opacity) > 0.9; })()")
         let attachment = XCTAttachment(image: try await webView.takeSnapshot(configuration: nil))
@@ -999,14 +1003,15 @@ extension AppTests {
 
     func testYtDlpLiveExternalPlayback() async throws {
         try await openApplication()
+        try await closeEarlierPlayers()
         let mediaURL = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
         _ = try await webView.callPageScript(
             "await testRouter.push({path: '/external-media', query: {url}})",
             arguments: ["url": mediaURL])
-        try await wait("!!document.querySelector('video')", timeout: 90)
-        try await wait("document.querySelector('video')?.readyState >= 2", timeout: 90)
-        _ = try await evaluate("document.querySelector('video').play(); true")
-        try await wait("document.querySelector('video').currentTime > 1", timeout: 30)
+        try await wait("!!iosVisibleVideo()", timeout: 90)
+        try await wait("iosVisibleVideo()?.readyState >= 2", timeout: 90)
+        _ = try await evaluate("iosVisibleVideo().play(); true")
+        try await wait("iosVisibleVideo().currentTime > 1", timeout: 30)
         let attachment = XCTAttachment(image: try await webView.takeSnapshot(configuration: nil))
         attachment.name = "iOS external yt-dlp playback"
         attachment.lifetime = .keepAlways
@@ -1015,6 +1020,7 @@ extension AppTests {
 
     func testYtDlpLiveYouTubePlayback() async throws {
         try await openApplication()
+        try await closeEarlierPlayers()
         let original = try await webView.callPageScript(
             "return testStore.getters.getVideoPlaybackEngine") as? String
         _ = try await webView.callPageScript("""
@@ -1037,12 +1043,12 @@ extension AppTests {
             "await testRouter.push('/subscriptions'); await testStore.dispatch('updateVideoPlaybackEngine', 'yt-dlp'); await testRouter.push('/watch/jNQXAC9IVRw')",
             arguments: [:])
         do {
-            try await wait("(() => { const url = document.querySelector('video')?.currentSrc; return url?.startsWith('capacitor://localhost/_opentubex_media/') || url?.startsWith('blob:capacitor://localhost/'); })()", timeout: 90)
-            try await wait("document.querySelector('video')?.readyState >= 2", timeout: 90)
-            _ = try await evaluate("document.querySelector('video').play(); true")
-            try await wait("document.querySelector('video').currentTime > 1", timeout: 30)
+            try await wait("(() => { const url = iosVisibleVideo()?.currentSrc; return url?.startsWith('capacitor://localhost/_opentubex_media/') || url?.startsWith('blob:capacitor://localhost/'); })()", timeout: 90)
+            try await wait("iosVisibleVideo()?.readyState >= 2", timeout: 90)
+            _ = try await evaluate("iosVisibleVideo().play(); true")
+            try await wait("iosVisibleVideo().currentTime > 1", timeout: 30)
             let source = try await webView.callPageScript(
-                "return document.querySelector('video').currentSrc") as? String
+                "return iosVisibleVideo().currentSrc") as? String
             XCTAssertTrue(source?.hasPrefix("capacitor://localhost/_opentubex_media/") == true ||
                           source?.hasPrefix("blob:capacitor://localhost/") == true,
                           "Expected yt-dlp's native media stream, got \(source ?? "none")")
@@ -1068,7 +1074,12 @@ extension AppTests {
 
     func testYtDlpConcurrentPlaybackAndDownload() async throws {
         try await openApplication()
-        let body = Data(repeating: 42, count: 4 * 1024 * 1024)
+        try await closeEarlierPlayers()
+        // At a steady 400 KB/s for minutes, the download still runs however long
+        // the external video takes to start. A steady rate also keeps yt-dlp's
+        // reads short, and with them how long cancelling takes.
+        let chunk = Data(repeating: 42, count: 16 * 1024)
+        let chunks = 8192
         let listener = try makeLoopbackListener()
         listener.newConnectionHandler = { connection in
             connection.start(queue: .global())
@@ -1076,17 +1087,16 @@ extension AppTests {
                 guard let request = data.flatMap({ String(data: $0, encoding: .utf8) }) else {
                     connection.cancel(); return
                 }
-                let headers = "HTTP/1.1 200 OK\r\nContent-Type: video/mp4\r\nContent-Length: \(body.count)\r\nConnection: close\r\n\r\n"
+                let headers = "HTTP/1.1 200 OK\r\nContent-Type: video/mp4\r\nContent-Length: \(chunks * chunk.count)\r\nConnection: close\r\n\r\n"
                 if request.hasPrefix("HEAD ") {
                     connection.send(content: Data(headers.utf8), completion: .contentProcessed { _ in connection.cancel() })
                     return
                 }
-                func send(_ offset: Int) {
-                    guard offset < body.count else { connection.cancel(); return }
-                    let end = min(offset + 16 * 1024, body.count)
-                    connection.send(content: body.subdata(in: offset..<end), completion: .contentProcessed { error in
+                func send(_ index: Int) {
+                    guard index < chunks else { connection.cancel(); return }
+                    connection.send(content: chunk, completion: .contentProcessed { error in
                         if error != nil { connection.cancel(); return }
-                        DispatchQueue.global().asyncAfter(deadline: .now() + 0.04) { send(end) }
+                        DispatchQueue.global().asyncAfter(deadline: .now() + 0.04) { send(index + 1) }
                     })
                 }
                 connection.send(content: Data(headers.utf8), completion: .contentProcessed { error in
@@ -1111,22 +1121,42 @@ extension AppTests {
             "return await Capacitor.Plugins.YtDlp.download({args: ['--no-playlist',url], payload: {mode: 'video', externalUrl: url, title: 'Concurrent fixture'}})",
             arguments: ["url": url]) as? [String: Any]
         let id = try XCTUnwrap(started?["id"] as? Int)
-        try await wait("!!document.querySelector('#app')")
-        let mediaURL = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-        _ = try await webView.callPageScript(
-            "await testRouter.push({path: '/external-media', query: {url}})",
-            arguments: ["url": mediaURL])
-        try await wait("document.querySelector('video')?.readyState >= 2", timeout: 90)
-        _ = try await evaluate("document.querySelector('video').play(); true")
-        try await wait("document.querySelector('video').currentTime > 1", timeout: 30)
-        let listed = try await webView.callPageScript(
-            "return await Capacitor.Plugins.YtDlp.list()") as? [String: Any]
-        let record = (listed?["downloads"] as? [[String: Any]])?.first(where: { $0["id"] as? Int == id })
-        XCTAssertEqual(record?["status"] as? String, "downloading", String(describing: record))
-        XCTAssertGreaterThan(record?["percent"] as? Double ?? 0, 0)
-        _ = try await webView.callPageScript(
-            "return await Capacitor.Plugins.YtDlp.control({id, action: 'cancel'})",
-            arguments: ["id": id])
+        // Cancelling and clearing removes the download only once it has stopped,
+        // so it no longer holds the only download slot when later tests start
+        // theirs, also when this test fails first.
+        func stopDownload() async throws -> Bool {
+            _ = try await webView.callPageScript(
+                "return await Capacitor.Plugins.YtDlp.control({id, action: 'cancel'})",
+                arguments: ["id": id])
+            for _ in 0..<120 {
+                let removed = try await webView.callPageScript(
+                    "await Capacitor.Plugins.YtDlp.clear({ids: [id]}); return !(await Capacitor.Plugins.YtDlp.list()).downloads.some(d => d.id === id)",
+                    arguments: ["id": id]) as? Bool == true
+                if removed { return true }
+                try await Task.sleep(nanoseconds: 250_000_000)
+            }
+            return false
+        }
+        do {
+            try await wait("!!document.querySelector('#app')")
+            let mediaURL = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+            _ = try await webView.callPageScript(
+                "await testRouter.push({path: '/external-media', query: {url}})",
+                arguments: ["url": mediaURL])
+            try await wait("iosVisibleVideo()?.readyState >= 2", timeout: 90)
+            _ = try await evaluate("iosVisibleVideo().play(); true")
+            try await wait("iosVisibleVideo().currentTime > 1", timeout: 30)
+            let listed = try await webView.callPageScript(
+                "return await Capacitor.Plugins.YtDlp.list()") as? [String: Any]
+            let record = (listed?["downloads"] as? [[String: Any]])?.first(where: { $0["id"] as? Int == id })
+            XCTAssertEqual(record?["status"] as? String, "downloading", String(describing: record))
+            XCTAssertGreaterThan(record?["percent"] as? Double ?? 0, 0)
+        } catch {
+            _ = try? await stopDownload()
+            throw error
+        }
+        let removed = try await stopDownload()
+        XCTAssertTrue(removed, "The cancelled download must stop")
     }
 
     func testYtDlpLiveYouTubeDownload() async throws {
@@ -1212,7 +1242,7 @@ extension AppTests {
             "return (await Capacitor.Plugins.YtDlp.play({id})).ok",
             arguments: ["id": audioId]) as? Bool
         XCTAssertEqual(played, true)
-        let controller = try XCTUnwrap(webView.window?.rootViewController)
+        let controller = try rootController
         try await waitForNative { controller.presentedViewController is AVPlayerViewController }
         let audioPlayer = try XCTUnwrap(controller.presentedViewController as? AVPlayerViewController)
         for _ in 0..<40 {
@@ -1271,7 +1301,7 @@ extension AppTests {
             "return (await Capacitor.Plugins.YtDlp.play({id})).ok",
             arguments: ["id": id]) as? Bool
         XCTAssertEqual(played, true)
-        let controller = try XCTUnwrap(webView.window?.rootViewController)
+        let controller = try rootController
         try await waitForNative { controller.presentedViewController is AVPlayerViewController }
         let player = try XCTUnwrap(controller.presentedViewController as? AVPlayerViewController)
         for _ in 0..<40 {
@@ -1304,7 +1334,7 @@ extension AppTests {
         try await wait("!!document.querySelector('.section[data-section=download] .ftPathPicker input')")
 
         // Tapping the read-only Download Folder field itself must open the native picker.
-        let controller = try XCTUnwrap(webView.window?.rootViewController)
+        let controller = try rootController
         _ = try await evaluate("document.querySelector('.section[data-section=download] .ftPathPicker input').click(); true")
         try await waitForNative { controller.presentedViewController != nil }
         let firstPicker = try XCTUnwrap(controller.presentedViewController as? UIDocumentPickerViewController)
