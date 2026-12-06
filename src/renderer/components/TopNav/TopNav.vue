@@ -241,7 +241,7 @@
             :icon="minimizedSettingsWindowIcon"
           />
         </button>
-        <FtNotificationCenter v-if="supportsNotificationHistory && store.getters.getNotificationMode === 'both' && !tvLayout" />
+        <FtNotificationCenter v-if="supportsNotificationHistory && store.getters.getNotificationMode === 'both' && !tvLayout && !hidesNotificationCenter" />
         <button
           v-if="showDownloadsButton && !headerShortcutsOverflow"
           type="button"
@@ -593,6 +593,8 @@ function historyForward(offset) {
 }
 
 const isElectron = process.env.IS_ELECTRON
+// The macOS app shows notifications in Notification Center only, without the header's bell.
+const hidesNotificationCenter = isElectron && process.platform === 'darwin'
 const enableDownloads = computed(() => store.getters.getEnableDownloads)
 const moveDownloadsToAppHeader = computed(() => store.getters.getMoveDownloadsToAppHeader)
 const moveSettingsToAppHeader = computed(() => store.getters.getMoveSettingsToAppHeader)

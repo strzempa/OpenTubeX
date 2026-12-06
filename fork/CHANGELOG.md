@@ -6,6 +6,7 @@ Format: one section per day; one line per change with its commit, or per officia
 
 ## 2026-12-06
 
+- Header: no notification bell in the macOS app.
 - Merged official `development` up to `954a69619` (266 commits). Conflicts resolved in Home, Subscriptions, default settings, locales, the iOS workflow and the Xcode project. Kept the fork's Home cards with the official status messages and Retry button, the refresh-interval picker in the restructured Subscriptions header, hourly refresh defaults beside the official `newSubscriptionFeedExcludedTypes`, and the `OpenTubeX iPhone & iPad` scheme. Removed `hideRecommendationDetails` from the new official focus presets and its strings again.
 - Added this changelog and [CUSTOMIZATIONS.md](CUSTOMIZATIONS.md), and the `fork-customization` and `fork-sync-upstream` skills in `.claude/skills`.
 

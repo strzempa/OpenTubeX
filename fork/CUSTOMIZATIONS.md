@@ -53,6 +53,11 @@ The refresh widget in the Subscriptions header has a picker for how often the op
 ### Home button beside back and forward
 - Files: `src/renderer/components/TopNav/TopNav.vue`, `TopNav.scss`.
 
+### No notification bell in the macOS app
+The macOS app leaves the bell (in-app notification history) out of the header; notifications still show in macOS Notification Center. Other platforms keep it.
+- Files: `src/renderer/components/TopNav/TopNav.vue` (`hidesNotificationCenter`).
+- Keep: E2E tests that open the bell (`notification-center.spec.mjs` and others) run on Linux in CI; on a Mac they cannot find it.
+
 ### Taller horizontal tab bars with 14px titles
 Tabs are 36px tall; the top bar is 38px and the bottom bar 40px. Vertical tabs keep 12px titles.
 - Files: `src/renderer/App.css` (`--top-tab-bar-height`, `--bottom-tab-bar-height`), `src/renderer/components/TabBar/TabBar.css`, `SortableTab.vue`.
