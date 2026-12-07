@@ -354,6 +354,7 @@ import { usePhoneLayout } from '../../composables/usePhoneLayout'
 import { usesCapacitorTabletLayout } from '../../helpers/capacitorLayout'
 import { getNotificationThumbnailUrl, supportsNotificationHistory } from '../../helpers/notificationHistory'
 import { waitForLoadedPageTitle } from '../../helpers/loadedPageTitles'
+import { isChildActive } from '../../helpers/householdProfiles'
 
 const { t } = useI18n()
 const syncing = computed(() => store.getters.getSyncServerStatus === 'syncing')
@@ -1028,6 +1029,8 @@ async function getSearchDestination(rawQueryText, selectedSearchSettings = null)
  * @param {object | null} selectedSearchSettings
  */
 function getTextSearchDestination(queryText, selectedSearchSettings) {
+  // A household child searches only its own channels.
+  if (isChildActive()) return { path: `/childsearch/${encodeURIComponent(queryText)}` }
   const settings = selectedSearchSettings ?? searchSettings.value
   return {
     path: `/search/${encodeURIComponent(queryText)}`,

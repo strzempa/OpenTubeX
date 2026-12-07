@@ -2,11 +2,29 @@
   <SubscriptionsTabUi
     ref="tabUi"
     :is-loading="isLoading"
-    :video-list="videoList"
+    :video-list="shownVideoList"
     :attempted-fetch="attemptedFetch"
     refresh-tab="videos"
     @refresh="loadVideosForSubscriptionsFromRemote"
-  />
+  >
+    <template
+      v-if="favoriteVideos.length > 0"
+      #before-list
+    >
+      <h3 class="feedSection">
+        <FtIcon :icon="['fas', 'heart-filled']" />
+        {{ sectionTitles.favorites }}
+      </h3>
+      <FtElementList
+        :data="favoriteVideos"
+        subscription-feed-type="videos"
+        :use-channels-hidden-preference="false"
+      />
+      <h3 class="feedSection">
+        {{ sectionTitles.all }}
+      </h3>
+    </template>
+  </SubscriptionsTabUi>
 </template>
 
 <script setup>
@@ -24,7 +42,10 @@ import {
 } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import { FtIcon } from '@opentubex/icons'
+
 import SubscriptionsTabUi from './SubscriptionsTabUi/SubscriptionsTabUi.vue'
+import FtElementList from './FtElementList/FtElementList.vue'
 
 import store from '../store/index'
 
@@ -40,6 +61,7 @@ import {
   MAX_INCREMENTAL_SUBSCRIPTION_FEED_ENTRIES
 } from '../helpers/subscription-channels'
 import { useTabContext } from '../tabs/TabContext'
+import { household, isPolish } from '../helpers/householdProfiles'
 
 const { locale, t } = useI18n()
 const { isTabPresented } = useTabContext()
@@ -49,6 +71,29 @@ useKeepAliveEffectScope()
 const isLoading = ref(true)
 const videoList = shallowRef([])
 const attemptedFetch = ref(false)
+
+/** How many of the newest videos from favorite channels show above the rest, as in the Apple TV app */
+const FAVORITE_VIDEOS = 8
+
+/** The newest videos of the household profile's favorite channels */
+const favoriteVideos = computed(() => {
+  const favoriteIds = new Set(household.favorites)
+  if (favoriteIds.size === 0) return []
+  return videoList.value
+    .filter(video => favoriteIds.has(video.authorId) && video.isShort !== true && !video.isUpcoming)
+    .slice(0, FAVORITE_VIDEOS)
+})
+
+const sectionTitles = computed(() => isPolish()
+  ? { favorites: 'Ulubione', all: 'Wszystkie subskrypcje' }
+  : { favorites: 'Favorites', all: 'All subscriptions' })
+
+/** Everything else, older favorites included */
+const shownVideoList = computed(() => {
+  if (favoriteVideos.value.length === 0) return videoList.value
+  const shown = new Set(favoriteVideos.value.map(video => video.videoId))
+  return videoList.value.filter(video => !shown.has(video.videoId))
+})
 /** @type {import('vue').Ref<number | null>} */
 const lastRemoteRefreshSuccessTimestamp = ref(null)
 const dateFormat = computed(() => store.getters.getDateFormat)
@@ -396,3 +441,16 @@ defineExpose({
   hasNewContent
 })
 </script>
+
+<style scoped>
+.feedSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: 8px 12px;
+}
+
+.feedSection svg {
+  color: var(--primary-color);
+}
+</style>

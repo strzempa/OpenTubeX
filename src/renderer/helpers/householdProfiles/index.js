@@ -21,6 +21,7 @@ const LOCATION_KEY = 'opentubex.household.location'
 const PROFILES_KEY = 'opentubex.household.profiles'
 const BASES_KEY = 'opentubex.household.bases'
 const LOCKOUT_KEY = 'opentubex.household.lockedUntil'
+const FAVORITES_KEY = 'opentubex.household.favorites'
 /** Changes are batched, as playback saves its progress every few seconds. */
 const PUSH_DELAY_MS = 20_000
 /** Picks up what the Apple TV changed while this profile stays open. */
@@ -30,7 +31,9 @@ const LOCKOUT_MS = 5 * 60_000
 export const GUEST = '.guest'
 
 const CHILD_SETTINGS = {
-  hideSearchBar: true,
+  // Search finds only the profile's channels (`/childsearch`), without YouTube's suggestions.
+  hideSearchBar: false,
+  enableSearchSuggestions: false,
   hideUnsubscribeButton: true,
   showFamilyFriendlyOnly: true,
   hideChannelShorts: true,
@@ -45,7 +48,7 @@ const CHILD_SETTINGS = {
 
 /** Pages a child may open; a channel only when subscribed to it. */
 const CHILD_PATHS = [/^\/subscriptions(\/|$)/, /^\/subscribedchannels(\/|$)/, /^\/history(\/|$)/, /^\/userplaylists(\/|$)/,
-  /^\/playlist\//, /^\/watch\//]
+  /^\/playlist\//, /^\/watch\//, /^\/childsearch\//]
 
 export const household = reactive({
   /** Whether this device shows household profiles: the Android app in the TV layout. */
@@ -61,6 +64,8 @@ export const household = reactive({
   current: null,
   syncing: false,
   lastSync: 0,
+  /** The open profile's favorite channels from the Apple TV app, shown first in Subscriptions */
+  favorites: /** @type {string[]} */ ([]),
 })
 
 let store = null
@@ -186,6 +191,7 @@ async function activate(profileId) {
 export async function enterGuest() {
   stopTimers()
   household.current = GUEST
+  household.favorites = []
   household.pickerOpen = false
   await activate(MAIN_PROFILE_ID)
 }
@@ -213,6 +219,7 @@ export async function enterProfile(profile) {
     await store.dispatch('updateProfileDetails', { profileId: id, details: { name: existing.name, bgColor: existing.bgColor, textColor: existing.textColor, icon } })
   }
   household.current = profile.name
+  household.favorites = readJson(FAVORITES_KEY, {})[profile.name] ?? []
   household.pickerOpen = false
   await activate(id)
   if (profile.kind === 'child') await applyChildSettings()
@@ -287,6 +294,10 @@ async function syncCurrent() {
     }
     const appProfile = store.getters.profileById(id)
     if (!appProfile || household.current !== profile.name) return
+    if (remote) {
+      household.favorites = remote.favorites
+      writeJson(FAVORITES_KEY, { ...readJson(FAVORITES_KEY, {}), [profile.name]: remote.favorites })
+    }
 
     const remoteById = new Map((remote?.subscriptions ?? []).map(channel => [channel.id, channel]))
     const localById = new Map(appProfile.subscriptions.map(channel => [channel.id, channel]))
@@ -370,7 +381,9 @@ function enforceChildPage() {
   const presented = presentedRoute()
   const path = presented?.route?.path
   if (!presented || typeof path !== 'string' || childMayOpen(path)) return
-  navigation.replace(presented.tabId, '/subscriptions')
+  // Searches, such as a tag in a description, search only the child's channels.
+  const search = path.match(/^\/search\/([^?]+)/)
+  navigation.replace(presented.tabId, search ? `/childsearch/${search[1]}` : '/subscriptions')
 }
 
 export function isPolish() {

@@ -118,7 +118,9 @@ In the TV layout of the Android app (Fire TV, Android TV), a "Who's watching?" s
 
 ### Child profiles on Android TV look like the Apple TV app's
 
-- A child profile's navigation has only Subscriptions, Playlists, Channels and History (`navigationItems` in `CHILD_SETTINGS`, `helpers/householdProfiles/index.js`).
+- A child profile's navigation has only Search, Subscriptions, Playlists, Channels and History (`navigationItems` in `CHILD_SETTINGS`, `helpers/householdProfiles/index.js`).
+- A child's search finds only its own channels, without YouTube's suggestions: `/childsearch/:query` (`views/HouseholdChildSearch`, route in `router/index.js`) matches channel names, then titles of the videos already in the feed cache and history, then each channel's own YouTube search where the channel still has one (`helpers/householdProfiles/childSearch.js`). `getTextSearchDestination` in `TopNav.vue` sends a child there, and other `/search/` links are redirected by `enforceChildPage`.
+- Subscriptions shows "Favorites" first: the 8 newest videos of the profile's favorite channels from the Apple TV app's `library.json`, then "All subscriptions" (`SubscriptionsVideos.vue`, `household.favorites`).
 - Children get no Settings: the rail hides its Settings button and notification bell (`TvNavRail.vue`), the Settings window closes if anything opens it, and the profile button opens "Who's watching?" instead of the quick settings (`toggleMenu` and `openProfilePanelFromContextMenu` in `FtQuickSettingsMenu.vue`).
 
 ### Dark theme and reachable prompts on the TV layout

@@ -62,6 +62,7 @@ const UserPlaylists = createAsyncRoute(() => Promise.all([
 ]).then(([view]) => view))
 const History = createAsyncRoute(() => import('../views/History/History.vue'))
 const SearchPage = createAsyncRoute(() => import('../views/SearchPage/SearchPage.vue'))
+const HouseholdChildSearch = createAsyncRoute(() => import('../views/HouseholdChildSearch/HouseholdChildSearch.vue'))
 const Playlist = createAsyncRoute(() => import('../views/Playlist/Playlist.vue'))
 const Channel = createAsyncRoute(() => import('../views/Channel/Channel.vue'))
 const Watch = createAsyncRoute(() => import('../views/Watch/Watch.vue'))
@@ -199,6 +200,11 @@ export const routes = [
   // window. Released builds also had routes for them, so restored and synced
   // tabs can still hold these paths.
   ...['/settings', '/settings/profile', '/downloads', '/about'].map(path => ({ path, redirect: '/' })),
+  {
+    // A household child profile's search, which only searches its channels
+    path: '/childsearch/:query',
+    component: HouseholdChildSearch
+  },
   {
     path: '/search/:query',
     meta: {
