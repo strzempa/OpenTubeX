@@ -292,6 +292,8 @@ repositories {
 dependencies {
     implementation "com.squareup.okhttp3:okhttp:5.5.1"
     implementation "org.brotli:dec:0.1.2"
+    // Household profiles on the SMB share the fork's Apple TV app uses.
+    implementation "eu.agno3.jcifs:jcifs-ng:2.1.10"
     testImplementation "com.squareup.okhttp3:mockwebserver:5.5.1"
     // Lite builds still compile the yt-dlp code paths, which BuildConfig.BUNDLES_YT_DLP disables.
     def ytDlpConfiguration = liteBuild ? 'compileOnly' : 'implementation'

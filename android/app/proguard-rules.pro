@@ -16,3 +16,12 @@
 -keep class org.apache.commons.compress.archivers.zip.** implements org.apache.commons.compress.archivers.zip.ZipExtraField {
     public <init>();
 }
+
+# jcifs-ng (household profiles on SMB network storage) loads its protocol classes and
+# BouncyCastle's MD4 by name, and refers to optional classes Android doesn't have.
+-keep class jcifs.** { *; }
+-keep class org.bouncycastle.** { *; }
+-dontwarn jcifs.**
+-dontwarn org.bouncycastle.**
+-dontwarn javax.servlet.**
+-dontwarn org.slf4j.**

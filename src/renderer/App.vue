@@ -672,6 +672,7 @@
         </button>
       </div>
     </div>
+    <HouseholdProfilePicker v-if="isAndroid" />
   </div>
 </template>
 
@@ -873,6 +874,9 @@ import { collapseSeparators } from './helpers/menuSeparators'
 import { supportsYouTubeAccount } from './helpers/youtube-account-state'
 import { holdWindowedLists } from './helpers/windowedList'
 import WatchVideoDownloadPrompt from './components/WatchVideoDownloadPrompt/lazyWatchVideoDownloadPrompt'
+// Fork: household profiles shared with the fork's Apple TV app.
+import HouseholdProfilePicker from './components/HouseholdProfilePicker/HouseholdProfilePicker.vue'
+import { household, startHouseholdProfiles } from './helpers/householdProfiles/index'
 
 const SharedYoutubeLinkPrompt = defineAsyncComponent(() => import('./components/SharedYoutubeLinkPrompt/SharedYoutubeLinkPrompt.vue'))
 const FtAddToPlaylistDropdown = defineAsyncComponent(() => import('./components/FtAddToPlaylistDropdown/FtAddToPlaylistDropdown.vue'))
@@ -2056,6 +2060,12 @@ if (isElectron) {
   })
 }
 
+// The profile picker replaces the welcome tour on a TV with household profiles,
+// including for each household profile that starts with settings of its own.
+watch(() => household.available && showTutorial.value, (shown) => {
+  if (shown) completeTutorial()
+})
+
 async function completeTutorial() {
   store.commit('setTutorialStep', null)
 
@@ -2067,6 +2077,7 @@ async function completeTutorial() {
 }
 
 let removeInternetConnectivitySettingsListener = null
+let stopHouseholdProfiles = null
 let removeIosContextMenu = null
 let removeShimmerVisibility = null
 
@@ -2329,6 +2340,10 @@ onMounted(async () => {
 
     dataReady.value = true
 
+    if (isAndroid && !appUnmounted) {
+      stopHouseholdProfiles = startHouseholdProfiles({ store, navigation })
+    }
+
     if (process.env.IS_ELECTRON) {
       // Prompts teleport into .app, which renders once data is ready.
       nextTick(() => {
@@ -2441,6 +2456,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   appUnmounted = true
+  stopHouseholdProfiles?.()
   cancelPageSwipe()
   removeShimmerVisibility?.()
   removeInternetConnectivitySettingsListener?.()

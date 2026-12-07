@@ -136,6 +136,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AndroidHttpPlugin.class);
         registerPlugin(VoiceOverHttpPlugin.class);
         registerPlugin(AndroidSharePlugin.class);
+        registerPlugin(NetworkStoragePlugin.class);
         registerPlugin(HomeWidgetsPlugin.class);
         registerPlugin(AppLockPlugin.class);
         // Android recreates an activity with the intent that first opened it, and
