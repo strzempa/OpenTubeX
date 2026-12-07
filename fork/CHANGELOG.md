@@ -7,6 +7,7 @@ Format: one section per day; one line per change with its commit, or per officia
 ## 2026-12-07
 
 - Android TV: "Who's watching?" with the household profiles from the Apple TV app's network storage (PIN for adults, child limits, Guest without storage), synced with the same `library.json`.
+- Android TV: dark theme instead of the TV's light system theme, and the remote reaches the buttons of prompts such as the yt-dlp update.
 
 ## 2026-12-06
 

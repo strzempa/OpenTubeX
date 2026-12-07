@@ -85,8 +85,9 @@
 
 <script setup>
 import { FtIcon } from '@opentubex/icons'
-import { computed, onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 import store from '../../store'
+import { focusWithRemote } from '../../helpers/gamepadNavigation'
 import FtEmbeddedProgress from '../FtEmbeddedProgress/FtEmbeddedProgress.vue'
 import FtButton from '../FtButton/FtButton.vue'
 import FtRetryImage from '../FtRetryImage.vue'
@@ -159,13 +160,60 @@ function onRowKeydown(event) {
   close()
 }
 
+const MODAL_SELECTOR = '[role="dialog"][aria-modal="true"], dialog:modal'
+/** @type {MutationObserver | null} */
+let modalObserver = null
+/** Where the focus was before a TV prompt took it, to give it back */
+/** @type {HTMLElement | null} */
+let focusBeforePrompt = null
+
+/**
+ * A TV remote moves only between neighbours, and a toast floats over the
+ * page, so a toast that waits for an answer takes the focus to its main button.
+ */
+async function focusPromptOnTv() {
+  if (!document.documentElement.classList.contains('appTvLayout') ||
+    Number.isFinite(props.toast.duration) || props.toast.buttons.length === 0) { return }
+
+  await nextTick()
+  // A modal over the page, such as the profile picker, keeps the focus first.
+  if (document.querySelector(MODAL_SELECTOR) !== null) {
+    modalObserver = new MutationObserver(() => {
+      if (document.querySelector(MODAL_SELECTOR) !== null) { return }
+      modalObserver?.disconnect()
+      modalObserver = null
+      focusPromptOnTv()
+    })
+    modalObserver.observe(document.body, { childList: true, subtree: true })
+    return
+  }
+  const buttons = slot.value?.querySelectorAll('.toastActions button') ?? []
+  const index = Math.max(0, props.toast.buttons.findIndex(button => button.primary))
+  const button = buttons[index] ?? buttons[0]
+  if (!(button instanceof HTMLElement)) { return }
+
+  focusBeforePrompt = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  focusWithRemote(button)
+}
+
+function restoreFocusAfterPrompt() {
+  modalObserver?.disconnect()
+  modalObserver = null
+  const active = document.activeElement
+  const focusLeftWithToast = active === null || active === document.body || (slot.value?.contains(active) ?? false)
+  if (focusBeforePrompt?.isConnected && focusLeftWithToast) focusWithRemote(focusBeforePrompt)
+  focusBeforePrompt = null
+}
+
 onMounted(() => {
   row = slot.value?.parentElement ?? null
   row?.addEventListener('keydown', onRowKeydown)
+  focusPromptOnTv()
 })
 
 onBeforeUnmount(() => {
   row?.removeEventListener('keydown', onRowKeydown)
+  restoreFocusAfterPrompt()
 })
 
 function performAction() {

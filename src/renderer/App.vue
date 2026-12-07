@@ -2765,6 +2765,11 @@ if (isElectron) {
 }
 
 watch(baseTheme, updateTheme)
+// TVs report a light system theme, which lights up the living room, so the
+// TV layout on Android follows the system's dark theme instead.
+watch(() => isAndroid && dataReady.value && tvLayout.value && baseTheme.value === 'system', useDark => {
+  if (useDark) store.dispatch('updateBaseTheme', store.getters.getSystemDarkTheme)
+}, { immediate: true })
 watch(() => store.getters.getMaterialSeedColor, updateTheme)
 watch(() => store.getters.getSignalAccentColor, updateTheme)
 watch(appFont, updateAppFont)

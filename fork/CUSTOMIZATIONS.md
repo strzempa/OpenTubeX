@@ -116,6 +116,11 @@ In the TV layout of the Android app (Fire TV, Android TV), a "Who's watching?" s
 - Keep: the files must stay readable by the Apple TV app: dates without fractions of a second, `isLive` on every video, unknown fields kept. If the official app reworks profile switching (`setActiveProfile`, `loadDataScope`), the separate-profile datastores or the tab navigation service, re-check the picker's guard and the child page check.
 - Build: `pnpm run capacitor:sync:android`, then `./android/gradlew --project-dir android :app:assembleNightly -PtestAbi=armeabi-v7a` for a 32-bit Fire TV, and `adb install -r android/app/build/outputs/apk/nightly/app-nightly.apk`.
 
+### Dark theme and reachable prompts on the TV layout
+
+- A TV layout on Android that follows the system theme switches to the system dark theme, because TVs report a light one (`App.vue`, the watch after `watch(baseTheme, updateTheme)`). Choosing a light theme by hand still sticks.
+- A toast that waits for an answer, such as the yt-dlp update, takes the remote's focus to its main button once no modal (the profile picker) is open, keeps it among its buttons, and gives it back when it closes (`FtToast/FtToastItem.vue`, `TOAST_LAYER_SELECTOR` in `helpers/gamepadNavigation.js`). Keep both when official changes touch toasts or remote navigation.
+
 ## Tests the fork changed
 
 The fork's E2E and unit tests follow its behavior: `e2e/tests/offline/home.spec.mjs`, `home-recommendations.spec.mjs`, `navigation-latency.spec.mjs`, `navigation-responsiveness.spec.mjs`, `offline-downloads.spec.mjs`, `player-time-display.spec.mjs`, `scheduled-backups.spec.mjs`, `subscriptions-header-layout.spec.mjs`, `e2e/helpers/app.mjs`, `e2e/helpers/player.mjs`, and `tests/unit/home-*.test.mjs`, `household-library-file.test.mjs`, `recommendations.test.mjs`, `scheduled-backups.test.mjs`, `settings-migrations.test.mjs`, `setting-presets.test.mjs`, `player-ui-configure.test.mjs`, `ios-build-identity.test.mjs`. When an official change conflicts with them, keep the fork's expectations and take the official ones everywhere else.

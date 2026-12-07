@@ -41,6 +41,9 @@ const GAMEPAD_LAYER_SELECTOR = [
   // The TV layout's search, which opens over the page
   '.topNav.tvLayout.phoneSearchOpen',
 ].join(',')
+// A toast the focus went into keeps it among its buttons until it closes,
+// since a remote cannot reach the page it floats over without leaving it.
+const TOAST_LAYER_SELECTOR = '.toast-slot'
 // The page of the tab that is shown
 const PAGE_SELECTOR = '.tabContent[aria-hidden="false"]'
 // Gamepads and TV remotes seek and play from the video itself, so it is a focus stop.
@@ -868,7 +871,7 @@ function keepOneStopPerListItem(elements) {
  */
 function getNavigationRoot() {
   const activeLayer = document.activeElement instanceof HTMLElement
-    ? document.activeElement.closest(GAMEPAD_LAYER_SELECTOR)
+    ? document.activeElement.closest(`${GAMEPAD_LAYER_SELECTOR}, ${TOAST_LAYER_SELECTOR}`)
     : null
   if (activeLayer !== null) return activeLayer
   const visibleLayer = Array.from(document.querySelectorAll(GAMEPAD_LAYER_SELECTOR))
