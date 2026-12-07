@@ -273,7 +273,8 @@ public class AndroidUiPlugin extends Plugin {
     // Android draws the page scrollbar inside the WebView's padding, which the page ignores.
     @PluginMethod
     public void setPageScrollbarInsetTop(PluginCall call) {
-        int inset = Math.max(0, call.getInt("inset", 0));
+        // Fire OS's WebView places its video SurfaceView below the padding, which would cut the picture short.
+        int inset = StartupBackground.FIRE_OS ? 0 : Math.max(0, call.getInt("inset", 0));
         getActivity().runOnUiThread(() -> {
             android.webkit.WebView view = getBridge().getWebView();
             view.setPadding(view.getPaddingLeft(), inset, view.getPaddingRight(), view.getPaddingBottom());
@@ -302,6 +303,16 @@ public class AndroidUiPlugin extends Plugin {
                     : brightness > 127.5 ? UiModeManager.MODE_NIGHT_NO : UiModeManager.MODE_NIGHT_YES);
             }
             StartupBackground.apply(getActivity().getWindow(), color);
+            call.resolve();
+        });
+    }
+
+    /** Lets Fire OS's video, drawn behind the window, show while the player fills the window. */
+    @PluginMethod
+    public void setVideoHole(PluginCall call) {
+        boolean enabled = Boolean.TRUE.equals(call.getBoolean("enabled", false));
+        getActivity().runOnUiThread(() -> {
+            StartupBackground.setVideoHole(getActivity().getWindow(), getContext(), enabled);
             call.resolve();
         });
     }

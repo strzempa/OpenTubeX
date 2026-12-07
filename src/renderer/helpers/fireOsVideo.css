@@ -1,0 +1,20 @@
+/* Fire OS's WebView (Fire TV) draws video in a SurfaceView behind the window,
+   so the picture only shows where nothing is painted over it. While the player
+   fills the window, android-television.js asks AndroidUiPlugin to make the
+   window transparent, and the page paints nothing but the player's controls.
+   Inline players stay black there. */
+:root.fireOsVideoOverlay.appPlayerFullWindow,
+:root.fireOsVideoOverlay.appPlayerFullWindow body,
+:root.fireOsVideoOverlay.appPlayerFullWindow .shaka-video-container {
+  background: transparent !important;
+}
+
+:root.fireOsVideoOverlay.appPlayerFullWindow body::before,
+:root.fireOsVideoOverlay.appPlayerFullWindow .app::before {
+  display: none !important;
+}
+
+/* The navigation would otherwise show through the transparent player. */
+:root.fireOsVideoOverlay.appPlayerFullWindow .tvNavRail {
+  visibility: hidden;
+}

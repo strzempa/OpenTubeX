@@ -184,6 +184,9 @@ public class MainActivity extends BridgeActivity {
         // Render small text at its CSS size like Electron and iOS instead of
         // WebView's default 8px minimum, which distorts scaled-down previews.
         getBridge().getWebView().getSettings().setMinimumFontSize(1);
+        // Fire OS's WebView draws video in a SurfaceView behind the window,
+        // which shows only where the window is transparent (StartupBackground.setVideoHole).
+        if (StartupBackground.FIRE_OS) getWindow().setFormat(android.graphics.PixelFormat.TRANSLUCENT);
         // Capacitor falls back to addJavascriptInterface when the modern,
         // top-frame-only bridge is unavailable. Fail closed instead of
         // exposing native plugins to untrusted subframes.

@@ -7,6 +7,7 @@ Format: one section per day; one line per change with its commit, or per officia
 ## 2026-12-07
 
 - Android TV: "Who's watching?" with the household profiles from the Apple TV app's network storage (PIN for adults, child limits, Guest without storage), synced with the same `library.json`.
+- Fire TV: videos show their picture again instead of a black screen with sound (Amazon WebView draws video behind the window).
 - Android TV: Favorites from the Apple TV app at the top of Subscriptions, and a child's search that finds only its own channels.
 - Android TV: a child profile has only the Apple TV app's tabs (Subscriptions, Playlists, Channels, History), no Settings, and its profile button switches profiles.
 - Android TV: dark theme instead of the TV's light system theme, and the remote reaches the buttons of prompts such as the yt-dlp update.

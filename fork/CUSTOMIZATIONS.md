@@ -123,6 +123,10 @@ In the TV layout of the Android app (Fire TV, Android TV), a "Who's watching?" s
 - Subscriptions shows "Favorites" first: the 8 newest videos of the profile's favorite channels from the Apple TV app's `library.json`, then "All subscriptions" (`SubscriptionsVideos.vue`, `household.favorites`).
 - Children get no Settings: the rail hides its Settings button and notification bell (`TvNavRail.vue`), the Settings window closes if anything opens it, and the profile button opens "Who's watching?" instead of the quick settings (`toggleMenu` and `openProfilePanelFromContextMenu` in `FtQuickSettingsMenu.vue`).
 
+### Video on Fire TV
+
+Fire OS's WebView (Amazon WebView) draws video in a SurfaceView behind the app's window, so the picture was black with sound only. On Amazon devices the window is translucent (`MainActivity.java`). While the player fills the window, `startup/android-television.js` calls `AndroidUi.setVideoHole`, which makes the window background transparent (`StartupBackground.setVideoHole`), and `helpers/fireOsVideo.css` (bundled in `_scripts/rspack.capacitor.config.js`) clears the page's backgrounds and hides the TV rail. The WebView keeps no top padding there (`setPageScrollbarInsetTop`), because Amazon's SurfaceView is laid out below it and lost the bottom of the picture. Inline players stay black on Fire TV. Keep all of it when official changes touch the window background, the page backdrop or the player's full-window mode.
+
 ### Dark theme and reachable prompts on the TV layout
 
 - A TV layout on Android that follows the system theme switches to the system dark theme, because TVs report a light one (`App.vue`, the watch after `watch(baseTheme, updateTheme)`). Choosing a light theme by hand still sticks.
