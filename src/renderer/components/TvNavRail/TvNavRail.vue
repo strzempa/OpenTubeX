@@ -112,6 +112,7 @@
         <span class="tvNavLabel">{{ t('Tab Organizer.Title') }}</span>
       </button>
       <button
+        v-if="!isChildActive()"
         ref="settingsButton"
         type="button"
         class="tvNavItem"
@@ -127,7 +128,7 @@
         <span class="tvNavLabel">{{ t('Settings.Settings') }}</span>
       </button>
       <div
-        v-if="supportsNotificationHistory && store.getters.getNotificationMode === 'both'"
+        v-if="supportsNotificationHistory && store.getters.getNotificationMode === 'both' && !isChildActive()"
         class="tvNavItem tvProfileItem tvNotificationItem"
       >
         <FtNotificationCenter />
@@ -163,6 +164,7 @@ import { useNavigationItems } from '../../composables/useNavigationItems'
 import { usePinnedNavigation } from '../../composables/usePinnedNavigation'
 import { supportsNotificationHistory } from '../../helpers/notificationHistory'
 import { translateProfileName } from '../../helpers/profileSwitching'
+import { isChildActive } from '../../helpers/householdProfiles'
 
 const { t } = useI18n()
 const navigationItems = useNavigationItems()

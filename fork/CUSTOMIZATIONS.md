@@ -116,6 +116,11 @@ In the TV layout of the Android app (Fire TV, Android TV), a "Who's watching?" s
 - Keep: the files must stay readable by the Apple TV app: dates without fractions of a second, `isLive` on every video, unknown fields kept. If the official app reworks profile switching (`setActiveProfile`, `loadDataScope`), the separate-profile datastores or the tab navigation service, re-check the picker's guard and the child page check.
 - Build: `pnpm run capacitor:sync:android`, then `./android/gradlew --project-dir android :app:assembleNightly -PtestAbi=armeabi-v7a` for a 32-bit Fire TV, and `adb install -r android/app/build/outputs/apk/nightly/app-nightly.apk`.
 
+### Child profiles on Android TV look like the Apple TV app's
+
+- A child profile's navigation has only Subscriptions, Playlists, Channels and History (`navigationItems` in `CHILD_SETTINGS`, `helpers/householdProfiles/index.js`).
+- Children get no Settings: the rail hides its Settings button and notification bell (`TvNavRail.vue`), the Settings window closes if anything opens it, and the profile button opens "Who's watching?" instead of the quick settings (`toggleMenu` and `openProfilePanelFromContextMenu` in `FtQuickSettingsMenu.vue`).
+
 ### Dark theme and reachable prompts on the TV layout
 
 - A TV layout on Android that follows the system theme switches to the system dark theme, because TVs report a light one (`App.vue`, the watch after `watch(baseTheme, updateTheme)`). Choosing a light theme by hand still sticks.

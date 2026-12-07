@@ -39,6 +39,8 @@ const CHILD_SETTINGS = {
   hideRecommendedVideos: true,
   hideLiveChat: true,
   landingPage: 'subscriptions',
+  // The Apple TV app's tabs for children: Subscriptions, Favorites, Channels, History
+  navigationItems: ['subscriptions', 'userplaylists', 'subscribedchannels', 'history'],
 }
 
 /** Pages a child may open; a channel only when subscribed to it. */
@@ -223,7 +225,7 @@ export async function enterProfile(profile) {
 async function applyChildSettings() {
   for (const [key, value] of Object.entries(CHILD_SETTINGS)) {
     const getter = 'get' + key.charAt(0).toUpperCase() + key.slice(1)
-    if (store.getters[getter] === undefined || store.getters[getter] === value) continue
+    if (store.getters[getter] === undefined || JSON.stringify(store.getters[getter]) === JSON.stringify(value)) continue
     try {
       await store.dispatch('update' + key.charAt(0).toUpperCase() + key.slice(1), value)
     } catch (error) {
@@ -403,6 +405,11 @@ export function startHouseholdProfiles({ store: appStore, navigation: tabNavigat
           openPicker()
         })
       }
+      return
+    }
+    // Children get no Settings, like on the Apple TV.
+    if (mutation.type === 'setSettingsWindowOpen' && mutation.payload === true && isChildActive()) {
+      queueMicrotask(() => store.dispatch('hideSettingsWindow'))
       return
     }
     if (SYNCED_MUTATIONS.has(mutation.type)) schedulePush()

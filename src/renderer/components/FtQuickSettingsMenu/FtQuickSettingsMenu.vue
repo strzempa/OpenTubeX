@@ -562,6 +562,7 @@ import {
 import { defaultUpdaterId } from '../../store/modules/settings'
 import { switchActiveProfile, translateProfileName as getTranslatedProfileName } from '../../helpers/profileSwitching'
 import { getThemeClassification, hasFixedThemeColors } from '../../../appearanceSettings'
+import { isChildActive, openPicker } from '../../helpers/householdProfiles'
 
 const quickHeaderActions = useTemplateRef('quickHeaderActions')
 const props = defineProps({
@@ -758,6 +759,11 @@ const defaultQuality = computed(() => {
 })
 
 function toggleMenu() {
+  // A child's profile button on the TV only switches profiles, like on the Apple TV.
+  if (!menuOpen.value && isChildActive()) {
+    openPicker()
+    return
+  }
   menuOpen.value = !menuOpen.value
   if (menuOpen.value) {
     pendingPhoneAction = null
@@ -890,6 +896,10 @@ function openProfilePanel() {
 }
 
 function openProfilePanelFromContextMenu() {
+  if (isChildActive()) {
+    openPicker()
+    return
+  }
   menuOpen.value = true
   openProfilePanel()
 }
