@@ -125,6 +125,7 @@
         />
         <button
           class="closeButton"
+          :class="{ largeCloseButton: IS_MAC_DESKTOP }"
           :aria-label="closeLabel"
           :title="closeLabel"
           @click.stop="$emit('close', tab.id)"
@@ -151,6 +152,9 @@ import { getTabAccentColor } from '../../constants/tabColors'
 import { getTabAvatarUrl, getTabPageIcon, getTabPreviewFallbackUrl } from '../../tabs/tabPreview'
 import { tabMediaCoordinator } from '../../tabs/TabMediaCoordinator'
 import TabTooltip from './TabTooltip.vue'
+
+// Fork: the close button is bigger in the Mac app, where the default one is hard to hit
+const IS_MAC_DESKTOP = !!process.env.IS_ELECTRON && process.platform === 'darwin'
 
 const props = defineProps({
   tab: {
@@ -654,6 +658,14 @@ watch(tabAvatarUrl, (avatarUrl) => {
 
 .closeIcon {
   font-size: 10px;
+}
+
+.largeCloseButton {
+  padding: 5px;
+}
+
+.largeCloseButton .closeIcon {
+  font-size: 14px;
 }
 
 .tabLoadingLine {

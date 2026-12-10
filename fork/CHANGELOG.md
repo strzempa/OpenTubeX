@@ -4,6 +4,10 @@ The fork's own changes, newest first, and each merge of the official `developmen
 
 Format: one section per day; one line per change with its commit, or per official merge with the official commit it brought in and what had to be adapted.
 
+## 2026-12-11
+
+- macOS: bigger X for closing a tab in the tab bar.
+
 ## 2026-12-07
 
 - Android TV: "Who's watching?" with the household profiles from the Apple TV app's network storage (PIN for adults, child limits, Guest without storage), synced with the same `library.json`.

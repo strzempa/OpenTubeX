@@ -62,6 +62,11 @@ The macOS app leaves the bell (in-app notification history) out of the header; n
 Tabs are 36px tall; the top bar is 38px and the bottom bar 40px. Vertical tabs keep 12px titles.
 - Files: `src/renderer/App.css` (`--top-tab-bar-height`, `--bottom-tab-bar-height`), `src/renderer/components/TabBar/TabBar.css`, `SortableTab.vue`.
 
+### Bigger tab close button in the macOS app
+In the macOS app the X that closes a tab has a 14px icon in a button about 24px across, instead of 10px in about 14px. Other platforms keep the small one.
+- Files: `src/renderer/components/TabBar/SortableTab.vue` (`IS_MAC_DESKTOP`, `.largeCloseButton`).
+- Keep: the class on the tab's `.closeButton` if the official tab markup changes.
+
 ## Player
 
 ### Phone menu shows quality and speed, the rest under More
