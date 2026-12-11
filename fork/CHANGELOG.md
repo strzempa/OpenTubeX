@@ -6,6 +6,7 @@ Format: one section per day; one line per change with its commit, or per officia
 
 ## 2026-12-11
 
+- Apple TV: a Start Over button (Od początku) in the player's transport bar, beside Quality.
 - macOS: bigger X for closing a tab in the tab bar.
 
 ## 2026-12-07

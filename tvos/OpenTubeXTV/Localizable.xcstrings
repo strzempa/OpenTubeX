@@ -909,6 +909,16 @@
         }
       }
     },
+    "Start Over": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Od początku"
+          }
+        }
+      }
+    },
     "Starting…": {
       "localizations": {
         "pl": {

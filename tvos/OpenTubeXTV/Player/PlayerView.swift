@@ -75,6 +75,13 @@ final class PlaybackModel: ObservableObject {
         }
     }
 
+    /// Plays the video again from its first second, for a video that resumed where it was left.
+    func startOver() {
+        guard let player, !video.isLive else { return }
+        player.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero)
+        player.play()
+    }
+
     func stop() {
         saveProgress()
         library.saveHistoryNow()
@@ -287,12 +294,22 @@ private struct SystemPlayer: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> AVPlayerViewController {
         let controller = AVPlayerViewController()
         controller.player = player
-        controller.transportBarCustomMenuItems = [qualityMenu()]
+        controller.transportBarCustomMenuItems = menuItems()
         return controller
     }
 
     func updateUIViewController(_ controller: AVPlayerViewController, context: Context) {
-        controller.transportBarCustomMenuItems = [qualityMenu()]
+        controller.transportBarCustomMenuItems = menuItems()
+    }
+
+    private func menuItems() -> [UIMenuElement] {
+        model.video.isLive ? [qualityMenu()] : [startOverAction(), qualityMenu()]
+    }
+
+    private func startOverAction() -> UIAction {
+        UIAction(title: String(localized: "Start Over"), image: UIImage(systemName: "backward.end.fill")) { _ in
+            model.startOver()
+        }
     }
 
     private func qualityMenu() -> UIMenu {
