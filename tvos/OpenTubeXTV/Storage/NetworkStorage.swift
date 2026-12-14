@@ -91,6 +91,9 @@ actor SMBFolder: RemoteFolder {
             if !parent.isEmpty { try? await manager.createDirectory(atPath: parent) }
             // Write next to the target and swap it in, so a dropped connection never leaves half a file.
             let temporary = target + ".partial"
+            // Fork: AMSMB2 only creates files that don't exist yet, so a copy left by a failed swap (here or on
+            // another device) would make every later write of this file fail, and with it every sync.
+            try? await manager.removeItem(atPath: temporary)
             try await manager.write(data: data, toPath: temporary, progress: nil)
             try? await manager.removeItem(atPath: target)
             try await manager.moveItem(atPath: temporary, toPath: target)
