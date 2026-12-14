@@ -756,7 +756,7 @@ A12790000000000000000012 = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				APP_BUNDLE_IDENTIFIER = org.opentubex.app.dev;
+				APP_BUNDLE_IDENTIFIER = "$(OPENTUBEX_DEV_BUNDLE_IDENTIFIER)";
 				APP_URL_SCHEME = opentubex;
 				CODE_SIGN_ENTITLEMENTS = OpenTubeXShare/OpenTubeXShare.entitlements;
 				CODE_SIGN_STYLE = Automatic;

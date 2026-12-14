@@ -47,6 +47,11 @@ test('iOS preparation gives nightly its own Release identity and restores stable
     // The dev identifier comes from Signing.xcconfig, which a Git-ignored Local.xcconfig can override
     assert.ok(debug.includes('PRODUCT_BUNDLE_IDENTIFIER = "$(OPENTUBEX_DEV_BUNDLE_IDENTIFIER)";'))
     assert.ok(debug.includes('APP_DISPLAY_NAME = "OpenTubeX Dev";'))
+    // Extensions of a dev build must stay inside the dev identifier, or another team's build can't be signed
+    for (const configuration of ['E1D6E7000000000000000042', '5A4E5E000000000000000042']) {
+      const extensionDebug = project.match(new RegExp(`${configuration} /\\* Debug \\*/ = \\{[\\s\\S]*?name = Debug;`))[0]
+      assert.ok(extensionDebug.includes('APP_BUNDLE_IDENTIFIER = "$(OPENTUBEX_DEV_BUNDLE_IDENTIFIER)";'))
+    }
     assert.ok(release.includes(`MARKETING_VERSION = ${version.split('-')[0]};`))
     assert.deepEqual(JSON.parse(await readFile(configPath, 'utf8')), { appId: id, appName: name, plugins: { Share: {} } })
   }

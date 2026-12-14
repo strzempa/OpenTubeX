@@ -4,6 +4,10 @@ The fork's own changes, newest first, and each merge of the official `developmen
 
 Format: one section per day; one line per change with its commit, or per official merge with the official commit it brought in and what had to be adapted.
 
+## 2026-12-14
+
+- iOS: the share extension of a dev build uses the dev bundle identifier from `ios/Local.xcconfig`, so the app builds for the user's own team.
+
 ## 2026-12-11
 
 - Apple TV: a Start Over button (Od początku) in the player's transport bar, beside Quality.

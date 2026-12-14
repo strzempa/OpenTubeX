@@ -98,9 +98,9 @@ On Macs set up with the script above, the header shows the build's commit and th
 - Keep: official workflow changes that use `-scheme App` take the fork's scheme name.
 
 ### Signing from Git-ignored xcconfigs
-The signing team, dev bundle identifier and entitlements come from `ios/Signing.xcconfig`, which includes `tvos/Local.xcconfig` and an optional `ios/Local.xcconfig`.
+The signing team, dev bundle identifier and entitlements come from `ios/Signing.xcconfig`, which includes `tvos/Local.xcconfig` and an optional `ios/Local.xcconfig`. The Debug widget and share extensions take their identifiers from the same dev bundle identifier, so another team's build signs.
 - Files: `ios/Signing.xcconfig`, `ios/debug.xcconfig`, `ios/.gitignore`, `ios/App/App.xcodeproj/project.pbxproj`, `tests/unit/ios-build-identity.test.mjs`.
-- Keep: `project.pbxproj` uses the `kintsugi` merge driver, which this Mac does not have; merge it with `git merge-file` and keep the markers `prepareIos.mjs` needs. Never save it from Xcode's own rewrite.
+- Keep: the share extension's Debug `APP_BUNDLE_IDENTIFIER = "$(OPENTUBEX_DEV_BUNDLE_IDENTIFIER)"` (official has `org.opentubex.app.dev`). `project.pbxproj` uses the `kintsugi` merge driver, which this Mac does not have; merge it with `git merge-file` and keep the markers `prepareIos.mjs` needs. Never save it from Xcode's own rewrite.
 
 ### Xcode builds the web app
 A Build Web App phase runs `pack:ios` and `cap copy` before the iOS app's sources. CI and `OPENTUBEX_SKIP_WEB_BUILD=YES` skip it.
