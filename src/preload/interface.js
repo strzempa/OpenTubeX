@@ -253,6 +253,8 @@ export default {
    */
   createBackupArchive: (sections, settings) => ipcRenderer.invoke(IpcChannels.CREATE_BACKUP_ARCHIVE, sections, settings),
   chooseScheduledBackupFolder: () => ipcRenderer.invoke(IpcChannels.CHOOSE_SCHEDULED_BACKUP_FOLDER),
+  /** Fork: whether internet traffic goes through a VPN, for the playback error hint */
+  getVpnStatus: () => ipcRenderer.invoke(IpcChannels.GET_VPN_STATUS),
   forkUpdate: {
     getStatus: () => ipcRenderer.invoke(IpcChannels.FORK_UPDATE_GET_STATUS),
     start: () => ipcRenderer.invoke(IpcChannels.FORK_UPDATE_START),

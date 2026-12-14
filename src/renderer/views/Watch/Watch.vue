@@ -455,6 +455,12 @@
                     {{ errorMessage }}
                   </p>
                   <p
+                    v-if="vpnHint"
+                    class="vpnHint"
+                  >
+                    {{ vpnHint }}
+                  </p>
+                  <p
                     v-if="restrictedPlaybackError !== null && !hasConfiguredRestrictedPlaybackAuthentication"
                     class="restrictedPlaybackHint"
                   >

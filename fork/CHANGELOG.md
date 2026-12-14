@@ -6,6 +6,7 @@ Format: one section per day; one line per change with its commit, or per officia
 
 ## 2026-12-14
 
+- macOS: a playback error caused by YouTube's blocks says when a VPN carries the traffic, naming the VPN app.
 - iOS: the share extension of a dev build uses the dev bundle identifier from `ios/Local.xcconfig`, so the app builds for the user's own team.
 
 ## 2026-12-11

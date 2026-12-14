@@ -327,6 +327,14 @@
         line-height: 20px;
       }
 
+      // Fork: the likely cause, so it stands out from the generic advice above it
+      .vpnHint {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 22px;
+      }
+
       .errorActions {
         display: flex;
         flex-wrap: wrap;

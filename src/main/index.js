@@ -126,6 +126,7 @@ import { setupScreenshotFolderIpc } from './screenshotFolderIpc'
 import { saveClosedAppThumbnails, setupThumbnailSavingIpc } from './thumbnailSavingIpc'
 import { setupBackupIpc } from './backupIpc'
 import { setupForkUpdaterIpc, startForkUpdateOnLaunch } from './forkUpdater'
+import { setupVpnStatusIpc } from './vpnStatus'
 import { setupLibraryNotices } from './libraryNotices'
 import { setupLiveReminderIpc } from './liveReminderIpc'
 import { getSystemAccentColor, setupSystemInfoIpc } from './systemInfoIpc'
@@ -2869,6 +2870,7 @@ function runApp() {
 
   setupBackupIpc({ createBackupArchive, updateSettingFromMain, checkScheduledBackup })
   setupForkUpdaterIpc()
+  setupVpnStatusIpc()
   startForkUpdateOnLaunch()
 
   setupScreenshotFolderIpc()

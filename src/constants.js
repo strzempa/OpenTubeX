@@ -204,6 +204,7 @@ const IpcChannels = {
   FORK_UPDATE_START: 'fork-update-start',
   FORK_UPDATE_INSTALL: 'fork-update-install',
   FORK_UPDATE_STATUS_CHANGED: 'fork-update-status-changed',
+  GET_VPN_STATUS: 'get-vpn-status',
   CHOOSE_SCHEDULED_BACKUP_FOLDER: 'choose-scheduled-backup-folder',
   CHOOSE_DEFAULT_FOLDER: 'choose-default-folder',
   CHOOSE_EXECUTABLE: 'choose-executable',

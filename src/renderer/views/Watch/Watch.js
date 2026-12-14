@@ -11,6 +11,7 @@ import { holdRootClass } from '../../helpers/rootClasses'
 import { connectionEvents, initializeNetworkRecovery, getConnectionState, getWaitingOrigins, isRecoverableNetworkError, retryWaitingRequests, waitUntilReachable } from '../../helpers/networkRecovery'
 import { getGoogleVideoProbeUrl } from '../../helpers/player/googleVideoFallback'
 import { ytDlp } from '../../helpers/ytDlp'
+import { getVpnHint } from '../../helpers/vpnHint'
 import { supportsYtDlp } from '../../helpers/ytDlpCapabilities'
 import { probeHlsManifest, probeVrHlsManifest } from '../../helpers/player/hlsManifest'
 import { getAudioFormatLoudness } from '../../helpers/player/loudnessNormalization'
@@ -625,6 +626,9 @@ export default defineComponent({
       // error handling/messages
       /** @type {string|null} */
       errorMessage: null,
+      /** Fork: points out a connected VPN under errors that YouTube's blocks cause */
+      /** @type {string|null} */
+      vpnHint: null,
       /** @type {string[]|null} */
       customErrorIcon: null,
       /** @type {'age' | 'members' | null} */
@@ -1720,6 +1724,8 @@ export default defineComponent({
       if (length === 0 && this.mobilePanel === 'queue') this.mobilePanel = null
     },
     errorMessage(error) {
+      this.vpnHint = null
+      if (error) this.updateVpnHint(error)
       if (error) {
         // The route stands in for the title of a video that is still loading
         if (this.videoTitle === this.tabRoute.fullPath) this.videoTitle = ''
@@ -5232,6 +5238,17 @@ export default defineComponent({
             this.errorMessage = err.message || err.toString()
           }
         })
+    },
+
+    /** Fork: under an error YouTube's blocks can cause, says when a VPN carries the traffic, since YouTube often blocks VPN addresses. */
+    async updateVpnHint(error) {
+      const blockError = this.ipBlockDetectedInCurrentChain ||
+        error.startsWith(this.t('Video.IP block')) ||
+        error === this.t('This video is unavailable because of missing formats. This can happen due to country unavailability.') ||
+        /not a bot/i.test(error)
+      if (!blockError) return
+      const hint = await getVpnHint(this.currentLocale)
+      if (this.errorMessage === error) this.vpnHint = hint
     },
 
     /** Points out the YouTube account, which can play the videos YouTube blocks. Signed in, the error offers to retry with it. */

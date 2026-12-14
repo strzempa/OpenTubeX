@@ -75,6 +75,11 @@ In the macOS app the X that closes a tab has a 14px icon in a button about 24px 
 ### Controls hide after 5 seconds of playback
 - Files: `src/settingsDefaults.js` (`playingInterfaceHideDelay: 5`).
 
+### VPN hint under YouTube block errors
+When playback fails with YouTube's IP block, a bot check or missing formats, and the desktop app's route to the internet goes through a VPN tunnel (utun, wg, tun, ppp…), the error adds a line naming the VPN app (AWS VPN Client, Tailscale, WireGuard and others) and suggests disconnecting it. macOS and Linux; the text is English and Polish in the helper.
+- Files: `src/main/vpnStatus.js`, `src/main/index.js` (`setupVpnStatusIpc`), `src/constants.js` (`GET_VPN_STATUS`), `src/preload/interface.js` (`getVpnStatus`), `src/renderer/helpers/vpnHint.js`, `src/renderer/views/Watch/Watch.js` (`vpnHint`, `updateVpnHint`), `Watch.vue`, `Watch.scss` (`.vpnHint`).
+- Keep: the `vpnHint` paragraph after `errorMessage` in the Watch error overlay if official reworks it.
+
 ## Updates and the macOS build
 
 ### Official release checks are off by default
