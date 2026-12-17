@@ -47,10 +47,18 @@ final class PlaybackModel: ObservableObject {
             if video.isLive, let manifest = info.hlsManifest {
                 item = AVPlayerItem(url: manifest)
             } else {
-                let loader = try StreamLoader(formats: info.formats)
-                self.loader = loader
-                heights = loader.heights
-                item = AVPlayerItem(asset: loader.makeAsset())
+                do {
+                    let loader = try StreamLoader(formats: info.formats)
+                    self.loader = loader
+                    heights = loader.heights
+                    item = AVPlayerItem(asset: loader.makeAsset())
+                } catch {
+                    // A stream that just ended isn't live anymore, but until YouTube turns it into a video it plays
+                    // only from its HLS manifest.
+                    guard let manifest = info.hlsManifest else { throw error }
+                    DiagnosticLog.shared.log("Video \(video.id) has no separate streams, playing its HLS manifest")
+                    item = AVPlayerItem(url: manifest)
+                }
             }
             item.externalMetadata = metadata(description: info.description)
             let player = AVPlayer(playerItem: item)

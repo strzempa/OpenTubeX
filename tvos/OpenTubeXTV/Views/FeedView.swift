@@ -33,13 +33,18 @@ struct FeedView: View {
                                 message: String(localized: "Turn off Only unwatched to see watched videos again."))
                 } else {
                     let (favorites, others) = sections
+                    if !feed.liveNow.isEmpty {
+                        sectionTitle("Live now", systemImage: "dot.radiowaves.left.and.right")
+                        VideoGrid(videos: feed.liveNow, focusesFirstVideo: kidsLayout)
+                        if favorites.isEmpty { sectionTitle("All subscriptions", systemImage: nil) }
+                    }
                     // Children start on the first video, so the select button plays it without moving down first.
                     if !favorites.isEmpty {
                         sectionTitle("Favorites", systemImage: "star.fill")
-                        VideoGrid(videos: favorites, focusesFirstVideo: kidsLayout)
+                        VideoGrid(videos: favorites, focusesFirstVideo: kidsLayout && feed.liveNow.isEmpty)
                         sectionTitle("All subscriptions", systemImage: nil)
                     }
-                    VideoGrid(videos: others, focusesFirstVideo: kidsLayout && favorites.isEmpty)
+                    VideoGrid(videos: others, focusesFirstVideo: kidsLayout && favorites.isEmpty && feed.liveNow.isEmpty)
                 }
             }
             .padding(.vertical, 40)
@@ -62,7 +67,10 @@ struct FeedView: View {
 
     /// The newest videos of favorite channels first; everything else, older favorites included, below.
     private var sections: (favorites: [Video], others: [Video]) {
-        var visible = permissions.seesShorts ? feed.videos : feed.videos.filter { $0.isShort != true }
+        // Streams on now show in their own row above.
+        let live = Set(feed.liveNow.map(\.id))
+        var visible = (permissions.seesShorts ? feed.videos : feed.videos.filter { $0.isShort != true })
+            .filter { !live.contains($0.id) }
         if onlyUnwatched {
             // Started videos stay, so they can be finished; only those watched to the end go.
             visible = visible.filter { library.historyEntry(for: $0.id)?.isFinished != true }

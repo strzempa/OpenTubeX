@@ -497,6 +497,26 @@
         }
       }
     },
+    "Live": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na żywo"
+          }
+        }
+      }
+    },
+    "Live now": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teraz na żywo"
+          }
+        }
+      }
+    },
     "Loading profiles…": {
       "localizations": {
         "pl": {
@@ -563,6 +583,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie ma jeszcze profili"
+          }
+        }
+      }
+    },
+    "No streams": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak transmisji"
           }
         }
       }
@@ -1065,6 +1095,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie udało się wczytać kanału"
+          }
+        }
+      }
+    },
+    "This channel has no streams.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten kanał nie ma transmisji."
           }
         }
       }

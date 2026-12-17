@@ -157,6 +157,22 @@ enum InnerTubeParsing {
         return Page(items: channels, continuation: continuation(json))
     }
 
+    /// The last part of the address of each tab of a channel browse response ("videos", "streams"), and of the
+    /// one YouTube opened. The titles are translated; the addresses aren't.
+    static func channelTabs(_ json: JSON) -> (all: [String], selected: String?) {
+        let tabs = ((json["contents"] as? JSON)?["twoColumnBrowseResultsRenderer"] as? JSON)?["tabs"] as? [JSON] ?? []
+        var all: [String] = []
+        var selected: String?
+        for tab in tabs {
+            guard let renderer = tab["tabRenderer"] as? JSON,
+                  let url = ((((renderer["endpoint"] as? JSON)?["commandMetadata"] as? JSON)?["webCommandMetadata"] as? JSON)?["url"] as? String),
+                  let name = url.split(separator: "/").last.map(String.init) else { continue }
+            all.append(name)
+            if renderer["selected"] as? Bool == true { selected = name }
+        }
+        return (all, selected)
+    }
+
     /// Name and avatar from a channel browse response.
     static func channelMetadata(_ json: JSON) -> Channel? {
         guard let metadata = (json["metadata"] as? JSON)?["channelMetadataRenderer"] as? JSON,
@@ -241,15 +257,20 @@ enum InnerTubeParsing {
             }
         }
         var badgeTexts: [String] = []
+        var isLive = false
         walk(lockup["contentImage"] ?? [:]) { key, value in
-            if key == "thumbnailBadgeViewModel", let badge = value as? JSON, let text = badge["text"] as? String {
-                badgeTexts.append(text)
+            if key == "thumbnailBadgeViewModel", let badge = value as? JSON {
+                if let text = badge["text"] as? String { badgeTexts.append(text) }
+                // The style, not the text, which YouTube translates ("NA ŻYWO").
+                if (badge["badgeStyle"] as? String) == "THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE" { isLive = true }
             }
             return true
         }
         let duration = badgeTexts.lazy.compactMap(Formatting.parseDuration).first
-        let isLive = badgeTexts.contains { $0.uppercased() == "LIVE" }
-        let views = parts.first { $0.lowercased().contains("view") || $0.lowercased().contains("watching") }
+        isLive = isLive || badgeTexts.contains { $0.uppercased() == "LIVE" }
+        // A stream on now has one line: how many are watching.
+        let views = isLive ? parts.first
+            : parts.first { $0.lowercased().contains("view") || $0.lowercased().contains("watching") }
         let published = parts.first { $0 != views }
         return Video(id: id, title: title, publishedText: published, viewCountText: views, duration: duration, isLive: isLive)
     }

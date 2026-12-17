@@ -55,6 +55,31 @@ final class ParsingTests: XCTestCase {
         XCTAssertEqual(page.items[0].publishedText, "23 hours ago")
     }
 
+    func testChannelLiveTabAndTranslatedLiveBadge() {
+        let response = json("""
+        {"contents":{"twoColumnBrowseResultsRenderer":{"tabs":[
+          {"tabRenderer":{"title":"Wideo","endpoint":{"commandMetadata":{"webCommandMetadata":{"url":"/@channel/videos"}}}}},
+          {"tabRenderer":{"title":"Na żywo","selected":true,"endpoint":{"commandMetadata":{"webCommandMetadata":{"url":"/@channel/streams"}}},
+           "content":{"richGridRenderer":{"contents":[
+            {"richItemRenderer":{"content":{"lockupViewModel":{"contentId":"vid00000004","contentType":"LOCKUP_CONTENT_TYPE_VIDEO",
+             "contentImage":{"thumbnailViewModel":{"overlays":[{"thumbnailBottomOverlayViewModel":{"badges":[
+               {"thumbnailBadgeViewModel":{"text":"NA ŻYWO","badgeStyle":"THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE"}}]}}]}},
+             "metadata":{"lockupMetadataViewModel":{"title":{"content":"On now"},
+               "metadata":{"contentMetadataViewModel":{"metadataRows":[{"metadataParts":[{"text":{"content":"168 oglądających"}}]}]}}}}}}}},
+            {"richItemRenderer":{"content":{"lockupViewModel":{"contentId":"vid00000005","contentType":"LOCKUP_CONTENT_TYPE_VIDEO",
+             "contentImage":{"thumbnailViewModel":{"overlays":[{"thumbnailBottomOverlayViewModel":{"badges":[
+               {"thumbnailBadgeViewModel":{"text":"1:02:03"}}]}}]}},
+             "metadata":{"lockupMetadataViewModel":{"title":{"content":"Streamed before"}}}}}}}]}}}}]}}}
+        """)
+        let tabs = InnerTubeParsing.channelTabs(response)
+        XCTAssertEqual(tabs.all, ["videos", "streams"])
+        XCTAssertEqual(tabs.selected, "streams")
+        let page = InnerTubeParsing.videos(response)
+        XCTAssertEqual(page.items.map(\.isLive), [true, false])
+        XCTAssertEqual(page.items[0].viewCountText, "168 oglądających")
+        XCTAssertNil(page.items[0].publishedText)
+    }
+
     func testPlayerKeepsOnlyDirectUrlsAndReportsErrors() {
         let ok = InnerTubeParsing.player(json("""
         {"playabilityStatus":{"status":"OK"},

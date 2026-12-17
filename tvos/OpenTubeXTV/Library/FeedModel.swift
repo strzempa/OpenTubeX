@@ -12,6 +12,9 @@ final class FeedModel: ObservableObject {
     @Published private(set) var failedChannels = 0
     /// Channels whose feed failed and whose videos came from their channel page instead.
     @Published private(set) var channelsFromPages = 0
+    /// Streams on now from subscribed channels. Feeds don't say what's live, so this comes from the Live tabs
+    /// of the channels that have one, after each refresh.
+    @Published private(set) var liveNow: [Video] = []
 
     private let cacheURL: URL
     private var refreshTask: Task<Void, Never>?
@@ -42,8 +45,10 @@ final class FeedModel: ObservableObject {
         let subscribed = Set(channels.map(\.id))
         // Drop videos of channels the user unsubscribed from right away.
         videos.removeAll { video in video.channelId.map { !subscribed.contains($0) } ?? false }
+        liveNow.removeAll { video in video.channelId.map { !subscribed.contains($0) } ?? false }
         guard !channels.isEmpty else {
             videos = []
+            liveNow = []
             lastUpdated = nil
             return
         }
@@ -73,6 +78,59 @@ final class FeedModel: ObservableObject {
             lastUpdated = Date()
             isRefreshing = false
             save()
+            let live = await Self.loadLiveNow(channels)
+            guard !Task.isCancelled else { return }
+            liveNow = live
+        }
+    }
+
+    // MARK: Live now
+
+    /// When each channel was last found without a Live tab, shared by every profile. Without one YouTube answers
+    /// with the whole home tab, so such channels are asked again only once a week.
+    private static let noLiveTabKey = "feed.noLiveTab.v1"
+    private static let noLiveTabRecheck: TimeInterval = 7 * 86400
+
+    nonisolated private static func loadLiveNow(_ channels: [Channel]) async -> [Video] {
+        let now = Date()
+        var noLiveTab = (UserDefaults.standard.dictionary(forKey: noLiveTabKey) as? [String: Double]) ?? [:]
+        let candidates = channels.filter { channel in
+            guard let checked = noLiveTab[channel.id] else { return true }
+            return now.timeIntervalSince1970 - checked > noLiveTabRecheck
+        }
+        var results: [String: [Video]] = [:]
+        await withTaskGroup(of: (String, [Video]?).self) { group in
+            var iterator = candidates.makeIterator()
+            func next() -> Bool {
+                guard let channel = iterator.next() else { return false }
+                group.addTask { (channel.id, await liveStreams(of: channel)) }
+                return true
+            }
+            for _ in 0..<concurrentRequests where next() {}
+            while let (channelId, videos) = await group.next() {
+                if let videos {
+                    results[channelId] = videos
+                    noLiveTab[channelId] = nil
+                } else {
+                    noLiveTab[channelId] = now.timeIntervalSince1970
+                }
+                _ = next()
+            }
+        }
+        UserDefaults.standard.set(noLiveTab, forKey: noLiveTabKey)
+        // In the order of the subscriptions, so the row doesn't reshuffle on every refresh.
+        return channels.flatMap { results[$0.id] ?? [] }
+    }
+
+    /// The channel's streams on now; nil when it has no Live tab, empty when nothing is on or it couldn't be read.
+    nonisolated private static func liveStreams(of channel: Channel) async -> [Video]? {
+        guard let json = try? await YouTubeClient.shared.channelStreams(channelId: channel.id) else { return [] }
+        guard InnerTubeParsing.channelTabs(json).selected == "streams" else { return nil }
+        return InnerTubeParsing.videos(json).items.filter(\.isLive).map { item in
+            var video = item
+            video.channelId = video.channelId ?? channel.id
+            video.channelName = video.channelName ?? channel.name
+            return video
         }
     }
 
@@ -152,6 +210,7 @@ final class FeedModel: ObservableObject {
     func erase() {
         refreshTask?.cancel()
         videos = []
+        liveNow = []
         lastUpdated = nil
         try? FileManager.default.removeItem(at: cacheURL)
     }

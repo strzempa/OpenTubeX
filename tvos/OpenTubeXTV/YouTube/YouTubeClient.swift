@@ -119,19 +119,26 @@ actor YouTubeClient {
     }
 
     func player(videoId: String) async throws -> InnerTubeParsing.PlayerInfo {
-        if helper != nil, let info = try? await helperPlayer(videoId: videoId),
-           info.playabilityError == nil, !info.formats.isEmpty || info.hlsManifest != nil {
+        if helper != nil, let info = try? await helperPlayer(videoId: videoId), Self.isPlayable(info) {
             return info
         }
         let body: [String: Any] = ["videoId": videoId, "contentCheckOk": true, "racyCheckOk": true]
         if let visitorData = try? await visitor(),
            let json = try? await innerTube("player", client: Self.visionOS, body: body, visitorData: visitorData) {
             let info = InnerTubeParsing.player(json)
-            if info.playabilityError == nil, !info.formats.isEmpty || info.hlsManifest != nil { return info }
+            if Self.isPlayable(info) { return info }
         }
         let info = InnerTubeParsing.player(try await innerTube("player", client: Self.ios, body: body))
         if let error = info.playabilityError { throw ClientError.unplayable(error) }
         return info
+    }
+
+    /// Whether the player data has streams this player can use. A stream on now plays only from YouTube's HLS
+    /// manifest, which not every client returns, so the next client is asked when it's missing.
+    private static func isPlayable(_ info: InnerTubeParsing.PlayerInfo) -> Bool {
+        guard info.playabilityError == nil else { return false }
+        if info.video.isLive { return info.hlsManifest != nil }
+        return !info.formats.isEmpty || info.hlsManifest != nil
     }
 
     // MARK: Video helper
@@ -214,6 +221,12 @@ actor YouTubeClient {
     /// The channel's Videos tab.
     func channelVideos(channelId: String) async throws -> [String: Any] {
         try await innerTube("browse", client: Self.web, body: ["browseId": channelId, "params": "EgZ2aWRlb3PyBgQKAjoA"])
+    }
+
+    /// The channel's Live tab: streams on now first, then past ones. A channel without one answers with its
+    /// home tab, which `InnerTubeParsing.selectedChannelTab` tells apart.
+    func channelStreams(channelId: String) async throws -> [String: Any] {
+        try await innerTube("browse", client: Self.web, body: ["browseId": channelId, "params": "EgdzdHJlYW1z8gYECgJ6AA=="])
     }
 
     /// The newest uploads from the channel's Videos tab, for when its feed can't be read. The tab only says how

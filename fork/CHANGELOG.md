@@ -4,6 +4,10 @@ The fork's own changes, newest first, and each merge of the official `developmen
 
 Format: one section per day; one line per change with its commit, or per official merge with the official commit it brought in and what had to be adapted.
 
+## 2026-12-17
+
+- Apple TV: streams on now from subscribed channels in a "Live now" row of Subscriptions, a Live tab on channels that stream, the LIVE badge in Polish lists, and playback of a stream that just ended.
+
 ## 2026-12-14
 
 - Apple TV: a `.partial` file left on network storage by a failed write no longer stops every later sync, which had kept changes made in Home Assistant (such as a child's favorite videos) off the Apple TV.
