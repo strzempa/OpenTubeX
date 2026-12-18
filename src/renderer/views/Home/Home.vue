@@ -157,6 +157,7 @@
                       height="90"
                       loading="lazy"
                     />
+                    <HomeMediaDuration :video="video" />
                     <span
                       class="watchProgress"
                       :style="{ inlineSize: watchProgressPercent(video) }"
@@ -334,6 +335,7 @@
                         height="90"
                         loading="lazy"
                       />
+                      <HomeMediaDuration :video="video" />
                     </span>
                     <span class="mediaDetails">
                       <HomeMediaText
@@ -419,6 +421,7 @@
                         height="90"
                         loading="lazy"
                       />
+                      <HomeMediaDuration :video="item.entry" />
                     </span>
                     <span class="mediaDetails">
                       <HomeMediaText
@@ -480,6 +483,7 @@
                       height="90"
                       loading="lazy"
                     />
+                    <HomeMediaDuration :video="video" />
                   </span>
                   <span class="mediaDetails">
                     <HomeMediaText
@@ -674,6 +678,7 @@ import FtRetryImage from '../../components/FtRetryImage.vue'
 import FtTooltip from '../../components/FtTooltip/FtTooltip.vue'
 import FtToggleSwitch from '../../components/FtToggleSwitch/FtToggleSwitch.vue'
 import HomeShelf from './HomeShelf.vue'
+import HomeMediaDuration from './HomeMediaDuration.vue'
 import HomeMediaStats from './HomeMediaStats.vue'
 import HomeMediaText from './HomeMediaText.vue'
 import HomeSectionHeading from './HomeSectionHeading.vue'

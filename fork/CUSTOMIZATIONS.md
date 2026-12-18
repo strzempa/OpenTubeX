@@ -9,8 +9,8 @@ This fork (`strzempa/OpenTubeX`) builds on the official `OpenTubeX/OpenTubeX` `d
 ## Home
 
 ### Compact, personalized Home is the landing page
-Home opens with Continue watching, New since last visit and Recommended for you as compact cards (title, channel, views, age). Installations that never chose a landing page open Home, older ones too, and a saved layout that still matches the former default moves to the new one.
-- Files: `src/renderer/views/Home/Home.vue`, `Home.css`, `HomeMediaStats.vue`, `HomeShelf.vue`, `HomeSectionHeading.vue`, `src/renderer/helpers/homeSections.js`, `src/datastores/settingsMigrations.js`, `src/renderer/helpers/settings-migrations.js`, `src/settingsDefaults.js` (`resolveDefaultLandingPage`), `src/main/tabs/tabPreferences.js`, `src/main/backupArchiveWorker.js`.
+Home opens with Continue watching, New since last visit and Recommended for you as compact cards (title, channel, views, age, and the video's length, or Live, in the corner of the thumbnail, as in the watch queue). Installations that never chose a landing page open Home, older ones too, and a saved layout that still matches the former default moves to the new one.
+- Files: `src/renderer/views/Home/Home.vue`, `Home.css`, `HomeMediaStats.vue`, `HomeMediaDuration.vue`, `HomeShelf.vue`, `HomeSectionHeading.vue`, `src/renderer/helpers/homeSections.js`, `src/datastores/settingsMigrations.js`, `src/renderer/helpers/settings-migrations.js`, `src/settingsDefaults.js` (`resolveDefaultLandingPage`), `src/main/tabs/tabPreferences.js`, `src/main/backupArchiveWorker.js`.
 - Keep: the fork's `HomeShelf` card grids (official Home uses `FtAutoGrid` lists of `ft-list-video`); `isFormerDefaultHomeSectionLayout` in the migrations; Home as the default for every installation (no `LEGACY_DEFAULT_LANDING_PAGE`). Official improvements to Home's status messages, loaders and buttons can be taken around the fork's cards.
 
 ### Three rows of four bigger cards

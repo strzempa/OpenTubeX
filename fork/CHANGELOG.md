@@ -6,6 +6,7 @@ Format: one section per day; one line per change with its commit, or per officia
 
 ## 2026-12-18
 
+- macOS: Home's video cards show each video's length in the corner of the thumbnail.
 - Apple TV: child profiles don't see streams, which YouTube doesn't serve to this app for channels made for kids, and a stream that can't play shows a message instead of closing the app.
 
 ## 2026-12-17
