@@ -69,7 +69,7 @@ final class ProfileTests: XCTestCase {
         XCTAssertTrue(child.allows(channelId: "UCa", subscribed: ["UCa"]))
         XCTAssertFalse(child.allows(channelId: "UCb", subscribed: ["UCa"]))
         XCTAssertFalse(child.allows(channelId: nil, subscribed: ["UCa"]))
-        XCTAssertFalse(child.searchesAllOfYouTube || child.managesSubscriptions || child.opensSettings)
+        XCTAssertFalse(child.searchesAllOfYouTube || child.managesSubscriptions || child.opensSettings || child.seesLive)
         XCTAssertTrue(Permissions(kind: .adult).allows(channelId: nil, subscribed: []))
     }
 

@@ -54,6 +54,9 @@ struct Permissions: Equatable {
     var watchesAnyChannel: Bool
     /// See YouTube Shorts in lists. Off for children: Shorts are made for endless swiping.
     var seesShorts: Bool
+    /// See and play streams on now. Off for children: YouTube serves streams on channels made for kids only to
+    /// clients this app can't use for them, so they wouldn't play.
+    var seesLive: Bool
 
     init(kind: Profile.Kind) {
         let adult = kind == .adult
@@ -62,6 +65,7 @@ struct Permissions: Equatable {
         opensSettings = adult
         watchesAnyChannel = adult
         seesShorts = adult
+        seesLive = adult
     }
 
     /// Whether a video of the given channel may play for this profile.

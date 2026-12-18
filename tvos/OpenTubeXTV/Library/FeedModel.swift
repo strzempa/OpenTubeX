@@ -15,6 +15,8 @@ final class FeedModel: ObservableObject {
     /// Streams on now from subscribed channels. Feeds don't say what's live, so this comes from the Live tabs
     /// of the channels that have one, after each refresh.
     @Published private(set) var liveNow: [Video] = []
+    /// Off for profiles that don't see streams, so their refresh doesn't ask for the Live tabs.
+    var loadsLive = true
 
     private let cacheURL: URL
     private var refreshTask: Task<Void, Never>?
@@ -78,6 +80,10 @@ final class FeedModel: ObservableObject {
             lastUpdated = Date()
             isRefreshing = false
             save()
+            guard loadsLive else {
+                liveNow = []
+                return
+            }
             let live = await Self.loadLiveNow(channels)
             guard !Task.isCancelled else { return }
             liveNow = live

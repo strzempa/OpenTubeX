@@ -4,6 +4,10 @@ The fork's own changes, newest first, and each merge of the official `developmen
 
 Format: one section per day; one line per change with its commit, or per official merge with the official commit it brought in and what had to be adapted.
 
+## 2026-12-18
+
+- Apple TV: child profiles don't see streams, which YouTube doesn't serve to this app for channels made for kids, and a stream that can't play shows a message instead of closing the app.
+
 ## 2026-12-17
 
 - Apple TV: streams on now from subscribed channels in a "Live now" row of Subscriptions, a Live tab on channels that stream, the LIVE badge in Polish lists, and playback of a stream that just ended.

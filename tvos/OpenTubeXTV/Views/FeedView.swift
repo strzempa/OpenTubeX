@@ -33,18 +33,18 @@ struct FeedView: View {
                                 message: String(localized: "Turn off Only unwatched to see watched videos again."))
                 } else {
                     let (favorites, others) = sections
-                    if !feed.liveNow.isEmpty {
+                    if !liveNow.isEmpty {
                         sectionTitle("Live now", systemImage: "dot.radiowaves.left.and.right")
-                        VideoGrid(videos: feed.liveNow, focusesFirstVideo: kidsLayout)
+                        VideoGrid(videos: liveNow, focusesFirstVideo: kidsLayout)
                         if favorites.isEmpty { sectionTitle("All subscriptions", systemImage: nil) }
                     }
                     // Children start on the first video, so the select button plays it without moving down first.
                     if !favorites.isEmpty {
                         sectionTitle("Favorites", systemImage: "star.fill")
-                        VideoGrid(videos: favorites, focusesFirstVideo: kidsLayout && feed.liveNow.isEmpty)
+                        VideoGrid(videos: favorites, focusesFirstVideo: kidsLayout && liveNow.isEmpty)
                         sectionTitle("All subscriptions", systemImage: nil)
                     }
-                    VideoGrid(videos: others, focusesFirstVideo: kidsLayout && favorites.isEmpty && feed.liveNow.isEmpty)
+                    VideoGrid(videos: others, focusesFirstVideo: kidsLayout && favorites.isEmpty && liveNow.isEmpty)
                 }
             }
             .padding(.vertical, 40)
@@ -62,13 +62,15 @@ struct FeedView: View {
         }
     }
 
+    private var liveNow: [Video] { permissions.seesLive ? feed.liveNow : [] }
+
     /// How many of the newest videos from favorite channels show above the rest.
     static let favoriteVideos = 8
 
     /// The newest videos of favorite channels first; everything else, older favorites included, below.
     private var sections: (favorites: [Video], others: [Video]) {
         // Streams on now show in their own row above.
-        let live = Set(feed.liveNow.map(\.id))
+        let live = Set(liveNow.map(\.id))
         var visible = (permissions.seesShorts ? feed.videos : feed.videos.filter { $0.isShort != true })
             .filter { !live.contains($0.id) }
         if onlyUnwatched {

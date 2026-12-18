@@ -1129,6 +1129,16 @@
         }
       }
     },
+    "This live stream can't be played here.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tej transmisji nie da się tu odtworzyć."
+          }
+        }
+      }
+    },
     "This profile shows only the channels an adult added to its subscriptions.": {
       "localizations": {
         "pl": {

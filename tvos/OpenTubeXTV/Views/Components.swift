@@ -50,9 +50,9 @@ struct VideoGrid: View {
         Array(repeating: GridItem(.flexible(), spacing: kidsLayout ? 64 : 48, alignment: .top), count: kidsLayout ? 3 : 4)
     }
 
-    /// Every list goes through here, so profiles that don't see Shorts never get one.
+    /// Every list goes through here, so profiles that don't see Shorts or streams never get one.
     private var shown: [Video] {
-        permissions.seesShorts ? videos : videos.filter { $0.isShort != true }
+        videos.filter { (permissions.seesShorts || $0.isShort != true) && (permissions.seesLive || !$0.isLive) }
     }
 
     var body: some View {

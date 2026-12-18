@@ -68,6 +68,7 @@ final class AppModel: ObservableObject {
         current = profile
         isChoosingProfile = false
         let feed = feed(for: profile.id)
+        feed.loadsLive = Permissions(kind: profile.kind).seesLive
         if feed.isStale { feed.refresh(library(for: profile.id)) }
     }
 

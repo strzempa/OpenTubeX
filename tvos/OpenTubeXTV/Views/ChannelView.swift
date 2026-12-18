@@ -144,7 +144,7 @@ private struct ChannelPage: View {
                 }
                 .padding(.horizontal, 10)
 
-                if model.hasLiveTab {
+                if model.hasLiveTab && permissions.seesLive {
                     tabs
                 }
                 if !model.shown.isEmpty {

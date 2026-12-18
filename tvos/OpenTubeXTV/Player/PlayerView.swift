@@ -44,7 +44,14 @@ final class PlaybackModel: ObservableObject {
                 return
             }
             let item: AVPlayerItem
-            if video.isLive, let manifest = info.hlsManifest {
+            if video.isLive {
+                // A stream on now plays only from its HLS manifest. Its separate streams have no length, and the
+                // player built from them crashed (YouTube returns no manifest for streams made for kids).
+                guard permissions.seesLive, let manifest = info.hlsManifest else {
+                    DiagnosticLog.shared.log("Video \(video.id) is live without an HLS manifest")
+                    state = .failed(String(localized: "This live stream can't be played here."))
+                    return
+                }
                 item = AVPlayerItem(url: manifest)
             } else {
                 do {
